@@ -2,11 +2,11 @@
  "first_affected": "0.20.0",
  "last_affected": "1.42.1",
  "first_fixed": "1.43.2",
- "oldest_measured": "0.14.17",
+ "oldest_measured": "0.15.18",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51174556019",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51181825246",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -673,95 +673,95 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.17": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.18": {

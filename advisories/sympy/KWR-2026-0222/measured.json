@@ -1,0 +1,141 @@
+{
+ "first_affected": "1.7",
+ "last_affected": "1.8",
+ "first_fixed": "1.9",
+ "oldest_measured": "1.4",
+ "newest_measured": "1.14.0",
+ "oldest_is_affected": false,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51181825246",
+ "releases": {
+  "1.4": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.5": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.6": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.6.1": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.6.2": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.7": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.8": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.9": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.10": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.10.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.11": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.11.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.12": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.12.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.13.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.3": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  }
+ },
+ "example_release": "1.8",
+ "example": [
+  {
+   "name": "expanded denominator, lower root",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0j",
+   "expected": "(-0.5723680562176027+1.8225375291485537e-18j)"
+  },
+  {
+   "name": "expanded denominator, upper root",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0j",
+   "expected": "(-0.5723680562176027-1.8225375291485537e-18j)"
+  },
+  {
+   "name": "expanded denominator, doubled numerator",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0j",
+   "expected": "(-1.1447361124352053+3.645075058297107e-18j)"
+  },
+  {
+   "name": "same pole, denominator left unexpanded",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(-0.5723680562176027+0j)",
+   "expected": "(-0.5723680562176027+1.8225375291485537e-18j)"
+  },
+  {
+   "name": "complex pole of x**2 + 1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(-0.5018709365986607+0j)",
+   "expected": "(-0.5018709365986606-0j)"
+  },
+  {
+   "name": "Gaussian integer pole of x**2 + 2*x + 5",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(-0.2500017436772589-1.442629921595504e-45j)",
+   "expected": "(-0.2500017436772589-4.270792441523553e-22j)"
+  }
+ ]
+}

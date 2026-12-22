@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51174556019",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51181825246",
  "releases": {
   "0.10.2": {
    "verdict": "affected",
@@ -92,42 +92,42 @@
  "example_release": "0.11.1",
  "example": [
   {
-   "name": "sqrt Box-Cox, lambda=0.5",
+   "name": "sqrt Box-Cox, first increasing series",
    "trigger": true,
    "outcome": "wrong",
    "observed": "15.999999999999998",
    "expected": "6.0"
   },
   {
-   "name": "identity-shift Box-Cox, lambda=1",
+   "name": "sqrt Box-Cox, second increasing series",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "4.999999999999999",
-   "expected": "4.0"
+   "observed": "24.999999999999996",
+   "expected": "8.0"
   },
   {
-   "name": "quadratic Box-Cox, lambda=2",
+   "name": "sqrt Box-Cox, decreasing series",
    "trigger": true,
    "outcome": "wrong",
    "observed": "4.0",
-   "expected": "7.5"
+   "expected": "2.0"
   },
   {
-   "name": "no Box-Cox, sqrt-case series",
+   "name": "no Box-Cox, first increasing series",
    "trigger": false,
    "outcome": "right",
    "observed": "16.0",
    "expected": "16.0"
   },
   {
-   "name": "no Box-Cox, identity-shift-case series",
+   "name": "no Box-Cox, second increasing series",
    "trigger": false,
    "outcome": "right",
-   "observed": "5.0",
-   "expected": "5.0"
+   "observed": "25.0",
+   "expected": "25.0"
   },
   {
-   "name": "no Box-Cox, quadratic-case series",
+   "name": "no Box-Cox, decreasing series",
    "trigger": false,
    "outcome": "right",
    "observed": "4.0",

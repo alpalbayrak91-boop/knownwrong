@@ -1,0 +1,141 @@
+{
+ "first_affected": "1.4",
+ "last_affected": "1.9",
+ "first_fixed": "1.10",
+ "oldest_measured": "1.4",
+ "newest_measured": "1.14.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51181825246",
+ "releases": {
+  "1.4": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.8": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.9": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.10.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.11": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.11.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.12": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.12.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.13.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.3": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  }
+ },
+ "example_release": "1.9",
+ "example": [
+  {
+   "name": "double root 2 over 4*a**2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['2 + sqrt(a**2 - 1)/a', '2 - sqrt(a**2 - 1)/a']",
+   "expected": "['2']"
+  },
+  {
+   "name": "double root 2 over 2*a**2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['2 + sqrt(a**2 - 1)/a', '2 - sqrt(a**2 - 1)/a']",
+   "expected": "['2']"
+  },
+  {
+   "name": "double root 1/2 over 4*a**2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['(a + sqrt(a**2 - 1))/(2*a)', '(a - sqrt(a**2 - 1))/(2*a)']",
+   "expected": "['1/2']"
+  },
+  {
+   "name": "two distinct roots over a**2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['1', '2']",
+   "expected": "['1', '2']"
+  },
+  {
+   "name": "double root over a numeric denominator",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['2']",
+   "expected": "['2']"
+  },
+  {
+   "name": "perfect square over a rather than a**2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['1/3']",
+   "expected": "['1/3']"
+  }
+ ]
+}
