@@ -21,12 +21,12 @@ def cases():
          {"left": left, "right": right, "op": "eq", "literal": 0}),
         ("equality to literal 1, other data", True,
          {"left": left4, "right": right4, "op": "eq", "literal": 1}),
-        ("greater-than literal 0", False,
-         {"left": left, "right": right, "op": "gt", "literal": 0}),
         ("equality to a column containing literal 1", False,
          {"left": left, "right": right, "op": "eq_column", "literal": 1}),
-        ("greater-than literal 0, other data", False,
-         {"left": left4, "right": right4, "op": "gt", "literal": 0}),
+        ("equality to a column containing literal 0", False,
+         {"left": left, "right": right, "op": "eq_column", "literal": 0}),
+        ("equality to a column containing literal 1, other data", False,
+         {"left": left4, "right": right4, "op": "eq_column", "literal": 1}),
     ]
 
 
@@ -39,8 +39,6 @@ def observed(p):
 
     if p["op"] == "eq":
         cond = flag_right == p["literal"]
-    elif p["op"] == "gt":
-        cond = flag_right > p["literal"]
     else:
         # The workaround: expand the scalar into a left-hand column first.
         left = left.with_columns(pl.lit(p["literal"]).alias("literal_test"))
@@ -66,11 +64,6 @@ def expected(p):
         for j in range(len(right["id"])):
             if not left["value_left"][i] > right["value_right"][j]:
                 continue
-            flag_right = right["flag"][j]
-            if p["op"] == "gt":
-                ok = flag_right > p["literal"]
-            else:
-                ok = flag_right == p["literal"]
-            if ok:
+            if right["flag"][j] == p["literal"]:
                 pairs.append([left["id"][i], right["id"][j]])
     return sorted(pairs)

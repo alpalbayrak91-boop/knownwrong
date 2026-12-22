@@ -96,17 +96,17 @@ def observed(p):
 
     df = pl.DataFrame({"g": p["g"], "x": p["x"]})
     if p["mode"] == "rolling":
-        s = pl.struct(v=pl.col("x").rolling_mean(window_size=2))
+        v = pl.col("x").rolling_mean(window_size=2)
     else:
-        s = pl.struct(v=pl.col("x").ewm_mean(span=2, min_samples=2))
+        v = pl.col("x").ewm_mean(span=2, min_samples=2)
 
     if p["rebuilt"]:
         ext = pl.struct(
-            s.struct.field("v"),
-            s.struct.field("v").sign().alias("sgn"),
+            v.alias("v"),
+            v.sign().alias("sgn"),
         ).alias("m")
     else:
-        ext = s.struct.with_fields(
+        ext = pl.struct(v.alias("v")).struct.with_fields(
             pl.field("v").sign().alias("sgn")
         ).alias("m")
 

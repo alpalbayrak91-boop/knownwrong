@@ -1,0 +1,13 @@
+id = "KWR-2026-0247"
+package = "pandas"
+title = "read_csv with a nullable integer dtype silently wraps out-of-range integers instead of raising"
+symbols = ["pandas.read_csv"]
+condition = "Using read_csv's default parser, a column is requested with a nullable integer dtype such as 'UInt8' or 'Int64' and contains an integer outside that dtype's representable range, including any negative value for an unsigned dtype."
+consequence = "The frame looks valid but contains wrapped values such as 255 for -1 in UInt8 or INT64_MIN for INT64_MAX+1 in Int64, so later calculations are wrong without any warning."
+workaround = "Read the column as strings and range-check the parsed integers before constructing the nullable integer column."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/55232"
+fixes = ["https://github.com/DiversionCompany/pandas/pull/40", "https://github.com/DiversionCompany/pandas/pull/65", "https://github.com/pandas-dev/pandas/pull/68587"]
+reported = 2023-09-21
+fixed = 2026-03-31

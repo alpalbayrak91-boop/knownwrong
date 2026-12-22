@@ -1,0 +1,13 @@
+id = "KWR-2026-0248"
+package = "polars"
+title = "polars when().then().otherwise() returns null for false rows when broadcasting a struct from first()/last()"
+symbols = ["polars.Expr.otherwise"]
+condition = "Both value branches have Struct dtype and otherwise is a length-1 col.first() or col.last() expression that must be broadcast to the frame length; each row with a false mask is affected."
+consequence = "The selected struct column contains nulls exactly where rows should contain the repeated fallback struct, and those nulls can silently disappear during later field access or aggregation."
+workaround = "Explicitly expand the scalar fallback to frame length, e.g. otherwise(pl.col('if_false').first().repeat_by(pl.len()).explode()), instead of relying on struct scalar broadcasting."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/18961"
+fixes = ["https://github.com/pola-rs/polars/pull/18969"]
+reported = 2024-09-27
+fixed = 2024-09-27

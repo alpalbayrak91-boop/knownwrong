@@ -1,0 +1,14 @@
+id = "KWR-2026-0253"
+package = "scipy"
+title = "scipy.stats.quantile returns the wrong side of weighted closest_observation ties"
+symbols = ["scipy.stats.quantile"]
+condition = "With method='closest_observation' and integer frequency weights, p*sum(weights) is exactly k+1/2, where cumulative weight k ends sorted input element i and element i+1 has a different value. The wrong tied observation is returned when k and zero-based i have the same parity, because expanded index k-1 and input index i then have opposite parity."
+consequence = "The result is the adjacent order statistic rather than the value from the documented equivalent repeated sample, and only special tie probabilities expose the discrepancy."
+workaround = "Expand the sample with numpy.repeat(x, weights) and call quantile on the expanded sample without weights."
+keywords = { method = "closest_observation" }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/26841"
+fixes = ["https://github.com/scipy/scipy/pull/26847"]
+reported = 2026-11-26
+fixed = 2026-12-01

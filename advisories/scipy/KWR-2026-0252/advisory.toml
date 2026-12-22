@@ -1,0 +1,13 @@
+id = "KWR-2026-0252"
+package = "scipy"
+title = "scipy.stats.pearsonr returns the opposite one-sided p-value for negative correlations"
+symbols = ["scipy.stats.pearsonr"]
+condition = "For a negative sample correlation (r < 0) with alternative='less' or alternative='greater', affected releases return the probability for the opposite tail."
+consequence = "With alternative='less', a strong negative association can return a p-value near 1 instead of near 0, making evidence of association easy to miss."
+workaround = "On an affected release, swap 'less' and 'greater' when r < 0, or compute the Student-t tail from r with n-2 degrees of freedom."
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/17795"
+fixes = ["https://github.com/scipy/scipy/pull/17797"]
+reported = 2023-01-16
+fixed = 2023-01-21

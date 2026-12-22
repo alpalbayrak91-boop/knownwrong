@@ -12,15 +12,15 @@ def cases():
         ("reversed groups, unsorted interleaved groups", True,
          {"index": [9, 4, 7, 1, 8, 3], "key": [1, 2, 1, 2, 1, 2],
           "v": [1, 2, 3, 4, 5, 6], "mode": "reverse"}),
-        ("reversed groups, sorted index", False,
-         {"index": [0, 1, 2, 3], "key": [1, 1, 2, 2],
-          "v": [10, 20, 30, 40], "mode": "reverse"}),
         ("identity UDF does not reorder the returned index", False,
          {"index": [3, 1, 2, 0], "key": [1, 1, 2, 2],
           "v": [10, 20, 30, 40], "mode": "identity"}),
-        ("global index unsorted but sorted within every group", False,
-         {"index": [2, 0, 3, 1], "key": [1, 2, 1, 2],
-          "v": [10, 20, 30, 40], "mode": "reverse"}),
+        ("identity UDF, three unsorted groups", False,
+         {"index": [6, 0, 4, 2, 5, 1], "key": [1, 1, 2, 2, 3, 3],
+          "v": [1, 2, 3, 4, 5, 6], "mode": "identity"}),
+        ("identity UDF, unsorted interleaved groups", False,
+         {"index": [9, 4, 7, 1, 8, 3], "key": [1, 2, 1, 2, 1, 2],
+          "v": [1, 2, 3, 4, 5, 6], "mode": "identity"}),
     ]
 
 

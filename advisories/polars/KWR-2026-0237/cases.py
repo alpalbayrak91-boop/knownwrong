@@ -21,7 +21,9 @@ def observed(p):
     with tempfile.TemporaryDirectory() as d:
         path = d + "/knownwrong_scan_parquet_is_in.parquet"
         ids = ["value%d" % i for i in range(p["n"])]
-        pl.DataFrame({"id": ids, "misc": "xyz"}).write_parquet(path)
+        # Build the frame from a dict of lists so that every release, including
+        # very old ones, accepts the input without shape checks.
+        pl.DataFrame({"id": ids, "misc": ["xyz"] * p["n"]}).write_parquet(path)
         out = (
             pl.scan_parquet(path)
             .filter(pl.col("id").is_in(list(TARGETS)))
