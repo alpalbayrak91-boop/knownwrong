@@ -1,0 +1,13 @@
+id = "KWR-2026-0243"
+package = "statsmodels"
+title = "eval_measures mse/rmse/bias/meanabs/maxabs return wrapped results for narrow integers"
+symbols = ["statsmodels.tools.eval_measures.mse", "statsmodels.tools.eval_measures.rmse", "statsmodels.tools.eval_measures.bias", "statsmodels.tools.eval_measures.meanabs", "statsmodels.tools.eval_measures.maxabs"]
+condition = "Both inputs are integer arrays and x1 - x2, or its square for mse/rmse, cannot be represented in the dtype NumPy uses for the operation and therefore wraps around. For unsigned dtypes such as uint8, any negative difference wraps even when its absolute magnitude is small."
+consequence = "The reported error measure is a plausible-looking but incorrect number that silently disagrees with the result for the same data converted to floats."
+workaround = "Convert both inputs to float64 before calling the function, for example mse(a.astype(float), b.astype(float))."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/11500"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/11502"]
+reported = 2026-12-06
+fixed = 2026-12-14

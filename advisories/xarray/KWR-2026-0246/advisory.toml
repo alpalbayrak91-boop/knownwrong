@@ -1,0 +1,13 @@
+id = "KWR-2026-0246"
+package = "xarray"
+title = "DataArray.mean() returns a wrong datetime64 when the timestamp span overflows int64 offsets"
+symbols = ["xarray.DataArray.mean"]
+condition = "The stored datetime64 values have max - min greater than 2**63 - 1 ticks in their unit (about 292 years for datetime64[ns]), so subtracting the minimum overflows int64 during the mean."
+consequence = "A time mean appears as a valid timestamp centuries away from the true midpoint, with no warning, so long historical or climate records can be silently misdated."
+workaround = "Convert the timestamps to Python integer tick counts, average those without int64 arithmetic, and convert the result back to datetime64."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pydata/xarray/issues/10019"
+fixes = ["https://github.com/pydata/xarray/pull/10035"]
+reported = 2025-02-02
+fixed = 2025-02-07

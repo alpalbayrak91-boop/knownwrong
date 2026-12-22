@@ -1,0 +1,13 @@
+id = "KWR-2026-0238"
+package = "polars"
+title = "struct.with_fields misassigns derived fields under over() when a struct field is window-dependent"
+symbols = ["polars.Expr.struct.with_fields"]
+condition = "A struct with a window-dependent field (ewm_mean, rolling_mean) is extended via struct.with_fields(pl.field(...)) to derive a field from it, and the struct expression is evaluated with .over(group_column). This happens with one or more groups."
+consequence = "The base field stays correct while the derived field gets another group's values or nulls, so per-row indicators look plausible but are silently misaligned."
+workaround = "Rebuild the struct from s.struct.field(...) expressions with pl.struct(...) instead of calling with_fields, then apply .over()."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28674"
+fixes = ["https://github.com/pola-rs/polars/pull/28678"]
+reported = 2026-08-03
+fixed = 2026-08-04

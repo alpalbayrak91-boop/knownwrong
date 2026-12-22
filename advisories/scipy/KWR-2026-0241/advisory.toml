@@ -1,0 +1,14 @@
+id = "KWR-2026-0241"
+package = "scipy"
+title = "assoc_legendre_p(norm=True) returns unnormalized m=0 values at x = ±1"
+symbols = ["scipy.special.assoc_legendre_p", "scipy.special.assoc_legendre_p_all"]
+condition = "With norm=True, diff_n=0, and m=0, evaluation exactly at x=1 or x=-1 omits the normalization factor. Interior evaluation points and norm=False are unaffected."
+consequence = "Endpoint values are missing the factor sqrt((2n+1)/2), so a normalized Legendre grid has a one-point pole discontinuity while all neighboring values look consistent."
+workaround = "On affected releases, multiply m=0, norm=True endpoint results by sqrt((2*n+1)/2); interior values need no change."
+keywords = { norm = true }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/24099"
+fixes = ["https://github.com/scipy/scipy/pull/24108", "https://github.com/scipy/scipy/pull/24168"]
+reported = 2025-12-04
+fixed = 2025-12-16

@@ -1,0 +1,12 @@
+id = "KWR-2026-0245"
+package = "sympy"
+title = "sympy.limit returns 0 instead of 1 for the derivative of (1-1/x)**x as x approaches 1 from the right"
+symbols = ["sympy.limit"]
+condition = "For a nonzero constant c, limit(diff(c*(1 - 1/x)**x, x), x, 1, dir='+') is affected: the old gruntz path returns 0 although the derivative tends to c."
+consequence = "A symbolic check of a boundary derivative silently yields the plausible value 0 instead of c, making an incorrect asymptotic conclusion easy to accept."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/15323"
+fixes = ["https://github.com/sympy/sympy/pull/26848"]
+reported = 2018-10-02
+fixed = 2024-08-13

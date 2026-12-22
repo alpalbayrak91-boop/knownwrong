@@ -35,8 +35,11 @@ def cases():
 def observed(p):
     import polars as pl
 
+    # Build the frame from a dict of columns: the oldest constructor signature
+    # (no schema=, no orient=) and it keeps each column's dtype intact.
+    cols = list(zip(*p["rows"]))
     df = pl.DataFrame(
-        p["rows"], schema=["year", "origin", "name", "weight"], orient="row"
+        {"year": cols[0], "origin": cols[1], "name": cols[2], "weight": cols[3]}
     )
     element = pl.element()
     if p["agg"] == "top_k_by":

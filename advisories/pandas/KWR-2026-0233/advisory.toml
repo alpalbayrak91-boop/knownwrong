@@ -1,0 +1,13 @@
+id = "KWR-2026-0233"
+package = "pandas"
+title = "SparseArray boolean indexing returns wrong elements when the mask stores False values"
+symbols = ["pandas.arrays.SparseArray.__getitem__"]
+condition = "A boolean SparseArray mask with fill_value=False has False entries retained in its sparse index, as happens after comparison with an array-like or a logical operation between two boolean SparseArrays. SparseArray.__getitem__ then selects every indexed position instead of only positions whose mask value is True."
+consequence = "arr[arr > other] can return nearly the whole array instead of the matching elements, while the printed mask shows the expected Boolean values, so the error is easy to miss."
+workaround = "Densify the mask before indexing, for example arr[mask.to_dense()]."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/45284"
+fixes = ["https://github.com/pandas-dev/pandas/pull/69131", "https://github.com/pandas-dev/pandas/pull/69132"]
+reported = 2022-01-09
+fixed = 2026-09-20

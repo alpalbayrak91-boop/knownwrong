@@ -1,0 +1,13 @@
+id = "KWR-2026-0244"
+package = "sympy"
+title = "rsolve returns a non-solution for f(n+1) - 2*f(n) = a*(1 - n) when a is nonzero"
+symbols = ["sympy.rsolve"]
+condition = "On affected releases, sympy.rsolve is called without initial conditions on f(n+1) - 2*f(n) = a*(1 - n), where a is a nonzero constant; the returned general expression does not satisfy the recurrence."
+consequence = "The expression looks like a legitimate closed form containing C0, but back-substitution leaves a nonzero residual that is easy to overlook before using it in later algebra."
+workaround = "For this family, use f(n) = a*n + C*2**n directly on affected releases and verify other returned solutions by back-substitution."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/7055"
+fixes = ["https://github.com/sympy/sympy/pull/23567"]
+reported = 2013-07-28
+fixed = 2022-06-02

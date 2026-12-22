@@ -1,0 +1,13 @@
+id = "KWR-2026-0237"
+package = "polars"
+title = "scan_parquet is_in string filtering returns only value100 instead of five matches above 128 rows"
+symbols = ["polars.scan_parquet"]
+condition = "For a Parquet file written with ids value0 through value(n-1), a constant misc string column, and targets ['value3', 'value32', 'value64', 'value33', 'value100'] in that order, scan_parquet followed by is_in filtering is wrong for every n > 128. Affected releases return only value100 instead of the five matching rows."
+consequence = "A lazy filtered read silently loses four rows and disagrees with the eager read while still returning one plausible match and no error."
+workaround = "Read eagerly with pl.read_parquet(path).filter(...) or collect the scan before applying the filter."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/24167"
+fixes = ["https://github.com/pola-rs/polars/pull/24184"]
+reported = 2025-08-22
+fixed = 2025-08-25

@@ -1,0 +1,13 @@
+id = "KWR-2026-0240"
+package = "scipy"
+title = "csc_matrix.argmin/argmax return a data-array position instead of the flat index on full matrices"
+symbols = ["scipy.sparse.csc_matrix.argmin", "scipy.sparse.csc_matrix.argmax"]
+condition = "With axis=None, the matrix is structurally full (nnz == nrows * ncols) and the selected extremum is nonnegative for argmin or nonpositive for argmax. If its CSC data offset differs from its row-major flat index, as in these unique-extremum cases, the full-matrix shortcut wrongly returns the data offset."
+consequence = "The returned integer is a valid-looking index, so code that selects or reports the extremal cell can silently use the wrong row and column."
+workaround = "Use m.toarray().argmin() or m.toarray().argmax() on an affected release."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/16929"
+fixes = ["https://github.com/scipy/scipy/pull/16936"]
+reported = 2022-08-30
+fixed = 2023-05-24

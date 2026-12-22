@@ -1,0 +1,13 @@
+id = "KWR-2026-0239"
+package = "scikit-learn"
+title = "normalized_mutual_info_score can return a tiny nonzero score instead of 0 when exactly one labelling is constant"
+symbols = ["sklearn.metrics.normalized_mutual_info_score"]
+condition = "With average_method='arithmetic' (the default), roundoff can leave MI slightly positive when exactly one labelling is constant. Demonstrated trigger: n=300, x all 0, y with one 1 and 299 0s (1 at index 0, 150 or 299), returning 7.924150438072105e-14 instead of 0."
+consequence = "An analyst sees a spurious tiny nonzero association between a constant labelling and another labelling instead of exactly 0, with no error or warning."
+workaround = "Return 0.0 without calling the metric whenever exactly one of the two label vectors has a single distinct value."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/13836"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/22635"]
+reported = 2019-05-09
+fixed = 2022-03-02
