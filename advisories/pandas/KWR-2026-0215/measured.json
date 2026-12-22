@@ -2,150 +2,150 @@
  "first_affected": "2.2.0",
  "last_affected": "2.2.0",
  "first_fixed": "2.2.1",
- "oldest_measured": "2.0.0",
+ "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51181825246",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51188857249",
  "releases": {
   "0.25.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "2.0.0": {
@@ -284,14 +284,11 @@
    "expected": "[946684803012345678, 949276803012345678]"
   },
   {
-   "name": "add, milliseconds combined with days",
+   "name": "add, microseconds instead of milliseconds",
    "trigger": false,
    "outcome": "right",
-   "observed": "[946771200016345678, 949363200016345678]",
-   "expected": "[946771200016345678, 949363200016345678]",
-   "warnings": [
-    "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
-   ]
+   "observed": "[946684800016345678, 949276800016345678]",
+   "expected": "[946684800016345678, 949276800016345678]"
   },
   {
    "name": "radd, seconds instead of milliseconds",

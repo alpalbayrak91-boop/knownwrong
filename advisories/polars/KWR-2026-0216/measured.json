@@ -1,12 +1,12 @@
 {
- "first_affected": "0.20.8",
- "last_affected": "1.5.0",
+ "first_affected": "0.20.10",
+ "last_affected": "1.6.0",
  "first_fixed": "1.7.1",
- "oldest_measured": "0.20.8",
+ "oldest_measured": "0.20.10",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51181825246",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51188857249",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1009,8 +1009,8 @@
    "python": "3.11"
   },
   "0.20.8": {
-   "verdict": "affected",
-   "python": "3.11.18"
+   "verdict": "broken",
+   "python": "3.11"
   },
   "0.20.9": {
    "verdict": "broken",
@@ -1029,20 +1029,20 @@
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "broken",
-   "python": "3.11"
-  },
-  "0.20.16": {
    "verdict": "affected",
    "python": "3.11.18"
+  },
+  "0.20.16": {
+   "verdict": "broken",
+   "python": "3.11"
   },
   "0.20.17": {
    "verdict": "broken",
    "python": "3.11"
   },
   "0.20.18": {
-   "verdict": "affected",
-   "python": "3.11.18"
+   "verdict": "broken",
+   "python": "3.11"
   },
   "0.20.19": {
    "verdict": "broken",
@@ -1053,8 +1053,8 @@
    "python": "3.11"
   },
   "0.20.22": {
-   "verdict": "affected",
-   "python": "3.11.18"
+   "verdict": "broken",
+   "python": "3.11"
   },
   "0.20.23": {
    "verdict": "broken",
@@ -1065,8 +1065,8 @@
    "python": "3.11"
   },
   "0.20.26": {
-   "verdict": "broken",
-   "python": "3.11"
+   "verdict": "affected",
+   "python": "3.11.18"
   },
   "0.20.30": {
    "verdict": "broken",
@@ -1077,8 +1077,8 @@
    "python": "3.12"
   },
   "1.0.0": {
-   "verdict": "affected",
-   "python": "3.12.16"
+   "verdict": "broken",
+   "python": "3.12"
   },
   "1.1.0": {
    "verdict": "affected",
@@ -1101,8 +1101,8 @@
    "python": "3.12.16"
   },
   "1.6.0": {
-   "verdict": "broken",
-   "python": "3.12"
+   "verdict": "affected",
+   "python": "3.12.16"
   },
   "1.7.1": {
    "verdict": "fixed",
@@ -1309,7 +1309,7 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.5.0",
+ "example_release": "1.6.0",
  "example": [
   {
    "name": "first group leaks the next group's value",
@@ -1329,7 +1329,7 @@
    "name": "single group with positive offset in range",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['\\x00']",
+   "observed": "['\\x00\\x00\\x00\\x00']",
    "expected": "['A']"
   },
   {
