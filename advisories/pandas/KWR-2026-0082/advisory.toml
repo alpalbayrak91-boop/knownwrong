@@ -1,0 +1,13 @@
+id = "KWR-2026-0082"
+package = "pandas"
+title = "groupby().agg('min'/'max') on nullable Int64 rounds values not exactly representable in float64"
+symbols = ["pandas.core.groupby.generic.DataFrameGroupBy.agg"]
+condition = "A nullable Int64 column is reduced with min/max through float64; the result is wrong when the group's true minimum or maximum is not exactly representable in float64, e.g. 2**53 + 1."
+consequence = "The grouped minimum or maximum comes back as a nearby but different integer, still typed Int64, so it looks plausible and is easy to miss."
+workaround = "If the column has no missing values, cast it to non-nullable 'int64' before grouping; if pd.NA is present, handle missing values before casting."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/41743"
+fixes = ["https://github.com/pandas-dev/pandas/pull/42567"]
+reported = 2021-05-31
+fixed = 2021-09-05

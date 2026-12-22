@@ -1,0 +1,14 @@
+id = "KWR-2026-0078"
+package = "numpy"
+title = "numpy.matmul with order='F' returns uninitialized values for multi-batch 3-D matrix products"
+symbols = ["numpy.matmul"]
+condition = "Both operands are float64 3-D arrays representing at least two batch matrices and order='F' is passed, making the per-batch output slices non-contiguous. On the affected BLAS path DGEMM receives an invalid leading dimension and the result buffer is not filled with the products."
+consequence = "The returned array contains uninitialized-looking values such as 1e-310 rather than the products; a DGEMM message may appear only on stderr, so analyses that do not inspect it silently use garbage."
+workaround = "Compute with numpy.matmul(a, b) without order='F' and then call numpy.asfortranarray on the result if Fortran layout is required."
+keywords = { order = "F" }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/numpy/numpy/issues/29164"
+fixes = ["https://github.com/numpy/numpy/pull/29179"]
+reported = 2025-06-10
+fixed = 2025-06-12

@@ -1,0 +1,13 @@
+id = "KWR-2026-0101"
+package = "statsmodels"
+title = "score_test_proportions_2indep returns wrong null proportions and p-values for nonzero risk differences"
+symbols = ["statsmodels.stats.proportion.score_test_proportions_2indep"]
+condition = "With compare='diff', value != 0, count2 < nobs2, and an interior restricted MLE, the constrained-MLE cubic wrongly uses count2 instead of nobs2 in its linear coefficient. The value == 0 pooled shortcut and count2 == nobs2 are unaffected."
+consequence = "The null proportions, score statistic, p-value, and inverted score interval look plausible but are incorrect, often by only a few thousandths, although small-sample decisions at alpha=0.05 can flip."
+workaround = "On affected releases, solve x1/(p0+d) - (n1-x1)/(1-p0-d) + x0/p0 - (n0-x0)/(1-p0) = 0 by bisection and recompute the statistic, or patch tmp1 to use nobs0 instead of the first count0."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/10269"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/10270"]
+reported = 2026-09-19
+fixed = 2026-09-29

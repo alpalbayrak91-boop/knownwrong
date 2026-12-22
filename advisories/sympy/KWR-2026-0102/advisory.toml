@@ -1,0 +1,13 @@
+id = "KWR-2026-0102"
+package = "sympy"
+title = "ask(Q.integer(Abs(x)), ~Q.integer(x)) returns False instead of None"
+symbols = ["sympy.ask"]
+condition = "For an otherwise unconstrained symbol x, ask(Q.integer(Abs(x)), ~Q.integer(x)) returns False on affected releases. This is unsound because ~Q.integer(x) does not assume x is real: x = 3 + 4*I is not an integer but Abs(x) = 5 is an integer, so the query is undecided and should return None."
+consequence = "A user can receive a definitive False even though valid non-real complex values, such as x = 3 + 4*I, satisfy the assumption and have an integer absolute value."
+workaround = "On affected releases, do not treat False from this query as definitive; treat that result as unknown (None), or avoid this Abs/non-integer query."
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/7286"
+fixes = ["https://github.com/sympy/sympy/pull/27685"]
+reported = 2014-03-17
+fixed = 2025-03-08

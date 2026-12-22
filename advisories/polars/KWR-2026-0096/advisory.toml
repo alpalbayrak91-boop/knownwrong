@@ -1,0 +1,13 @@
+id = "KWR-2026-0096"
+package = "polars"
+title = "pl.lit(1).cum_sum().over(group) returns arbitrary integers instead of the broadcast literal"
+symbols = ["polars.lit", "polars.Expr.cum_sum", "polars.Expr.over"]
+condition = "cum_sum() is applied directly to an integer scalar pl.lit(...) expression and then evaluated with over(...) in with_columns. Materializing the value as a column first, or omitting over(), avoids the affected literal-window path."
+consequence = "The output contains arbitrary integers (uninitialized memory) that can differ between machines and may resemble plausible running counts, making the corruption easy to overlook."
+workaround = "Omit over() to obtain the broadcast scalar result, or materialize the literal as a column first and use pl.col('v').cum_sum().over('group') if per-group running sums are intended."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/26800"
+fixes = ["https://github.com/pola-rs/polars/pull/26827"]
+reported = 2026-03-04
+fixed = 2026-03-09

@@ -1,0 +1,13 @@
+id = "KWR-2026-0081"
+package = "pandas"
+title = "Rolling.count() with min_periods=None permanently lowers min_periods, corrupting later rolling results"
+symbols = ["pandas.core.window.rolling.Rolling.sum"]
+condition = "A Rolling object is created with min_periods=None and .count() is called on it before another aggregation such as .sum(); the count call mutates the object's min_periods to 0, so subsequent aggregations no longer require a full window."
+consequence = "The second aggregation silently returns values for partial windows (e.g. 0.0 and 1.0 instead of NaN) while the first call on the same object returned NaN, so results depend on call history and are easy to miss."
+workaround = "Pass an explicit min_periods equal to the window size (or call .count() on a separate Rolling object) instead of relying on min_periods=None."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/39554"
+fixes = ["https://github.com/pandas-dev/pandas/pull/39604"]
+reported = 2021-02-02
+fixed = 2021-02-05

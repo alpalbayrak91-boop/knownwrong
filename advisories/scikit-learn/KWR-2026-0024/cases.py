@@ -1,9 +1,9 @@
-"""MDS(init='classical_mds', n_init=1) ignores n_components and returns 2 columns."""
+"""MDS(init='classical_mds', n_init=1) ignores n_components > 2 and returns 2 columns."""
 import math
 
 
 def _points(n, dim):
-    # Deterministic, well-spread points: a simple lattice-like pattern.
+    # Deterministic, well-spread points with nonzero pairwise distances.
     return [[math.sin(1.7 * i + 0.9 * j) + 0.3 * j for j in range(dim)] for i in range(n)]
 
 
@@ -29,13 +29,19 @@ def observed(p):
     from sklearn.manifold import MDS
 
     X = np.array(_points(p["n"], p["dim"]))
-    model = MDS(init=p["init"], n_components=p["n_components"],
-                n_init=p["n_init"], random_state=0)
+    model = MDS(n_components=p["n_components"], n_init=p["n_init"], random_state=0)
+
+    # Older, unaffected releases have no MDS init parameter. Detect that public
+    # parameter rather than passing an unknown keyword; those releases retain
+    # their random default and simply satisfy the usual output-shape contract.
+    if "init" in model.get_params():
+        model.set_params(init=p["init"])
+
     return int(model.fit_transform(X).shape[1])
 
 
 def expected(p):
-    # MDS(n_components=k).fit_transform(X) returns an embedding of shape
-    # (n_samples, k): the documented contract of the n_components parameter is
-    # "Number of dimensions in which to immerse the dissimilarities."
+    # n_components is documented as the "Number of dimensions in which to
+    # immerse the dissimilarities", so fit_transform returns an array of shape
+    # (n_samples, n_components), independently of the initialization method.
     return p["n_components"]

@@ -1,4 +1,4 @@
-"""pandas 1.5.x: inner MultiIndex.join truncates repeated StringDtype matches."""
+"""pandas 1.5.x: inner DataFrame.join truncates repeated StringDtype matches."""
 
 
 def cases():
@@ -26,6 +26,7 @@ def cases():
 
 def observed(p):
     import pandas as pd
+
     dtype = pd.StringDtype() if p["dtype"] == "string" else object
     x = pd.DataFrame({"a": [r[0] for r in p["left"]],
                       "b": [r[1] for r in p["left"]]},
@@ -33,16 +34,17 @@ def observed(p):
     y = pd.DataFrame({"a": [r[0] for r in p["right"]],
                       "c": [r[1] for r in p["right"]]},
                      dtype=dtype).set_index(["a", "c"])
-    joined = x.index.join(y.index, how="inner")
-    # len() is deliberate: iterating the malformed old result can raise while
-    # materialising its tuples, masking that join already returned too few rows.
+
+    # Use the DataFrame API from the report. Counting rows also avoids
+    # materialising tuples from the malformed index returned by affected releases.
+    joined = x.join(y, how="inner")
     return len(joined)
 
 
 def expected(p):
-    # The documented rule for how="inner" is "use intersection of keys". With
-    # only level "a" shared, every equal-a left/right pair contributes one row;
-    # duplicate matches must not be collapsed.
+    # An inner join is a SQL-style join on the intersection of keys. Only level
+    # "a" overlaps here, so every left row pairs with every right row having the
+    # same a; repeated matches must not be collapsed.
     return sum(
         la == ra
         for la, lb in p["left"]

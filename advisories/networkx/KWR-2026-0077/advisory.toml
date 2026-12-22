@@ -1,0 +1,14 @@
+id = "KWR-2026-0077"
+package = "networkx"
+title = "degree_assortativity_coefficient returns NaN after dropping edges for affected directed graphs"
+symbols = ["networkx.degree_assortativity_coefficient"]
+condition = "For an unweighted directed graph with the default x='out' and y='in', affected releases build the degree mapping only from total degrees. If an edge's source out-degree or target in-degree is absent from that set, the edge is omitted from the mixing matrix, producing NaN or a coefficient for the wrong edge set."
+consequence = "An analyst sees NaN or a coefficient based on dropped edges instead of the directed degree correlation, and NaN can propagate quietly through downstream results."
+workaround = "On an affected release, call networkx.degree_pearson_correlation_coefficient(G) with the same options to obtain the intended coefficient."
+kind = "wrong statistic"
+typical = "some"
+issue = "https://github.com/networkx/networkx/issues/4998"
+fixes = ["https://github.com/networkx/networkx/pull/4999"]
+reported = 2021-07-31
+fixed = 2021-08-04
+extra_packages = ["numpy"]

@@ -1,0 +1,14 @@
+id = "KWR-2026-0103"
+package = "xarray"
+title = "xarray.merge(compat='minimal') reports dropped conflicting scalar coordinates as present in result.coords"
+symbols = ["xarray.merge"]
+condition = "Two Datasets with identical dimension coordinates contain the same non-dimension scalar coordinate with unequal values and are merged using xarray.merge(..., compat='minimal', join='outer'). The conflicting variable is dropped, but on affected releases `name in result.coords` incorrectly returns True."
+consequence = "An analyst gets True from a coordinate-membership test for a variable that was discarded, while coordinate iteration omits it, making the stale label hard to detect."
+workaround = "When the conflicting scalar coordinate is meant to be discarded, drop it from both inputs before merging; use compat='override' only if keeping the first input's value is intended."
+keywords = { compat = "minimal" }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pydata/xarray/issues/7588"
+fixes = ["https://github.com/pydata/xarray/pull/8104"]
+reported = 2023-03-06
+fixed = 2023-08-30

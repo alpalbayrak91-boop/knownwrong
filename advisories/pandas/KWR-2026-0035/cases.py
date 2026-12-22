@@ -29,7 +29,11 @@ def expected(p):
 
 def observed(p):
     import pandas as pd
-    dates = pd.date_range("2023-01-01", "2023-01-10", unit=p["unit"])
+    dates = pd.date_range("2023-01-01", "2023-01-10")
+    if p["unit"] != "ns":
+        # as_unit is the public way to build a non-nanosecond index on releases
+        # that predate the date_range(unit=...) keyword.
+        dates = dates.as_unit(p["unit"])
     series = pd.Series(0, index=dates)
     series.iloc[0] = 1
     result = series.rolling(pd.Timedelta(p["window"])).max()

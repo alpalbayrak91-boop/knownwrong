@@ -1,0 +1,13 @@
+id = "KWR-2026-0079"
+package = "pandas"
+title = "DatetimeIndex.get_indexer returns -1 for a present date after a Timestamp in a mixed target list"
+symbols = ["pandas.DatetimeIndex.get_indexer"]
+condition = "On a frequency-carrying DatetimeIndex such as one returned by bdate_range, pass a list with a pandas.Timestamp followed by a datetime.date; the date entry is returned as -1 even when that date's midnight is present in the index."
+consequence = "A lookup silently reports present dates as missing, so reindexing or joins can drop those rows while the Timestamp entries still look correct."
+workaround = "Convert every target to pd.Timestamp before calling get_indexer, or look up homogeneous sublists separately and concatenate the results."
+kind = "wrong join or match"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/33741"
+fixes = ["https://github.com/pandas-dev/pandas/pull/33749"]
+reported = 2020-04-23
+fixed = 2020-06-01

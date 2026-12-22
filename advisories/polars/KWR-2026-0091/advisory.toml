@@ -1,0 +1,13 @@
+id = "KWR-2026-0091"
+package = "polars"
+title = "DataFrame.vstack on an empty DataFrame returns height 0 instead of the appended frame's height"
+symbols = ["polars.DataFrame.vstack"]
+condition = "The receiver DataFrame has zero columns and zero rows (e.g. polars.DataFrame()) and vstack is called with a non-empty DataFrame; the result keeps height 0 while taking the other frame's columns."
+consequence = "The stacked frame reports shape (0, n) and its columns have mismatched lengths, so any downstream height, row count or formatting operation silently sees an empty table or fails."
+workaround = "When the receiver has no columns, use the non-empty frame directly, or initialize an accumulator from the first non-empty frame and then vstack subsequent compatible frames; do not start the stacking operation with the empty receiver."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19641"
+fixes = ["https://github.com/pola-rs/polars/pull/19642"]
+reported = 2024-11-05
+fixed = 2024-11-05

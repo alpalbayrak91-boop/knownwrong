@@ -1,0 +1,13 @@
+id = "KWR-2026-0089"
+package = "polars"
+title = "write_parquet writes stale inner values into list-of-struct entries that follow a null list"
+symbols = ["polars.DataFrame.write_parquet"]
+condition = "The native Parquet writer receives a list-of-struct column containing a null list entry whose child values are still valid, as produced by pl.when(...).then(None).otherwise(pl.concat_list(...)), and a non-null list entry occurs later in the column. After reading the file back, those later entries can contain child values from earlier rows."
+consequence = "The null entry remains null, but subsequent rows can contain translation '' or an earlier row's text while retaining the expected list/struct shape, making the corruption easy to overlook."
+workaround = "On an affected release, call write_parquet with use_pyarrow=True (requires pyarrow) instead of using the native writer."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/17805"
+fixes = ["https://github.com/pola-rs/polars/pull/17845"]
+reported = 2024-07-23
+fixed = 2024-07-25

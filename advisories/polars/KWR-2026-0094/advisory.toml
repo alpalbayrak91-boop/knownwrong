@@ -1,0 +1,13 @@
+id = "KWR-2026-0094"
+package = "polars"
+title = "join_where drops arithmetic on the right-hand column of an equality, matching the wrong rows"
+symbols = ["polars.LazyFrame.join_where", "polars.DataFrame.join_where"]
+condition = "The join condition is an equality whose right-hand side applies a non-identity transformation to a right column (e.g. pl.col('a_right') + 1), on data where replacing it with the bare column changes the matching pairs."
+consequence = "The join silently matches rows where the untransformed right column equals the left column, returning a plausible but wrong set of rows with no error."
+workaround = "Compute the transformed right column with with_columns before the join and compare against that plain column."
+kind = "wrong join or match"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/21066"
+fixes = ["https://github.com/pola-rs/polars/pull/21067"]
+reported = 2025-02-04
+fixed = 2025-02-04

@@ -1,0 +1,13 @@
+id = "KWR-2026-0085"
+package = "pandas"
+title = "DataFrame.loc with an all-False column mask fills a one-column extension-dtype column with NA"
+symbols = []
+condition = "df.loc[:, mask] = value is used on a DataFrame with exactly one extension-dtype column (for example Float64 or Int64), mask is a one-element all-False boolean array, and value is the scalar pd.NA or np.nan."
+consequence = "Every value in the column becomes missing even though no column was selected, silently destroying data; the equivalent NumPy-dtype or multi-column assignment is unchanged, making the corruption easy to overlook."
+workaround = "Only perform the assignment when mask.any() is true, explicitly skipping it for an all-False mask."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/66255"
+fixes = ["https://github.com/pandas-dev/pandas/pull/68820"]
+reported = 2026-07-09
+fixed = 2026-09-17

@@ -32,8 +32,9 @@ def observed(p):
     import numpy as np
     from sklearn.cluster import AffinityPropagation
     k = np.array(p["k"], dtype=p["dtype"])
-    afp = AffinityPropagation(preference=p["pref"], affinity="precomputed",
-                              random_state=0).fit(k)
+    # random_state is not accepted by AffinityPropagation on older releases (0.22),
+    # so it is not passed; the default seed is fixed and the result is deterministic.
+    afp = AffinityPropagation(preference=p["pref"], affinity="precomputed").fit(k)
     return [int(x) for x in afp.labels_]
 
 

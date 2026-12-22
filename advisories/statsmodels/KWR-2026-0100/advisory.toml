@@ -1,0 +1,13 @@
+id = "KWR-2026-0100"
+package = "statsmodels"
+title = "MixedLM.get_fe_params zeroes group-constant fixed effects when a scalar random-intercept variance is below 1e-10"
+symbols = ["statsmodels.regression.mixed_linear_model.MixedLM.get_fe_params"]
+condition = "Random-intercept MixedLM with no variance components, get_fe_params called with cov_re=np.array([[v]]) and vcomp=np.array([]), where 0 <= v < 1e-10. The sole eigenvalue is below tol, so cov_re_inv becomes zeros and group-constant fixed effects are returned as exactly 0.0; at v=1e-10 the branch is not taken."
+consequence = "Converged can be True and the summary can look plausible while the intercept and between-group coefficients are zero, so a contrast of group main effect plus interaction silently loses its main-effect term."
+workaround = "For direct calls on the affected release, replace a nonnegative variance below 1e-10 with exactly 1e-10 before calling get_fe_params; if the intended variance is zero, OLS gives the correct fixed effects."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/10239"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/10242"]
+reported = 2026-09-08
+fixed = 2026-09-29

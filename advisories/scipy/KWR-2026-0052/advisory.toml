@@ -1,10 +1,10 @@
 id = "KWR-2026-0052"
 package = "scipy"
-title = "scipy.stats.t with df=inf returns 0.5 for off-centre sf/cdf and nan for pdf instead of the normal limit"
-symbols = ["scipy.stats.t.sf", "scipy.stats.t.cdf", "scipy.stats.t.pdf"]
-condition = "With df=float('inf'), finite loc, positive finite scale and finite x, t should reduce to N(loc, scale**2). cdf and sf return 0.5 whenever x != loc; pdf returns nan."
-consequence = "For finite x != loc, cdf and sf silently return 0.5 regardless of the true normal probability, distorting tail calculations; pdf returns nan instead of a density."
-workaround = "Use scipy.stats.norm(loc=loc, scale=scale) instead of scipy.stats.t when df is infinite."
+title = "scipy.stats.t.pdf with df=inf returns nan instead of the normal density"
+symbols = ["scipy.stats.t.pdf"]
+condition = "With df=float('inf'), finite loc, positive finite scale and finite x, t.pdf should reduce to the N(loc, scale**2) density but returns nan."
+consequence = "Under the stated conditions, evaluating the t density with infinite degrees of freedom returns nan instead of the normal density, which can propagate through likelihoods and plots without raising an exception; on scipy 1.7.3 this is accompanied by a generic RuntimeWarning about an invalid value encountered in subtract."
+workaround = "Use scipy.stats.norm(loc=loc, scale=scale).pdf(x) instead of scipy.stats.t.pdf when df is infinite."
 kind = "wrong probability"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/14777"

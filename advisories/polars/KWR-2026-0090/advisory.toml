@@ -1,0 +1,13 @@
+id = "KWR-2026-0090"
+package = "polars"
+title = "`cum_sum().over(order_by=...)` assigns results to the wrong rows when the grouping column is marked sorted"
+symbols = ["polars.Expr.cum_sum"]
+condition = "`cum_sum().over(...)` uses the default ascending `order_by`; the grouping column is marked sorted; `order_by` names another column; and at least one multi-row group's input row order differs from its ascending `order_by` order."
+consequence = "Cumulative sums are silently assigned to the wrong rows whenever the two orders differ: the output lists the sums computed in ascending `order_by` order instead of placing each sum on its source row."
+workaround = "Clear the sorted flag on the grouping column before calling `over(order_by=...)`, or sort the frame by the grouping column and then the `order_by` column so each group's rows already follow the required order."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/18943"
+fixes = ["https://github.com/pola-rs/polars/pull/18947"]
+reported = 2024-09-26
+fixed = 2024-09-27

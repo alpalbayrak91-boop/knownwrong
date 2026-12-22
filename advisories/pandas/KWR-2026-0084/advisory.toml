@@ -1,0 +1,13 @@
+id = "KWR-2026-0084"
+package = "pandas"
+title = "DataFrame.convert_dtypes drops values from columns of a sliced mixed-dtype frame"
+symbols = ["pandas.DataFrame.convert_dtypes"]
+condition = "The frame has a consolidated object block spanning more than one column (mixed dtypes, e.g. ints and strings), is sliced to a subset of at least two rows, and convert_dtypes() converts a column to an ExtensionArray-backed dtype; that column then keeps only its first value."
+consequence = "The converted frame reports the right shape but one column has fewer rows than the others, so values silently vanish and later concat/assignment fails."
+workaround = "Convert each column separately with df[col].convert_dtypes() and reassemble, or call convert_dtypes() on a frame whose object columns are not consolidated."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/64702"
+fixes = ["https://github.com/pandas-dev/pandas/pull/64712"]
+reported = 2026-03-19
+fixed = 2026-03-21

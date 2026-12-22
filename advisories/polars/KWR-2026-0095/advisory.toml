@@ -1,0 +1,13 @@
+id = "KWR-2026-0095"
+package = "polars"
+title = "polars.Series with dtype=polars.Int128 and strict=False can return the Int128 minimum instead of null for some integers below..."
+symbols = []
+condition = "Constructing polars.Series(values, dtype=polars.Int128, strict=False) on the affected release with certain Python integers immediately below the Int128 minimum, such as -2**127 - 1, -2**127 - 2, or -2**127 - 2**63, including in a mixed list with in-range values."
+consequence = "For the affected inputs, an unrepresentable integer is silently replaced by the valid-looking Int128 minimum -170141183460469231731687303715884105728 instead of null, with no error or warning."
+workaround = "On the affected release, replace every out-of-range Python integer with None before construction, preserving row positions, using the exact bounds -2**127 <= v <= 2**127 - 1; then construct the Series with dtype=polars.Int128 and strict=False."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/26659"
+fixes = ["https://github.com/pola-rs/polars/pull/26674"]
+reported = 2026-02-22
+fixed = 2026-02-23

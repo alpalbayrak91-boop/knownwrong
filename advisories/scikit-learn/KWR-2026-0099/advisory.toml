@@ -1,0 +1,13 @@
+id = "KWR-2026-0099"
+package = "scikit-learn"
+title = "KernelPCA returns too many linear-kernel components for rank-deficient float32 input"
+symbols = ["sklearn.decomposition.KernelPCA.fit_transform"]
+condition = "With kernel='linear', n_components=None, and float32 input, when the centered design matrix has rank r < n_samples and some nominally zero eigenvalues are positive rounding artifacts between the float64 and float32 noise cutoffs, the old float64-based filter retains them and returns more than r components."
+consequence = "fit_transform returns easy-to-overlook extra columns of rounding noise (16 instead of 3 in the evidence), which can be mistaken for meaningful components."
+workaround = "Cast the input to float64 before fitting, or set n_components to the known rank of the centered design matrix."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/18146"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/18149"]
+reported = 2020-08-12
+fixed = 2020-08-13
