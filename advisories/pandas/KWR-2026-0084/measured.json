@@ -1,0 +1,301 @@
+{
+ "first_affected": "3.0.0",
+ "last_affected": "3.0.1",
+ "first_fixed": "3.0.2",
+ "oldest_measured": "1.0.2",
+ "newest_measured": "3.1.2",
+ "oldest_is_affected": false,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
+ "releases": {
+  "0.25.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.25.3": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "1.0.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.0.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.0.2": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.0.3": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.0.4": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.0.5": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.1.0": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.1.1": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.1.2": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.1.3": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.1.4": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.1.5": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.2.0": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.2.1": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.2.2": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.2.3": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.2.4": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.2.5": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.3.0": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.3.1": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.3.2": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "1.3.3": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.3.4": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.3.5": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.4.0": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.4.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.4.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.4.3": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.4.4": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.5.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.5.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.5.2": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.5.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2.0.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2.0.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2.0.2": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2.0.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2.1.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2.1.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.1.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.1.3": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.1.4": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.3": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "3.0.1": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "3.0.2": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.3": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.5": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.6": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.1.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.1.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.1.2": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "3.0.1",
+ "example": [
+  {
+   "name": "issue repro: 2 rows, int+str columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'col2': ['a']}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['a', 'b']}"
+  },
+  {
+   "name": "3 rows kept, int+str columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'shape': [3, 2], 'lengths': [3, 1], 'col2': ['a']}",
+   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}"
+  },
+  {
+   "name": "2 rows kept, str+int columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'shape': [2, 2], 'lengths': [1, 2], 'col2': ['1', '2']}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['1', '2']}"
+  },
+  {
+   "name": "no slice: full frame",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', '3']}",
+   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', '3']}"
+  },
+  {
+   "name": "slice of a single-dtype frame",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['2', '4']}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['2', '4']}"
+  },
+  {
+   "name": "slice of a frame with one object column",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['a', 'b']}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['a', 'b']}"
+  }
+ ]
+}

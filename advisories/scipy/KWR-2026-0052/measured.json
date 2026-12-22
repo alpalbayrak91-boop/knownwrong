@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51137268433",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -77,11 +77,11 @@
    "python": "3.10.22"
   },
   "1.8.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.8.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.9.0": {
@@ -193,36 +193,8 @@
    "python": "3.14.11"
   }
  },
- "example_release": "1.7.3",
+ "example_release": "1.8.1",
  "example": [
-  {
-   "name": "sf, df=inf, x below loc",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.5",
-   "expected": "0.8413447460685429"
-  },
-  {
-   "name": "cdf, df=inf, x above loc",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.5",
-   "expected": "0.8413447460685429"
-  },
-  {
-   "name": "sf, df=inf, x above loc",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.5",
-   "expected": "3.167124183311998e-05"
-  },
-  {
-   "name": "cdf, df=inf, x below loc",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.5",
-   "expected": "0.15865525393145707"
-  },
   {
    "name": "pdf, df=inf, x off loc",
    "trigger": true,
@@ -234,32 +206,55 @@
    ]
   },
   {
-   "name": "cdf, df=inf, x at loc is accidentally 0.5",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.5",
-   "expected": "0.5"
+   "name": "pdf, df=inf, x at loc",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "0.3989422804014327",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in subtract"
+   ]
   },
   {
-   "name": "sf, df=99999, x below loc",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.8413435362058463",
-   "expected": "0.8413447460685429"
+   "name": "pdf, df=inf, x below loc, scale 2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "0.17603266338214976",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in subtract"
+   ]
   },
   {
-   "name": "cdf, df=1000, x above loc",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.8412237909576636",
-   "expected": "0.8413447460685429"
+   "name": "pdf, df=inf, x far above loc",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "6.075882849823286e-09",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in subtract"
+   ]
   },
   {
    "name": "pdf, df=1000, x at loc",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.39884255731370694",
+   "observed": "0.3988425573137069",
    "expected": "0.3989422804014327"
+  },
+  {
+   "name": "pdf, df=99999, x off loc",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.2419695146709175",
+   "expected": "0.24197072451914337"
+  },
+  {
+   "name": "pdf, df=1000, x below loc, scale 2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.1759694153078829",
+   "expected": "0.17603266338214976"
   }
  ]
 }

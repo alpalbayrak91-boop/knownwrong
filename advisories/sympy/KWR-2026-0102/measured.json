@@ -1,0 +1,141 @@
+{
+ "first_affected": "1.4",
+ "last_affected": "1.13.3",
+ "first_fixed": "1.14.0",
+ "oldest_measured": "1.4",
+ "newest_measured": "1.14.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
+ "releases": {
+  "1.4": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.8": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.9": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.11": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.11.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.12": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.12.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.13.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.3": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  }
+ },
+ "example_release": "1.13.3",
+ "example": [
+  {
+   "name": "Abs of non-integer x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'False'",
+   "expected": "'None'"
+  },
+  {
+   "name": "Abs of non-integer negative x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'False'",
+   "expected": "'None'"
+  },
+  {
+   "name": "Abs of non-integer positive x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'False'",
+   "expected": "'None'"
+  },
+  {
+   "name": "Abs of integer x",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'True'",
+   "expected": "'True'"
+  },
+  {
+   "name": "Abs of positive x",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'None'",
+   "expected": "'None'"
+  },
+  {
+   "name": "Abs of real x",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'None'",
+   "expected": "'None'"
+  }
+ ]
+}

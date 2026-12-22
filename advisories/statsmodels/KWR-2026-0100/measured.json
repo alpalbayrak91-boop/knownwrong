@@ -1,0 +1,137 @@
+{
+ "first_affected": "0.12.1",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.12.1",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
+ "releases": {
+  "0.10.2": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "var_re = 0.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 0.0, 2.05]",
+   "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
+  },
+  {
+   "name": "var_re = 1e-12",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 0.0, 2.05]",
+   "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
+  },
+  {
+   "name": "var_re = 9.9e-11",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 0.0, 2.05]",
+   "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
+  },
+  {
+   "name": "var_re = 1e-10 (at tol)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[9.991666666666667, 4.950000000000001, 2.0499999999999994]",
+   "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
+  },
+  {
+   "name": "var_re = 1e-9",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[9.991666666666665, 4.95, 2.049999999999999]",
+   "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
+  },
+  {
+   "name": "var_re = 1.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[9.991666666666667, 4.950000000000004, 2.049999999999999]",
+   "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
+  }
+ ]
+}

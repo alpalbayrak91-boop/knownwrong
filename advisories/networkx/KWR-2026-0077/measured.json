@@ -1,0 +1,190 @@
+{
+ "first_affected": "2.6.2",
+ "last_affected": "2.6.3",
+ "first_fixed": "2.7",
+ "oldest_measured": "2.4",
+ "newest_measured": "3.7",
+ "oldest_is_affected": false,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
+ "releases": {
+  "1.9": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.9.1": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.11": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "2.4": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "2.5": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "2.5.1": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "2.6.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2.6.3": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2.7": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.7.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.3": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.4": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.5": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.6": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.7": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.8": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "3.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.2": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.2.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.4": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.4.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.4.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.5": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.6": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.6.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.7": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  }
+ },
+ "example_release": "2.6.3",
+ "example": [
+  {
+   "name": "issue #4998 example",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "0.14852213144650114",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in double_scalars"
+   ]
+  },
+  {
+   "name": "six-edge directed graph with positive correlation",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "0.15811388300841897",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in double_scalars"
+   ]
+  },
+  {
+   "name": "six-edge directed graph with negative correlation",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "-0.25",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in double_scalars"
+   ]
+  },
+  {
+   "name": "directed, every edge endpoint degree occurs as a total degree",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-0.4999999999999988",
+   "expected": "-0.5"
+  },
+  {
+   "name": "directed, larger complete degree mapping",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-0.40824829046386923",
+   "expected": "-0.4082482904638631"
+  },
+  {
+   "name": "undirected path is outside the directed-graph condition",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-0.4999999999999988",
+   "expected": "-0.5"
+  }
+ ]
+}

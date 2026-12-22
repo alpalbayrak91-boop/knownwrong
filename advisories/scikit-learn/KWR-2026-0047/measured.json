@@ -1,27 +1,27 @@
 {
- "first_affected": "0.23.0",
- "last_affected": "0.23.1",
- "first_fixed": "0.23.2",
- "oldest_measured": "0.23.0",
+ "first_affected": "0.22",
+ "last_affected": "1.10.0",
+ "first_fixed": null,
+ "oldest_measured": "0.22",
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51137268433",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
  "releases": {
   "0.22": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.22.1": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.22.2": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.22.2.post1": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.23.0": {
@@ -49,7 +49,7 @@
    "python": "3.9.25"
   },
   "1.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.0.1": {
@@ -57,11 +57,11 @@
    "python": "3.9.25"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.1.1": {
@@ -69,11 +69,11 @@
    "python": "3.10.22"
   },
   "1.1.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.1.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.2.0": {
@@ -81,23 +81,23 @@
    "python": "3.11.18"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.2.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.3.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.3.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.4.0": {
@@ -105,11 +105,11 @@
    "python": "3.12.16"
   },
   "1.4.1.post1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.0": {
@@ -129,7 +129,7 @@
    "python": "3.13.18"
   },
   "1.6.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.7.0": {
@@ -137,27 +137,27 @@
    "python": "3.13.18"
   },
   "1.7.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.7.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "1.8.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.9.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "1.9.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "1.10.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   }
  },
@@ -168,35 +168,50 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 0, 0, 1]",
-   "expected": "[0, 1, 1, 2]"
+   "expected": "[0, 1, 1, 2]",
+   "warnings": [
+    "FutureWarning: 'random_state' has been introduced in 0.23. It will be set to None starting from 0.25 which means that results will differ at every function call. Set 'random_s"
+   ]
   },
   {
    "name": "float32 3x3 tied pair",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 0, 0]",
-   "expected": "[0, 0, 1]"
+   "expected": "[0, 0, 1]",
+   "warnings": [
+    "FutureWarning: 'random_state' has been introduced in 0.23. It will be set to None starting from 0.25 which means that results will differ at every function call. Set 'random_s"
+   ]
   },
   {
    "name": "float32 4x4 tied pair, pref 0.5",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 0, 0, 1]",
-   "expected": "[0, 1, 1, 2]"
+   "expected": "[0, 1, 1, 2]",
+   "warnings": [
+    "FutureWarning: 'random_state' has been introduced in 0.23. It will be set to None starting from 0.25 which means that results will differ at every function call. Set 'random_s"
+   ]
   },
   {
    "name": "float64 4x4 tied pair",
    "trigger": false,
    "outcome": "right",
    "observed": "[0, 1, 1, 2]",
-   "expected": "[0, 1, 1, 2]"
+   "expected": "[0, 1, 1, 2]",
+   "warnings": [
+    "FutureWarning: 'random_state' has been introduced in 0.23. It will be set to None starting from 0.25 which means that results will differ at every function call. Set 'random_s"
+   ]
   },
   {
    "name": "float64 3x3 tied pair",
    "trigger": false,
    "outcome": "right",
    "observed": "[0, 0, 1]",
-   "expected": "[0, 0, 1]"
+   "expected": "[0, 0, 1]",
+   "warnings": [
+    "FutureWarning: 'random_state' has been introduced in 0.23. It will be set to None starting from 0.25 which means that results will differ at every function call. Set 'random_s"
+   ]
   },
   {
    "name": "float32 identity, no degeneracy to resolve",
