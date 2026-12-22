@@ -1,0 +1,14 @@
+id = "KWR-2026-0180"
+package = "pandas"
+title = "ArrowDtype Series assignment writes wrong values when a list-like index key is repeated"
+symbols = []
+condition = "On a pyarrow-backed ArrowDtype Series, list-like integer assignment repeats a key before a later distinct key whose value differs from the repeated key's value, e.g. s[[0, 0, 1]] = [-1, -1, -2]. The affected implementation de-duplicates the keys without selecting the corresponding values."
+consequence = "A value can be assigned to the wrong row and the intended later value silently dropped, while the Series retains its expected length and dtype."
+workaround = "Convert to a NumPy-backed dtype, perform the assignment, and convert back, or assign each position separately."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/58530"
+fixes = ["https://github.com/pandas-dev/pandas/pull/58616"]
+reported = 2024-05-02
+fixed = 2024-05-07
+extra_packages = ["pyarrow"]

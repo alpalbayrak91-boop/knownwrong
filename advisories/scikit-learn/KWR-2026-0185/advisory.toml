@@ -1,0 +1,14 @@
+id = "KWR-2026-0185"
+package = "scikit-learn"
+title = "LinearRegression returns wrong coefficients on float32 data with many rows (cond too large)"
+symbols = ["sklearn.linear_model.LinearRegression.fit"]
+condition = "Dense, unweighted LinearRegression(fit_intercept=False, positive=False) with 2-D float32 X and 1-D float32 y, where cond = eps(float32) * max(X.shape) exceeds s_min/s_max and truncates a needed singular direction."
+consequence = "The coefficients are far from the least-squares solution and the residual is much larger, yet fit() returns normally with no warning, so the bad model looks legitimate."
+workaround = "On affected releases, cast X and y to float64 before fitting; the tol parameter was added by the fix, so passing it on 1.8.0 raises TypeError."
+keywords = { fit_intercept = false, positive = false }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/33032"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/33565"]
+reported = 2026-01-09
+fixed = 2026-04-15

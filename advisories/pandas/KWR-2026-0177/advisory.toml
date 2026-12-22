@@ -1,0 +1,14 @@
+id = "KWR-2026-0177"
+package = "pandas"
+title = "Centered time-based rolling sum/count truncates the first window when it extends past the last row"
+symbols = ["pandas.core.window.rolling.Rolling.sum", "pandas.core.window.rolling.Rolling.count"]
+condition = "On a monotonic DatetimeIndex with center=True and a time-based offset window, the first row's centered window ends after the last index timestamp: first_timestamp + window/2 > last_timestamp. The first aggregate is then computed from a truncated window instead of all rows in its intended window."
+consequence = "The first rolling sum/count is too small or NaN while later rows are correct, making it easy to mistake for a normal partial edge window."
+workaround = "Recompute the first row directly over every row whose timestamp lies in its intended centered window and overwrite that result."
+keywords = { center = true }
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/42753"
+fixes = ["https://github.com/pandas-dev/pandas/pull/42776"]
+reported = 2021-07-27
+fixed = 2021-08-07

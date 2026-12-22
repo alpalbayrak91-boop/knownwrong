@@ -1,0 +1,14 @@
+id = "KWR-2026-0186"
+package = "scikit-learn"
+title = "BayesianRidge and ARDRegression predict(return_std=True) return wrong std for uncentered training data"
+symbols = ["sklearn.linear_model.BayesianRidge.predict", "sklearn.linear_model.ARDRegression.predict"]
+condition = "With fit_intercept=True (the default), a nonzero training feature mean, and return_std=True, affected releases evaluate the posterior covariance quadratic form at raw X instead of X - X_offset_. The returned std is wrong whenever those two quadratic forms differ; in particular, its minimum is shifted toward the origin rather than the training feature mean."
+consequence = "The mean predictions remain correct and the std stays positive and smooth, but intervals are too narrow near the origin and too wide around distant training data, making the error easy to miss."
+workaround = "Use predict(X) for the mean and, on affected releases, obtain the std from predict(X - model.X_offset_, return_std=True) while discarding that call's mean."
+keywords = { return_std = true }
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/33757"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/33918"]
+reported = 2026-04-15
+fixed = 2026-05-04

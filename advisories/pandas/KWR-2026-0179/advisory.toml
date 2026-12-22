@@ -1,0 +1,13 @@
+id = "KWR-2026-0179"
+package = "pandas"
+title = "On Python 3.12, DataFrame.join can replace MultiIndex column labels containing an empty-string level value with slice objects"
+symbols = ["pandas.DataFrame.join"]
+condition = "On Python 3.12 with an affected pandas release, joining two frames with two-level MultiIndex columns where the right-hand frame has a column whose second-level value is '' (e.g. ('B', '')); the left frame need not have an empty-string value."
+consequence = "The join returns without error, but affected tuple column labels become slice(None, None, None), so selecting an original label can raise KeyError and break downstream code."
+workaround = "Replace the empty-string level value with a non-empty value in each offending input before joining, e.g. df.columns = df.columns.set_levels(['_'], level=1); for identically indexed frames, pd.concat([df1, df2], axis=1) also works."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/57500"
+fixes = ["https://github.com/pandas-dev/pandas/pull/58043"]
+reported = 2024-02-19
+fixed = 2024-04-16

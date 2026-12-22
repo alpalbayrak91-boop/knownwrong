@@ -5,7 +5,7 @@ import math
 def cases():
     # The well-separated pairs make the intended coloring unambiguous:
     # within-pair merges are below the default threshold and all other
-    # merges are above it.  Near misses only make zero distances positive.
+    # merges are above it. Near misses only make zero distances positive.
     return [
         ("two duplicate pairs", True,
          {"x": [[0.0, 0.0], [0.0, 0.0],
@@ -31,25 +31,41 @@ def cases():
 
 
 def observed(p):
-    import numpy as np
     from scipy.cluster.hierarchy import dendrogram, linkage
 
-    z = linkage(np.array(p["x"], dtype=float), "single")
+    z = linkage(p["x"], "single")
     d = dendrogram(z, no_plot=True)
-    # leaves_color_list is in plotted leaf order.  Put it back into original
-    # observation order so expected() can describe clusters by input index.
+    leaf_colors = d.get("leaves_color_list")
+
+    if leaf_colors is None:
+        # Older releases did not return leaves_color_list. Recover it from
+        # their public link data. Leaves are at x = 5, 15, ...; endpoints at
+        # cluster centers must not be mistaken for leaves.
+        leaf_colors = [None] * len(d["leaves"])
+        leaf_at_x = {5.0 + 10.0 * i: i
+                     for i in range(len(leaf_colors))}
+        for xs, ys, color in zip(d["icoord"], d["dcoord"],
+                                 d["color_list"]):
+            for x, y in zip(xs, ys):
+                i = leaf_at_x.get(float(x))
+                if i is not None and float(y) == 0.0:
+                    leaf_colors[i] = color
+
+    # Leaf colors are in plotted order. Put them into original observation
+    # order so expected() can describe clusters by input index.
     colors = [None] * len(p["x"])
-    for leaf, color in zip(d["leaves"], d["leaves_color_list"]):
+    for leaf, color in zip(d["leaves"], leaf_colors):
         colors[int(leaf)] = str(color)
     return colors
 
 
 def expected(p):
-    # The documentation specifies color_threshold = 0.7*max(Z[:, 2]) by
-    # default, with descendants of each first node below that cut sharing a
-    # color.  For single linkage, Kruskal's algorithm supplies the merge
-    # heights, and clusters at the cut are connected components of edges
-    # whose lengths are at most the cut.
+    # The documentation gives t = 0.7*max(Z[:, 2]) by default and says:
+    # "Colors all the descendent links below a cluster node k the same color
+    # if k is the first node below the cut threshold t." For single linkage,
+    # Kruskal's algorithm supplies the merge heights. On these well-separated
+    # inputs, the color groups are connected components of edges shorter
+    # than t.
     x = p["x"]
     n = len(x)
     edges = []
@@ -78,14 +94,13 @@ def expected(p):
     threshold = 0.7 * max(heights)
     parent = list(range(n))
     for distance, i, j in edges:
-        if distance <= threshold:
+        if distance < threshold:
             ri, rj = find(i), find(j)
             if ri != rj:
                 parent[ri] = rj
 
-    # In every case these components are pairs, and inter-pair merges are
-    # above the threshold.  Thus equal component labels, and only those,
-    # must have equal leaf colors.  Palette names themselves are arbitrary.
+    # Palette names are arbitrary: equal component labels, and only those,
+    # must have equal leaf colors.
     return [str(find(i)) for i in range(n)]
 
 

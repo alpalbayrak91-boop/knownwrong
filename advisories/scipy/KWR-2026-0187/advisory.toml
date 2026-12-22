@@ -1,0 +1,13 @@
+id = "KWR-2026-0187"
+package = "scipy"
+title = "scipy.special.hyperu returns huge wrong values for b=1 and very small positive a and x"
+symbols = ["scipy.special.hyperu"]
+condition = "On affected releases, b == 1 with very small positive a and x; the demonstrated failure region is 0.05 <= a <= 0.1 and 0.005 <= x <= 0.02, where the legacy code evaluates a formula outside its domain of validity."
+consequence = "A smooth U(a,1,x) curve can acquire enormous negative spikes, such as -1.1e9 instead of 1.459, without an exception, so plots and fits silently absorb the error."
+workaround = "For b == 1 in this region, evaluate U(a,1,x) using the DLMF 13.3.7 logarithmic series or mpmath.hyperu."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/15650"
+fixes = ["https://github.com/scipy/scipy/pull/21495"]
+reported = 2022-02-24
+fixed = 2024-09-04

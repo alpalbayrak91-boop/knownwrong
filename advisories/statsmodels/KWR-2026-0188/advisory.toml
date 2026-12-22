@@ -1,0 +1,13 @@
+id = "KWR-2026-0188"
+package = "statsmodels"
+title = "ExponentialSmoothing.fit with use_boxcox returns level, slope and season on the wrong scale"
+symbols = ["statsmodels.tsa.holtwinters.ExponentialSmoothing.fit"]
+condition = "Fit ExponentialSmoothing to a positive series with use_boxcox=True or a fixed numeric Box-Cox lambda and inspect fit.level, fit.slope, or fit.season. Affected releases inverse-transform these states to the original data scale even though the smoothing recursions and fitted parameters operate in Box-Cox space."
+consequence = "Component values can be on incompatible scales and a rising series can have a negative reported slope, while back-transformed fitted values still look plausible, so the error is easy to miss."
+workaround = "Recompute the states with the fitted smoothing parameters on the Box-Cox-transformed data, or avoid Box-Cox with use_boxcox=False if that model is acceptable."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/6629"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/6904"]
+reported = 2020-04-06
+fixed = 2020-07-21

@@ -1,0 +1,13 @@
+id = "KWR-2026-0183"
+package = "polars"
+title = "group_by aggregation with drop_nulls().tail(1) returns wrong values when a group is all null"
+symbols = ["polars.DataFrame.group_by"]
+condition = "Inside DataFrame.group_by(...).agg(...), drop_nulls().tail(1) is wrong on interleaved groups when at least one group consists entirely of nulls, so drop_nulls() makes that group empty. The sliced groups use incorrect offsets, allowing other groups to return an earlier element or a value from another group."
+consequence = "The result contains plausible lists such as [3] instead of [5] for group 'a', and can even contain another group's value, without any error or malformed output to reveal the corruption. (The all-null group correctly yields an empty list, not [null].)"
+workaround = "Use drop_nulls().last() if a scalar result is acceptable, or filter nulls before group_by and use tail(1), re-adding any all-null groups as empty lists if they are needed."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/24259"
+fixes = ["https://github.com/pola-rs/polars/pull/24274"]
+reported = 2025-08-28
+fixed = 2025-08-29

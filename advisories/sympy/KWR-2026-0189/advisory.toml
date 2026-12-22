@@ -1,0 +1,13 @@
+id = "KWR-2026-0189"
+package = "sympy"
+title = "sympy.geometry.intersection misses a ray-ellipse crossing when the ellipse has a float radius"
+symbols = ["sympy.geometry.intersection"]
+condition = "For the steep ray through (0.001, -1) and (0.0008, -1.7) meeting the ellipse centered at (0, 0) with hradius 4 or 4.0 and vradius 2.0, float coefficients make the computed points fail the ray's exact collinearity filter, discarding the forward crossing. The ray coordinates can be floats or exact Rationals; using integer radii or changing B to (0.001, -1.7) avoids this numerical path."
+consequence = "A user receives an empty list instead of the crossing near (0, -2), which looks like a genuine non-intersection and is therefore easy to accept."
+workaround = "Construct every point coordinate and both ellipse radii as int or sympy.Rational values rather than floats before calling intersection."
+kind = "wrong graph result"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/25368"
+fixes = ["https://github.com/sympy/sympy/pull/25425"]
+reported = 2023-07-14
+fixed = 2023-09-20
