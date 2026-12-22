@@ -1,0 +1,13 @@
+id = "KWR-2026-0227"
+package = "polars"
+title = "str.starts_with returns false for matching values over 12 bytes when the prefix is under 4 bytes"
+symbols = ["polars.Expr.str.starts_with"]
+condition = "A literal prefix of 1-3 bytes is used and the tested value is a matching string longer than 12 bytes; that non-inline string path returns false instead of true."
+consequence = "Matching long strings silently come back false, so filters and counts drop valid rows while short strings in the same column still look correct."
+workaround = "For a literal prefix, use pl.col('a').str.slice(0, len(prefix)) == prefix instead of str.starts_with."
+kind = "wrong join or match"
+typical = "some"
+issue = "https://github.com/pola-rs/polars/issues/20003"
+fixes = ["https://github.com/pola-rs/polars/pull/20006"]
+reported = 2024-11-26
+fixed = 2024-11-26

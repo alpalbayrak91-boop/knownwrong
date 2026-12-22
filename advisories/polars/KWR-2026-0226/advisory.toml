@@ -1,0 +1,12 @@
+id = "KWR-2026-0226"
+package = "polars"
+title = "polars.when(...).then(None).otherwise(struct column) returns nulls instead of structs on false rows"
+symbols = ["polars.when"]
+condition = "With at least two rows, .then() receives the literal None, .otherwise() receives a Struct column, and the predicate is false for at least one row. The null then-value is broadcast with incorrect struct validity, so rows that should be copied from .otherwise() become null."
+consequence = "A conditional meant to null only selected struct rows silently discards other rows' real/imag values, leaving valid-looking nulls that downstream code may simply skip."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19122"
+fixes = ["https://github.com/pola-rs/polars/pull/19148"]
+reported = 2024-10-07
+fixed = 2024-10-08

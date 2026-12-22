@@ -1,0 +1,13 @@
+id = "KWR-2026-0225"
+package = "pandas"
+title = "DatetimeIndex.is_year_start and is_quarter_start are wrong when freq='MS'"
+symbols = ["pandas.DatetimeIndex.is_year_start", "pandas.DatetimeIndex.is_quarter_start"]
+condition = "The property is read on a DatetimeIndex that still has freq='MS' (month start) attached. The frequency fast path treats December as the year start and March, June, September, and December as quarter starts, instead of January and months 1/4/7/10."
+consequence = "Filtering a monthly index for year or quarter boundaries silently selects the month before each real boundary and omits the actual boundary."
+workaround = "Set idx.freq = None before reading these properties, or compute the flags directly from idx.month and idx.day."
+kind = "wrong rows or labels"
+typical = "some"
+issue = "https://github.com/pandas-dev/pandas/issues/49606"
+fixes = ["https://github.com/pandas-dev/pandas/pull/57494"]
+reported = 2022-11-09
+fixed = 2024-06-08

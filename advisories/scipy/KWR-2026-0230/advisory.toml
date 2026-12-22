@@ -1,0 +1,13 @@
+id = "KWR-2026-0230"
+package = "scipy"
+title = "scipy.stats.fisher_exact returns p=1.0 for near-modal two-sided tables"
+symbols = ["scipy.stats.fisher_exact"]
+condition = "With alternative='two-sided', the observed table's hypergeometric pmf is below the mode pmf but within a relative 1e-4 of it. The early-return shortcut then reports p=1.0 instead of excluding tables that are more probable than the observed table."
+consequence = "A near-null 2x2 table can report exactly 1.0 rather than a materially smaller p-value, with no warning, so the shortcut looks like an ordinary nonsignificant result."
+workaround = "On an affected release, compute the fixed-margin hypergeometric masses and sum those no greater than the observed table's mass."
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/4130"
+fixes = ["https://github.com/scipy/scipy/pull/15817"]
+reported = 2014-11-08
+fixed = 2022-03-21

@@ -1,0 +1,13 @@
+id = "KWR-2026-0228"
+package = "polars"
+title = "DataFrame.pivot ignores the by= column of top_k_by/bottom_k_by/sort_by in custom aggregations"
+symbols = ["polars.DataFrame.pivot"]
+condition = "pivot() receives a custom aggregate_function using top_k_by, bottom_k_by or sort_by with by= set to a separate column, and that column would select a different value than ordering the values column itself. On affected releases the by= reference is silently ignored, so the aggregation selects the wrong row."
+consequence = "Each cell contains a plausible value from its group, but not the record selected by the by= column, so a heaviest or lightest car table can look valid while naming the wrong vehicles."
+workaround = "Aggregate first with group_by(...).agg(...) using ordinary pl.col(...) expressions, then pivot the already-aggregated frame."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/22479"
+fixes = ["https://github.com/pola-rs/polars/pull/23155"]
+reported = 2025-04-29
+fixed = 2025-06-16

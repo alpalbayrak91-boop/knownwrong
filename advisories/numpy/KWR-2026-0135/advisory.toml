@@ -1,8 +1,8 @@
 id = "KWR-2026-0135"
 package = "numpy"
-title = "NumPy `(bool_array == True)` can store True as byte 254 for contiguous arrays of length 32 or more"
+title = "NumPy `(bool_array == True)` stores True as byte 254 for contiguous arrays of length 32 or more"
 symbols = ["numpy.equal"]
-condition = "For a contiguous 1-D boolean array `a` of length at least 32, `a == True` (or `np.equal(a, True)`) can write 254 instead of 1 for True results in full 32-element vector blocks; the tail beyond the last full block is correct."
+condition = "For a contiguous 1-D boolean array `a` of length at least 32, `a == True` (or `np.equal(a, True)`) writes 254 instead of 1 for True results in full 32-element vector blocks; the tail beyond the last full block is correct."
 consequence = "The result prints and truth-tests as the expected boolean array, but affected True elements have raw byte 254, so `view('uint8')` silently sees 254 while tail elements still contain 0 or 1."
 workaround = "Use `a.copy()` if a boolean result is required (`a == True` is logically just `a`), or `a.astype(np.uint8)` directly if a 0/1 integer result is required."
 kind = "wrong numeric value"

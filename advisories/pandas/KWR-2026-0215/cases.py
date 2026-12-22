@@ -30,10 +30,10 @@ def cases():
             "offset": {"seconds": 3},
             "radd": False,
         }),
-        ("add, milliseconds combined with days", False, {
+        ("add, microseconds instead of milliseconds", False, {
             "ts": ["2000-01-01 00:00:00.012345678",
                    "2000-01-31 00:00:00.012345678"],
-            "offset": {"days": 1, "milliseconds": 4},
+            "offset": {"microseconds": 4000},
             "radd": False,
         }),
         ("radd, seconds instead of milliseconds", False, {
@@ -58,12 +58,14 @@ def observed(p):
 def expected(p):
     # DateOffset addition must apply every component; the issue's Expected
     # Behavior explicitly adds 4 ms. For these timezone-naive inputs, days,
-    # seconds and milliseconds are exact durations, so compute in integer ns.
+    # seconds, milliseconds and microseconds are exact durations, so compute
+    # in integer nanoseconds.
     kw = p["offset"]
     delta_ns = (
         kw.get("days", 0) * 86_400_000_000_000
         + kw.get("seconds", 0) * 1_000_000_000
         + kw.get("milliseconds", 0) * 1_000_000
+        + kw.get("microseconds", 0) * 1_000
     )
     epoch = datetime.datetime(1970, 1, 1)
     result = []

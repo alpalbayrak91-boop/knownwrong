@@ -29,44 +29,39 @@ def cases():
 
 
 def observed(p):
+    import inspect
     import pandas as pd
+
     idx = pd.MultiIndex.from_tuples([tuple(t) for t in p["index"]])
     s = pd.Series(p["values"], index=idx)
-    df = s.unstack(p["level"], sort=p["sort"])
-    return {
-        "rows": [str(r) for r in df.index.tolist()],
-        "cols": [str(c) for c in df.columns.tolist()],
-        "values": [[int(v) for v in row] for row in df.values.tolist()],
-    }
+
+    # Older releases predate the sort keyword and provide only the sorted,
+    # correctly mapped layout. Feature detection keeps the call runnable there;
+    # comparing labelled cells below makes label ordering irrelevant.
+    kwargs = {}
+    if "sort" in inspect.signature(s.unstack).parameters:
+        kwargs["sort"] = p["sort"]
+    df = s.unstack(p["level"], **kwargs)
+
+    cells = [
+        [str(row), str(col), int(df.at[row, col])]
+        for row in df.index
+        for col in df.columns
+    ]
+    return sorted(cells)
 
 
 def expected(p):
-    # Each input entry must land at row = its key without `level`, and
-    # column = its key at `level`. With sort=False, labels retain order of
-    # first appearance; pandas documents sort as "Sort the level values in
-    # the resulting columns". For these complete grids, sort=True gives
-    # sorted row and column labels.
+    # Unstacking moves the selected index level to the columns: each value keeps
+    # its full key, with the other level supplying its row and the selected level
+    # its column. sort only orders labels ("Sort the level values in the resulting
+    # columns"), so it cannot change this key-to-cell mapping.
     level = p["level"]
-    nlevels = len(p["index"][0])
     if level < 0:
-        level += nlevels
+        level += 2
+    other = 1 - level
 
-    rows, cols, cells = [], [], {}
-    for key, val in zip(p["index"], p["values"]):
-        row = tuple(key[i] for i in range(nlevels) if i != level)
-        col = key[level]
-        if row not in rows:
-            rows.append(row)
-        if col not in cols:
-            cols.append(col)
-        cells[(row, col)] = val
-
-    if p["sort"]:
-        rows = sorted(rows)
-        cols = sorted(cols)
-
-    return {
-        "rows": [str(r[0]) if len(r) == 1 else str(r) for r in rows],
-        "cols": [str(c) for c in cols],
-        "values": [[cells[(r, c)] for c in cols] for r in rows],
-    }
+    cells = []
+    for key, value in zip(p["index"], p["values"]):
+        cells.append([str(key[other]), str(key[level]), value])
+    return sorted(cells)

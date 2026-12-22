@@ -1,0 +1,14 @@
+id = "KWR-2026-0229"
+package = "scikit-learn"
+title = "permutation_test_score returns too small a p-value when rounding hides permutation ties"
+symbols = ["sklearn.model_selection.permutation_test_score"]
+condition = "A constant estimator with neg_mean_squared_error and equal-sized CV folds makes every permuted score mathematically equal to the observed score. The bug occurs when permutation-dependent floating-point summation makes some permuted scores strictly smaller by a few ulps, so the affected exact >= comparison excludes those ties."
+consequence = "An analyst sees a significant-looking p-value such as 0.015 instead of 1.0 even though permutation cannot change the predictions or squared-error total, and the ulp-sized score differences are easy to overlook."
+workaround = "Recompute the p-value from the returned scores while treating differences within a small relative tolerance as ties, or use 1.0 when the score is analytically permutation-invariant."
+keywords = { scoring = "neg_mean_squared_error" }
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/35758"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/35773"]
+reported = 2026-12-17
+fixed = 2026-12-18
