@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51112776974",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51115300567",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -253,6 +253,7 @@
    "python": "3.14.11"
   }
  },
+ "example_release": "3.1.2",
  "example": [
   {
    "name": "mappingproxy, two list columns",

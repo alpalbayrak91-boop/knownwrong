@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51112776974",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51115300567",
  "releases": {
   "1.3.2": {
    "verdict": "missing",
@@ -193,6 +193,7 @@
    "python": "3.14.11"
   }
  },
+ "example_release": "1.13.1",
  "example": [
   {
    "name": "issue repro, C order",

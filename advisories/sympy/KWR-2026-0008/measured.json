@@ -1,40 +1,40 @@
 {
- "first_affected": "1.7.1",
+ "first_affected": "1.4",
  "last_affected": "1.14.0",
  "first_fixed": null,
- "oldest_measured": "1.7.1",
+ "oldest_measured": "1.4",
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51112776974",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51115300567",
  "releases": {
   "1.4": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.5": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.5.1": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.6": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.6.1": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.6.2": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.7": {
-   "verdict": "noenv",
-   "python": "3.8"
+   "verdict": "affected",
+   "python": "3.8.20"
   },
   "1.7.1": {
    "verdict": "affected",
@@ -93,6 +93,7 @@
    "python": "3.12.16"
   }
  },
+ "example_release": "1.14.0",
  "example": [
   {
    "name": "real symbol, I*x",

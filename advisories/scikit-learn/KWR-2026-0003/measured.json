@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51112776974",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51115300567",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -161,6 +161,7 @@
    "python": "3.14.11"
   }
  },
+ "example_release": "1.6.1",
  "example": [
   {
    "name": "complex 4x2",

@@ -1,0 +1,137 @@
+{
+ "first_affected": "0.10.2",
+ "last_affected": "0.11.1",
+ "first_fixed": "0.12.0",
+ "oldest_measured": "0.10.2",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51115300567",
+ "releases": {
+  "0.10.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.11.1",
+ "example": [
+  {
+   "name": "exposure varies, y = exposure + 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-8.904012791683666",
+   "expected": "-7.262319183107874"
+  },
+  {
+   "name": "exposure varies, y = 2*exposure + 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-12.139164522995511",
+   "expected": "-8.368668208695276"
+  },
+  {
+   "name": "exposure varies, y = exposure/2 + 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-6.911770663982839",
+   "expected": "-6.334478408269282"
+  },
+  {
+   "name": "constant exposure",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-8.866296876981238",
+   "expected": "-8.866296876981234"
+  },
+  {
+   "name": "no exposure (all ones)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-8.866296876981238",
+   "expected": "-8.866296876981234"
+  },
+  {
+   "name": "constant exposure, other level",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-12.33832761507392",
+   "expected": "-12.338327615073915"
+  }
+ ]
+}
