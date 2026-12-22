@@ -1,0 +1,13 @@
+id = "KWR-2026-0014"
+package = "statsmodels"
+title = "describe() reports std_err as std/n instead of std/sqrt(n) for non-constant samples"
+symbols = ["statsmodels.stats.descriptivestats.describe"]
+condition = "When 'std_err' is requested for a non-constant numeric column with at least two non-missing observations, describe divides the sample standard deviation by n instead of by sqrt(n)."
+consequence = "An analyst sees a plausible positive standard error that is too small by a factor of sqrt(n), understating uncertainty without any warning."
+workaround = "Multiply the reported std_err by the square root of the number of non-missing observations, or compute it with DescrStatsW(data).std_mean."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/8227"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/8260"]
+reported = 2022-04-15
+fixed = 2022-05-09

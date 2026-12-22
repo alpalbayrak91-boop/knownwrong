@@ -1,0 +1,13 @@
+id = "KWR-2026-0013"
+package = "statsmodels"
+title = "samplesize_proportions_2indep_onetail ignores the sample size ratio in the null standard deviation"
+symbols = ["statsmodels.stats.proportion.samplesize_proportions_2indep_onetail"]
+condition = "The two groups have unequal sample sizes (ratio != 1) and the null hypothesis is the pooled-proportion one (the default, value=None), so the null standard deviation must be computed with the given ratio."
+consequence = "The required sample size can be off by tens of percent for unbalanced designs (e.g. about 175 instead of 143 for ratio 2), and the result looks plausible, so the error is easy to miss."
+workaround = "On the affected release, compute nobs1 directly from the corrected formula instead of passing anything through value: for the default two-sided pooled-null case, set p1=p2+diff, p_pooled=(p1+ratio*p2)/(1+ratio), std_null=sqrt(p_pooled*(1-p_pooled)*(1+1/ratio)), std_alt=sqrt(p1*(1-p1)+p2*(1-p2)/ratio), and nobs1=((z_(1-alpha/2)*std_null+z_power*std_alt)/abs(diff))**2, where z_power is the standard-normal quantile at the requested power. Alternatively, use a balanced design with ratio=1."
+kind = "wrong statistic"
+typical = "some"
+issue = "https://github.com/statsmodels/statsmodels/issues/8049"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/8093"]
+reported = 2022-01-29
+fixed = 2022-02-02

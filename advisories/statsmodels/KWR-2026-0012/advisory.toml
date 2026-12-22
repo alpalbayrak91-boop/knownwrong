@@ -1,0 +1,13 @@
+id = "KWR-2026-0012"
+package = "statsmodels"
+title = "GLMResults.llnull ignores the model's exposure, returning the null log-likelihood with constant exposure"
+symbols = ["statsmodels.genmod.generalized_linear_model.GLMResults.llnull"]
+condition = "The GLM is fit with a non-constant exposure array and the null model is computed; llnull then uses exposure=1 instead of the supplied exposure."
+consequence = "llnull is computed for the wrong null model, so pseudo-R-squared values and likelihood-ratio comparisons that use it are incorrect. Depending on the data, this can make the fitted model look either better or worse relative to the intended null model."
+workaround = "Fit the null model explicitly with the same exposure (sm.GLM(y, ones, exposure=exposure, family=...).fit().llf) and use its llf instead of llnull."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/6953"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/6959"]
+reported = 2020-08-06
+fixed = 2020-08-07
