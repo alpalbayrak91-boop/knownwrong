@@ -148,13 +148,18 @@ def cmd_merge(args: argparse.Namespace) -> int:
 
 
 def cmd_export(args: argparse.Namespace) -> int:
+    """records.json: all advisories as OSV. index.json: package -> affected version -> ids, for the endpoint."""
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    records = [osv.to_osv(a, SITE) for a in model.load_all(database(args.db)) if a.affected_versions()]
-    for r in records:
-        (out / f"{r['id']}.json").write_text(json.dumps(r, indent=1) + "\n")
-    (out / "all.json").write_text(json.dumps(records) + "\n")
-    print(f"{len(records)} OSV records in {out}")
+    advisories = [a for a in model.load_all(database(args.db)) if a.affected_versions() and not a.withdrawn]
+    index: dict[str, dict[str, list[str]]] = {}
+    for a in advisories:
+        for v in a.measured["releases"]:              # includes releases between two affected ones that no longer install
+            if a.affects(v):
+                index.setdefault(scan.normalise(a.package), {}).setdefault(v, []).append(a.id)
+    (out / "records.json").write_text(json.dumps([osv.to_osv(a, SITE) for a in advisories]) + "\n")
+    (out / "index.json").write_text(json.dumps(index) + "\n")
+    print(f"{len(advisories)} OSV records in {out}")
     return 0
 
 
@@ -195,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("parts", nargs="+")
     g.add_argument("--run-url", default="")
     g.set_defaults(func=cmd_merge)
-    e = sub.add_parser("export", help="write OSV records")
+    e = sub.add_parser("export", help="write OSV records and the index for the endpoint")
     e.add_argument("out")
     e.set_defaults(func=cmd_export)
     args = p.parse_args(argv)

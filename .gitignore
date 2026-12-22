@@ -5,3 +5,5 @@ dist/
 parts/
 part-*.json
 site/_build/
+service/index.json
+service/records.json
