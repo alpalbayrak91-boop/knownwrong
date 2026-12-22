@@ -1,0 +1,13 @@
+id = "KWR-2026-0066"
+package = "pandas"
+title = "Series.kurt() returns 0 instead of NaN for constant data"
+symbols = ["pandas.Series.kurt"]
+condition = "The series is exactly constant (all values equal), so the sample variance is zero; pandas reports a kurtosis of 0 instead of NaN."
+consequence = "A constant column silently reports a kurtosis of 0, which looks like an ordinary mesokurtic distribution rather than an undefined statistic."
+workaround = "Compute the kurtosis with scipy.stats.kurtosis(s, bias=False), which returns NaN for degenerate data."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/53639"
+fixes = ["https://github.com/pandas-dev/pandas/pull/64366"]
+reported = 2023-06-13
+fixed = 2026-03-13

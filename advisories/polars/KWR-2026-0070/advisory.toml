@@ -1,0 +1,13 @@
+id = "KWR-2026-0070"
+package = "polars"
+title = "replace_strict(...).over() returns the default instead of the mapped value for non-first lookup keys"
+symbols = ["polars.Expr.replace_strict"]
+condition = "replace_strict is called with a default and wrapped in over(); the mapping is applied per group against the whole lookup, so any group whose key is not the first entry of the lookup falls back to the default."
+consequence = "The over() column silently shows the default (-1) for every group except the one matching the first lookup key, while the identical expression without over() is correct, so the error is easy to miss."
+workaround = "Drop the over() wrapper (replace_strict is elementwise) or apply replace_strict after the over() expression."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/22870"
+fixes = ["https://github.com/pola-rs/polars/pull/22885"]
+reported = 2025-05-21
+fixed = 2025-05-23

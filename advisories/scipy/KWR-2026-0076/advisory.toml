@@ -1,0 +1,13 @@
+id = "KWR-2026-0076"
+package = "scipy"
+title = "scipy.special.nctdtr returns the CDF at x=0 for small nonzero x when df is large and nc is nonzero"
+symbols = ["scipy.special.nctdtr"]
+condition = "df is large (thousands) and nc is nonzero, with x small and nonzero (|x| of order 0.01); the Fortran cumtnc routine returns the value at x=0 instead of the true CDF, so the CDF is flat over a small interval around 0."
+consequence = "The returned CDF is a plausible number in [0,1] that is off by a few percent near x=0 and does not change with x, which is easy to miss because no warning is raised and the value at x=0 itself is correct."
+workaround = "Compute the CDF by integrating the noncentral t density, or use scipy.stats.nct.cdf on a release where it routes through the fixed routine."
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/8344"
+fixes = ["https://github.com/scipy/scipy/pull/21728"]
+reported = 2018-01-30
+fixed = 2024-11-22

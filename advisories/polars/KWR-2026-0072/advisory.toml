@@ -1,0 +1,14 @@
+id = "KWR-2026-0072"
+package = "polars"
+title = "polars horizontal concat of two map_batches on one LazyFrame duplicates the second branch's column"
+symbols = ["polars.concat"]
+condition = "Two distinct map_batches callables are applied to the same LazyFrame and the resulting frames are combined with pl.concat(..., how='horizontal') and collected with common subplan elimination enabled (the default)."
+consequence = "The collected frame has the second branch's column twice and the first branch's column missing, so a downstream select or rename silently yields wrong data instead of an error."
+workaround = "Call collect(comm_subplan_elim=False) on the combined LazyFrame."
+keywords = { how = "horizontal" }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/26808"
+fixes = ["https://github.com/pola-rs/polars/pull/26822"]
+reported = 2026-03-05
+fixed = 2026-03-06

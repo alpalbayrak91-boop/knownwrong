@@ -1,0 +1,14 @@
+id = "KWR-2026-0065"
+package = "pandas"
+title = "DataFrame.min(axis=1, skipna=False) ignores a leading NaT in UTC datetime rows"
+symbols = ["pandas.DataFrame.min"]
+condition = "On a DataFrame whose columns are all datetime64[ns, UTC], min(axis=1, skipna=False) on a row with NaT in the first column and valid timestamps in the remaining columns returns the earliest valid timestamp instead of NaT."
+consequence = "A row that must be NaT under skipna=False instead produces a plausible timestamp, silently discarding the missing value and potentially treating an incomplete row as valid."
+workaround = "Convert each column to UTC and then to timezone-naive datetimes before calling min(axis=1, skipna=False), then localize the result back to UTC; this preserves NaT and uses the working naive-datetime path."
+keywords = { axis = 1, skipna = false }
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/51242"
+fixes = ["https://github.com/pandas-dev/pandas/pull/51335"]
+reported = 2023-02-08
+fixed = 2023-02-18

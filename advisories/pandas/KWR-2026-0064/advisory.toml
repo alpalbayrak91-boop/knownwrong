@@ -1,0 +1,13 @@
+id = "KWR-2026-0064"
+package = "pandas"
+title = "DataFrame.reindex fills new unsigned-integer cells with old values instead of fill_value"
+symbols = ["pandas.DataFrame.reindex"]
+condition = "The frame has an unsigned integer dtype, and reindex is called with fill_value plus both index= and columns= such that at least one new row label and at least one new column label are introduced. The added cells receive broadcast values from the last original row and column instead of fill_value."
+consequence = "New rows and columns contain plausible small integers copied from real data rather than the requested sentinel, with no warning, so they are easy to mistake for observations."
+workaround = "Call reindex twice, once with index= and once with columns=, passing fill_value each time."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/48184"
+fixes = ["https://github.com/pandas-dev/pandas/pull/48185"]
+reported = 2022-08-20
+fixed = 2022-08-31

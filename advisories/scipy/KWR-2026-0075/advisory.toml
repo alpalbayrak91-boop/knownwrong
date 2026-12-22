@@ -1,0 +1,13 @@
+id = "KWR-2026-0075"
+package = "scipy"
+title = "mstats.pearsonr can give a wrong correlation when the input masks differ"
+symbols = ["scipy.stats.mstats.pearsonr"]
+condition = "At least one index is masked in exactly one input. The affected release centers and normalizes each input using its own unmasked sample instead of the common unmasked sample; this can change r and the p-value, although differing masks alone do not guarantee a numerical discrepancy."
+consequence = "The returned correlation and p-value can silently be plausible but wrong because array-specific means and normalizing sums are used rather than one pairwise-complete sample (e.g. r = -0.935414 and p = 0.230053 instead of r = -1 and p = 0)."
+workaround = "Compute the common mask m = x.mask | y.mask and call scipy.stats.pearsonr(x[~m].data, y[~m].data) instead."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/3645"
+fixes = ["https://github.com/scipy/scipy/pull/13169"]
+reported = 2014-05-12
+fixed = 2020-12-01

@@ -1,0 +1,14 @@
+id = "KWR-2026-0071"
+package = "polars"
+title = "polars rolling_mean returns wrong centered weighted edge means when n_rows < window_size"
+symbols = ["polars.Expr.rolling_mean"]
+condition = "rolling_mean is called with explicit weights, center=True, and n_rows < window_size, and a partial centered window contains at least min_samples values so an edge result is emitted. The affected release applies weights from the wrong positions instead of those corresponding to the in-bounds values."
+consequence = "Edge rows contain plausible but misweighted floats, such as 1.25 instead of 1.333333 or 1.666667, with no error or null to reveal the bias."
+workaround = "On an affected release, compute the edge means explicitly from the in-bounds values and their corresponding renormalized weights."
+keywords = { center = true }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/24126"
+fixes = ["https://github.com/pola-rs/polars/pull/24158"]
+reported = 2025-08-19
+fixed = 2025-08-25

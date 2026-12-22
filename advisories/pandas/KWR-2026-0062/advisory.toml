@@ -1,0 +1,13 @@
+id = "KWR-2026-0062"
+package = "pandas"
+title = "read_clipboard() shifts Excel values into the wrong columns when a data row's first cell is empty"
+symbols = ["pandas.read_clipboard"]
+condition = "With the separator left at its default, the clipboard holds Excel-style tab-separated text whose header and ordinary rows have a fixed tab count, but a data row among the first ten lines has an empty first cell and therefore starts with a tab. Affected releases strip that leading tab during separator inference, see inconsistent tab counts, and fall back to whitespace parsing."
+consequence = "A value such as 'blue' appears under the first column and the last column becomes missing, with no error; the frame retains the expected columns and row count, so the shift is easy to overlook."
+workaround = "Pass sep='\\t' explicitly to read_clipboard() so the leading empty cell is preserved."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/41108"
+fixes = ["https://github.com/pandas-dev/pandas/pull/41109"]
+reported = 2021-04-22
+fixed = 2021-05-26

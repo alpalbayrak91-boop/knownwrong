@@ -1,0 +1,15 @@
+id = "KWR-2026-0063"
+package = "pandas"
+title = "DataFrame.corr(method='kendall') returns wrong tau-b when either column has tied values"
+symbols = ["pandas.DataFrame.corr"]
+condition = "A complete float64 column pair passed to DataFrame.corr(method='kendall') has repeated values in x or y and a nonzero tau-b denominator; the affected Cython path mishandles those tied pairs."
+consequence = "An analyst gets a silent, plausible-looking correlation that disagrees with Series.corr and scipy.stats.kendalltau, while tests on untied continuous data never expose it."
+workaround = "Compute each affected pair with scipy.stats.kendalltau(x, y)[0], or use Series.corr(..., method='kendall') with SciPy installed."
+keywords = { method = "kendall" }
+kind = "wrong statistic"
+typical = "some"
+issue = "https://github.com/pandas-dev/pandas/issues/43401"
+fixes = ["https://github.com/pandas-dev/pandas/pull/43403"]
+reported = 2021-09-04
+fixed = 2021-09-06
+extra_packages = ["scipy"]

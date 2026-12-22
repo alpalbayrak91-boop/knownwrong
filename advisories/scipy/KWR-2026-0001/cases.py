@@ -7,6 +7,7 @@ def cases():
         ("cdf, skew -2", True, {"x": 0.0, "skew": -2.0, "tail": "cdf"}),
         ("sf, skew -2", True, {"x": 0.0, "skew": -2.0, "tail": "sf"}),
         ("cdf, skew -1", True, {"x": -0.5, "skew": -1.0, "tail": "cdf"}),
+        ("sf, skew -0.5", True, {"x": 0.5, "skew": -0.5, "tail": "sf"}),
         ("cdf, skew +2", False, {"x": 0.0, "skew": 2.0, "tail": "cdf"}),
         ("sf, skew +1", False, {"x": 0.5, "skew": 1.0, "tail": "sf"}),
         ("cdf, zero skew is the normal distribution", False, {"x": 0.3, "skew": 0.0, "tail": "cdf"}),
