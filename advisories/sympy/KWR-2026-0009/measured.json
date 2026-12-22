@@ -1,0 +1,147 @@
+{
+ "first_affected": "1.7.1",
+ "last_affected": "1.13.3",
+ "first_fixed": "1.14.0",
+ "oldest_measured": "1.7.1",
+ "newest_measured": "1.14.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51112776974",
+ "releases": {
+  "1.4": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.5": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.5.1": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.6": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.6.1": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.6.2": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.7": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.8": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.9": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.11": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.11.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.12": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.12.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.13.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.3": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  }
+ },
+ "example": [
+  {
+   "name": "x/y with integer x, y",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "1/x with integer x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "2/x with integer x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "x/y with integer x, y and y nonzero",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "x*y with integer x, y",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "x + y with integer x, y",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "x**2 with integer x",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  }
+ ]
+}
