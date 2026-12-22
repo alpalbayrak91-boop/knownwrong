@@ -1,0 +1,13 @@
+id = "KWR-2026-0040"
+package = "polars"
+title = "Lazy join then fill_null on an aliased concat_str column returns the integer fallback instead of the string"
+symbols = ["polars.LazyFrame.join", "polars.LazyFrame.select", "polars.LazyFrame.collect"]
+condition = "Without materializing the decoding frame, a lazy join consumes an aliased concat_str result whose first input is the integer join key, and the joined result is passed to fill_null with an integer fallback column; the incorrect lazy dtype makes the projection return the fallback integers instead of the non-null concatenated strings. String-first concat_str expressions and string fallbacks are outside this trigger."
+consequence = "The result silently contains the fallback integers (e.g. 0) instead of the joined strings (e.g. '0 - Zero'), and it is easy to miss because the query runs without error and the output has the expected column name and row count."
+workaround = "Materialize the decoding frame with .collect().lazy() before joining, or cast the fallback column to Utf8 inside fill_null."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/11050"
+fixes = ["https://github.com/pola-rs/polars/pull/11055"]
+reported = 2023-09-11
+fixed = 2023-09-12

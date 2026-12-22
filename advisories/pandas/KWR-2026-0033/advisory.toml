@@ -1,0 +1,13 @@
+id = "KWR-2026-0033"
+package = "pandas"
+title = "Series/DataFrame.truncate returns an empty object when the index has a single unique value inside the bounds"
+symbols = ["pandas.Series.truncate", "pandas.DataFrame.truncate"]
+condition = "The object has length > 1, its index contains only one unique value, and that value lies between before and after (both given)."
+consequence = "truncate silently drops every row and returns an empty Series/DataFrame even though all index values are within the requested range, which is easy to miss because no error is raised."
+workaround = "Filter explicitly with obj.loc[(obj.index >= before) & (obj.index <= after)] instead of calling truncate."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/42365"
+fixes = ["https://github.com/pandas-dev/pandas/pull/42366"]
+reported = 2021-07-04
+fixed = 2021-07-08

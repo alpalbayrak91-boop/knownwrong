@@ -1,0 +1,14 @@
+id = "KWR-2026-0047"
+package = "scikit-learn"
+title = "AffinityPropagation with float32 precomputed affinity returns wrong clusters"
+symbols = []
+condition = "On affected releases, AffinityPropagation(affinity='precomputed') adds tie-breaking noise using hard-coded float64 eps/tiny values; for a float32 similarity matrix that noise can be lost in the in-place float32 update, leaving exact degeneracies unresolved. This produced suboptimal clusters for the tested tied block matrices at preferences 1 and 0.5; float32 storage and exact ties alone do not guarantee a wrong result."
+consequence = "Points that should form separate clusters are merged into one, and the labels look plausible (a valid partition) so the error is easy to miss."
+workaround = "Pass the affinity matrix as float64 (e.g. k.astype('float64')) before fitting."
+keywords = { affinity = "precomputed" }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/10832"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/17995"]
+reported = 2018-03-18
+fixed = 2020-07-26

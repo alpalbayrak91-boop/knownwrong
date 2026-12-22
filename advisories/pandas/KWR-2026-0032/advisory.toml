@@ -1,0 +1,13 @@
+id = "KWR-2026-0032"
+package = "pandas"
+title = "Subtracting BusinessHour can skip the opening time and return the previous business day's close"
+symbols = []
+condition = "On a business day, subtracting n * BusinessHour (or n * CustomBusinessHour), for a positive integer n, from a Timestamp inside the business session whose time-of-day is exactly start + n hours; the result should be that session's opening time."
+consequence = "The result is the previous business day's closing time instead of the current session's opening time (e.g. Friday 17:00 instead of Monday 09:00), without raising an exception."
+workaround = "When the result is known to remain within the same business session, replace the offset subtraction with ts - pd.Timedelta(hours=n)."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/33682"
+fixes = ["https://github.com/pandas-dev/pandas/pull/64853"]
+reported = 2020-04-20
+fixed = 2026-04-02

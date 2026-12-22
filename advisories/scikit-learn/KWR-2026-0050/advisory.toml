@@ -1,0 +1,13 @@
+id = "KWR-2026-0050"
+package = "scikit-learn"
+title = "DecisionTreeRegressor can miss the optimal NaN split when earlier same-row NaNs hide a later feature's NaNs"
+symbols = ["sklearn.tree.DecisionTreeRegressor"]
+condition = "The per-row NaN scan stops at the first NaN. A later column is treated as NaN-free if every NaN in that column is preceded by another NaN in the same row; if an optimal split on that column requires missing values to go left, that split can be skipped and a higher-impurity tree returned."
+consequence = "fit() returns without an error but can produce a suboptimal tree with higher training impurity; in the reported cases a pure depth-1 split exists, yet the returned stump has nonzero weighted child impurity."
+workaround = "Impute missing values before fitting, accepting that this changes missing-value semantics. To preserve NaN splitting for a known optimal split feature, reorder columns so at least one of its NaNs is the first NaN in its row (putting that feature first is sufficient); simply moving a NaN-bearing feature last is not reliable."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/33113"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/32193"]
+reported = 2026-01-20
+fixed = 2026-01-27

@@ -1,0 +1,13 @@
+id = "KWR-2026-0037"
+package = "pandas"
+title = "Series.kurt returns 0.0 instead of the true kurtosis for low-variance data"
+symbols = ["pandas.Series.kurt", "pandas.Series.kurtosis"]
+condition = "With at least 4 non-NaN observations, the data are nonconstant and (n - 2) * (n - 3) * m2**2 < 1e-14, where m2 = sum((x - mean(x))**2). This is not a direct variance cutoff."
+consequence = "kurt() silently returns 0.0, the same fallback used for constant data, instead of the unbiased excess kurtosis; for 28 zeros plus -1e-7 and 1e-7 it returns 0.0 instead of 14.5."
+workaround = "Multiply the series by a constant sufficiently large in magnitude before calling kurt() (for the supplied cases, s.mul(1e6).kurt()); kurtosis is scale invariant."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/57972"
+fixes = ["https://github.com/pandas-dev/pandas/pull/62405"]
+reported = 2024-03-23
+fixed = 2025-09-22

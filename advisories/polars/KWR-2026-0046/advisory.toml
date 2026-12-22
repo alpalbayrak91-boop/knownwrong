@@ -1,0 +1,13 @@
+id = "KWR-2026-0046"
+package = "polars"
+title = "Series.top_k and bottom_k on Categorical return values ranked by physical code, not lexically"
+symbols = ["polars.Series.top_k", "polars.Series.bottom_k"]
+condition = "For a default lexically ordered Categorical Series, affected releases rank values by physical category code. A call is wrong exactly when that ranking changes the values selected by top_k/bottom_k or their returned order; non-lexical first-appearance order alone does not guarantee a wrong call."
+consequence = "Affected calls silently return the wrong elements, or only the wrong order when the selected elements are unchanged; in the report, top_k(2) returns ['3', '5'] instead of ['9', '5']."
+workaround = "Cast the Series to String before calling top_k or bottom_k, for example s.cast(pl.String).top_k(k)."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28344"
+fixes = ["https://github.com/pola-rs/polars/pull/28359"]
+reported = 2026-07-13
+fixed = 2026-07-14

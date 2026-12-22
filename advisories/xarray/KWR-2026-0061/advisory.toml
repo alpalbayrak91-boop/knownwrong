@@ -1,0 +1,13 @@
+id = "KWR-2026-0061"
+package = "xarray"
+title = "Transposed CoordinateTransformIndex coordinate reports pre-transpose shape when dimension sizes differ"
+symbols = ["xarray.DataArray.transpose"]
+condition = "A DataArray whose coordinates come from a CoordinateTransformIndex is transposed to a dimension order that differs from the transform's original dim order, and the transform's dimensions have unequal sizes, so the stale shape tuple differs from the shape implied by the new dims."
+consequence = "coordinate.shape silently reports the old dimension lengths (e.g. (2, 3, 4) instead of (4, 2, 3)), which looks plausible and only shows up as a mismatch when compared with the transposed array's sizes or when alignment fails."
+workaround = "Read the shape from the transposed array's sizes, tuple(da.sizes[d] for d in coord.dims), instead of coord.shape."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pydata/xarray/issues/11512"
+fixes = ["https://github.com/pydata/xarray/pull/11513"]
+reported = 2026-08-12
+fixed = 2026-08-12

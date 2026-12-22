@@ -1,0 +1,13 @@
+id = "KWR-2026-0056"
+package = "sympy"
+title = "(1/x).evalf(subs={x: 0}) returns 0 instead of zoo (complex infinity)"
+symbols = ["sympy.core.expr.Expr.evalf"]
+condition = "The expression is a power with a negative exponent whose base is exactly the symbol being substituted with 0, e.g. (1/x).evalf(subs={x: 0}) or (x**-2).evalf(subs={x: 0})."
+consequence = "A pole is silently reported as the finite value 0, so a numeric evaluation of a singular expression looks well-behaved and the singularity is easy to miss."
+workaround = "Use .subs({x: 0}) instead of .evalf(subs=...), which correctly returns zoo."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/8242"
+fixes = ["https://github.com/sympy/sympy/pull/22211"]
+reported = 2014-10-14
+fixed = 2021-11-09

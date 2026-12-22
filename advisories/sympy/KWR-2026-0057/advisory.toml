@@ -1,0 +1,13 @@
+id = "KWR-2026-0057"
+package = "sympy"
+title = "Integral(Abs(sin(x)), (x, 0, 7*pi)) returns 2 instead of 14"
+symbols = ["sympy.Integral"]
+condition = "Symbolic evaluation of Integral(Abs(f(x)), (x, 0, n*pi)).doit() with exact limits, f equal to sin or cos, and integer n >= 3. The periodic piecewise-inequality handling ignores sign changes outside its initial 2*pi window."
+consequence = "SymPy silently returns a plausible but wrong value: 2 instead of 14 for sine on 0..7*pi, 2 instead of 6 for sine on 0..3*pi, and 4 instead of 8 for cosine on 0..4*pi."
+workaround = "For 0..n*pi with integer n, use the exact area 2*n, or evaluate the unaffected base integral over 0..pi (area 2) and multiply by n."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/15402"
+fixes = ["https://github.com/sympy/sympy/pull/31822"]
+reported = 2018-10-17
+fixed = 2026-12-22

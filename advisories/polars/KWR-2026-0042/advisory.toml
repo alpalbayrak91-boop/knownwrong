@@ -1,0 +1,13 @@
+id = "KWR-2026-0042"
+package = "polars"
+title = "polars.Series with dtype=Datetime('ms') rounds pre-epoch datetimes with microseconds up instead of truncating"
+symbols = []
+condition = "A Python datetime before 1970-01-01 is passed to polars.Series with dtype=Datetime('ms') and its microsecond component is not a multiple of 1000 (so the sub-millisecond part is non-zero)."
+consequence = "The stored timestamp is off by one millisecond (e.g. 1969-01-01 00:00:00.001 instead of 1969-01-01 00:00:00.000), a silent 1 ms shift that is easy to miss because the value still looks like a plausible timestamp."
+workaround = "Truncate the datetime to milliseconds yourself before constructing the Series, e.g. dt.replace(microsecond=dt.microsecond // 1000 * 1000), or construct from integer milliseconds."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19309"
+fixes = ["https://github.com/pola-rs/polars/pull/19949"]
+reported = 2024-10-18
+fixed = 2024-11-29

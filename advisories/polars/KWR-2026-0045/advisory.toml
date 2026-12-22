@@ -1,0 +1,14 @@
+id = "KWR-2026-0045"
+package = "polars"
+title = "Streaming unique on a plan with a negative expression from a UInt32 column returns 2147483647 instead of the negative value"
+symbols = ["polars.LazyFrame.collect"]
+condition = "A lazy plan multiplies a UInt32 column by a negative integer literal (producing a signed expression) and then calls unique, collected with engine=\"streaming\"."
+consequence = "The derived column comes back as u32 filled with 2147483647 instead of the signed negative values, and because the dtype is silently wrong the rows still look plausible and the mismatch only shows when compared against engine=\"auto\"."
+workaround = "Collect the plan with engine=\"auto\" (or cast the UInt32 column to a signed dtype before the negative arithmetic)."
+keywords = { engine = "streaming" }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28180"
+fixes = ["https://github.com/pola-rs/polars/pull/28184"]
+reported = 2026-07-02
+fixed = 2026-07-03

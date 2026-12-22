@@ -1,0 +1,13 @@
+id = "KWR-2026-0030"
+package = "pandas"
+title = "pd.concat of DataFrames with unordered CategoricalIndexes reuses the first index's categories, relabeling rows"
+symbols = ["pandas.concat"]
+condition = "Two or more DataFrames have unordered CategoricalIndexes whose category lists differ in order (e.g. ['a','b'] vs ['b','a']); concat then maps the second index's codes onto the first index's categories."
+consequence = "Rows from the second frame silently get the wrong index labels (e.g. 'b' rows appear as 'a'), so groupby/lookup by label returns wrong data with no error."
+workaround = "Convert the indexes to plain object indexes (or reorder the categories to match) before calling pd.concat."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/24845"
+fixes = ["https://github.com/pandas-dev/pandas/pull/47841"]
+reported = 2019-01-20
+fixed = 2022-08-16

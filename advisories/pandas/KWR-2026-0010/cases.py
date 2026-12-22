@@ -9,6 +9,7 @@ def cases():
         ("same nan object", False, {"values": [("a", "same"), ("b", 1)], "comps": [("a", "same")]}),
         ("no nan in tuple", False, {"values": [("a", 1), ("b", 2)], "comps": [("a", 1)]}),
         ("plain nan values", False, {"values": ["nan", 1.0], "comps": ["nan"]}),
+        ("tuple differs in other element", False, {"values": [("a", "nan"), ("b", 1)], "comps": [("c", "nan")]}),
     ]
 
 

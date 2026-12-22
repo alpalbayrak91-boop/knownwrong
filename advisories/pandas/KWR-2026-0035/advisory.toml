@@ -1,0 +1,13 @@
+id = "KWR-2026-0035"
+package = "pandas"
+title = "Rolling max on a non-nanosecond DatetimeIndex can ignore the window and return the expanding result"
+symbols = ["pandas.core.window.rolling.Rolling.max"]
+condition = "On a Series with a monotonic DatetimeIndex in unit 's', 'ms' or 'us', a time-based rolling().max() can keep values older than the window, acting as an expanding max. Visible when an earlier larger value should have left the window."
+consequence = "An earlier maximum can remain after it should have left the window, so the rolling maximum fails to drop and matches the running maximum; shape and index are unchanged, so it is easy to miss."
+workaround = "For dates representable at nanosecond resolution, convert the index first on the affected release, e.g. series.index = series.index.as_unit('ns'), then call rolling()."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/55026"
+fixes = ["https://github.com/pandas-dev/pandas/pull/55173"]
+reported = 2023-09-06
+fixed = 2023-10-26

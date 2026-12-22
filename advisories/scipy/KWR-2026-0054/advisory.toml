@@ -1,0 +1,14 @@
+id = "KWR-2026-0054"
+package = "scipy"
+title = "solve_discrete_lyapunov(method='bilinear') returns a wrong matrix for real a and complex q"
+symbols = ["scipy.linalg.solve_discrete_lyapunov"]
+condition = "Call with method=\"bilinear\", a real-dtype a that has non-real eigenvalues, and a complex-dtype q, even when every imaginary part of q is zero. The mixed dtypes make the affected release combine a non-triangular real Schur form with the complex Sylvester kernel."
+consequence = "The returned matrix has the expected shape and plausible entries, but A X A^H - X + Q is far from zero and no exception or warning reveals the failure."
+workaround = "Use method=\"direct\" or cast a to a complex dtype before calling the bilinear solver."
+keywords = { method = "bilinear" }
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/26177"
+fixes = ["https://github.com/scipy/scipy/pull/26227"]
+reported = 2026-09-13
+fixed = 2026-10-10

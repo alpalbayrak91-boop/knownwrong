@@ -1,0 +1,13 @@
+id = "KWR-2026-0038"
+package = "pandas"
+title = "DataFrame.pivot_table returns 1 instead of group counts in All subcolumns for no-index count margins"
+symbols = ["pandas.DataFrame.pivot_table"]
+condition = "With index=None, margins=True, aggfunc='count', and two column keys, a first-level group with multiple non-null value rows but only one populated second-level cell gets All=1 instead of its source-row count. The margin counts the aggregated cell rather than re-aggregating the original rows."
+consequence = "The All subcolumn looks like a valid integer count but undercounts every repeated group, so these subtotals can silently be treated as row counts."
+workaround = "Compute each first-level group's margin separately with groupby and count, then replace the incorrect All entries."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/58722"
+fixes = ["https://github.com/pandas-dev/pandas/pull/59629"]
+reported = 2024-05-14
+fixed = 2024-09-07

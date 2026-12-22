@@ -1,0 +1,13 @@
+id = "KWR-2026-0043"
+package = "polars"
+title = "pl.concat of expressions can return values out of order instead of stacking them under the new streaming engine"
+symbols = ["polars.concat"]
+condition = "On the affected release, with POLARS_AUTO_NEW_STREAMING=1, an eager DataFrame.select(pl.concat([...])) using two or more pl.col expressions over equal-length multi-row columns can return the right values in the wrong order rather than vertically stacking each column in full; the observed order may be chunk-interleaved, not necessarily row-by-row."
+consequence = "The output has the right length and values but in the wrong order, so any positional analysis (e.g. pairing with another column or taking the first n rows) silently uses mismatched rows."
+workaround = "Disable the new streaming engine (POLARS_AUTO_NEW_STREAMING=0) or collect with engine='in-memory'."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19877"
+fixes = ["https://github.com/pola-rs/polars/pull/22019"]
+reported = 2024-11-20
+fixed = 2025-04-01

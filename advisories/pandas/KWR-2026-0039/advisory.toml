@@ -1,0 +1,13 @@
+id = "KWR-2026-0039"
+package = "pandas"
+title = "Rolling.sem divides the rolling std by sqrt(n - 1) instead of sqrt(n) for full windows with default ddof=1"
+symbols = ["pandas.core.window.rolling.Rolling.sem"]
+condition = "For a full, nonconstant fixed integer rolling window of n >= 2 non-NaN observations with default ddof=1, Rolling.sem() returns rolling.std(ddof=1)/sqrt(n-1) instead of rolling.std(ddof=1)/sqrt(n). Constant windows still return the correct 0."
+consequence = "For a nonconstant full window the reported standard error is too large by sqrt(n/(n-1)) (0.707 instead of 0.5 for n=2, 1.080 instead of 0.882 for n=3), so confidence intervals built from it are silently too wide."
+workaround = "Compute s.rolling(n).std(ddof=1) / n**0.5 for full windows; for varying observation counts use s.rolling(n).std(ddof=1) / s.rolling(n).count()**0.5. Do not divide the affected sem result by sqrt(n)."
+kind = "wrong statistic"
+typical = "some"
+issue = "https://github.com/pandas-dev/pandas/issues/63180"
+fixes = ["https://github.com/pandas-dev/pandas/pull/63181"]
+reported = 2025-11-23
+fixed = 2025-11-25

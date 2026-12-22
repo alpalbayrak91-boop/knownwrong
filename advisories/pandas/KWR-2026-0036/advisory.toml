@@ -1,0 +1,14 @@
+id = "KWR-2026-0036"
+package = "pandas"
+title = "DataFrame.stack(future_stack=True) shifts index labels that follow pd.NA"
+symbols = ["pandas.DataFrame.stack"]
+condition = "A single-level object-dtype index with distinct labels has pd.NA before at least one non-missing label, and stack is called with future_stack=True. Missing-value factorization makes later non-missing rows take an earlier entry from the unique index levels."
+consequence = "The values stay in their original order while later rows acquire <NA> or another row's label, so the stacked Series looks plausible but lookups and joins use wrong keys."
+workaround = "Use stack(future_stack=False) on affected releases, which preserves the original row labels."
+keywords = { future_stack = true }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/56573"
+fixes = ["https://github.com/pandas-dev/pandas/pull/56582"]
+reported = 2023-12-20
+fixed = 2023-12-21

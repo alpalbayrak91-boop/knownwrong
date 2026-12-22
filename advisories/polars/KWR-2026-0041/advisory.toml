@@ -1,0 +1,13 @@
+id = "KWR-2026-0041"
+package = "polars"
+title = "Casting a Date outside the nanosecond range to Datetime('ns') silently wraps around to a wrong date"
+symbols = ["polars.Series.cast", "polars.Expr.cast"]
+condition = "A Date value is cast to Datetime with time unit 'ns' and the date lies outside 1677-09-22 .. 2262-04-11, so its nanosecond timestamp overflows the signed 64-bit range."
+consequence = "The cast succeeds without error but the resulting timestamp is a completely different date (e.g. 1677-09-21 becomes 2262-04-11), which is easy to miss because the dtype is correct and no exception is raised."
+workaround = "Cast to Datetime('us') or Datetime('ms') instead, or filter out dates outside the nanosecond range before casting."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/16039"
+fixes = ["https://github.com/pola-rs/polars/pull/22901"]
+reported = 2024-05-03
+fixed = 2025-05-23

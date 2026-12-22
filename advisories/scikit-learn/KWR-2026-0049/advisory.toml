@@ -1,0 +1,13 @@
+id = "KWR-2026-0049"
+package = "scikit-learn"
+title = "StratifiedGroupKFold(shuffle=True) returns test folds for the wrong groups, losing stratification"
+symbols = ["sklearn.model_selection.StratifiedGroupKFold.split"]
+condition = "With shuffle=True, a non-identity seeded permutation, and non-identical per-group class-count rows, affected releases shuffle y_counts_per_group without remapping groups_inv. The greedy assignment therefore balances one set of group rows while test indices are selected using the old group IDs."
+consequence = "The returned folds still form a valid disjoint group split, but their positive-class rates can be 0.667, 0.250 and 0.286 despite a global rate of 0.333 and an existing perfectly stratified partition."
+workaround = "Set shuffle=False on affected releases (random_state is then ignored), or upgrade to a release containing the fix."
+kind = "wrong rows or labels"
+typical = "some"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/32478"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/32540"]
+reported = 2025-10-11
+fixed = 2025-10-29

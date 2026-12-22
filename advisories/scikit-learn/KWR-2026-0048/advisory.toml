@@ -1,0 +1,14 @@
+id = "KWR-2026-0048"
+package = "scikit-learn"
+title = "f1_score with zero_division=1 returns 1.0 instead of 0.0 for a class that is present and predicted but has no true positives"
+symbols = ["sklearn.metrics.f1_score"]
+condition = "zero_division=1 and a class whose F1 is returned or averaged has TP=0, FP>0 and FN>0: the class is both present and predicted, but never correctly."
+consequence = "That class scores F1 1.0 instead of 0.0, inflating binary, macro or weighted scores and hiding a class that was present and predicted but never classified correctly."
+workaround = "Compute F1 from the confusion matrix counts directly, or use zero_division=0 and handle the all-zero case separately."
+keywords = { zero_division = 1 }
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/26965"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/27577"]
+reported = 2023-08-01
+fixed = 2023-12-11

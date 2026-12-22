@@ -2,7 +2,8 @@
 
 Sokal-Michener distance is 2*(ntf + nft) / (ntt + nff + 2*(ntf + nft)), where the
 counts are weighted sums over the positions.  Before the fix, ntf and nft were
-computed without the weights, so any non-uniform weight vector gives a wrong value.
+computed without the weights, so the value is wrong whenever the weights change
+the mismatch total while some weighted match remains.
 """
 
 
@@ -13,10 +14,14 @@ def cases():
          {"u": [1, 1, 0], "v": [1, 0, 0], "w": [1.0, 5.0, 1.0]}),
         ("mixed matches and mismatches, unequal weights", True,
          {"u": [1, 0, 1, 0], "v": [1, 1, 0, 0], "w": [1.0, 2.0, 4.0, 3.0]}),
-        ("uniform weights", False, {"u": [1, 0], "v": [1, 1], "w": [1.0, 1.0]}),
+        ("uniform weights of 2 still change the mismatch total", True,
+         {"u": [1, 0, 1], "v": [1, 1, 0], "w": [2.0, 2.0, 2.0]}),
+        ("uniform weights of 1", False, {"u": [1, 0], "v": [1, 1], "w": [1.0, 1.0]}),
         ("no weights given", False, {"u": [1, 0, 1], "v": [1, 1, 0], "w": None}),
         ("identical vectors, weights irrelevant", False,
          {"u": [1, 0, 1], "v": [1, 0, 1], "w": [1.0, 3.0, 7.0]}),
+        ("no weighted match, both formulas saturate at 1", False,
+         {"u": [0, 0], "v": [1, 0], "w": [1.0, 0.2]}),
     ]
 
 

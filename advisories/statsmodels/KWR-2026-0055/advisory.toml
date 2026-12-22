@@ -1,0 +1,13 @@
+id = "KWR-2026-0055"
+package = "statsmodels"
+title = "UECM.from_ardl(...).fit().resid returns level-minus-difference values instead of ARDL residuals"
+symbols = ["statsmodels.tsa.ardl.UECM.fit"]
+condition = "For a UECM created with UECM.from_ardl(ardl) and then fitted, accessing the result's resid property subtracts fitted changes from the level endogenous series instead of using changes in that series. This affects the residuals regardless of the ARDL lag orders."
+consequence = "An analyst sees otherwise plausible fit output but residuals on the scale of the level series, silently distorting serial-correlation and other residual diagnostics."
+workaround = "Use the original fitted ARDL's resid property, which gives the correct UECM residuals."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/9323"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/9390"]
+reported = 2024-07-30
+fixed = 2024-10-15

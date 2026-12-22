@@ -1,7 +1,8 @@
 """sympy.ask(Q.real(I*x)) says False for a real symbol x that may be zero.
 
-0 is real, so I*x is real whenever x == 0.  A real symbol without a nonzero
-assumption may be zero, so the correct answer is None (unknown), not False.
+0 is real, so I*x is real whenever x == 0, and I*x is not real when x != 0.
+A real symbol without a nonzero assumption may be either, so the correct
+answer is None (unknown), not False.
 """
 
 

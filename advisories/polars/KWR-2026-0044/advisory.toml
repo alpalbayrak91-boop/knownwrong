@@ -1,0 +1,13 @@
+id = "KWR-2026-0044"
+package = "polars"
+title = "polars count().over() returns group size instead of non-null count after cum_sum() with nulls"
+symbols = ["polars.Expr.count"]
+condition = "A group contains nulls and count() is applied directly to cum_sum() inside over(), as in pl.col('x').cum_sum().count().over('g'), so count operates on the aggregated list produced by cum_sum. The fast path counts the list length, including null elements; groups without nulls, plain x.count().over('g'), and materializing cum_sum first are unaffected."
+consequence = "The per-group count silently equals the group size wherever nulls occur, overstating the non-null count with plausible-looking integer values."
+workaround = "Materialize cum_sum().over(...) in a first with_columns call, then apply count().over(...) to the resulting column."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/27031"
+fixes = ["https://github.com/pola-rs/polars/pull/27032"]
+reported = 2026-03-24
+fixed = 2026-03-25
