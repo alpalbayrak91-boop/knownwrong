@@ -100,8 +100,9 @@ def environment(package: str, rel: Release, extra: Iterable[str], where: Path) -
     error = None
     for days in SETTLE:
         cutoff = min(rel.uploaded + timedelta(days=days), datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        r = subprocess.run(["uv", "pip", "install", "-q", "--python", str(where / "bin" / "python"), "--only-binary", ":all:",
-                            "--exclude-newer", cutoff, f"{package}=={rel.version}", *extra], capture_output=True, text=True)
+        cmd = ["uv", "pip", "install", "-q", "--python", str(where / "bin" / "python"), "--only-binary", ":all:",
+               "--exclude-newer", cutoff, f"{package}=={rel.version}", *extra]
+        r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode == 0:
             return None
         error = error or r.stderr.strip()[-800:] or f"exit code {r.returncode}"
