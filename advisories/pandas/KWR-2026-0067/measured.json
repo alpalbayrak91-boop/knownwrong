@@ -1,151 +1,151 @@
 {
- "first_affected": "1.5.0",
+ "first_affected": "2.0.0",
  "last_affected": "2.3.3",
  "first_fixed": "3.0.0",
- "oldest_measured": "1.5.0",
+ "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
- "oldest_is_affected": true,
+ "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51152102912",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51159677370",
  "releases": {
   "0.25.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "affected",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "2.0.0": {
@@ -165,55 +165,55 @@
    "python": "3.11.18"
   },
   "2.1.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.1.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.1.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.1.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.1.4": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.2.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.2.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.2.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.2.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "2.3.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "2.3.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "2.3.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "2.3.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.14.11"
   },
   "3.0.0": {
@@ -253,29 +253,8 @@
    "python": "3.14.11"
   }
  },
- "example_release": "2.0.3",
+ "example_release": "2.3.3",
  "example": [
-  {
-   "name": "us index, iso",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "{'testcol': {'1970-01-20T08:36:12.153': 12}}",
-   "expected": "{'testcol': {'2023-01-01T11:22:33.123': 12}}"
-  },
-  {
-   "name": "s index, iso",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "{'testcol': {'1970-01-01T00:00:01.672': 12}}",
-   "expected": "{'testcol': {'2023-01-01T11:22:33.000': 12}}"
-  },
-  {
-   "name": "ms index, iso",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "{'testcol': {'1970-01-01T00:27:03.744': 12}}",
-   "expected": "{'testcol': {'2021-06-15T08:00:00.250': 12}}"
-  },
   {
    "name": "us index, epoch",
    "trigger": true,
@@ -291,25 +270,32 @@
    "expected": "{'testcol': {'1672572153000': 12}}"
   },
   {
-   "name": "ns index, iso",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "{'testcol': {'2023-01-01T11:22:33.123': 12}}",
-   "expected": "{'testcol': {'2023-01-01T11:22:33.123': 12}}"
+   "name": "ms index, epoch",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'testcol': {'1623744': 12}}",
+   "expected": "{'testcol': {'1623744000250': 12}}"
   },
   {
-   "name": "ns index, epoch with fractional seconds",
+   "name": "ns index, same microsecond timestamp",
    "trigger": false,
    "outcome": "right",
    "observed": "{'testcol': {'1672572153123': 12}}",
    "expected": "{'testcol': {'1672572153123': 12}}"
   },
   {
-   "name": "ns index, epoch with whole seconds",
+   "name": "ns index, same whole-second timestamp",
    "trigger": false,
    "outcome": "right",
    "observed": "{'testcol': {'1672572153000': 12}}",
    "expected": "{'testcol': {'1672572153000': 12}}"
+  },
+  {
+   "name": "ns index, same millisecond timestamp",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'testcol': {'1623744000250': 12}}",
+   "expected": "{'testcol': {'1623744000250': 12}}"
   }
  ]
 }

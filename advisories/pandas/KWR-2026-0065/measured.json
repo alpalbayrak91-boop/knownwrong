@@ -1,43 +1,43 @@
 {
- "first_affected": "1.1.0",
+ "first_affected": "0.25.2",
  "last_affected": "1.5.3",
  "first_fixed": "2.0.0",
- "oldest_measured": "1.1.0",
+ "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51152102912",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51159677370",
  "releases": {
   "0.25.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.1.0": {
@@ -291,18 +291,18 @@
    "expected": "['NaT', '1900-01-01T00:00:00']"
   },
   {
-   "name": "UTC, axis=0 column-wise, skipna=False",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['NaT', '1900-01-02T00:00:00+00:00']",
-   "expected": "['NaT', '1900-01-02T00:00:00+00:00']"
-  },
-  {
    "name": "UTC, skipna=False, no NaT at all",
    "trigger": false,
    "outcome": "right",
    "observed": "['1900-01-02T00:00:00+00:00', '1900-01-01T00:00:00+00:00']",
    "expected": "['1900-01-02T00:00:00+00:00', '1900-01-01T00:00:00+00:00']"
+  },
+  {
+   "name": "UTC, skipna=False, NaT in last column",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['NaT', '1900-01-01T00:00:00+00:00']",
+   "expected": "['NaT', '1900-01-01T00:00:00+00:00']"
   }
  ]
 }

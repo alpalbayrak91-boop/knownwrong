@@ -1,0 +1,137 @@
+{
+ "first_affected": "0.12.0",
+ "last_affected": "0.13.1",
+ "first_fixed": "0.13.2",
+ "oldest_measured": "0.12.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51159677370",
+ "releases": {
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.13.1",
+ "example": [
+  {
+   "name": "add, known seasonal, period 4",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[8.99860007, -1.0014998200069998, -5.999899770024999, 1.001300189952003]",
+   "expected": "[10.0, 0.0, -5.0, 2.0]"
+  },
+  {
+   "name": "add, known seasonal, period 3",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0005999699999999339, 1.000499930003, 2.00019990001]",
+   "expected": "[1.0, 2.0, 3.0]"
+  },
+  {
+   "name": "add, known seasonal, period 5",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[2.9988000599999998, -1.999799920006, -0.49999991001399935, 0.999500119977002, -3.9986999300349955]",
+   "expected": "[4.0, -1.0, 0.5, 2.0, -3.0]"
+  },
+  {
+   "name": "add, symmetric seasonal (order irrelevant)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.9999408850893473, 1.999999994088509, 1.9999999999994087, 0.9999999999999999]",
+   "expected": "[1.0, 2.0, 2.0, 1.0]"
+  },
+  {
+   "name": "add, constant seasonal",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1.9999320602151824, 1.9999999932060215, 1.9999999999993205]",
+   "expected": "[2.0, 2.0, 2.0]"
+  },
+  {
+   "name": "add, period 2, symmetric",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[2.999922733549077, 2.999999992273355]",
+   "expected": "[3.0, 3.0]"
+  }
+ ]
+}

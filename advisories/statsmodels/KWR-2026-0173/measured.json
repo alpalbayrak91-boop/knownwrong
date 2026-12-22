@@ -1,0 +1,144 @@
+{
+ "first_affected": "0.13.0",
+ "last_affected": "0.13.5",
+ "first_fixed": "0.14.0",
+ "oldest_measured": "0.13.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51159677370",
+ "releases": {
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "missing",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "missing",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.13.5",
+ "example": [
+  {
+   "name": "theta=0.05",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.00536468181489802",
+   "expected": "0.00555541667257152"
+  },
+  {
+   "name": "theta=0.01",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.0036572614470440357",
+   "expected": "0.0011111100000018896"
+  },
+  {
+   "name": "theta=0.001",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.476726032350939",
+   "expected": "0.00011111111000000002"
+  },
+  {
+   "name": "theta=0.0001",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-47.68370329396576",
+   "expected": "1.1111111110000001e-05"
+  },
+  {
+   "name": "theta=0.5",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.05541534697626993",
+   "expected": "0.05541725431009595"
+  },
+  {
+   "name": "theta=1.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.11001805961184852",
+   "expected": "0.1100185364489934"
+  },
+  {
+   "name": "theta=2.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.21389445001033436",
+   "expected": "0.2138945692196177"
+  }
+ ]
+}
