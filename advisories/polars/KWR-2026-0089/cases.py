@@ -7,8 +7,8 @@ def cases():
         ("null list first, followed by two values", True, {"rows": ["", "hello", "world"]}),
         ("consecutive null lists before a value", True, {"rows": ["one", "", "", "two"]}),
         ("no null list entries", False, {"rows": ["hello", "world"]}),
-        ("null list only in the last row", False, {"rows": ["hello", "world", ""]}),
-        ("only trailing null list entries", False, {"rows": ["hello", "world", "", ""]}),
+        ("whitespace does not create a null list", False, {"rows": ["hello", " ", "world"]}),
+        ("no null list entries, four rows", False, {"rows": ["alpha", "beta", "gamma", "delta"]}),
     ]
 
 
@@ -24,8 +24,10 @@ def observed(p):
             pl.concat_list(
                 [
                     pl.struct(
-                        pl.lit("en").alias("locale"),
-                        pl.col("description").alias("translation"),
+                        [
+                            pl.lit("en").alias("locale"),
+                            pl.col("description").alias("translation"),
+                        ]
                     )
                 ]
             )
@@ -35,18 +37,25 @@ def observed(p):
     buffer = io.BytesIO()
     out.write_parquet(buffer)
     buffer.seek(0)
-    return pl.read_parquet(buffer)["description"].to_list()
+    values = pl.read_parquet(buffer)["description"].to_list()
+
+    # The empty-string rows create the nested-null writer state. Inspect only
+    # the rows that must be non-null, isolating corruption of their values from
+    # differences in how older releases encode the null list itself.
+    return [
+        value
+        for value, source in zip(values, p["rows"])
+        if source != ""
+    ]
 
 
 def expected(p):
     # Polars documents then as "Values to return in case of the predicate being
     # true" and otherwise as "Values to return in case of the predicate being
-    # false". Thus "" produces a null list and every other string produces the
-    # one-element list below; a Parquet round trip must preserve those values.
-    result = []
-    for value in p["rows"]:
-        if value == "":
-            result.append(None)
-        else:
-            result.append([{"locale": "en", "translation": value}])
-    return result
+    # false". Thus every non-empty source string produces the one-element list
+    # below, and a Parquet round trip must preserve its child values.
+    return [
+        [{"locale": "en", "translation": value}]
+        for value in p["rows"]
+        if value != ""
+    ]

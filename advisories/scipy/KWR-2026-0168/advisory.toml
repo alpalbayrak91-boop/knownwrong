@@ -1,0 +1,13 @@
+id = "KWR-2026-0168"
+package = "scipy"
+title = "Rotation.from_matrix can return a rotation far from the nearest proper rotation for some non-orthonormal input matrices"
+symbols = ["scipy.spatial.transform.Rotation.from_matrix"]
+condition = "Positive-determinant matrices far from orthonormality can trigger the inaccurate direct Markley extraction; demonstrated wrong-value inputs are 0.5 or 2 times Rz(90°) and the shear [[1,0.5,0],[0,1,0],[0,0,1]]."
+consequence = "On affected inputs, as_matrix() can return a rotation tens of degrees from the nearest proper rotation—22.6° in the 0.5-scaled documentation example—without raising or warning, so downstream orientations can be incorrect."
+workaround = "Compute U, _, Vt = np.linalg.svd(m). If np.linalg.det(U @ Vt) < 0, negate the last column of U; then pass U @ Vt to Rotation.from_matrix."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/22417"
+fixes = ["https://github.com/scipy/scipy/pull/22418"]
+reported = 2025-01-28
+fixed = 2025-01-30

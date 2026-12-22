@@ -1,0 +1,13 @@
+id = "KWR-2026-0150"
+package = "pandas"
+title = "DataFrame.from_records turns values under a None record key into an all-NaN column"
+symbols = ["pandas.DataFrame.from_records"]
+condition = "Called without columns on a list of dictionaries where at least one dictionary uses None as a key, from_records discards that key's values and makes the corresponding column entirely NaN."
+consequence = "The analyst sees a NaN-labelled column containing only NaN, so a real extra field looks empty and its contents are silently lost."
+workaround = "Rename each None key to a non-missing key such as 'extra' before calling from_records."
+kind = "wrong conversion"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/63889"
+fixes = ["https://github.com/pandas-dev/pandas/pull/64104"]
+reported = 2026-01-26
+fixed = 2026-02-10

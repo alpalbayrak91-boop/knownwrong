@@ -1,0 +1,13 @@
+id = "KWR-2026-0160"
+package = "polars"
+title = "In `group_by`, an expression-valued quantile argument is evaluated once on the whole frame and reused for every group"
+symbols = ["polars.DataFrame.group_by", "polars.LazyFrame.group_by"]
+condition = "In `group_by(...).agg(...)`, `pl.col(...).quantile(q_expr)` uses an aggregated expression meant to give one scalar q per group, such as `pl.col('q').first()`. Affected releases evaluate `q_expr` once over the whole frame and reuse that q for every group, so a group is wrong when its own q selects a different quantile."
+consequence = "Groups silently use a frame-wide q instead of their own, giving plausible but wrong order statistics whenever different q values select different results; with `.first()` the reused q comes from the first row of the input frame."
+workaround = "On an affected release, partition the data by the group keys and compute each group separately in Python, passing that group's q as a scalar literal to `quantile`, then combine the results."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/25888"
+fixes = ["https://github.com/pola-rs/polars/pull/30902"]
+reported = 2025-12-28
+fixed = 2026-11-19

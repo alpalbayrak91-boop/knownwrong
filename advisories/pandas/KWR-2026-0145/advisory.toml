@@ -1,0 +1,14 @@
+id = "KWR-2026-0145"
+package = "pandas"
+title = "Series.unstack(sort=False) misplaces values when MultiIndex row groups are interleaved"
+symbols = ["pandas.Series.unstack"]
+condition = "sort=False is used on a two-level MultiIndex Series in which an outer-level label recurs after another outer-level label, so records for different output rows are interleaved and input order differs from the unstacked frame's row-major order."
+consequence = "The frame has plausible row and column labels but contains numbers belonging to other keys, making the corrupted pivot easy to overlook."
+workaround = "Use unstack(sort=True) for the correct key-to-value mapping, then reindex rows and columns if first-appearance order is required."
+keywords = { sort = false }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/55516"
+fixes = ["https://github.com/pandas-dev/pandas/pull/56357"]
+reported = 2023-10-14
+fixed = 2024-05-21

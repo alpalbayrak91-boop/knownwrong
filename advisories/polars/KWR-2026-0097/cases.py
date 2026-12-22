@@ -6,7 +6,7 @@ def cases():
         ("first + len, 3 rows", True, {"a": [1, 2, 3], "slice": "first", "k": 1}),
         ("head(2) + len, 5 rows", True, {"a": [1, 2, 3, 4, 5], "slice": "head", "k": 2}),
         ("tail(2) + len, 4 rows", True, {"a": [1, 2, 3, 4], "slice": "tail", "k": 2}),
-        ("slice(1,2) + len, 6 rows", True, {"a": [1, 2, 3, 4, 5, 6], "slice": "slice", "k": 2}),
+        ("slice(0,2) + len, 6 rows", True, {"a": [1, 2, 3, 4, 5, 6], "slice": "slice", "k": 2}),
         ("max + len, 3 rows (no slice)", False, {"a": [1, 2, 3], "slice": "max", "k": 1}),
         ("first + len, 1 row (slice length equals input length)", False, {"a": [7], "slice": "first", "k": 1}),
         ("head(3) + len, 3 rows (slice covers whole frame)", False, {"a": [1, 2, 3], "slice": "head", "k": 3}),
@@ -17,7 +17,8 @@ def cases():
 def observed(p):
     import polars as pl
 
-    lf = pl.LazyFrame({"a": p["a"]})
+    # Build the frame from a dict of columns (works on every release).
+    lf = pl.DataFrame({"a": p["a"]}).lazy()
     col = pl.col("a")
     if p["slice"] == "first":
         s = col.first()

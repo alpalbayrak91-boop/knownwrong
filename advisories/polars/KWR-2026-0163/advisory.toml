@@ -1,0 +1,14 @@
+id = "KWR-2026-0163"
+package = "polars"
+title = "Streaming engine leaks temp join-key columns and drops right-side payload columns after cross join + equality filter"
+symbols = ["polars.LazyFrame.collect"]
+condition = "A successful streaming collect where a cross join is filtered by an equality of computed expressions on opposite inputs, rewritten to an equi-join on temporary keys, with at least one surviving row and ordinary columns selected."
+consequence = "The streaming result's column names are wrong: temporary _POLARS_TMP_* key columns appear and right-side payload columns vanish, so downstream code silently reads the wrong columns."
+workaround = "Rewrite the equality as (s & d) | (~s & ~d) so the predicate is not turned into a join key, or collect with engine=\"in-memory\"."
+keywords = { engine = "streaming" }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28264"
+fixes = ["https://github.com/pola-rs/polars/pull/28446"]
+reported = 2026-07-07
+fixed = 2026-07-22

@@ -1,6 +1,6 @@
 id = "KWR-2026-0097"
 package = "polars"
-title = "Default-optimized lazy select can make pl.len() beside a column slice return the sliced row count instead of the input row count"
+title = "Default-optimized lazy select makes pl.len() beside a column slice return the sliced row count instead of the input row count"
 symbols = ["polars.LazyFrame.select", "polars.LazyFrame.collect"]
 condition = "A default-optimized collect of a lazy select over one frame projects pl.len() alongside col.first(), col.head(k), col.tail(k) or col.slice(...), and the slice is shorter than the input frame."
 consequence = "pl.len() silently returns the sliced row count instead of the input frame's row count, while eager and unoptimized-lazy evaluation return the input count, so downstream code uses a plausible but wrong count."

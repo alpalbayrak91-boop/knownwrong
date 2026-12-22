@@ -1,0 +1,14 @@
+id = "KWR-2026-0148"
+package = "pandas"
+title = "to_datetime with format='ISO8601' and utc=True gives naive timestamps the previous element's UTC offset"
+symbols = ["pandas.to_datetime"]
+condition = "In a sequence parsed with format='ISO8601' and utc=True, a run of offset-naive elements directly after an offset-aware element with a nonzero UTC offset is interpreted with that retained offset instead of being localized to UTC."
+consequence = "The resulting UTC timestamp is shifted by the previous element's offset (e.g. 12 hours), and the error is invisible because the output is still a valid, correctly-typed UTC timestamp."
+workaround = "Parse the naive elements separately (or pass a list of strings with explicit 'Z' appended to naive entries) before converting to UTC."
+keywords = { format = "ISO8601", utc = true }
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/61389"
+fixes = ["https://github.com/pandas-dev/pandas/pull/61400"]
+reported = 2025-05-02
+fixed = 2025-05-06

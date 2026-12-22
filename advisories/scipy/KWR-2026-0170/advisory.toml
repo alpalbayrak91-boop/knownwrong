@@ -1,0 +1,13 @@
+id = "KWR-2026-0170"
+package = "scipy"
+title = "scipy.linalg.sqrtm returns a wrong square root for complex matrices with an isolated diagonal block"
+symbols = ["scipy.linalg.sqrtm"]
+condition = "The complex input is block diagonal with a leading isolated 1x1 block followed by a nontrivial 2x2 block, as in diag(1) followed by [[1, -1j], [1j, 2]], including conjugation or positive scaling of that matrix. The returned matrix S then violates the defining identity S @ S == A."
+consequence = "The result looks like a plausible finite matrix, but its square can differ from the input by order-one diagonal and off-diagonal entries, which is easy to miss without explicitly checking S @ S."
+workaround = "Split the input into its diagonal blocks, use scalar complex square roots for 1x1 blocks, and call sqrtm separately on each larger block."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/23278"
+fixes = ["https://github.com/scipy/scipy/pull/23279"]
+reported = 2025-07-01
+fixed = 2025-07-02

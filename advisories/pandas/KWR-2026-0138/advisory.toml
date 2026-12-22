@@ -1,0 +1,13 @@
+id = "KWR-2026-0138"
+package = "pandas"
+title = "Rolling.std() returns 0 or a wrong value just after a 1e8-scale value leaves a small-value window"
+symbols = ["pandas.core.window.rolling.Rolling.std"]
+condition = "With the default ddof=1, a fixed window of O(1) values (possibly including NaNs, but with min_periods met) is evaluated immediately after a preceding value of magnitude about 1e8 or larger rolls out, so roundoff left in the running variance is comparable to or larger than the small values' true variance."
+consequence = "Windows of visibly different small numbers can be reported as having zero or too little variability, with no exception or runtime warning; the upstream resolution was a documentation warning about numerical precision of rolling sums, not a change to the statistic."
+workaround = "On an affected release, compute each window directly in two passes, first finding its mean and then its squared deviations, rather than using the running rolling.std result (e.g. via a per-window numpy computation or rolling.apply with a two-pass function)."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/28244"
+fixes = ["https://github.com/pandas-dev/pandas/pull/36433"]
+reported = 2019-08-31
+fixed = 2020-09-18

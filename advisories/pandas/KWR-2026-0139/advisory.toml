@@ -1,0 +1,13 @@
+id = "KWR-2026-0139"
+package = "pandas"
+title = "MultiIndex.drop deletes surviving entries when a dropped tuple occurs twice apart in a non-lexsorted index"
+symbols = ["pandas.MultiIndex.drop"]
+condition = "A non-lexsorted MultiIndex in which a tuple being dropped occurs exactly twice, at non-contiguous positions with at least one surviving entry between them, and drop() receives a list of present labels including that tuple."
+consequence = "A surviving entry between the repeated labels is silently deleted as well, so a set difference or filter looks plausible but is missing rows."
+workaround = "Lexsort before dropping and use the returned index: `mi, _ = mi.sortlevel(sort_remaining=True); result = mi.drop(labels)`; survivors come back in sorted order."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/33494"
+fixes = ["https://github.com/pandas-dev/pandas/pull/38070"]
+reported = 2020-04-12
+fixed = 2020-12-02

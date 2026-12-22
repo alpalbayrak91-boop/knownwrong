@@ -1,0 +1,13 @@
+id = "KWR-2026-0141"
+package = "pandas"
+title = "PeriodIndex minus a Period returns offsets scaled by the frequency multiplier"
+symbols = ["pandas.PeriodIndex.__sub__"]
+condition = "Subtracting a Period from a PeriodIndex whose freq has a multiplier greater than 1 (e.g. '2h', '3D') returns offsets scaled by that multiplier instead of the true difference."
+consequence = "The result looks like a plausible Index of offsets, so a user computing elapsed periods gets values that are silently too large by the freq multiplier."
+workaround = "Compute the differences elementwise with a list comprehension over the PeriodIndex, or use the underlying integer ordinals."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/45999"
+fixes = ["https://github.com/pandas-dev/pandas/pull/46006"]
+reported = 2022-02-15
+fixed = 2022-02-16

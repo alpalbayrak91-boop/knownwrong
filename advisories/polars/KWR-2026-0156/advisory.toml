@@ -1,0 +1,13 @@
+id = "KWR-2026-0156"
+package = "polars"
+title = "write_ndjson can write masked-out list values into later non-null rows after when/then(None)"
+symbols = ["polars.DataFrame.write_ndjson"]
+condition = "A multi-row DataFrame has a List column v transformed with pl.when(mask).then(None).otherwise(pl.col('v')), a masked row precedes an unmasked row whose correct list differs from the masked-out source list, and the result is serialized with write_ndjson."
+consequence = "The masked row is still written as null, but a later non-null row can be written with an earlier masked-out source list instead of its own list, silently associating the wrong value with that row."
+workaround = "On the affected release, use df.to_pandas().to_json(orient='records', lines=True) and write that text, with pandas and the required conversion dependencies installed."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/18908"
+fixes = ["https://github.com/pola-rs/polars/pull/22210"]
+reported = 2024-09-24
+fixed = 2025-04-10

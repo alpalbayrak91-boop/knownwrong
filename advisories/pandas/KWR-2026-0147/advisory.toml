@@ -1,0 +1,14 @@
+id = "KWR-2026-0147"
+package = "pandas"
+title = "DataFrame.max(axis=1) on a one-column datetime64[ns] frame with NaT rounds timestamps to float64 precision"
+symbols = ["pandas.DataFrame.max"]
+condition = "With default options, the frame has exactly one datetime64[ns] column containing a NaT, and a non-NaT value whose integer nanoseconds since the epoch is not exactly representable as float64."
+consequence = "Affected non-NaT timestamps can be silently changed by the float64 round trip instead of being returned exactly, so the result need not equal the source column and exact equality checks can fail."
+workaround = "Avoid the float cast, e.g. take the max of the underlying int64 view and convert back, or use df.apply(lambda r: r.max(), axis=1)."
+keywords = { axis = 1 }
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/60646"
+fixes = ["https://github.com/pandas-dev/pandas/pull/60850"]
+reported = 2025-01-02
+fixed = 2025-02-05

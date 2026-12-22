@@ -1,0 +1,13 @@
+id = "KWR-2026-0159"
+package = "polars"
+title = "Polars Expr.slice pushdown suppresses the is_in ShapeError for mismatched-length literal Series"
+symbols = ["polars.Expr.slice"]
+condition = "An optimized lazy query applies .slice(offset, length) to is_in() between a literal Series and a list-typed Series of a different length. When slice pushdown trims both operands to the same length, the ShapeError is hidden and membership results from the sliced operands are returned."
+consequence = "A normal-looking Boolean result appears instead of the ShapeError the unsliced expression raises, with no indication that the operands were silently sliced into alignment."
+workaround = "Collect the unsliced expression first so the ShapeError is raised, then slice only a valid result."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/25486"
+fixes = ["https://github.com/pola-rs/polars/pull/25485"]
+reported = 2025-11-25
+fixed = 2025-11-26

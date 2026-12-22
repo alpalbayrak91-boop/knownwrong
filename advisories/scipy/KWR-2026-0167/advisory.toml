@@ -1,0 +1,13 @@
+id = "KWR-2026-0167"
+package = "scipy"
+title = "scipy.ndimage.zoom adds floating-point noise instead of returning the input when zoom=1"
+symbols = ["scipy.ndimage.zoom"]
+condition = "With output=None, order=3 and prefilter=True, a nonconstant float64 array is resampled with zoom=1 (or an all-ones sequence) instead of being copied; on affected releases the spline round trip produces nonzero round-off for the trigger values."
+consequence = "The array looks unchanged but differs by a few ulps, silently breaking exact equality and potentially flipping comparisons at exact thresholds."
+workaround = "Bypass zoom and return input.copy() whenever every zoom factor is 1."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/20999"
+fixes = ["https://github.com/scipy/scipy/pull/22651"]
+reported = 2024-06-20
+fixed = 2025-03-27

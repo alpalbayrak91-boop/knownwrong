@@ -15,32 +15,23 @@ def cases():
 def observed(p):
     import pandas as pd
     s = pd.Series(p["values"], dtype="timedelta64[ns]")
-    out = s.groupby(p["groups"]).transform("mean")
-    # report each row in nanoseconds as an int so the comparison is exact
-    return [int(v) for v in out.astype("int64").tolist()]
+    # numeric_only=False admits timedelta data on older releases whose default
+    # fast path otherwise raises DataError; the tested operation is unchanged.
+    out = s.groupby(p["groups"]).transform("mean", numeric_only=False)
+    # Box each result as a pandas Timedelta and report integer nanoseconds.
+    # Represent NaT as None so missing and numeric results compare directly.
+    return [None if pd.isna(v) else int(pd.Timedelta(v).value) for v in out]
 
 
 def expected(p):
-    # pandas' documented rule: NaT is a missing value and is skipped by mean(),
-    # so the group mean is the mean of the non-missing timedeltas in that group.
-    # A group whose only value is NaT has no mean and stays NaT.
+    # GroupBy.mean is documented as "Compute mean of groups, excluding missing
+    # values." NaT is the missing value for timedelta data, so each group mean
+    # uses only its valid timedeltas. A group containing only NaT stays NaT.
     day = 24 * 3600 * 10 ** 9
     vals = [None if v is None else int(v.split()[0]) * day for v in p["values"]]
     result = []
     for g in p["groups"]:
         present = [v for v, gg in zip(vals, p["groups"]) if gg == g and v is not None]
+        # All chosen means are whole numbers of nanoseconds.
         result.append(None if not present else sum(present) // len(present))
     return result
-
-
-def same(a, b):
-    # NaT is represented as None in expected(); compare elementwise
-    if len(a) != len(b):
-        return False
-    for x, y in zip(a, b):
-        if y is None:
-            if x != -(2 ** 63):
-                return False
-        elif x != y:
-            return False
-    return True

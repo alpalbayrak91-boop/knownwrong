@@ -23,7 +23,11 @@ def cases():
 def observed(p):
     import polars as pl
     values = p["values"]
-    df = pl.DataFrame({"x": pl.Series("x", values, dtype=pl.Categorical), "y": [1] * len(values)})
+    # Build the Categorical column by casting a plain string column, which works on
+    # every release (the Series(dtype=...) keyword did not exist in early versions).
+    df = pl.DataFrame({"x": values, "y": [1] * len(values)}).with_columns(
+        pl.col("x").cast(pl.Categorical)
+    )
     df = df.slice(p["slice_offset"])
     if p["sort"]:
         df = df.sort("x")

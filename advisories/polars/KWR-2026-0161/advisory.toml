@@ -1,0 +1,13 @@
+id = "KWR-2026-0161"
+package = "polars"
+title = "Lazy unique().tail(n) drops rows when n exceeds the number of distinct rows"
+symbols = ["polars.LazyFrame.unique", "polars.LazyFrame.tail"]
+condition = "A lazy unique() is immediately followed by tail(n), with n strictly greater than the number of distinct rows, on an execution path where grouped distinct consumes the resulting negative slice. The affected groups-slicing path returns an empty or incomplete frame instead of all distinct rows."
+consequence = "A deduplication query silently returns zero or too few rows, so downstream counts and reports understate the data without any error."
+workaround = "Collect immediately after unique() and then call tail(n) on the resulting eager DataFrame, preventing the tail slice from being folded into lazy distinct."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/26429"
+fixes = ["https://github.com/pola-rs/polars/pull/26442"]
+reported = 2026-02-05
+fixed = 2026-02-05

@@ -1,0 +1,13 @@
+id = "KWR-2026-0146"
+package = "pandas"
+title = "Series.isin returns True for distinct 64-bit integers above 2**53 when targets are a numpy array of the opposite signedness"
+symbols = ["pandas.Series.isin"]
+condition = "On a Series of at most 1,000,000 rows with dtype UInt64 or int64, targets are a NumPy integer array of the opposite signedness (int64 or uint64); a value above 2**53 and a distinct target round to the same float64."
+consequence = "Membership tests silently report True for values not in the target set, so filtering by isin keeps rows it should drop, and the result looks plausible because the numbers differ only in the last digits."
+workaround = "Cast both sides to object before calling isin, for example s.astype(object).isin(targets.astype(object)); passing a Python list also avoids the bug for a UInt64 Series but not for an int64 Series."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/59609"
+fixes = ["https://github.com/pandas-dev/pandas/pull/66794"]
+reported = 2024-08-26
+fixed = 2026-08-15

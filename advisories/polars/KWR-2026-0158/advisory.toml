@@ -1,0 +1,13 @@
+id = "KWR-2026-0158"
+package = "polars"
+title = "polars rolling_mean returns NaN for finite windows after a null and a NaN"
+symbols = ["polars.Series.rolling_mean", "polars.Expr.rolling_mean"]
+condition = "On Float64 input with a leading null and a later NaN, once enough finite values follow to produce at least two consecutive finite-only rolling windows, rolling_mean returns NaN for the second and later finite-only windows instead of their means. This is not limited to min_samples < window_size."
+consequence = "Valid rolling means silently become NaN after earlier missing and non-finite data, resembling legitimate NaN propagation and making the damaged tail easy to overlook."
+workaround = "Compute the affected windows explicitly from their non-null values, propagating NaN, instead of relying on rolling_mean on an affected release."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/23115"
+fixes = ["https://github.com/pola-rs/polars/pull/23482"]
+reported = 2025-06-06
+fixed = 2025-07-09

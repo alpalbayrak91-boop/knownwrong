@@ -1,0 +1,13 @@
+id = "KWR-2026-0144"
+package = "pandas"
+title = "DataFrame.rolling with a time window on a non-nanosecond datetime index returns wrong window sums"
+symbols = ["pandas.DataFrame.rolling", "pandas.Series.rolling"]
+condition = "rolling() uses a fixed-duration time window on a monotonic DatetimeIndex stored as 's', 'ms' or 'us' rather than 'ns', and the unit mismatch changes which rows fall in the window."
+consequence = "The window is interpreted at the wrong resolution and becomes too wide, so rolling aggregates silently include rows outside the requested interval and look like plausible cumulative sums."
+workaround = "Convert the index to nanosecond resolution with index.as_unit('ns') before calling rolling()."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/55106"
+fixes = ["https://github.com/pandas-dev/pandas/pull/55173"]
+reported = 2023-09-12
+fixed = 2023-10-26

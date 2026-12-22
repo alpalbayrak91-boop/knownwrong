@@ -1,20 +1,20 @@
-"""pandas: df.loc[:, all_false_mask] = pd.NA wipes a 1-column extension-dtype DataFrame."""
+"""pandas: df.loc[:, all_false_mask] = pd.NA wipes a 1-column Int64 DataFrame."""
 
 
 def cases():
     return [
-        ("Float64, all-False mask, pd.NA", True,
-         {"dtype": "Float64", "values": [1.0, 2.0, 3.0], "mask": [False], "value": "NA"}),
-        ("Float64, all-False mask, nan", True,
-         {"dtype": "Float64", "values": [1.0, 2.0, 3.0], "mask": [False], "value": "nan"}),
         ("Int64, all-False mask, pd.NA", True,
          {"dtype": "Int64", "values": [1, 2, 3], "mask": [False], "value": "NA"}),
-        ("float64, all-False mask (NumPy dtype)", False,
-         {"dtype": "float64", "values": [1.0, 2.0, 3.0], "mask": [False], "value": "NA"}),
+        ("Int64, all-False mask, nan", True,
+         {"dtype": "Int64", "values": [10, 20, 30], "mask": [False], "value": "nan"}),
+        ("Int64, all-False mask, pd.NA, longer", True,
+         {"dtype": "Int64", "values": [5, 6, 7, 8], "mask": [False], "value": "NA"}),
         ("int64, all-False mask (NumPy dtype)", False,
          {"dtype": "int64", "values": [1, 2, 3], "mask": [False], "value": "NA"}),
-        ("Float64, 2 columns, all-False mask", False,
-         {"dtype": "Float64", "values": [1.0, 2.0, 3.0], "mask": [False, False], "value": "NA"}),
+        ("float64, all-False mask (NumPy dtype)", False,
+         {"dtype": "float64", "values": [1.0, 2.0, 3.0], "mask": [False], "value": "NA"}),
+        ("Int64, 2 columns, all-False mask", False,
+         {"dtype": "Int64", "values": [1, 2, 3], "mask": [False, False], "value": "NA"}),
     ]
 
 

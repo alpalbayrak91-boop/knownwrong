@@ -1,0 +1,13 @@
+id = "KWR-2026-0157"
+package = "polars"
+title = "Expr.list.unique adds false and true to null-only rows in multi-row boolean list columns"
+symbols = ["polars.Expr.list.unique"]
+condition = "With the default list.unique() on a multi-row List(Boolean) column, a null-only list row is followed by rows that supply valid false and true values. The affected release reads beyond the row's bitmap slice and returns [false, true, null] for that row instead of [null]."
+consequence = "An analyst sees false and true among the distinct values of lists that contained only missing data, and the plausible list[bool] output gives no warning."
+workaround = "Cast the list column to List(Int8) before calling list.unique, then cast the result back to List(Boolean)."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/22753"
+fixes = ["https://github.com/pola-rs/polars/pull/22759"]
+reported = 2025-05-14
+fixed = 2025-05-16

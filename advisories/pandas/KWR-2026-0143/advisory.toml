@@ -1,0 +1,13 @@
+id = "KWR-2026-0143"
+package = "pandas"
+title = "IntervalIndex.is_overlapping falsely reports overlap for some layouts with a zero-length interval"
+symbols = ["pandas.IntervalIndex.is_overlapping"]
+condition = "Using the default closed='right', construct the issue's 17 otherwise disjoint intervals with interval 8 empty (left[7] == right[7] == left[8]); translating every endpoint by the same constant also triggers the false positive."
+consequence = "A validation check can silently reject a valid, non-overlapping index as overlapping, and adding or removing an unrelated end interval can make the false positive disappear."
+workaround = "For these right-closed indexes, explicitly test each pair with max(left_i, left_j) < min(right_i, right_j) instead of relying on the property."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/49581"
+fixes = ["https://github.com/pandas-dev/pandas/pull/49933"]
+reported = 2022-11-08
+fixed = 2022-12-05

@@ -1,0 +1,13 @@
+id = "KWR-2026-0137"
+package = "pandas"
+title = "read_json can silently round large integer strings through float64 during dtype inference"
+symbols = ["pandas.read_json"]
+condition = "With no dtype passed, a column of integer strings inferred as int64 is converted through float64. Int64-range values above 2**53 lose precision unless exactly representable as float64; some 16-digit values are affected, some 17-digit values are not."
+consequence = "The column still looks like a normal int64 column, but values such as 9999999999999999 silently become 10000000000000000, which is easy to miss because dtype and shape are unchanged."
+workaround = "Pass dtype=int (or dtype='int64') to read_json so the strings are parsed directly as integers."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/20608"
+fixes = ["https://github.com/pandas-dev/pandas/pull/59284"]
+reported = 2018-04-04
+fixed = 2024-09-24

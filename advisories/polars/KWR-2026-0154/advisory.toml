@@ -1,0 +1,13 @@
+id = "KWR-2026-0154"
+package = "polars"
+title = "SQL join with same-named columns returns the left table's value for both aliases"
+symbols = ["polars.SQLContext.execute"]
+condition = "In a SQLContext inner join, both input tables have a same-named non-key column and the SELECT list projects that column from each side under different aliases, such as a.data AS d1 and b.data AS d2. The right-hand projection silently receives the left table's values."
+consequence = "The result has the expected rows, column names, and dtypes, but the right-hand alias duplicates left-side data, silently corrupting comparisons between the two sources."
+workaround = "Rename the shared non-key column in one input frame before registering it, and update the query to use the distinct source names."
+kind = "wrong join or match"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/16255"
+fixes = ["https://github.com/pola-rs/polars/pull/16507"]
+reported = 2024-05-15
+fixed = 2024-05-29

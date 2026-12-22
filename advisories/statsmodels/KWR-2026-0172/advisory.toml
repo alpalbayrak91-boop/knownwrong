@@ -1,0 +1,13 @@
+id = "KWR-2026-0172"
+package = "statsmodels"
+title = "ETSModel reverses known initial_seasonal states during seasonal initialization"
+symbols = ["statsmodels.tsa.exponential_smoothing.ets.ETSModel.fit"]
+condition = "An additive seasonal ETS model (seasonal='add', seasonal_periods > 1) is fitted with initialization_method='known' and a non-palindromic initial_seasonal array; the seasonal states are then applied in reverse order."
+consequence = "The seasonal states are assigned to the wrong periods, which can distort the fitted seasonal component and forecasts; fit() still returns normally, and plausible smoothing parameters do not reveal the ordering error."
+workaround = "Pass initial_seasonal reversed (initial_seasonal[::-1]) so the reversed internal ordering restores the intended pattern."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/7893"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/7906"]
+reported = 2021-11-19
+fixed = 2021-11-26

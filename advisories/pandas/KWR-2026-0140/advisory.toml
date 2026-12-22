@@ -1,0 +1,14 @@
+id = "KWR-2026-0140"
+package = "pandas"
+title = "DataFrame.shift(axis=1) shifts multi-block frames block by block, producing spurious NaNs at block boundaries"
+symbols = ["pandas.DataFrame.shift"]
+condition = "On pandas 1.1.0, the DataFrame is built with pd.concat(..., axis=1) and retains multiple internal blocks, and shift(axis=1) is called with 0 < abs(periods) < df.shape[1], so values should cross a block boundary."
+consequence = "Each internal block is shifted independently. Values that should move between blocks are replaced by NaN, while values shifted within a block remain correct; the shape and column labels are preserved."
+workaround = "Rebuild the frame as a single block before shifting, e.g. pd.DataFrame(df.to_numpy(), index=df.index, columns=df.columns).shift(periods, axis=1), noting that this may homogenize dtypes."
+keywords = { axis = 1 }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/35488"
+fixes = ["https://github.com/pandas-dev/pandas/pull/35578"]
+reported = 2020-07-31
+fixed = 2020-08-07
