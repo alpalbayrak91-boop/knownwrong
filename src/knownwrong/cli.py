@@ -49,7 +49,8 @@ def cmd_check(args: argparse.Namespace) -> int:
                  if f.level in ("likely", "called") or args.all or (f.level == "maybe" and args.maybe)]
         for f in shown:
             a = f.advisory
-            print(f"\n{a.id}  {a.package} {f.version}" + ("  LIKELY" if f.level == "likely" else "") + f"\n  {a.title}")
+            likely = "  LIKELY" if f.level == "likely" else ""
+            print(f"\n{a.id}  {a.package} {f.version}{likely}\n  {a.title}")
             for c in f.calls[:3]:
                 print(f"      {c.file}:{c.line}: {c.text}")
             if len(f.calls) > 3:
@@ -62,9 +63,9 @@ def cmd_check(args: argparse.Namespace) -> int:
         n = {k: sum(f.level == k for f in findings) for k in scan.ORDER}
         known = sorted({a.package for a in advisories} & set(versions))
         print(f"\nVersions from {source}. Covered packages in use: {', '.join(known) or 'none'}.")
-        print(f"{n['likely'] + n['called']} known wrong results in functions you call, {n['likely']} of them under common "
-              f"conditions.\n{n['maybe']} more in methods that share a name with one you call (--maybe), {n['installed']} in "
-              "functions you do not seem to use (--all).")
+        print(f"{n['likely'] + n['called']} known wrong results in functions you call, {n['likely']} of them under "
+              f"common conditions.\n{n['maybe']} more in methods that share a name with one you call (--maybe), "
+              f"{n['installed']} in functions you do not seem to use (--all).")
         print("No finding does not mean that a result is right. It means that this database knows nothing about it.")
     for u in unreadable:
         print(f"could not parse {u}", file=sys.stderr)
