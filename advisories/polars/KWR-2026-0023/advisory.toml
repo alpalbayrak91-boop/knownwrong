@@ -1,0 +1,14 @@
+id = "KWR-2026-0023"
+package = "polars"
+title = "Streaming group_by on a literal with pl.len() returns 1 instead of the row count"
+symbols = ["polars.LazyFrame.collect"]
+condition = "The query groups a LazyFrame by a literal expression (e.g. pl.lit(\"G\")) and aggregates with pl.len(), and is collected with engine=\"streaming\" on a frame with more than one row."
+consequence = "The single output group reports len = 1 regardless of the number of input rows, so a row count silently collapses to one and looks plausible."
+workaround = "Collect with engine=\"in-memory\" (the default) or use pl.col(\"a\").len() instead of pl.len()."
+keywords = { engine = "streaming" }
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/23868"
+fixes = ["https://github.com/pola-rs/polars/pull/24153"]
+reported = 2025-08-01
+fixed = 2025-08-21

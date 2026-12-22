@@ -1,0 +1,14 @@
+id = "KWR-2026-0027"
+package = "statsmodels"
+title = "combine_effects with method_re='pm' returns tau2=0 when tau2_start is above the positive root"
+symbols = ["statsmodels.stats.meta_analysis.combine_effects"]
+condition = "method_re='pm' and tau2_start is strictly greater than the positive solution of the Paule-Mandel equation Q(tau2) = k - 1 (which exists when Q(0) > k - 1); the iteration then sees a negative estimating error at a positive tau2 and resets tau2 to 0."
+consequence = "The between-study variance collapses to 0, so the random-effects standard error and confidence interval are far too narrow and the heterogeneity is silently reported as absent."
+workaround = "Pass tau2_start=0 (or any value at or below the root) so the iteration approaches the root from below."
+keywords = { method_re = "pm" }
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/12144"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/12145"]
+reported = 2026-12-15
+fixed = 2026-12-20

@@ -1,0 +1,13 @@
+id = "KWR-2026-0015"
+package = "numpy"
+title = "numpy ufunc.at silently skips updates when indices is an array containing negative integers"
+symbols = ["numpy.add.at", "numpy.multiply.at", "numpy.subtract.at"]
+condition = "The indices argument is an array (or list) of integers that contains at least one negative value, rather than a scalar index; the update for those negative positions is silently dropped."
+consequence = "The target array is left unchanged at the positions addressed by negative indices, so accumulations look plausible but are missing contributions, and no error is raised."
+workaround = "Convert negative indices to their positive equivalents (idx % len(x)) before calling ufunc.at, or pass the index as a scalar."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/numpy/numpy/issues/24147"
+fixes = ["https://github.com/numpy/numpy/pull/24150"]
+reported = 2023-07-08
+fixed = 2023-07-09

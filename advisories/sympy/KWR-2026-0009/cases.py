@@ -1,36 +1,55 @@
-"""sympy.ask(Q.integer(...)) wrongly reports quotients of integers as integers."""
+"""sympy.ask(Q.integer(...)) wrongly reports unrestricted integer-symbol quotients as integers."""
+from fractions import Fraction
 
 
 def cases():
     return [
-        ("x/y with integer x, y", True, {"expr": "x/y", "assumptions": ["x", "y"]}),
-        ("1/x with integer x", True, {"expr": "1/x", "assumptions": ["x"]}),
-        ("2/x with integer x", True, {"expr": "2/x", "assumptions": ["x"]}),
-        ("x/y with integer x, y and y nonzero", True, {"expr": "x/y", "assumptions": ["x", "y"]}),
-        ("x*y with integer x, y", False, {"expr": "x*y", "assumptions": ["x", "y"]}),
-        ("x + y with integer x, y", False, {"expr": "x + y", "assumptions": ["x", "y"]}),
-        ("x**2 with integer x", False, {"expr": "x**2", "assumptions": ["x"]}),
+        ("x/y with only integer assumptions", True, {"expr": "x/y", "fixed": {}}),
+        ("1/x with only integer assumptions", True, {"expr": "1/x", "fixed": {}}),
+        ("2/x with only integer assumptions", True, {"expr": "2/x", "fixed": {}}),
+        ("x/y with denominator fixed to 1", False, {"expr": "x/y", "fixed": {"y": 1}}),
+        ("1/x with x fixed to -1", False, {"expr": "1/x", "fixed": {"x": -1}}),
+        ("product rather than quotient", False, {"expr": "x*y", "fixed": {}}),
+        ("sum rather than quotient", False, {"expr": "x + y", "fixed": {}}),
+        ("square rather than reciprocal", False, {"expr": "x**2", "fixed": {}}),
     ]
 
 
 def expected(p):
-    # The question is whether the expression is an integer for *every* assignment of the
-    # integer symbols. A quotient x/y (or 1/x, 2/x) is not an integer for all integer
-    # assignments: take x = 1, y = 2 (or x = 2 for 1/x), giving 1/2. So the only sound
-    # answer is None ("unknown"), never True. Products, sums and powers of integers are
-    # always integers, so those are True.
-    expr = p["expr"]
-    if "/" in expr:
-        return None
-    return True
+    # True is sound only if every valid integer assignment gives an integer.
+    # Exact evaluation finds both kinds of assignment for each unrestricted
+    # quotient: for example, x/y is 2 at (2, 1) and 1/2 at (1, 2), so ask must
+    # return None. The other expressions are integer polynomials or have their
+    # denominator fixed to 1 or -1, so integer closure makes True sound.
+    saw_integer = False
+    saw_fraction = False
+    for x in range(-4, 5):
+        for y in range(-4, 5):
+            values = {"x": x, "y": y}
+            if any(values[name] != value for name, value in p["fixed"].items()):
+                continue
+            try:
+                value = eval(
+                    p["expr"],
+                    {"__builtins__": {}},
+                    {name: Fraction(number) for name, number in values.items()},
+                )
+            except ZeroDivisionError:
+                continue
+            if value.denominator == 1:
+                saw_integer = True
+            else:
+                saw_fraction = True
+    assert saw_integer
+    return None if saw_fraction else True
 
 
 def observed(p):
     from sympy import Symbol, ask, Q
-    syms = {name: Symbol(name, integer=True) for name in p["assumptions"]}
+    syms = {name: Symbol(name, integer=True) for name in ("x", "y")}
     expr = eval(p["expr"], {"__builtins__": {}}, syms)
-    assumption = None
-    for name in p["assumptions"]:
-        q = Q.integer(syms[name])
-        assumption = q if assumption is None else assumption & q
-    return ask(Q.integer(expr), assumption)
+    for name, value in p["fixed"].items():
+        expr = expr.subs(syms[name], value)
+    assumption = Q.integer(syms["x"]) & Q.integer(syms["y"])
+    answer = ask(Q.integer(expr), assumption)
+    return None if answer is None else bool(answer)

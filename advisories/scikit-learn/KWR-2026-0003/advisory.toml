@@ -2,9 +2,10 @@ id = "KWR-2026-0003"
 package = "scikit-learn"
 title = "randomized_svd can silently return incorrect singular values for complex-valued matrices"
 symbols = ["sklearn.utils.extmath.randomized_svd"]
-condition = "Affected releases accept complex-dtype X even though the randomized range finder is not complex-aware, so general complex matrices can silently yield singular values that are not those of X. The supplied failures use dense non-diagonal matrices with n_components=X.shape[1] and random_state=0; nonzero imaginary parts and non-diagonality alone are not sufficient, since diagonal matrices and special cases such as a real matrix multiplied by a single global complex phase can come out right."
-consequence = "On an affected release the call returns without an error or warning, but the singular values can be incorrect and substantially too small; in the 4x2 trigger they are [3.07598, 2.43016] instead of [3.74166, 2.64575]. Fixed releases do not compute a complex SVD: they reject the input with ValueError: Complex data not supported."
-workaround = "On affected releases, use a complex-aware SVD such as scipy.linalg.svd(X, full_matrices=False) and slice the results to the desired number of components. Do not compute separate SVDs of X.real and X.imag, because those do not recover the singular values or vectors of X; upgrading only changes complex input from silent wrong results to a ValueError."
+condition = "For the supplied dense, non-diagonal complex matrices, affected releases return wrong singular values when n_components=X.shape[1] and random_state=0; real matrices with the same shapes and real parts are computed correctly."
+consequence = "Affected releases silently return singular values that are substantially too small; fixed releases instead raise ValueError: Complex data not supported."
+workaround = "On affected releases, use scipy.linalg.svd(X, full_matrices=False) and slice to the desired components; separate SVDs of X.real and X.imag are invalid, and upgrading only changes complex input from silent wrong results to ValueError."
+keywords = { random_state = 0 }
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/30736"

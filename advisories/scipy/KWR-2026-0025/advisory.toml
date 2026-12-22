@@ -1,0 +1,13 @@
+id = "KWR-2026-0025"
+package = "scipy"
+title = "scipy.signal.lsim truncates fractional state values when the state matrix A has an integer dtype"
+symbols = ["scipy.signal.lsim"]
+condition = "When lsim is given a state-space tuple whose A matrix has an integer dtype, it allocates the state-output array with that dtype. Computed non-integer state values are then truncated toward zero; an integer A alone does not make an exactly integral trajectory incorrect."
+consequence = "For a response with fractional states, the returned state trajectory is silently truncated toward zero. In the demonstrated decay and oscillation cases with unit initial conditions, every post-initial sample becomes zero instead of exp(A t) X0, so the response looks like an immediate collapse and no error is raised."
+workaround = "Convert A (and B, C, D) to float before calling lsim, e.g. lsim((A.astype(float), B, C, D), ...)."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/18982"
+fixes = ["https://github.com/scipy/scipy/pull/23554"]
+reported = 2023-07-28
+fixed = 2025-12-19

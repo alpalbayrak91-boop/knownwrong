@@ -1,0 +1,14 @@
+id = "KWR-2026-0021"
+package = "pandas"
+title = "MultiIndex.join(how='inner') drops matching rows when levels use StringDtype"
+symbols = ["pandas.MultiIndex.join"]
+condition = "Both MultiIndexes have StringDtype levels, share only the join level by name, and retain other levels; an inner join has multiple left rows matching the same right key."
+consequence = "The returned index contains only one row for a repeated match (one instead of two in the report), so a DataFrame join built on it silently drops rows and understates counts."
+workaround = "Rebuild the inputs with dtype=object before set_index, or cast every index level to object, before joining."
+keywords = { how = "inner" }
+kind = "wrong join or match"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/49277"
+fixes = ["https://github.com/pandas-dev/pandas/pull/49284"]
+reported = 2022-10-24
+fixed = 2022-11-10

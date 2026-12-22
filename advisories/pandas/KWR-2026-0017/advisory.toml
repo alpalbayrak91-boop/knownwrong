@@ -1,0 +1,13 @@
+id = "KWR-2026-0017"
+package = "pandas"
+title = "groupby(as_index=False).std()/sem() returns transformed grouping keys, not the original keys"
+symbols = ["pandas.core.groupby.generic.DataFrameGroupBy.std", "pandas.core.groupby.generic.DataFrameGroupBy.sem"]
+condition = "Call std() or sem() on a DataFrameGroupBy created with as_index=False and a numeric grouping column retained in the result. The operation is also applied elementwise to that key column, so keys changed by the operation are corrupted regardless of whether the aggregated values vary."
+consequence = "A group keyed by 2 can be labelled 1.4142135623730951 after std() or 1.0 after sem(), silently mislabelling or merging groups while the value column still looks plausible."
+workaround = "Aggregate with as_index=True and call reset_index() on the result, or overwrite the returned key column with the original group labels."
+kind = "wrong rows or labels"
+typical = "some"
+issue = "https://github.com/pandas-dev/pandas/issues/10355"
+fixes = ["https://github.com/pandas-dev/pandas/pull/33630"]
+reported = 2015-06-15
+fixed = 2020-05-19

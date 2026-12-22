@@ -1,0 +1,13 @@
+id = "KWR-2026-0020"
+package = "pandas"
+title = "DataFrame.replace with a dict mapping a to b and b to NaN also turns the newly produced b values into NaN"
+symbols = ["pandas.DataFrame.replace"]
+condition = "Two-column integer DataFrames containing both a and b, with dict entries ordered a→b then b→NaN: replace changes a to b and then applies the NaN replacement to newly produced b values too."
+consequence = "Cells that should hold b come out as NaN, silently dropping data, and the result looks plausible because the NaN cells are indistinguishable from genuine missing values."
+workaround = "For {a: b, b: np.nan}, perform the NaN-target replacement first and the other replacement second: df = df.replace({b: np.nan}).replace({a: b})."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/46306"
+fixes = ["https://github.com/pandas-dev/pandas/pull/46335"]
+reported = 2022-03-10
+fixed = 2022-03-12

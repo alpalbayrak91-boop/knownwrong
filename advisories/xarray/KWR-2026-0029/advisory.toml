@@ -1,0 +1,14 @@
+id = "KWR-2026-0029"
+package = "xarray"
+title = "DataArray.mean returns a wrapped, wrong midpoint for cftime dates over ~584.9 years apart"
+symbols = ["xarray.DataArray.mean"]
+condition = "DataArray.mean of cftime datetimes overflows when the average offset from the array's minimum datetime exceeds pandas' int64 nanosecond-timedelta range (292 noleap years plus about 172 days). For two endpoints this means a separation greater than 584 noleap years plus about 344 days, so whole-year spans of 586 years or more trigger it while 584 years do not."
+consequence = "The result is still a valid-looking cftime date but can be centuries from the true midpoint, and averaged time coordinates can silently become non-monotonic."
+workaround = "Convert the datetimes to numeric offsets from a fixed reference, average those offsets, and convert the result back to a cftime datetime."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pydata/xarray/issues/4341"
+fixes = ["https://github.com/pydata/xarray/pull/4344"]
+reported = 2020-08-14
+fixed = 2020-08-15
+extra_packages = ["cftime"]

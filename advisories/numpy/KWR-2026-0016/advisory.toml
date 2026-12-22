@@ -1,0 +1,14 @@
+id = "KWR-2026-0016"
+package = "numpy"
+title = "ndarray.astype(bool, casting='same_value') silently returns True for values other than 0 and 1"
+symbols = ["numpy.ndarray.astype"]
+condition = "When `x` has an integer, floating-point, or complex dtype and contains at least one value other than 0 or 1, `x.astype(np.bool_, casting=\"same_value\")` incorrectly succeeds instead of raising ValueError; each nonzero value becomes True even though it does not round-trip."
+consequence = "A lossy cast to bool succeeds silently and yields True, so a mask built with casting='same_value' looks validated while the original values are lost."
+workaround = "Check the source values explicitly (e.g. np.isin(x, [0, 1])) before casting to bool, or cast to bool with casting='unsafe' and validate separately."
+keywords = { casting = "same_value" }
+kind = "wrong conversion"
+typical = "rare"
+issue = "https://github.com/numpy/numpy/issues/33608"
+fixes = ["https://github.com/numpy/numpy/pull/33656"]
+reported = 2026-12-08
+fixed = 2026-12-11

@@ -1,0 +1,14 @@
+id = "KWR-2026-0018"
+package = "pandas"
+title = "resample(...).interpolate(method='time') ignores off-grid source observations when upsampling"
+symbols = ["pandas.core.resample.Resampler.interpolate"]
+condition = "Regular upsampling where some source timestamps fall off the resample grid: affected versions reindex onto the grid, discarding those observations, then interpolate from the remaining on-grid points. Grids containing every source timestamp are unaffected."
+consequence = "Off-grid observations are ignored, so interpolation uses only source values that land on grid timestamps, giving flat or piecewise-linear results between the wrong points."
+workaround = "Reindex the original series onto the union of its own index and the resample grid, interpolate with method='time', then select the grid timestamps."
+keywords = { method = "time" }
+kind = "wrong numeric value"
+typical = "some"
+issue = "https://github.com/pandas-dev/pandas/issues/21351"
+fixes = ["https://github.com/pandas-dev/pandas/pull/56515"]
+reported = 2018-06-07
+fixed = 2024-04-24
