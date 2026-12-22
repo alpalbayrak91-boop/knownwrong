@@ -1,0 +1,14 @@
+id = "KWR-2026-0221"
+package = "statsmodels"
+title = "NegativeBinomial.fit(use_t=True) returns normal-based confidence intervals with nonrobust covariance"
+symbols = ["statsmodels.discrete.discrete_model.NegativeBinomial.fit"]
+condition = "NegativeBinomial.fit is called with use_t=True and cov_type='nonrobust', including when cov_type is omitted (its default). The nonrobust path drops the flag, so conf_int() and other inference methods use the normal distribution instead of Student-t with df_resid degrees of freedom."
+consequence = "The analyst gets confidence intervals and p-values based on the normal distribution instead of Student-t with df_resid degrees of freedom, with no warning. The difference is small (about 2% in the critical value at n=60) and easy to overlook, but it is the wrong reference distribution and grows with smaller samples."
+workaround = "Set res.use_t = True immediately after fitting, before calling conf_int(), pvalues, summary(), t_test or wald_test, to restore t-based inference with the original nonrobust covariance."
+keywords = { use_t = true }
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/10307"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/10327"]
+reported = 2026-09-28
+fixed = 2026-10-01

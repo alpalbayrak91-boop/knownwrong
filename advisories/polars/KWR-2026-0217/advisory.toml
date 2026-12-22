@@ -1,0 +1,13 @@
+id = "KWR-2026-0217"
+package = "polars"
+title = "polars group_by slice().first()/last() returns a one-row group's value when the slice is empty"
+symbols = ["polars.Expr.first", "polars.Expr.last"]
+condition = "In group_by(...).agg(...), apply .slice(1, 2).first() or .slice(1, 2).last() to a single group containing exactly one row. The slice is empty, but affected releases return that row's value instead of null."
+consequence = "A value that the slice excluded appears in the aggregation instead of null, making filtered-out data silently look present to downstream counts, joins, or validations."
+workaround = "Aggregate the sliced expression as lists and then apply .list.first() or .list.last() to the resulting list column, which yields null for an empty slice."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/20115"
+fixes = ["https://github.com/pola-rs/polars/pull/20127"]
+reported = 2024-12-02
+fixed = 2024-12-03

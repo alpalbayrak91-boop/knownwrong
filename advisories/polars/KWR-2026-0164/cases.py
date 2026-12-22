@@ -50,7 +50,8 @@ def observed(p):
         .filter(pl.col(p["filter_column"]) == p["filter_value"])
         .select(["row_id", "group", "value", "group_sum"])
     )
-    return [list(row) for row in q.collect().rows()]
+    out = q.collect()
+    return [[int(r[0]), str(r[1]), int(r[2]), int(r[3])] for r in out.iter_rows()]
 
 
 def expected(p):

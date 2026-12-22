@@ -1,0 +1,13 @@
+id = "KWR-2026-0214"
+package = "pandas"
+title = "B/C resample with closed='right' returns the wrong last timestamp for midnight-start data"
+symbols = ["pandas.DataFrame.resample", "pandas.Series.resample"]
+condition = "With rule='B' or default rule='C', closed='right', default label/origin, and an index starting at midnight on a business day with later sub-daily observations that day, the first bin should end inclusively at the starting midnight. Affected releases instead extend it to the next midnight (exclusive), so last() returns the day's final observation rather than the midnight sample."
+consequence = "For the issue's data the first value is 2020-01-31 23:59:00 instead of 2020-01-31 00:00:00, and the plausible date-only bin label makes the nearly one-day shift easy to overlook."
+keywords = { closed = "right" }
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/55281"
+fixes = ["https://github.com/pandas-dev/pandas/pull/55283"]
+reported = 2023-09-25
+fixed = 2023-09-26

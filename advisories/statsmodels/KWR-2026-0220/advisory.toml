@@ -1,0 +1,13 @@
+id = "KWR-2026-0220"
+package = "statsmodels"
+title = "MNLogit wald_test returns another coefficient's statistic for F-order contrasts on multi-equation fits"
+symbols = ["statsmodels.discrete.discrete_model.MultinomialResults.wald_test"]
+condition = "For MNLogit with at least two explanatory columns and at least three outcome levels, supply a single-coefficient contrast in cov_names/F order at a flat position where C and F order select different coefficients. If those coefficients have different absolute values, wald_test returns the other coefficient's statistic because cov_params remains in F order."
+consequence = "A routine Wald test silently reports a different coefficient's chi-square statistic and p-value, with no shape error because the contrast still has the required length."
+workaround = "Compute the Wald quadratic form yourself using params.ravel(order='F') and cov_params(), or upgrade to a fixed release."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/8905"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/8907"]
+reported = 2023-06-08
+fixed = 2023-06-09

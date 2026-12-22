@@ -1,0 +1,13 @@
+id = "KWR-2026-0223"
+package = "sympy"
+title = "solve invents parameter-dependent roots for a perfect-square quadratic over c*a**2"
+symbols = ["sympy.solve"]
+condition = "Passing solve an unsimplified Eq(0, Q(x)/(c*a**2)), where Q is an expanded perfect-square quadratic in x, c is a positive integer, and a is an independent symbol, triggers the faulty numerator/denominator decomposition."
+consequence = "It returns two plausible symbolic roots instead of the single repeated root, so an analyst can easily mistake the fake dependence on a for a real parameter effect."
+workaround = "Simplify the equation first with solve(simplify(eq), x), or use solveset(eq, x) instead."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/22837"
+fixes = ["https://github.com/sympy/sympy/pull/22841"]
+reported = 2022-01-11
+fixed = 2022-01-12

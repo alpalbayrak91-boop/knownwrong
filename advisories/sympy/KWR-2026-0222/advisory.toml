@@ -1,0 +1,13 @@
+id = "KWR-2026-0222"
+package = "sympy"
+title = "sympy.residue returns 0 for cot(pi*x)/(x**2 - 3*x + 3) at its complex poles"
+symbols = ["sympy.residue"]
+condition = "The denominator is the expanded polynomial x**2 - 3*x + 3 and the residue is requested at either root 3/2 ± sqrt(3)*I/2; multiplying cot(pi*x) by a nonzero constant does not avoid the bug. The equivalent denominator (x - 1)*(x - 2) + 1 is not affected."
+consequence = "A nonzero pole residue is returned as exactly 0, so a contour-integral or partial-fraction calculation silently loses that pole's contribution."
+workaround = "Rewrite the denominator as (x - 1)*(x - 2) + 1 before calling residue, or compute the simple-pole limit (x - r)*f(x) directly."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/21177"
+fixes = ["https://github.com/sympy/sympy/pull/21253"]
+reported = 2021-03-27
+fixed = 2021-06-01

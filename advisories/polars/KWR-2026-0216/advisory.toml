@@ -1,0 +1,13 @@
+id = "KWR-2026-0216"
+package = "polars"
+title = "group_by sort_by().slice().first() returns wrong values for positive slice offsets"
+symbols = ["polars.Expr.sort_by", "polars.Expr.slice", "polars.Expr.first"]
+condition = "In group_by(..., maintain_order=True).agg(...), sort_by(...).slice(offset, 1).first() uses offset > 0 and at least one group has more than offset rows. The grouped names are distinct, so a value read from another group cannot accidentally equal the correct result."
+consequence = "A per-group label can silently come from the next group or be garbage instead of the requested sorted element, while the group keys still look correct."
+workaround = "Aggregate the full sort_by(...) lists without slice/first and select the requested offset in Python, using None for out-of-range offsets."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/18551"
+fixes = ["https://github.com/pola-rs/polars/pull/18603"]
+reported = 2024-09-04
+fixed = 2024-09-07

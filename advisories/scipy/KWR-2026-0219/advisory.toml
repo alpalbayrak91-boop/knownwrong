@@ -1,0 +1,14 @@
+id = "KWR-2026-0219"
+package = "scipy"
+title = "LSODA dense output returns wrong values within steps where the solver is about to increase its order"
+symbols = ["scipy.integrate.solve_ivp", "scipy.integrate.LSODA.dense_output"]
+condition = "With method='LSODA', dense output (including t_eval interpolation and sol.sol) is affected on a step where the next order exceeds the order just used (NQCUR < NQU). The interpolant omits the highest Nordsieck term, so values inside that step are wrong and it does not reproduce the stored solution at t_old."
+consequence = "Interpolated samples and terminal event locations can be silently wrong, often by a tolerance-sized amount that is easy to overlook because accepted-step values remain plausible."
+workaround = "On affected releases, use accepted-step sol.t/sol.y without interpolation or choose another method such as RK45 or Radau for dense output."
+keywords = { method = "LSODA" }
+kind = "wrong numeric value"
+typical = "some"
+issue = "https://github.com/scipy/scipy/issues/14480"
+fixes = ["https://github.com/scipy/scipy/pull/14552"]
+reported = 2021-07-27
+fixed = 2023-06-02

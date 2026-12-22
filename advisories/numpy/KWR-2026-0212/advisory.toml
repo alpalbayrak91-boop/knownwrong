@@ -1,0 +1,14 @@
+id = "KWR-2026-0212"
+package = "numpy"
+title = "numpy.quantile returns the wrong weighted quantile when reducing over multiple axes"
+symbols = ["numpy.quantile"]
+condition = "With method='inverted_cdf', a full weights array, and axis set to a tuple of two or more axes, the values are transposed and flattened for reduction but the weights are not rearranged with them. Non-uniform weights can consequently select the wrong value, as when dominant weights on larger values are effectively ignored."
+consequence = "A quantile can remain in a low-value region despite essentially all weight being on high values, returning a plausible scalar without any warning."
+workaround = "Flatten both the values and weights in the same order and call numpy.quantile on those 1-D arrays with axis=None."
+keywords = { method = "inverted_cdf" }
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/numpy/numpy/issues/30069"
+fixes = ["https://github.com/numpy/numpy/pull/30070"]
+reported = 2025-10-24
+fixed = 2025-12-08

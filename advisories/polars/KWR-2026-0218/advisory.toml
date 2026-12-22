@@ -1,0 +1,14 @@
+id = "KWR-2026-0218"
+package = "polars"
+title = "LazyFrame.head after an optimized full join with maintain_order='left_right' returns wrong rows"
+symbols = ["polars.LazyFrame.join"]
+condition = "When a lazy full join with maintain_order='left_right', left keys [1, 0, 1, 0], and right keys beginning [0, 1, 0] is followed by head(3) and collected with default in-memory optimizations, slice pushdown omits the second right match of the second left row."
+consequence = "The frame still has the requested three rows and valid-looking join values, but the third row comes from a later left row instead of the earlier left row's second match."
+workaround = "Collect with optimizations=pl.QueryOptFlags.none(), use engine='streaming', or materialize the join before applying head."
+keywords = { how = "full", maintain_order = "left_right" }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28556"
+fixes = ["https://github.com/pola-rs/polars/pull/28578"]
+reported = 2026-07-28
+fixed = 2026-07-31

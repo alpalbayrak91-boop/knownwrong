@@ -5,6 +5,7 @@ symbols = ["polars.Series.rolling_quantile", "polars.Expr.rolling_quantile"]
 condition = "With interpolation='nearest' and a full window of n values, affected releases use sorted index min(floor(q*n), n-1) instead of rounding the virtual position q*(n-1) to nearest. Away from half-way ties, the result is wrong whenever those indices differ and contain different sorted values."
 consequence = "Analysts silently get a neighboring order statistic that remains within the observed data range, so the inflated or deflated quantile looks plausible."
 workaround = "On affected releases, apply Series.quantile(q, interpolation='nearest') to each window, or directly select the rounded q*(n-1) position from the sorted window."
+keywords = { interpolation = "nearest" }
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/23392"

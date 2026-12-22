@@ -1,0 +1,14 @@
+id = "KWR-2026-0213"
+package = "pandas"
+title = "DataFrame.join with a list of frames and how='outer' returns an unsorted index instead of a sorted one"
+symbols = ["pandas.DataFrame.join"]
+condition = "The other argument is a list of at least two DataFrames, how='outer', and sort is left at its default False; every index has unique labels of one mutually orderable type. The first-seen union of the indexes (caller first, then each listed frame) is not already lexicographically sorted."
+consequence = "The joined frame has the right values but unsorted row labels, so head() or positional slicing silently returns different rows and the error is easy to miss if only columns or totals are checked."
+workaround = "Pass sort=True explicitly, or call sort_index() on the joined result."
+keywords = { how = "outer" }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/46225"
+fixes = ["https://github.com/pandas-dev/pandas/pull/62954"]
+reported = 2022-03-04
+fixed = 2025-11-04

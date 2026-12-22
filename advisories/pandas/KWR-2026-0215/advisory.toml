@@ -1,0 +1,13 @@
+id = "KWR-2026-0215"
+package = "pandas"
+title = "Adding a millisecond-only DateOffset to a datetime64 Series returns the original timestamps"
+symbols = ["pandas.Series.__add__", "pandas.Series.__radd__"]
+condition = "With default n=1 and normalize=False, a datetime64[ns] Series is combined using s + o or o + s, where o is a DateOffset whose only supplied component is a subsecond milliseconds value (0 < milliseconds < 1000); the increment is discarded."
+consequence = "The output remains a plausible datetime64[ns] Series and differs only in its fractional-second digits, so the silently skipped shift is easy to overlook."
+workaround = "Use an equivalent pandas.Timedelta for the shift, for example s + pd.Timedelta(milliseconds=4)."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/57529"
+fixes = ["https://github.com/pandas-dev/pandas/pull/57536"]
+reported = 2024-02-20
+fixed = 2024-02-20
