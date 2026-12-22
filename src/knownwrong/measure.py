@@ -26,7 +26,9 @@ from .model import Advisory
 
 HARNESS = Path(__file__).with_name("harness.py")
 PYTHONS = [f"3.{m}" for m in range(8, 15)]
-SETTLE = timedelta(days=60)      # let dependencies that were released together with the package settle
+# Dependencies are resolved as of the release date plus this many days. The later steps are only used if the first
+# fails, which happens when a dependency did not publish wheels yet.
+SETTLE = (60, 400, 1200)
 
 
 @dataclass(frozen=True)
@@ -91,17 +93,19 @@ def releases(package: str) -> list[Release]:
 
 def environment(package: str, rel: Release, extra: Iterable[str], where: Path) -> str | None:
     """Create an environment for one release. Returns an error message, or None on success."""
-    cutoff = min(rel.uploaded + SETTLE, datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    steps = [
-        ["uv", "venv", "-q", "--python", rel.python, "--managed-python", str(where)],
-        ["uv", "pip", "install", "-q", "--python", str(where / "bin" / "python"), "--only-binary", ":all:",
-         "--exclude-newer", cutoff, f"{package}=={rel.version}", *extra],
-    ]
-    for cmd in steps:
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        if r.returncode:
-            return r.stderr.strip()[-800:] or f"exit code {r.returncode}"
-    return None
+    made = subprocess.run(["uv", "venv", "-q", "--python", rel.python, "--managed-python", str(where)],
+                          capture_output=True, text=True)
+    if made.returncode:
+        return made.stderr.strip()[-800:] or f"exit code {made.returncode}"
+    error = None
+    for days in SETTLE:
+        cutoff = min(rel.uploaded + timedelta(days=days), datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        r = subprocess.run(["uv", "pip", "install", "-q", "--python", str(where / "bin" / "python"), "--only-binary", ":all:",
+                            "--exclude-newer", cutoff, f"{package}=={rel.version}", *extra], capture_output=True, text=True)
+        if r.returncode == 0:
+            return None
+        error = error or r.stderr.strip()[-800:] or f"exit code {r.returncode}"
+    return error
 
 
 def _run(python: Path, files: list[Path], timeout: int) -> dict[str, dict]:
