@@ -1,0 +1,14 @@
+id = "KWR-2026-0211"
+package = "statsmodels"
+title = "tost_poisson_2indep returns the smaller one-sided p-value when Wald TOST p-values differ"
+symbols = ["statsmodels.stats.rates.tost_poisson_2indep"]
+condition = "For method=\"wald\" with positive counts, define z(m)=((count1/n1)-m*(count2/n2))/sqrt(count1/n1**2+m**2*count2/n2**2); the bug occurs when z(low)+z(upp) != 0, so the one-sided p-values differ. The affected release returns their minimum instead of the maximum required by TOST."
+consequence = "The equivalence p-value is too small, so non-equivalent rates can be declared equivalent while the result still looks like an ordinary valid p-value."
+workaround = "Use max(res.results_larger.pvalue, res.results_smaller.pvalue) instead of res.pvalue."
+keywords = { method = "wald" }
+kind = "wrong probability"
+typical = "some"
+issue = "https://github.com/statsmodels/statsmodels/issues/8213"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/8333"]
+reported = 2022-04-03
+fixed = 2022-06-29

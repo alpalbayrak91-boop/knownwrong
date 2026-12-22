@@ -1,0 +1,14 @@
+id = "KWR-2026-0210"
+package = "scipy"
+title = "least_squares with loss='soft_l1' returns the initial guess and zero cost for tiny scaled residuals"
+symbols = ["scipy.optimize.least_squares", "scipy.optimize.curve_fit"]
+condition = "With method='trf' or 'dogbox' and loss='soft_l1', ordinary float64 residuals combined with an f_scale large enough that z=(f/f_scale)**2 is below about 1e-16 make 1+z round to 1, so 2*(sqrt(1+z)-1) evaluates to exactly zero despite its nonzero derivative."
+consequence = "The optimizer reports success at the starting point with cost 0.0 instead of the minimum, and curve_fit can additionally return zero covariance, so the fit looks converged unless its parameters or residuals are checked."
+workaround = "Lower f_scale or rescale the residuals so that z is safely above the float64 rounding threshold, or use loss='linear' or 'cauchy'."
+keywords = { loss = "soft_l1" }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/26966"
+fixes = ["https://github.com/scipy/scipy/pull/26970"]
+reported = 2026-12-03
+fixed = 2026-12-03

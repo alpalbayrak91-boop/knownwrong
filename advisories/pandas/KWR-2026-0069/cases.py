@@ -8,8 +8,8 @@ def cases():
         ("^a|b, cab", True, {"values": ["cab", "ab", "b", "zzz"], "pat": r"^a|b"}),
         ("^cat|dog, hotdog", True, {"values": ["hotdog", "cat", "dog", "bird"], "pat": r"^cat|dog"}),
         ("grouped alternation is already anchored", False, {"values": ["xbar", "bar", "foo", "xfoo"], "pat": r"^(?:foo|bar)"}),
-        ("no leading anchor, match() anchors anyway", False, {"values": ["xbar", "bar", "foo", "xfoo"], "pat": r"foo|bar"}),
         ("single branch with anchor", False, {"values": ["xbar", "bar", "foo", "xfoo"], "pat": r"^foo"}),
+        ("anchor on both branches", False, {"values": ["xbar", "bar", "foo", "xfoo"], "pat": r"^foo|^bar"}),
     ]
 
 

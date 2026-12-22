@@ -1,0 +1,13 @@
+id = "KWR-2026-0192"
+package = "pandas"
+title = "DataFrameGroupBy.agg with cumulative functions collapses rows and returns incorrect values"
+symbols = ["pandas.core.groupby.generic.DataFrameGroupBy.agg"]
+condition = "A column's aggregation specification is a list consisting solely of one or more cumulative, row-preserving functions ('cumsum', 'cummax', or 'cummin'), as in df.groupby('k').agg({'v': ['cumsum', 'cummax']}). On pandas 1.1.0 this path returns one row per group instead of one row per input row, and can also misassign the cumulative values."
+consequence = "An analyst sees a shortened group-indexed table whose per-row cumulative results have silently disappeared or been misassigned, corrupting subsequent row-aligned calculations or joins."
+workaround = "Compute each cumulative column with its dedicated GroupBy method, such as df.groupby('k')['v'].cumsum(), and combine the resulting series."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/35490"
+fixes = ["https://github.com/pandas-dev/pandas/pull/35723"]
+reported = 2020-07-31
+fixed = 2020-08-14

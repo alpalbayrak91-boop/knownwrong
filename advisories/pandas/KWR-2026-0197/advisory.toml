@@ -1,0 +1,13 @@
+id = "KWR-2026-0197"
+package = "pandas"
+title = "GroupBy.rank on nullable dtypes returns NA instead of a rank when na_option is 'top' or 'bottom'"
+symbols = ["pandas.core.groupby.SeriesGroupBy.rank"]
+condition = "A Float64 or Int64 column containing a missing value is both the group key and the ranked Series, with groupby(dropna=False) and rank(method='min', na_option='top' or 'bottom')."
+consequence = "Missing values come back as <NA> instead of receiving a rank, silently differing from the identical float64 computation and potentially causing affected rows to be discarded."
+workaround = "Cast the column to the corresponding NumPy dtype, representing missing values as NaN, before grouping and ranking."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/54206"
+fixes = ["https://github.com/pandas-dev/pandas/pull/54460"]
+reported = 2023-07-20
+fixed = 2023-09-22

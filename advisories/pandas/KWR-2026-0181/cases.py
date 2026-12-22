@@ -58,3 +58,12 @@ def expected(p):
         / ((n - 1) * (n - 2) * (n - 3))
         - 3 * (n - 1) ** 2 / ((n - 2) * (n - 3))
     )
+
+
+def same(a, b):
+    # Old releases compute kurtosis with a numerically unstable one-pass formula,
+    # so non-degenerate near misses can differ from the exact value by ~1e-7.
+    # NaN (None) must match exactly; finite values are compared loosely.
+    if a is None or b is None:
+        return a is None and b is None
+    return abs(a - b) <= 1e-5 * max(1.0, abs(b))

@@ -1,7 +1,7 @@
 id = "KWR-2026-0125"
 package = "polars"
 title = "polars str.slice(offset != 0) and str.tail() make min()/max()/sort() return wrong values on sorted input"
-symbols = ["polars.Series.str.slice", "polars.Series.str.tail"]
+symbols = ["polars.Series.min", "polars.Series.max", "polars.Series.sort"]
 condition = "On an ascending-sorted string Series, a scalar str.slice(offset, length) with offset != 0 or scalar str.tail(n) retains the input's SORTED_ASC flag even though the substring values need not be sorted. The stale flag makes min()/max() use an endpoint fast path and sort() skip sorting."
 consequence = "An analyst gets a plausible but incorrect extremum, or a column that remains unsorted after sort(), without an error or warning."
 workaround = "Rebuild the transformed values as pl.Series(s.to_list()) before min()/max()/sort() so the stale sorted flag is not inherited."

@@ -1,7 +1,7 @@
 """Box-Cox ExponentialSmoothing must expose states in estimation space.
 
 With simple exponential smoothing and smoothing_level=1, the final level is
-exactly the final estimation observation.  It must therefore be the final
+exactly the final estimation observation. It must therefore be the final
 Box-Cox-transformed value, not its inverse transformation.
 """
 import math
@@ -31,13 +31,15 @@ def observed(p):
     import inspect
     from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
-    # use_boxcox moved from fit to the constructor; support both public APIs.
+    # Newer releases accept use_boxcox only at initialization. Their fit
+    # signature can still contain the deprecated argument, so inspect the
+    # constructor rather than fit to select the supported public API.
     fit_kwargs = {"smoothing_level": 1.0, "optimized": False}
-    if "use_boxcox" in inspect.signature(ExponentialSmoothing.fit).parameters:
-        fit_kwargs["use_boxcox"] = p["use_boxcox"]
-        model = ExponentialSmoothing(p["y"])
-    else:
+    if "use_boxcox" in inspect.signature(ExponentialSmoothing).parameters:
         model = ExponentialSmoothing(p["y"], use_boxcox=p["use_boxcox"])
+    else:
+        model = ExponentialSmoothing(p["y"])
+        fit_kwargs["use_boxcox"] = p["use_boxcox"]
     fit = model.fit(**fit_kwargs)
     return float(list(fit.level)[-1])
 
@@ -45,9 +47,9 @@ def observed(p):
 def expected(p):
     # The documented level recursion is
     # "level[t] = alpha * z[t] + (1 - alpha) * level[t - 1]",
-    # where z is the data on which the model is estimated.  With alpha=1 the
-    # final level is z[-1], independently of initialization.  The Box-Cox
-    # estimation data are z=(y**lam-1)/lam, or log(y) when lam=0.  Component
+    # where z is the data on which the model is estimated. With alpha=1 the
+    # final level is z[-1], independently of initialization. The Box-Cox
+    # estimation data are z=(y**lam-1)/lam, or log(y) when lam=0. Component
     # states remain in that space; only fitted values are transformed back.
     y_last = float(p["y"][-1])
     if p["use_boxcox"] is False:

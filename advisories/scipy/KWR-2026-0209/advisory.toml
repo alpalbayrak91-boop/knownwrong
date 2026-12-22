@@ -1,0 +1,13 @@
+id = "KWR-2026-0209"
+package = "scipy"
+title = "scipy.linalg.eigh ignores type=2 and type=3, returning eigenpairs for the type=1 problem"
+symbols = ["scipy.linalg.eigh"]
+condition = "For a generalized call with b supplied and the default driver options, type=2 or type=3 is ignored and the type=1 problem a v = w b v is solved instead of a b v = w v or b a v = w v. The result is wrong whenever those problems differ, as for the non-identity b and noncommuting a, b in the trigger cases."
+consequence = "The output looks like a normal sorted eigensystem, but it has a large residual for the requested equation, silently invalidating generalized modes and downstream quantities."
+workaround = "Upgrade to scipy 1.5.2 or newer; on 1.5.1, use a Cholesky factorization of b to reduce the requested problem to a standard Hermitian eigenproblem and transform the eigenvectors back."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/12533"
+fixes = ["https://github.com/scipy/scipy/pull/12538"]
+reported = 2020-07-13
+fixed = 2020-07-17

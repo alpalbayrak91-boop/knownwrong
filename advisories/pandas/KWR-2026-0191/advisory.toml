@@ -1,0 +1,13 @@
+id = "KWR-2026-0191"
+package = "pandas"
+title = "SeriesGroupBy.transform('nunique') on datetime64 values returns 1970 timestamps instead of counts"
+symbols = ["pandas.core.groupby.generic.SeriesGroupBy.transform"]
+condition = "For a datetime64[ns] column, df.groupby(keys)[col].transform('nunique') casts the broadcast integer counts back to datetime64. Each entry becomes 1970-01-01 plus N nanoseconds instead of the integer N."
+consequence = "Each row shows a plausible 1970 timestamp instead of its group's distinct-value count, with the true count hidden in the nanosecond offset."
+workaround = "Cast the buggy result with .astype('int64') to recover the counts, or map groupby(...)[col].nunique() back onto the rows."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/35109"
+fixes = ["https://github.com/pandas-dev/pandas/pull/35152"]
+reported = 2020-07-03
+fixed = 2020-07-10

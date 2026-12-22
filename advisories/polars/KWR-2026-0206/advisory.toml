@@ -1,0 +1,14 @@
+id = "KWR-2026-0206"
+package = "polars"
+title = "polars DataFrame.sort(descending=True) returns ascending maxima after maintain_order=True group_by"
+symbols = ["polars.DataFrame.sort"]
+condition = "On an eager DataFrame, sort a numeric column ascending with nulls_last=True, then group by another column with maintain_order=True and aggregate max() on the sorted column; at least two groups must have non-null maxima that are not ascending in maintained group order. A subsequent sort of that aggregate with descending=True, nulls_last=True trusts the stale SORTED_ASC flag and reverses the rows instead of sorting them."
+consequence = "A descending top-N or ranking can silently start with the smallest group maximum, and the otherwise valid rows make the reversed order easy to miss."
+workaround = "Rebuild the grouped frame with pl.DataFrame(grouped.to_dicts()) to clear the stale sortedness flag before sorting it descending."
+keywords = { descending = true, nulls_last = true }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/27672"
+fixes = ["https://github.com/pola-rs/polars/pull/27684"]
+reported = 2026-05-20
+fixed = 2026-05-21

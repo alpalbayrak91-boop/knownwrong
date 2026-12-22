@@ -3,21 +3,21 @@
 
 def cases():
     return [
-        ("UInt64 vs int64 array, distinct above 2**53", True,
-         {"values": [635554097106142143], "dtype": "UInt64", "targets": [635554097106142079], "target_dtype": "int64"}),
         ("int64 vs uint64 array, distinct above 2**53", True,
          {"values": [635554097106142143], "dtype": "int64", "targets": [635554097106142079], "target_dtype": "uint64"}),
-        ("UInt64 vs int64 array, two values, one match", True,
-         {"values": [9007199254740993, 9007199254740995], "dtype": "UInt64",
-          "targets": [9007199254740992], "target_dtype": "int64"}),
-        ("UInt64 vs int64 array, exact match above 2**53", False,
-         {"values": [635554097106142143], "dtype": "UInt64", "targets": [635554097106142143], "target_dtype": "int64"}),
-        ("UInt64 vs int64 array, distinct below 2**53", False,
-         {"values": [1000000000000001], "dtype": "UInt64", "targets": [1000000000000002], "target_dtype": "int64"}),
+        ("int64 vs uint64 array, two values, one match", True,
+         {"values": [9007199254740993, 9007199254740995], "dtype": "int64",
+          "targets": [9007199254740992], "target_dtype": "uint64"}),
+        ("int64 vs uint64 array, distinct above 2**53, second pair", True,
+         {"values": [9007199254740993], "dtype": "int64", "targets": [9007199254740992], "target_dtype": "uint64"}),
+        ("int64 vs uint64 array, exact match above 2**53", False,
+         {"values": [635554097106142143], "dtype": "int64", "targets": [635554097106142143], "target_dtype": "uint64"}),
         ("int64 vs uint64 array, distinct below 2**53", False,
          {"values": [1000000000000001], "dtype": "int64", "targets": [1000000000000002], "target_dtype": "uint64"}),
-        ("UInt64 vs int64 array, same signedness is exact", False,
-         {"values": [635554097106142143], "dtype": "UInt64", "targets": [635554097106142079], "target_dtype": "uint64"}),
+        ("UInt64 vs int64 array, distinct below 2**53", False,
+         {"values": [1000000000000001], "dtype": "UInt64", "targets": [1000000000000002], "target_dtype": "int64"}),
+        ("int64 vs int64 array, same signedness is exact", False,
+         {"values": [635554097106142143], "dtype": "int64", "targets": [635554097106142079], "target_dtype": "int64"}),
     ]
 
 

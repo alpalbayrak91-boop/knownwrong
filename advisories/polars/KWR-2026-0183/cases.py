@@ -1,26 +1,29 @@
-"""polars: grouped drop_nulls().tail(1) uses bad offsets when a group becomes empty."""
+"""polars: grouped drop_nulls().tail(1) uses stale offsets after an empty group."""
 
 
 def cases():
-    issue_letters = ["c", "c", "a", "c", "a", "b", "d"]
+    # maintain_order=True makes the all-null group d precede the other groups.
+    # With the default hash group order, putting d last can mask the bug.
+    empty_first = ["d", "c", "c", "a", "c", "a", "b"]
+    empty_last = ["c", "c", "a", "c", "a", "b", "d"]
     return [
-        ("null-only group d, issue values", True,
-         {"letters": issue_letters, "nrs": [1, 2, 3, 4, 5, 6, None],
+        ("empty group first, issue values", True,
+         {"letters": empty_first, "nrs": [None, 1, 2, 3, 4, 5, 6],
           "op": "drop_tail"}),
-        ("null-only group d, scaled values", True,
-         {"letters": issue_letters, "nrs": [10, 20, 30, 40, 50, 60, None],
+        ("empty group first, scaled values", True,
+         {"letters": empty_first, "nrs": [None, 10, 20, 30, 40, 50, 60],
           "op": "drop_tail"}),
-        ("null-only group d, negative and zero values", True,
-         {"letters": issue_letters, "nrs": [-7, 0, 11, 13, 17, 19, None],
+        ("empty group first, negative and zero values", True,
+         {"letters": empty_first, "nrs": [None, -7, 0, 11, 13, 17, 19],
           "op": "drop_tail"}),
-        ("nulls present, but no group becomes empty", False,
-         {"letters": ["a", "a", "a", "b", "b"], "nrs": [10, 20, None, 40, 50],
+        ("same all-null group, but last in group order", False,
+         {"letters": empty_last, "nrs": [1, 2, 3, 4, 5, 6, None],
           "op": "drop_tail"}),
         ("plain tail keeps nulls and is unaffected", False,
-         {"letters": issue_letters, "nrs": [1, 2, 3, 4, 5, 6, None],
+         {"letters": empty_first, "nrs": [None, 1, 2, 3, 4, 5, 6],
           "op": "tail"}),
         ("drop_nulls().last() is unaffected", False,
-         {"letters": issue_letters, "nrs": [1, 2, 3, 4, 5, 6, None],
+         {"letters": empty_first, "nrs": [None, 1, 2, 3, 4, 5, 6],
           "op": "last"}),
     ]
 
@@ -37,7 +40,11 @@ def observed(p):
     else:
         expr = expr.drop_nulls().last()
 
-    out = df.group_by("letters").agg(expr).sort("letters")
+    out = (
+        df.group_by("letters", maintain_order=True)
+        .agg(expr)
+        .sort("letters")
+    )
     return [out["letters"].to_list(), out["nrs"].to_list()]
 
 

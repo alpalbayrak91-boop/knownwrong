@@ -1,10 +1,10 @@
 id = "KWR-2026-0178"
 package = "pandas"
-title = "DataFrame.sort_index drops the row index when descending columns are already sorted and ignore_index=True"
+title = "DataFrame.sort_index drops the row index for a no-op descending column sort with ignore_index=True"
 symbols = ["pandas.DataFrame.sort_index"]
-condition = "DataFrame.sort_index is called with axis=1, ignore_index=True and ascending=False while the columns are already in descending order, so no reordering is needed. The early-return path replaces the row index with a RangeIndex and leaves the original column labels instead of relabelling the columns 0..m-1."
-consequence = "A seemingly harmless no-op sort silently discards meaningful row labels and skips the promised column relabelling, so subsequent index-based lookups or joins can use the wrong row identities although the data values are unchanged."
-workaround = "Call sort_index with ignore_index=False, then assign range(result.shape[1]) to result.columns while leaving result.index untouched."
+condition = "DataFrame.sort_index is called with axis=1, ignore_index=True and ascending=False, the columns are already in descending order so no reordering is needed, and the existing row labels differ from 0..n_rows-1. The early-return path resets the row index instead of relabelling only the columns."
+consequence = "A seemingly harmless no-op column sort silently replaces meaningful row labels with a RangeIndex while leaving the values in place, so later index-based lookups or joins can use the wrong row identities."
+workaround = "Sort with ignore_index=False, then assign range(result.shape[1]) to result.columns while leaving result.index untouched."
 keywords = { axis = 1, ignore_index = true, ascending = false }
 kind = "wrong rows or labels"
 typical = "rare"

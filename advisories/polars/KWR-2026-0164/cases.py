@@ -48,7 +48,7 @@ def observed(p):
         df.lazy()
         .with_columns(exprs)
         .filter(pl.col(p["filter_column"]) == p["filter_value"])
-        .select("row_id", "group", "value", "group_sum")
+        .select(["row_id", "group", "value", "group_sum"])
     )
     return [list(row) for row in q.collect().rows()]
 

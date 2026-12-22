@@ -1,0 +1,14 @@
+id = "KWR-2026-0204"
+package = "polars"
+title = "Polars unique(keep=\"last\", maintain_order=True) followed by a slice returns wrong rows"
+symbols = ["polars.LazyFrame.unique"]
+condition = "On the lazy CPU engine, unique(keep=\"last\", maintain_order=True) is followed by head(), tail(), or slice() that discards rows before collect(). The slice is pushed into intermediate unique state instead of being applied to the full deduplicated result, even when the input has no duplicates."
+consequence = "The collected frame has the requested shape but contains rows from the wrong positions of the deduplicated sequence, so downstream aggregates silently use the wrong records."
+workaround = "Call collect() immediately after unique() and apply the head, tail, or slice operation to the resulting DataFrame."
+keywords = { keep = "last", maintain_order = true }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/22470"
+fixes = ["https://github.com/pola-rs/polars/pull/22471"]
+reported = 2025-04-28
+fixed = 2025-04-30

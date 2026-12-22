@@ -1,0 +1,13 @@
+id = "KWR-2026-0205"
+package = "polars"
+title = "Series.clip skips a scalar lower bound on rows where the Series upper bound is null"
+symbols = ["polars.Series.clip"]
+condition = "lower_bound is a scalar and upper_bound is a same-length Series containing nulls. On a row where the upper bound is null and the value is below the scalar lower bound, the lower bound is not applied."
+consequence = "Rows with a null Series upper bound retain values below the scalar lower bound, producing plausible-looking output with the expected shape and dtype."
+workaround = "Replace null entries in the upper-bound Series with a value that cannot bind, such as the dtype's maximum, before calling clip."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/27086"
+fixes = ["https://github.com/pola-rs/polars/pull/27087"]
+reported = 2026-03-28
+fixed = 2026-03-31

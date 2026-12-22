@@ -1,0 +1,13 @@
+id = "KWR-2026-0196"
+package = "pandas"
+title = "MultiIndex multiplication with the deeper-indexed frame on the left makes .loc date slices return rows after the cutoff"
+symbols = ["pandas.DataFrame.mul"]
+condition = "The left operand of DataFrame.mul is a (ref, date, code)-indexed frame with code A then B at the common date; the right is a (ref, date)-indexed frame with the earlier date then the common date. With the product left unsorted, filtering to code A, dropping ref and slicing .loc[:cutoff] at the earlier date wrongly includes the later row."
+consequence = "A date-bounded Series silently contains a row dated after its bound, even though the product equals the correctly ordered product, so value-based checks miss it."
+workaround = "Call sort_index() on the product before filtering and taking the date slice."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/53093"
+fixes = ["https://github.com/pandas-dev/pandas/pull/53102"]
+reported = 2023-05-05
+fixed = 2023-05-05

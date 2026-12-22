@@ -1,0 +1,13 @@
+id = "KWR-2026-0190"
+package = "numpy"
+title = "numpy.busday_count is off by one for reversed ranges when only one endpoint is a business day"
+symbols = ["numpy.busday_count"]
+condition = "With the default Monday-Friday weekmask and no holidays, begindates is strictly later than enddates and exactly one endpoint is a business day. The old swap-and-negate implementation then includes enddates and excludes begindates, opposite to the documented reversed-interval rule."
+consequence = "A reversed range returns a plausible count that is off by one, sometimes even 0 instead of -1, silently misaligning subsequent business-day calculations."
+workaround = "For reversed dates, use -numpy.busday_count(enddates + one_day, begindates + one_day) with the same weekmask and holidays, where one_day is a one-calendar-day timedelta."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/numpy/numpy/issues/23197"
+fixes = ["https://github.com/numpy/numpy/pull/23229"]
+reported = 2023-02-10
+fixed = 2023-03-20

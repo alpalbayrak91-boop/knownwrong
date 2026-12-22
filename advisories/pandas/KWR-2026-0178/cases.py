@@ -1,33 +1,34 @@
-"""A no-op descending column sort takes a broken ignore_index early-return path."""
+"""A no-op descending column sort must not replace the row labels."""
 
 
 def cases():
     return [
-        ("integer row index, columns already descending", True,
+        ("integer row index, no-op descending column sort", True,
          {"index": [10, 20, 30], "multi": False,
           "columns": ["y", "x"], "data": [[1, 2], [3, 4], [5, 6]],
           "ignore_index": True, "ascending": False}),
-        ("string row index, columns already descending", True,
+        ("string row index, no-op descending column sort", True,
          {"index": ["r1", "r2", "r3"], "multi": False,
           "columns": ["c", "b", "a"],
           "data": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
           "ignore_index": True, "ascending": False}),
-        ("MultiIndex rows, columns already descending", True,
+        ("MultiIndex rows, no-op descending column sort", True,
          {"index": [["g1", "g1", "g2"], [1, 2, 1]], "multi": True,
           "columns": ["e", "d"], "data": [[1, 3], [2, 1], [8, 4]],
           "ignore_index": True, "ascending": False}),
-        ("changing to ascending requires a real sort", False,
-         {"index": [10, 20, 30], "multi": False,
-          "columns": ["y", "x"], "data": [[1, 2], [3, 4], [5, 6]],
-          "ignore_index": True, "ascending": True}),
-        ("disabling ignore_index avoids the broken path", False,
+        ("integer row index, ignore_index disabled", False,
          {"index": [10, 20, 30], "multi": False,
           "columns": ["y", "x"], "data": [[1, 2], [3, 4], [5, 6]],
           "ignore_index": False, "ascending": False}),
-        ("descending sort that must reorder columns", False,
-         {"index": [10, 20, 30], "multi": False,
-          "columns": ["x", "y"], "data": [[1, 2], [3, 4], [5, 6]],
-          "ignore_index": True, "ascending": False}),
+        ("string row index, ignore_index disabled", False,
+         {"index": ["r1", "r2", "r3"], "multi": False,
+          "columns": ["c", "b", "a"],
+          "data": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "ignore_index": False, "ascending": False}),
+        ("MultiIndex rows, ignore_index disabled", False,
+         {"index": [["g1", "g1", "g2"], [1, 2, 1]], "multi": True,
+          "columns": ["e", "d"], "data": [[1, 3], [2, 1], [8, 4]],
+          "ignore_index": False, "ascending": False}),
     ]
 
 
@@ -39,40 +40,20 @@ def observed(p):
     else:
         index = p["index"]
     df = pd.DataFrame(p["data"], index=index, columns=p["columns"])
-    out = df.sort_index(
-        axis=1,
-        ignore_index=p["ignore_index"],
-        ascending=p["ascending"],
-    )
-    return {
-        "index": out.index.tolist(),
-        "columns": out.columns.tolist(),
-        "data": out.to_numpy().tolist(),
-    }
+    kwargs = {"axis": 1, "ascending": p["ascending"]}
+    if p["ignore_index"]:
+        kwargs["ignore_index"] = True
+    out = df.sort_index(**kwargs)
+    # Only the row axis is evidence here; older releases have separate
+    # ignore_index column-relabelling defects on other sort_index paths.
+    return out.index.tolist()
 
 
 def expected(p):
     # The sort_index documentation says of ignore_index: "If True, the
-    # resulting axis will be labeled 0, 1, ..., n - 1." Here the resulting
-    # axis is the columns; sorting columns must never alter the row index,
-    # including when the requested column order already holds.
-    cols = p["columns"]
-    order = sorted(
-        range(len(cols)),
-        key=lambda i: cols[i],
-        reverse=not p["ascending"],
-    )
-    data = [[row[i] for i in order] for row in p["data"]]
-    if p["ignore_index"]:
-        out_columns = list(range(len(cols)))
-    else:
-        out_columns = [cols[i] for i in order]
+    # resulting axis will be labeled 0, 1, ..., n - 1." With axis=1 the
+    # resulting axis is the columns, so sorting or relabelling cannot change
+    # the row index, even when the requested column order already holds.
     if p["multi"]:
-        index = list(zip(*p["index"]))
-    else:
-        index = list(p["index"])
-    return {"index": index, "columns": out_columns, "data": data}
-
-
-def same(a, b):
-    return a == b
+        return list(zip(*p["index"]))
+    return list(p["index"])

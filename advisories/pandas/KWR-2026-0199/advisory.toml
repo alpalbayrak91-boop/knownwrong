@@ -1,0 +1,14 @@
+id = "KWR-2026-0199"
+package = "pandas"
+title = "DataFrame.reindex on Period data after unstack returns values from unrequested columns"
+symbols = ["pandas.DataFrame.reindex"]
+condition = "Series.unstack has produced a DataFrame backed by a 2D Period-dtype block, and DataFrame.reindex(..., axis=1) requests a non-empty proper subset of the existing column labels."
+consequence = "The labels are narrowed while the values are left unfiltered, so the visible cell can silently come from another column and still look like a valid Period."
+workaround = "Cast the Period values to strings before unstacking and reindexing, then convert the selected values back to Periods if needed."
+keywords = { axis = 1 }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/60980"
+fixes = ["https://github.com/pandas-dev/pandas/pull/61114"]
+reported = 2025-02-21
+fixed = 2025-03-17

@@ -1,0 +1,13 @@
+id = "KWR-2026-0208"
+package = "scikit-learn"
+title = "DecisionTreeClassifier.decision_path returns the right-child path for NaN samples that should go left"
+symbols = ["sklearn.tree.DecisionTreeClassifier.decision_path"]
+condition = "With dense input, a sample has NaN in the feature used by a split node whose learned missing-value child is the left child. The affected implementation evaluates the NaN comparison as false and records the right child instead of following the learned missing-value direction."
+consequence = "The indicator matrix can end at a different leaf from apply(X), silently corrupting path-based explanations and node-sample counts while predictions remain correct."
+workaround = "On affected releases, reconstruct the path by walking tree.tree_ using its split arrays and missing_go_to_left flags, checking the terminal leaf against apply(X)."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/32284"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/32280"]
+reported = 2025-09-26
+fixed = 2025-09-30

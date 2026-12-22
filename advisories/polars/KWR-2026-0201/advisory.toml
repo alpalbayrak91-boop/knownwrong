@@ -1,0 +1,13 @@
+id = "KWR-2026-0201"
+package = "polars"
+title = "list.set_intersection on a multi-column selector returns wrong lists and omits or skips columns"
+symbols = ["polars.Expr.list.set_intersection"]
+condition = "In DataFrame.select or with_columns, one .list.set_intersection(other) expression is applied to a selector that expands to two or more columns, such as pl.col(\"a\", \"b\"); other may be a column name or a literal list."
+consequence = "A select can silently return only the first requested column with a plausible but wrong intersection, while with_columns can also leave later selected columns unchanged."
+workaround = "Apply the operation in separate single-column expressions, e.g. df.select(pl.col(\"a\").list.set_intersection(\"c\"), pl.col(\"b\").list.set_intersection(\"c\"))."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/18795"
+fixes = ["https://github.com/pola-rs/polars/pull/19588"]
+reported = 2024-09-17
+fixed = 2024-11-04

@@ -1,0 +1,13 @@
+id = "KWR-2026-0203"
+package = "polars"
+title = "DataFrame.top_k with reverse=False returns bottom-k rows after a prior sort on the same column"
+symbols = ["polars.DataFrame.top_k"]
+condition = "A frame is first sorted by one column in either direction, then top_k is called with that same column as by=, reverse=False (the default), and 0 < k < frame height."
+consequence = "The result has the requested number of valid rows, but they are the bottom-k rows instead of the top-k rows, which is easy to miss downstream."
+workaround = "Call top_k on the original unsorted frame, or before applying the sort; the prior sort is unnecessary for top_k."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/20719"
+fixes = ["https://github.com/pola-rs/polars/pull/20722"]
+reported = 2025-01-14
+fixed = 2025-01-15

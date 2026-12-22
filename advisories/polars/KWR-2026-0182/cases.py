@@ -44,7 +44,7 @@ def cases():
 def observed(p):
     import polars as pl
 
-    s = pl.Series(p["values"], dtype=pl.Float64)
+    s = pl.Series(p["values"])
     out = s.rolling_quantile(
         p["q"], window_size=p["window"], interpolation=p["interpolation"]
     )
