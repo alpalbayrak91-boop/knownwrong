@@ -1,0 +1,248 @@
+{
+ "first_affected": "1.9.0",
+ "last_affected": "1.10.0",
+ "first_fixed": "1.10.1",
+ "oldest_measured": "1.9.0",
+ "newest_measured": "1.18.1",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51202133165",
+ "releases": {
+  "1.3.2": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.3.3": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.4.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.4.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5.2": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5.3": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5.4": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.6.0": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.6.1": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.6.2": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.6.3": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.7.0": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.7.1": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "1.7.2": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.7.3": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.8.0": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.8.1": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.9.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.9.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.9.2": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.9.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.10.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.10.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.11.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.11.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.11.3": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.11.4": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.12.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.16.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.16.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.16.2": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.16.3": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.17.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.17.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.18.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.18.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "1.10.0",
+ "example": [
+  {
+   "name": "negative r=-0.5, less",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.6666666666666665",
+   "expected": "0.33333333333333337"
+  },
+  {
+   "name": "negative r=-0.5, greater",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.3333333333333335",
+   "expected": "0.6666666666666666"
+  },
+  {
+   "name": "negative r=-sqrt(3)/2, less",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.8333333333333334",
+   "expected": "0.16666666666666674"
+  },
+  {
+   "name": "negative r=-sqrt(3)/2, greater",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.16666666666666666",
+   "expected": "0.8333333333333333"
+  },
+  {
+   "name": "positive r=0.5, less",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.6666666666666665",
+   "expected": "0.6666666666666666"
+  },
+  {
+   "name": "positive r=0.5, greater",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.3333333333333335",
+   "expected": "0.33333333333333337"
+  },
+  {
+   "name": "negative r, two-sided",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.666666666666667",
+   "expected": "0.6666666666666667"
+  }
+ ]
+}

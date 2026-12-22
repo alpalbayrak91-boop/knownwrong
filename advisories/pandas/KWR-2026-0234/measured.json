@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51202133165",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -89,99 +89,99 @@
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.0.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.0.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.0.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.0.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.1.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.1.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.1.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.1.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.1.4": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "2.2.0": {
@@ -277,13 +277,6 @@
    "expected": "[True]"
   },
   {
-   "name": "count includes an accented letter",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[3]",
-   "expected": "[4]"
-  },
-  {
    "name": "match accepts an initial accented letter",
    "trigger": true,
    "outcome": "wrong",
@@ -310,13 +303,6 @@
    "outcome": "right",
    "observed": "[True]",
    "expected": "[True]"
-  },
-  {
-   "name": "count with ASCII-only data",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[4]",
-   "expected": "[4]"
   },
   {
    "name": "match with ASCII-only data",

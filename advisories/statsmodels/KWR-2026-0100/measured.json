@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51202133165",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -116,21 +116,21 @@
    "name": "var_re = 1e-10 (at tol)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[9.991666666666665, 4.950000000000003, 2.050000000000001]",
+   "observed": "[9.991666666666667, 4.950000000000001, 2.0499999999999994]",
    "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
   },
   {
    "name": "var_re = 1e-9",
    "trigger": false,
    "outcome": "right",
-   "observed": "[9.991666666666665, 4.95, 2.0500000000000007]",
+   "observed": "[9.991666666666665, 4.95, 2.049999999999999]",
    "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
   },
   {
    "name": "var_re = 1.0",
    "trigger": false,
    "outcome": "right",
-   "observed": "[9.991666666666665, 4.950000000000005, 2.049999999999999]",
+   "observed": "[9.991666666666667, 4.950000000000004, 2.049999999999999]",
    "expected": "[9.991666666666669, 4.949999999999998, 2.049999999999997]"
   }
  ]

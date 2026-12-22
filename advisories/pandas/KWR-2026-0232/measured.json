@@ -1,151 +1,151 @@
 {
- "first_affected": "2.0.0",
+ "first_affected": "0.25.2",
  "last_affected": "3.1.2",
  "first_fixed": null,
- "oldest_measured": "2.0.0",
+ "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51202133165",
  "releases": {
   "0.25.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "2.0.0": {
@@ -277,13 +277,6 @@
    "expected": "[1, 2, 3, 4, 5, 6]"
   },
   {
-   "name": "reversed groups, sorted index",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[10, 20, 30, 40]",
-   "expected": "[10, 20, 30, 40]"
-  },
-  {
    "name": "identity UDF does not reorder the returned index",
    "trigger": false,
    "outcome": "right",
@@ -291,11 +284,18 @@
    "expected": "[10, 20, 30, 40]"
   },
   {
-   "name": "global index unsorted but sorted within every group",
+   "name": "identity UDF, three unsorted groups",
    "trigger": false,
    "outcome": "right",
-   "observed": "[10, 20, 30, 40]",
-   "expected": "[10, 20, 30, 40]"
+   "observed": "[1, 2, 3, 4, 5, 6]",
+   "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+   "name": "identity UDF, unsorted interleaved groups",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1, 2, 3, 4, 5, 6]",
+   "expected": "[1, 2, 3, 4, 5, 6]"
   }
  ]
 }
