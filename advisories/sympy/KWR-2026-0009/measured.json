@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51115300567",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51122442091",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,49 +96,56 @@
  "example_release": "1.13.3",
  "example": [
   {
-   "name": "x/y with integer x, y",
+   "name": "x/y with only integer assumptions",
    "trigger": true,
    "outcome": "wrong",
    "observed": "True",
    "expected": "None"
   },
   {
-   "name": "1/x with integer x",
+   "name": "1/x with only integer assumptions",
    "trigger": true,
    "outcome": "wrong",
    "observed": "True",
    "expected": "None"
   },
   {
-   "name": "2/x with integer x",
+   "name": "2/x with only integer assumptions",
    "trigger": true,
    "outcome": "wrong",
    "observed": "True",
    "expected": "None"
   },
   {
-   "name": "x/y with integer x, y and y nonzero",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "True",
-   "expected": "None"
-  },
-  {
-   "name": "x*y with integer x, y",
+   "name": "x/y with denominator fixed to 1",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "x + y with integer x, y",
+   "name": "1/x with x fixed to -1",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "x**2 with integer x",
+   "name": "product rather than quotient",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "sum rather than quotient",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "square rather than reciprocal",
    "trigger": false,
    "outcome": "right",
    "observed": "True",

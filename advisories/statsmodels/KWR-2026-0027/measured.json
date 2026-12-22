@@ -1,0 +1,140 @@
+{
+ "first_affected": "0.12.0",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.12.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51122442091",
+ "releases": {
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "equal variances, start 1.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "0.8999999999999999"
+  },
+  {
+   "name": "equal variances, start 2.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "0.8999999999999999"
+  },
+  {
+   "name": "warm start above root",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "0.10059336147170361"
+  },
+  {
+   "name": "equal variances, start 0.5 (below root)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.8999999999998155",
+   "expected": "0.8999999999999999"
+  },
+  {
+   "name": "equal variances, start 0.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.8999999999980677",
+   "expected": "0.8999999999999999"
+  },
+  {
+   "name": "homogeneous data, start 1.0 (no positive root)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0",
+   "warnings": [
+    "RuntimeWarning: divide by zero encountered in scalar divide"
+   ]
+  }
+ ]
+}
