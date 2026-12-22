@@ -1,0 +1,144 @@
+{
+ "first_affected": "0.12.0",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.12.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
+ "releases": {
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "odds-ratio, mixed zero/nonzero batch",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.9314171417527468, 0.8789836794613444]",
+   "expected": "[1.9314171417527464, 1.252762968495368]"
+  },
+  {
+   "name": "risk-ratio, mixed zero/nonzero batch",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.8895572125041817, 0.7472144018302209]",
+   "expected": "[1.8895572125041815, 1.0986122886681098]"
+  },
+  {
+   "name": "diff, mixed zero/nonzero batch",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.04069882866785785, 0.1111111111111111]",
+   "expected": "[0.04069882866785785, 0.13333333333333336]"
+  },
+  {
+   "name": "odds-ratio, correction with no zero cells",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.29168863399423933, 0.8789836794613444]",
+   "expected": "[0.3610133455373305, 1.252762968495368]"
+  },
+  {
+   "name": "odds-ratio, only the zero-cell study",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1.9314171417527468]",
+   "expected": "[1.9314171417527464]"
+  },
+  {
+   "name": "diff, only the zero-cell study",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.04069882866785785]",
+   "expected": "[0.04069882866785785]"
+  },
+  {
+   "name": "odds-ratio, no correction and no zero cells",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.3610133455373307, 1.252762968495368]",
+   "expected": "[0.3610133455373305, 1.252762968495368]"
+  }
+ ]
+}

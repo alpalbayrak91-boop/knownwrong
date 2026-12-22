@@ -6,74 +6,74 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51188857249",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
  "releases": {
   "0.0.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -673,91 +673,91 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.17": {

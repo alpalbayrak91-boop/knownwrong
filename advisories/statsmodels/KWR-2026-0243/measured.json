@@ -1,0 +1,158 @@
+{
+ "first_affected": "0.10.2",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.10.2",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
+ "releases": {
+  "0.10.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "mse int16, squared differences overflow",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "6421.333333333333",
+   "expected": "1666666.6666666667"
+  },
+  {
+   "name": "rmse int16, squared differences overflow",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "80.1332224070225",
+   "expected": "1290.9944487358057"
+  },
+  {
+   "name": "bias uint8, a negative difference wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "85.33333333333333",
+   "expected": "0.0"
+  },
+  {
+   "name": "meanabs uint8, a negative difference wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "85.33333333333333",
+   "expected": "1.3333333333333333"
+  },
+  {
+   "name": "maxabs uint8, a negative difference wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "254.0",
+   "expected": "2.0"
+  },
+  {
+   "name": "mse int16, squared differences fit",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "166.66666666666666",
+   "expected": "166.66666666666666"
+  },
+  {
+   "name": "bias uint8, differences are nonnegative",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.6666666666666666",
+   "expected": "0.6666666666666666"
+  },
+  {
+   "name": "meanabs uint8, differences are nonnegative",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.6666666666666666",
+   "expected": "0.6666666666666666"
+  },
+  {
+   "name": "maxabs uint8, differences are nonnegative",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "1.0"
+  }
+ ]
+}

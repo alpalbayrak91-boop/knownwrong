@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51188857249",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
  "releases": {
   "1.3.2": {
    "verdict": "missing",

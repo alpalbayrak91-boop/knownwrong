@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51188857249",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51195623694",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1322,14 +1322,14 @@
    "name": "literal cum_sum over another grouping",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2, 32691, -48569416, 32691]",
+   "observed": "[2, 32649, -778378312, 32649]",
    "expected": "[2, 2, 2, 2]"
   },
   {
    "name": "literal cum_sum over a single group",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3, 32691, -48569416]",
+   "observed": "[3, 32649, -778378312]",
    "expected": "[3, 3, 3]"
   },
   {
