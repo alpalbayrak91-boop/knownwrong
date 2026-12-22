@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51129834863",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51137268433",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -215,6 +215,13 @@
    "outcome": "wrong",
    "observed": "0.7349740847026385",
    "expected": "0.2650259152973617"
+  },
+  {
+   "name": "sf, skew -0.5",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.6693599175625202",
+   "expected": "0.33064008243748"
   },
   {
    "name": "cdf, skew +2",
