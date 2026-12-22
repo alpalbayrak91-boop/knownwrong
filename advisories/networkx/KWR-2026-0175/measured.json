@@ -1,0 +1,188 @@
+{
+ "first_affected": "3.6",
+ "last_affected": "3.6.1",
+ "first_fixed": "3.7",
+ "oldest_measured": "2.4",
+ "newest_measured": "3.7",
+ "oldest_is_affected": false,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51167111237",
+ "releases": {
+  "1.9": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "1.9.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "1.11": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "2.4": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "2.5": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "2.5.1": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "2.6.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.6.3": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.7": {
+   "verdict": "missing",
+   "python": "3.10.22"
+  },
+  "2.7.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.3": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.4": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.5": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.6": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.7": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "2.8.8": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "3.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.2": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.2.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "3.4": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.4.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.4.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.5": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "3.6": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "3.6.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "3.7": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  }
+ },
+ "example_release": "3.6.1",
+ "example": [
+  {
+   "name": "edgeless subgraph, accept-all edge_match",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[[[0, 0]], [[1, 0]]]"
+  },
+  {
+   "name": "edgeless subgraph, graph-only edge label color",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[[[0, 0]], [[1, 0]]]"
+  },
+  {
+   "name": "graph-only blue node color, red node still matches",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[[[0, 0]]]"
+  },
+  {
+   "name": "same edgeless subgraph without a match callable",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[[0, 0]], [[1, 0]]]",
+   "expected": "[[[0, 0]], [[1, 0]]]"
+  },
+  {
+   "name": "subgraph also has an edge, so no edge-color padding",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[[0, 0], [1, 1]], [[0, 1], [1, 0]]]",
+   "expected": "[[[0, 0], [1, 1]], [[0, 1], [1, 0]]]"
+  },
+  {
+   "name": "graph and subgraph have only the shared red node color",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[[0, 0]], [[1, 0]]]",
+   "expected": "[[[0, 0]], [[1, 0]]]"
+  },
+  {
+   "name": "blue occurs only in the subgraph, so no match exists",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[]",
+   "expected": "[]"
+  }
+ ]
+}

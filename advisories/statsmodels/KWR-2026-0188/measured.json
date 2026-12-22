@@ -1,0 +1,137 @@
+{
+ "first_affected": "0.10.2",
+ "last_affected": "0.11.1",
+ "first_fixed": "0.12.0",
+ "oldest_measured": "0.10.2",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51167111237",
+ "releases": {
+  "0.10.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "broken",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "broken",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "broken",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "broken",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "broken",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "broken",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "broken",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.11.1",
+ "example": [
+  {
+   "name": "sqrt Box-Cox, lambda=0.5",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "15.999999999999998",
+   "expected": "6.0"
+  },
+  {
+   "name": "identity-shift Box-Cox, lambda=1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "4.999999999999999",
+   "expected": "4.0"
+  },
+  {
+   "name": "quadratic Box-Cox, lambda=2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "4.0",
+   "expected": "7.5"
+  },
+  {
+   "name": "no Box-Cox, sqrt-case series",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "16.0",
+   "expected": "16.0"
+  },
+  {
+   "name": "no Box-Cox, identity-shift-case series",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "5.0",
+   "expected": "5.0"
+  },
+  {
+   "name": "no Box-Cox, quadratic-case series",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "4.0",
+   "expected": "4.0"
+  }
+ ]
+}
