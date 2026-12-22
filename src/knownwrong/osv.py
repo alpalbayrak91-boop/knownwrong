@@ -56,7 +56,7 @@ def to_osv(a: Advisory, base_url: str, modified: date | None = None) -> dict:
         "references": [{"type": "ADVISORY", "url": f"{base_url}/{a.id}"}, {"type": "REPORT", "url": a.issue}]
                       + [{"type": "FIX", "url": u} for u in a.fixes]
                       + [{"type": "EVIDENCE", "url": f"{base_url}/{a.id}/cases.py"}],
-        "database_specific": {"informational": "wrong-result", "kind": a.kind},
+        "database_specific": {"informational": "wrong-result", "kind": a.kind, "typical": a.typical},
     }
     if a.withdrawn:
         out["withdrawn"] = a.withdrawn

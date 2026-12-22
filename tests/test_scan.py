@@ -17,7 +17,8 @@ def advisory(tmp_path):
                      "1.6.0": {"verdict": "fixed"}, "1.7.0": {"verdict": "fixed"}}}))
     return model.Advisory(
         id="KWR-2026-0001", package="scipy", title="t" * 20, symbols=("scipy.stats.pearson3.cdf",), condition="c",
-        consequence="e", kind="wrong probability", issue="https://x", fixes=("https://y",), reported=date(2020, 1, 1),
+        consequence="e", kind="wrong probability",
+        typical="some", issue="https://x", fixes=("https://y",), reported=date(2020, 1, 1),
         fixed=date(2020, 2, 1), path=d)
 
 
@@ -29,9 +30,9 @@ def test_affects(advisory, version, affected):
 
 
 @pytest.mark.parametrize("code, level", [
-    ("from scipy.stats import pearson3\npearson3.cdf(0, -1)", "calls"),
-    ("from scipy import stats as s\ns.pearson3.cdf(0, -1)", "calls"),
-    ("import scipy.stats\nscipy.stats.pearson3.cdf(0, -1)", "calls"),
+    ("from scipy.stats import pearson3\npearson3.cdf(0, -1)", "likely"),
+    ("from scipy import stats as s\ns.pearson3.cdf(0, -1)", "likely"),
+    ("import scipy.stats\nscipy.stats.pearson3.cdf(0, -1)", "likely"),
     ("from scipy.stats import norm\nnorm.cdf(0)", "installed"),
     ("from scipy import stats\nd = stats.pearson3\nd.cdf(0, -1)", "maybe"),
     ("import numpy\nx.cdf(0)", "installed"),
@@ -53,7 +54,15 @@ def test_keyword_condition(advisory, tmp_path):
     for call, hit in (("pd.merge(a, b, how='left')", True), ("pd.merge(a, b)", False), ("pd.merge(a, b, how=h)", True),
                       ("pd.merge(a, b, how='inner')", False)):
         packages, calls = scan.calls_in("import pandas as pd\n" + call, "x.py")
-        assert (scan.match(a, packages, calls)[0] == "calls") is hit, call
+        assert (scan.match(a, packages, calls)[0] == "likely") is hit, call
+
+
+def test_unusual_condition_is_not_an_alarm(advisory, tmp_path):
+    from dataclasses import replace
+    f = tmp_path / "a.py"
+    f.write_text("from scipy.stats import pearson3\npearson3.cdf(0, 1)")
+    findings, _ = scan.scan([replace(advisory, typical="rare")], {"scipy": "1.5.4"}, [f])
+    assert findings[0].level == "called"
 
 
 def test_notebook(advisory, tmp_path):
@@ -63,7 +72,7 @@ def test_notebook(advisory, tmp_path):
         {"cell_type": "code", "source": ["%matplotlib inline\n", "from scipy.stats import pearson3\n",
                                          "pearson3.cdf(0, -1)"]}]}))
     findings, bad = scan.scan([advisory], {"scipy": "1.5.4"}, [tmp_path])
-    assert findings[0].level == "calls" and findings[0].calls[0].file.endswith("#cell1") and not bad
+    assert findings[0].level == "likely" and findings[0].calls[0].file.endswith("#cell1") and not bad
 
 
 @pytest.mark.parametrize("name, text", [

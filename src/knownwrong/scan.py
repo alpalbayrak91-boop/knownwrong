@@ -148,16 +148,21 @@ def python_sources(paths: Iterable[Path]) -> Iterator[tuple[str, str]]:
 class Finding:
     advisory: Advisory
     version: str
-    level: str                # "calls": the affected function is called; "maybe": a method of that name is; "installed"
+    level: str                # see LEVELS
     calls: tuple[Call, ...] = ()
 
 
-ORDER = {"calls": 0, "maybe": 1, "installed": 2}
+LEVELS = {
+    "likely": "the affected function is called, and ordinary calls often meet the condition",
+    "called": "the affected function is called, but the condition is unusual: read it",
+    "maybe": "a method with the same name is called on an object of unknown type",
+    "installed": "the installed version is affected, but the function does not seem to be used",
+}
+ORDER = {k: i for i, k in enumerate(LEVELS)}
 
 
 def match(a: Advisory, packages: set[str], calls: list[Call]) -> tuple[str, tuple[Call, ...]]:
-    top = {s.split(".")[0] for s in a.symbols}
-    if not top & packages:
+    if not {s.split(".")[0] for s in a.symbols} & packages:
         return "installed", ()
 
     def keywords_fit(c: Call) -> bool:
@@ -166,7 +171,7 @@ def match(a: Advisory, packages: set[str], calls: list[Call]) -> tuple[str, tupl
 
     exact = tuple(c for c in calls if c.resolved and c.path in a.symbols and keywords_fit(c))
     if exact:
-        return "calls", exact
+        return "called" if a.typical == "rare" else "likely", exact
     methods = {"." + s.rsplit(".", 1)[1] for s in a.symbols}
     loose = tuple(c for c in calls if not c.resolved and c.path in methods and keywords_fit(c))
     return ("maybe", loose) if loose else ("installed", ())

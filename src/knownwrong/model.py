@@ -21,6 +21,7 @@ KINDS = (
     "wrong rows or labels", "wrong aggregate", "wrong statistic", "wrong probability", "wrong date or time",
     "wrong conversion", "wrong join or match", "wrong numeric value", "wrong algebra", "wrong graph result",
 )
+TYPICAL = ("most", "some", "rare")                 # more than half, 5 to 50 percent, less than 5 percent of calls
 STDLIB = {
     "bisect", "calendar", "cmath", "collections", "copy", "datetime", "decimal", "fractions", "functools", "heapq",
     "itertools", "json", "math", "numbers", "operator", "re", "statistics", "string", "struct", "unicodedata",
@@ -40,6 +41,7 @@ class Advisory:
     condition: str
     consequence: str
     kind: str
+    typical: str                                   # how often an ordinary call meets the condition, see TYPICAL
     issue: str
     fixes: tuple[str, ...]
     reported: date
@@ -156,7 +158,9 @@ def validate(a: Advisory) -> list[str]:
         bad.append(f"unknown kind {a.kind!r}")
     if not (10 <= len(a.title) <= 130):
         bad.append("title must have 10 to 130 characters")
-    if not a.symbols or any("." not in s for s in a.symbols):
+    if a.typical not in TYPICAL:
+        bad.append(f"typical must be one of {', '.join(TYPICAL)}")
+    if any("." not in s for s in a.symbols):
         bad.append("symbols must be fully qualified")
     if not a.issue.startswith("https://") or not a.fixes:
         bad.append("an upstream report and an upstream fix are required")

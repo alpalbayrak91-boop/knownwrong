@@ -1,0 +1,13 @@
+id = "KWR-2026-0007"
+package = "scipy"
+title = "scipy.signal.zpk2tf truncates non-integer real gains to integers when z is 2-D"
+symbols = ["scipy.signal.zpk2tf"]
+condition = "z is a 2-D array (one row per filter) and k is a real-valued gain that is not integer-valued; on the affected release k is cast to int64 before scaling each numerator polynomial. Complex gains are excluded from this silent-failure entry because their imaginary-part loss produces a ComplexWarning."
+consequence = "The returned numerator b is scaled by the integer truncation of k rather than by k: k=2.5 uses 2, while k=0.5 makes b all zero. The denominator a is unaffected, so the filter has the wrong gain."
+workaround = "Call zpk2tf separately for each row of z with a 1-D z array and the same p and k, then stack the returned b rows if needed; this 1-D path preserves the gain on the affected release."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/24382"
+fixes = ["https://github.com/scipy/scipy/pull/24385"]
+reported = 2026-01-15
+fixed = 2026-01-16

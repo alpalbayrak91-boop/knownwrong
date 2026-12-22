@@ -1,0 +1,13 @@
+id = "KWR-2026-0009"
+package = "sympy"
+title = "ask(Q.integer(x/y)) and ask(Q.integer(1/x)) return True for integer symbols, though the quotient need not be an integer"
+symbols = ["sympy.ask"]
+condition = "x and y are distinct symbols created with integer=True and no further assumptions, ask is given only their Q.integer predicates, and the queried expression is one of x/y, 1/x, or 2/x. No divisibility assumption or other relation supplying an integrality guarantee is present."
+consequence = "ask returns True instead of None, falsely claiming that integrality is guaranteed. A caller relying on that answer may treat a quotient that can be non-integral, such as 1/2, as an integer."
+workaround = "Upgrade to SymPy 1.14.0 or later. On 1.13.3, do not use this ask result to decide integrality of a quotient; establish it separately—for a/b, require b to be nonzero and divide a, so 1/x is integral only when x is 1 or -1."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/27739"
+fixes = ["https://github.com/sympy/sympy/pull/27741"]
+reported = 2025-03-12
+fixed = 2025-04-05

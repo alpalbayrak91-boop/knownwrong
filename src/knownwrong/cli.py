@@ -45,14 +45,15 @@ def cmd_check(args: argparse.Namespace) -> int:
             "first_fixed": f.advisory.measured["first_fixed"], "url": f"{SITE}/{f.advisory.id}",
             "calls": [{"file": c.file, "line": c.line, "code": c.text} for c in f.calls]} for f in findings]}, indent=1))
     else:
-        shown = [f for f in findings if f.level == "calls" or args.all or (f.level == "maybe" and args.maybe)]
+        shown = [f for f in findings
+                 if f.level in ("likely", "called") or args.all or (f.level == "maybe" and args.maybe)]
         for f in shown:
             a = f.advisory
-            print(f"\n{a.package} {f.version}  {a.id}\n  {a.title}")
-            for c in f.calls[:5]:
+            print(f"\n{a.id}  {a.package} {f.version}" + ("  LIKELY" if f.level == "likely" else "") + f"\n  {a.title}")
+            for c in f.calls[:3]:
                 print(f"      {c.file}:{c.line}: {c.text}")
-            if len(f.calls) > 5:
-                print(f"      ... and {len(f.calls) - 5} more calls")
+            if len(f.calls) > 3:
+                print(f"      ... and {len(f.calls) - 3} more calls")
             print(_wrap("when", a.condition))
             fixed = a.measured["first_fixed"]
             print(_wrap("fixed", f"in {a.package} {fixed}" if fixed else "upstream, not yet in a release"))
@@ -61,12 +62,13 @@ def cmd_check(args: argparse.Namespace) -> int:
         n = {k: sum(f.level == k for f in findings) for k in scan.ORDER}
         known = sorted({a.package for a in advisories} & set(versions))
         print(f"\nVersions from {source}. Covered packages in use: {', '.join(known) or 'none'}.")
-        print(f"{n['calls']} known wrong results in functions you call, {n['maybe']} in methods that share a name with one "
-              f"you call (--maybe), {n['installed']} elsewhere in the installed versions (--all).")
+        print(f"{n['likely'] + n['called']} known wrong results in functions you call, {n['likely']} of them under common "
+              f"conditions.\n{n['maybe']} more in methods that share a name with one you call (--maybe), {n['installed']} in "
+              "functions you do not seem to use (--all).")
         print("No finding does not mean that a result is right. It means that this database knows nothing about it.")
     for u in unreadable:
         print(f"could not parse {u}", file=sys.stderr)
-    return 1 if any(f.level == "calls" for f in findings) else 0
+    return 1 if any(f.level == "likely" for f in findings) else 0
 
 
 def cmd_show(args: argparse.Namespace) -> int:
