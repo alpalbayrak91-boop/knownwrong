@@ -184,6 +184,7 @@ def merge(parts: Iterable[dict], advisories: list[Advisory], run_url: str = "") 
             problems.append(f"{a.id}: no affected release found")
             continue
         last = hit[-1]
+        shown = next((v for v in reversed(hit) if tested[v]["verdict"] == "affected"), last)
         after = [v for v in tested if Version(v) > Version(last)]
         (a.path / "measured.json").write_text(json.dumps({
             "first_affected": hit[0], "last_affected": last, "first_fixed": after[0] if after else None,
@@ -191,8 +192,9 @@ def merge(parts: Iterable[dict], advisories: list[Advisory], run_url: str = "") 
             "oldest_is_affected": next(iter(tested)) == hit[0],
             "platform": "linux-x86_64", "run": run_url,
             "releases": {v: {"verdict": r["verdict"], "python": r["python"]} for v, r in rel.items()},
+            "example_release": shown,
             "example": [{k: c[k] for k in ("name", "trigger", "outcome", "observed", "expected", "warnings") if k in c}
-                        for c in rel[last]["cases"]],
+                        for c in rel[shown]["cases"]],
         }, indent=1) + "\n")
     return problems
 

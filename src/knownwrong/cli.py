@@ -85,7 +85,7 @@ def cmd_show(args: argparse.Namespace) -> int:
                  ("fixed", str(m.get("first_fixed") or "not yet in a release")), ("report", a.issue)):
         if v:
             print(_wrap(k, v))
-    print(f"\n  Evidence on {a.package} {m.get('last_affected')}:")
+    print(f"\n  Evidence on {a.package} {m.get('example_release', m.get('last_affected'))}:")
     for c in m.get("example", []):
         print(f"      {'WRONG' if c['outcome'] == 'wrong' else c['outcome']:<8}{c['name']}: returned {c['observed']}"
               + (f", correct is {c['expected']}" if c["outcome"] == "wrong" else ""))
