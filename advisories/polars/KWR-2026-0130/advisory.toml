@@ -1,0 +1,13 @@
+id = "KWR-2026-0130"
+package = "polars"
+title = "polars join(maintain_order=...).head(n) followed by sort/unique/sum returns rows from the wrong order"
+symbols = ["polars.LazyFrame.join"]
+condition = "A lazy join with maintain_order='left' or 'right' is sliced by head/tail/slice and then fed to an order-insensitive step such as sort, unique or sum; the slice is taken in the join's internal order, which can select different rows."
+consequence = "The slice is evaluated in the engine's internal join order rather than the requested maintained order, so a downstream sort, unique or aggregation silently receives different rows and returns wrong values."
+workaround = "Collect the join before slicing, or disable the optimization with pl.QueryOptFlags(slice_pushdown=False) or pl.QueryOptFlags(check_order_observe=False)."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/30668"
+fixes = ["https://github.com/pola-rs/polars/pull/30684"]
+reported = 2026-11-09
+fixed = 2026-11-09

@@ -1,0 +1,13 @@
+id = "KWR-2026-0124"
+package = "polars"
+title = "Lazy pl.concat of two large distinct is_in filters on one source duplicates the second branch"
+symbols = ["polars.concat"]
+condition = "Two LazyFrames from the same source use distinct is_in filters on one column selecting different rows, with equal-length literal lists differing only in the first element and otherwise identical padding, then pl.concat and collect with the default optimizer; failures use 1001- and 1002-element lists."
+consequence = "The collected frame silently replaces the first branch's rows with a duplicate of the second branch's rows, so unique rows are lost and others repeated while the row count can still look right."
+workaround = "Collect with optimizations=pl.QueryOptFlags(comm_subplan_elim=False), or collect each branch eagerly before concatenating."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/27556"
+fixes = ["https://github.com/pola-rs/polars/pull/27575"]
+reported = 2026-05-08
+fixed = 2026-05-12

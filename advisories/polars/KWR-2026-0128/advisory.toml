@@ -1,0 +1,13 @@
+id = "KWR-2026-0128"
+package = "polars"
+title = "polars Series.max returns None and n_unique overcounts after literal aggregation leaves interleaved nulls"
+symbols = ["polars.Series.max", "polars.Series.n_unique"]
+condition = "A pl.lit column is aggregated with filter(...).first() per group in maintained order, and empty groups put nulls both before and after non-null values (interleaved or at both ends). The aggregated Series retains the literal's sorted flag, so max and n_unique use invalid sortedness metadata."
+consequence = "An analyst sees None for the maximum and an inflated distinct count even though the displayed values are just 5s and nulls, with no error to reveal the stale metadata."
+workaround = "Rebuild the aggregated Series with pl.Series(v.to_list()) before calling max or n_unique so the stale sorted flag is not carried over."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/30326"
+fixes = ["https://github.com/pola-rs/polars/pull/30461"]
+reported = 2026-10-26
+fixed = 2026-10-30

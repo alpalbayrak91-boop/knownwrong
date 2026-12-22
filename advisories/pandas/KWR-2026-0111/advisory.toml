@@ -1,0 +1,13 @@
+id = "KWR-2026-0111"
+package = "pandas"
+title = "Timedelta.total_seconds() drops the sub-microsecond nanosecond component, returning 0.0 for nanosecond-scale durations"
+symbols = ["pandas.Timedelta.total_seconds"]
+condition = "The Timedelta has a nonzero nanosecond component (0 < nanoseconds < 1000) and no whole microseconds, so the sub-microsecond part is the only nonzero remainder."
+consequence = "A duration of 500 ns reports 0.0 seconds instead of 5e-7, silently zeroing out sub-microsecond intervals while microsecond-scale durations look correct."
+workaround = "Divide the Timedelta by pd.Timedelta(seconds=1) (or use .value / 1e9) to get the exact number of seconds."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/46819"
+fixes = ["https://github.com/DiversionCompany/pandas/pull/105", "https://github.com/DiversionCompany/pandas/pull/42", "https://github.com/pandas-dev/pandas/pull/65389"]
+reported = 2022-04-21
+fixed = 2026-03-31

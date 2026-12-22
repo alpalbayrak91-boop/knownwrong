@@ -1,0 +1,13 @@
+id = "KWR-2026-0127"
+package = "polars"
+title = "Series.slice with a negative offset whose magnitude exceeds the series length can silently drop rows instead of returning all rows"
+symbols = ["polars.Series.slice"]
+condition = "On a non-empty series, Series.slice(offset) is called with offset < -len(series), so the normalized start index falls before the beginning of the series."
+consequence = "The call succeeds but returns a truncated prefix instead of the full series, so a pipeline slicing with a computed negative offset quietly loses trailing rows."
+workaround = "Clamp the offset to -len(series) before calling, or use the equivalent expression pl.col(name).slice(offset) / DataFrame.slice(offset), which return all rows."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/29183"
+fixes = ["https://github.com/pola-rs/polars/pull/29191"]
+reported = 2026-09-06
+fixed = 2026-09-07

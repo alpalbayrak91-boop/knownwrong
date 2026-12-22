@@ -1,0 +1,13 @@
+id = "KWR-2026-0105"
+package = "pandas"
+title = "MonthBegin(normalize=True).rollback returns the previous month for timestamps on the 1st after midnight"
+symbols = ["pandas.tseries.offsets.MonthBegin.rollback"]
+condition = "MonthBegin(normalize=True).rollback(dt) is called with a timestamp whose day is the 1st of the month and whose time of day is not midnight."
+consequence = "The rollback lands on the 1st of the previous month instead of the 1st of the current month, silently shifting a date by a whole month while still looking like a valid month start."
+workaround = "Call MonthBegin().rollback(dt.normalize()) instead of MonthBegin(normalize=True).rollback(dt)."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/32616"
+fixes = ["https://github.com/pandas-dev/pandas/pull/62910"]
+reported = 2020-03-11
+fixed = 2025-10-29

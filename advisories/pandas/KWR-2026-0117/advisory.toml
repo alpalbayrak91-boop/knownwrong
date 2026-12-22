@@ -1,0 +1,14 @@
+id = "KWR-2026-0117"
+package = "pandas"
+title = "pivot_table leaves the All-row subtotal for an NA column group as NaN when dropna=False"
+symbols = ["pandas.pivot_table", "pandas.DataFrame.pivot_table"]
+condition = "pivot_table is called with margins=True and dropna=False while the columns grouper contains missing values; the affected release returns NaN for the NA column group's cell in the 'All' row instead of that group's aggregate."
+consequence = "The subtotal for a visible NA column group is missing, so the 'All' row cannot be used to reconcile that group's counts or sums; the grand total itself remains correct in the demonstrated cases."
+workaround = "Fill the NA labels in the columns variable with a sentinel (e.g. df[col].fillna('NA')) before calling pivot_table, or compute the NA group's subtotal with a separate groupby that keeps NA."
+keywords = { margins = true, dropna = false }
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/61509"
+fixes = ["https://github.com/pandas-dev/pandas/pull/61524"]
+reported = 2025-05-28
+fixed = 2025-07-13

@@ -1,0 +1,14 @@
+id = "KWR-2026-0112"
+package = "pandas"
+title = "groupby.agg miscasts integer UDF results as timestamps on an ArrowDtype timestamp column"
+symbols = ["pandas.api.typing.SeriesGroupBy.agg"]
+condition = "A grouped Series has dtype pd.ArrowDtype(pa.timestamp(unit=u, tz='UTC')) (demonstrated for u='ns', 'us' and 's'), and SeriesGroupBy.agg is given a UDF returning an integer scalar such as x.iloc[0].year; those integer results are cast back to the Arrow timestamp dtype. The demonstrated defect does not cover arbitrary non-timestamp scalars: the float and string cases return correctly."
+consequence = "Each integer n is silently interpreted as n timestamp units after 1970-01-01 UTC instead of being returned as an integer. For example, year 2012 with unit='ns' becomes 1970-01-01 00:00:00.000002012+00:00; these outputs are not the first input timestamps of the groups."
+workaround = "Cast the grouped column to pandas' regular timezone-aware datetime dtype before aggregating, for example df['b'] = df['b'].astype('datetime64[ns, UTC]'), and then run the same groupby(...)[...].agg(...) with the original integer-returning UDF."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/49163"
+fixes = ["https://github.com/pandas-dev/pandas/pull/53089"]
+reported = 2022-10-18
+fixed = 2023-10-16
+extra_packages = ["pyarrow"]

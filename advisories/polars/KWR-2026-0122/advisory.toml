@@ -1,0 +1,14 @@
+id = "KWR-2026-0122"
+package = "polars"
+title = "Polars in-memory join_where can evaluate non-elementwise predicates per batch and return wrong rows"
+symbols = ["polars.LazyFrame.join_where"]
+condition = "With collect(engine=\"in-memory\"), a non-elementwise join_where predicate is evaluated per cross-join batch; wrong rows appear when batch-local evaluation differs from the full cross join and changes a row's outcome, as with pl.len()."
+consequence = "Rows can be silently kept or dropped because a == pl.len() compares a with a batch length instead of the full cross-join row count, giving spurious rows or an empty result."
+workaround = "Collect the query with engine=\"streaming\" (or materialize the cross join and filter afterwards)."
+keywords = { engine = "in-memory" }
+kind = "wrong join or match"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/24134"
+fixes = ["https://github.com/pola-rs/polars/pull/24135"]
+reported = 2025-08-20
+fixed = 2025-08-21

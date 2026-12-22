@@ -1,0 +1,13 @@
+id = "KWR-2026-0110"
+package = "pandas"
+title = "PeriodIndex.to_timestamp returns shifted dates for a strided business-day PeriodIndex"
+symbols = ["pandas.PeriodIndex.to_timestamp"]
+condition = "The receiver is a non-contiguous business-day PeriodIndex produced by strided slicing, such as pd.date_range(..., freq=\"B\").to_period()[::2], and to_timestamp() is called with its default arguments."
+consequence = "Dates after the first are silently shifted earlier as the gaps between periods collapse, leaving a plausible-looking DatetimeIndex that no longer round-trips to the original dates."
+workaround = "Construct the result from the individual periods instead, e.g. pd.DatetimeIndex([p.start_time for p in sliced_period_index])."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/44100"
+fixes = ["https://github.com/pandas-dev/pandas/pull/44935"]
+reported = 2021-10-19
+fixed = 2021-12-17

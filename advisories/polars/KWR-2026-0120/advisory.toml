@@ -1,0 +1,13 @@
+id = "KWR-2026-0120"
+package = "polars"
+title = "LazyFrame.select(pl.len()) returns 1 instead of the row count after a select mixing first() and a column"
+symbols = ["polars.LazyFrame.select", "polars.len"]
+condition = "With default lazy optimization, a lazy frame with at least two rows is projected with a select mixing an aggregation such as pl.first(\"a\") with a plain full-height column expression (either order), then select(pl.len()) is collected on the result."
+consequence = "The row count silently collapses to 1 instead of the number of rows, and the query still collects without error, so a count used for validation or reporting is quietly wrong."
+workaround = "Collect the intermediate projection before calling select(pl.len()), or call pl.len() on the original lazy frame instead of the projected one."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/20220"
+fixes = ["https://github.com/pola-rs/polars/pull/20222", "https://github.com/pola-rs/polars/pull/20223"]
+reported = 2024-12-09
+fixed = 2024-12-09

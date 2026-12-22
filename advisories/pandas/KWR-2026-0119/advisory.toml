@@ -1,0 +1,13 @@
+id = "KWR-2026-0119"
+package = "pandas"
+title = "GroupBy.indices and get_group return wrong rows for multi-key categorical groupby with sort=False"
+symbols = ["pandas.DataFrame.groupby"]
+condition = "A groupby has two or more keys, at least one Categorical, sort=False and observed=False, and the categorical values' first-appearance order differs from their category order."
+consequence = "get_group silently returns another category's rows and .indices disagrees with .groups, so per-group data can be mislabeled without any error."
+workaround = "Group with sort=True, or retrieve each group's index labels from the correctly aligned .groups mapping instead of .indices/get_group."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/66893"
+fixes = ["https://github.com/pandas-dev/pandas/pull/68090"]
+reported = 2026-08-21
+fixed = 2026-09-11

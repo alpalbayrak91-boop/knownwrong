@@ -1,0 +1,13 @@
+id = "KWR-2026-0114"
+package = "pandas"
+title = "DataFrameGroupBy.nth with dropna='any'/'all' ignores column selection and returns all columns"
+symbols = ["pandas.core.groupby.DataFrameGroupBy.nth"]
+condition = "On a NaN-free DataFrame, group by a column and select a non-empty list of columns that omits at least one original column, then call nth(n, dropna='any') or nth(n, dropna='all') with an integer n."
+consequence = "The result silently contains every original column instead of only the selected ones, so downstream code sees extra columns and wrong values for them."
+workaround = "Call nth() with dropna=None and drop the rows containing NaN yourself, or select the columns from the result afterwards."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/53518"
+fixes = ["https://github.com/pandas-dev/pandas/pull/53519"]
+reported = 2023-06-04
+fixed = 2023-06-05

@@ -1,0 +1,13 @@
+id = "KWR-2026-0118"
+package = "pandas"
+title = "Timedelta multiplied or divided by a whole-numbered float is computed in float64, rounding results"
+symbols = ["pandas.Timedelta.__mul__", "pandas.Timedelta.__truediv__", "pandas.Timedelta.__floordiv__"]
+condition = "The other operand is a nonzero float with an integral value, and the operation's exact integer result and its rounded float64 result are both representable as non-NaT Timedeltas but have different nanosecond counts."
+consequence = "The Timedelta silently holds the rounded float64 count instead of the exact integer one, e.g. 9007199254740992 ns instead of 9007199254740993 ns; the error can exceed 1 ns and still looks plausible."
+workaround = "Pass the whole-numbered operand as a Python int (e.g. td * 2 instead of td * 2.0) so the exact int64 path is used."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/66551"
+fixes = ["https://github.com/pandas-dev/pandas/pull/66640"]
+reported = 2026-07-30
+fixed = 2026-08-07

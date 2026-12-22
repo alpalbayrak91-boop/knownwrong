@@ -1,0 +1,13 @@
+id = "KWR-2026-0115"
+package = "pandas"
+title = "period_range ignores the multiplier in the start Period's freq when freq is omitted, stepping by one base unit instead of the..."
+symbols = ["pandas.period_range"]
+condition = "period_range is called with a Period `start` whose freq has a multiplier greater than 1 (e.g. '30min', '2h', '5D') and with the `freq` argument omitted; for a multi-period result, the range steps by one base unit instead of by the period's own frequency."
+consequence = "The returned PeriodIndex has the right dtype label but timestamps spaced one base unit apart instead of one full period apart, silently producing incorrect times that can misalign downstream time-series operations."
+workaround = "Pass freq=start.freq explicitly to period_range."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/53687"
+fixes = ["https://github.com/pandas-dev/pandas/pull/53709"]
+reported = 2023-06-15
+fixed = 2023-07-10

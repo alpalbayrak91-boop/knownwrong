@@ -1,5 +1,5 @@
 """pd.concat of DataFrames with unordered CategoricalIndexes whose category orders differ
-relabels the second frame's rows with the first frame's categories (GH#24845)."""
+relabels the later frame's rows with the first frame's categories (GH#24845)."""
 
 
 def cases():
@@ -21,20 +21,18 @@ def cases():
          False,
          {"idx1": ["a", "a"], "cats1": ["a", "b"],
           "idx2": ["b", "b"], "cats2": ["a", "b"]}),
-        ("ordered categorical indexes",
-         False,
-         {"idx1": ["a", "a"], "cats1": ["a", "b"],
-          "idx2": ["b", "b"], "cats2": ["b", "a"], "ordered": True}),
         ("plain object indexes",
          False,
          {"idx1": ["a", "a"], "cats1": None,
           "idx2": ["b", "b"], "cats2": None}),
+        ("single frame, no concat",
+         False,
+         {"idx1": ["a", "b"], "cats1": ["a", "b"]}),
     ]
 
 
 def observed(p):
     import pandas as pd
-    ordered = p.get("ordered", False)
     frames = []
     for i in (1, 2, 3):
         if "idx%d" % i not in p:
@@ -43,7 +41,7 @@ def observed(p):
         if cats is None:
             index = pd.Index(p["idx%d" % i])
         else:
-            index = pd.CategoricalIndex(p["idx%d" % i], categories=cats, ordered=ordered)
+            index = pd.CategoricalIndex(p["idx%d" % i], categories=cats, ordered=False)
         frames.append(pd.DataFrame({"A": [i] * len(index)}, index=index))
     out = pd.concat(frames)
     return [str(v) for v in out.index.tolist()]

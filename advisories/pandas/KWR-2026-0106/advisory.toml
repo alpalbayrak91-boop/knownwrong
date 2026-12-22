@@ -1,0 +1,14 @@
+id = "KWR-2026-0106"
+package = "pandas"
+title = "pandas.read_csv leaves decimal-comma numbers as strings with python engine, usecols and parse_dates"
+symbols = ["pandas.read_csv"]
+condition = "With engine='python', names, header=None and decimal=',', usecols drops the first column while retaining the quoted decimal-comma field and a later column listed in parse_dates. The parser uses post-usecols positions on the unfiltered row, skipping decimal conversion and returning the numeric field as text."
+consequence = "The selected numeric column contains plausible-looking strings such as '-9,1' instead of floats, so a quick print can look fine while later sums concatenate values instead of adding them."
+workaround = "Use engine='c' with the same options, or replace ',' with '.' in the affected column and cast it to float after reading."
+keywords = { engine = "python", decimal = "," }
+kind = "wrong conversion"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/35873"
+fixes = ["https://github.com/pandas-dev/pandas/pull/38334"]
+reported = 2020-08-24
+fixed = 2021-01-03

@@ -1,0 +1,14 @@
+id = "KWR-2026-0126"
+package = "polars"
+title = "polars.Series returns garbled nested strings for Arrow list<large_string> input"
+symbols = ["polars.Series"]
+condition = "An Arrow variable-size list array with a large_string child is passed directly to polars.Series(name, array), as happens with pl.Series(\"c\", s.to_arrow()) when s has dtype list[str]. The nested LargeUtf8 child is reinterpreted using the wrong string layout; flat strings, list<i64>, and struct children do not take this faulty path."
+consequence = "A round-tripped list[str] Series retains its expected dtype and outer length while its values become empty or NUL-filled garbage, making the corruption easy to overlook."
+workaround = "Use pl.DataFrame(s.to_frame().to_arrow()).to_series(0) for the round trip instead of passing s.to_arrow() directly to pl.Series."
+kind = "wrong conversion"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28626"
+fixes = ["https://github.com/pola-rs/polars/pull/28632"]
+reported = 2026-07-31
+fixed = 2026-08-03
+extra_packages = ["pyarrow"]

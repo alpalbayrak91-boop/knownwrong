@@ -1,0 +1,13 @@
+id = "KWR-2026-0109"
+package = "pandas"
+title = "GroupBy.transform('mean') is wrong for timedelta64 groups containing both NaT and valid values"
+symbols = ["pandas.core.groupby.SeriesGroupBy.transform"]
+condition = "A timedelta64[ns] Series is grouped and transform('mean') is called, and at least one group contains both pd.NaT and one or more non-NaT values. In such a mixed group the NaT sentinel is averaged in as data; a NaT alone in its own group does not trigger it."
+consequence = "Rows in a mixed group get a spurious huge negative timedelta instead of the mean of that group's non-NaT values, while rows in unaffected groups stay correct and no error is raised."
+workaround = "Pass the callable instead of the string, e.g. s.groupby(g).transform(pd.Series.mean)."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/43132"
+fixes = ["https://github.com/pandas-dev/pandas/pull/43467"]
+reported = 2021-08-20
+fixed = 2021-09-18

@@ -1,0 +1,13 @@
+id = "KWR-2026-0121"
+package = "polars"
+title = "polars rolling_mean returns wrong leading weighted means when min_samples < window_size"
+symbols = ["polars.Expr.rolling_mean"]
+condition = "With the default center=False, a weights list, and min_samples < window_size, each leading partial window with at least min_samples values uses left-aligned weights and the full weight sum. It should use the rightmost weights corresponding to the available values and divide by their sum, so non-degenerate leading inputs return wrong means."
+consequence = "Leading results are silently misweighted—for example, the first mean is 0.333333 instead of 1.0—and can be mistaken for ordinary edge effects."
+workaround = "Set min_samples=window_size and calculate any desired leading partial-window means separately with right-aligned, renormalized weights."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/22868"
+fixes = ["https://github.com/pola-rs/polars/pull/23485"]
+reported = 2025-05-21
+fixed = 2025-08-15

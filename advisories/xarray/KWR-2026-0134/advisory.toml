@@ -1,0 +1,14 @@
+id = "KWR-2026-0134"
+package = "xarray"
+title = "groupby().sum() with flox returns NaN for all-NaN groups when min_count is left at its default"
+symbols = ["xarray.core.groupby.DataArrayGroupBy.sum"]
+condition = "Floating-point DataArray, NaN-skipping sum (skipna=None or True), min_count None or omitted, at least one all-NaN group, and flox installed and enabled."
+consequence = "The all-NaN group comes back as NaN instead of 0.0, silently differing from the non-flox result and from the documented min_count=0 default for sum."
+workaround = "Pass min_count=0 explicitly to groupby(...).sum(), or disable flox with xr.set_options(use_flox=False)."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pydata/xarray/issues/7808"
+fixes = ["https://github.com/pydata/xarray/pull/7809"]
+reported = 2023-05-02
+fixed = 2023-05-10
+extra_packages = ["flox"]

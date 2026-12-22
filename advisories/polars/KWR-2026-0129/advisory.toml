@@ -1,0 +1,13 @@
+id = "KWR-2026-0129"
+package = "polars"
+title = "On a sorted-flagged column, grouped min/max after an in-group reverse or sort_by can return the first/last element instead of..."
+symbols = ["polars.Expr.min", "polars.Expr.max"]
+condition = "On affected releases, a null-free aggregated column carrying the sorted flag (e.g. after df.sort('x')) is grouped, and an in-group reverse() or sort_by() leaves the group's indices out of row order before min()/max()."
+consequence = "The aggregate silently returns the first or last element of the reordered group (e.g. the smallest value where the maximum was asked for), which looks like a plausible number and is easy to miss."
+workaround = "On the affected release, drop reverse() for a plain order-insensitive min/max, or rebuild the column without sorted metadata before grouping, e.g. df = df.with_columns(pl.Series('x', df['x'].to_list(), dtype=df.schema['x']))."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/30550"
+fixes = ["https://github.com/pola-rs/polars/pull/30580"]
+reported = 2026-11-03
+fixed = 2026-11-09

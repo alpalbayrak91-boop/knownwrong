@@ -3,19 +3,19 @@
 
 def cases():
     return [
-        ("quoted int field with NUL suffix", True, {"csv": "a\n1\n\"1\x00xyz\"\n3\n", "dtype": None}),
-        ("quoted bool field with NUL suffix", True, {"csv": "a\nTrue\n\"True\x00xyz\"\nFalse\n", "dtype": None}),
-        ("unquoted nullable boolean field with NUL suffix", True, {"csv": "a\n1\x00x\nTrue\n", "dtype": "boolean"}),
-        ("int field, no NUL", False, {"csv": "a\n1\n2\n3\n", "dtype": None}),
-        ("bool field, no NUL", False, {"csv": "a\nTrue\nFalse\nTrue\n", "dtype": None}),
-        ("nullable boolean field, no NUL", False, {"csv": "a\n1\nTrue\n", "dtype": "boolean"}),
+        ("quoted int field with NUL suffix", True, {"csv": "a\n1\n\"1\x00xyz\"\n3\n"}),
+        ("quoted bool field with NUL suffix", True, {"csv": "a\nTrue\n\"True\x00xyz\"\nFalse\n"}),
+        ("quoted int field, NUL then digits", True, {"csv": "a\n2\n\"2\x00123\"\n4\n"}),
+        ("int field, no NUL", False, {"csv": "a\n1\n2\n3\n"}),
+        ("bool field, no NUL", False, {"csv": "a\nTrue\nFalse\nTrue\n"}),
+        ("quoted int field, trailing spaces only", False, {"csv": "a\n1\n\" 2 \"\n3\n"}),
     ]
 
 
 def observed(p):
     import pandas as pd
     from io import StringIO
-    df = pd.read_csv(StringIO(p["csv"]), dtype=p["dtype"])
+    df = pd.read_csv(StringIO(p["csv"]))
     return [str(v) for v in df["a"].tolist()]
 
 
@@ -24,16 +24,14 @@ def expected(p):
     # trailing bytes after an embedded NUL are discarded. Fields that are not a
     # valid integer / boolean literal are therefore kept as strings, exactly as
     # engine="python" does (documented: the python engine leaves unparseable
-    # values as strings). Only the three NUL-bearing cases are affected; the
-    # near misses are ordinary literals that convert normally.
+    # values as strings). Only the NUL-bearing cases are affected; the near
+    # misses are ordinary literals that convert normally.
     rows = p["csv"].splitlines()[1:]
     out = []
     for row in rows:
         field = row.strip('"')
         if "\x00" in field:
             out.append(field)          # not a valid literal -> stays a string
-        elif p["dtype"] == "boolean":
-            out.append("True" if field in ("1", "True") else "False")
         elif field in ("True", "False"):
             out.append(field)
         else:

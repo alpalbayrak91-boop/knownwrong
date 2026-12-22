@@ -1,0 +1,13 @@
+id = "KWR-2026-0104"
+package = "numpy"
+title = "numpy.loadtxt duplicates values and drops columns for sub-arrays of nested structured dtypes"
+symbols = ["numpy.loadtxt"]
+condition = "The structured dtype contains a sub-array field of any positive length, including 1, whose element type is itself a structured dtype with at least two fields, and the input supplies one column per scalar leaf. On affected releases, each sub-array element is built from one token broadcast across the nested fields, while later tokens are discarded."
+consequence = "The result has the requested shape and dtype and no error is raised, but nested values are duplicated and later columns vanish, so analyses can silently use invented data."
+workaround = "Parse into a flat structured dtype with one scalar field per column, then copy those values into the desired nested dtype."
+kind = "wrong conversion"
+typical = "rare"
+issue = "https://github.com/numpy/numpy/issues/16678"
+fixes = ["https://github.com/numpy/numpy/pull/20580"]
+reported = 2020-06-24
+fixed = 2022-02-08
