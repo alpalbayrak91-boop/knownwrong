@@ -1,0 +1,476 @@
+{
+ "first_affected": "0.16.0",
+ "last_affected": "2023.2.0",
+ "first_fixed": "2023.3.0",
+ "oldest_measured": "0.16.0",
+ "newest_measured": "2026.12.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51129834863",
+ "releases": {
+  "0.7.0": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "0.7.1": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "0.7.2": {
+   "verdict": "noenv",
+   "python": "3.8"
+  },
+  "0.8.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.8.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.8.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.3": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.4": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.5": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.9.6": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.3": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.4": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.5": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.6": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.7": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.8": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.10.9": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.3": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.3": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.13.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.14.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.14.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.15.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.15.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.16.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.16.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.16.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.17.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.18.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.18.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.18.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.19.0": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.20.0": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.20.1": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.20.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.21.0": {
+   "verdict": "missing",
+   "python": "3.10.22"
+  },
+  "0.21.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2022.3.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2022.6.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2022.9.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2022.10.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2022.11.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2022.12.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "2023.1.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2023.2.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2023.3.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.4.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.4.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.4.2": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.5.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.6.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.7.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.8.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.9.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.10.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.10.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.11.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2023.12.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2024.1.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2024.1.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2024.2.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2024.3.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2024.5.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "2024.6.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2024.7.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2024.9.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2024.10.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2024.11.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.1.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.1.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.1.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.3.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.3.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.4.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.6.0": {
+   "verdict": "missing",
+   "python": "3.12.16"
+  },
+  "2025.6.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.7.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.7.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.8.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.9.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.9.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.10.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.10.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.11.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2025.12.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2026.1.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2026.2.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2026.4.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2026.7.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2026.9.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2026.12.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  }
+ },
+ "example_release": "2023.2.0",
+ "example": [
+  {
+   "name": "self-correlation, complex",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "(-0.4648829431438127-0.7224080267558528j)",
+   "expected": "(1+0j)"
+  },
+  {
+   "name": "two complex arrays",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "(0.6999999999999998+0.09999999999999998j)",
+   "expected": "(0.3-0.1j)"
+  },
+  {
+   "name": "proportional purely imaginary arrays",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "(-0.9999999999999998+0j)",
+   "expected": "(1+0j)"
+  },
+  {
+   "name": "real arrays",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(0.9999999999999998+0j)",
+   "expected": "(1+0j)"
+  },
+  {
+   "name": "real arrays, negative correlation",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(-0.9999999999999998+0j)",
+   "expected": "(-1+0j)"
+  },
+  {
+   "name": "complex array with zero imaginary part",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(0.9999999999999998+0j)",
+   "expected": "(1+0j)"
+  },
+  {
+   "name": "constant imaginary part cancels in the mean",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(0.9999999999999998+0j)",
+   "expected": "(1+0j)"
+  }
+ ]
+}

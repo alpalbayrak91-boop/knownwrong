@@ -1,0 +1,141 @@
+{
+ "first_affected": "1.4",
+ "last_affected": "1.14.0",
+ "first_fixed": null,
+ "oldest_measured": "1.4",
+ "newest_measured": "1.14.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51129834863",
+ "releases": {
+  "1.4": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.6.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.8": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.9": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.10.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.11": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.11.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.12": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.12.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.13.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.3": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  }
+ },
+ "example_release": "1.14.0",
+ "example": [
+  {
+   "name": "abs(sin) 0..7pi",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "2.0",
+   "expected": "14.0"
+  },
+  {
+   "name": "abs(sin) 0..3pi",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "2.0",
+   "expected": "6.0"
+  },
+  {
+   "name": "abs(cos) 0..4pi",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "4.0",
+   "expected": "8.0"
+  },
+  {
+   "name": "abs(sin) 0..pi (one half period)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "2.0",
+   "expected": "2.0"
+  },
+  {
+   "name": "abs(sin) 0..2pi (one full period)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "4.0",
+   "expected": "4.0"
+  },
+  {
+   "name": "abs(cos) 0..2pi (one full period)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "4.0",
+   "expected": "4.0"
+  }
+ ]
+}

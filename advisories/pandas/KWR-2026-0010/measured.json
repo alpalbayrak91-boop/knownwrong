@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51122442091",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51129834863",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -296,6 +296,13 @@
    "outcome": "right",
    "observed": "[True, False]",
    "expected": "[True, False]"
+  },
+  {
+   "name": "tuple differs in other element",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[False, False]",
+   "expected": "[False, False]"
   }
  ]
 }

@@ -1,0 +1,241 @@
+{
+ "first_affected": "1.3.2",
+ "last_affected": "1.18.1",
+ "first_fixed": null,
+ "oldest_measured": "1.3.2",
+ "newest_measured": "1.18.1",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51129834863",
+ "releases": {
+  "1.3.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.3.3": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.4.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.4.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.3": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.4": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.6.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.6.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.6.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.6.3": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.7.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.7.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.7.3": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.8.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.8.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.9.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.9.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.9.2": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.9.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.10.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.10.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.11.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.11.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.11.3": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.11.4": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.12.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.14.1": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "1.15.0": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "1.15.1": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "1.15.2": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "1.15.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "1.16.0": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "1.16.1": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "1.16.2": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "1.16.3": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "1.17.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "1.17.1": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "1.18.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "1.18.1": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "1.18.1",
+ "example": [
+  {
+   "name": "bilinear, real a and complex q",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[(3.211851851851852+3.7007434154171916e-19j), (1.368888888888889+0.39999999999999997j)], [(1.368888888888889-0.39999999999999997j), (2.6133333333333337-3.7007434154171916e-19j)]]",
+   "expected": "[[(1.6+0j), (0.16+0.4j)], [(0.16000000000000003-0.4j), (2.4+0j)]]"
+  },
+  {
+   "name": "bilinear, another real a with non-real eigenvalues",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[(2.1337427673629414-7.656609390653658e-18j), (0.3618172579990349-0.29069767441860467j)], [(0.3618172579990349+0.29069767441860467j), (1.2530794473134141-8.20305530117254e-18j)]]",
+   "expected": "[[(2.1854030701351226+0j), (0.5159021968930967-0.2906976744186046j)], [(0.5159021968930968+0.2906976744186046j), (1.265626436253332-0j)]]"
+  },
+  {
+   "name": "bilinear, q has complex dtype but zero imaginary part",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[(4.916133957192255+0j), (4.1546115882772785+0j)], [(4.1546115882772785+0j), (5.632800623858922+0j)]]",
+   "expected": "[[(1.9533333333333336+0j), (0.32666666666666666+0j)], [(0.3266666666666667+0j), (2.213333333333334+0j)]]"
+  },
+  {
+   "name": "same matrices, but q has real dtype",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[(1.953333333333333+0j), (0.32666666666666705+0j)], [(0.3266666666666671+0j), (2.2133333333333325+0j)]]",
+   "expected": "[[(1.9533333333333336+0j), (0.32666666666666666+0j)], [(0.3266666666666667+0j), (2.213333333333334+0j)]]"
+  },
+  {
+   "name": "same mixed values, but a also has complex dtype",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[(1.5999999999999999-3.54953536322453e-17j), (0.1599999999999999+0.4000000000000002j)], [(0.15999999999999986-0.4000000000000004j), (2.4000000000000004+6.746093859348194e-17j)]]",
+   "expected": "[[(1.6+0j), (0.16+0.4j)], [(0.16000000000000003-0.4j), (2.4+0j)]]"
+  },
+  {
+   "name": "direct method with the same mixed dtypes",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[(2.1854030701351226+0j), (0.5159021968930967-0.2906976744186046j)], [(0.5159021968930968+0.2906976744186046j), (1.265626436253332+0j)]]",
+   "expected": "[[(2.1854030701351226+0j), (0.5159021968930967-0.2906976744186046j)], [(0.5159021968930968+0.2906976744186046j), (1.265626436253332-0j)]]"
+  }
+ ]
+}

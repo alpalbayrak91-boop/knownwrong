@@ -6,7 +6,7 @@
  "newest_measured": "1.16.3",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51122442091",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51129834863",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -217,7 +217,14 @@
    "expected": "0.75"
   },
   {
-   "name": "uniform weights",
+   "name": "uniform weights of 2 still change the mismatch total",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.6666666666666666",
+   "expected": "0.8"
+  },
+  {
+   "name": "uniform weights of 1",
    "trigger": false,
    "outcome": "right",
    "observed": "0.6666666666666666",
@@ -236,6 +243,13 @@
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
+  },
+  {
+   "name": "no weighted match, both formulas saturate at 1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.9090909090909091",
+   "expected": "0.9090909090909091"
   }
  ]
 }
