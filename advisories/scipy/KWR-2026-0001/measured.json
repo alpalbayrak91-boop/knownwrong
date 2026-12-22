@@ -1,0 +1,68 @@
+{
+ "first_affected": "1.5.3",
+ "last_affected": "1.5.4",
+ "first_fixed": "1.6.0",
+ "oldest_measured": "1.5.3",
+ "newest_measured": "1.6.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "local",
+ "releases": {
+  "1.5.3": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.5.4": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.6.0": {
+   "verdict": "fixed",
+   "python": "3.9.25"
+  }
+ },
+ "example": [
+  {
+   "name": "cdf, skew -2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.6321205588285577",
+   "expected": "0.36787944117144233"
+  },
+  {
+   "name": "sf, skew -2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.36787944117144233",
+   "expected": "0.6321205588285577"
+  },
+  {
+   "name": "cdf, skew -1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.7349740847026385",
+   "expected": "0.2650259152973617"
+  },
+  {
+   "name": "cdf, skew +2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.6321205588285577",
+   "expected": "0.6321205588285577"
+  },
+  {
+   "name": "sf, skew +1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.2650259152973615",
+   "expected": "0.26502591529736175"
+  },
+  {
+   "name": "cdf, zero skew is the normal distribution",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.6179114221889526",
+   "expected": "0.6179114221889526"
+  }
+ ]
+}

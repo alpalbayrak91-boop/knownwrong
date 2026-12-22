@@ -1,0 +1,193 @@
+"""Match advisories against pinned versions and against the calls in your code. No package is imported or executed."""
+from __future__ import annotations
+
+import ast
+import json
+import re
+import subprocess
+import tomllib
+import warnings
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+from .model import Advisory
+
+LOCKS = ("uv.lock", "pylock.toml", "poetry.lock", "pdm.lock", "Pipfile.lock", "pixi.lock", "requirements.txt",
+         "environment.yml", "environment.yaml")
+SKIP = {".git", ".venv", "venv", "env", "node_modules", "__pycache__", "site-packages", ".tox", ".nox", "build", "dist"}
+
+
+def normalise(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+# ---------------------------------------------------------------- versions
+
+def versions_from_file(path: Path) -> dict[str, str]:
+    text = path.read_text(errors="replace")
+    if path.name == "Pipfile.lock":
+        d = json.loads(text)
+        return {normalise(n): v["version"].lstrip("=") for sec in ("default", "develop") for n, v in d.get(sec, {}).items()
+                if isinstance(v, dict) and str(v.get("version", "")).startswith("==")}
+    if path.name in ("uv.lock", "poetry.lock", "pdm.lock", "pylock.toml") or path.name.startswith("pylock."):
+        d = tomllib.loads(text)
+        return {normalise(p["name"]): p["version"] for p in d.get("package", d.get("packages", [])) if "version" in p}
+    if path.name == "pixi.lock":
+        out = {}
+        for m in re.finditer(r"/([A-Za-z0-9_.\-]+?)-(\d[\w.!+]*)-[\w.]+(?:-[\w.]+)*\.(?:whl|conda|tar\.bz2)", text):
+            out[normalise(m.group(1))] = m.group(2)
+        return out
+    if path.suffix in (".yml", ".yaml"):
+        return {normalise(m.group(1)): m.group(2)
+                for m in re.finditer(r"^\s*-\s*(?:[\w\-]+::)?([A-Za-z0-9_.\-]+)\s*={1,2}\s*(\d[\w.]*)", text, re.M)}
+    return {normalise(m.group(1)): m.group(2)
+            for m in re.finditer(r"^\s*([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?\s*===?\s*(\d[\w.!+]*)", text, re.M)}
+
+
+def versions_from_python(python: str) -> dict[str, str]:
+    code = ("import json, importlib.metadata as m; "
+            "print(json.dumps({d.metadata['Name']: d.version for d in m.distributions() if d.metadata['Name']}))")
+    r = subprocess.run([python, "-I", "-c", code], capture_output=True, text=True, timeout=60, check=True)
+    return {normalise(k): v for k, v in json.loads(r.stdout).items()}
+
+
+def find_versions(root: Path) -> tuple[dict[str, str], str]:
+    """Versions for a project directory: a lock file if there is one, otherwise its virtual environment."""
+    for name in LOCKS:
+        if (root / name).is_file():
+            found = versions_from_file(root / name)
+            if found:
+                return found, name
+    for venv in (root / ".venv", root / "venv"):
+        for py in (venv / "bin" / "python", venv / "Scripts" / "python.exe"):
+            if py.exists():
+                return versions_from_python(str(py)), str(venv.name)
+    return {}, ""
+
+
+# ---------------------------------------------------------------- calls
+
+@dataclass(frozen=True)
+class Call:
+    file: str
+    line: int
+    path: str                 # dotted path as far as it can be resolved from imports, or ".method"
+    resolved: bool
+    keywords: tuple[tuple[str, object], ...]
+    text: str
+
+
+UNKNOWN = "<not a literal>"
+
+
+def _literal(node: ast.expr) -> object:
+    try:
+        return ast.literal_eval(node)
+    except (ValueError, TypeError, SyntaxError):
+        return UNKNOWN
+
+
+def calls_in(source: str, file: str) -> tuple[set[str], list[Call]]:
+    """(top-level packages imported, calls)"""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        tree = ast.parse(source, filename=file)
+    names: dict[str, str] = {}
+    packages: set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                packages.add(a.name.split(".")[0])
+                names[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
+        elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+            packages.add(n.module.split(".")[0])
+            for a in n.names:
+                names[a.asname or a.name] = f"{n.module}.{a.name}"
+
+    def dotted(e: ast.expr) -> tuple[str, bool]:
+        parts: list[str] = []
+        while isinstance(e, ast.Attribute):
+            parts.append(e.attr)
+            e = e.value
+        if isinstance(e, ast.Name) and e.id in names:
+            return ".".join([names[e.id], *reversed(parts)]), True
+        return "." + parts[0] if parts else "", False
+
+    out = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call):
+            path, ok = dotted(n.func)
+            if path:
+                kw = tuple((k.arg, _literal(k.value)) for k in n.keywords if k.arg)
+                out.append(Call(file, n.lineno, path, ok, kw, ast.unparse(n)[:120]))
+    return packages, out
+
+
+def python_sources(paths: Iterable[Path]) -> Iterator[tuple[str, str]]:
+    """Python files and the code cells of notebooks."""
+    for p in paths:
+        files = [p] if p.is_file() else sorted(q for q in p.rglob("*") if q.suffix in (".py", ".ipynb")
+                                               and not SKIP & set(q.relative_to(p).parts))
+        for f in files:
+            text = f.read_text(errors="replace")
+            if f.suffix == ".ipynb":
+                try:
+                    cells = [c for c in json.loads(text).get("cells", []) if c.get("cell_type") == "code"]
+                except json.JSONDecodeError:
+                    continue
+                for i, c in enumerate(cells, 1):
+                    src = "".join(c["source"]) if isinstance(c.get("source"), list) else str(c.get("source", ""))
+                    src = "\n".join("pass" if re.match(r"\s*[%!?]", x) else x for x in src.splitlines())
+                    yield f"{f}#cell{i}", src
+            else:
+                yield str(f), text
+
+
+@dataclass(frozen=True)
+class Finding:
+    advisory: Advisory
+    version: str
+    level: str                # "calls": the affected function is called; "maybe": a method of that name is; "installed"
+    calls: tuple[Call, ...] = ()
+
+
+ORDER = {"calls": 0, "maybe": 1, "installed": 2}
+
+
+def match(a: Advisory, packages: set[str], calls: list[Call]) -> tuple[str, tuple[Call, ...]]:
+    top = {s.split(".")[0] for s in a.symbols}
+    if not top & packages:
+        return "installed", ()
+
+    def keywords_fit(c: Call) -> bool:
+        given = dict(c.keywords)
+        return all(k in given and given[k] in (v, UNKNOWN) for k, v in a.keywords.items())
+
+    exact = tuple(c for c in calls if c.resolved and c.path in a.symbols and keywords_fit(c))
+    if exact:
+        return "calls", exact
+    methods = {"." + s.rsplit(".", 1)[1] for s in a.symbols}
+    loose = tuple(c for c in calls if not c.resolved and c.path in methods and keywords_fit(c))
+    return ("maybe", loose) if loose else ("installed", ())
+
+
+def scan(advisories: Iterable[Advisory], versions: dict[str, str], paths: Iterable[Path]) -> tuple[list[Finding], list[str]]:
+    """Findings, most certain first, and files that could not be parsed."""
+    relevant = [a for a in advisories if not a.withdrawn and a.package in versions and a.affects(versions[a.package])]
+    best: dict[str, Finding] = {a.id: Finding(a, versions[a.package], "installed") for a in relevant}
+    unreadable = []
+    for name, source in python_sources(paths) if relevant else ():
+        try:
+            packages, calls = calls_in(source, name)
+        except (SyntaxError, ValueError, RecursionError):
+            unreadable.append(name)
+            continue
+        for a in relevant:
+            level, hits = match(a, packages, calls)
+            old = best[a.id]
+            if ORDER[level] < ORDER[old.level]:
+                best[a.id] = Finding(a, old.version, level, hits)
+            elif level == old.level and hits:
+                best[a.id] = Finding(a, old.version, level, old.calls + hits)
+    return sorted(best.values(), key=lambda f: (ORDER[f.level], f.advisory.package, f.advisory.id)), unreadable

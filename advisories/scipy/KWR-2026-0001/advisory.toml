@@ -1,0 +1,12 @@
+id = "KWR-2026-0001"
+package = "scipy"
+title = "pearson3.cdf and pearson3.sf return each other's value when the skew is negative"
+symbols = ["scipy.stats.pearson3.cdf", "scipy.stats.pearson3.sf"]
+condition = "The skew parameter of scipy.stats.pearson3 is negative."
+consequence = "Tail probabilities and p-values are replaced by one minus their value; they still lie between 0 and 1 and vary smoothly."
+workaround = "Swap cdf and sf when the skew is negative, or evaluate the positive skew at the mirrored point."
+kind = "wrong probability"
+issue = "https://github.com/scipy/scipy/issues/11186"
+fixes = ["https://github.com/scipy/scipy/pull/12640"]
+reported = 2019-12-07
+fixed = 2020-10-17

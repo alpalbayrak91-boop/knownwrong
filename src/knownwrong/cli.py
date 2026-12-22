@@ -1,0 +1,206 @@
+"""knownwrong: does your code use a function that is known to return wrong results in the version you have?"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import textwrap
+from pathlib import Path
+
+from . import __version__, measure, model, osv, scan
+
+SITE = "https://alpalbayrak91-boop.github.io/knownwrong"
+
+
+def database(explicit: str | None) -> Path:
+    for p in (explicit, os.environ.get("KNOWNWRONG_DB")):
+        if p:
+            return Path(p)
+    packaged = Path(__file__).with_name("advisories")
+    return packaged if packaged.is_dir() else Path(__file__).resolve().parents[2] / "advisories"
+
+
+def _wrap(label: str, text: str) -> str:
+    return textwrap.fill(text, 100, initial_indent=f"      {label:<10}", subsequent_indent=" " * 16)
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    paths = [Path(p) for p in args.paths or ["."]]
+    if args.lock:
+        versions, source = scan.versions_from_file(Path(args.lock)), args.lock
+    elif args.python:
+        versions, source = scan.versions_from_python(args.python), args.python
+    else:
+        versions, source = scan.find_versions(paths[0] if paths[0].is_dir() else Path("."))
+    if not versions:
+        print("No pinned versions found. Pass --lock FILE or --python INTERPRETER.", file=sys.stderr)
+        return 2
+    advisories = model.load_all(database(args.db))
+    findings, unreadable = scan.scan(advisories, versions, paths)
+    if args.json:
+        print(json.dumps({"versions_from": source, "findings": [{
+            "id": f.advisory.id, "package": f.advisory.package, "version": f.version, "level": f.level,
+            "title": f.advisory.title, "condition": f.advisory.condition, "workaround": f.advisory.workaround,
+            "first_fixed": f.advisory.measured["first_fixed"], "url": f"{SITE}/{f.advisory.id}",
+            "calls": [{"file": c.file, "line": c.line, "code": c.text} for c in f.calls]} for f in findings]}, indent=1))
+    else:
+        shown = [f for f in findings if f.level == "calls" or args.all or (f.level == "maybe" and args.maybe)]
+        for f in shown:
+            a = f.advisory
+            print(f"\n{a.package} {f.version}  {a.id}\n  {a.title}")
+            for c in f.calls[:5]:
+                print(f"      {c.file}:{c.line}: {c.text}")
+            if len(f.calls) > 5:
+                print(f"      ... and {len(f.calls) - 5} more calls")
+            print(_wrap("when", a.condition))
+            fixed = a.measured["first_fixed"]
+            print(_wrap("fixed", f"in {a.package} {fixed}" if fixed else "upstream, not yet in a release"))
+            if a.workaround:
+                print(_wrap("until", a.workaround))
+        n = {k: sum(f.level == k for f in findings) for k in scan.ORDER}
+        known = sorted({a.package for a in advisories} & set(versions))
+        print(f"\nVersions from {source}. Covered packages in use: {', '.join(known) or 'none'}.")
+        print(f"{n['calls']} known wrong results in functions you call, {n['maybe']} in methods that share a name with one "
+              f"you call (--maybe), {n['installed']} elsewhere in the installed versions (--all).")
+        print("No finding does not mean that a result is right. It means that this database knows nothing about it.")
+    for u in unreadable:
+        print(f"could not parse {u}", file=sys.stderr)
+    return 1 if any(f.level == "calls" for f in findings) else 0
+
+
+def cmd_show(args: argparse.Namespace) -> int:
+    a = next((x for x in model.load_all(database(args.db)) if x.id == args.id.upper()), None)
+    if not a:
+        print(f"unknown advisory {args.id}", file=sys.stderr)
+        return 2
+    m = a.measured or {}
+    print(f"{a.id}  {a.package}\n{a.title}\n")
+    for k, v in (("when", a.condition), ("effect", a.consequence), ("until", a.workaround),
+                 ("affected", f"{m.get('first_affected')} to {m.get('last_affected')}, "
+                              f"measured on {len(m.get('releases', {}))} releases"),
+                 ("fixed", str(m.get("first_fixed") or "not yet in a release")), ("report", a.issue)):
+        if v:
+            print(_wrap(k, v))
+    print(f"\n  Evidence on {a.package} {m.get('last_affected')}:")
+    for c in m.get("example", []):
+        print(f"      {'WRONG' if c['outcome'] == 'wrong' else c['outcome']:<8}{c['name']}: returned {c['observed']}"
+              + (f", correct is {c['expected']}" if c["outcome"] == "wrong" else ""))
+    return 0
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    """Re-run the evidence yourself in a throwaway environment."""
+    a = next((x for x in model.load_all(database(args.db)) if x.id == args.id.upper()), None)
+    if not a:
+        print(f"unknown advisory {args.id}", file=sys.stderr)
+        return 2
+    want = args.version or (a.measured or {}).get("last_affected")
+    rel = next((r for r in measure.releases(a.package) if r.version == want), None)
+    if not rel:
+        print(f"{a.package} {want} cannot be installed from a wheel here", file=sys.stderr)
+        return 2
+    res = measure.measure(a.package, [a], [rel])[a.id][rel.version]
+    print(json.dumps(res, indent=1))
+    return 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    advisories = model.load_all(database(args.db))
+    bad = [(a.id, p) for a in advisories for p in model.validate(a)]
+    ids = [a.id for a in advisories]
+    bad += [(i, "duplicate id") for i in {i for i in ids if ids.count(i) > 1}]
+    for i, p in bad:
+        print(f"{i}: {p}")
+    print(f"{len(advisories)} advisories, {len(bad)} problems")
+    return 1 if bad else 0
+
+
+def cmd_measure(args: argparse.Namespace) -> int:
+    todo = [a for a in model.load_all(database(args.db)) if a.package == args.package and (not args.ids or a.id in args.ids)]
+    rels = measure.releases(args.package)
+    if args.versions:
+        rels = [r for r in rels if r.version in args.versions]
+    if args.shard:
+        i, n = map(int, args.shard.split("/"))
+        rels = measure.shard(rels, i, n)
+    result = measure.measure(args.package, todo, rels)
+    Path(args.out).write_text(json.dumps(result))
+    return 0
+
+
+def cmd_plan(args: argparse.Namespace) -> int:
+    """Split the work into jobs for a build matrix (at most 256)."""
+    todo = sorted({a.package for a in model.load_all(database(args.db))} & set(args.packages or ()) or
+                  {a.package for a in model.load_all(database(args.db))})
+    sizes = {p: len(measure.releases(p)) for p in todo}
+    per_job = max(args.per_job, -(-sum(sizes.values()) // 200))
+    print(json.dumps([{"package": p, "shard": f"{i}/{n}"} for p, size in sizes.items()
+                      for n in [-(-size // per_job)] for i in range(n)]))
+    return 0
+
+
+def cmd_merge(args: argparse.Namespace) -> int:
+    parts = [json.loads(Path(p).read_text()) for p in args.parts]
+    problems = measure.merge(parts, model.load_all(database(args.db)), args.run_url)
+    print("\n".join(problems) or "all measurements agree with the advisories")
+    return 1 if problems else 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    records = [osv.to_osv(a, SITE) for a in model.load_all(database(args.db)) if a.affected_versions()]
+    for r in records:
+        (out / f"{r['id']}.json").write_text(json.dumps(r, indent=1) + "\n")
+    (out / "all.json").write_text(json.dumps(records) + "\n")
+    print(f"{len(records)} OSV records in {out}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="knownwrong", description=__doc__)
+    p.add_argument("--version", action="version", version=__version__)
+    p.add_argument("--db", help="advisory directory (default: the one shipped with this version)")
+    sub = p.add_subparsers(dest="command", required=True)
+    c = sub.add_parser("check", help="check your code and your pinned versions")
+    c.add_argument("paths", nargs="*", help="project directory, files or notebooks (default: .)")
+    c.add_argument("--lock", help="lock or requirements file")
+    c.add_argument("--python", help="take versions from this interpreter's environment")
+    c.add_argument("--maybe", action="store_true", help="also show calls to methods that only share the name")
+    c.add_argument("--all", action="store_true", help="also show advisories for functions you do not seem to call")
+    c.add_argument("--json", action="store_true")
+    c.set_defaults(func=cmd_check)
+    s = sub.add_parser("show", help="show one advisory with its evidence")
+    s.add_argument("id")
+    s.set_defaults(func=cmd_show)
+    r = sub.add_parser("run", help="re-run the evidence in a throwaway environment (needs uv)")
+    r.add_argument("id")
+    r.add_argument("--version", help="release to test (default: the last affected one)")
+    r.set_defaults(func=cmd_run)
+    v = sub.add_parser("validate", help="check the advisory files")
+    v.set_defaults(func=cmd_validate)
+    m = sub.add_parser("measure", help="run the evidence on many releases (needs uv)")
+    m.add_argument("package")
+    m.add_argument("--versions", nargs="*")
+    m.add_argument("--ids", nargs="*")
+    m.add_argument("--shard", help="i/n")
+    m.add_argument("--out", default="part.json")
+    m.set_defaults(func=cmd_measure)
+    n = sub.add_parser("plan", help="print the build matrix for measuring everything")
+    n.add_argument("packages", nargs="*")
+    n.add_argument("--per-job", type=int, default=8)
+    n.set_defaults(func=cmd_plan)
+    g = sub.add_parser("merge", help="combine measurements into the advisories")
+    g.add_argument("parts", nargs="+")
+    g.add_argument("--run-url", default="")
+    g.set_defaults(func=cmd_merge)
+    e = sub.add_parser("export", help="write OSV records")
+    e.add_argument("out")
+    e.set_defaults(func=cmd_export)
+    args = p.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
