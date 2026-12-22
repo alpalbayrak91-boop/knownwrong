@@ -1,43 +1,43 @@
 {
- "first_affected": "1.1.0",
+ "first_affected": "0.25.2",
  "last_affected": "3.0.6",
  "first_fixed": "3.1.0",
- "oldest_measured": "1.1.0",
+ "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51152102912",
  "releases": {
   "0.25.2": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "1.1.0": {
@@ -270,11 +270,11 @@
    "expected": "['True', 'True\\x00xyz', 'False']"
   },
   {
-   "name": "unquoted nullable boolean field with NUL suffix",
+   "name": "quoted int field, NUL then digits",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['True', 'True']",
-   "expected": "['1\\x00x', 'True']"
+   "observed": "['2', '2', '4']",
+   "expected": "['2', '2\\x00123', '4']"
   },
   {
    "name": "int field, no NUL",
@@ -291,11 +291,11 @@
    "expected": "['True', 'False', 'True']"
   },
   {
-   "name": "nullable boolean field, no NUL",
+   "name": "quoted int field, trailing spaces only",
    "trigger": false,
    "outcome": "right",
-   "observed": "['True', 'True']",
-   "expected": "['True', 'True']"
+   "observed": "['1', '2', '3']",
+   "expected": "['1', '2', '3']"
   }
  ]
 }

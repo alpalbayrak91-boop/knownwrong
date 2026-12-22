@@ -2,11 +2,11 @@
  "first_affected": "3.0.0",
  "last_affected": "3.0.1",
  "first_fixed": "3.0.2",
- "oldest_measured": "1.0.2",
+ "oldest_measured": "1.0.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51144691285",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51152102912",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -17,11 +17,11 @@
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.2": {
@@ -270,18 +270,18 @@
    "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}"
   },
   {
-   "name": "2 rows kept, str+int columns",
+   "name": "2 rows kept, different int+str values",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'shape': [2, 2], 'lengths': [1, 2], 'col2': ['1', '2']}",
-   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['1', '2']}"
+   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'col2': ['x']}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['x', 'y']}"
   },
   {
-   "name": "no slice: full frame",
+   "name": "no slice: full frame with homogeneous columns",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', '3']}",
-   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', '3']}"
+   "observed": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}",
+   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}"
   },
   {
    "name": "slice of a single-dtype frame",
