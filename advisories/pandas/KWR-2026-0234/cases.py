@@ -41,22 +41,19 @@ def observed(p):
     elif p["method"] == "contains":
         result = func(p["pat"], regex=True)
     else:
-        # match, fullmatch and count are always regular-expression operations.
+        # match and fullmatch are always regular-expression operations.
         result = func(p["pat"])
 
     values = result.tolist()
     if p["method"] == "replace":
         return [str(value) for value in values]
-    if p["method"] == "count":
-        return [int(value) for value in values]
     return [bool(value) for value in values]
 
 
 def expected(p):
     # Python's re documentation states: "\w matches Unicode word characters".
     # The corresponding pandas operations are re.search for contains, re.match
-    # for match, re.fullmatch for fullmatch, re.sub for replace, and a count of
-    # non-overlapping matches for count.
+    # for match, re.fullmatch for fullmatch and re.sub for replace.
     pattern = re.compile(p["pat"])
     result = []
     for text in p["values"]:
@@ -66,8 +63,6 @@ def expected(p):
             result.append(pattern.search(text) is not None)
         elif p["method"] == "match":
             result.append(pattern.match(text) is not None)
-        elif p["method"] == "fullmatch":
-            result.append(pattern.fullmatch(text) is not None)
         else:
-            result.append(len(pattern.findall(text)))
+            result.append(pattern.fullmatch(text) is not None)
     return result

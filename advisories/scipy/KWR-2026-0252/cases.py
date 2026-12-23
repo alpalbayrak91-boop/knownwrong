@@ -22,17 +22,35 @@ def cases():
 
 
 def observed(p):
+    import inspect
     from scipy.stats import pearsonr
-    result = pearsonr(p["x"], p["y"], alternative=p["alt"])
-    return float(result.pvalue)
+
+    if "alternative" in inspect.signature(pearsonr).parameters:
+        result = pearsonr(p["x"], p["y"], alternative=p["alt"])
+        return float(result.pvalue)
+
+    # Before the alternative keyword existed, pearsonr returned the correlation
+    # and its two-sided p-value. Split that public result according to the sign
+    # of r to obtain the corresponding one-sided probability on those releases.
+    r, two_sided = pearsonr(p["x"], p["y"])
+    r = float(r)
+    two_sided = float(two_sided)
+    half = two_sided / 2.0
+    cdf = half if r < 0 else 1.0 - half
+
+    if p["alt"] == "less":
+        return cdf
+    if p["alt"] == "greater":
+        return 1.0 - cdf
+    return two_sided
 
 
 def expected(p):
-    # The documented Pearson test uses t = r*sqrt((n-2)/(1-r**2)), with
-    # Student's t distribution on n-2 degrees of freedom: 'less' is P(T <= t),
-    # 'greater' is P(T >= t), and 'two-sided' is twice the smaller tail.
-    # Every case has n=3, hence df=1; the t CDF is then the Cauchy CDF,
-    # F(t) = 1/2 + atan(t)/pi.
+    # The test statistic is t = r*sqrt((n-2)/(1-r**2)), with Student's t
+    # distribution on n-2 degrees of freedom. The documented alternatives are
+    # "the correlation is negative" (less) and "the correlation is positive"
+    # (greater); two-sided is twice the smaller tail. Every case has n=3, hence
+    # df=1, and the t CDF is the Cauchy CDF: F(t) = 1/2 + atan(t)/pi.
     x, y = p["x"], p["y"]
     n = len(x)
     mx = sum(x) / n

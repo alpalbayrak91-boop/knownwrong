@@ -25,8 +25,11 @@ def cases():
 def observed(p):
     import polars as pl
 
-    lf = pl.LazyFrame({"order": p["order"], "id": p["id"]})
-    out = (lf.sort(p["key"])
+    # Build the frame from a dict of lists via the public DataFrame constructor
+    # (LazyFrame(dict) is not accepted by very old releases).
+    df = pl.DataFrame({"order": p["order"], "id": p["id"]})
+    out = (df.lazy()
+             .sort(p["key"])
              .unique([p["col"]], keep=p.get("keep", "last"))
              .sort(p["key"])
              .collect())

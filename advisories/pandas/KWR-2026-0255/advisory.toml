@@ -1,0 +1,13 @@
+id = "KWR-2026-0255"
+package = "pandas"
+title = "DataFrameGroupBy.describe with as_index=False wrongly describes a numeric grouping column"
+symbols = ["pandas.core.groupby.DataFrameGroupBy.describe"]
+condition = "Call describe() on an unselected DataFrameGroupBy created with as_index=False when the grouping column is numeric. The grouping column is included among the described data columns instead of being emitted as a single column of group labels."
+consequence = "The output still looks like a describe table, but the key is replaced by its own statistics and the plain group-label column disappears, which downstream column-based code can easily miss."
+workaround = "Use the default as_index=True and call reset_index() on the describe result."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/49256"
+fixes = ["https://github.com/pandas-dev/pandas/pull/49643"]
+reported = 2022-10-22
+fixed = 2022-11-18
