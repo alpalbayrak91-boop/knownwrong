@@ -19,6 +19,7 @@ What they found, and what we make of it:
   to work.
 * The verdicts are recorded as they were given, including those we may contest. The flagged entries have not all been
   corrected yet.
-* Audit b found a fault in our measuring code: all evidence for one package ran in a single process, and packages
-  keep global state. Measured again with one process per entry on polars 1.18.0 and 1.40.1, 25 of 176 verdicts
-  changed. That is fixed; `measured.json` files whose `run` link is older than the fix are being measured again.
+* Audit b found a fault in our measuring code: all evidence for one package ran in a single process, and packages keep
+  global state, so entries changed each other's verdict. With one process per entry, 439 of 27,040 verdicts came out
+  differently, in 26 of 324 entries, and the affected range of 13 entries changed. All entries were measured again on
+  23 December 2026. To list the changes: `python tools/compare_measurements.py 6263ed1b 0142eb91`.
