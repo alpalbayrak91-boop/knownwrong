@@ -1,12 +1,14 @@
 """Find out which releases are affected by running the evidence on them, instead of copying ranges from changelogs.
 
 For every release of a package that still installs from a wheel, a fresh environment is created with uv, with
-dependencies resolved as of the time of that release (``--exclude-newer``). The evidence files run inside it through
-harness.py, which needs nothing but the standard library. Nothing is compiled and no package code runs at install time.
+dependencies resolved as of the time of that release (``--exclude-newer``). Each evidence file runs inside it in its
+own process, through harness.py, which needs nothing but the standard library. Nothing is compiled and no package code
+runs at install time.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -14,6 +16,7 @@ import sys
 import tempfile
 import urllib.request
 from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -109,27 +112,23 @@ def environment(package: str, rel: Release, extra: Iterable[str], where: Path) -
     return error
 
 
-def _run(python: Path, files: list[Path], timeout: int) -> dict[str, dict]:
+def _run(python: Path, file: Path, timeout: int) -> dict:
+    """One evidence file in one fresh interpreter. Packages keep global state (caches, options, registered categories),
+    so evidence that shares a process with other evidence can change its verdict."""
     env = {"PATH": "/usr/bin:/bin", "HOME": tempfile.gettempdir(), "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
            "POLARS_MAX_THREADS": "2", "PYTHONHASHSEED": "0"}
     try:
-        r = subprocess.run([str(python), "-B", str(HARNESS), *map(str, files)], capture_output=True, text=True,
+        r = subprocess.run([str(python), "-B", str(HARNESS), str(file)], capture_output=True, text=True,
                            timeout=timeout, env=env, cwd=tempfile.gettempdir())
-        lines, note = r.stdout.splitlines(), r.stderr.strip()[-300:] or f"exit code {r.returncode}"
-    except subprocess.TimeoutExpired as e:
-        lines, note = (e.stdout or b"").decode(errors="replace").splitlines(), "timeout"
-    out = {}
-    for line in lines:
+        out, note = r.stdout, r.stderr.strip()[-300:] or f"exit code {r.returncode}"
+    except subprocess.TimeoutExpired:
+        out, note = "", "timeout"
+    for line in out.splitlines():
         if line.startswith("KNOWNWRONG "):
             d = json.loads(line[len("KNOWNWRONG "):])
-            out[d.pop("file")] = d
-    if len(out) < len(files) and len(files) > 1:      # one file took the interpreter down: isolate the rest
-        for f in files:
-            if str(f) not in out:
-                out.update(_run(python, [f], timeout))
-    elif files and str(files[0]) not in out:
-        out[str(files[0])] = {"verdict": "broken", "error": note, "cases": []}
-    return out
+            d.pop("file", None)
+            return d
+    return {"verdict": "broken", "error": note, "cases": []}
 
 
 def measure(package: str, advisories: list[Advisory], rels: list[Release], keep_cases: bool = True) -> dict:
@@ -143,13 +142,13 @@ def measure(package: str, advisories: list[Advisory], rels: list[Release], keep_
             box = Path(tempfile.mkdtemp(prefix="kw-"))
             try:
                 error = environment(package, rel, extra, box / "env")
+                files = [(a.path / "cases.py").resolve() for a in group]
                 if error:
-                    results = {str(a.path / "cases.py"): {"verdict": "noenv", "error": error, "cases": []} for a in group}
+                    results = [{"verdict": "noenv", "error": error, "cases": []} for _ in files]
                 else:
-                    files = [(a.path / "cases.py").resolve() for a in group]
-                    results = _run(box / "env" / "bin" / "python", files, 60 + 20 * len(files))
-                for a in group:
-                    res = results.get(str((a.path / "cases.py").resolve())) or results.get(str(a.path / "cases.py"))
+                    with ThreadPoolExecutor(os.cpu_count() or 1) as pool:
+                        results = list(pool.map(lambda f: _run(box / "env" / "bin" / "python", f, 180), files))  # noqa: B023
+                for a, res in zip(group, results, strict=True):
                     res["python"] = res.get("python", rel.python)
                     if not keep_cases:
                         res.pop("cases", None)

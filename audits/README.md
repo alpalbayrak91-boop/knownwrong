@@ -1,0 +1,24 @@
+# Audits
+
+Each file is one audit of a random sample of entries. `knownwrong stats` counts them.
+
+| File | Entries | Drawn from | Auditor | How |
+|---|---|---|---|---|
+| `2026-12-23-a.csv` | 60, simple random sample, seed 20261223 | the 290 entries that had passed the internal review by then | an AI system (Gemini) | read the entry and the upstream discussion; ran 32 of the 60 |
+| `2026-12-23-b.csv` | 50, stratified by package, seed 20261224 | all 318 entries at commit `3db7816` | another AI session (Gemini, a different mode) | ran all 50 on an affected and, where one exists, a fixed release; also ran each workaround and new edge cases |
+
+`accept`: publish as it is. `fix`: the defect is real, but the entry says something wrong or incomplete.
+`reject`: the entry should not be here.
+
+What they found, and what we make of it:
+
+* The two audits disagree. Eleven entries were in both samples and only two got the same verdict. They had different
+  instructions and the second was stricter, so this is not a clean experiment. But it means that neither number is
+  a measured error rate.
+* **No human expert has audited any entry yet.** [docs/human-audit.md](../docs/human-audit.md) describes how that is meant
+  to work.
+* The verdicts are recorded as they were given, including those we may contest. The flagged entries have not all been
+  corrected yet.
+* Audit b found a fault in our measuring code: all evidence for one package ran in a single process, and packages
+  keep global state. Measured again with one process per entry on polars 1.18.0 and 1.40.1, 25 of 176 verdicts
+  changed. That is fixed; `measured.json` files whose `run` link is older than the fix are being measured again.

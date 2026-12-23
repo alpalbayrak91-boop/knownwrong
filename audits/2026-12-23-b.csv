@@ -1,0 +1,51 @@
+id,upstream,verdict,problems
+KWR-2026-0002,pandas-71853,fix,empty symbols; workaround edge failure; unreleased fix scope unverified
+KWR-2026-0005,scipy-13693,fix,missing symbols; broken workaround
+KWR-2026-0013,statsmodels-8049,fix,false parameter in condition; missing symbols; incomplete workaround; inflated typical
+KWR-2026-0017,pandas-10355,fix,inflated typical; internal symbol loose match
+KWR-2026-0029,xarray-4341,accept,
+KWR-2026-0031,pandas-32334,fix,missing symbols
+KWR-2026-0047,scikit-learn-10832,reject,false expected math; nondeterministic cases; corrupted measured range; empty symbols
+KWR-2026-0052,scipy-14777,reject,warning not silent; nan not plausible value; false expected math; wrong fix reference
+KWR-2026-0056,sympy-8242,fix,incomplete condition
+KWR-2026-0061,xarray-11512,fix,missing symbols
+KWR-2026-0064,pandas-48184,fix,overbroad condition; understated consequence; workaround dtype drift
+KWR-2026-0069,pandas-66069,fix,missing symbols; yanked release omitted note
+KWR-2026-0077,networkx-4998,fix,broken workaround; cases emit warning nan; incomplete condition; inflated typical
+KWR-2026-0081,pandas-39554,fix,missing symbols
+KWR-2026-0091,polars-19641,accept,
+KWR-2026-0092,polars-19868,fix,corrupted measured range; shared process cache pollution; imprecise ignored
+KWR-2026-0099,scikit-learn-18146,fix,incomplete condition; missing symbols
+KWR-2026-0100,statsmodels-10239,fix,internal only symbol; incomplete condition
+KWR-2026-0105,pandas-32616,fix,incomplete condition; missing symbols
+KWR-2026-0110,pandas-44100,fix,incomplete condition; missing symbols
+KWR-2026-0122,polars-24134,fix,corrupted measured range; zero affected in measured; scan keyword wrong method; broken workaround
+KWR-2026-0125,polars-28559,fix,spurious partial in measured; incomplete condition
+KWR-2026-0156,polars-18908,fix,spurious partial in measured; workaround undeclared dep
+KWR-2026-0157,polars-22753,fix,incomplete condition; chained symbol no exact match
+KWR-2026-0159,polars-25486,fix,incomplete condition; partial verdict artifact
+KWR-2026-0171,scipy-23551,accept,
+KWR-2026-0172,statsmodels-7893,accept,
+KWR-2026-0176,numpy-27658,fix,incomplete condition; scan keyword overrestrictive
+KWR-2026-0177,pandas-42753,fix,missing symbols
+KWR-2026-0190,numpy-23197,fix,incomplete condition; broken workaround
+KWR-2026-0191,pandas-35109,fix,incomplete condition
+KWR-2026-0197,pandas-54206,fix,overfitted condition; broken workaround
+KWR-2026-0205,polars-27086,fix,imprecise ignored; spurious partial in measured
+KWR-2026-0223,sympy-22837,fix,overfitted condition
+KWR-2026-0234,pandas-70770,fix,incomplete condition; missing symbols
+KWR-2026-0235,polars-20061,fix,corrupted measured range; inflated typical
+KWR-2026-0245,sympy-15323,fix,missing workaround; overfitted condition
+KWR-2026-0250,polars-29641,fix,overfitted condition; scan keyword overrestrictive
+KWR-2026-0255,pandas-49256,accept,
+KWR-2026-0258,pandas-63920,fix,incomplete condition; missing symbols
+KWR-2026-0260,pandas-44014,fix,broken workaround; missing symbols
+KWR-2026-0271,polars-29199,fix,corrupted measured range; imprecise ignored; missing symbol
+KWR-2026-0280,scipy-15153,fix,incomplete condition; broken workaround
+KWR-2026-0281,scipy-26555,accept,
+KWR-2026-0292,polars-20002,fix,incomplete condition
+KWR-2026-0297,pandas-42104,fix,overbroad condition
+KWR-2026-0298,pandas-43386,fix,inflated typical; wrong symbol path; missing symbols
+KWR-2026-0299,pandas-52471,fix,overfitted condition; scan keyword overrestrictive
+KWR-2026-0307,polars-28560,fix,overfitted condition; spurious partial in measured
+KWR-2026-0318,scipy-26741,fix,missing symbols; incomplete condition; scan keyword overrestrictive; evidence discards imag
