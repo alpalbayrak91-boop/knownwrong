@@ -1,9 +1,9 @@
 id = "KWR-2026-0316"
 package = "xarray"
-title = "DataArray.from_series(sparse=True) gives wrong selections for an unordered MultiIndex Series"
+title = "DataArray.from_series(sparse=True) returns wrong row selections for reverse-ordered MultiIndex input"
 symbols = ["xarray.DataArray.from_series"]
-condition = "The Series has a MultiIndex, sparse=True is used, and its entries are not stored in the tensor-product order of the index levels, as happens after sampling or shuffling. The unordered sparse coordinates make subsequent positional or label indexing select the wrong stored entries."
-consequence = "The total sum still agrees with the dense conversion, but isel/sel/loc slices return zero or another subset's subtotal, so wrong group results are easy to miss."
+condition = "The Series has a complete two-level MultiIndex grid whose entries are supplied in reverse tensor-product order, and from_series is called with sparse=True. On affected releases, subsequent positional or label selections can use entries from the wrong row or return an empty row."
+consequence = "The grand total still agrees with dense conversion, but isel/sel/loc slices return zero or another subset's subtotal, making wrong group results easy to miss."
 workaround = "Use DataArray.from_series(series, sparse=False) on affected releases, then convert that correctly ordered dense data to sparse storage if required."
 keywords = { sparse = true }
 kind = "wrong rows or labels"

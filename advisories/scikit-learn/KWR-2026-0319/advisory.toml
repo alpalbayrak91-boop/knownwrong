@@ -1,0 +1,13 @@
+id = "KWR-2026-0319"
+package = "scikit-learn"
+title = "SelectFromModel uses a mean threshold instead of 1e-5 for ElasticNet with l1_ratio=1"
+symbols = ["sklearn.feature_selection.SelectFromModel"]
+condition = "SelectFromModel is fitted with ElasticNet(l1_ratio=1) and threshold=None. Affected releases use the mean absolute fitted coefficient instead of the default 1e-5 for an L1-penalized estimator."
+consequence = "The selector exposes a plausible data-dependent threshold_ and can silently discard nonzero features that the documented L1 default would retain."
+workaround = "Pass threshold=1e-5 explicitly when using SelectFromModel with ElasticNet(l1_ratio=1)."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/23537"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/23636"]
+reported = 2022-06-03
+fixed = 2022-07-19

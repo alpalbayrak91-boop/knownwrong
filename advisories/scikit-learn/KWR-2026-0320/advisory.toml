@@ -1,0 +1,13 @@
+id = "KWR-2026-0320"
+package = "scikit-learn"
+title = "BayesianRidge.fit sets sigma_ to an incorrect covariance when n_features > n_samples"
+symbols = ["sklearn.linear_model.BayesianRidge.fit"]
+condition = "Fitting BayesianRidge with n_features > n_samples makes sigma_ incorrect because the reduced SVD omits null-space directions. The evidence uses fit_intercept=False, and every triggered design has full row rank."
+consequence = "The reported posterior covariance still looks plausible but is rank-deficient, assigning zero variance to omitted directions and yielding overconfident credible intervals without warning."
+workaround = "With fit_intercept=False, replace reg.sigma_ by numpy.linalg.inv(reg.lambda_ * numpy.eye(X.shape[1]) + reg.alpha_ * X.T @ X), or upgrade."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/31093"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/31094"]
+reported = 2025-03-27
+fixed = 2025-04-13
