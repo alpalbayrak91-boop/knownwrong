@@ -1,0 +1,141 @@
+{
+ "first_affected": "1.13.0",
+ "last_affected": "1.14.0",
+ "first_fixed": null,
+ "oldest_measured": "1.13.0",
+ "newest_measured": "1.14.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51238581921",
+ "releases": {
+  "1.4": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.6": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.6.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.6.2": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.7": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.7.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.8": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "1.9": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.10": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.10.1": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.11": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.11.1": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "1.12": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "1.12.1": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "1.13.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.13.3": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  }
+ },
+ "example_release": "1.14.0",
+ "example": [
+  {
+   "name": "three symbolic direction components, parallel specialization",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "0.8164965809277261"
+  },
+  {
+   "name": "one undecided direction component, parallel specialization",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "0.8164965809277261"
+  },
+  {
+   "name": "parallel specialization with a different point-to-line distance",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "1.224744871391589"
+  },
+  {
+   "name": "same symbolic lines, nonparallel specialization",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.2672612419124244",
+   "expected": "0.2672612419124244"
+  },
+  {
+   "name": "same single-symbol lines, nonparallel specialization",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.7071067811865476",
+   "expected": "0.7071067811865475"
+  },
+  {
+   "name": "same planar directions, nonparallel specialization",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "1.0"
+  }
+ ]
+}
