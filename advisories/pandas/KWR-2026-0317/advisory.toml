@@ -1,0 +1,14 @@
+id = "KWR-2026-0317"
+package = "pandas"
+title = "DataFrame.sparse.from_spmatrix drops a nonzero when the first stored value is an explicit zero"
+symbols = ["pandas.DataFrame.sparse.from_spmatrix"]
+condition = "After conversion to CSC, the matrix's first stored value is an explicit zero and that first column contains further nonzeros. A dense value of zero alone does not trigger the bug; the zero must be explicitly stored."
+consequence = "A nonzero cell silently becomes 0.0 while the shape and remaining cells look correct, so the corruption is easy to miss."
+workaround = "Remove explicit zeros before conversion, for example by converting to CSR and calling eliminate_zeros(), then call from_spmatrix."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/29814"
+fixes = ["https://github.com/pandas-dev/pandas/pull/31991"]
+reported = 2019-11-23
+fixed = 2020-04-16
+extra_packages = ["scipy"]

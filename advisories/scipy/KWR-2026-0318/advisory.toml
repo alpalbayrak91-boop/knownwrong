@@ -1,0 +1,14 @@
+id = "KWR-2026-0318"
+package = "scipy"
+title = "scipy.fft.dct/dst ignore orthogonalize=False for complex input with norm='ortho'"
+symbols = ["scipy.fft.dct", "scipy.fft.dst"]
+condition = "For dct types 1, 2 or 3 and dst types 2 or 3, the input has complex dtype (even x + 0j), norm='ortho', and orthogonalize=False; the complex path applies the orthogonalized endpoint weights instead."
+consequence = "A complex array with zero imaginary part returns different coefficients from the identical real array, and the plausible spectral values give no warning that the weighting was changed."
+workaround = "On an affected release, transform x.real and x.imag separately as real arrays with the same arguments and recombine them, or cast x to real when its imaginary part is zero."
+keywords = { norm = "ortho", orthogonalize = false }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/26741"
+fixes = ["https://github.com/scipy/scipy/pull/26742"]
+reported = 2026-11-17
+fixed = 2026-11-18
