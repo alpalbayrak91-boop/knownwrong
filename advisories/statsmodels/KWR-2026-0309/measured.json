@@ -1,0 +1,175 @@
+{
+ "first_affected": "0.10.2",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.10.2",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51255735182",
+ "releases": {
+  "0.10.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "k_ar_diff=0, det_order=-1, series 0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "24.610274614932724",
+   "expected": "24.460933672882597",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=0, det_order=-1, series 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "26.57026514177146",
+   "expected": "25.26086163698068",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=0, det_order=-1, series 2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "31.373037225607096",
+   "expected": "33.15349711287946",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=0, det_order=0, series 0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "24.610568623568877",
+   "expected": "24.577106477540696",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=0, det_order=1, series 0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "24.766038545551257",
+   "expected": "24.338911944213784",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=1, det_order=-1, series 0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "213.58787655835957",
+   "expected": "213.58787655836053",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=1, det_order=-1, series 1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "221.6535682899445",
+   "expected": "221.6535682899445",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  },
+  {
+   "name": "k_ar_diff=1, det_order=-1, series 2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "218.82192925521784",
+   "expected": "218.82192925521636",
+   "warnings": [
+    "ComplexWarning: Casting complex values to real discards the imaginary part"
+   ]
+  }
+ ]
+}

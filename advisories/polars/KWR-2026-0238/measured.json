@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51249994780",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51255735182",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1315,21 +1315,21 @@
    "name": "two groups, ewm_mean base field",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1.0, -1.0, -1.0, -1.0, -1.0, None, None, None, None, None]",
+   "observed": "[None, None, None, None, None, 1.0, 1.0, 1.0, 1.0, 1.0]",
    "expected": "[None, 1.0, 1.0, 1.0, 1.0, None, -1.0, -1.0, -1.0, -1.0]"
   },
   {
    "name": "three groups, ewm_mean base field",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1.0, -1.0, -1.0, None, None, None, -1.0, -1.0, -1.0]",
+   "observed": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None, None, None]",
    "expected": "[None, 1.0, 1.0, None, -1.0, -1.0, None, 1.0, 1.0]"
   },
   {
    "name": "two groups, rolling_mean base field",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1.0, -1.0, -1.0, -1.0, None, None, None, None]",
+   "observed": "[None, None, None, None, 1.0, 1.0, 1.0, 1.0]",
    "expected": "[None, 1.0, 1.0, 1.0, None, -1.0, -1.0, -1.0]"
   },
   {

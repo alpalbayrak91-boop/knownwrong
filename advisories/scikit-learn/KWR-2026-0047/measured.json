@@ -1,12 +1,12 @@
 {
  "first_affected": "0.22",
- "last_affected": "1.7.1",
- "first_fixed": "1.8.0",
+ "last_affected": "1.9.1",
+ "first_fixed": "1.10.0",
  "oldest_measured": "0.22",
- "newest_measured": "1.9.1",
+ "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51249994780",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51255735182",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -49,11 +49,11 @@
    "python": "3.9.25"
   },
   "1.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.0.1": {
-   "verdict": "partial",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.0.2": {
@@ -61,31 +61,31 @@
    "python": "3.10.22"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.1.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.1.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.10.22"
   },
   "1.1.3": {
-   "verdict": "imprecise",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.2.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.2.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.2.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "1.3.0": {
@@ -93,11 +93,11 @@
    "python": "3.11.18"
   },
   "1.3.1": {
-   "verdict": "imprecise",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.4.0": {
@@ -105,59 +105,59 @@
    "python": "3.12.16"
   },
   "1.4.1.post1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.2": {
-   "verdict": "imprecise",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.5.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.5.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.6.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.6.1": {
-   "verdict": "partial",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.7.0": {
-   "verdict": "imprecise",
-   "python": "3.13.18"
-  },
-  "1.7.1": {
    "verdict": "partial",
    "python": "3.13.18"
   },
-  "1.7.2": {
+  "1.7.1": {
    "verdict": "imprecise",
+   "python": "3.13.18"
+  },
+  "1.7.2": {
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.8.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "1.9.0": {
-   "verdict": "imprecise",
-   "python": "3.14.11"
-  },
-  "1.9.1": {
    "verdict": "fixed",
    "python": "3.14.11"
   },
+  "1.9.1": {
+   "verdict": "partial",
+   "python": "3.14.11"
+  },
   "1.10.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.14.11"
   }
  },
