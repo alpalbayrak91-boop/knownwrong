@@ -1,0 +1,14 @@
+id = "KWR-2026-0304"
+package = "statsmodels"
+title = "Holt predict() returns a two-step-ahead forecast for unindexed endog when start is omitted"
+symbols = ["statsmodels.tsa.holtwinters.results.HoltWintersResults.predict"]
+condition = "Holt is fitted from an unindexed array-like input such as a plain list, and predict() is called without start or end. The default start is one observation too late, so the single returned value is the two-step-ahead forecast rather than the next-observation forecast."
+consequence = "A user requesting the next prediction silently receives a plausible value one horizon too far ahead, such as approximately 70 instead of 60 for the series 10, 20, 30, 40, 50."
+workaround = "Call predict(start=len(endog)) explicitly, or supply the data as a pandas Series with a DatetimeIndex."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/7790"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/7791"]
+reported = 2021-10-11
+fixed = 2021-10-14
+extra_packages = ["pandas"]

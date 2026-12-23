@@ -1,0 +1,13 @@
+id = "KWR-2026-0300"
+package = "polars"
+title = "polars dt.cast_time_zone applies the target UTC offset twice and returns the wrong local time"
+symbols = ["polars.Expr.dt.cast_time_zone"]
+condition = "With a UTC-aware source datetime, casting to a target zone whose UTC offset is non-zero at that instant applies the target offset a second time. Targets whose offset is zero at that instant are unaffected."
+consequence = "An analyst sees a plausible local timestamp shifted by an extra offset, such as 12:00 instead of 18:00 for UTC to US/Central, without any error."
+workaround = "On an affected release, convert the instant with Python's datetime.astimezone and rebuild the column instead of calling cast_time_zone."
+kind = "wrong date or time"
+typical = "some"
+issue = "https://github.com/pola-rs/polars/issues/5548"
+fixes = ["https://github.com/pola-rs/polars/pull/5587"]
+reported = 2022-11-18
+fixed = 2022-11-22

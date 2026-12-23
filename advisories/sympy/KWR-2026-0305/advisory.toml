@@ -1,0 +1,13 @@
+id = "KWR-2026-0305"
+package = "sympy"
+title = "sympy.solveset returns no solutions for rational identities instead of the domain minus their poles"
+symbols = ["sympy.solveset"]
+condition = "The rational expression is an identity: after combining its terms, the numerator is the zero polynomial while the denominator still has roots. The correct solution set is the requested domain minus those excluded denominator roots."
+consequence = "An analyst sees EmptySet and concludes that the equation is unsatisfiable, although every value except the poles satisfies it, with no warning."
+workaround = "Solve the original numerator and denominator separately, or simplify to zero and explicitly return the domain minus the original denominator's roots."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/23254"
+fixes = ["https://github.com/sympy/sympy/pull/30744"]
+reported = 2022-03-17
+fixed = 2026-12-14

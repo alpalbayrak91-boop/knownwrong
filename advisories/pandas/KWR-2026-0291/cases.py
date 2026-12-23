@@ -1,4 +1,5 @@
 """Rolling min/max discards values that a later custom window includes again."""
+from functools import wraps
 
 
 def cases():
@@ -42,6 +43,10 @@ def observed(p):
     window = np.asarray(p["window"], dtype="int64")
 
     class MultiWindowIndexer(BaseIndexer):
+        # Pandas validates this override against the installed base method's
+        # signature. wraps advertises that signature, while the step default
+        # accepts both the older four-argument and newer five-argument calls.
+        @wraps(BaseIndexer.get_window_bounds)
         def get_window_bounds(
             self, num_values, min_periods, center, closed, step=None
         ):

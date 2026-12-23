@@ -1,0 +1,13 @@
+id = "KWR-2026-0298"
+package = "pandas"
+title = "RollingGroupby.corr() returns wrong correlations when rows are not sorted by the group key"
+symbols = ["pandas.core.window.rolling.Rolling.corr"]
+condition = "groupby(...).rolling(window).corr() is called on a DataFrame whose rows are not ordered contiguously by the grouping column, so rows of one group are interleaved with another group. The rolling binary-moment path then uses physical row order rather than each group's own row sequence."
+consequence = "The result contains plausible-looking correlations and NaNs, but some values are computed from rows belonging to different groups, with no warning or exception."
+workaround = "Sort the frame by the grouping column immediately before calling groupby(...).rolling(...).corr(), then reorder the result afterward if necessary."
+kind = "wrong statistic"
+typical = "some"
+issue = "https://github.com/pandas-dev/pandas/issues/43386"
+fixes = ["https://github.com/pandas-dev/pandas/pull/43854"]
+reported = 2021-09-03
+fixed = 2021-10-03

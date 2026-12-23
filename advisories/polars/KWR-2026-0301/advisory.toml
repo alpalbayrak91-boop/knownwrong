@@ -1,0 +1,13 @@
+id = "KWR-2026-0301"
+package = "polars"
+title = "Polars lit(Series) values are attached to the wrong rows between two lazy unique() calls"
+symbols = ["polars.LazyFrame.unique"]
+condition = "In one unmaterialized lazy plan over the distinct string keys A through E, unique(maintain_order=True) precedes with_columns() adding a five-value, distinct-valued lit(Series) alongside the key column, and a default unique() (maintain_order=False) follows. On affected releases the optimizer reorders the first unique and positionally attaches the literal values to the wrong keys."
+consequence = "After sorting by the original key, the added column is permuted while the row count and set of values remain correct, silently corrupting row-wise associations."
+workaround = "Call collect() immediately after with_columns() and apply the final unique() to the resulting eager DataFrame."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/24355"
+fixes = ["https://github.com/pola-rs/polars/pull/24354"]
+reported = 2025-09-03
+fixed = 2025-09-04
