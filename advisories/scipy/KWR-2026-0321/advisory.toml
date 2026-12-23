@@ -1,0 +1,13 @@
+id = "KWR-2026-0321"
+package = "scipy"
+title = "fdtri returns inaccurate F quantiles for dfn=1, dfd=50000, and probabilities extremely close to 1"
+symbols = ["scipy.special.fdtri"]
+condition = "For fdtri(dfn, dfd, p), use dfn=1, dfd=50000 and an extreme upper tail with 1e-9 <= 1-p <= 5e-8 (p<1). In that regime the legacy inverse incomplete-beta computation returns a quantile inconsistent with the F CDF."
+consequence = "A user receives a finite quantile whose F CDF does not equal p, and scipy.stats.f.ppf inherits the discrepancy without warning, so extreme-tail calculations can be silently wrong."
+workaround = "On affected releases, solve scipy.stats.f.sf(x, dfn, dfd) == 1-p with a public root finder such as scipy.optimize.brentq."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/20835"
+fixes = ["https://github.com/scipy/scipy/pull/22699"]
+reported = 2024-05-30
+fixed = 2025-07-22
