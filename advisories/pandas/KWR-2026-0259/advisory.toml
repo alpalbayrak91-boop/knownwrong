@@ -1,0 +1,13 @@
+id = "KWR-2026-0259"
+package = "pandas"
+title = "DataFrame.melt silently overwrites id_vars data when var_name collides with an id_var column"
+symbols = ["pandas.DataFrame.melt"]
+condition = "The resolved var_name output column name equals one of the id_vars column names, so the melted frame has duplicate output column labels."
+consequence = "The id_vars values are replaced by variable labels, so the melted frame looks well-formed but every affected identifier is wrong, and the duplicate column names are easy to overlook."
+workaround = "Rename the id_vars column or pass a var_name that does not collide with any id_vars name before calling melt."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/65654"
+fixes = ["https://github.com/pandas-dev/pandas/pull/65655"]
+reported = 2026-05-15
+fixed = 2026-06-27

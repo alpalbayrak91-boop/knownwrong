@@ -1,0 +1,14 @@
+id = "KWR-2026-0258"
+package = "pandas"
+title = "Multi-key groupby(observed=False) adds a NaN categorical-key row to another group's sum"
+symbols = ["pandas.DataFrame.groupby"]
+condition = "DataFrame.groupby(..., observed=False)[...].sum() is affected when there are at least two grouping keys, including a categorical key containing NaN and another, non-categorical key."
+consequence = "The missing-key row's value is silently added to an unrelated category (for example, 13.0 instead of 5.0), while the output keeps plausible category labels and gives no warning."
+workaround = "Use observed=True, or drop rows with missing categorical keys before grouping."
+keywords = { observed = false }
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/63920"
+fixes = ["https://github.com/pandas-dev/pandas/pull/63961"]
+reported = 2026-01-28
+fixed = 2026-01-31
