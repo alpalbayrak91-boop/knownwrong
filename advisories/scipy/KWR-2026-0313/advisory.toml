@@ -1,0 +1,13 @@
+id = "KWR-2026-0313"
+package = "scipy"
+title = "multivariate_normal.rvs adds noise in zero-eigenvalue directions of an eigendecomposed Covariance"
+symbols = ["scipy.stats.multivariate_normal.rvs"]
+condition = "The cov argument is built with Covariance.from_eigendecomposition and at least one supplied eigenvalue is exactly zero. On affected releases, rvs samples with nonzero variance along that null eigenvector; direct matrix input and strictly positive eigenvalues are unaffected."
+consequence = "Draws scatter away from the mean or lower-dimensional support although those directions have zero variance, and they still look like plausible normal samples."
+workaround = "Reconstruct the covariance matrix V diag(w) V.T and pass it directly with allow_singular=True instead of passing the Covariance object."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/19197"
+fixes = ["https://github.com/scipy/scipy/pull/19199"]
+reported = 2023-09-06
+fixed = 2023-09-22

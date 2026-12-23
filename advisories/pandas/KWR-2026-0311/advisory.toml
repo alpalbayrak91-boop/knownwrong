@@ -1,0 +1,14 @@
+id = "KWR-2026-0311"
+package = "pandas"
+title = "DataFrame.ewm(axis=1).mean() returns an empty frame for float32 input"
+symbols = ["pandas.DataFrame.ewm", "pandas.core.window.ewm.ExponentialMovingWindow.mean"]
+condition = "A non-empty, multi-column DataFrame whose columns are all float32 is smoothed row-wise with ewm(alpha=0.5, adjust=True, axis=1).mean(). On affected releases, the result silently has zero columns instead of one column per input column."
+consequence = "An analyst receives an (n_rows, 0) DataFrame without an error, so every smoothed value disappears and downstream code can silently propagate the empty result."
+workaround = "Cast the DataFrame to float64 before calling ewm(axis=1).mean()."
+keywords = { axis = 1 }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/42452"
+fixes = ["https://github.com/pandas-dev/pandas/pull/42650"]
+reported = 2021-07-09
+fixed = 2021-08-04

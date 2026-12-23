@@ -1,0 +1,13 @@
+id = "KWR-2026-0312"
+package = "scipy"
+title = "scipy.stats.nbinom.logcdf returns the preceding larger quantile's log-CDF after a decrease in array input"
+symbols = ["scipy.stats.nbinom.logcdf"]
+condition = "With scalar n > 0, 0 < p < 1, and an array of nonnegative integer quantiles, any consecutive decrease x[i] < x[i-1] makes element i wrong: it receives log CDF(x[i-1]) rather than log CDF(x[i]). Nondecreasing arrays are unaffected."
+consequence = "Identical quantiles can receive different log-CDFs solely because of array order, and the wrong values remain plausible log-probabilities, silently corrupting downstream tail probabilities."
+workaround = "Evaluate each quantile separately, or sort the quantiles nondecreasingly before the call and restore the original order afterward."
+kind = "wrong probability"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/16159"
+fixes = ["https://github.com/scipy/scipy/pull/16160"]
+reported = 2022-05-11
+fixed = 2022-05-16

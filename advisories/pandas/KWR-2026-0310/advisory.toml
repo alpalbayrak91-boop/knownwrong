@@ -1,0 +1,13 @@
+id = "KWR-2026-0310"
+package = "pandas"
+title = "groupby().resample().agg({'num': 'mean'}) misaligns means when several groups span multiple bins"
+symbols = ["pandas.core.resample.DatetimeIndexResampler.agg"]
+condition = "Use groupby('cat').resample('MS', on='date').agg({'num': 'mean'}) with at least two groups whose own resampling ranges each contain more than one monthly bin. On affected releases, the dict-aggregation path can drop bins and attach means computed from the wrong rows to the remaining group/month labels."
+consequence = "An analyst sees a plausible-looking frame with missing bins or means attached to the wrong group and month, with no warning unless it is compared with .mean() or hand-computed bins."
+workaround = "Use .mean() on the same grouped resampler and select the desired column instead of using .agg({'num': 'mean'})."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/33548"
+fixes = ["https://github.com/pandas-dev/pandas/pull/37905"]
+reported = 2020-04-14
+fixed = 2020-12-22
