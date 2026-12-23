@@ -17,8 +17,8 @@ def cases():
          {"a": -1.0, "b": 1.0, "loc": 0.0, "scale": 1.0}),
         ("one-element array bounds", False,
          {"a": [-1.0], "b": [2.0], "loc": 0.0, "scale": 1.0}),
-        ("scalar bounds with vector scale", False,
-         {"a": -1.0, "b": 1.0, "loc": 0.0, "scale": [1.0, 1.0]}),
+        ("one-element array bounds with non-unit scalar scale", False,
+         {"a": [-1.0], "b": [2.0], "loc": 0.0, "scale": 2.0}),
     ]
 
 
