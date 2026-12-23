@@ -1,12 +1,12 @@
 {
  "first_affected": "0.20.14",
- "last_affected": "1.5.0",
+ "last_affected": "1.2.1",
  "first_fixed": "1.7.1",
  "oldest_measured": "0.20.14",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51321243540",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51328262545",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1033,12 +1033,12 @@
    "python": "3.11"
   },
   "0.20.16": {
-   "verdict": "broken",
-   "python": "3.11"
-  },
-  "0.20.17": {
    "verdict": "affected",
    "python": "3.11.18"
+  },
+  "0.20.17": {
+   "verdict": "broken",
+   "python": "3.11"
   },
   "0.20.18": {
    "verdict": "broken",
@@ -1049,20 +1049,20 @@
    "python": "3.11"
   },
   "0.20.21": {
-   "verdict": "broken",
-   "python": "3.11"
+   "verdict": "affected",
+   "python": "3.11.18"
   },
   "0.20.22": {
    "verdict": "broken",
    "python": "3.11"
   },
   "0.20.23": {
-   "verdict": "broken",
-   "python": "3.11"
+   "verdict": "affected",
+   "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "broken",
-   "python": "3.11"
+   "verdict": "affected",
+   "python": "3.11.18"
   },
   "0.20.26": {
    "verdict": "broken",
@@ -1081,8 +1081,8 @@
    "python": "3.12"
   },
   "1.1.0": {
-   "verdict": "affected",
-   "python": "3.12.16"
+   "verdict": "broken",
+   "python": "3.12"
   },
   "1.2.1": {
    "verdict": "affected",
@@ -1093,12 +1093,12 @@
    "python": "3.12"
   },
   "1.4.1": {
-   "verdict": "affected",
-   "python": "3.12.16"
+   "verdict": "broken",
+   "python": "3.12"
   },
   "1.5.0": {
-   "verdict": "affected",
-   "python": "3.12.16"
+   "verdict": "broken",
+   "python": "3.12"
   },
   "1.6.0": {
    "verdict": "broken",
@@ -1309,7 +1309,7 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.5.0",
+ "example_release": "1.2.1",
  "example": [
   {
    "name": "first group leaks the next group's value",
@@ -1322,7 +1322,7 @@
    "name": "positive offset is in range for every group",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['C', '\\x00\\x00']",
+   "observed": "['C', '\\x00']",
    "expected": "['A', 'C']"
   },
   {
