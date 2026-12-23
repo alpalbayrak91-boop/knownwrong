@@ -1,26 +1,27 @@
-"""polars: slicing a multi-row-group parquet scan can restart with_row_index at 0."""
+"""polars: slicing a multi-row-group parquet scan to a later row-group boundary
+restarts with_row_index at 0."""
 
 
 def cases():
     return [
-        ("two row groups, slice the second", True,
+        ("two row groups, slice starts at the second row group", True,
          {"n_rows": 20, "row_group_size": 10, "offset": 10, "length": 5,
           "index_before_slice": True}),
-        ("three row groups, slice the third", True,
+        ("three row groups, slice starts at the third row group", True,
          {"n_rows": 30, "row_group_size": 10, "offset": 20, "length": 4,
           "index_before_slice": True}),
-        ("four row groups, slice the fourth", True,
+        ("four row groups, slice starts at the fourth row group", True,
          {"n_rows": 40, "row_group_size": 10, "offset": 30, "length": 6,
           "index_before_slice": True}),
-        ("single row group with a positive offset", False,
-         {"n_rows": 20, "row_group_size": 20, "offset": 10, "length": 5,
-          "index_before_slice": True}),
-        ("multiple row groups but slice starts at zero", False,
-         {"n_rows": 20, "row_group_size": 10, "offset": 0, "length": 5,
+        ("offset inside the first row group, not a boundary", False,
+         {"n_rows": 20, "row_group_size": 10, "offset": 5, "length": 5,
           "index_before_slice": True}),
         ("index added only after slicing a later row group", False,
          {"n_rows": 20, "row_group_size": 10, "offset": 10, "length": 5,
           "index_before_slice": False}),
+        ("single row group, slice starts at zero", False,
+         {"n_rows": 20, "row_group_size": 20, "offset": 0, "length": 5,
+          "index_before_slice": True}),
     ]
 
 
@@ -32,7 +33,7 @@ def observed(p):
 
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "data.parquet")
-        pl.select(ref=pl.int_range(p["n_rows"])).write_parquet(
+        pl.DataFrame({"ref": list(range(p["n_rows"]))}).write_parquet(
             path, row_group_size=p["row_group_size"]
         )
         lf = pl.scan_parquet(path)

@@ -1,8 +1,8 @@
 id = "KWR-2026-0202"
 package = "polars"
-title = "LazyFrame.with_row_index().slice() on a multi-row-group parquet scan restarts the index at 0"
-symbols = ["polars.LazyFrame.with_row_index", "polars.LazyFrame.slice"]
-condition = "A parquet scan with multiple row groups is followed by with_row_index() and then slice(offset, length), where the slice starts exactly at a later row-group boundary and collection uses the default slice pushdown."
+title = "Slicing a with_row_index() parquet scan to a later row-group boundary restarts the index at 0"
+symbols = ["polars.LazyFrame.collect"]
+condition = "A scan_parquet() LazyFrame with at least two row groups has with_row_index() applied before a non-empty slice(offset, length), where offset is exactly the first row of a row group other than the first, and collect() runs with the default slice pushdown enabled."
 consequence = "The selected data rows are correct but their index restarts at 0, producing plausible labels that silently lose the rows' original positions."
 workaround = "On affected releases, call collect(slice_pushdown=False), or build the index with pl.int_range(pl.len()) instead of with_row_index()."
 kind = "wrong rows or labels"
