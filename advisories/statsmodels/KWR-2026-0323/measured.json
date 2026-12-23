@@ -1,0 +1,151 @@
+{
+ "first_affected": "0.14.0",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.14.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51295288521",
+ "releases": {
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "missing",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "missing",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "missing",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "missing",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "missing",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "missing",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "missing",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "missing",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "poisson alt, ratio 2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.9543987117782659",
+   "expected": "0.6485529522291279"
+  },
+  {
+   "name": "poisson alt, ratio 1/2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.14057474528496827",
+   "expected": "0.6485529522291279"
+  },
+  {
+   "name": "poisson score, ratio 2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.9528658645573125",
+   "expected": "0.6423273500606201"
+  },
+  {
+   "name": "neginb alt, ratio 4 and unequal rates",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.12567932466728748",
+   "expected": "0.13125100294469744"
+  },
+  {
+   "name": "poisson alt, equal group sizes",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.44251544896169404",
+   "expected": "0.4425154489616947"
+  },
+  {
+   "name": "poisson score, equal group sizes",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.4356102013659675",
+   "expected": "0.43561020136596823"
+  },
+  {
+   "name": "neginb alt, equal rates remove the swap",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.7046046209284986",
+   "expected": "0.7046046209284992"
+  },
+  {
+   "name": "neginb alt, equal group sizes but unequal rates",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.09874823457476456",
+   "expected": "0.09874823457476474"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51288333244",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51295288521",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -167,28 +167,28 @@
    "name": "complex 4x2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3.0759834692082317, 2.430158973386967]",
+   "observed": "[3.0759834692082313, 2.430158973386967]",
    "expected": "[3.7416573867739413, 2.6457513110645907]"
   },
   {
    "name": "complex 3x2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4.050696204023636, 1.8153688237964762]",
+   "observed": "[4.050696204023637, 1.8153688237964767]",
    "expected": "[5.684716845892704, 2.5853422175842997]"
   },
   {
    "name": "complex 5x3",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4.712884341500934, 2.397256463246741, 1.1924211209945053]",
+   "observed": "[4.712884341500934, 2.397256463246742, 1.1924211209945057]",
    "expected": "[5.208559047745713, 3.894728104167788, 2.588823215430488]"
   },
   {
    "name": "real 4x2",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3.0, 1.7320508075688776]",
+   "observed": "[3.0, 1.7320508075688772]",
    "expected": "[3.0, 1.7320508075688772]"
   },
   {
@@ -202,7 +202,7 @@
    "name": "real 5x3",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4.442696778717584, 2.483496685592628, 1.4473042337472914]",
+   "observed": "[4.442696778717585, 2.483496685592629, 1.447304233747291]",
    "expected": "[4.442696778717584, 2.483496685592628, 1.447304233747291]"
   }
  ]
