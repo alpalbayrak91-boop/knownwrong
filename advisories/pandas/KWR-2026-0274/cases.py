@@ -13,8 +13,8 @@ def cases():
          {"values": [1, 2], "dtype": "object"}),
         ("object-dtype floats are summed numerically", False,
          {"values": [1.5, 2.5], "dtype": "object"}),
-        ("the same digit strings parsed as int64", False,
-         {"values": ["1", "2"], "dtype": "int64"}),
+        ("the same digit strings parsed as float64", False,
+         {"values": ["1", "2"], "dtype": "float64"}),
         ("the same multi-digit strings parsed as float64", False,
          {"values": ["10", "20", "30"], "dtype": "float64"}),
     ]

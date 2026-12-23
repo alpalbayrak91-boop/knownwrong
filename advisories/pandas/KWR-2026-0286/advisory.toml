@@ -1,0 +1,13 @@
+id = "KWR-2026-0286"
+package = "pandas"
+title = "DataFrameGroupBy.groups truncates keys and row labels with a datetime Grouper plus another key"
+symbols = ["pandas.DataFrame.groupby"]
+condition = "The groupby keys combine pd.Grouper(key=..., freq=...) on a datetime column with at least one other key, and at least one time bin contains multiple rows, so there are fewer bins than rows. On affected releases, .groups is constructed from only one row per bin."
+consequence = ".groups can contain only one entry per time bin and omit row labels while ngroups and size() still reflect the real groups, so code iterating over .groups silently skips data."
+workaround = "Materialize the bin labels as an ordinary column (for daily bins, df['bin'] = df['b'].dt.floor('D')) and group by that column plus the other key."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/51158"
+fixes = ["https://github.com/pandas-dev/pandas/pull/51414"]
+reported = 2023-02-04
+fixed = 2023-04-08

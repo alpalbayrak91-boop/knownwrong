@@ -1,0 +1,13 @@
+id = "KWR-2026-0287"
+package = "polars"
+title = "SQL COUNT(col) OVER (ORDER BY ...) returns 1 per row instead of a running count"
+symbols = ["polars.SQLContext.execute"]
+condition = "In the SQL interface, an unpartitioned COUNT(column) OVER (ORDER BY that_column ASC or DESC) on at least two rows with distinct, non-NULL values should give a running count attached to each original row. Affected releases instead return 1 for every row."
+consequence = "Every row shows a plausible-looking count of 1, with no error to reveal that the requested running window was not computed."
+workaround = "On an affected release, sort a copy by the window key, assign 1-based running counts, and map them back to the original rows, or upgrade."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/8550"
+fixes = ["https://github.com/pola-rs/polars/pull/25249"]
+reported = 2023-04-27
+fixed = 2025-11-15

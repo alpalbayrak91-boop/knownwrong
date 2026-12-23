@@ -52,3 +52,8 @@ def expected(p):
         target = max(window) if op == "argmax" else min(window)
         out.append(window.index(target))
     return out
+
+
+def same(a, b):
+    # Compare the full series, treating the NaN-encoded -1 entries as equal.
+    return list(a) == list(b)

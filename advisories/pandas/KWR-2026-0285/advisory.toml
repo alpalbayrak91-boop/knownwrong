@@ -1,0 +1,14 @@
+id = "KWR-2026-0285"
+package = "pandas"
+title = "Series.memory_usage(deep=True) omits string data for dtype='string'"
+symbols = ["pandas.Series.memory_usage"]
+condition = "For a dtype='string' Series containing at least one Python string, memory_usage(deep=True) omits the string objects' sizes and returns only the shallow measurement."
+consequence = "A memory audit understates a string column's footprint while returning a plausible number identical to the shallow measurement, making the omission easy to overlook."
+workaround = "On an affected release, cast the Series to object dtype before making the deep memory measurement."
+keywords = { deep = true }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/33963"
+fixes = ["https://github.com/pandas-dev/pandas/pull/33985"]
+reported = 2020-05-04
+fixed = 2020-05-05

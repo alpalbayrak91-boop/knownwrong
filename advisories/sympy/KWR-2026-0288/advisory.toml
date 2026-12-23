@@ -1,0 +1,13 @@
+id = "KWR-2026-0288"
+package = "sympy"
+title = "Line.distance(Line) returns only the nonparallel formula when 3D parallelism is symbolically undecidable"
+symbols = ["sympy.geometry.line.Line3D.distance"]
+condition = "Both lines are 3D and their symbolic direction cross product has no component known to be nonzero, so the parallelism test is inconclusive. When the returned expression is specialized to values making the directions parallel, the affected release has only the nonparallel branch and misses the point-to-line distance."
+consequence = "A plausible symbolic distance silently loses valid parallel configurations, yielding nan or the wrong limiting value after substitution instead of the finite point-to-line distance."
+workaround = "Substitute concrete direction vectors before calling distance, or handle parallel lines separately with line1.distance(line2.p1)."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/25157"
+fixes = ["https://github.com/sympy/sympy/pull/31521"]
+reported = 2023-05-20
+fixed = 2026-12-04
