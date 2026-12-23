@@ -1,0 +1,13 @@
+id = "KWR-2026-0256"
+package = "pandas"
+title = "groupby().sum() returns a huge negative timedelta when a group mixes NaT with valid durations"
+symbols = ["pandas.core.groupby.generic.SeriesGroupBy.sum"]
+condition = "With default groupby().sum(), a timedelta64[ns] column is affected when a group contains at least one NaT and at least one valid duration; NaT's raw int64 sentinel is added instead of being skipped."
+consequence = "The group total appears as a Timedelta near -106752 days rather than the sum of its valid durations, with no NaN or error to flag the corruption."
+workaround = "Drop NaT rows before grouping, e.g. df.dropna(subset=['dt']).groupby('id')['dt'].sum()."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/42659"
+fixes = ["https://github.com/pandas-dev/pandas/pull/44658"]
+reported = 2021-07-22
+fixed = 2021-11-29
