@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51427948994",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51436364451",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -181,7 +181,7 @@
    "name": "p=4, n=3, full row rank",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "2.9999999999999996",
+   "observed": "2.999999999999999",
    "expected": "4.0"
   },
   {
@@ -202,7 +202,7 @@
    "name": "near miss: square orthogonal design, p=n=4",
    "trigger": false,
    "outcome": "right",
-   "observed": "4.000000000000001",
+   "observed": "4.0",
    "expected": "4.0"
   }
  ]
