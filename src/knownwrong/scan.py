@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
+import shutil
 import subprocess
+import sys
 import tomllib
 import warnings
 from collections.abc import Iterable, Iterator
@@ -52,8 +55,22 @@ def versions_from_python(python: str) -> dict[str, str]:
     return {normalise(k): v for k, v in json.loads(r.stdout).items()}
 
 
+def active_python() -> str | None:
+    """The interpreter of the active environment, but never the throwaway one this tool may itself be running in."""
+    own = Path(sys.prefix).resolve()
+    for var in ("VIRTUAL_ENV", "CONDA_PREFIX"):
+        if os.environ.get(var) and Path(os.environ[var]).resolve() != own:
+            for py in (Path(os.environ[var], "bin", "python"), Path(os.environ[var], "Scripts", "python.exe"),
+                       Path(os.environ[var], "python.exe")):
+                if py.exists():
+                    return str(py)
+    elsewhere = os.pathsep.join(d for d in os.environ.get("PATH", "").split(os.pathsep)
+                                if d and own not in (Path(d).resolve(), *Path(d).resolve().parents))
+    return shutil.which("python3", path=elsewhere) or shutil.which("python", path=elsewhere)
+
+
 def find_versions(root: Path) -> tuple[dict[str, str], str]:
-    """Versions for a project directory: a lock file if there is one, otherwise its virtual environment."""
+    """Versions for a project directory: a lock file, else its virtual environment, else the active environment."""
     for name in LOCKS:
         if (root / name).is_file():
             found = versions_from_file(root / name)
@@ -63,7 +80,8 @@ def find_versions(root: Path) -> tuple[dict[str, str], str]:
         for py in (venv / "bin" / "python", venv / "Scripts" / "python.exe"):
             if py.exists():
                 return versions_from_python(str(py)), str(venv.name)
-    return {}, ""
+    py = active_python()
+    return (versions_from_python(py), py) if py else ({}, "")
 
 
 # ---------------------------------------------------------------- calls

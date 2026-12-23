@@ -1,0 +1,61 @@
+id,upstream,verdict,problems
+KWR-2026-0003,scikit-learn-30736,reject,the fixed release raises instead of returning the expected value
+KWR-2026-0014,statsmodels-8227,accept,
+KWR-2026-0016,numpy-33608,reject,fix not in a release; expected() returns an exception name
+KWR-2026-0018,pandas-21351,accept,
+KWR-2026-0021,pandas-49277,fix,condition too narrow
+KWR-2026-0023,polars-23868,accept,
+KWR-2026-0028,xarray-4186,fix,symbol list names the wrong package
+KWR-2026-0030,pandas-24845,accept,
+KWR-2026-0032,pandas-33682,fix,title is broader than the cases tested
+KWR-2026-0034,pandas-43541,accept,
+KWR-2026-0037,pandas-57972,accept,
+KWR-2026-0040,polars-11050,accept,
+KWR-2026-0047,scikit-learn-10832,fix,expected value hard-coded; possible warning
+KWR-2026-0051,scipy-12836,accept,
+KWR-2026-0055,statsmodels-9323,fix,condition too narrow
+KWR-2026-0058,sympy-18411,reject,fix not in a release
+KWR-2026-0060,xarray-7340,fix,comparison hides a sign difference
+KWR-2026-0061,xarray-11512,accept,
+KWR-2026-0064,pandas-48184,accept,
+KWR-2026-0071,polars-24126,accept,
+KWR-2026-0080,pandas-38760,accept,
+KWR-2026-0082,pandas-41743,accept,
+KWR-2026-0090,polars-18943,fix,workaround uses an API that does not exist and changes the row order
+KWR-2026-0093,polars-20829,fix,missing note that the data type is unstable
+KWR-2026-0097,polars-27820,accept,
+KWR-2026-0105,pandas-32616,accept,
+KWR-2026-0110,pandas-44100,accept,
+KWR-2026-0132,scipy-16558,accept,
+KWR-2026-0136,numpy-31980,accept,
+KWR-2026-0156,polars-18908,accept,
+KWR-2026-0157,polars-22753,accept,
+KWR-2026-0158,polars-23115,accept,
+KWR-2026-0163,polars-28264,fix,consequence overstated
+KWR-2026-0168,scipy-22417,accept,
+KWR-2026-0171,scipy-23551,accept,
+KWR-2026-0173,statsmodels-8657,accept,
+KWR-2026-0175,networkx-8738,accept,
+KWR-2026-0177,pandas-42753,accept,
+KWR-2026-0178,pandas-57293,fix,condition too narrow
+KWR-2026-0185,scikit-learn-33032,fix,workaround text makes a false claim
+KWR-2026-0193,pandas-35521,accept,
+KWR-2026-0207,polars-28682,accept,
+KWR-2026-0217,polars-20115,accept,
+KWR-2026-0222,sympy-21177,accept,
+KWR-2026-0230,scipy-4130,accept,
+KWR-2026-0233,pandas-45284,reject,duplicate of pandas-45126
+KWR-2026-0243,statsmodels-11500,reject,fix not in a release
+KWR-2026-0245,sympy-15323,fix,workaround is empty
+KWR-2026-0248,polars-18961,fix,workaround crashes on the affected release
+KWR-2026-0257,pandas-56586,accept,
+KWR-2026-0259,pandas-65654,reject,the fixed release raises instead of returning the expected value
+KWR-2026-0261,pandas-45126,accept,
+KWR-2026-0262,pandas-49159,accept,
+KWR-2026-0279,scipy-13140,accept,
+KWR-2026-0281,scipy-26555,reject,fix not in a release
+KWR-2026-0282,statsmodels-10538,reject,fix not merged upstream
+KWR-2026-0288,sympy-25157,reject,fix not in a release; upstream title describes another method
+KWR-2026-0301,polars-24355,accept,
+KWR-2026-0314,pandas-20649,fix,evidence falls back to another call where the API was removed
+KWR-2026-0316,xarray-4019,accept,

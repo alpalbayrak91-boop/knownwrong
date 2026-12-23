@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
 import textwrap
 from pathlib import Path
 
-from . import __version__, measure, model, osv, scan
+from . import __version__, measure, model, osv, report, scan
 
 SITE = "https://alpalbayrak91-boop.github.io/knownwrong"
 
@@ -34,7 +35,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     else:
         versions, source = scan.find_versions(paths[0] if paths[0].is_dir() else Path("."))
     if not versions:
-        print("No pinned versions found. Pass --lock FILE or --python INTERPRETER.", file=sys.stderr)
+        print("No versions found. Pass --lock FILE or --python INTERPRETER.", file=sys.stderr)
         return 2
     advisories = model.load_all(database(args.db))
     findings, unreadable = scan.scan(advisories, versions, paths)
@@ -119,6 +120,39 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 1 if bad else 0
 
 
+def cmd_stats(args: argparse.Namespace) -> int:
+    """Counts about this database. If a number about knownwrong is stated anywhere, this command must reproduce it."""
+    db = database(args.db)
+    d = report.stats(model.load_all(db))
+    d["audits"], d["audits_overlap"] = report.audits(db.parent / "audits")
+    if args.json:
+        print(json.dumps(d, indent=1))
+        return 0
+    print(f"{d['advisories']} advisories in {len(d['by_package'])} packages: "
+          + ", ".join(f"{p} {n}" for p, n in d["by_package"].items()))
+    print(f"{d['measured']} measured, on {d['releases_tested']} package releases ({d['evidence_runs']} evidence runs "
+          "that gave an answer)")
+    print("\nOpen points, in number of advisories:")
+    for text, n in d["open_points"].items():
+        print(f"  {n:>4}  {text}")
+    if d["audits"]:
+        print("\nAudits of random samples (see audits/README.md):")
+        for name, c in d["audits"].items():
+            print(f"  {name}: {sum(c.values())} entries, " + ", ".join(f"{n} {v}" for v, n in c.items()))
+        o = d["audits_overlap"]
+        print(f"  {o['entries']} entries were in more than one sample; the verdict was the same for {o['same_verdict']}")
+    return 0
+
+
+def cmd_sample(args: argparse.Namespace) -> int:
+    """An empty review sheet for a random sample, as CSV. See docs/human-audit.md."""
+    out = csv.writer(sys.stdout, lineterminator="\n")
+    out.writerow(("id", "package", "evidence", "upstream_report", "verdict", "problems", "minutes"))
+    for a in report.sample(model.load_all(database(args.db)), args.n, args.seed):
+        out.writerow((a.id, a.package, f"{SITE}/{a.id}", a.issue, "", "", ""))
+    return 0
+
+
 def cmd_measure(args: argparse.Namespace) -> int:
     todo = [a for a in model.load_all(database(args.db)) if a.package == args.package and (not args.ids or a.id in args.ids)]
     rels = measure.releases(args.package)
@@ -188,6 +222,13 @@ def main(argv: list[str] | None = None) -> int:
     r.set_defaults(func=cmd_run)
     v = sub.add_parser("validate", help="check the advisory files")
     v.set_defaults(func=cmd_validate)
+    t = sub.add_parser("stats", help="counts about this database: entries, releases tested, open points, audits")
+    t.add_argument("--json", action="store_true")
+    t.set_defaults(func=cmd_stats)
+    a = sub.add_parser("sample", help="draw a random sample as an empty review sheet (CSV)")
+    a.add_argument("n", type=int)
+    a.add_argument("--seed", type=int, required=True)
+    a.set_defaults(func=cmd_sample)
     m = sub.add_parser("measure", help="run the evidence on many releases (needs uv)")
     m.add_argument("package")
     m.add_argument("--versions", nargs="*")

@@ -28,7 +28,7 @@ path = "src/knownwrong/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/knownwrong"]
-force-include = { "advisories" = "knownwrong/advisories" }
+force-include = { "advisories" = "knownwrong/advisories", "audits" = "knownwrong/audits" }
 
 [tool.ruff]
 line-length = 125

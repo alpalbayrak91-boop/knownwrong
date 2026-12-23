@@ -17,3 +17,9 @@ jobs:
       - run: uv run ruff check .
       - run: uv run pytest -q
       - run: uv run knownwrong validate
+      - run: uv run knownwrong stats
+      - name: The quickstart in the README finds its defect, and the defect is real
+        run: |
+          uv run knownwrong check examples/quickstart && exit 1 || test $? -eq 1
+          uv run --no-project --python 3.8 --with scipy==1.5.4 python examples/quickstart/analysis.py | grep -Fx "p = 0.9090"
+          uv run --no-project --python 3.12 --with scipy python examples/quickstart/analysis.py | grep -Fx "p = 0.0910"

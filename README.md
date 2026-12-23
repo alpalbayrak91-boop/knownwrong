@@ -7,24 +7,56 @@ hears nothing.
 `knownwrong` is a database of such defects, and a checker that tells you whether your code calls one of them in the
 version you have.
 
-```
-$ uvx --from git+https://github.com/alpalbayrak91-boop/knownwrong knownwrong check .
+## Try it
 
+You need [uv](https://docs.astral.sh/uv/). Nothing is installed permanently, and your code is read, not run.
+
+```
+git clone https://github.com/alpalbayrak91-boop/knownwrong && cd knownwrong
+uv run knownwrong check examples/quickstart
+```
+
+```
 KWR-2026-0001  scipy 1.5.4  LIKELY
-  pearson3.cdf and pearson3.sf return each other's value when the skew is negative
-      analysis.py:12: stats.pearson3.sf(1.2, -0.8)
-      when      The skew parameter of scipy.stats.pearson3 is negative.
+  scipy.stats.pearson3.cdf and .sf return the opposite tail when skew is negative
+      examples/quickstart/analysis.py:5: stats.pearson3.sf(1.2, skew)
+      when      The shape parameter skew is negative; [...]
       fixed     in scipy 1.6.0
 ```
 
-**Status: being built.** The first entries are in, measurements are running, the format may still change.
+That example prints `p = 0.9090` with scipy 1.5.4 and `p = 0.0910` with a current scipy, without a warning in either:
+
+```
+uv run --no-project --python 3.8 --with scipy==1.5.4 python examples/quickstart/analysis.py
+uv run --no-project --python 3.12 --with scipy python examples/quickstart/analysis.py
+```
+
+On your own project:
+
+```
+uvx --from git+https://github.com/alpalbayrak91-boop/knownwrong knownwrong check .
+```
+
+It takes the versions from your lock or requirements file, else from the project's `.venv`, else from the environment
+that is active. `check --all` also lists defects in functions you do not seem to call. `show ID` prints one entry with its
+evidence, `run ID` runs that evidence again on your machine.
+
+## Status
+
+**Being built, not announced.** Many entries still have known faults, and no human expert has audited them yet.
+Two AI audits of random samples are in [audits/](audits/README.md): one rejected 9 of 60 entries, the other 2 of 50, and it
+wanted corrections in 42 more. On the 11 entries that both saw, they gave the same verdict twice. So treat a finding as
+a pointer to the upstream report, which every entry links, and read that before you change a result.
+
+`uv run knownwrong stats` prints the current counts: entries, releases tested, open points and audits. Any number we
+state about this project should come out of that command.
 
 ## What an entry is
 
 Every entry is evidence that runs, not a note about a changelog:
 
 * **Wrong where it should be wrong.** At least three calls that meet the stated condition. On every affected release
-  the package gets all of them wrong.
+  the package gets all of them wrong. (Releases where only some go wrong are recorded as `partial`.)
 * **Right where it should be right.** At least three near misses, similar calls just outside the condition. Every
   release, old and new, gets them right. So the condition is tested from both sides.
 * **An independent answer.** The correct value is computed with the Python standard library only, never with the
@@ -47,6 +79,8 @@ what they find.
 Language models draft the evidence from the upstream report and its fix. A draft counts for nothing until it behaves
 as described above on real releases. A model from a different family then tries to reject it: is the old value really
 indefensible, is the condition exact, did a warning give it away? What survives is measured on all releases in public
-CI. Corrections from maintainers always win; see [CONTRIBUTING.md](CONTRIBUTING.md).
+CI. This catches a lot, but not everything: running the evidence cannot show that the expected value was the right one to
+expect. That needs people who know the package; [docs/human-audit.md](docs/human-audit.md) describes how. Corrections from
+maintainers always win; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Code: Apache-2.0. Advisories: CC BY 4.0.
