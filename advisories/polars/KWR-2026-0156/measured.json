@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51328262545",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51330907838",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1129,59 +1129,59 @@
    "python": "3.12.16"
   },
   "1.14.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.15.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.16.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.17.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.17.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.19.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.24.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.27.1": {
@@ -1309,7 +1309,7 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.12.0",
+ "example_release": "1.26.0",
  "example": [
   {
    "name": "masked middle row, single column",

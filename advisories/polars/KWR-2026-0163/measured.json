@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51328262545",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51330907838",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1315,21 +1315,21 @@
    "name": "case2: select l_loc, r_loc",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['_POLARS_TMP_38', 'l_loc', '_POLARS_TMP_41', 'r_loc']",
+   "observed": "['_POLARS_TMP_0', 'l_loc', '_POLARS_TMP_3', 'r_loc']",
    "expected": "['l_loc', 'r_loc']"
   },
   {
    "name": "case3: select all four columns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['_POLARS_TMP_44', 'l_val', 'l_loc', '_POLARS_TMP_47']",
+   "observed": "['_POLARS_TMP_6', 'l_val', 'l_loc', '_POLARS_TMP_9']",
    "expected": "['l_loc', 'r_loc', 'l_val', 'r_val']"
   },
   {
    "name": "two rows survive, select l_loc, r_loc",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['_POLARS_TMP_50', 'l_loc', '_POLARS_TMP_53', 'r_loc']",
+   "observed": "['_POLARS_TMP_12', 'l_loc', '_POLARS_TMP_15', 'r_loc']",
    "expected": "['l_loc', 'r_loc']"
   },
   {

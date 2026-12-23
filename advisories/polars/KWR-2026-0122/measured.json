@@ -1,12 +1,12 @@
 {
  "first_affected": "1.27.1",
- "last_affected": "1.29.0",
- "first_fixed": "1.30.0",
+ "last_affected": "1.32.3",
+ "first_fixed": "1.33.0",
  "oldest_measured": "1.27.1",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51328262545",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51330907838",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1185,35 +1185,35 @@
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.30.0": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.31.0": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.32.0": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.32.2": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.32.3": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.33.0": {
@@ -1309,7 +1309,7 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.29.0",
+ "example_release": "1.32.3",
  "example": [
   {
    "name": "a == len, 4 rows",
@@ -1321,8 +1321,8 @@
   {
    "name": "a == len, 5 rows",
    "trigger": true,
-   "outcome": "right",
-   "observed": "[]",
+   "outcome": "wrong",
+   "observed": "[[9, 2], [9, 3], [9, 9]]",
    "expected": "[]"
   },
   {

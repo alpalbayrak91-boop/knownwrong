@@ -1,12 +1,12 @@
 {
  "first_affected": "1.7.1",
- "last_affected": "1.17.1",
- "first_fixed": "1.18.0",
+ "last_affected": "1.18.0",
+ "first_fixed": "1.19.0",
  "oldest_measured": "1.7.1",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51328262545",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51330907838",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1149,7 +1149,7 @@
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.19.0": {
@@ -1309,7 +1309,7 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.17.1",
+ "example_release": "1.18.0",
  "example": [
   {
    "name": "equality to literal 1",
