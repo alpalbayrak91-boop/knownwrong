@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51281471526",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51288333244",
  "releases": {
   "0.10.2": {
    "verdict": "affected",
@@ -125,7 +125,7 @@
    "name": "k_ar_diff=0, det_order=0, series 0",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "24.610568623568874",
+   "observed": "24.610568623568877",
    "expected": "24.577106477540696",
    "warnings": [
     "ComplexWarning: Casting complex values to real discards the imaginary part"
@@ -145,7 +145,7 @@
    "name": "k_ar_diff=1, det_order=-1, series 0",
    "trigger": false,
    "outcome": "right",
-   "observed": "213.58787655835977",
+   "observed": "213.58787655835957",
    "expected": "213.58787655836053",
    "warnings": [
     "ComplexWarning: Casting complex values to real discards the imaginary part"
@@ -165,7 +165,7 @@
    "name": "k_ar_diff=1, det_order=-1, series 2",
    "trigger": false,
    "outcome": "right",
-   "observed": "218.82192925521738",
+   "observed": "218.82192925521784",
    "expected": "218.82192925521636",
    "warnings": [
     "ComplexWarning: Casting complex values to real discards the imaginary part"
