@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51226979573",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51232767901",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -825,7 +825,7 @@
    "python": "3.11.18"
   },
   "0.16.15": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.16.16": {
@@ -841,7 +841,7 @@
    "python": "3.11.18"
   },
   "0.17.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.17.9": {
@@ -893,7 +893,7 @@
    "python": "3.11.18"
   },
   "0.18.7": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.18.8": {
@@ -949,7 +949,7 @@
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.13": {
@@ -965,11 +965,11 @@
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.19": {
@@ -1009,7 +1009,7 @@
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.20.9": {
@@ -1025,7 +1025,7 @@
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.15": {
@@ -1033,7 +1033,7 @@
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.20.17": {
@@ -1057,11 +1057,11 @@
    "python": "3.11.18"
   },
   "0.20.23": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.26": {
@@ -1073,15 +1073,15 @@
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.0.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.1.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.2.1": {
@@ -1105,11 +1105,11 @@
    "python": "3.12.16"
   },
   "1.7.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.8.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.9.0": {
@@ -1157,11 +1157,11 @@
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.22.0": {
@@ -1169,7 +1169,7 @@
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.24.0": {
@@ -1181,7 +1181,7 @@
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.27.1": {
@@ -1189,7 +1189,7 @@
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.29.0": {
@@ -1309,20 +1309,20 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.28.1",
+ "example_release": "1.27.1",
  "example": [
   {
    "name": "tail after unique keep=last",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 2, 7, 9, 10]",
+   "observed": "[0, 1, 2, 8, 9]",
    "expected": "[6, 7, 8, 9, 10]"
   },
   {
    "name": "head after unique keep=last",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 5, 9]",
+   "observed": "[1, 4, 6]",
    "expected": "[0, 1, 2]"
   },
   {
@@ -1336,7 +1336,7 @@
    "name": "tail after unique keep=last, no duplicates",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 5, 6]",
+   "observed": "[3, 6, 7]",
    "expected": "[5, 6, 7]"
   },
   {

@@ -1,0 +1,137 @@
+{
+ "first_affected": "0.12.0",
+ "last_affected": "0.15.0",
+ "first_fixed": null,
+ "oldest_measured": "0.12.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51232767901",
+ "releases": {
+  "0.10.2": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "missing",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "affected",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "affected",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.15.0",
+ "example": [
+  {
+   "name": "7/10 vs 10/10",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.8499999999999951, 1.0437094734305363]",
+   "expected": "[0.38986150248208756, 1.043709473430527]"
+  },
+  {
+   "name": "15/20 vs 20/20",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.8749999999999287, 0.9223731522107765]",
+   "expected": "[0.5284369902899365, 0.9223731522106337]"
+  },
+  {
+   "name": "10/10 vs 7/10",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.1764705882352848, 2.5650134564028817]",
+   "expected": "[0.9581210341160741, 2.565013456402882]"
+  },
+  {
+   "name": "second count one below nobs",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.42424425810565, 1.2912859152354244]",
+   "expected": "[0.4242442581050933, 1.2912859152354303]"
+  },
+  {
+   "name": "second count one below nobs, n=20",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.5517247943288232, 1.0368869539995034]",
+   "expected": "[0.5517247943250534, 1.0368869539995356]"
+  },
+  {
+   "name": "first count one below nobs",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.7744218288153688, 2.357132668021355]",
+   "expected": "[0.7744218288152531, 2.3571326680213573]"
+  }
+ ]
+}
