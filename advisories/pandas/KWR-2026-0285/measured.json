@@ -2,18 +2,18 @@
  "first_affected": "1.0.0",
  "last_affected": "1.0.5",
  "first_fixed": "1.1.0",
- "oldest_measured": "1.0.0",
+ "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
- "oldest_is_affected": true,
+ "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51238581921",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51244342986",
  "releases": {
   "0.25.2": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.8.20"
   },
   "1.0.0": {
@@ -277,14 +277,14 @@
    "expected": "True"
   },
   {
-   "name": "string, shallow is unaffected",
+   "name": "object, deep counts the strings",
    "trigger": false,
    "outcome": "right",
-   "observed": "False",
-   "expected": "False"
+   "observed": "True",
+   "expected": "True"
   },
   {
-   "name": "object, deep counts the strings",
+   "name": "object, longer strings",
    "trigger": false,
    "outcome": "right",
    "observed": "True",

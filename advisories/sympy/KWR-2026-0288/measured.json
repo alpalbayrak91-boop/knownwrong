@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51238581921",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51244342986",
  "releases": {
   "1.4": {
    "verdict": "broken",
@@ -96,25 +96,32 @@
  "example_release": "1.14.0",
  "example": [
   {
-   "name": "three symbolic direction components, parallel specialization",
+   "name": "three symbolic direction components, distinct parallel specialization",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "0.8164965809277261"
   },
   {
-   "name": "one undecided direction component, parallel specialization",
+   "name": "one undecided direction component, distinct parallel specialization",
    "trigger": true,
    "outcome": "wrong",
    "observed": "nan",
    "expected": "0.8164965809277261"
   },
   {
-   "name": "parallel specialization with a different point-to-line distance",
+   "name": "planar directions, distinct parallel specialization",
    "trigger": true,
    "outcome": "wrong",
    "observed": "nan",
    "expected": "1.224744871391589"
+  },
+  {
+   "name": "coincident parallel specialization, distance is zero",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
   },
   {
    "name": "same symbolic lines, nonparallel specialization",
