@@ -1,0 +1,13 @@
+id = "KWR-2026-0294"
+package = "sympy"
+title = "parse_expr implicit multiplication creates a second plain Symbol for a real=True local_dict Symbol"
+symbols = ["sympy.parsing.sympy_parser.parse_expr"]
+condition = "With implicit_multiplication_application in transformations, local_dict maps a name to Symbol(name, real=True), and the source puts that name directly before a parenthesised factor, as in x(1+2*x). Affected releases use a fresh assumption-free Symbol for that occurrence instead of consistently using the supplied Symbol."
+consequence = "The printed product looks normal, but substituting the supplied real symbol leaves a same-named free symbol behind instead of producing the expected number."
+workaround = "Write the multiplication explicitly, for example x*(1+2*x), when passing an assumed Symbol through local_dict."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/19501"
+fixes = ["https://github.com/sympy/sympy/pull/21586"]
+reported = 2020-06-06
+fixed = 2021-06-08

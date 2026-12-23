@@ -6,8 +6,8 @@ def cases():
         ("string, three short strings", True, {"values": ["a", "b", "c"], "dtype": "string", "deep": True}),
         ("string, longer strings", True, {"values": ["alpha", "beta", "gamma"], "dtype": "string", "deep": True}),
         ("string, with a missing value", True, {"values": ["hello", None, "world"], "dtype": "string", "deep": True}),
-        ("string, shallow is unaffected", False, {"values": ["a", "b", "c"], "dtype": "string", "deep": False}),
         ("object, deep counts the strings", False, {"values": ["a", "b", "c"], "dtype": "object", "deep": True}),
+        ("object, longer strings", False, {"values": ["alpha", "beta", "gamma"], "dtype": "object", "deep": True}),
         ("int64, deep equals shallow", False, {"values": [1, 2, 3], "dtype": "int64", "deep": True}),
     ]
 

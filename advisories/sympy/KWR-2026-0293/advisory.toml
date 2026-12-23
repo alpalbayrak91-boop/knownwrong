@@ -1,0 +1,14 @@
+id = "KWR-2026-0293"
+package = "sympy"
+title = "manual integrate of cos(x)/(4+sin(x)**2) returns atan(Abs(sin(x))/2)/2 instead of atan(sin(x)/2)/2"
+symbols = ["sympy.integrate"]
+condition = "For real x, integrate(cos(x)/(4 + sin(x)**2), x, manual=True) on affected releases returns atan(Abs(sin(x))/2)/2 instead of atan(sin(x)/2)/2. At points with sin(x) < 0 and cos(x) != 0, differentiating the returned expression gives the negative of the integrand."
+consequence = "The plausible closed form silently fails as an antiderivative on negative-sine intervals, and the sign error is easy to miss if only positive x values are checked."
+workaround = "Call integrate without manual=True, or explicitly use atan(sin(x)/2)/2 for this integrand."
+keywords = { manual = true }
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/18527"
+fixes = ["https://github.com/sympy/sympy/pull/22052"]
+reported = 2020-01-31
+fixed = 2021-11-20

@@ -1,0 +1,13 @@
+id = "KWR-2026-0292"
+package = "polars"
+title = "Polars head(n) after group_by().map_groups() returns all rows instead of n when slice_pushdown is on"
+symbols = ["polars.LazyFrame.head"]
+condition = "A LazyFrame group_by(..., maintain_order=True).map_groups(...) result is followed by head(n), where n is an integer with 0 < n below the output row count, and collect() uses the default slice_pushdown optimization."
+consequence = "The result silently contains every output row instead of the requested prefix, and the valid-looking extra rows can inflate downstream counts and aggregates."
+workaround = "On an affected release, collect the query with collect(slice_pushdown=False)."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/20002"
+fixes = ["https://github.com/pola-rs/polars/pull/20132"]
+reported = 2024-11-26
+fixed = 2024-12-03

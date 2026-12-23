@@ -7,7 +7,7 @@ consequence = "A memory audit understates a string column's footprint while retu
 workaround = "On an affected release, cast the Series to object dtype before making the deep memory measurement."
 keywords = { deep = true }
 kind = "wrong numeric value"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/33963"
 fixes = ["https://github.com/pandas-dev/pandas/pull/33985"]
 reported = 2020-05-04

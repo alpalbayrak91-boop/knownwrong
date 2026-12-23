@@ -1,0 +1,13 @@
+id = "KWR-2026-0291"
+package = "pandas"
+title = "rolling().max()/min() returns stale extremes when a custom indexer's window start bounds decrease"
+symbols = ["pandas.core.window.rolling.Rolling.max", "pandas.core.window.rolling.Rolling.min"]
+condition = "With the cython engine (the default), a custom BaseIndexer gives increasing end bounds but a row's start bound is below the largest start already seen, and that row's true max/min occurs only in the re-included slice. The variable-window queue has discarded those earlier values and does not restore them."
+consequence = "A shrinking-then-expanding window silently reports the extreme of only its most recent subset, so the stale max/min looks like an ordinary rolling result and is easy to miss."
+workaround = "On affected releases, compute each row's aggregate directly over values[start[i]:end[i]] with a Python loop."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/46726"
+fixes = ["https://github.com/pandas-dev/pandas/pull/61288"]
+reported = 2022-04-10
+fixed = 2025-04-25

@@ -1,0 +1,13 @@
+id = "KWR-2026-0289"
+package = "pandas"
+title = "DataFrame.rank() returns NaN for +inf when a float column also contains NaN"
+symbols = ["pandas.DataFrame.rank"]
+condition = "With default ascending=True and na_option='keep', a float column contains at least one +inf and at least one NaN. Affected releases return NaN for +inf instead of ranking it above all finite values."
+consequence = "The largest measurements silently acquire missing ranks and can disappear from rank-based selections, although the other ranks look plausible."
+workaround = "Rank each column separately with Series.rank() and reassemble the DataFrame."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/32593"
+fixes = ["https://github.com/CSCD01-team14/pandas/pull/3", "https://github.com/pandas-dev/pandas/pull/38681"]
+reported = 2020-03-10
+fixed = 2020-03-11

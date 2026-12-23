@@ -1,0 +1,15 @@
+id = "KWR-2026-0290"
+package = "pandas"
+title = "read_excel fills a blank first data cell in the second index column with its level name"
+symbols = ["pandas.read_excel"]
+condition = "With header=[0, 1] and index_col=[0, 1], the row below the column headers contains index names and the second index name is non-empty. The first data cell below that second index name is blank."
+consequence = "The first row's missing second-level label appears as a real category such as 'B', so grouping or joining by the index silently uses a fabricated label."
+workaround = "Read with index_col=None, forward-fill blanks only within the data rows as needed, and then set the two index columns."
+keywords = {  }
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/34673"
+fixes = ["https://github.com/pandas-dev/pandas/pull/38517"]
+reported = 2020-06-09
+fixed = 2021-01-01
+extra_packages = ["xlrd", "xlwt"]
