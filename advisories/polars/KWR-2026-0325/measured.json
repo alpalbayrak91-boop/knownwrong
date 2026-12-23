@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51314012009",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51321243540",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1149,19 +1149,19 @@
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.19.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "broken",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.22.0": {
@@ -1189,11 +1189,11 @@
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.30.0": {
@@ -1315,50 +1315,50 @@
    "name": "CSV scan, integer values",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['x', 'len', 2]",
-   "expected": "['x', 'x', 2]"
+   "observed": "['x', 'len']",
+   "expected": "['x', 'x']"
   },
   {
-   "name": "CSV scan, nulls still count as rows",
+   "name": "CSV scan, nulls in input",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['total_rows', 'len', 3]",
-   "expected": "['total_rows', 'total_rows', 3]"
+   "observed": "['total_rows', 'len']",
+   "expected": "['total_rows', 'total_rows']"
   },
   {
    "name": "CSV scan, float values",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['n', 'len', 4]",
-   "expected": "['n', 'n', 4]"
+   "observed": "['n', 'len']",
+   "expected": "['n', 'n']"
   },
   {
    "name": "Eager table, integer values",
    "trigger": false,
    "outcome": "right",
-   "observed": "['x', 'x', 2]",
-   "expected": "['x', 'x', 2]"
+   "observed": "['x', 'x']",
+   "expected": "['x', 'x']"
   },
   {
-   "name": "Eager table, nulls still count as rows",
+   "name": "Eager table, nulls in input",
    "trigger": false,
    "outcome": "right",
-   "observed": "['total_rows', 'total_rows', 3]",
-   "expected": "['total_rows', 'total_rows', 3]"
+   "observed": "['total_rows', 'total_rows']",
+   "expected": "['total_rows', 'total_rows']"
   },
   {
    "name": "Eager table, float values",
    "trigger": false,
    "outcome": "right",
-   "observed": "['n', 'n', 4]",
-   "expected": "['n', 'n', 4]"
+   "observed": "['n', 'n']",
+   "expected": "['n', 'n']"
   },
   {
-   "name": "CSV scan with the default output name",
+   "name": "CSV scan, alias is the fallback name",
    "trigger": false,
    "outcome": "right",
-   "observed": "['len', 'len', 2]",
-   "expected": "['len', 'len', 2]"
+   "observed": "['len', 'len']",
+   "expected": "['len', 'len']"
   }
  ]
 }

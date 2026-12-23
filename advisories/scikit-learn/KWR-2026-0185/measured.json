@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51314012009",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51321243540",
  "releases": {
   "0.22": {
    "verdict": "broken",
@@ -109,7 +109,7 @@
    "python": "3.12.16"
   },
   "1.4.2": {
-   "verdict": "imprecise",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.5.0": {
