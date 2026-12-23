@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51274890609",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51281471526",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -133,11 +133,11 @@
    "python": "3.8.20"
   },
   "0.13.0": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.14.0": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.14.1": {
@@ -424,46 +424,46 @@
  "example_release": "0.15.1",
  "example": [
   {
-   "name": "reversed sparse entries, 3x4 grid",
+   "name": "reversed sparse grid, 3x4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7295.0",
-   "expected": "176.0"
+   "observed": "[0.0, 12285.0, 0.0]",
+   "expected": "[15.0, 240.0, 3840.0]"
   },
   {
-   "name": "reversed sparse entries, 4x4 grid",
+   "name": "reversed sparse grid, 4x4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.0",
-   "expected": "3328.0"
+   "observed": "[0.0, 262140.0, 0.0, 0.0]",
+   "expected": "[15.0, 240.0, 3840.0, 61440.0]"
   },
   {
-   "name": "reversed sparse entries, 5x3 grid",
+   "name": "reversed sparse grid, 5x3",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "128380.0",
-   "expected": "320.0"
+   "observed": "[0.0, 0.0, 163835.0, 0.0, 0.0]",
+   "expected": "[7.0, 56.0, 448.0, 3584.0, 28672.0]"
   },
   {
-   "name": "ordered sparse entries, 3x4 grid",
+   "name": "ordered sparse grid, 3x4",
    "trigger": false,
    "outcome": "right",
-   "observed": "176.0",
-   "expected": "176.0"
+   "observed": "[15.0, 240.0, 3840.0]",
+   "expected": "[15.0, 240.0, 3840.0]"
   },
   {
-   "name": "ordered sparse entries, 4x4 grid",
+   "name": "ordered sparse grid, 4x4",
    "trigger": false,
    "outcome": "right",
-   "observed": "3328.0",
-   "expected": "3328.0"
+   "observed": "[15.0, 240.0, 3840.0, 61440.0]",
+   "expected": "[15.0, 240.0, 3840.0, 61440.0]"
   },
   {
-   "name": "dense conversion, reversed 5x3 grid",
+   "name": "dense conversion of reversed grid, 5x3",
    "trigger": false,
    "outcome": "right",
-   "observed": "320.0",
-   "expected": "320.0"
+   "observed": "[7.0, 56.0, 448.0, 3584.0, 28672.0]",
+   "expected": "[7.0, 56.0, 448.0, 3584.0, 28672.0]"
   }
  ]
 }
