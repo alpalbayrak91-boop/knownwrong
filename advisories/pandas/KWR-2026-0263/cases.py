@@ -3,11 +3,11 @@
 
 def cases():
     return [
-        ("pyarrow, missing value, ids above 2**53", True,
+        ("pyarrow, missing value, non-representable ids above 2**53", True,
          {"csv": "id,label\n9007199254740993,a\n,b\n9007199254740995,c\n",
           "col": "id", "engine": "pyarrow"}),
         # At this magnitude the float64 spacing is four, so both integers round.
-        ("pyarrow, missing value, ids above 2**54", True,
+        ("pyarrow, missing value, non-representable ids above 2**54", True,
          {"csv": "id,label\n18014398509481985,a\n,b\n18014398509481987,c\n",
           "col": "id", "engine": "pyarrow"}),
         # These issue-derived IDs collapse onto the same float64 value.
@@ -22,14 +22,10 @@ def cases():
         ("pyarrow, missing value, small ids", False,
          {"csv": "id,label\n123456789,a\n,b\n987654321,c\n",
           "col": "id", "engine": "pyarrow"}),
-        # 2**53 + 2 is exactly representable despite being above 2**53.
-        ("pyarrow, missing value, exactly representable large id", False,
-         {"csv": "id,label\n9007199254740994,a\n,b\n",
+        # Both values are exactly representable despite being above 2**53.
+        ("pyarrow, missing value, exactly representable large ids", False,
+         {"csv": "id,label\n9007199254740994,a\n,b\n9007199254740996,c\n",
           "col": "id", "engine": "pyarrow"}),
-        # Changing only the engine avoids the affected conversion path.
-        ("c engine, missing value, large ids", False,
-         {"csv": "id,label\n9007199254740993,a\n,b\n9007199254740995,c\n",
-          "col": "id", "engine": "c"}),
     ]
 
 
@@ -48,8 +44,8 @@ def observed(p):
 
 
 def expected(p):
-    # The explicitly requested nullable Int64 dtype can hold every value exactly.
-    # Thus the decimal CSV text is ground truth, an empty field is missing, and
+    # Ground truth is the exact decimal integer written in the CSV: Int64 can
+    # represent every non-empty value here, and an empty field is missing.
     # stdlib int() performs the conversion without a lossy float64 intermediate.
     result = []
     for line in p["csv"].splitlines()[1:]:

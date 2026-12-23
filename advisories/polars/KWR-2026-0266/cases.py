@@ -1,20 +1,20 @@
-"""A lazy filter is pushed past unnest when the struct and unnested field share a name."""
+"""A lazy null filter is pushed past unnest when the struct and value field share a name."""
 
 
 def cases():
     return [
-        ("name collision, integer values", True,
-         {"values": [1, 1, 2, 3], "struct": "a", "target": 1}),
-        ("name collision, repeated target", True,
-         {"values": [5, 5, 5, 7, 7], "struct": "a", "target": 7}),
-        ("name collision, string values", True,
-         {"values": ["x", "x", "y"], "struct": "a", "target": "y"}),
-        ("distinct struct name, integer values", False,
-         {"values": [1, 1, 2, 3], "struct": "stats", "target": 1}),
-        ("distinct struct name, repeated target", False,
-         {"values": [5, 5, 5, 7, 7], "struct": "stats", "target": 7}),
-        ("distinct struct name, string values", False,
-         {"values": ["x", "x", "y"], "struct": "stats", "target": "y"}),
+        ("name collision, one null", True,
+         {"values": [1, 1, None, 2, 3], "struct": "a"}),
+        ("name collision, several nulls", True,
+         {"values": [5, None, 5, 7, None, 7, None], "struct": "a"}),
+        ("name collision, strings and nulls", True,
+         {"values": ["x", None, "x", "y", None], "struct": "a"}),
+        ("distinct struct name, one null", False,
+         {"values": [1, 1, None, 2, 3], "struct": "stats"}),
+        ("distinct struct name, several nulls", False,
+         {"values": [5, None, 5, 7, None, 7, None], "struct": "stats"}),
+        ("distinct struct name, strings and nulls", False,
+         {"values": ["x", None, "x", "y", None], "struct": "stats"}),
     ]
 
 
@@ -24,18 +24,22 @@ def observed(p):
     counts = pl.col("a").value_counts()
     if p["struct"] != "a":
         counts = counts.alias(p["struct"])
+    # DataFrame(...).lazy() also works on releases whose LazyFrame constructor
+    # did not yet accept a dict. Read counts by position because older releases
+    # call the second unnested field "counts" rather than "count".
     lf = (
-        pl.LazyFrame({"a": p["values"]})
+        pl.DataFrame({"a": p["values"]})
+        .lazy()
         .select(counts)
         .unnest(p["struct"])
     )
-    out = lf.filter(pl.col("a") == p["target"]).collect()
-    return sorted(int(c) for c in out["count"].to_list())
+    out = lf.filter(pl.col("a").is_null()).collect()
+    return [int(row[1]) for row in out.rows()]
 
 
 def expected(p):
-    # value_counts() returns one row per distinct value, containing that value's
-    # multiplicity. Filtering its unnested value field to target therefore keeps
-    # exactly one row when target occurs, whose count is computed directly here.
-    n = sum(1 for value in p["values"] if value == p["target"])
+    # value_counts() emits one struct per distinct value, including the null
+    # group, containing that value and its multiplicity. After unnesting, the
+    # null test keeps exactly that group, so compute its multiplicity directly.
+    n = sum(1 for value in p["values"] if value is None)
     return [n] if n > 0 else []

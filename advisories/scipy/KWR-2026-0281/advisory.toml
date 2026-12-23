@@ -1,0 +1,13 @@
+id = "KWR-2026-0281"
+package = "scipy"
+title = "solve_continuous_are and solve_discrete_are return wrong X with e and balanced=True"
+symbols = ["scipy.linalg.solve_continuous_are", "scipy.linalg.solve_discrete_are"]
+condition = "Supplying descriptor matrix e with balanced=True is wrong when balancing gives a non-identity leading scale: the final QR combines unscaled e with the scaled deflating basis. The included 2x2 problems trigger this and return X with order-one Riccati residuals."
+consequence = "A user gets a plausible symmetric matrix but order-one equation residuals and incorrect LQR gains, with no exception to reveal the failure."
+workaround = "Pass balanced=False when e is supplied on an affected release."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/26555"
+fixes = ["https://github.com/scipy/scipy/pull/26557"]
+reported = 2026-10-29
+fixed = 2026-11-05

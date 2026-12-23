@@ -1,0 +1,13 @@
+id = "KWR-2026-0283"
+package = "sympy"
+title = "sympy.gcd returns only the content instead of a shared linear factor for large integer coefficients"
+symbols = ["sympy.gcd"]
+condition = "SymPy 1.12's heuristic integer-polynomial GCD can discard the shared nonconstant factor when coefficients are large. In particular, c*(x - 35541) and c*(x - 35541)*(2*x + 1), with c = 1, 32425, or -32425, return only abs(c) instead of abs(c)*(x - 35541)."
+consequence = "The GCD is a plausible constant such as 1 or 32425, so code checking coprimality or cancelling polynomial factors gets a silent wrong answer with no obvious sign of failure."
+workaround = "On an affected release, factor both inputs and reconstruct the GCD from their shared factors, or upgrade to a fixed release."
+kind = "wrong algebra"
+typical = "rare"
+issue = "https://github.com/sympy/sympy/issues/25723"
+fixes = ["https://github.com/sympy/sympy/pull/25725"]
+reported = 2023-09-23
+fixed = 2023-09-24

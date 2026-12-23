@@ -1,0 +1,13 @@
+id = "KWR-2026-0277"
+package = "polars"
+title = "list.eval() returns values from sliced-out elements for one-row slices in later chunks"
+symbols = ["polars.Expr.list.eval"]
+condition = "A list column is concatenated with rechunk=False so that a later chunk is a one-row slice with a nonzero offset, and list.eval() applies a non-elementwise expression such as first() or sum()."
+consequence = "Rows from the sliced chunk contain results computed from values that were sliced away, often plausibly repeating an earlier value without any error."
+workaround = "Call df.rechunk() before list.eval() so the column no longer has a later chunk retaining sliced-out values."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/25555"
+fixes = ["https://github.com/pola-rs/polars/pull/25540"]
+reported = 2025-12-01
+fixed = 2025-12-01

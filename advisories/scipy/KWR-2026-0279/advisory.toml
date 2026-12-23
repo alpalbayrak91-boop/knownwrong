@@ -1,0 +1,13 @@
+id = "KWR-2026-0279"
+package = "scipy"
+title = "scipy.signal.ss2tf truncates numerator coefficients to integers when A, B, C, D are integer arrays"
+symbols = ["scipy.signal.ss2tf"]
+condition = "A, B, C and D are all integer-typed and the floating-point characteristic-polynomial calculation puts a nonzero numerator coefficient just below its exact integer value; ss2tf allocates the numerator with an integer dtype and truncates that coefficient toward zero."
+consequence = "An analyst receives plausible-looking transfer-function coefficients with missing units, such as [0, 0, 0, 4] instead of [0, 0, 1, 5], without any warning."
+workaround = "Convert A, B, C and D to floating-point arrays before calling ss2tf, for example with np.asarray(x, dtype=float)."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/13140"
+fixes = ["https://github.com/scipy/scipy/pull/13141"]
+reported = 2020-11-25
+fixed = 2020-11-28

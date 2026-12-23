@@ -1,0 +1,14 @@
+id = "KWR-2026-0282"
+package = "statsmodels"
+title = "confint_proportions_2indep score risk-ratio interval is wrong or complex when a count equals nobs"
+symbols = ["statsmodels.stats.proportion.confint_proportions_2indep"]
+condition = "With compare='ratio', method='score' and default correction, exactly one count equals its nobs, so one group has 100% events; the closed-form Koopman/Nam cubic then produces a bogus or complex limit."
+consequence = "The interval can exclude the risk-ratio estimate or contain a complex limit, while the purely real wrong intervals still look plausible."
+workaround = "Numerically find the ratios on either side of the estimate where test_proportions_2indep(..., value=ratio, compare='ratio', method='score').pvalue equals alpha."
+keywords = { compare = "ratio", method = "score" }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/10538"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/10640"]
+reported = 2026-10-23
+fixed = 2026-11-04

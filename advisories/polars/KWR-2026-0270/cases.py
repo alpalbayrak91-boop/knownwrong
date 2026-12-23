@@ -21,7 +21,10 @@ def observed(p):
     import polars as pl
 
     df = pl.DataFrame({"x": p["x"]})
-    ctx = pl.SQLContext({"t": df.lazy()}, eager=False)
+    # Register the table through the public API that exists on every release:
+    # SQLContext() with no arguments, then register().
+    ctx = pl.SQLContext()
+    ctx.register("t", df)
     if not p.get("group_by", True):
         out = ctx.execute(
             "SELECT (" + p["expr"] + ") AS k FROM t"

@@ -1,0 +1,13 @@
+id = "KWR-2026-0280"
+package = "scipy"
+title = "scipy.signal.resample returns wrong resampled times when integer sample-time arithmetic overflows"
+symbols = ["scipy.signal.resample"]
+condition = "For integer-dtype `t`, affected releases compute `arange(num) * (t[1] - t[0]) * len(t)` in fixed-width arithmetic before dividing by `num`; overflow of any product corrupts the returned grid."
+consequence = "The data receive a nonuniform time axis that can jump far backward without an exception, silently corrupting time-based alignment while the resampled values still look plausible."
+workaround = "Omit `t` and build the grid separately as `t_new[k] = t[0] + k*N*(t[-1]-t[0])/(num*(N-1))` with float or exact arithmetic; do not pass it back as `t`."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/15153"
+fixes = ["https://github.com/scipy/scipy/pull/22814"]
+reported = 2021-12-03
+fixed = 2025-05-09

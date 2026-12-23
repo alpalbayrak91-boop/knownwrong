@@ -1,0 +1,13 @@
+id = "KWR-2026-0276"
+package = "polars"
+title = "polars.spearman_rank_corr ranks nulls instead of dropping their rows, returning the wrong correlation"
+symbols = ["polars.spearman_rank_corr"]
+condition = "A null occurs in either input column, and including its row as a ranked extreme changes the complete-case correlation. Affected releases rank the null instead of dropping every row with a null in either column."
+consequence = "A finite, plausible coefficient is returned for the wrong set of rows; for example, a complete-case correlation of -1 can silently become 0.5."
+workaround = "Drop rows where either input column is null before calling spearman_rank_corr."
+kind = "wrong statistic"
+typical = "some"
+issue = "https://github.com/pola-rs/polars/issues/4930"
+fixes = ["https://github.com/pola-rs/polars/pull/4944"]
+reported = 2022-09-22
+fixed = 2022-09-23

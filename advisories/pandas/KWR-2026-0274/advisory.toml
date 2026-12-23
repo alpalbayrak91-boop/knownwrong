@@ -1,0 +1,13 @@
+id = "KWR-2026-0274"
+package = "pandas"
+title = "Series.mean() averages concatenated object-dtype digit strings instead of their numeric values"
+symbols = ["pandas.Series.mean"]
+condition = "A non-empty Series is explicitly object dtype and every entry is a decimal-digit string. On affected releases mean() uses their concatenation as the sum, so it is wrong whenever that concatenated number divided by the count differs from the arithmetic mean."
+consequence = "The result is a plausible float, such as 6.0 instead of 1.5, with no exception, so numeric-looking text columns can silently corrupt reported averages."
+workaround = "Convert the values first, for example with ser.astype(float).mean() or ser.astype(int).mean() for integer text."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/44008"
+fixes = ["https://github.com/pandas-dev/pandas/pull/52281"]
+reported = 2021-10-13
+fixed = 2023-04-24
