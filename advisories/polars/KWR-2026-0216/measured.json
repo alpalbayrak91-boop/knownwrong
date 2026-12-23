@@ -1,12 +1,12 @@
 {
- "first_affected": "1.6.0",
- "last_affected": "1.6.0",
+ "first_affected": "0.20.16",
+ "last_affected": "0.20.16",
  "first_fixed": "1.7.1",
- "oldest_measured": "1.6.0",
+ "oldest_measured": "0.20.16",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51419695365",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51427948994",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1033,8 +1033,8 @@
    "python": "3.11"
   },
   "0.20.16": {
-   "verdict": "broken",
-   "python": "3.11"
+   "verdict": "affected",
+   "python": "3.11.18"
   },
   "0.20.17": {
    "verdict": "broken",
@@ -1101,8 +1101,8 @@
    "python": "3.12"
   },
   "1.6.0": {
-   "verdict": "affected",
-   "python": "3.12.16"
+   "verdict": "broken",
+   "python": "3.12"
   },
   "1.7.1": {
    "verdict": "fixed",
@@ -1309,7 +1309,7 @@
    "python": "3.13.18"
   }
  },
- "example_release": "1.6.0",
+ "example_release": "0.20.16",
  "example": [
   {
    "name": "first group leaks the next group's value",
@@ -1329,7 +1329,7 @@
    "name": "single group with positive offset in range",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['\\x00']",
+   "observed": "[None]",
    "expected": "['A']"
   },
   {
