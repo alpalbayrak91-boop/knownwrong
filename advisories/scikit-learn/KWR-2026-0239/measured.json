@@ -1,12 +1,12 @@
 {
  "first_affected": "0.23.0",
- "last_affected": "1.0.1",
- "first_fixed": "1.0.2",
+ "last_affected": "0.23.2",
+ "first_fixed": "0.24.0",
  "oldest_measured": "0.23.0",
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51202133165",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51208943011",
  "releases": {
   "0.22": {
    "verdict": "imprecise",
@@ -41,7 +41,7 @@
    "python": "3.9.25"
   },
   "0.24.1": {
-   "verdict": "affected",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "0.24.2": {
@@ -53,7 +53,7 @@
    "python": "3.9.25"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "fixed",
    "python": "3.9.25"
   },
   "1.0.2": {
@@ -161,7 +161,7 @@
    "python": "3.14.11"
   }
  },
- "example_release": "1.0.1",
+ "example_release": "0.23.2",
  "example": [
   {
    "name": "300 samples, single 1 at start",

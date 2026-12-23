@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51202133165",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51208943011",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1329,7 +1329,7 @@
    "name": "three distinct values, tail(4)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[9], [9], [8]]",
+   "observed": "[[9], [9], [7]]",
    "expected": "[[7, 8, 9], [7, 8, 9], [7, 8, 9]]"
   },
   {
