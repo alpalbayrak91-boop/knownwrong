@@ -1,0 +1,13 @@
+id = "KWR-2026-0271"
+package = "polars"
+title = "polars in-memory rolling() returns wrong counts when offset merely matches period's duration estimate"
+symbols = ["polars.LazyFrame.rolling"]
+condition = "On the in-memory engine, an explicit offset has the same estimated duration as period but is not its structural negation: offset='-1mo' with period='28d', or offset='-1d' with period='24h' across a DST change. The shortcut wrongly uses t as the window's right edge."
+consequence = "Counts silently include rows outside the documented window or omit rows inside it: month windows over-count, while the DST window under-counts; streaming returns the correct counts."
+workaround = "Collect the rolling aggregation with engine='streaming', which computes the calendar window bounds instead of taking the erroneous shortcut."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/29199"
+fixes = ["https://github.com/pola-rs/polars/pull/30060"]
+reported = 2026-09-07
+fixed = 2026-10-20

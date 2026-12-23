@@ -23,7 +23,9 @@ def cases():
 def observed(p):
     import pandas as pd
 
-    dti = pd.date_range("2016-01-01", periods=1, unit=p["unit"])
+    # Build the index with the requested resolution without relying on the
+    # `unit=` keyword of date_range, which older releases do not accept.
+    dti = pd.DatetimeIndex(["2016-01-01"]).as_unit(p["unit"])
     offset = getattr(pd.offsets, p["offset"])(
         offset=pd.Timedelta(p["ns"], unit="ns")
     )

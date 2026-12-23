@@ -1,0 +1,13 @@
+id = "KWR-2026-0269"
+package = "polars"
+title = "Grouped arg_min/arg_max return null for Binary and wrong indices for single-element String groups"
+symbols = ["polars.expr.Expr.arg_min", "polars.expr.Expr.arg_max"]
+condition = "Inside group_by().agg(), arg_min/arg_max on a Binary column returns null for every group. On a String column, arg_max for a valid one-row group returns the global row index instead of 0, and arg_min for a valid one-row group can return null when the column contains a null anywhere."
+consequence = "The aggregated index is silently null or points outside its group, so downstream positional lookups can fetch the wrong record or no record."
+workaround = "Compute the grouped indices with a numeric surrogate or manual per-group logic; a valid one-row String group always has in-group index 0."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/27171"
+fixes = ["https://github.com/pola-rs/polars/pull/27172"]
+reported = 2026-04-03
+fixed = 2026-04-07

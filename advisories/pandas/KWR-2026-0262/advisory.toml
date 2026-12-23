@@ -1,0 +1,13 @@
+id = "KWR-2026-0262"
+package = "pandas"
+title = "DataFrame.loc stores integer nanoseconds instead of timestamps with list indexers on multi-block frames"
+symbols = []
+condition = "On a multi-block DataFrame, such as a datetime64[ns] column followed by an integer column, assign a datetime Series back to the datetime column using .loc with both a list of row labels and a one-element list of column labels. The selected cells become integer nanosecond values instead of timestamps."
+consequence = "Selected rows display raw nanosecond integers while untouched rows still look like timestamps, making the silent partial corruption easy to overlook."
+workaround = "Assign with a scalar column key, as in df.loc[rows, \"a\"] = values, instead of the one-element column list [\"a\"]."
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/49159"
+fixes = ["https://github.com/pandas-dev/pandas/pull/49161"]
+reported = 2022-10-17
+fixed = 2022-10-19

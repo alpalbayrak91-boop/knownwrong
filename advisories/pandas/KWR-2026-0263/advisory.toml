@@ -1,0 +1,15 @@
+id = "KWR-2026-0263"
+package = "pandas"
+title = "read_csv with the pyarrow engine rounds large integers despite dtype='Int64' when a field is missing"
+symbols = ["pandas.read_csv"]
+condition = "With engine='pyarrow' and dtype={'col': 'Int64'}, the column has at least one empty field and at least one signed-int64 integer not exactly representable as float64, such as 2**53 + 1. Affected releases materialize the values through float64 before applying the nullable integer dtype, silently rounding them."
+consequence = "Large IDs can be altered or collapsed onto one value even though an exact integer dtype was requested, so filters and joins silently select the wrong rows."
+workaround = "Use engine='c' or engine='python' with the same nullable Int64 dtype, or read the column as str and convert it without going through float64."
+keywords = { engine = "pyarrow" }
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/52505"
+fixes = ["https://github.com/pandas-dev/pandas/pull/54679"]
+reported = 2023-04-07
+fixed = 2023-08-24
+extra_packages = ["pyarrow"]

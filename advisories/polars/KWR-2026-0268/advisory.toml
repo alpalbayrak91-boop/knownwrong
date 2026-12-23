@@ -1,0 +1,13 @@
+id = "KWR-2026-0268"
+package = "polars"
+title = "join_asof with by= returns a right row from a null group when no valid match exists"
+symbols = ["polars.DataFrame.join_asof"]
+condition = "In a one-left-row nearest or backward join_asof with by=, when the right frame has a row with a null by value and no right row has both the left row's by value and a non-null on key, the join can return a right row whose by value is null instead of null."
+consequence = "A joined column holds a value from a row with no group while row count and schema look normal, so a missing match passes for a real one."
+workaround = "Drop right rows that have a null by value or a null on key before calling join_asof, e.g. right = right.filter(pl.col(\"group\").is_not_null() & pl.col(\"key\").is_not_null())."
+kind = "wrong join or match"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/27165"
+fixes = ["https://github.com/pola-rs/polars/pull/27215", "https://github.com/pola-rs/polars/pull/27275"]
+reported = 2026-04-02
+fixed = 2026-04-08

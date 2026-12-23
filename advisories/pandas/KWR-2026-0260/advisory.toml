@@ -1,0 +1,13 @@
+id = "KWR-2026-0260"
+package = "pandas"
+title = "DataFrame.compare returns NaN for the NumPy-dtype side when the matching column is a nullable extension dtype"
+symbols = ["pandas.DataFrame.compare"]
+condition = "With keep_equal=False (the default), the same column has a NumPy dtype in one frame and a nullable extension dtype in the other, and at least one compared row differs. The NumPy-dtype frame's differing entries come back as NaN; the extension-dtype side is correct."
+consequence = "A reviewer sees only the extension-dtype side of each mismatch and can mistake the missing NumPy-dtype values for absent data, while the row and column labels still look normal."
+workaround = "Cast the nullable extension column to the NumPy dtype before calling compare so both frames use NumPy dtypes for that column."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/44014"
+fixes = ["https://github.com/pandas-dev/pandas/pull/47994"]
+reported = 2021-10-13
+fixed = 2022-08-08

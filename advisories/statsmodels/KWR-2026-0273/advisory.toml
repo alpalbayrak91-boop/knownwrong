@@ -1,0 +1,13 @@
+id = "KWR-2026-0273"
+package = "statsmodels"
+title = "lowess with it>=2 returns wrong smoothed values after the robust residual scale collapses"
+symbols = ["statsmodels.nonparametric.smoothers_lowess.lowess"]
+condition = "lowess is called with it >= 2 and an iteration before the last requested one leaves 6*median(abs(residual)) < 1e-7*mean(abs(residual)), but the old code performs another bisquare reweighting instead of stopping. On the 20-point zero/one step, the it=1 fit is exact up to rounding at 14 points, so this happens before the second robustness iteration."
+consequence = "On the step data, it=2 returns 0.2616, 0.4548, 0.5632 and 0.7097 around the jump instead of the symmetric 0.2951, 0.4498, 0.5502 and 0.7049, while still looking like a plausible smooth curve."
+workaround = "Use it=1 on the affected step data, which stops before the degenerate second reweighting."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/2108"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/11855"]
+reported = 2014-11-24
+fixed = 2026-12-13

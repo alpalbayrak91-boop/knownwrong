@@ -1,0 +1,13 @@
+id = "KWR-2026-0272"
+package = "scipy"
+title = "scipy.stats.binom.isf returns n instead of the true quantile when the upper tail is extremely small"
+symbols = ["scipy.stats.binom.isf"]
+condition = "Demonstrated for extremely small q, including (q,n,p)=(1e-20,10000,4e-5) and q<=1e-25 cases with n*p about 0.4-0.5; the true quantile is below n but affected releases return n."
+consequence = "An analyst gets an ordinary-looking integer at the maximum possible count, far above the correct small quantile, with no warning."
+workaround = "On affected releases, binary-search k for the smallest value satisfying binom.sf(k, n, p) <= q."
+kind = "wrong numeric value"
+typical = "rare"
+issue = "https://github.com/scipy/scipy/issues/22622"
+fixes = ["https://github.com/scipy/scipy/pull/25970"]
+reported = 2025-03-04
+fixed = 2026-08-25

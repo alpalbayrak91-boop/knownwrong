@@ -1,0 +1,13 @@
+id = "KWR-2026-0261"
+package = "pandas"
+title = "SparseArray comparison masks storing False values make boolean indexing return the wrong elements"
+symbols = ["pandas.arrays.SparseArray.__getitem__"]
+condition = "When `sa > other` compares two SparseArrays and the union of their stored indices contains a position whose comparison is False, the result retains that position despite having fill_value False. Using that result as `sa[mask]` then selects by stored positions rather than by the mask's logical Boolean values."
+consequence = "The comparison mask displays the correct Boolean values, but filtering with it silently returns extra elements."
+workaround = "On affected releases, filter with `sa[mask.to_dense()]` or rebuild the mask from its dense values before using it as a sparse boolean key."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/45126"
+fixes = ["https://github.com/pandas-dev/pandas/pull/69131"]
+reported = 2021-12-30
+fixed = 2026-09-20

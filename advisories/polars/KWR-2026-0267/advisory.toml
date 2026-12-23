@@ -1,0 +1,13 @@
+id = "KWR-2026-0267"
+package = "polars"
+title = "LazyFrame sort + group_by + cum_sum.sum() ignores the sort and returns the wrong total"
+symbols = ["polars.LazyFrame.sort", "polars.LazyFrame.group_by", "polars.LazyFrame.collect", "polars.cum_sum"]
+condition = "With default query optimization, a LazyFrame plan calls .sort(key) before .group_by(group).agg(pl.cum_sum(value).sum()), and sorting moves values so that the sorted-order and input-order sums of running totals differ. The optimizer incorrectly treats the cumulative sum as order-independent and evaluates it using the original row order."
+consequence = "The reported group total is a plausible-looking number computed from the original row order, so only recomputing the running totals after sorting reveals the error."
+workaround = "Use .collect(no_optimization=True), or sort and collect eagerly before calling .lazy() and grouping."
+kind = "wrong aggregate"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/22918"
+fixes = ["https://github.com/pola-rs/polars/pull/23001"]
+reported = 2025-05-23
+fixed = 2025-06-03

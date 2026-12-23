@@ -1,0 +1,13 @@
+id = "KWR-2026-0266"
+package = "polars"
+title = "LazyFrame.filter wrongly returns no rows after value_counts().unnest() when struct and field names collide"
+symbols = ["polars.LazyFrame.filter"]
+condition = "A LazyFrame uses .select(pl.col(c).value_counts()).unnest(c), so the struct column and its unnested value field are both named c, and then lazily applies .filter(pl.col(c) == k) for a value k present in the input. The optimizer pushes the filter past the unnest and compares the struct column with k."
+consequence = "An analyst sees an empty DataFrame instead of the matching value-count row, with no error to distinguish the optimizer bug from a filter that genuinely matched nothing."
+workaround = "Collect before filtering, or alias the value_counts struct to a different name before unnesting so the struct and value-field names no longer collide."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19632"
+fixes = ["https://github.com/pola-rs/polars/pull/19638"]
+reported = 2024-11-04
+fixed = 2024-11-06

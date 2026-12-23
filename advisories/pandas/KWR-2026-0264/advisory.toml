@@ -1,0 +1,13 @@
+id = "KWR-2026-0264"
+package = "pandas"
+title = "Index.is_unique returns False for a unique slice after the non-unique parent was checked"
+symbols = ["pandas.Index.is_unique"]
+condition = "After is_unique has been evaluated on a non-unique base Index, caching False, a default .copy() is taken of a slice whose remaining labels are all distinct. The sliced copy inherits the base's False flag instead of computing its own uniqueness."
+consequence = "The sliced labels are visibly distinct but is_unique reports False, silently sending validation or deduplication logic down the wrong branch."
+workaround = "Recompute from the sliced labels with len(sliced) == len(set(sliced)), or query a fresh pd.Index(sliced.tolist())."
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/57911"
+fixes = ["https://github.com/pandas-dev/pandas/pull/57958"]
+reported = 2024-03-19
+fixed = 2024-08-06
