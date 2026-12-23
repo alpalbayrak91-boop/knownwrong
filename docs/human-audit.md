@@ -22,3 +22,5 @@ described correctly, or that a careful user would call the old value wrong. That
 
 Status: this has not been done yet. If you know one of these packages well and want to review a few entries, open an
 issue.
+
+The statistical estimators, population weighting, out-of-scope Manski bounds, and small-package Clopper-Pearson intervals are pre-registered in [docs/analysis-plan.md](analysis-plan.md).
