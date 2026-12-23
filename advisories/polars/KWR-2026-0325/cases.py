@@ -1,4 +1,4 @@
-"""A file-backed CSV scan is essential: in-memory lazy tables do not trigger the bug."""
+"""File-backed CSV scans lose SQL COUNT(*) aliases; compare labels, not counts."""
 
 
 def cases():
@@ -8,17 +8,17 @@ def cases():
     return [
         ("CSV scan, integer values", True,
          {"csv": integer_csv, "alias": "x", "source": "scan"}),
-        ("CSV scan, nulls still count as rows", True,
+        ("CSV scan, nulls in input", True,
          {"csv": null_csv, "alias": "total_rows", "source": "scan"}),
         ("CSV scan, float values", True,
          {"csv": float_csv, "alias": "n", "source": "scan"}),
         ("Eager table, integer values", False,
          {"csv": integer_csv, "alias": "x", "source": "eager"}),
-        ("Eager table, nulls still count as rows", False,
+        ("Eager table, nulls in input", False,
          {"csv": null_csv, "alias": "total_rows", "source": "eager"}),
         ("Eager table, float values", False,
          {"csv": float_csv, "alias": "n", "source": "eager"}),
-        ("CSV scan with the default output name", False,
+        ("CSV scan, alias is the fallback name", False,
          {"csv": integer_csv, "alias": "len", "source": "scan"}),
     ]
 
@@ -36,17 +36,16 @@ def observed(p):
             "SELECT COUNT(*) AS " + p["alias"] + " FROM test"
         )
         promised_name = str(result.collect_schema().names()[0])
-        collected = result.collect()
-        return [
-            promised_name,
-            str(collected.columns[0]),
-            int(collected.item()),
-        ]
+        collected_name = str(result.collect().columns[0])
+        # Only labels are under test. Unrelated COUNT(*) value and shape
+        # defects in other releases must not mask this schema mismatch.
+        return [promised_name, collected_name]
 
     if p["source"] == "eager":
         return run(pl.read_csv(io.BytesIO(p["csv"].encode("utf-8"))))
 
-    # The affected path is specifically a file-backed scan_csv, not LazyFrame(...).
+    # The affected path is specifically a file-backed scan_csv, not an
+    # in-memory DataFrame or a LazyFrame constructed directly from data.
     with tempfile.TemporaryDirectory() as directory:
         path = os.path.join(directory, "data.csv")
         with open(path, "w", encoding="utf-8") as stream:
@@ -55,8 +54,7 @@ def observed(p):
 
 
 def expected(p):
-    # SQL rule: SELECT expression AS alias names the output column "alias",
-    # and COUNT(*) counts every input row, including rows containing NULL.
-    # These payloads have one header line and no embedded newlines in fields.
-    row_count = len(p["csv"].splitlines()) - 1
-    return [p["alias"], p["alias"], row_count]
+    # SQL rule: SELECT expression AS alias names the output column "alias".
+    # Both the promised schema and the collected frame must use that alias,
+    # regardless of the input values or whether the table is eager or scanned.
+    return [p["alias"], p["alias"]]
