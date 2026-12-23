@@ -1,0 +1,13 @@
+id = "KWR-2026-0322"
+package = "polars"
+title = "scan_parquet filter(col == \"\") drops empty strings after multi-page string statistics reduction"
+symbols = ["polars.scan_parquet", "polars.LazyFrame.filter"]
+condition = "With statistics-based predicate pushdown enabled, a Parquet string column has multiple data pages in one row group, empty strings occur in interior pages with non-empty pages before and after them, and the pushed predicate is col == \"\"."
+consequence = "The filter can return zero rows even though empty strings are present, making metadata pruning look like a legitimate absence of matches."
+workaround = "Pass use_statistics=False to scan_parquet, or disable predicate pushdown, so the filter is evaluated on the decoded values."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/25817"
+fixes = ["https://github.com/pola-rs/polars/pull/25886"]
+reported = 2025-12-18
+fixed = 2025-12-28

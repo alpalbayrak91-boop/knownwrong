@@ -1,0 +1,13 @@
+id = "KWR-2026-0323"
+package = "statsmodels"
+title = "Wrong TOST power for unequal group sizes: power_equivalence_poisson_2indep for nobs_ratio != 1, and..."
+symbols = ["statsmodels.stats.rates.power_equivalence_poisson_2indep", "statsmodels.stats.rates.power_equivalence_neginb_2indep"]
+condition = "The Poisson function is wrong whenever nobs_ratio != 1, for both method_var='alt' and 'score' (score also uses the wrong null variance). The negative-binomial function is wrong whenever nobs_ratio != 1 and rate1 != rate2."
+consequence = "A study can look adequately powered when it is not (0.95 reported instead of about 0.65 at nobs1=200), while equal-size, equal-rate checks give no hint of the error."
+workaround = "Recompute the normal-approximation TOST power independently. Use the per-nobs1 alternative variance numerator (1/rate1 + 1/(nobs_ratio*rate2))/exposure, adding dispersion*(1 + 1/nobs_ratio) for the negative-binomial case; divide variances by nobs1 rather than nobs2. For Poisson method_var='score', use the constrained-null numerator (margin + nobs_ratio)**2/(margin*nobs_ratio*(rate1 + nobs_ratio*rate2)*exposure) at margin=low and margin=upp."
+kind = "wrong probability"
+typical = "some"
+issue = "https://github.com/statsmodels/statsmodels/issues/10519"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/10521"]
+reported = 2026-10-20
+fixed = 2026-10-24
