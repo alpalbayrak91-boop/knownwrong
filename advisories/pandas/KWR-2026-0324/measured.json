@@ -1,0 +1,301 @@
+{
+ "first_affected": "0.25.2",
+ "last_affected": "2.1.4",
+ "first_fixed": "2.2.0",
+ "oldest_measured": "0.25.2",
+ "newest_measured": "3.1.2",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51314012009",
+ "releases": {
+  "0.25.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "0.25.3": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.0.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.0.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.0.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.0.3": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.0.4": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.0.5": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.1.0": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.1.1": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.1.2": {
+   "verdict": "affected",
+   "python": "3.8.20"
+  },
+  "1.1.3": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.1.4": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.1.5": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.2.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.2.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.2.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.2.3": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.2.4": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.2.5": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.3.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.3.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.3.2": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.3.3": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.3.4": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.3.5": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.4.0": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.4.1": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.4.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.4.3": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.4.4": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.5.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.5.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.5.2": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "1.5.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2.0.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2.0.1": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2.0.2": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2.0.3": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2.1.0": {
+   "verdict": "affected",
+   "python": "3.11.18"
+  },
+  "2.1.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "2.1.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "2.1.3": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "2.1.4": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "2.2.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "2.2.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.3.3": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.2": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.3": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.5": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.0.6": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.1.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.1.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "3.1.2": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "2.1.4",
+ "example": [
+  {
+   "name": "Friday start, right-closed across a weekend",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['2020-01-30T00:00:00', 1440], ['2020-01-31T00:00:00', 4320], ['2020-02-03T00:00:00', 240]]",
+   "expected": "[['2020-01-30T00:00:00', 1], ['2020-01-31T00:00:00', 4320], ['2020-02-03T00:00:00', 1440], ['2020-02-04T00:00:00', 239]]"
+  },
+  {
+   "name": "Thursday start, right-closed across leap-day weekend",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['2020-02-26T00:00:00', 1440], ['2020-02-27T00:00:00', 1440], ['2020-02-28T00:00:00', 3120]]",
+   "expected": "[['2020-02-26T00:00:00', 1], ['2020-02-27T00:00:00', 1440], ['2020-02-28T00:00:00', 4320], ['2020-03-02T00:00:00', 239]]"
+  },
+  {
+   "name": "Monday start, right-closed across New Year",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['2019-12-27T00:00:00', 1440], ['2019-12-30T00:00:00', 1440], ['2019-12-31T00:00:00', 1440], ['2020-01-01T00:00:00', 1440], ['2020-01-02T00:00:00', 240]]",
+   "expected": "[['2019-12-27T00:00:00', 1], ['2019-12-30T00:00:00', 1440], ['2019-12-31T00:00:00', 1440], ['2020-01-01T00:00:00', 1440], ['2020-01-02T00:00:00', 1440], ['2020-01-03T00:00:00', 239]]"
+  },
+  {
+   "name": "Same weekend data, left-closed bins",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['2020-01-31T00:00:00', 4320], ['2020-02-03T00:00:00', 1440], ['2020-02-04T00:00:00', 240]]",
+   "expected": "[['2020-01-31T00:00:00', 4320], ['2020-02-03T00:00:00', 1440], ['2020-02-04T00:00:00', 240]]"
+  },
+  {
+   "name": "Same leap-day data, left-closed bins",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['2020-02-27T00:00:00', 1440], ['2020-02-28T00:00:00', 4320], ['2020-03-02T00:00:00', 240]]",
+   "expected": "[['2020-02-27T00:00:00', 1440], ['2020-02-28T00:00:00', 4320], ['2020-03-02T00:00:00', 240]]"
+  },
+  {
+   "name": "Same New Year data, left-closed bins",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['2019-12-30T00:00:00', 1440], ['2019-12-31T00:00:00', 1440], ['2020-01-01T00:00:00', 1440], ['2020-01-02T00:00:00', 1440], ['2020-01-03T00:00:00', 240]]",
+   "expected": "[['2019-12-30T00:00:00', 1440], ['2019-12-31T00:00:00', 1440], ['2020-01-01T00:00:00', 1440], ['2020-01-02T00:00:00', 1440], ['2020-01-03T00:00:00', 240]]"
+  }
+ ]
+}
