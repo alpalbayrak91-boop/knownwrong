@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51347915593",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51419695365",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -95,42 +95,42 @@
    "name": "group 1 dummy, equation 0",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.743789718843171",
+   "observed": "3.743789718843177",
    "expected": "11.29519880693344"
   },
   {
    "name": "group 2 dummy, equation 0",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7.562872244642438",
+   "observed": "7.562872244642397",
    "expected": "3.4309972986399755"
   },
   {
    "name": "intercept, equation 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "16.092652810834913",
+   "observed": "16.092652810834498",
    "expected": "6.406040185576018"
   },
   {
    "name": "near miss: coefficient 0 has the same C/F position",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.4187595681740794",
+   "observed": "1.4187595681740333",
    "expected": "1.4187595681740293"
   },
   {
    "name": "near miss: two outcomes make C/F orders identical",
    "trigger": false,
    "outcome": "right",
-   "observed": "3.4309972986399693",
+   "observed": "3.430997298639967",
    "expected": "3.4309972986399755"
   },
   {
    "name": "near miss: one explanatory column makes C/F orders identical",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.9933020368544643",
+   "observed": "1.993302036854465",
    "expected": "1.993302036854541"
   }
  ]

@@ -1,0 +1,247 @@
+{
+ "first_affected": "1.7.0",
+ "last_affected": "1.7.3",
+ "first_fixed": "1.8.0",
+ "oldest_measured": "1.3.2",
+ "newest_measured": "1.18.1",
+ "oldest_is_affected": false,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51419695365",
+ "releases": {
+  "1.3.2": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.3.3": {
+   "verdict": "fixed",
+   "python": "3.8.20"
+  },
+  "1.4.0": {
+   "verdict": "imprecise",
+   "python": "3.8.20"
+  },
+  "1.4.1": {
+   "verdict": "imprecise",
+   "python": "3.8.20"
+  },
+  "1.5.0": {
+   "verdict": "imprecise",
+   "python": "3.8.20"
+  },
+  "1.5.1": {
+   "verdict": "imprecise",
+   "python": "3.8.20"
+  },
+  "1.5.2": {
+   "verdict": "imprecise",
+   "python": "3.8.20"
+  },
+  "1.5.3": {
+   "verdict": "imprecise",
+   "python": "3.8.20"
+  },
+  "1.5.4": {
+   "verdict": "imprecise",
+   "python": "3.9.25"
+  },
+  "1.6.0": {
+   "verdict": "imprecise",
+   "python": "3.9.25"
+  },
+  "1.6.1": {
+   "verdict": "imprecise",
+   "python": "3.9.25"
+  },
+  "1.6.2": {
+   "verdict": "imprecise",
+   "python": "3.9.25"
+  },
+  "1.6.3": {
+   "verdict": "imprecise",
+   "python": "3.9.25"
+  },
+  "1.7.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "1.7.2": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.7.3": {
+   "verdict": "affected",
+   "python": "3.10.22"
+  },
+  "1.8.0": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.8.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.9.0": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.9.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "1.9.2": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.9.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.10.0": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.10.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.11.1": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "1.11.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.11.3": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.11.4": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.12.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.13.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.15.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.16.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.16.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.16.2": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.16.3": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.17.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.17.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.18.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "1.18.1": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "1.7.3",
+ "example": [
+  {
+   "name": "variance for two different intervals",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-0.18911236601567283, -0.18911236601567283]",
+   "expected": "[0.5197625392115338, 0.29112509477279314]",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in power"
+   ]
+  },
+  {
+   "name": "variance for another pair of intervals",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-0.2289211831892648, -0.2289211831892648]",
+   "expected": "[0.5197625392115338, 0.25131627759920105]",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in power"
+   ]
+  },
+  {
+   "name": "variance for two wide intervals",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.7470782282124646, 0.7470782282124646]",
+   "expected": "[0.9733369246625415, 0.7737413035499232]"
+  },
+  {
+   "name": "entirely scalar arguments",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.29112509477279314",
+   "expected": "0.29112509477279314"
+  },
+  {
+   "name": "one-element array bounds",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.5197625392115339]",
+   "expected": "[0.5197625392115338]"
+  },
+  {
+   "name": "scalar bounds with vector scale",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.29112509477279314, 0.29112509477279314]",
+   "expected": "[0.29112509477279314, 0.29112509477279314]"
+  }
+ ]
+}
