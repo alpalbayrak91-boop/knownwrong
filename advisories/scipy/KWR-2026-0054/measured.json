@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51215120611",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51221077755",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -227,7 +227,7 @@
    "name": "same mixed values, but a also has complex dtype",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[(1.6-2.7755575615628914e-17j), (0.15999999999999995+0.3999999999999998j)], [(0.1599999999999999-0.3999999999999999j), (2.4000000000000004+1.734723475976807e-17j)]]",
+   "observed": "[[(1.5999999999999999-3.54953536322453e-17j), (0.1599999999999999+0.4000000000000002j)], [(0.15999999999999986-0.4000000000000004j), (2.4000000000000004+6.746093859348194e-17j)]]",
    "expected": "[[(1.6+0j), (0.16+0.4j)], [(0.16000000000000003-0.4j), (2.4+0j)]]"
   },
   {

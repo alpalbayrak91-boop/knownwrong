@@ -1,12 +1,12 @@
 {
  "first_affected": "1.14.0",
- "last_affected": "1.35.2",
- "first_fixed": "1.36.1",
+ "last_affected": "1.36.1",
+ "first_fixed": "1.37.0",
  "oldest_measured": "0.14.17",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51215120611",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51221077755",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1165,11 +1165,11 @@
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.24.0": {
@@ -1185,7 +1185,7 @@
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.28.1": {
@@ -1197,7 +1197,7 @@
    "python": "3.12.16"
   },
   "1.30.0": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.31.0": {
@@ -1209,7 +1209,7 @@
    "python": "3.12.16"
   },
   "1.32.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.32.3": {
@@ -1217,7 +1217,7 @@
    "python": "3.12.16"
   },
   "1.33.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.33.1": {
@@ -1237,7 +1237,7 @@
    "python": "3.12.16"
   },
   "1.36.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.37.0": {
