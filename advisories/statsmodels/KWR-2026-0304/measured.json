@@ -1,0 +1,137 @@
+{
+ "first_affected": "0.13.0",
+ "last_affected": "0.13.0",
+ "first_fixed": "0.13.1",
+ "oldest_measured": "0.13.0",
+ "newest_measured": "0.15.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51249994780",
+ "releases": {
+  "0.10.2": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.11.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.11.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.12.0": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.12.1": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "0.12.2": {
+   "verdict": "broken",
+   "python": "3.9.25"
+  },
+  "0.13.0": {
+   "verdict": "affected",
+   "python": "3.9.25"
+  },
+  "0.13.1": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "0.13.2": {
+   "verdict": "fixed",
+   "python": "3.10.22"
+  },
+  "0.13.3": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.13.4": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.13.5": {
+   "verdict": "fixed",
+   "python": "3.11.18"
+  },
+  "0.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "0.14.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.4": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "0.14.5": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.14.6": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  },
+  "0.15.0": {
+   "verdict": "fixed",
+   "python": "3.14.11"
+  }
+ },
+ "example_release": "0.13.0",
+ "example": [
+  {
+   "name": "plain list, five-point line",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "70.00018990044298",
+   "expected": "60.0"
+  },
+  {
+   "name": "plain list, four-point line",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "11.000011938179439",
+   "expected": "9.0"
+  },
+  {
+   "name": "plain list, six-point line",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "38.00009240691334",
+   "expected": "33.0"
+  },
+  {
+   "name": "DatetimeIndex, five-point line",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "60.000095009593736",
+   "expected": "60.0"
+  },
+  {
+   "name": "DatetimeIndex, four-point line",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "9.000005972479835",
+   "expected": "9.0"
+  },
+  {
+   "name": "DatetimeIndex, six-point line",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "33.00004764327915",
+   "expected": "33.0"
+  }
+ ]
+}
