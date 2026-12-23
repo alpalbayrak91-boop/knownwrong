@@ -21,5 +21,5 @@ What they found, and what we make of it:
   corrected yet.
 * Audit b found a fault in our measuring code: all evidence for one package ran in a single process, and packages keep
   global state, so entries changed each other's verdict. With one process per entry, 439 of 27,040 verdicts came out
-  differently, in 26 of 324 entries, and the affected range of 13 entries changed. All entries were measured again on
+  differently, in 26 of the 320 entries measured both times, and the affected range of 13 entries changed. All entries were measured again on
   23 December 2026. To list the changes: `python tools/compare_measurements.py 6263ed1b 0142eb91`.
