@@ -31,8 +31,11 @@ def cases():
 def observed(p):
     import polars as pl
 
-    lf = pl.LazyFrame({"a": p["keys"]}).unique(maintain_order=True)
-    lf = lf.with_columns(pl.lit(pl.Series(p["values"])).alias("v"))
+    # DataFrame.lazy() and the named Series constructor work on both the
+    # earliest releases and releases with the public LazyFrame constructor.
+    lf = pl.DataFrame({"a": p["keys"]}).lazy().unique(maintain_order=True)
+    values = pl.Series("v", p["values"])
+    lf = lf.with_columns(pl.lit(values).alias("v"))
 
     if p["mode"] == "materialized":
         # The eager unique cannot be optimized together with the projection.

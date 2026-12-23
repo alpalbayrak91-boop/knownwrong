@@ -1,0 +1,12 @@
+id = "KWR-2026-0306"
+package = "pandas"
+title = "DataFrame.loc assignment mixing new and repeated column labels corrupts other columns"
+symbols = []
+condition = "Assign a DataFrame with df.loc[row_key, col_key] = value where col_key adds a nonexistent label and repeats an existing one so expansion inserts the duplicate between original columns, e.g. ['B', 'E', 'B'] with columns ['D', 'B', 'C', 'A']."
+consequence = "The assignment raises nothing, but unrelated columns can be overwritten with empty bytes objects and unselected rows in the repeated column can be altered, noticed only on later inspection."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/58317"
+fixes = ["https://github.com/pandas-dev/pandas/pull/65208"]
+reported = 2024-04-18
+fixed = 2026-04-14

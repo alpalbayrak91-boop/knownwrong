@@ -1,0 +1,13 @@
+id = "KWR-2026-0308"
+package = "scikit-learn"
+title = "LassoLarsIC criterion_ uses var(y) instead of residual variance, giving wrong AIC/BIC values"
+symbols = []
+condition = "With a full-rank design and n > p + fit_intercept, the old code is wrong whenever the residual variance of the scored model (e.g. RSS_full/(n - p - fit_intercept)) differs from np.var(y): it uses np.var(y) as the noise variance in every AIC/BIC criterion."
+consequence = "The public criterion_ curve and its contrasts are mis-scaled, so alpha_ can minimize the wrong criterion while the fit and coefficient path look normal."
+workaround = "Recompute the criteria from coef_path_ using the unbiased full-OLS residual variance and choose the minimizing alpha manually, or upgrade to a release that exposes noise_variance and uses the corrected criterion."
+kind = "wrong statistic"
+typical = "most"
+issue = "https://github.com/scikit-learn/scikit-learn/issues/14566"
+fixes = ["https://github.com/scikit-learn/scikit-learn/pull/21481"]
+reported = 2019-08-05
+fixed = 2021-11-23

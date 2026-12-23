@@ -19,7 +19,7 @@ def cases():
             "same ordering without tiny magnitudes",
             False,
             {
-                "dtype": "Float64",
+                "dtype": "float64",
                 "values": [5.4954145e57, -9.791984e7, 937.15776, None, 1.8790257],
             },
         ),
@@ -27,7 +27,7 @@ def cases():
             "tiny values that really are tied",
             False,
             {
-                "dtype": "Float64",
+                "dtype": "float64",
                 "values": [5.4954145e29, 1.8790257e-28, None, 1.8790257e-28, 1.8790257e-28],
             },
         ),

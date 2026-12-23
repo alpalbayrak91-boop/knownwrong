@@ -1,0 +1,13 @@
+id = "KWR-2026-0307"
+package = "polars"
+title = "Stale sorted flags after tz-aware dt.date()/dt.truncate() make min() and sort() return wrong results"
+symbols = ["polars.Series.sort", "polars.Series.min"]
+condition = "On a sorted timezone-aware Datetime series, cross a backward offset change that makes the conversion non-monotonic: `dt.date()` when the local date regresses (Casey at 2010-03-04 15:00 UTC), or `dt.truncate('1h')` when truncated UTC instants regress (Magadan at 2014-10-25 14:00 UTC). The output incorrectly retains SORTED_ASC."
+consequence = "`sort()` silently leaves the values unsorted, and the Casey `min()` returns 2010-03-05 instead of 2010-03-04, with no warning."
+workaround = "On an affected release, use Python min()/sorted() on out.cast(pl.Int64).to_list() rather than the flag-dependent Series methods, or upgrade."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/28560"
+fixes = ["https://github.com/pola-rs/polars/pull/30058"]
+reported = 2026-07-28
+fixed = 2026-10-19

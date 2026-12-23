@@ -1,0 +1,14 @@
+id = "KWR-2026-0309"
+package = "statsmodels"
+title = "coint_johansen returns wrong eigenvalues and trace statistics for k_ar_diff=0"
+symbols = ["statsmodels.tsa.vector_ar.vecm.coint_johansen", "statsmodels.tsa.vector_ar.vecm.select_coint_rank"]
+condition = "With k_ar_diff=0, for any det_order, the levels regressor is y_t instead of lagged y_{t-1}; k_ar_diff>=1 is unaffected."
+consequence = "An analyst sees plausible but incorrect eigenvalues, trace and max-eigenvalue statistics, and select_coint_rank can choose the wrong cointegration rank while critical values still look normal."
+workaround = "Use k_ar_diff>=1, or compute the Johansen residual moment matrices with y_{t-1} directly; for det_order -1 or 0 the VECM likelihood-ratio statistics give the same values (det_order=1 is not a VECM model)."
+keywords = { k_ar_diff = 0 }
+kind = "wrong statistic"
+typical = "rare"
+issue = "https://github.com/statsmodels/statsmodels/issues/7459"
+fixes = ["https://github.com/statsmodels/statsmodels/pull/10807", "https://github.com/statsmodels/statsmodels/pull/10812"]
+reported = 2021-05-21
+fixed = 2026-11-19
