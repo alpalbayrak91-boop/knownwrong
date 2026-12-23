@@ -1,0 +1,14 @@
+id = "KWR-2026-0324"
+package = "pandas"
+title = "DataFrame.resample('B', closed='right') puts samples after midnight in the wrong business-day bin"
+symbols = ["pandas.DataFrame.resample"]
+condition = "Use an intraday DatetimeIndex that starts at midnight on a business day and crosses later business-day boundaries, then call resample('B', closed='right') with default left labels. On affected releases, right bin edges are shifted one calendar day later, allowing samples after a business-day midnight to leak into the preceding bin."
+consequence = "Business-day counts and other aggregations silently include samples belonging to later bins while retaining plausible business-day labels."
+workaround = "Compute right-closed business-day grouping keys explicitly, with business-day midnight closing the previous business day's bin, and aggregate with groupby."
+keywords = { closed = "right" }
+kind = "wrong date or time"
+typical = "rare"
+issue = "https://github.com/pandas-dev/pandas/issues/55271"
+fixes = ["https://github.com/pandas-dev/pandas/pull/55283"]
+reported = 2023-09-25
+fixed = 2023-09-26

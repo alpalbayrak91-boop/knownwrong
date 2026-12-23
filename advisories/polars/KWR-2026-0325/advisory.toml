@@ -1,0 +1,13 @@
+id = "KWR-2026-0325"
+package = "polars"
+title = "SQLContext.execute drops COUNT(*) aliases when a registered scan_csv LazyFrame is collected"
+symbols = ["polars.LazyFrame.collect"]
+condition = "A file-backed scan_csv LazyFrame is registered in SQLContext and queried with SELECT COUNT(*) AS <alias>, where <alias> is not the default name len. On affected releases, collect_schema() reports <alias>, but collect() names the single output column len."
+consequence = "The count remains correct but is silently mislabeled, so value-only checks pass while downstream code accesses or exports an unexpected column name."
+workaround = "Register an eager DataFrame instead of a CSV scan, or explicitly rename the collected count column to the requested alias."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/18581"
+fixes = ["https://github.com/pola-rs/polars/pull/18532"]
+reported = 2024-09-05
+fixed = 2024-09-09
