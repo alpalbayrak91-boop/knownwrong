@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51255735182",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51261416361",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -805,23 +805,23 @@
    "python": "3.11.18"
   },
   "0.16.10": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.11": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.12": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.15": {
@@ -849,39 +849,39 @@
    "python": "3.11.18"
   },
   "0.17.10": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.17.11": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.17.12": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.17.13": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.17.14": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.17.15": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.18.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.18.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.18.3": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.11.18"
   },
   "0.18.4": {
@@ -953,159 +953,159 @@
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.3": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.4": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.17": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.18": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.19": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.21": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.22": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.23": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.26": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.30": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.0.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.1.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.2.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.3.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.4.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.6.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.7.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.8.2": {
@@ -1326,11 +1326,11 @@
    "expected": "['2010-03-04', '2010-03-04', '2010-03-05', '2010-03-05']"
   },
   {
-   "name": "Magadan hourly truncation enters repeated wall hours",
+   "name": "Casey regression with an earlier minimum still breaks sort",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1414238400000000, 1414242000000000, 1414238400000000, 1414242000000000]",
-   "expected": "[1414238400000000, 1414238400000000, 1414242000000000, 1414242000000000]"
+   "observed": "['2010-03-04', '2010-03-04', '2010-03-05', '2010-03-05', '2010-03-04']",
+   "expected": "['2010-03-04', '2010-03-04', '2010-03-04', '2010-03-05', '2010-03-05']"
   },
   {
    "name": "Casey dates before the transition remain ordered",
@@ -1340,25 +1340,18 @@
    "expected": "['2010-03-04', '2010-03-04', '2010-03-04', '2010-03-05']"
   },
   {
-   "name": "UTC dates cannot move backward",
+   "name": "UTC dates at the same instants cannot move backward",
    "trigger": false,
    "outcome": "right",
    "observed": "['2010-03-04', '2010-03-04', '2010-03-04', '2010-03-04', '2010-03-04']",
    "expected": "['2010-03-04', '2010-03-04', '2010-03-04', '2010-03-04', '2010-03-04']"
   },
   {
-   "name": "Magadan truncation before the transition is monotone",
+   "name": "Casey dates after the transition remain ordered",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1414227600000000, 1414231200000000, 1414234800000000]",
-   "expected": "[1414227600000000, 1414231200000000, 1414234800000000]"
-  },
-  {
-   "name": "Naive hourly truncation is monotone on the same fields",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[1414238400000000, 1414242000000000, 1414245600000000, 1414249200000000]",
-   "expected": "[1414238400000000, 1414242000000000, 1414245600000000, 1414249200000000]"
+   "observed": "['2010-03-04', '2010-03-04', '2010-03-05', '2010-03-05']",
+   "expected": "['2010-03-04', '2010-03-04', '2010-03-05', '2010-03-05']"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51255735182",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51261416361",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1217,7 +1217,7 @@
    "python": "3.12.16"
   },
   "1.33.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.12.16"
   },
   "1.33.1": {
@@ -1315,21 +1315,21 @@
    "name": "default trailing unique, string Series",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['A', 'B', 'C', 'D', 'E'], ['B', 'C', 'D', 'E', 'A']]",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], ['A', 'D', 'B', 'C', 'E']]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], ['A', 'B', 'C', 'D', 'E']]"
   },
   {
    "name": "default trailing unique, integer Series",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['A', 'B', 'C', 'D', 'E'], [20, 30, 40, 50, 10]]",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], [30, 10, 20, 40, 50]]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], [10, 20, 30, 40, 50]]"
   },
   {
    "name": "default trailing unique, reversed string Series",
    "trigger": true,
-   "outcome": "right",
-   "observed": "[['A', 'B', 'C', 'D', 'E'], ['E', 'D', 'C', 'B', 'A']]",
+   "outcome": "wrong",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], ['E', 'C', 'D', 'B', 'A']]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], ['E', 'D', 'C', 'B', 'A']]"
   },
   {

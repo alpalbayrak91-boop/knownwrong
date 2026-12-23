@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51255735182",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51261416361",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -95,42 +95,42 @@
    "name": "plain list, five-point line",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "70.00018990044298",
+   "observed": "70.00018989949795",
    "expected": "60.0"
   },
   {
    "name": "plain list, four-point line",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "11.000011938179439",
+   "observed": "11.000011938165478",
    "expected": "9.0"
   },
   {
    "name": "plain list, six-point line",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "38.00009240691334",
+   "observed": "38.00009254107074",
    "expected": "33.0"
   },
   {
    "name": "DatetimeIndex, five-point line",
    "trigger": false,
    "outcome": "right",
-   "observed": "60.000095009593736",
+   "observed": "60.000095009122184",
    "expected": "60.0"
   },
   {
    "name": "DatetimeIndex, four-point line",
    "trigger": false,
    "outcome": "right",
-   "observed": "9.000005972479835",
+   "observed": "9.000005972472849",
    "expected": "9.0"
   },
   {
    "name": "DatetimeIndex, six-point line",
    "trigger": false,
    "outcome": "right",
-   "observed": "33.00004764327915",
+   "observed": "33.0000477124474",
    "expected": "33.0"
   }
  ]
