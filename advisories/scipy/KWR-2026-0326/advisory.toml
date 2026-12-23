@@ -1,8 +1,8 @@
 id = "KWR-2026-0326"
 package = "scipy"
-title = "truncnorm.var returns incorrect variances for multi-element array truncation bounds"
+title = "truncnorm.var returns one wrong repeated variance for multi-element array truncation bounds"
 symbols = ["scipy.stats.truncnorm.var"]
-condition = "Pass a and b as two-element array-likes describing different truncation intervals, with scalar loc and scale; affected releases combine the intervals into one incorrect variance and repeat it. With scalar loc and scale, scalar bounds and one-element array bounds are unaffected."
+condition = "Pass a and b as two-element array-likes describing different truncation intervals, with scalar loc and scale; affected releases collapse the intervals into a single incorrect variance and repeat it. Scalar bounds and one-element array bounds are unaffected."
 consequence = "A vectorized call returns one repeated variance instead of one per interval, sometimes negative and sometimes plausible, while scalar and one-element checks look correct."
 workaround = "Loop over scalar a, b, loc, and scale values and assemble the results yourself, or upgrade to SciPy 1.8.0 or later."
 kind = "wrong statistic"
