@@ -1,0 +1,13 @@
+id = "KWR-2026-0315"
+package = "polars"
+title = "Streaming scan_csv with a row index duplicates the index and shifts CSV values into wrong columns"
+symbols = ["polars.scan_csv", "polars.LazyFrame.with_row_index", "polars.LazyFrame.collect"]
+condition = "A lazy CSV scan has a row index added with with_row_index, or requested with scan_csv's row_index_name argument, and is collected using the streaming engine with default optimizations. The streaming reader uses the output schema, including the index, as its input schema, so it emits the index twice and assigns the CSV fields to the wrong columns."
+consequence = "An analyst sees an extra index column, values under the wrong headers, and an all-null last column, but the expected row count and no error, making corrupted column-wise results easy to miss."
+workaround = "Collect without streaming (the default), or read the CSV eagerly and add the row index to the resulting DataFrame."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19172"
+fixes = ["https://github.com/pola-rs/polars/pull/19394"]
+reported = 2024-10-10
+fixed = 2024-10-23
