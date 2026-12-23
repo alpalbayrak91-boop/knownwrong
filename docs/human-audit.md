@@ -4,7 +4,7 @@ The entries are drafted by language models and checked by running them. Running 
 something other than `expected()`. It cannot show that `expected()` is the right thing to expect, that the condition is
 described correctly, or that a careful user would call the old value wrong. That takes a person who knows the package.
 
-1. **Draw.** `knownwrong sample 40 --seed SEED` prints an empty review sheet. The seed is announced in an issue before the
+1. **Draw.** `knownwrong sample 60 --seed SEED` prints an empty review sheet for the 60-entry main audit (smaller spot-checks, e.g. `knownwrong sample 40 --seed SEED`, use the same command). The seed is announced in an issue before the
    sample is drawn, and no entry is swapped afterwards.
 2. **Review alone.** Every entry in the sample is read by two people who do not see each other's sheet, nor the AI
    audits in `audits/`. They get the entry page and the upstream report. `knownwrong run ID` runs the evidence.
