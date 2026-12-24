@@ -1,43 +1,43 @@
 {
- "first_affected": "1.1.0",
+ "first_affected": "0.25.2",
  "last_affected": "1.1.0",
  "first_fixed": "1.1.1",
  "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.0": {
@@ -89,11 +89,11 @@
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "1.3.2": {
@@ -256,53 +256,53 @@
  "example_release": "1.1.0",
  "example": [
   {
-   "name": "concat 3+2 cols, shift 2",
+   "name": "mixed int64/float64, shift(1, axis=1)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[None, None, 1, None, None], [None, None, 4, None, None]]",
-   "expected": "[[None, None, 1, 2, 3], [None, None, 4, 5, 6]]"
+   "observed": "[[None, None, 1.0], [None, None, 2.0]]",
+   "expected": "[[None, 1.0, 3.0], [None, 2.0, 4.0]]"
   },
   {
-   "name": "concat 2+2 cols, shift 1",
+   "name": "mixed int64/float64, shift(-1, axis='columns')",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[None, 1, None, 5], [None, 3, None, 7]]",
-   "expected": "[[None, 1, 2, 5], [None, 3, 4, 7]]"
+   "observed": "[[5.0, None, None], [6.0, None, None]]",
+   "expected": "[[3.0, 5.0, None], [4.0, 6.0, None]]"
   },
   {
-   "name": "concat 2+3 cols, shift -1",
+   "name": "same int64 unconsolidated via concat, shift(1, axis=1)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[2, None, 6, 7, None], [4, None, 9, 10, None]]",
-   "expected": "[[2, 5, 6, 7, None], [4, 8, 9, 10, None]]"
+   "observed": "[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]",
+   "expected": "[[0.0, 1.0, 3.0], [0.0, 2.0, 4.0]]"
   },
   {
-   "name": "single block, shift 2",
+   "name": "homogeneous consolidated int64, shift(1, axis=1)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[None, None, 1, 2, 3], [None, None, 6, 7, 8]]",
-   "expected": "[[None, None, 1, 2, 3], [None, None, 6, 7, 8]]"
+   "observed": "[[None, 1.0, 3.0], [None, 2.0, 4.0]]",
+   "expected": "[[None, 1.0, 3.0], [None, 2.0, 4.0]]"
   },
   {
-   "name": "concat 3+2 cols, shift 0",
+   "name": "mixed dtypes, shift(0, axis=1)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 2, 3, 7, 8], [4, 5, 6, 9, 10]]",
-   "expected": "[[1, 2, 3, 7, 8], [4, 5, 6, 9, 10]]"
+   "observed": "[[1.0, 3.0, 5.0], [2.0, 4.0, 6.0]]",
+   "expected": "[[1.0, 3.0, 5.0], [2.0, 4.0, 6.0]]"
   },
   {
-   "name": "concat 2+2 cols, shift 1 along axis 0",
+   "name": "mixed dtypes, shift(1, axis=0)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[None, None, None, None], [1, 2, 5, 6]]",
-   "expected": "[[None, None, None, None], [1, 2, 5, 6]]"
+   "observed": "[[None, None, None], [1.0, 3.0, 5.0]]",
+   "expected": "[[None, None, None], [1.0, 3.0, 5.0]]"
   },
   {
-   "name": "concat 2+2 cols, shift 4 (whole frame)",
+   "name": "mixed dtypes, abs(periods) >= ncols",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[None, None, None, None], [None, None, None, None]]",
-   "expected": "[[None, None, None, None], [None, None, None, None]]"
+   "observed": "[[None, None], [None, None]]",
+   "expected": "[[None, None], [None, None]]"
   }
  ]
 }

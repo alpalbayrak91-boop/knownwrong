@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,42 +256,42 @@
  "example_release": "1.1.1",
  "example": [
   {
-   "name": "separate object blocks, cached column, then mask",
+   "name": "object split blocks, cached column, mask, .at",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'a'",
    "expected": "'A'"
   },
   {
-   "name": "same trigger with different values",
+   "name": "int64 split blocks, cached column, take, .at",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'x'",
-   "expected": "'B'"
+   "observed": "1.0",
+   "expected": "99.0"
   },
   {
-   "name": "same trigger with two selected rows",
+   "name": "float64 split blocks, cached column, iloc list, .at",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'a'",
-   "expected": "'A'"
+   "observed": "1.5",
+   "expected": "9.5"
   },
   {
-   "name": "no take when the mask selection is omitted",
+   "name": "different dtypes cannot consolidate together",
    "trigger": false,
    "outcome": "right",
    "observed": "'A'",
    "expected": "'A'"
   },
   {
-   "name": "no stale target-column cache",
+   "name": "no take-based selection before .at",
    "trigger": false,
    "outcome": "right",
-   "observed": "'A'",
-   "expected": "'A'"
+   "observed": "99.0",
+   "expected": "99.0"
   },
   {
-   "name": "ordinary consolidated frame",
+   "name": "assigning with .loc instead of .at",
    "trigger": false,
    "outcome": "right",
    "observed": "'A'",

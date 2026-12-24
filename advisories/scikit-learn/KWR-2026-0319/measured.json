@@ -1,12 +1,12 @@
 {
  "first_affected": "0.22",
- "last_affected": "1.1.1",
- "first_fixed": "1.1.2",
+ "last_affected": "1.10.0",
+ "first_fixed": null,
  "oldest_measured": "0.22",
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -133,73 +133,80 @@
    "python": "3.13.18"
   },
   "1.7.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.7.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.7.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.8.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.9.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.9.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.10.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   }
  },
  "example_release": "1.1.1",
  "example": [
   {
-   "name": "ElasticNet pure L1, unequal coefficients",
+   "name": "ElasticNet l1_ratio=1.0, fit threshold_",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.3333333333333335",
+   "observed": "3.6666666666666665",
    "expected": "1e-05"
   },
   {
-   "name": "ElasticNet pure L1, another coefficient scale",
+   "name": "MultiTaskElasticNet l1_ratio=1 (int), prefit=True, get_support",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.0",
-   "expected": "1e-05"
+   "observed": "[True, False, False]",
+   "expected": "[True, True, False]"
   },
   {
-   "name": "ElasticNet pure L1, one large coefficient",
+   "name": "ElasticNetCV l1_ratio=0.99999 (within np.isclose), fit_transform",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "5.666666666666667",
-   "expected": "1e-05"
+   "observed": "1",
+   "expected": "2"
   },
   {
-   "name": "ElasticNet mixed L1/L2 keeps the mean default",
+   "name": "ElasticNet l1_ratio=0.9999 (outside np.isclose) keeps mean",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.7333333333333334",
-   "expected": "1.7333333333333334"
+   "observed": "3.6657669365856904",
+   "expected": "3.6657669365856904"
   },
   {
-   "name": "LinearRegression default is mean importance",
+   "name": "ElasticNetCV mixed L1/L2 keeps mean",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "2.8666666666666667",
+   "expected": "2.8666666666666667"
+  },
+  {
+   "name": "LinearRegression default is mean",
    "trigger": false,
    "outcome": "right",
    "observed": "5.999999999999999",
    "expected": "6.0"
   },
   {
-   "name": "ElasticNet explicit numeric threshold is respected",
+   "name": "ElasticNet explicit threshold=0.25",
    "trigger": false,
    "outcome": "right",
    "observed": "0.25",

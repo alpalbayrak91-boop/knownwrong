@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,46 +256,46 @@
  "example_release": "1.2.5",
  "example": [
   {
-   "name": "quarterly, even vs odd slices",
+   "name": "quarterly 2Q, out-of-phase overlapping",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['2019-06-30', '2019-12-31']",
    "expected": "[]"
   },
   {
-   "name": "monthly, even vs odd slices",
+   "name": "monthly 2ME, independent out-of-phase",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['2020-03-31', '2020-05-31']",
+   "observed": "['2020-03-31', '2020-05-31', '2020-07-31']",
    "expected": "[]"
   },
   {
-   "name": "yearly, even vs odd slices",
+   "name": "business day 2B, out-of-phase with tz",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['2017-12-31', '2019-12-31']",
+   "observed": "['2020-01-03', '2020-01-07', '2020-01-09']",
    "expected": "[]"
   },
   {
-   "name": "quarterly, overlapping slices",
+   "name": "monthly 2ME, same phase",
    "trigger": false,
    "outcome": "right",
-   "observed": "['2019-03-31', '2019-06-30', '2019-09-30', '2019-12-31', '2020-03-31']",
-   "expected": "['2019-03-31', '2019-06-30', '2019-09-30', '2019-12-31', '2020-03-31']"
+   "observed": "['2020-03-31', '2020-05-31', '2020-07-31']",
+   "expected": "['2020-03-31', '2020-05-31', '2020-07-31']"
   },
   {
-   "name": "monthly, freq dropped before intersecting",
+   "name": "daily Tick 2D, out-of-phase",
    "trigger": false,
    "outcome": "right",
    "observed": "[]",
    "expected": "[]"
   },
   {
-   "name": "daily, overlapping slices",
+   "name": "monthly 2ME, disjoint spans",
    "trigger": false,
    "outcome": "right",
-   "observed": "['2020-01-02', '2020-01-03', '2020-01-04', '2020-01-05', '2020-01-06']",
-   "expected": "['2020-01-02', '2020-01-03', '2020-01-04', '2020-01-05', '2020-01-06']"
+   "observed": "[]",
+   "expected": "[]"
   }
  ]
 }

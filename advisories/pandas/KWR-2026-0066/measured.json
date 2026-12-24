@@ -6,130 +6,130 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.5.0": {
@@ -256,53 +256,67 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "constant series",
+   "name": "Series.kurt constant n=5",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "nan"
   },
   {
-   "name": "constant series, negative",
+   "name": "DataFrame.skew constant n=3",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "nan"
   },
   {
-   "name": "constant series, zeros",
+   "name": "GroupBy.skew constant n=4",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "nan"
   },
   {
-   "name": "constant series, large value",
+   "name": "Rolling.kurt constant n=5",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-3.0",
+   "expected": "nan"
+  },
+  {
+   "name": "Expanding.skew constant n=4",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "nan"
   },
   {
-   "name": "ordinary spread",
+   "name": "Series.kurt ordinary spread",
    "trigger": false,
    "outcome": "right",
    "observed": "3.1519999999999992",
-   "expected": "3.152000000000001"
+   "expected": "3.1519999999999992"
   },
   {
-   "name": "two distinct values",
+   "name": "Series.kurt constant n=3 is already NaN",
    "trigger": false,
    "outcome": "right",
-   "observed": "-3.333333333333335",
-   "expected": "-3.3333333333333335"
+   "observed": "nan",
+   "expected": "nan"
   },
   {
-   "name": "symmetric spread",
+   "name": "Series.skew constant n=2 is already NaN",
    "trigger": false,
    "outcome": "right",
-   "observed": "-0.4461629982153479",
-   "expected": "-0.44616299821534994"
+   "observed": "nan",
+   "expected": "nan"
+  },
+  {
+   "name": "Rolling.kurt non-constant spread",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "3.1519999999999984",
+   "expected": "3.1519999999999992"
   }
  ]
 }

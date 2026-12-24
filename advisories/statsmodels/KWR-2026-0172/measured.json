@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -123,14 +123,14 @@
    "name": "add, constant seasonal",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.9999320602174029, 1.9999999932060217, 1.9999999999993205]",
+   "observed": "[1.9999320602151824, 1.9999999932060215, 1.9999999999993205]",
    "expected": "[2.0, 2.0, 2.0]"
   },
   {
    "name": "add, period 2, symmetric",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2.9999227335490763, 2.999999992273355]",
+   "observed": "[2.999922733549077, 2.999999992273355]",
    "expected": "[3.0, 3.0]"
   }
  ]

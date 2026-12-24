@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -256,67 +256,53 @@
  "example_release": "1.5.3",
  "example": [
   {
-   "name": "max, seconds unit, unsorted",
+   "name": "DatetimeIndex.max, seconds, unsorted",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'1970-01-01T00:00:01'",
    "expected": "'2015-09-22T08:31:00'"
   },
   {
-   "name": "min, seconds unit, unsorted",
+   "name": "DatetimeIndex.max, seconds, sorted with NaT",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'1970-01-01T00:00:01'",
-   "expected": "'2015-09-19T09:02:00'"
+   "expected": "'2015-09-22T08:31:00'"
   },
   {
-   "name": "max, milliseconds unit, unsorted",
+   "name": "Series.min, milliseconds, sorted",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'1970-01-01T00:27:03.760000'",
-   "expected": "'2021-06-15T12:30:00'"
-  },
-  {
-   "name": "min, microseconds unit, unsorted",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "'1970-01-18T22:59:42.180000'",
+   "observed": "'1970-01-01T00:25:51.582000'",
    "expected": "'2019-03-03T03:03:00'"
   },
   {
-   "name": "max, nanoseconds unit is unaffected",
+   "name": "Series.median, microseconds, unsorted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'1970-01-19T06:17:16.800000'",
+   "expected": "'2020-01-01T00:00:00'"
+  },
+  {
+   "name": "DatetimeIndex.max, nanoseconds is unaffected",
    "trigger": false,
    "outcome": "right",
    "observed": "'2015-09-22T08:31:00'",
    "expected": "'2015-09-22T08:31:00'"
   },
   {
-   "name": "min, nanoseconds unit is unaffected",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'2019-03-03T03:03:00'",
-   "expected": "'2019-03-03T03:03:00'"
-  },
-  {
-   "name": "max, single element in seconds unit",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'2015-09-19T14:14:00'",
-   "expected": "'2015-09-19T14:14:00'"
-  },
-  {
-   "name": "max, seconds unit, monotonically increasing",
+   "name": "DatetimeIndex.max, seconds, monotonically increasing no NaT",
    "trigger": false,
    "outcome": "right",
    "observed": "'2015-09-22T08:31:00'",
    "expected": "'2015-09-22T08:31:00'"
   },
   {
-   "name": "min, milliseconds unit, monotonically increasing",
+   "name": "Series.max, seconds, skipna=False with NaT returns NaT",
    "trigger": false,
    "outcome": "right",
-   "observed": "'2019-03-03T03:03:00'",
-   "expected": "'2019-03-03T03:03:00'"
+   "observed": "None",
+   "expected": "None"
   }
  ]
 }

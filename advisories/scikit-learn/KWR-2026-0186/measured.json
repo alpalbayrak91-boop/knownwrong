@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -164,46 +164,46 @@
  "example_release": "1.8.0",
  "example": [
   {
-   "name": "BayesianRidge, origin versus training mean",
+   "name": "BayesianRidge 1D uncentered, symmetric offsets around mean",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "False",
-   "expected": "True"
+   "observed": "9.631785552607134",
+   "expected": "0.0"
   },
   {
-   "name": "BayesianRidge, negative test point versus training mean",
+   "name": "ARDRegression 2D uncentered, symmetric offsets around mean",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "False",
-   "expected": "True"
+   "observed": "1.4522723995226174",
+   "expected": "0.0"
   },
   {
-   "name": "ARDRegression, origin versus training mean",
+   "name": "BayesianRidge zero unweighted mean made nonzero by sample_weight",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "False",
-   "expected": "True"
+   "observed": "0.03456208109855652",
+   "expected": "0.0"
   },
   {
-   "name": "BayesianRidge, centered training features",
+   "name": "BayesianRidge centered training features",
    "trigger": false,
    "outcome": "right",
-   "observed": "True",
-   "expected": "True"
+   "observed": "0.0",
+   "expected": "0.0"
   },
   {
-   "name": "ARDRegression, centered training features",
+   "name": "ARDRegression centered training features",
    "trigger": false,
    "outcome": "right",
-   "observed": "True",
-   "expected": "True"
+   "observed": "0.0",
+   "expected": "0.0"
   },
   {
-   "name": "BayesianRidge, no intercept",
+   "name": "BayesianRidge uncentered training features without intercept",
    "trigger": false,
    "outcome": "right",
-   "observed": "False",
-   "expected": "False"
+   "observed": "0.0",
+   "expected": "0.0"
   }
  ]
 }

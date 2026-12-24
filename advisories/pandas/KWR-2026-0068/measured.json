@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -256,56 +256,42 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "null in dict col, null in string col",
+   "name": "value_counts, 2 cols, null in dict col",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', None, 'c2', 'd1', 1]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', None, 'c2', None, 1]]"
+   "observed": "[['a1', 'd1', 1], ['a2', 'd1', 1]]",
+   "expected": "[['a1', 'd1', 1], ['a2', None, 1]]"
   },
   {
-   "name": "null in dict col, repeated",
+   "name": "value_counts, all-null dict col",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a2', None, 'c2', 'd1', 2], ['a1', 'b1', 'c1', 'd1', 1]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', None, 'c2', None, 2]]"
+   "observed": "[]",
+   "expected": "[['a1', None, 1], ['a2', None, 1]]"
   },
   {
-   "name": "null row matches a genuine row in the other grouping columns",
+   "name": "groupby.size, 2 cols, null in ordered dict col",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a1', 'b1', 'c1', 'd1', 2]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1], ['a1', 'b1', 'c1', None, 1]]"
+   "observed": "[['a1', 'd1', 2], ['a2', 'd1', 1]]",
+   "expected": "[['a1', 'd1', 1], ['a2', None, 1], ['a1', None, 1]]"
   },
   {
-   "name": "null only in the dictionary column",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', 'b2', 'c2', 'd1', 1]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', 'b2', 'c2', None, 1]]"
-  },
-  {
-   "name": "dropna=True drops the null row",
+   "name": "value_counts, dropna=True drops null row",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['a1', 'b1', 'c1', 'd1', 1]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1]]"
+   "observed": "[['a1', 'd1', 1]]",
+   "expected": "[['a1', 'd1', 1]]"
   },
   {
-   "name": "no nulls anywhere",
+   "name": "groupby.size, no nulls in dict col",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', 'b2', 'c2', 'd2', 1]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', 'b2', 'c2', 'd2', 1]]"
+   "observed": "[['a1', 'd1', 1], ['a2', 'd2', 1]]",
+   "expected": "[['a1', 'd1', 1], ['a2', 'd2', 1]]"
   },
   {
-   "name": "null only in a string column, dict col complete",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', None, 'c2', 'd2', 1]]",
-   "expected": "[['a1', 'b1', 'c1', 'd1', 1], ['a2', None, 'c2', 'd2', 1]]"
-  },
-  {
-   "name": "dictionary column containing a null is not grouped",
+   "name": "value_counts, null dict col excluded from subset",
    "trigger": false,
    "outcome": "right",
    "observed": "[['a1', 'b1', 1], ['a2', 'b2', 1]]",

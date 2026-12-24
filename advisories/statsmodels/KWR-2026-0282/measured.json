@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -92,25 +92,39 @@
  "example_release": "0.15.0",
  "example": [
   {
-   "name": "7/10 vs 10/10",
+   "name": "7/10 vs 10/10, default",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.8499999999999951, 1.0437094734305363]",
+   "observed": "[(0.8499999999999951+3.7500131492564936e-08j), 1.0437094734305363]",
    "expected": "[0.38986150248208756, 1.043709473430527]"
   },
   {
-   "name": "15/20 vs 20/20",
+   "name": "15/20 vs 20/20, correction=False",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.8749999999999287, 0.9223731522107765]",
-   "expected": "[0.5284369902899365, 0.9223731522106337]"
+   "observed": "[0.8750000541940322, 0.9180638234052648]",
+   "expected": "[0.531299122381256, 0.9180638234053682]"
   },
   {
-   "name": "10/10 vs 7/10",
+   "name": "1/10 vs 10/10, default",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.1764705882352848, 2.5650134564028817]",
-   "expected": "[0.9581210341160741, 2.565013456402882]"
+   "observed": "[(0.5500000000000005-1.494630856155821e-08j), (0.5500000000000005+1.494630856155821e-08j)]",
+   "expected": "[0.01723669909444199, 0.41311045393116774]"
+  },
+  {
+   "name": "10/10 vs 10/10, both at nobs",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0000000570458074, 1.4043640863888427]",
+   "expected": "[0.7120660587179879, 1.4043640863888553]"
+  },
+  {
+   "name": "7/10 vs 10/10, alpha=0.10",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.8500000570117424, 0.9420749406295513]",
+   "expected": "[0.4354055463670002, 0.9420749406295896]"
   },
   {
    "name": "second count one below nobs",
@@ -123,15 +137,15 @@
    "name": "second count one below nobs, n=20",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.5517247943288232, 1.0368869539995034]",
-   "expected": "[0.5517247943250534, 1.0368869539995356]"
+   "observed": "[0.5547449162183914, 1.0323516961416883]",
+   "expected": "[0.5547449162164964, 1.0323516961417054]"
   },
   {
-   "name": "first count one below nobs",
+   "name": "both counts one below nobs",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.7744218288153688, 2.357132668021355]",
-   "expected": "[0.7744218288152531, 2.3571326680213573]"
+   "observed": "[0.638648047938321, 1.5658076513813128]",
+   "expected": "[0.6386480479373206, 1.5658076513813186]"
   }
  ]
 }

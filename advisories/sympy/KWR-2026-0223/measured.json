@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,46 +96,88 @@
  "example_release": "1.9",
  "example": [
   {
-   "name": "double root 2 over 4*a**2",
+   "name": "0 = x/2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['1']",
+   "expected": "['0']"
+  },
+  {
+   "name": "0 = (x - 1)*(x - 2)/2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['2']",
+   "expected": "['1', '2']"
+  },
+  {
+   "name": "0 = (x**2 - 4*x + 4)/(4*a**2)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['2 + sqrt(a**2 - 1)/a', '2 - sqrt(a**2 - 1)/a']",
    "expected": "['2']"
   },
   {
-   "name": "double root 2 over 2*a**2",
+   "name": "0 = 3*a*(x - 5)/4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['2 + sqrt(a**2 - 1)/a', '2 - sqrt(a**2 - 1)/a']",
-   "expected": "['2']"
+   "observed": "['8 - a']",
+   "expected": "['5']"
   },
   {
-   "name": "double root 1/2 over 4*a**2",
+   "name": "0 = (x - 3)/(2*x)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['(a + sqrt(a**2 - 1))/(2*a)', '(a - sqrt(a**2 - 1))/(2*a)']",
-   "expected": "['1/2']"
+   "observed": "['2 - sqrt(3)', 'sqrt(3) + 2']",
+   "expected": "['3']"
   },
   {
-   "name": "two distinct roots over a**2",
+   "name": "0 = log(x)/2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['E']",
+   "expected": "['1']"
+  },
+  {
+   "name": "x/2 = 0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['0']",
+   "expected": "['0']"
+  },
+  {
+   "name": "(x - 1)*(x - 2)/2 without Eq",
    "trigger": false,
    "outcome": "right",
    "observed": "['1', '2']",
    "expected": "['1', '2']"
   },
   {
-   "name": "double root over a numeric denominator",
+   "name": "[0 = (x - 3)/(2*a)], a list",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['3']",
+   "expected": "['3']"
+  },
+  {
+   "name": "0 = 2*a*(x - 5), no fraction",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['5']",
+   "expected": "['5']"
+  },
+  {
+   "name": "0 = x/2 - 3/2, a sum",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['3']",
+   "expected": "['3']"
+  },
+  {
+   "name": "1 = x/2",
    "trigger": false,
    "outcome": "right",
    "observed": "['2']",
    "expected": "['2']"
-  },
-  {
-   "name": "perfect square over a rather than a**2",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['1/3']",
-   "expected": "['1/3']"
   }
  ]
 }

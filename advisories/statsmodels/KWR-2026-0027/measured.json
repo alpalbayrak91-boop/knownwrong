@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -92,14 +92,21 @@
  "example_release": "0.15.0",
  "example": [
   {
-   "name": "equal variances, start 1.0",
+   "name": "pm, equal variances, start 1.0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "0.8999999999999999"
   },
   {
-   "name": "equal variances, start 2.0",
+   "name": "iterated (default), equal variances, start 1.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "0.8999999999999999"
+  },
+  {
+   "name": "pm, slightly above root (0.9 + 1e-4)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
@@ -113,17 +120,24 @@
    "expected": "0.10059336147170361"
   },
   {
-   "name": "equal variances, start 0.5 (below root)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.8999999999998155",
+   "name": "omitted method_re (default iterated), start 2.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
    "expected": "0.8999999999999999"
   },
   {
-   "name": "equal variances, start 0.0",
+   "name": "pm, start 0.5 (below root)",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.8999999999980677",
+   "observed": "0.8999995705032704",
+   "expected": "0.8999999999999999"
+  },
+  {
+   "name": "iterated, start 0.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.8999986099154762",
    "expected": "0.8999999999999999"
   },
   {
@@ -135,6 +149,13 @@
    "warnings": [
     "RuntimeWarning: divide by zero encountered in scalar divide"
    ]
+  },
+  {
+   "name": "dl ignores tau2_start",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.9",
+   "expected": "0.9"
   }
  ]
 }

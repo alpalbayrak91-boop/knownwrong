@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -65,27 +65,27 @@
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.3.0": {
@@ -256,21 +256,28 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "int64 vs uint64 array, distinct above 2**53",
+   "name": "Series int64 vs uint64 array, distinct above 2**53",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True]",
    "expected": "[False]"
   },
   {
-   "name": "int64 vs uint64 array, two values, one match",
+   "name": "DataFrame uint64 vs int64 array, at 2**53",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True, False]",
    "expected": "[False, False]"
   },
   {
-   "name": "int64 vs uint64 array, distinct above 2**53, second pair",
+   "name": "Index int64 vs float64 array, at 2**53",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[True]",
+   "expected": "[False]"
+  },
+  {
+   "name": "Series UInt64 vs int64 array, distinct above 2**53",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True]",
@@ -285,13 +292,6 @@
   },
   {
    "name": "int64 vs uint64 array, distinct below 2**53",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[False]",
-   "expected": "[False]"
-  },
-  {
-   "name": "UInt64 vs int64 array, distinct below 2**53",
    "trigger": false,
    "outcome": "right",
    "observed": "[False]",

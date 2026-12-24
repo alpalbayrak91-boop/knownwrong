@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -92,53 +92,102 @@
  "example_release": "0.13.5",
  "example": [
   {
-   "name": "theta=0.05",
+   "name": "tau(0.05)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.005364681814915784",
+   "observed": "0.00536468181489802",
    "expected": "0.00555541667257152"
   },
   {
-   "name": "theta=0.01",
+   "name": "tau(0.01)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-0.0036572614470440357",
    "expected": "0.0011111100000018896"
   },
   {
-   "name": "theta=0.001",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "-0.476726032350939",
-   "expected": "0.00011111111000000002"
-  },
-  {
-   "name": "theta=0.0001",
+   "name": "tau(0.0001)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-47.68370329396576",
    "expected": "1.1111111110000001e-05"
   },
   {
-   "name": "theta=0.5",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.055415346976267266",
-   "expected": "0.05541725431009595"
+   "name": "tau(-0.01) negative",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.005879481463178848",
+   "expected": "-0.0011111100000018896"
   },
   {
-   "name": "theta=1.0",
+   "name": "tau(-0.0001) negative",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-47.68372577103486",
+   "expected": "-1.1111111110000001e-05"
+  },
+  {
+   "name": "FrankCopula(theta=0.01).tau()",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.0036572614470440357",
+   "expected": "0.0011111100000018896"
+  },
+  {
+   "name": "theta_from_tau(0.0001)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.016556276777315304",
+   "expected": "0.00090000000729"
+  },
+  {
+   "name": "theta_from_tau(-0.01)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.08947105924218667",
+   "expected": "-0.0900072907673167"
+  },
+  {
+   "name": "tau(0.5)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.05541534697626993",
+   "expected": "0.05541725432492319"
+  },
+  {
+   "name": "tau(1.0)",
    "trigger": false,
    "outcome": "right",
    "observed": "0.11001805961184852",
    "expected": "0.1100185364489934"
   },
   {
-   "name": "theta=2.0",
+   "name": "tau(2.0)",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.21389445001033391",
+   "observed": "0.21389445001033436",
    "expected": "0.2138945692196177"
+  },
+  {
+   "name": "tau(-0.5)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-0.0554191616734272",
+   "expected": "-0.05541725432492319"
+  },
+  {
+   "name": "FrankCopula(theta=1.0).tau()",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.11001805961184852",
+   "expected": "0.1100185364489934"
+  },
+  {
+   "name": "theta_from_tau(0.2)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.8608851495130545",
+   "expected": "1.8608837808586323"
   }
  ]
 }

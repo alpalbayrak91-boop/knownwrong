@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,53 @@
  "example_release": "1.1.5",
  "example": [
   {
-   "name": "two rows, matching tuple is second",
+   "name": "pd.Index 2x2, == with present second tuple",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False, False]",
    "expected": "[False, True]"
   },
   {
-   "name": "two rows, matching tuple is first",
+   "name": "MultiIndex.from_tuples 2x2, != with present first tuple",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[False, False]",
-   "expected": "[True, False]"
+   "observed": "[True, True]",
+   "expected": "[False, True]"
   },
   {
-   "name": "three rows and three levels, matching tuple is last",
+   "name": "MultiIndex.from_arrays 3x3, reflected probe == idx",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False, False, False]",
    "expected": "[False, False, True]"
   },
   {
-   "name": "same MultiIndex shape, but the tuple label is absent",
+   "name": "df.set_index.index 2x2 with duplicate matching rows, !=",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[True, True]",
+   "expected": "[False, False]"
+  },
+  {
+   "name": "same 2x2 MultiIndex shape, but tuple label is absent",
    "trigger": false,
    "outcome": "right",
    "observed": "[False, False]",
    "expected": "[False, False]"
   },
   {
-   "name": "plain object Index of tuples rather than a MultiIndex",
+   "name": "plain object Index of tuples (tupleize_cols=False)",
    "trigger": false,
    "outcome": "right",
    "observed": "[False, True]",
    "expected": "[False, True]"
   },
   {
-   "name": "MultiIndex compared with a non-tuple scalar",
+   "name": "MultiIndex compared with a non-tuple string scalar",
    "trigger": false,
    "outcome": "right",
-   "observed": "[False, False]",
-   "expected": "[False, False]"
+   "observed": "[True, True]",
+   "expected": "[True, True]"
   }
  ]
 }

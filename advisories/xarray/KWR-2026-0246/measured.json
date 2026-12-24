@@ -1,12 +1,12 @@
 {
- "first_affected": "0.12.0",
+ "first_affected": "2025.1.2",
  "last_affected": "2025.1.2",
  "first_fixed": "2025.3.0",
- "oldest_measured": "0.12.0",
+ "oldest_measured": "2025.1.2",
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -117,27 +117,27 @@
    "python": "3.8.20"
   },
   "0.12.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.12.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.12.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.12.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.13.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.14.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.14.1": {
@@ -149,51 +149,51 @@
    "python": "3.8.20"
   },
   "0.15.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.16.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.16.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.16.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.17.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.18.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.18.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.18.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.19.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.20.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.20.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.20.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.21.0": {
@@ -201,139 +201,139 @@
    "python": "3.10.22"
   },
   "0.21.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2022.3.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2022.6.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2022.9.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2022.10.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2022.11.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2022.12.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "2023.1.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.2.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.3.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.4.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.4.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.4.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.5.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.6.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.7.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.8.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.9.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.10.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.10.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.11.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2023.12.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2024.1.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2024.1.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2024.2.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2024.3.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2024.5.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2024.6.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2024.7.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2024.9.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2024.10.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2024.11.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2025.1.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2025.1.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2025.1.2": {
@@ -424,46 +424,60 @@
  "example_release": "2025.1.2",
  "example": [
   {
-   "name": "ns, 1678 to 2260",
+   "name": "dt[ns]: span=106752 days (just over int64 limit)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2261-04-11T23:47:16.854775808'",
-   "expected": "'1969-01-01T00:00:00.000000000'"
+   "observed": "-103375.99",
+   "expected": "3376.0"
   },
   {
-   "name": "ns, 1700 to 2200",
+   "name": "dt[ns]: 3 skewed pts, span=120000d but small mean",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2242-04-12T11:47:16.854775808'",
-   "expected": "'1950-01-01T12:00:00.000000000'"
+   "observed": "-91167.99",
+   "expected": "-20000.0"
   },
   {
-   "name": "ns, 1680 to 2200",
+   "name": "dt[ns]: with NaT, span=120000d",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2232-04-11T23:47:16.854775808'",
-   "expected": "'1940-01-02T00:00:00.000000000'"
+   "observed": "None",
+   "expected": "0.0"
   },
   {
-   "name": "ns, 1900 to 2100 (span fits in int64)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'2000-01-01T12:00:00.000000000'",
-   "expected": "'2000-01-01T12:00:00.000000000'"
+   "name": "dt[us]: span=110000000d (~301k years)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "None",
+   "expected": "0.0"
   },
   {
-   "name": "ns, 1900 to 2000 (shorter span)",
+   "name": "dt[ns]: span=106751 days (just below int64 limit)",
    "trigger": false,
    "outcome": "right",
-   "observed": "'1950-01-01T00:00:00.000000000'",
-   "expected": "'1950-01-01T00:00:00.000000000'"
+   "observed": "3375.5",
+   "expected": "3375.5"
   },
   {
-   "name": "ns, 1950 to 2050 (short span)",
+   "name": "dt[ns]: 4 pts, each offset < limit, sum > limit",
    "trigger": false,
    "outcome": "right",
-   "observed": "'2000-01-01T12:00:00.000000000'",
-   "expected": "'2000-01-01T12:00:00.000000000'"
+   "observed": "27500.0",
+   "expected": "27500.0"
+  },
+  {
+   "name": "dt[us]: span=200000d (small in us)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
+  },
+  {
+   "name": "dt[ms]: span=200000d (small in ms)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
   }
  ]
 }

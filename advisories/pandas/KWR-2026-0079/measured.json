@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,46 @@
  "example_release": "1.0.5",
  "example": [
   {
-   "name": "mixed Timestamp and date, April",
+   "name": "with freq, Timestamp then date",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, -1]",
-   "expected": "[0, 1]"
+   "observed": "[110, -1]",
+   "expected": "[110, 111]"
   },
   {
-   "name": "mixed Timestamp and date, May",
+   "name": "without freq, datetime then date",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, -1]",
-   "expected": "[0, 1]"
+   "observed": "[55, -1]",
+   "expected": "[55, 56]"
   },
   {
-   "name": "mixed Timestamp and date, June",
+   "name": "Series.reindex, non-monotonic index, Timestamp then date",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, -1]",
-   "expected": "[0, 1]"
+   "observed": "[56, None]",
+   "expected": "[56, 57]"
+  },
+  {
+   "name": "date before Timestamp is unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[55, 56]",
+   "expected": "[55, 56]"
   },
   {
    "name": "only date objects",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 1]",
-   "expected": "[0, 1]"
+   "observed": "[110, 111]",
+   "expected": "[110, 111]"
   },
   {
    "name": "only Timestamp objects",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 1]",
-   "expected": "[0, 1]"
-  },
-  {
-   "name": "only builtin datetime objects",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[0, 1]",
-   "expected": "[0, 1]"
+   "observed": "[56, 57]",
+   "expected": "[56, 57]"
   }
  ]
 }

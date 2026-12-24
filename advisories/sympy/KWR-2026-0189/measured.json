@@ -1,15 +1,15 @@
 {
- "first_affected": "1.4",
+ "first_affected": "1.5",
  "last_affected": "1.12.1",
  "first_fixed": "1.13.0",
- "oldest_measured": "1.4",
+ "oldest_measured": "1.5",
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "1.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.5": {
@@ -117,6 +117,20 @@
    "expected": "1"
   },
   {
+   "name": "exact ray with only hradius floating",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0",
+   "expected": "1"
+  },
+  {
+   "name": "different ellipse (2.0, 3.0) steep ray near vertex",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0",
+   "expected": "1"
+  },
+  {
    "name": "near miss: same exact ray, integer radii",
    "trigger": false,
    "outcome": "right",
@@ -131,7 +145,21 @@
    "expected": "1"
   },
   {
-   "name": "near miss: nearby vertical float ray",
+   "name": "near miss: vertical float ray",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1",
+   "expected": "1"
+  },
+  {
+   "name": "near miss: circular float ellipse",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1",
+   "expected": "1"
+  },
+  {
+   "name": "near miss: moderate oblique ray with float radii",
    "trigger": false,
    "outcome": "right",
    "observed": "1",

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -61,7 +61,7 @@
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.0": {
@@ -256,42 +256,49 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "tiny m2, 30 points",
+   "name": "Series.kurt tiny m2, 30 points",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "14.500000000000002"
   },
   {
-   "name": "tiny m2, 20 points",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.0",
-   "expected": "9.500000000000002"
-  },
-  {
-   "name": "tiny m2, shifted mean",
+   "name": "DataFrame.kurtosis shifted mean",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "14.500000000000002"
   },
   {
-   "name": "m2 above tolerance, 30 points",
+   "name": "Series.skew tiny m3 with m2 above 1e-14",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "2.1042001174967506"
+  },
+  {
+   "name": "DataFrame.skew Float64 tiny m3",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "2.1042001174967506"
+  },
+  {
+   "name": "Series.kurt above 1e-14 cutoff",
    "trigger": false,
    "outcome": "right",
    "observed": "14.500000000000002",
    "expected": "14.500000000000009"
   },
   {
-   "name": "m2 above tolerance, 20 points",
+   "name": "Series.skew above 1e-14 cutoff",
    "trigger": false,
    "outcome": "right",
-   "observed": "9.5",
-   "expected": "9.5"
+   "observed": "2.104200117496751",
+   "expected": "2.104200117496751"
   },
   {
-   "name": "m2 above tolerance, shifted mean",
+   "name": "Series.kurt shifted mean, normal scale",
    "trigger": false,
    "outcome": "right",
    "observed": "14.499999999999998",

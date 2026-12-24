@@ -1,12 +1,12 @@
 {
- "first_affected": "0.12.0",
+ "first_affected": "0.15.0",
  "last_affected": "0.15.0",
  "first_fixed": null,
- "oldest_measured": "0.12.0",
+ "oldest_measured": "0.15.0",
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -21,67 +21,67 @@
    "python": "3.8.20"
   },
   "0.12.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.12.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "0.12.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "0.13.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "0.13.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.13.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.13.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.13.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.13.5": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.14.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "0.14.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "0.14.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "0.14.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.13.18"
   },
   "0.14.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.13.18"
   },
   "0.14.5": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.14.11"
   },
   "0.14.6": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.14.11"
   },
   "0.15.0": {
@@ -92,53 +92,81 @@
  "example_release": "0.15.0",
  "example": [
   {
-   "name": "odds-ratio, mixed zero/nonzero batch",
+   "name": "odds-ratio, mixed zero/nonzero batch, zc=0.5",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.9314171417527468, 0.8789836794613444]",
-   "expected": "[1.9314171417527464, 1.252762968495368]"
+   "observed": "[[1.9314171417527468, 2.3147013150689046], [0.8789836794613444, 0.8741729127199847]]",
+   "expected": "[[1.9314171417527468, 2.3147013150689046], [1.252762968495368, 1.2103174603174602]]"
   },
   {
-   "name": "risk-ratio, mixed zero/nonzero batch",
+   "name": "risk-ratio, mixed zero/nonzero batch, zc=0.5",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.8895572125041817, 0.7472144018302209]",
-   "expected": "[1.8895572125041815, 1.0986122886681098]"
+   "observed": "[[1.8895572125041817, 2.2575229019541108], [0.7472144018302209, 0.6830409356725146]]",
+   "expected": "[[1.8895572125041817, 2.2575229019541108], [1.0986122886681098, 1.0222222222222221]]"
   },
   {
-   "name": "diff, mixed zero/nonzero batch",
+   "name": "diff, mixed zero/nonzero batch, zc=0.5",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.04069882866785785, 0.1111111111111111]",
-   "expected": "[0.04069882866785785, 0.13333333333333336]"
+   "observed": "[[0.04069882866785785, 0.0007295529499207811], [0.1111111111111111, 0.009700960219478739]]",
+   "expected": "[[0.04069882866785785, 0.0007295529499207811], [0.13333333333333336, 0.007703703703703704]]"
   },
   {
-   "name": "odds-ratio, correction with no zero cells",
+   "name": "arcsin, mixed zero/nonzero batch, zc=0.5",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.29168863399423933, 0.8789836794613444]",
-   "expected": "[0.3610133455373305, 1.252762968495368]"
+   "observed": "[[0.13552371420047638, 0.007047845940043677], [0.15564591169776665, 0.022222222222222223]]",
+   "expected": "[[0.13552371420047638, 0.007047845940043677], [0.2024901980977818, 0.022222222222222223]]"
   },
   {
-   "name": "odds-ratio, only the zero-cell study",
+   "name": "odds-ratio, nonzero batch, zc='tac'",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[0.28147397250222067, 0.7144785209839869], [0.6724550468811255, 0.782980405621915]]",
+   "expected": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]"
+  },
+  {
+   "name": "diff, equal arm sizes, zc=0.5 (variance shifts)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[0.10000000000000003, 0.017187499999999998]]",
+   "expected": "[[0.1, 0.01575]]"
+  },
+  {
+   "name": "odds-ratio, only the zero-cell study, zc=0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.9314171417527468]",
-   "expected": "[1.9314171417527464]"
+   "observed": "[[1.9314171417527468, 2.3147013150689046]]",
+   "expected": "[[1.9314171417527468, 2.3147013150689046]]"
   },
   {
-   "name": "diff, only the zero-cell study",
+   "name": "odds-ratio, only a==na study (b==0), zc=0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.04069882866785785]",
-   "expected": "[0.04069882866785785]"
+   "observed": "[[4.043051267834551, 2.4862155388471194]]",
+   "expected": "[[4.043051267834551, 2.4862155388471194]]"
   },
   {
-   "name": "odds-ratio, no correction and no zero cells",
+   "name": "odds-ratio, nonzero with zc=None",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.3610133455373307, 1.252762968495368]",
-   "expected": "[0.3610133455373305, 1.252762968495368]"
+   "observed": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]",
+   "expected": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]"
+  },
+  {
+   "name": "odds-ratio, nonzero with zc=0.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]",
+   "expected": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]"
+  },
+  {
+   "name": "odds-ratio, nonzero with zc='clip'",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]",
+   "expected": "[[0.3610133455373307, 0.8629776021080369], [1.252762968495368, 1.2103174603174602]]"
   }
  ]
 }

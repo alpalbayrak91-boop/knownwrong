@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,46 +196,81 @@
  "example_release": "1.16.3",
  "example": [
   {
-   "name": "trimmed, two samples",
+   "name": "levene, trimmed, two samples",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.375",
-   "expected": "0.004166184469390124"
+   "observed": "[3.375, 0.09605082033066276]",
+   "expected": "[0.004166184469390124, 0.9492469277587444]"
   },
   {
-   "name": "trimmed, three samples",
+   "name": "levene, trimmed, three samples",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.875",
-   "expected": "0.0038131553860819897"
+   "observed": "[1.875, 0.18757497724598562]",
+   "expected": "[0.00381315538608199, 0.9961946418328761]"
   },
   {
-   "name": "trimmed, outlier sample",
+   "name": "levene, trimmed, outlier sample",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "16.875",
-   "expected": "0.018535204015960857"
+   "observed": "[16.875, 0.002117584841742194]",
+   "expected": "[0.01853520401596086, 0.8932184809722069]"
   },
   {
-   "name": "mean is not trimmed",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.10711875084372043",
-   "expected": "0.10711875084372041"
+   "name": "fligner, trimmed, two samples",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[3.0761902943112918, 0.07944641808157381]",
+   "expected": "[1.6943867330403681, 0.1930237092073267]"
   },
   {
-   "name": "median is not trimmed",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.004166184469390124",
-   "expected": "0.004166184469390124"
+   "name": "fligner, trimmed, three samples",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[3.8539129401029872, 0.1455906343145049]",
+   "expected": "[1.9672114078892824, 0.37396027494087103]"
   },
   {
-   "name": "trimmed option but zero values cut",
+   "name": "levene, trimmed, default cut, 20 observations",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.1800194023081185, 0.6740292744575496]",
+   "expected": "[0.8284410378383747, 0.36846119533730526]"
+  },
+  {
+   "name": "levene, mean is not trimmed",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.10711875084372043",
-   "expected": "0.10711875084372041"
+   "observed": "[0.10711875084372043, 0.74722419628627]",
+   "expected": "[0.10711875084372043, 0.7472241962862698]"
+  },
+  {
+   "name": "levene, median is not trimmed",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.004166184469390124, 0.9492469277587445]",
+   "expected": "[0.004166184469390124, 0.9492469277587444]"
+  },
+  {
+   "name": "fligner, median is not trimmed",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1.694386733040367, 0.19302370920732287]",
+   "expected": "[1.6943867330403681, 0.1930237092073267]"
+  },
+  {
+   "name": "levene, trimmed option but zero values cut",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.10711875084372043, 0.74722419628627]",
+   "expected": "[0.10711875084372043, 0.7472241962862698]"
+  },
+  {
+   "name": "fligner, trimmed option but zero values cut",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.18286085457582632, 0.6689261080159886]",
+   "expected": "[0.18286085457582632, 0.6689261080159887]"
   }
  ]
 }

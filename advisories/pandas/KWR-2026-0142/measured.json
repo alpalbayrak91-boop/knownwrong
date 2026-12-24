@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -65,27 +65,27 @@
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.3.0": {
@@ -256,28 +256,28 @@
  "example_release": "1.4.4",
  "example": [
   {
-   "name": "single value, candidate differs in low bits",
+   "name": "Series uint64, list, differs in low bits",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True]",
    "expected": "[False]"
   },
   {
-   "name": "single value, candidate differs by 80",
+   "name": "Series UInt64, tuple, at 2**53",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True]",
    "expected": "[False]"
   },
   {
-   "name": "two values, candidate rounds onto the first",
+   "name": "DataFrame uint64, set, differs by 80",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True, False]",
    "expected": "[False, False]"
   },
   {
-   "name": "at 2**53, candidate 2**53+1 rounds onto the value",
+   "name": "Index uint64, list, differs in low bits",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True]",
@@ -291,7 +291,14 @@
    "expected": "[True]"
   },
   {
-   "name": "candidate far away",
+   "name": "uint64 ndarray avoids int64 inference",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[False]",
+   "expected": "[False]"
+  },
+  {
+   "name": "int64 Series is unaffected",
    "trigger": false,
    "outcome": "right",
    "observed": "[False]",

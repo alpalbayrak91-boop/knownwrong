@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -92,46 +92,74 @@
  "example_release": "0.13.2",
  "example": [
   {
-   "name": "std_err, four integers",
+   "name": "describe default stats, four ints",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.3227486121839514",
-   "expected": "0.6454972243679028"
+   "observed": "{'mean': 1.5, 'std_err': 0.3227486121839514, 'upper_ci': 2.1325756559408298, 'lower_ci': 0.86742434405917, 'std': 1.2909944487358056, 'median': 1.5}",
+   "expected": "{'mean': 1.5, 'std_err': 0.6454972243679028, 'upper_ci': 2.7651513118816595, 'lower_ci': 0.23484868811834025, 'std': 1.2909944487358056, 'median': 1.5}"
   },
   {
-   "name": "std_err, five values",
+   "name": "Description default stats, five floats, use_t=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.21908902300206642",
-   "expected": "0.48989794855663554"
+   "observed": "{'mean': 3.8, 'std_err': 0.21908902300206642, 'upper_ci': 4.408288645516655, 'lower_ci': 3.1917113544833446, 'std': 1.0954451150103321, 'median': 4.0}",
+   "expected": "{'mean': 3.8, 'std_err': 0.48989794855663554, 'upper_ci': 5.160174761316512, 'lower_ci': 2.439825238683488, 'std': 1.0954451150103321, 'median': 4.0}"
   },
   {
-   "name": "std_err, two values",
+   "name": "describe explicit std_err, two values",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.7071067811865476",
-   "expected": "1.0"
+   "observed": "{'std_err': 0.7071067811865476}",
+   "expected": "{'std_err': 1.0}"
+  },
+  {
+   "name": "describe explicit ci, missing values",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'upper_ci': 2.653321328180018, 'lower_ci': 1.3466786718199821}",
+   "expected": "{'upper_ci': 3.1315857340761717, 'lower_ci': 0.8684142659238283}"
+  },
+  {
+   "name": "describe dataframe with NaN, default stats",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'mean': 3.0, 'std_err': 0.6666666666666666, 'upper_ci': 4.946657053570344, 'lower_ci': 1.053342946429656, 'std': 2.0, 'median': 3.0}",
+   "expected": "{'mean': 3.0, 'std_err': 1.1547005383792517, 'upper_ci': 6.371708921694097, 'lower_ci': -0.37170892169409653, 'std': 2.0, 'median': 3.0}"
   },
   {
    "name": "std itself is unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.2909944487358056",
-   "expected": "1.2909944487358056"
+   "observed": "{'std': 1.2909944487358056}",
+   "expected": "{'std': 1.2909944487358056}"
   },
   {
-   "name": "std_err with one observation is undefined",
+   "name": "mean and median are unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "nan",
-   "expected": "nan"
+   "observed": "{'mean': 1.5, 'median': 1.5}",
+   "expected": "{'mean': 1.5, 'median': 1.5}"
+  },
+  {
+   "name": "std_err with one observation is NaN",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'std_err': nan}",
+   "expected": "{'std_err': nan}"
+  },
+  {
+   "name": "std_err with one non-missing observation is NaN",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'std_err': nan}",
+   "expected": "{'std_err': nan}"
   },
   {
    "name": "std_err of a constant sample is zero",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.0",
-   "expected": "0.0"
+   "observed": "{'std_err': 0.0, 'upper_ci': 5.0, 'lower_ci': 5.0}",
+   "expected": "{'std_err': 0.0, 'upper_ci': 5.0, 'lower_ci': 5.0}"
   }
  ]
 }

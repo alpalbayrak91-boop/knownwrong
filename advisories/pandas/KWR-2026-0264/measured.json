@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,46 +256,46 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "primed non-unique base, original example",
+   "name": "is_unique, primed non-unique int slice",
    "trigger": true,
    "outcome": "wrong",
    "observed": "False",
    "expected": "True"
   },
   {
-   "name": "primed non-unique base, longer unique tail",
+   "name": "is_monotonic_decreasing, constant slice of increasing index",
    "trigger": true,
    "outcome": "wrong",
    "observed": "False",
    "expected": "True"
   },
   {
-   "name": "primed non-unique base, slice starts at second duplicate",
+   "name": "is_unique, primed nullable Int64 slice with copy",
    "trigger": true,
    "outcome": "wrong",
    "observed": "False",
    "expected": "True"
   },
   {
-   "name": "primed non-unique base, tail still has duplicates",
+   "name": "is_unique, unprimed parent is unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "is_unique, slice still has duplicates",
    "trigger": false,
    "outcome": "right",
    "observed": "False",
    "expected": "False"
   },
   {
-   "name": "primed unique base, unique tail",
+   "name": "is_monotonic_decreasing, non-constant increasing slice",
    "trigger": false,
    "outcome": "right",
-   "observed": "True",
-   "expected": "True"
-  },
-  {
-   "name": "unprimed non-unique base, unique tail",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "True",
-   "expected": "True"
+   "observed": "False",
+   "expected": "False"
   }
  ]
 }

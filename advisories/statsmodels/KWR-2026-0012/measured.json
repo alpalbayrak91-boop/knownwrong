@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.10.2": {
    "verdict": "affected",
@@ -92,46 +92,53 @@
  "example_release": "0.11.1",
  "example": [
   {
-   "name": "exposure varies, y = exposure + 1",
+   "name": "Poisson multi-col varying exposure llnull",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-8.904012791683666",
-   "expected": "-7.262319183107874"
+   "observed": "-13.185555894040197",
+   "expected": "-11.103421406998123"
   },
   {
-   "name": "exposure varies, y = 2*exposure + 1",
+   "name": "Poisson multi-col varying offset null_deviance",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-12.139164522995511",
-   "expected": "-8.368668208695276"
+   "observed": "4.833575106592537",
+   "expected": "0.6693061325083798"
   },
   {
-   "name": "exposure varies, y = exposure/2 + 1",
+   "name": "Gamma(log) varying exposure null",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-6.911770663982839",
-   "expected": "-6.334478408269282"
+   "observed": "[6.000000000000002, 6.000000000000002, 6.000000000000002, 6.000000000000002, 6.000000000000002, 6.000000000000002]",
+   "expected": "[2.6583333333333337, 5.316666666666667, 7.975000000000001, 10.633333333333333, 3.987500000000001, 6.645833333333333]"
   },
   {
-   "name": "constant exposure",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "-8.866296876981238",
-   "expected": "-8.866296876981234"
+   "name": "Gaussian(id) varying offset null_deviance",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "28.0",
+   "expected": "29.399999999999995"
   },
   {
-   "name": "no exposure (all ones)",
+   "name": "near miss: constant exposure",
    "trigger": false,
    "outcome": "right",
-   "observed": "-8.866296876981238",
-   "expected": "-8.866296876981234"
+   "observed": "-13.185555894040197",
+   "expected": "-13.185555894040196"
   },
   {
-   "name": "constant exposure, other level",
+   "name": "near miss: constant offset",
    "trigger": false,
    "outcome": "right",
-   "observed": "-12.33832761507392",
-   "expected": "-12.338327615073915"
+   "observed": "4.833575106592537",
+   "expected": "4.833575106592535"
+  },
+  {
+   "name": "near miss: offset cancels log(exposure)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-13.185555894040197",
+   "expected": "-13.185555894040201"
   }
  ]
 }

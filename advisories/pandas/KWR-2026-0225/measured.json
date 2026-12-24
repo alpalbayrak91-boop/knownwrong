@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,39 +256,39 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "year_start, MS, January through December",
+   "name": "year_start, MS, Jan through Dec",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False, False, False, False, False, False, False, False, False, False, False, True]",
    "expected": "[True, False, False, False, False, False, False, False, False, False, False, False]"
   },
   {
-   "name": "quarter_start, MS, January through December",
+   "name": "quarter_start, 2MS, Jan onward",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[False, False, True, False, False, True, False, False, True, False, False, True]",
-   "expected": "[True, False, False, True, False, False, True, False, False, True, False, False]"
+   "observed": "[False, True, False, False, True, False]",
+   "expected": "[True, False, False, True, False, False]"
   },
   {
-   "name": "year_start, MS, February through January",
+   "name": "year_start, BMS, 2022 weekend Jan 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[False, False, False, False, False, False, False, False, False, False, True, False]",
-   "expected": "[False, False, False, False, False, False, False, False, False, False, False, True]"
+   "observed": "[False, False, False, False]",
+   "expected": "[True, False, False, False]"
   },
   {
-   "name": "year_start, same MS dates with freq cleared",
+   "name": "year_start, MS with freq cleared",
    "trigger": false,
    "outcome": "right",
    "observed": "[True, False, False, False, False, False, False, False, False, False, False, False]",
    "expected": "[True, False, False, False, False, False, False, False, False, False, False, False]"
   },
   {
-   "name": "quarter_start, same MS dates with freq cleared",
+   "name": "year_start, MS Feb through Nov only",
    "trigger": false,
    "outcome": "right",
-   "observed": "[True, False, False, True, False, False, True, False, False, True, False, False]",
-   "expected": "[True, False, False, True, False, False, True, False, False, True, False, False]"
+   "observed": "[False, False, False, False, False, False, False, False, False, False]",
+   "expected": "[False, False, False, False, False, False, False, False, False, False]"
   },
   {
    "name": "year_start, QS, 8 quarters",

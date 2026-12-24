@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,53 @@
  "example_release": "1.1.5",
  "example": [
   {
-   "name": "integer index, descending list",
+   "name": "DataFrame sort_index axis=0 level=0 ascending=[False]",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1, 2, 3]",
    "expected": "[3, 2, 1]"
   },
   {
-   "name": "string index, descending list",
+   "name": "DataFrame sort_index axis=1 level=0 ascending=[False]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['a', 'b', 'c']",
-   "expected": "['c', 'b', 'a']"
+   "observed": "[1, 2, 3]",
+   "expected": "[3, 2, 1]"
   },
   {
-   "name": "float index, descending list",
+   "name": "Series sort_index level=0 ascending=[False]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.5, 1.5, 2.5]",
-   "expected": "[2.5, 1.5, 0.5]"
+   "observed": "[1, 2, 3]",
+   "expected": "[3, 2, 1]"
   },
   {
-   "name": "plain False instead of a list",
+   "name": "Index.sortlevel ascending=[False]",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1, 2, 3]",
+   "expected": "[3, 2, 1]"
+  },
+  {
+   "name": "DataFrame sort_index level=0 ascending=False (bool)",
    "trigger": false,
    "outcome": "right",
    "observed": "[3, 2, 1]",
    "expected": "[3, 2, 1]"
   },
   {
-   "name": "one-element list requesting ascending order",
+   "name": "DataFrame sort_index level=0 ascending=[True]",
    "trigger": false,
    "outcome": "right",
    "observed": "[1, 2, 3]",
    "expected": "[1, 2, 3]"
   },
   {
-   "name": "plain True instead of a list",
+   "name": "Single-level all-equal index",
    "trigger": false,
    "outcome": "right",
-   "observed": "['a', 'b', 'c']",
-   "expected": "['a', 'b', 'c']"
+   "observed": "[1, 1, 1]",
+   "expected": "[1, 1, 1]"
   }
  ]
 }

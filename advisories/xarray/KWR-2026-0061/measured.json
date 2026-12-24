@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -424,46 +424,53 @@
  "example_release": "2026.7.0",
  "example": [
   {
-   "name": "transpose i,k,j",
+   "name": "da.transpose 3D unequal",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['i', 'k', 'j'], [2, 3, 4]]",
    "expected": "[['i', 'k', 'j'], [4, 2, 3]]"
   },
   {
-   "name": "transpose j,i,k",
+   "name": "ds.transpose 3D unequal",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['j', 'i', 'k'], [2, 3, 4]]",
    "expected": "[['j', 'i', 'k'], [3, 4, 2]]"
   },
   {
-   "name": "transpose i,j,k",
+   "name": "da.T 2D unequal",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['i', 'j', 'k'], [5, 2, 4]]",
-   "expected": "[['i', 'j', 'k'], [4, 2, 5]]"
+   "observed": "[['x', 'y'], [2, 5]]",
+   "expected": "[['x', 'y'], [5, 2]]"
   },
   {
-   "name": "no transpose",
+   "name": "da.transpose 3D partially equal, shape changes",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['j', 'k', 'i'], [2, 3, 2]]",
+   "expected": "[['j', 'k', 'i'], [3, 2, 2]]"
+  },
+  {
+   "name": "da.transpose same order",
    "trigger": false,
    "outcome": "right",
    "observed": "[['k', 'j', 'i'], [2, 3, 4]]",
    "expected": "[['k', 'j', 'i'], [2, 3, 4]]"
   },
   {
-   "name": "equal sizes, transpose",
+   "name": "da.transpose 3D swap equal-sized dims only",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['i', 'k', 'j'], [3, 3, 3]]",
-   "expected": "[['i', 'k', 'j'], [3, 3, 3]]"
+   "observed": "[['i', 'j', 'k'], [2, 3, 2]]",
+   "expected": "[['i', 'j', 'k'], [2, 3, 2]]"
   },
   {
-   "name": "transpose back to original order",
+   "name": "ds.transpose 2D equal sizes",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['k', 'j', 'i'], [5, 2, 4]]",
-   "expected": "[['k', 'j', 'i'], [5, 2, 4]]"
+   "observed": "[['x', 'y'], [3, 3]]",
+   "expected": "[['x', 'y'], [3, 3]]"
   }
  ]
 }
