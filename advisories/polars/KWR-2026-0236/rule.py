@@ -4,13 +4,24 @@ import random
 def sample(rng: random.Random):
     layout = rng.choice(["cross", "cross", "head", "head", "direct", "literal"])
     dtype = rng.choice(["str", "str", "binary", "binary", "int"])
-    method = rng.choice(["set_intersection", "set_intersection", "set_symmetric_difference", "set_symmetric_difference", "set_union", "set_difference"])
+    method = rng.choice([
+        "set_intersection", "set_intersection",
+        "set_symmetric_difference", "set_symmetric_difference",
+        "set_union", "set_difference",
+    ])
     pool = ["s1", "s2", "s3", "s4", "s5"] if dtype != "int" else [1, 2, 3, 4, 5]
-    left = rng.sample(pool, rng.randint(0, 4))
-    right = rng.sample(pool, rng.randint(0, 4))
+
+    def rand_list():
+        k = rng.randint(0, 4)
+        if rng.random() < 0.3:
+            return [rng.choice(pool) for _ in range(k)]
+        return rng.sample(pool, k)
+
+    left = rand_list()
+    right = rand_list()
     p = {"layout": layout, "dtype": dtype, "method": method, "left": left, "right": right}
     if layout == "head":
-        p["extra"] = rng.sample(pool, rng.randint(0, 4))
+        p["extra"] = rand_list()
     return p
 
 

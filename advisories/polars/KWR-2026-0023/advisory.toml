@@ -1,11 +1,11 @@
 id = "KWR-2026-0023"
 package = "polars"
-title = "Streaming group_by with only input-independent keys and pl.len() returns 1 regardless of rows"
+title = "Streaming group_by with only constant keys and pl.len() returns 1 regardless of row count"
 symbols = ["polars.LazyFrame.collect", "polars.LazyFrame.group_by", "polars.len"]
-condition = "A LazyFrame group_by uses only input-independent expressions for its key and aggregation (such as pl.lit(\"G\") with pl.len(), including aliases or arithmetic on pl.len()), with maintain_order=False and engine=\"streaming\", on a frame with 0 or more than 1 rows."
+condition = "A LazyFrame group_by uses only constant or input-independent expressions for its key and aggregation (such as pl.lit('G') with pl.len()), with maintain_order=False and engine='streaming', on a frame with 0 or more than 1 rows."
 consequence = "The single output group reports len = 1 for every input size, including returning a row with len = 1 on an empty frame."
-workaround = "Collect with engine=\"in-memory\", set maintain_order=True on group_by, or include a real column expression such as pl.col(\"a\").len()."
-limits = "Multiple input-independent expressions with colliding default names (e.g. two unaliased pl.lit() calls) raise DuplicateError on both releases and are excluded."
+workaround = "Collect with engine='in-memory', set maintain_order=True on group_by, or include a real column expression such as pl.col('a').len()."
+limits = "Multiple constant expressions with colliding default names raise DuplicateError on both releases and are excluded. Polars 1.40.0 through 2.2.0 return [0] instead of [] on 0-row frames, so those releases are marked partial in measured.json."
 keywords = { engine = "streaming" }
 kind = "wrong aggregate"
 typical = "rare"

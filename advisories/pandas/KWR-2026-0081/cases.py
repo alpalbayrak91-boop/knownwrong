@@ -78,6 +78,10 @@ def expected(p):
             out.append(round(float(max(present)), 6) if present else None)
         elif op == "median":
             out.append(round(float(statistics.median(present)), 6) if present else None)
+        elif op == "std":
+            out.append(round(float(statistics.stdev(present)), 6) if len(present) >= 2 else None)
+        elif op == "var":
+            out.append(round(float(statistics.variance(present)), 6) if len(present) >= 2 else None)
         else:
             raise ValueError(op)
     return out

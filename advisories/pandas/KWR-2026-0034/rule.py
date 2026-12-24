@@ -15,7 +15,6 @@ def sample(rng):
     allow_exact = rng.choice([True, False])
     tolerance = rng.choice([None, 5])
 
-    # Build sorted timestamps on left and right with distinct right values
     left = []
     t = 1
     for i in range(rng.randint(2, 4)):

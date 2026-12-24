@@ -1,4 +1,4 @@
-"""scipy.signal.ss2tf truncates numerator coefficients when integer inputs produce an integer output array."""
+"""scipy.signal.ss2tf truncates numerator coefficients when all input matrices are integer-typed."""
 
 
 def cases():
@@ -10,33 +10,36 @@ def cases():
     C2 = [[1, 2]]
     return [
         ("issue example, integer inputs", True,
-         {"A": A3, "B": B3, "C": C3, "D": [[0]], "input": 0}),
+         {"A": A3, "B": B3, "C": C3, "D": [[0]], "input": 0, "dtype": "int64"}),
         ("second-order system, integer inputs", True,
-         {"A": A2, "B": B2, "C": C2, "D": [[0]], "input": 0}),
+         {"A": A2, "B": B2, "C": C2, "D": [[0]], "input": 0, "dtype": "int32"}),
         ("issue example selected as second input, integer inputs", True,
          {"A": A3, "B": [[1, 0], [0, 0], [0, 1]], "C": C3,
-          "D": [[7, 0]], "input": 1}),
+          "D": [[7, 0]], "input": 1, "dtype": "int64"}),
         ("issue example, float inputs", False,
-         {"A": [[float(v) for v in row] for row in A3],
-          "B": [[float(v) for v in row] for row in B3],
-          "C": [[float(v) for v in row] for row in C3],
-          "D": [[0.0]], "input": 0}),
+         {"A": A3, "B": B3, "C": C3, "D": [[0]], "input": 0, "dtype": "float64"}),
         ("second-order system, float inputs", False,
-         {"A": [[float(v) for v in row] for row in A2],
-          "B": [[float(v) for v in row] for row in B2],
-          "C": [[float(v) for v in row] for row in C2],
-          "D": [[0.0]], "input": 0}),
+         {"A": A2, "B": B2, "C": C2, "D": [[0]], "input": 0, "dtype": "float64"}),
         ("issue example selected as second input, float inputs", False,
-         {"A": [[float(v) for v in row] for row in A3],
-          "B": [[1.0, 0.0], [0.0, 0.0], [0.0, 1.0]],
-          "C": [[float(v) for v in row] for row in C3],
-          "D": [[7.0, 0.0]], "input": 1}),
+         {"A": A3, "B": [[1, 0], [0, 0], [0, 1]], "C": C3,
+          "D": [[7, 0]], "input": 1, "dtype": "float64"}),
     ]
 
 
 def observed(p):
+    import numpy as np
     from scipy.signal import ss2tf
-    num, den = ss2tf(p["A"], p["B"], p["C"], p["D"], input=p["input"])
+
+    dt = p.get("dtype", "int64")
+    dt_A = p.get("dtype_A", dt)
+    dt_B = p.get("dtype_B", dt)
+    dt_C = p.get("dtype_C", dt)
+    dt_D = p.get("dtype_D", dt)
+    A = np.asarray(p["A"], dtype=dt_A)
+    B = np.asarray(p["B"], dtype=dt_B)
+    C = np.asarray(p["C"], dtype=dt_C)
+    D = np.asarray(p["D"], dtype=dt_D)
+    num, _ = ss2tf(A, B, C, D, input=p.get("input", 0))
     return [float(v) for v in num.ravel()]
 
 
@@ -51,11 +54,9 @@ def expected(p):
     C = [[Fraction(v) for v in row] for row in p["C"]]
     D = [[Fraction(v) for v in row] for row in p["D"]]
     n = len(A)
-    col = p["input"]
+    col = p.get("input", 0)
 
     def charpoly(M):
-        # Q starts at I. If Q holds the previous auxiliary matrix, then
-        # c_k = -trace(M Q) / k and the next Q is M Q + c_k I.
         Q = [[Fraction(int(i == j)) for j in range(n)] for i in range(n)]
         coeffs = [Fraction(1)]
         for k in range(1, n + 1):
@@ -73,3 +74,13 @@ def expected(p):
     num = charpoly(M)
     d = D[0][col]
     return [float(num[i] + (d - 1) * den[i]) for i in range(n + 1)]
+
+
+def same(a, b):
+    # ss2tf computes characteristic polynomials in floating point (float32 when all
+    # inputs are float32), whereas expected() is exact. Truncation of an integer
+    # coefficient changes a value by ~1.0, so 1e-4 comfortably catches truncation
+    # while allowing normal float32/float64 poly() rounding on the fixed release.
+    if len(a) != len(b):
+        return False
+    return all(abs(x - y) <= 1e-4 * max(1.0, abs(x), abs(y)) for x, y in zip(a, b))

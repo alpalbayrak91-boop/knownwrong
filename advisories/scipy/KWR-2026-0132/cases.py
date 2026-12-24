@@ -115,25 +115,25 @@ def expected(p):
     colors = [above] * n
     color_idx = [0]
 
-    def assign(node, inherited):
+    def assign(node, inherited, below):
         if node < n:
             colors[node] = inherited
             return
         a, b, h, _ = z[node - n]
         a, b = int(a), int(b)
         if h >= ct:
-            assign(a, above)
-            assign(b, above)
+            assign(a, above, False)
+            assign(b, above, False)
         else:
-            if inherited == above:
+            if not below:
                 c = palette[color_idx[0] % len(palette)]
                 color_idx[0] += 1
             else:
                 c = inherited
-            assign(a, c)
-            assign(b, c)
+            assign(a, c, True)
+            assign(b, c, True)
 
-    assign(2 * n - 2, above)
+    assign(2 * n - 2, above, False)
     return colors
 
 

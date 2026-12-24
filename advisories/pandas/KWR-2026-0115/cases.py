@@ -29,6 +29,16 @@ def _parse_freq(freq_str):
     raise ValueError(freq_str)
 
 
+def _floor_dt(dt, code):
+    if code == "D":
+        return dt.replace(hour=0, minute=0, second=0, microsecond=0)
+    if code == "h":
+        return dt.replace(minute=0, second=0, microsecond=0)
+    if code == "min":
+        return dt.replace(second=0, microsecond=0)
+    return dt.replace(microsecond=0)
+
+
 def observed(p):
     import pandas as pd
 
@@ -54,14 +64,14 @@ def expected(p):
     fmt = "%Y-%m-%d %H:%M:%S" if len((p.get("start") or p.get("end"))) > 16 else "%Y-%m-%d %H:%M"
 
     if mode == "start_periods":
-        t0 = datetime.strptime(p["start"], fmt)
+        t0 = _floor_dt(datetime.strptime(p["start"], fmt), code)
         return [(t0 + i * step).isoformat() for i in range(p["periods"])]
     if mode == "end_periods":
-        t_end = datetime.strptime(p["end"], fmt)
+        t_end = _floor_dt(datetime.strptime(p["end"], fmt), code)
         n = p["periods"]
         return [(t_end - (n - 1 - i) * step).isoformat() for i in range(n)]
-    t0 = datetime.strptime(p["start"], fmt)
-    t1 = datetime.strptime(p["end"], fmt)
+    t0 = _floor_dt(datetime.strptime(p["start"], fmt), code)
+    t1 = _floor_dt(datetime.strptime(p["end"], fmt), code)
     out = []
     cur = t0
     while cur <= t1:

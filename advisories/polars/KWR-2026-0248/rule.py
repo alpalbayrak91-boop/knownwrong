@@ -3,7 +3,7 @@ import random
 
 def sample(rng: random.Random):
     is_struct = rng.random() < 0.8
-    n = rng.choice([1, 2, 3, 4])
+    n = rng.choice([1, 2, 3, 4, 5, 6])
     branch = rng.choice(["then", "otherwise"])
     agg = rng.choice(["first", "last", "none"])
     mask = [rng.choice([True, False, None]) for _ in range(n)]
@@ -12,7 +12,10 @@ def sample(rng: random.Random):
 
     def make_val():
         if is_struct:
-            return {"foo": rng.randint(0, 9), "bar": rng.choice(["a", "b", "c"])}
+            return {
+                "foo": None if rng.random() < 0.1 else rng.randint(0, 9),
+                "bar": None if rng.random() < 0.1 else rng.choice(["a", "b", "c"]),
+            }
         return rng.randint(1, 9)
 
     if_true = [make_val() for _ in range(n)]

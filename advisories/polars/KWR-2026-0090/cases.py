@@ -5,6 +5,8 @@ def cases():
     return [
         ("sorted g, cum_sum over(g, order_by=t)", True,
          {"op": "cum_sum", "g": [1, 1, 1, 1], "t": [4, 3, 2, 1], "x": [10, 20, 30, 40], "sorted": True}),
+        ("sorted g, cum_prod over(g, order_by=t)", True,
+         {"op": "cum_prod", "g": [1, 1, 1, 1], "t": [4, 3, 2, 1], "x": [2, 3, 4, 5], "sorted": True}),
         ("sorted g, shift over(g, order_by=t)", True,
          {"op": "shift", "g": [1, 1, 2, 2], "t": [2, 1, 4, 3], "x": [5, 7, 11, 13], "sorted": True}),
         ("sorted g, rank over(g, order_by=t)", True,
@@ -30,6 +32,8 @@ def observed(p):
     op = p["op"]
     if op == "cum_sum":
         e = e.cum_sum()
+    elif op == "cum_prod":
+        e = e.cum_prod()
     elif op == "shift":
         e = e.shift(1)
     elif op == "diff":
@@ -54,6 +58,12 @@ def expected(p):
             out = []
             for v in vals:
                 acc += v
+                out.append(acc)
+        elif op == "cum_prod":
+            acc = 1
+            out = []
+            for v in vals:
+                acc *= v
                 out.append(acc)
         elif op == "shift":
             out = [None] + vals[:-1]

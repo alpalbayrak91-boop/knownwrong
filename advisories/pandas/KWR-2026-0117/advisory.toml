@@ -1,13 +1,14 @@
 id = "KWR-2026-0117"
 package = "pandas"
-title = "pivot_table and crosstab drop NA group subtotals in margins when dropna=False"
+title = "pivot_table and crosstab drop missing-value group subtotals in margins when dropna=False"
 symbols = ["pandas.pivot_table", "pandas.DataFrame.pivot_table", "pandas.crosstab"]
-condition = "pivot_table or crosstab is called with margins=True and dropna=False while either the index or columns grouper contains missing values."
-consequence = "The margin subtotal cell for any NA index or column group is silently left as NaN (or fill_value, such as 0 in crosstab) instead of aggregating that group's rows."
-workaround = "Replace missing values in the index and columns groupers with a temporary sentinel before calling pivot_table or crosstab, then rename the sentinel label back to NaN."
+condition = "You call pivot_table or crosstab with margins=True and dropna=False while either the row or column grouping key contains missing values."
+consequence = "The margin subtotal cell for any missing-value row or column group is silently left as NaN (or filled with fill_value, such as 0 in crosstab) instead of summarizing that group's rows."
+workaround = "Replace missing values in the row and column grouping keys with a temporary placeholder string before calling pivot_table or crosstab, then rename that placeholder back to NaN."
 keywords = { margins = true, dropna = false }
 kind = "wrong aggregate"
 typical = "rare"
+limits = "Earlier releases (pandas 0.25.2 through 2.0.3) are marked imprecise in version measurements because dropna=False with margins behaved differently before 2.1.0."
 issue = "https://github.com/pandas-dev/pandas/issues/61509"
 fixes = ["https://github.com/pandas-dev/pandas/pull/61524"]
 reported = 2025-05-28

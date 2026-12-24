@@ -1,10 +1,26 @@
 import random
 
+_BOUNDS = {
+    "UInt8": (0, 255),
+    "UInt16": (0, 65535),
+    "UInt32": (0, 2**32 - 1),
+    "UInt64": (0, 2**64 - 1),
+    "Int8": (-128, 127),
+    "Int16": (-32768, 32767),
+    "Int32": (-(2**31), 2**31 - 1),
+    "Int64": (-(2**63), 2**63 - 1),
+}
+
 
 def sample(rng: random.Random):
     dtype = rng.choice(["UInt8", "UInt16", "UInt32", "UInt64", "UInt32", "UInt8", "Int8", "Int16", "Int32", "Int64"])
-    op = rng.choice(["*", "*", "//", "%", "+"])
-    k = rng.choice([-3, -2, -1, -2, 1, 2])
+    op = rng.choice(["*", "*", "//", "%", "+", "-"])
+    if dtype in ("Int8", "UInt8"):
+        k = rng.choice([-3, -2, -1, 1, 2, 1000])
+    elif dtype in ("Int16", "UInt16"):
+        k = rng.choice([-3, -2, -1, 1, 2, 100000])
+    else:
+        k = rng.choice([-3, -2, -1, -2, 1, 2])
     engine = rng.choice(["streaming", "streaming", "streaming", "in-memory", "auto"])
     maintain_order = rng.choice([False, False, False, True])
     typed_lit = rng.choice([False, False, False, False, True])
@@ -24,13 +40,13 @@ def sample(rng: random.Random):
 
 
 def applies(p):
+    lo, hi = _BOUNDS[p["dtype"]]
     return (
         p["engine"] == "streaming"
         and (not p["maintain_order"] or len(p["u"]) == 0)
         and not p["typed_lit"]
-        and p["dtype"].startswith("UInt")
         and p["op"] in ("*", "//", "%")
-        and p["k"] < 0
+        and not (lo <= p["k"] <= hi)
     )
 
 

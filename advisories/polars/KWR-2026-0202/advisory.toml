@@ -2,7 +2,7 @@ id = "KWR-2026-0202"
 package = "polars"
 title = "Slicing a row-indexed scan_parquet() shifts row indices down under row-group parallelism"
 symbols = ["polars.scan_parquet", "polars.LazyFrame.with_row_index", "polars.LazyFrame.slice", "polars.LazyFrame.collect"]
-condition = "A scan_parquet() with a row index is sliced with offset > 0 into a row group after the first (default slice pushdown) using row-group parallelism (parallel='row_groups', or 'auto' with more row groups than data columns). On polars 1.4.1 to 1.12.0, even slices inside row group 0 restart at 0."
+condition = "A scan_parquet() with a row index is sliced with offset > 0 into a row group after the first (default slice pushdown) using row-group parallelism (parallel='row_groups', or 'auto' with more actual row groups than data columns). On polars 1.4.1 to 1.12.0, even slices inside row group 0 restart at 0."
 consequence = "The data rows are right, but row indices in row groups after the first are shifted down by the number of skipped earlier rows (restarting at 0 when starting on a later row-group boundary)."
 workaround = "Collect with slice_pushdown=False, pass parallel='columns' or 'none' to scan_parquet(), or build the index with pl.int_range(pl.len())."
 kind = "wrong rows or labels"

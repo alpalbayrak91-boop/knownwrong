@@ -5,6 +5,7 @@ symbols = ["polars.LazyFrame.filter", "polars.LazyFrame.join", "polars.LazyFrame
 condition = "A lazy left, outer, or asof join is followed by filter() using fill_null(v) (and no blocked comparison like ==) on a non-key column from one side, dropping a row from a side that the join can pad with nulls (right for left/asof, either for outer)."
 consequence = "Predicate pushdown drops the row before the join; the join then re-adds it with null instead of excluding it, silently keeping extra rows even when no keys are unmatched."
 workaround = "Collect the join before filtering (e.g. .collect().lazy().filter(...)), apply fill_null() in with_columns() before filter(), or collect with predicate_pushdown=False."
+limits = "Polars 0.16.9 through 0.17.5 are affected on a subset of join/predicate combinations (marked partial in measured.json)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/10058"

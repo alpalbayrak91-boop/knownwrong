@@ -7,7 +7,7 @@ def sample(rng):
     window = rng.choice([1, 2, 3])
     min_periods = rng.choice([None, None, window, 1])
     first_op = rng.choice(["count", "count", "sem", None])
-    second_op = rng.choice(["sum", "mean", "min", "max", "median"])
+    second_op = rng.choice(["sum", "mean", "min", "max", "median", "std", "var"])
     container = rng.choice(["series", "df", "groupby"])
     center = rng.choice([False, False, True])
     return {
@@ -41,7 +41,12 @@ def applies(p):
             hi = i + 1
         present = [v for v in vals[lo:hi] if v is not None]
         if len(present) < w:
-            if op == "sum" or len(present) >= 1:
+            if op == "sum":
+                return True
+            if op in ("std", "var"):
+                if len(present) >= 2:
+                    return True
+            elif len(present) >= 1:
                 return True
     return False
 

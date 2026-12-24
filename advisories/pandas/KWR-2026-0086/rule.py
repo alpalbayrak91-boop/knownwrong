@@ -24,13 +24,13 @@ def _can_parse_float(s):
 
 def sample(rng):
     fn = rng.choice(["read_csv", "read_table", "to_numeric"])
-    kind = rng.choice(["int", "bool", "float", "sci", "inf"])
+    kind = rng.choice(["int", "bool", "float", "sci", "inf", "str"])
     has_nul = rng.choice([True, False])
     suffix = rng.choice(["", "xyz", "123"])
     quoted = rng.choice([True, False])
 
     if fn == "to_numeric":
-        if kind == "bool":
+        if kind in ("bool", "str"):
             kind = rng.choice(["int", "float", "sci", "inf"])
         if kind == "int":
             base = [str(rng.randint(-10, 20)) for _ in range(3)]
@@ -53,6 +53,8 @@ def sample(rng):
         base = [f"{rng.randint(-5, 10)}.{rng.randint(1, 9)}" for _ in range(3)]
     elif kind == "sci":
         base = [f"{rng.randint(1, 9)}e{rng.randint(1, 3)}" for _ in range(3)]
+    elif kind == "str":
+        base = ["abc", "def", "ghi"]
     else:
         base = ["1.0", "inf", "2.0"]
 

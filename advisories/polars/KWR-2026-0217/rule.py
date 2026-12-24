@@ -1,20 +1,36 @@
 import random
 
 
+def _slice_polars(vals, offset, length):
+    n = len(vals)
+    start = n + offset if offset < 0 else offset
+    end = start + length
+    start = max(0, start)
+    end = min(n, end)
+    if end <= start:
+        return []
+    return vals[start:end]
+
+
 def sample(rng: random.Random):
-    layout = rng.choice(["one_row", "one_row", "two_same", "two_diff", "three_same"])
-    if layout == "one_row":
-        keys = [1]
-        values = [None if rng.random() < 0.1 else rng.randint(-50, 50)]
+    layout = rng.choice(["empty", "one_row", "one_row", "one_row", "two_same", "two_diff", "three_same", "five_mixed"])
+    if layout == "empty":
+        keys, values = [], []
+    elif layout == "one_row":
+        keys = [rng.choice([0, 1, -5, 123])]
+        values = [None if rng.random() < 0.15 else rng.choice([-1000, -7, 0, 1, 50, 456, 1000])]
     elif layout == "two_same":
         keys = [1, 1]
-        values = [rng.randint(-50, 50), rng.randint(-50, 50)]
+        values = [None if rng.random() < 0.2 else rng.randint(-50, 50) for _ in range(2)]
     elif layout == "two_diff":
         keys = [1, 2]
-        values = [rng.randint(-50, 50), rng.randint(-50, 50)]
-    else:
+        values = [None if rng.random() < 0.2 else rng.randint(-50, 50) for _ in range(2)]
+    elif layout == "three_same":
         keys = [1, 1, 1]
-        values = [rng.randint(-50, 50) for _ in range(3)]
+        values = [None if rng.random() < 0.2 else rng.randint(-50, 50) for _ in range(3)]
+    else:
+        keys = [rng.choice([1, 2]) for _ in range(5)]
+        values = [None if rng.random() < 0.2 else rng.randint(-50, 50) for _ in range(5)]
     mode = rng.choice(["slice", "filter"])
     return {
         "ctx": rng.choice(["group_by", "over"]),
@@ -22,9 +38,9 @@ def sample(rng: random.Random):
         "op": rng.choice(["first", "last", "min", "max", "mean", "median", "sum"]),
         "keys": keys,
         "values": values,
-        "offset": rng.choice([0, 1, 2]),
-        "length": rng.choice([0, 1, 2]),
-        "threshold": rng.choice([-100, 0, 100]),
+        "offset": rng.choice([-2, -1, 0, 1, 2, 5]),
+        "length": rng.choice([0, 1, 2, 5]),
+        "threshold": rng.choice([-2000, -7, 0, 10, 100, 1000, 2000]),
     }
 
 
@@ -32,7 +48,7 @@ def applies(p):
     if len(p["values"]) != 1 or p["values"][0] is None or p["op"] == "sum":
         return False
     if p["mode"] == "slice":
-        sub = p["values"][p["offset"]:p["offset"] + p["length"]]
+        sub = _slice_polars(p["values"], p["offset"], p["length"])
     else:
         sub = [v for v in p["values"] if v > p["threshold"]]
     return len(sub) == 0

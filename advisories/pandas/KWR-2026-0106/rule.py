@@ -1,4 +1,6 @@
 """Condition and workaround for KWR-2026-0106."""
+import csv
+import io
 
 
 def sample(rng):
@@ -6,7 +8,7 @@ def sample(rng):
     has_header = rng.choice([True, False])
     ncols = rng.choice([3, 4, 5])
     names = [f"c{i}" for i in range(ncols)]
-    mode = rng.choice(["decimal_comma", "thousands_comma", "thousands_dot", "plain_dot"])
+    mode = rng.choice(["decimal_comma", "thousands_comma", "thousands_dot", "plain_dot", "no_sep_with_comma"])
 
     if mode == "decimal_comma":
         decimal, thousands = ",", None
@@ -18,6 +20,9 @@ def sample(rng):
     elif mode == "thousands_dot":
         decimal, thousands = ".", "."
         raw_val = f"{rng.randint(1, 9)}.{rng.randint(100, 999)}"
+    elif mode == "no_sep_with_comma":
+        decimal, thousands = ",", None
+        raw_val = str(rng.randint(1, 99))
     else:
         decimal, thousands = ".", None
         raw_val = f"{rng.randint(1, 99)}.{rng.randint(1, 9)}"
@@ -26,7 +31,6 @@ def sample(rng):
         usecols = None
         selected = list(range(ncols))
     elif rng.random() < 0.65:
-        # Bias toward dropping column 0 so index collisions are well-sampled
         k = rng.choice([2, min(3, ncols - 1)])
         selected = sorted(rng.sample(range(1, ncols), k))
         usecols_names = [names[i] for i in selected]
@@ -41,7 +45,6 @@ def sample(rng):
             rng.shuffle(usecols_names)
         usecols = usecols_names
 
-    # Prefer picking a val_idx that can collide (val_idx < len(selected)) half the time
     collidable = [i for i in selected if i < len(selected)]
     if collidable and rng.random() < 0.7:
         val_idx = rng.choice(collidable)
@@ -55,11 +58,13 @@ def sample(rng):
         other_selected = [i for i in selected if i != val_idx]
         date_idx = rng.choice(other_selected)
 
-    pd_style = rng.choice(["names", "names", "dict", "none"])
+    pd_style = rng.choice(["names", "names", "int_pos", "dict", "none"])
     if pd_style == "none":
         parse_dates = None
     elif pd_style == "dict":
         parse_dates = {"dt": [names[date_idx]]}
+    elif pd_style == "int_pos":
+        parse_dates = [selected.index(date_idx)]
     else:
         parse_dates = [names[date_idx]]
 
@@ -91,27 +96,50 @@ def sample(rng):
     }
 
 
+def _value_has_separator(p):
+    delim = "\t" if p["func"] == "read_table" else ","
+    rows = list(csv.reader(io.StringIO(p["text"]), delimiter=delim))
+    data_rows = rows[1:] if p["has_header"] else rows
+    val_orig = p["names"].index(p["value_col"])
+    dec = p["decimal"]
+    thou = p["thousands"]
+    for row in data_rows:
+        raw = row[val_orig]
+        if dec != "." and dec in raw:
+            return True
+        if thou is not None and thou in raw:
+            return True
+    return False
+
+
 def applies(p):
     if p["decimal"] == "." and p["thousands"] is None:
         return False
     if p["usecols"] is None or p["parse_dates"] is None:
         return False
-    selected_orig = sorted(p["names"].index(c) for c in p["usecols"])
+    if not _value_has_separator(p):
+        return False
+    selected_orig = sorted(
+        c if isinstance(c, int) else p["names"].index(c)
+        for c in p["usecols"]
+    )
     if isinstance(p["parse_dates"], dict):
         date_cols = [c for cols in p["parse_dates"].values() for c in cols]
     else:
         date_cols = list(p["parse_dates"])
     val_orig = p["names"].index(p["value_col"])
     for dc in date_cols:
-        dc_orig = p["names"].index(dc)
-        post_pos = selected_orig.index(dc_orig)
+        if isinstance(dc, int):
+            post_pos = dc
+        else:
+            dc_orig = p["names"].index(dc)
+            post_pos = selected_orig.index(dc_orig)
         if post_pos == val_orig:
             return True
     return False
 
 
 def workaround(p):
-    import io
     import pandas as pd
 
     kwargs = {
@@ -131,9 +159,11 @@ def workaround(p):
     if p["parse_dates"] is not None:
         if isinstance(p["parse_dates"], dict):
             for new_name, cols in p["parse_dates"].items():
-                df[new_name] = pd.to_datetime(df[cols[0]], format="%Y%m%d")
+                col_ref = df.columns[cols[0]] if isinstance(cols[0], int) else cols[0]
+                df[new_name] = pd.to_datetime(df[col_ref], format="%Y%m%d")
         else:
             for col in p["parse_dates"]:
-                df[col] = pd.to_datetime(df[col], format="%Y%m%d")
+                col_ref = df.columns[col] if isinstance(col, int) else col
+                df[col_ref] = pd.to_datetime(df[col_ref], format="%Y%m%d")
     val = df[p["value_col"]].tolist()[0]
     return val if isinstance(val, str) else round(float(val), 6)

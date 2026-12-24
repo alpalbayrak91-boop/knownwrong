@@ -1,10 +1,10 @@
 id = "KWR-2026-0106"
 package = "pandas"
-title = "read_csv/read_table with engine='python', usecols and parse_dates skips decimal/thousands conversion"
+title = "read_csv and read_table with engine='python', usecols, and parse_dates skip number separators"
 symbols = ["pandas.read_csv", "pandas.read_table"]
-condition = "With engine='python', usecols selects a subset of columns, parse_dates includes at least one column, and a selected numeric column formatted with a non-default decimal or thousands separator has its original 0-based file index equal to the post-usecols 0-based position of a parse_dates column."
-consequence = "The parser registers the post-usecols date index against unfiltered column positions, skipping decimal and thousands conversion on the colliding column; decimal-comma values stay strings, while thousands='.' values like '1.234' silently parse as floats off by 1000x."
-workaround = "Use engine='c', or read without parse_dates and convert the date column afterward with pd.to_datetime()."
+condition = "You use engine='python' with usecols and parse_dates, and a kept numeric column containing values with a custom decimal or thousands separator has its original file position equal to a parsed date column's position after usecols filtering."
+consequence = "Number separator conversion is skipped for that column: decimal-comma values stay strings, while thousands='.' values like '1.234' are silently read as floats off by a factor of 1000."
+workaround = "Use engine='c', or read the file without parse_dates and convert the date column afterward with pd.to_datetime()."
 keywords = { engine = "python" }
 kind = "wrong conversion"
 typical = "rare"

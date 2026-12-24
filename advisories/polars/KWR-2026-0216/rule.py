@@ -3,7 +3,7 @@ import random
 
 def sample(rng: random.Random):
     agg = rng.choice(["first", "sum", "mean", "min", "max"])
-    length = 1 if agg != "first" else rng.choice([1, 2])
+    length = rng.choice([0, 1, 1, 2, 3])
     use_sort_by = rng.choice([True, False])
     maintain_order = rng.choice([True, False])
     n = rng.randint(3, 6)
@@ -65,6 +65,7 @@ def applies(p):
     order, groups = _group_indices(p["ids"], p["values"], p.get("use_sort_by", True))
     offset = p["offset"]
     length = p.get("length", 1)
+    agg = p.get("agg", "first")
     if length == 0:
         return False
     for key in order:
@@ -72,7 +73,9 @@ def applies(p):
         first = idxs[0]
         start = offset if offset >= 0 else max(len(idxs) + offset, 0)
         if start > 0 and start < len(idxs) and first + start != idxs[start]:
-            return True
+            actual_len = min(length, len(idxs) - start)
+            if agg == "first" or actual_len == 1:
+                return True
     return False
 
 

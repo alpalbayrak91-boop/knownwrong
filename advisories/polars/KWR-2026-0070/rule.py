@@ -2,11 +2,13 @@ import random
 
 
 def sample(rng: random.Random):
-    mode = rng.choice(["replace_strict_over", "replace_over", "replace_strict_groupby",
-                       "replace_strict_plain", "implode_groupby"])
+    mode = rng.choice([
+        "replace_strict_over", "replace_over", "replace_strict_groupby",
+        "replace_strict_plain", "implode_groupby",
+    ])
     if mode == "implode_groupby":
-        keys = [rng.randint(0, 9) for _ in range(rng.randint(1, 3))]
-        vals = [rng.randint(10, 19) for _ in range(rng.randint(1, 3))]
+        keys = [rng.randint(0, 9) for _ in range(rng.randint(1, 4))]
+        vals = [rng.randint(10, 19) for _ in range(rng.randint(1, 4))]
         return {"mode": mode, "lookup_kind": "series", "cat": ["a"], "keys": keys, "vals": vals, "default": None}
 
     kind = rng.choice(["series", "series", "list", "dict"])
@@ -24,7 +26,7 @@ def sample(rng: random.Random):
         vals = [100 + i for i in range(n_keys)]
         default = -1
 
-    n_rows = rng.choice([2, 3, 4, 5])
+    n_rows = rng.choice([1, 2, 3, 4, 5])
     cat = [rng.choice(keys) for _ in range(n_rows)]
     return {"mode": mode, "lookup_kind": kind, "cat": cat, "keys": keys, "vals": vals, "default": default}
 

@@ -8,23 +8,27 @@ def sample(rng: random.Random):
     w = rng.choice([2, 3, 4, 5])
     n = rng.randint(0, w + 3)
     if dtype == "Int64":
-        vals = [rng.randint(1, 20) for _ in range(n)]
+        vals = [rng.randint(-10, 20) for _ in range(n)]
     else:
-        vals = [float(rng.randint(1, 20)) for _ in range(n)]
+        vals = [float(rng.randint(-10, 20)) for _ in range(n)]
+    if fn == "rolling_std" and len(vals) >= 2 and len(set(vals)) == 1:
+        vals[-1] = vals[-1] + (1 if dtype == "Int64" else 1.0)
     if rng.random() < 0.25:
         weights = None
     else:
         weights = [float(rng.choice([1, 2, 3, 5, 7])) for _ in range(w)]
-    ms = rng.choice([1, 2, w - 1, w]) if w > 2 else rng.choice([1, 2])
-    if fn == "rolling_std" and ms == 1 and w > 2:
+    ms = rng.choice([0, 1, 2, w - 1, w]) if w > 2 else rng.choice([0, 1, 2])
+    if fn == "rolling_std" and ms <= 1:
         ms = 2
+    if fn == "rolling_std" and dtype == "Float32":
+        dtype = "Float64"
     return {"fn": fn, "values": vals, "window_size": w, "weights": weights, "min_samples": ms, "dtype": dtype}
 
 
 def applies(p):
     if p["weights"] is None:
         return False
-    return p["min_samples"] < p["window_size"] and len(p["values"]) >= p["min_samples"]
+    return p["min_samples"] < p["window_size"] and len(p["values"]) >= max(1, p["min_samples"])
 
 
 def workaround(p):

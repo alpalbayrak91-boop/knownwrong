@@ -1,4 +1,4 @@
-"""polars: struct.with_fields misassigns a window-derived field under over()."""
+"""polars: struct.with_fields misassigns a window-derived field under over() or group_by().agg()."""
 import math
 
 
@@ -28,6 +28,10 @@ def cases():
          {"g": ["a"] * 5,
           "x": [1.0, 2.0, 3.0, 4.0, 5.0],
           "mode": "ewm", "derive": "sign", "over": True, "rebuilt": False}),
+        ("group_by().agg() with cum_sum base field", True,
+         {"g": ["a", "a", "b", "a", "b", "b"],
+          "x": [1.0, 2.0, 10.0, 3.0, 20.0, 30.0],
+          "mode": "cum_sum", "derive": "abs", "over": False, "group_by": True, "rebuilt": False}),
         ("one row per group, cum_sum base field", False,
          {"g": ["a", "b", "c"],
           "x": [1.0, -2.0, 3.0],
@@ -109,10 +113,19 @@ def _derive(v, kind):
 
 
 def expected(p):
-    # Documented rule: over() computes expressions over each group, and
-    # with_fields derives a field from the struct's own per-row value.
+    # Documented rule: over() and group_by().agg() compute expressions over each
+    # group, and with_fields derives a field from the struct's own per-row value.
     g, x = p["g"], p["x"]
     derive = p.get("derive", "sign")
+    if p.get("group_by"):
+        groups = {}
+        for i, key in enumerate(g):
+            groups.setdefault(key, []).append(i)
+        out = []
+        for indices in groups.values():
+            values = _window([x[i] for i in indices], p["mode"])
+            out.extend(_derive(v, derive) for v in values)
+        return out
     if not p["over"]:
         base = _window(x, p["mode"])
     else:
@@ -153,8 +166,11 @@ def observed(p):
         f = pl.field("v").abs() if derive == "abs" else pl.field("v").sign()
         ext = pl.struct(v.alias("v")).struct.with_fields(f.alias("sgn")).alias("m")
 
-    expr = ext.over("g") if p["over"] else ext
-    out = df.select("g", expr).unnest("m")
+    if p.get("group_by"):
+        out = df.group_by("g", maintain_order=True).agg(ext).explode("m").unnest("m")
+    else:
+        expr = ext.over("g") if p["over"] else ext
+        out = df.select("g", expr).unnest("m")
     return [None if val is None else float(val) for val in out["sgn"].to_list()]
 
 

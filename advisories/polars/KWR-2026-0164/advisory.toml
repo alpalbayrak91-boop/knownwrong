@@ -8,6 +8,7 @@ workaround = "Collect with optimizations=pl.QueryOptFlags.none() or predicate_pu
 kind = "wrong rows or labels"
 typical = "rare"
 right_by_chance = "Empty frames, no-op overwrites, or filters that select the same rows under both old and new values give the right result; aliasing a window output to C can raise a type error."
+limits = "On polars 0.18.8 through 1.38.1, queries with two windows on different partition columns are also affected (83 releases marked imprecise in measured.json)."
 issue = "https://github.com/pola-rs/polars/issues/28428"
 fixes = ["https://github.com/pola-rs/polars/pull/28429"]
 reported = 2026-07-20

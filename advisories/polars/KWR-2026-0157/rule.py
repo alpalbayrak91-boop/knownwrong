@@ -8,17 +8,17 @@ def sample(rng: random.Random):
     val_pool = [True, False, None] if dtype == "bool" else [0, 1, None]
 
     if container == "array":
-        width = rng.choice([1, 2, 3, 4])
-        n_rows = rng.randint(1, 4)
+        width = rng.choice([1, 2, 3, 4, 8, 9])
+        n_rows = rng.randint(1, 5)
         rows = [[rng.choice(val_pool) for _ in range(width)] for _ in range(n_rows)]
     else:
         n_rows = rng.randint(1, 5)
         rows = []
         for _ in range(n_rows):
-            if rng.random() < 0.15:
-                rows.append([None] * rng.choice([8, 63, 64, 65]))
+            if rng.random() < 0.2:
+                rows.append([None] * rng.choice([7, 8, 63, 64, 65]))
             else:
-                k = rng.randint(0, 4)
+                k = rng.randint(0, 5)
                 rows.append([rng.choice(val_pool) for _ in range(k)])
     return {"container": container, "dtype": dtype, "maintain_order": maintain_order, "rows": rows}
 

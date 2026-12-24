@@ -1,15 +1,15 @@
 id = "KWR-2026-0177"
 package = "pandas"
-title = "Centered time-based rolling truncates the first window when it extends past the last row"
+title = "Centered time-based rolling cuts off the first row's window when it reaches past the last timestamp"
 symbols = ["pandas.Series.rolling", "pandas.DataFrame.rolling"]
-condition = "On a monotonic increasing DatetimeIndex with center=True and a time-based window, first_timestamp + window/2 > last_timestamp, and either there are at least 2 rows or closed is 'left' or 'neither'."
-consequence = "The first row's rolling aggregate is computed over only row 0 (for closed='right'/'both') or an empty window (for closed='left'/'neither') due to an out-of-bounds read, while later rows are correct."
-workaround = "Recompute the first row directly over all rows whose timestamp lies in its centered window and overwrite result.iloc[0]."
+condition = "You run a centered time-based rolling window on sorted timestamps, half the window reaches past the last timestamp in the data, and either there are at least two rows or closed is 'left' or 'neither'."
+consequence = "The first row's rolling result uses only the first row (or an empty window when the right edge is excluded) instead of all rows within the window, while later rows are unaffected."
+workaround = "Compute the first row's aggregate directly over all rows whose timestamp falls inside its centered window, then replace the first entry of the rolling result."
 keywords = { center = true }
 kind = "wrong aggregate"
 typical = "rare"
-right_by_chance = "The first row can still match if row 0 alone has the same aggregate (for example min/max/mean on equal values) or if the out-of-bounds read happens to see a value >= end_bound."
-limits = "When duplicate timestamps sit exactly on first_timestamp + window/2 with closed='right' or 'both', row 0 also drops duplicates on 1.3.0-1.3.1; duplicate endpoints on later rows remain a separate bug in 1.3.2."
+right_by_chance = "The first row can still match by coincidence if the first row alone gives the same aggregate (such as min, max, or mean on identical values) or if memory past the end of the index happens to hold a large enough timestamp."
+limits = "When duplicate timestamps sit exactly on the upper edge of the first window with closed='right' or 'both', the first row also drops duplicates in pandas 1.3.0 and 1.3.1; duplicate endpoints on later rows remain a separate bug in 1.3.2."
 issue = "https://github.com/pandas-dev/pandas/issues/42753"
 fixes = ["https://github.com/pandas-dev/pandas/pull/42776"]
 reported = 2021-07-27

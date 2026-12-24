@@ -16,6 +16,8 @@ def cases():
          {"op": "write_ndjson", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, False, True], "direct": False}),
         ("masked row had empty list", False,
          {"op": "write_ndjson", "rows": [[1, 2], [], [5, 6]], "mask": [False, True, False], "direct": False}),
+        ("masked identical elements match shifted row", False,
+         {"op": "write_ndjson", "rows": [[1, 1], [1]], "mask": [True, False], "direct": False}),
         ("direct None literal has no hidden child values", False,
          {"op": "write_ndjson", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, True, False], "direct": True}),
     ]
@@ -26,9 +28,15 @@ def _make_df(p):
 
     if p["direct"]:
         vals = [None if m else r for r, m in zip(p["rows"], p["mask"])]
+        if len(vals) == 0:
+            return pl.DataFrame({"id": pl.Series([], dtype=pl.Int64), "v": pl.Series([], dtype=pl.List(pl.Int64))})
         return pl.DataFrame({"id": list(range(len(vals))), "v": vals})
-    df = pl.DataFrame({"id": list(range(len(p["rows"]))), "v": p["rows"]})
-    mask = pl.Series(p["mask"])
+    if len(p["rows"]) == 0:
+        df = pl.DataFrame({"id": pl.Series([], dtype=pl.Int64), "v": pl.Series([], dtype=pl.List(pl.Int64))})
+        mask = pl.Series(p["mask"], dtype=pl.Boolean)
+    else:
+        df = pl.DataFrame({"id": list(range(len(p["rows"]))), "v": p["rows"]})
+        mask = pl.Series(p["mask"], dtype=pl.Boolean)
     return df.with_columns(pl.when(mask).then(None).otherwise(pl.col("v")).alias("v"))
 
 
@@ -37,6 +45,8 @@ def observed(p):
     if p["op"] == "write_json":
         return [row["v"] for row in json.loads(out.write_json())]
     text = out.write_ndjson()
+    if not text.strip():
+        return []
     return [json.loads(line)["v"] for line in text.strip().split("\n")]
 
 

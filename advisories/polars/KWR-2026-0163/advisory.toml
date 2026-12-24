@@ -2,10 +2,10 @@ id = "KWR-2026-0163"
 package = "polars"
 title = "Streaming join with is_in or replace key expressions leaks _POLARS_TMP_* and drops right columns"
 symbols = ["polars.LazyFrame.collect", "polars.LazyFrame.join"]
-condition = "A LazyFrame join with engine=\"streaming\" uses is_in or replace on left_on or right_on (or a cross join with an equality of is_in expressions), for inner/left/right/full joins, or on left_on for semi/anti joins, with at least one surviving row."
+condition = "A LazyFrame join with engine='streaming' uses is_in or replace on left_on or right_on (or a cross join with an equality of is_in expressions), for inner/left/right/full joins, or on left_on for semi/anti joins, with at least one surviving row."
 consequence = "Temporary _POLARS_TMP_* key columns leak into the output, and a downstream select can silently drop right-side payload columns and return the wrong columns."
-workaround = "Collect with engine=\"in-memory\", or rewrite a cross-join boolean equality as (s & d) | (~s & ~d) so it is not lowered to an equi-join key."
-limits = "Only is_in and replace key expressions are tested; other expressions that trigger temporary join-key lowering may also be affected."
+workaround = "Collect with engine='in-memory', or rewrite a cross-join boolean equality as (s & d) | (~s & ~d) so it is not lowered to an equi-join key."
+limits = "Only is_in and replace key expressions are tested (cast and str.to_lowercase keys are unaffected on 1.42.1). Earlier releases 0.19.3-0.20.31 are imprecise and 1.25.2-1.30.0 are partial in measured.json."
 keywords = { engine = "streaming" }
 kind = "wrong rows or labels"
 typical = "rare"

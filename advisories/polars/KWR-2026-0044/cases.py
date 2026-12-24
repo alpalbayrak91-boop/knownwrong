@@ -7,6 +7,8 @@ def cases():
          {"ctx": "over", "transform": "cum_sum", "g": [1, 1, 1], "x": [1, 2, None]}),
         ("group_by cum_sum().count() with null", True,
          {"ctx": "group_by", "transform": "cum_sum", "g": [1, 1, 1, 2, 2], "x": [1, 2, None, 4, 5]}),
+        ("over cum_min().count() with null", True,
+         {"ctx": "over", "transform": "cum_min", "g": [1, 1, 1], "x": [1, 2, None]}),
         ("group_by shift(1).count() on non-null input", True,
          {"ctx": "group_by", "transform": "shift", "g": [1, 1, 1], "x": [1, 2, 3]}),
         ("over diff().count() on non-null input", True,
@@ -28,6 +30,8 @@ def _expr(transform):
         return e.cum_sum()
     if transform == "cum_max":
         return e.cum_max()
+    if transform == "cum_min":
+        return e.cum_min()
     if transform == "shift":
         return e.shift(1)
     if transform == "diff":
@@ -61,7 +65,7 @@ def expected(p):
     counts = {}
     t = p["transform"]
     for g, vals in groups.items():
-        if t in ("plain", "cum_sum", "cum_max", "sort"):
+        if t in ("plain", "cum_sum", "cum_max", "cum_min", "sort"):
             counts[g] = sum(1 for v in vals if v is not None)
         elif t == "shift":
             shifted = [None] + vals[:-1]
