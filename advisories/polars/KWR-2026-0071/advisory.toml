@@ -9,11 +9,12 @@ symbols = [
     "polars.Expr.rolling_min",
     "polars.Expr.rolling_max",
 ]
-condition = "rolling_mean, rolling_sum, rolling_var, rolling_std, rolling_min, or rolling_max (Expr or Series) is called with explicit weights, center=True, min_samples < window_size, and non-null rows emitting at least one partial centered edge window."
-consequence = "Edge rows use weights from the wrong positions (and mean, var, std divide by the wrong weight sum), returning plausible but biased floats with no error or warning."
-workaround = "Set min_samples=window_size and compute partial centered edge rows explicitly from the in-bounds values and their aligned weights."
+condition = "You call rolling_mean, rolling_sum, rolling_var, rolling_std, rolling_min, or rolling_max with explicit weights, center=True, and min_samples smaller than window_size on non-empty data that produces at least one partial edge window."
+consequence = "Edge rows pair values with weights from the wrong window positions, and mean, variance, and standard deviation divide by the wrong weight sum, returning plausible but biased numbers without any error."
+workaround = "Set min_samples=window_size so Polars only computes full windows, and compute the partial edge rows separately from the in-bounds values and their matching weights."
 keywords = { center = true }
-right_by_chance = "Rolling sum, min, and max can coincide when weights are equal or pick the same extremum, and zero-row or all-null outputs have no partial windows."
+right_by_chance = "Rolling sum, min, and max can match by coincidence when all weights are equal or pick the same extreme value, and empty or all-null inputs produce no partial windows."
+limits = "Automated tests avoid 1-element or constant-value rolling_std windows and Float32 rolling_std edge cases where even Polars 1.33.0 can return NaN or lose precision from floating-point rounding."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/24126"

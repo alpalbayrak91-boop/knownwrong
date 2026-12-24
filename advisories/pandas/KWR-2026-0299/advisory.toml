@@ -1,12 +1,13 @@
 id = "KWR-2026-0299"
 package = "pandas"
-title = "Series.rank ties different values that are 1e-13 or less apart in nullable Float columns"
+title = "Series.rank ties distinct values within 1e-13 in nullable Float columns"
 symbols = ["pandas.Series.rank"]
-condition = "The Series is Float64 or Float32 (nullable, capital F) and has two different values that are 1e-13 or less apart; method is not 'first'. From pandas 1.5 on it must also have at least one missing value."
-consequence = "The close values get the same rank, as if they were equal. Small p-values, for example, all share one rank."
-workaround = "Convert to NumPy floats first: s.astype('float64').rank()."
+condition = "The Series uses nullable Float64 or Float32 (capital F), contains two distinct values within 1e-13 of each other, method is not 'first', and from pandas 1.5 onward it contains at least one missing value."
+consequence = "Values that are 1e-13 or less apart are silently given the same rank as if they were equal, collapsing rankings of small numbers such as p-values."
+workaround = "Convert to standard NumPy floats before ranking: s.astype('float64').rank()."
 kind = "wrong numeric value"
 typical = "rare"
+limits = "DataFrame.rank on nullable Float64 or Float32 columns was not fixed in pandas 2.1.0 and remains affected there."
 issue = "https://github.com/pandas-dev/pandas/issues/52471"
 fixes = ["https://github.com/pandas-dev/pandas/pull/52496"]
 reported = 2023-04-05

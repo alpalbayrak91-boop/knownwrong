@@ -1,9 +1,9 @@
 id = "KWR-2026-0115"
 package = "pandas"
-title = "period_range ignores the frequency multiplier of Period start or end when freq is omitted"
+title = "period_range ignores frequency multipliers on Period bounds when freq is omitted"
 symbols = ["pandas.period_range"]
-condition = "period_range is called with freq omitted and a Period start or end whose frequency has a multiplier greater than 1 (such as '30min', '2h', '5D', or '2M'), producing more than one base step (periods >= 2, or end > start)."
-consequence = "The returned PeriodIndex keeps the multiplied dtype label but steps by one base unit instead of the multiplier, silently producing wrong timestamps and lengths."
+condition = "You call period_range without passing freq, give a Period start or end whose frequency has a multiplier greater than 1 (such as '30min', '2h', or '5D'), and request more than one period (periods >= 2, or end in a later base period than start)."
+consequence = "The returned PeriodIndex keeps the multiplied frequency label but steps by a single base unit instead of the multiplier, silently returning wrong dates and too many entries."
 workaround = "Pass freq=start.freq (or freq=end.freq) explicitly to period_range."
 kind = "wrong date or time"
 typical = "rare"

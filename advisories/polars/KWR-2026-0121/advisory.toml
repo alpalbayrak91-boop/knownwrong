@@ -1,6 +1,6 @@
 id = "KWR-2026-0121"
 package = "polars"
-title = "Weighted rolling aggregations misalign weights in leading partial windows when min_samples < window_size"
+title = "Weighted rolling aggregations misalign weights in leading partial windows"
 symbols = [
     "polars.Expr.rolling_mean",
     "polars.Expr.rolling_sum",
@@ -9,11 +9,11 @@ symbols = [
     "polars.Expr.rolling_min",
     "polars.Expr.rolling_max",
 ]
-condition = "rolling_mean, rolling_sum, rolling_var, rolling_std, rolling_min, or rolling_max (Expr or Series) is called with explicit weights, center=False (the default), and min_samples < window_size, emitting at least one leading partial window (n_rows >= min_samples)."
-consequence = "Leading partial windows use left-aligned weights (and mean, var, std divide by the full weight sum) instead of right-aligned weights, producing plausible but misweighted floats with no error or warning."
-workaround = "Set min_samples=window_size and calculate leading partial windows separately with right-aligned weights (renormalized for mean, var, and std)."
-right_by_chance = "Rolling sum, min, and max can agree when weights are equal or pick the same extremum in the leading partial window."
-limits = "sample() avoids rolling_std with min_samples=1 and window_size>2 because Polars 1.33.0 can return NaN from float rounding on 1-element weighted windows."
+condition = "You call rolling_mean, rolling_sum, rolling_var, rolling_std, rolling_min, or rolling_max with explicit weights, default center=False, and min_samples smaller than window_size on non-empty data with at least min_samples rows."
+consequence = "Leading partial windows apply weights from the start of the weight list instead of the end, and mean, variance, and standard deviation divide by the full weight sum, silently returning misweighted numbers."
+workaround = "Set min_samples=window_size so Polars only computes full windows, and compute the leading partial rows separately using the trailing slice of weights (divided by the partial weight sum for mean, variance, and standard deviation)."
+right_by_chance = "Rolling sum, min, and max can match by coincidence when weights are equal or pick the same extreme value in the leading window, and empty inputs have no partial windows."
+limits = "Automated tests avoid 1-element or constant-value rolling_std windows and Float32 rolling_std edge cases because Polars 1.33.0 can return NaN or lose precision from floating-point rounding."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/22868"

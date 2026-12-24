@@ -49,12 +49,15 @@ def _linkage_stdlib(x, method):
 
 def sample(rng: random.Random):
     method = rng.choice(["single", "complete", "average", "ward"])
-    above = rng.choice(["C0", "k", "grey"])
+    above = rng.choice(["C0", "k", "grey", "C1", "b"])
     orientation = rng.choice(["top", "bottom", "left", "right"])
     ct = rng.choice([None, 0.0, -1.0, 0.5, 3.0, 8.0, 20.0])
-    kind = rng.choice(["dup_pair_far", "two_dup_pairs", "dup_joined_low", "triple_dup", "all_pos", "direct_z"])
+    kind = rng.choice(["dup_pair_far", "two_dup_pairs", "dup_joined_low", "triple_dup", "all_same", "all_pos", "direct_z"])
     if kind == "dup_pair_far":
-        x = [[0.0, 0.0], [0.0, 0.0], [round(rng.uniform(8.0, 14.0), 3), 0.0]]
+        dim = rng.choice([1, 2, 3])
+        p0 = [0.0] * dim
+        p1 = [round(rng.uniform(8.0, 14.0), 3)] + [0.0] * (dim - 1)
+        x = [list(p0), list(p0), p1]
         return {"x": x, "method": method, "color_threshold": ct,
                 "above_threshold_color": above, "orientation": orientation}
     if kind == "two_dup_pairs":
@@ -71,6 +74,11 @@ def sample(rng: random.Random):
     if kind == "triple_dup":
         far = round(rng.uniform(9.0, 15.0), 3)
         x = [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [far, 0.0]]
+        return {"x": x, "method": method, "color_threshold": ct,
+                "above_threshold_color": above, "orientation": orientation}
+    if kind == "all_same":
+        n = rng.randint(2, 5)
+        x = [[1.0, 2.0] for _ in range(n)]
         return {"x": x, "method": method, "color_threshold": ct,
                 "above_threshold_color": above, "orientation": orientation}
     if kind == "all_pos":
@@ -95,12 +103,34 @@ def applies(p):
         ct = 0.7 * max(row[2] for row in z)
     if ct <= 0:
         return False
-    for a, b, h_parent, _ in z:
-        if h_parent >= ct:
-            for child in (int(a), int(b)):
-                if child >= n and z[child - n][2] == 0.0:
-                    return True
-    return False
+    above = p.get("above_threshold_color", "C0")
+    palette = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]
+    color_idx = [0]
+    hit = [False]
+
+    def walk(node, below):
+        if node < n:
+            return
+        a, b, h, _ = z[node - n]
+        a, b = int(a), int(b)
+        if h >= ct:
+            for child in (a, b):
+                if child >= n and z[child - n][2] < ct:
+                    c = palette[color_idx[0] % len(palette)]
+                    color_idx[0] += 1
+                    if z[child - n][2] == 0.0 and c != above:
+                        hit[0] = True
+                    walk(child, True)
+                else:
+                    walk(child, False)
+        else:
+            if not below:
+                color_idx[0] += 1
+            walk(a, True)
+            walk(b, True)
+
+    walk(2 * n - 2, False)
+    return hit[0]
 
 
 def workaround(p):

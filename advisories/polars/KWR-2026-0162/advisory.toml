@@ -1,11 +1,11 @@
 id = "KWR-2026-0162"
 package = "polars"
-title = "str.strptime and str.to_datetime with exact=False, strict=False return null for date-only Datetime strings"
+title = "str.strptime and str.to_datetime return null for date-only strings when exact=False and strict=False"
 symbols = ["polars.Expr.str.strptime", "polars.Series.str.strptime", "polars.Expr.str.to_datetime", "polars.Series.str.to_datetime"]
-condition = "Valid date-only strings (optionally with surrounding text) are parsed to Datetime of any unit or time zone with exact=False, strict=False, and a format without time components or timezone offset. This includes format=None in to_datetime."
-consequence = "Affected rows silently become null instead of midnight timestamps, so downstream aggregations or joins on the parsed column treat them as missing."
+condition = "A string column with at least one valid date-only value is parsed to a Datetime type using exact=False, strict=False, and a date-only format (or format=None when the first non-null value has no time part)."
+consequence = "Valid date-only rows silently become null instead of midnight timestamps, so downstream filters, joins, and aggregations treat them as missing."
 workaround = "Use exact=True (the default), or parse with str.to_date(format=..., exact=False, strict=False) and cast to Datetime."
-limits = "Hour-only formats such as '%Y-%m-%d %H' are also turned into null on affected releases (and parsed as midnight on 1.39.0), so the random rule test omits them."
+limits = "With strict=True, affected releases raise an error instead of returning null. Hour-only formats such as '%Y-%m-%d %H' are also turned into null on affected releases (and parsed as midnight on 1.39.0), so the random rule test omits them."
 keywords = { exact = false, strict = false }
 kind = "wrong date or time"
 typical = "rare"

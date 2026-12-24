@@ -18,12 +18,16 @@ def sample(rng: random.Random):
     api = rng.choice(["expr", "series"])
     n = rng.randint(1, 4)
     values = [_rand_decimal(rng) for _ in range(n)]
+    if rng.random() < 0.2:
+        values.append(None)
     return {"api": api, "values": values}
 
 
 def _inferred_scale(values):
     scale = 0
     for s in values:
+        if s is None:
+            continue
         frac = s.partition(".")[2]
         sig = len(frac.lstrip("0"))
         if sig > scale:
@@ -35,6 +39,8 @@ def applies(p):
     values = p["values"]
     inferred = _inferred_scale(values)
     for s in values:
+        if s is None:
+            continue
         frac = s.partition(".")[2]
         if frac.startswith("0") and len(frac.lstrip("0")) > 0 and len(frac) > inferred:
             return True
@@ -44,7 +50,8 @@ def applies(p):
 def workaround(p):
     import polars as pl
 
-    scale = max(len(s.partition(".")[2]) for s in p["values"])
+    non_null = [s for s in p["values"] if s is not None]
+    scale = max((len(s.partition(".")[2]) for s in non_null), default=0)
     if p.get("api") == "series":
         out = pl.Series("dec", p["values"], dtype=pl.String).cast(pl.Decimal(scale=scale))
     else:

@@ -7,25 +7,37 @@ def sample(rng: random.Random):
     method = rng.choice(METHODS)
     mode = rng.choice(["select", "with_columns"])
     dtype = rng.choice(["int", "str"])
-    n_rows = rng.choice([1, 2, 3])
+    use_col_other = rng.random() < 0.6
+    # On 0 rows, Polars broadcasts a literal argument to length 1 (even on fixed releases),
+    # so only sample 0 rows when `other` is a column name.
+    n_rows = rng.choice([0, 1, 2, 3, 4]) if use_col_other else rng.choice([1, 2, 3, 4])
     n_cols = rng.choice([1, 2, 3])
     pool = [1, 2, 3, 4, 5, 6] if dtype == "int" else ["a", "b", "c", "d", "e"]
 
     def rand_list():
-        return rng.sample(pool, rng.randint(0, 3))
+        if rng.random() < 0.1:
+            return None
+        k = rng.randint(0, 3)
+        return [rng.choice(pool) for _ in range(k)]
 
     data = {name: [rand_list() for _ in range(n_rows)] for name in ("x", "y", "z")}
     cols = rng.sample(["x", "y", "z"], n_cols)
-    if rng.random() < 0.5:
+    if use_col_other:
         data["w"] = [rand_list() for _ in range(n_rows)]
-        other = "w"
+        other = rng.choice(["w", "w", cols[0]])
     else:
-        other = rand_list()
+        other = [rng.choice(pool) for _ in range(rng.randint(0, 3))]
     return dict(data, cols=cols, other=other, mode=mode, method=method, dtype=dtype)
 
 
 def applies(p):
-    return len(p["cols"]) >= 2
+    if len(p["cols"]) < 2:
+        return False
+    first_col = p["cols"][0]
+    n_rows = len(p[first_col])
+    if p["mode"] == "with_columns" and n_rows == 0:
+        return False
+    return True
 
 
 def workaround(p):

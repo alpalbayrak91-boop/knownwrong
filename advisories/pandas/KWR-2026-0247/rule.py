@@ -12,6 +12,7 @@ _BOUNDS = {
     "int8": (-128, 127),
     "int16": (-32768, 32767),
     "int32": (-2147483648, 2147483647),
+    "int64": (-(2 ** 63), 2 ** 63 - 1),
     "uint8": (0, 255),
     "uint16": (0, 65535),
     "uint32": (0, 4294967295),
@@ -40,6 +41,8 @@ def sample(rng):
 
     dtype = rng.choice(_ALL_DTYPES)
     engine = rng.choice(["c", "python"])
+    if dtype == "int64":
+        engine = "python"
     lo, hi = _BOUNDS[dtype]
     candidates = [lo, hi]
     if lo > -(2 ** 63):
@@ -52,7 +55,11 @@ def sample(rng):
 
 def applies(p):
     val = int(p["val"]) if p.get("fn") == "array" else int(p["csv"].splitlines()[1])
-    lo, hi = _BOUNDS[p["dtype"]]
+    dtype = p["dtype"]
+    if dtype == "int64" and p.get("fn") != "array" and p.get("engine", "c") == "c":
+        if 2 ** 63 <= val <= 2 ** 64 - 1:
+            return False
+    lo, hi = _BOUNDS[dtype]
     return val < lo or val > hi
 
 

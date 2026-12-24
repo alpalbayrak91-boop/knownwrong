@@ -22,6 +22,17 @@ def cases():
     ]
 
 
+def _slice_polars(vals, offset, length):
+    n = len(vals)
+    start = n + offset if offset < 0 else offset
+    end = start + length
+    start = max(0, start)
+    end = min(n, end)
+    if end <= start:
+        return []
+    return vals[start:end]
+
+
 def observed(p):
     import polars as pl
 
@@ -53,7 +64,7 @@ def expected(p):
     op = p["op"]
     for k, vals in groups.items():
         if p["mode"] == "slice":
-            sub = vals[p["offset"]:p["offset"] + p["length"]]
+            sub = _slice_polars(vals, p["offset"], p["length"])
         else:
             sub = [v for v in vals if v is not None and v > p["threshold"]]
         non_null = [v for v in sub if v is not None]

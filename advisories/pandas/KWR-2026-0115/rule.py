@@ -11,6 +11,18 @@ def _parse_freq(freq_str):
     raise ValueError(freq_str)
 
 
+def _floor_dt(dt_str, code):
+    fmt = "%Y-%m-%d %H:%M:%S" if len(dt_str) > 16 else "%Y-%m-%d %H:%M"
+    dt = datetime.strptime(dt_str, fmt)
+    if code == "D":
+        return dt.replace(hour=0, minute=0, second=0, microsecond=0)
+    if code == "h":
+        return dt.replace(minute=0, second=0, microsecond=0)
+    if code == "min":
+        return dt.replace(second=0, microsecond=0)
+    return dt.replace(microsecond=0)
+
+
 def sample(rng):
     mode = rng.choice(["start_periods", "end_periods", "start_end"])
     code = rng.choice(["s", "min", "h", "D"])
@@ -18,7 +30,11 @@ def sample(rng):
     freq = f"{mult}{code}"
     pass_freq = rng.choice([False, False, True])
 
-    base = datetime(2002, 1, 1, 0, 0, 0) + timedelta(days=rng.randint(0, 60))
+    base = datetime(2002, 1, 1, 0, 0, 0) + timedelta(
+        days=rng.randint(0, 60),
+        hours=rng.choice([0, 0, 6, 12]),
+        minutes=rng.choice([0, 0, 15]),
+    )
     fmt = "%Y-%m-%d %H:%M:%S" if code == "s" else "%Y-%m-%d %H:%M"
 
     if mode == "start_periods":
@@ -39,8 +55,12 @@ def sample(rng):
             "periods": periods,
             "pass_freq": pass_freq,
         }
-    span_units = rng.choice([0, 1, mult, mult * 2, mult * 3 + 1])
-    end_dt = base + timedelta(seconds=span_units * _UNIT_SECONDS[code])
+    if code == "D" and rng.random() < 0.2:
+        base = base.replace(hour=2, minute=0)
+        end_dt = base.replace(hour=14, minute=30)
+    else:
+        span_units = rng.choice([0, 1, mult, mult * 2, mult * 3 + 1])
+        end_dt = base + timedelta(seconds=span_units * _UNIT_SECONDS[code])
     return {
         "mode": mode,
         "start": base.strftime(fmt),
@@ -53,13 +73,13 @@ def sample(rng):
 def applies(p):
     if p.get("pass_freq"):
         return False
-    _, mult = _parse_freq(p["freq"])
+    code, mult = _parse_freq(p["freq"])
     if mult <= 1:
         return False
     mode = p.get("mode", "start_periods")
     if mode in ("start_periods", "end_periods"):
         return p["periods"] >= 2
-    return p["end"] > p["start"]
+    return _floor_dt(p["end"], code) > _floor_dt(p["start"], code)
 
 
 def workaround(p):

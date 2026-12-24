@@ -94,6 +94,20 @@ def observed(p):
     return [None if v is None else v.isoformat() for v in out.to_list()]
 
 
+def _infer_fmt_from_first(values):
+    for s in values:
+        if s is None:
+            continue
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+            return "%Y-%m-%d"
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", s):
+            return "%Y-%m-%d %H:%M:%S"
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}", s):
+            return "%Y-%m-%dT%H:%M:%S"
+        return None
+    return None
+
+
 def expected(p):
     # Documented contract: strptime/to_datetime parses the date portion (plus zero
     # time when the format has no time fields) for Datetime, or the Date itself.
@@ -101,23 +115,29 @@ def expected(p):
     fmt = p["fmt"]
     dname = p.get("dtype", "Datetime_ns")
     exact = p["exact"]
+    inferred = _infer_fmt_from_first(p["values"]) if fmt is None else fmt
     out = []
     for s in p["values"]:
         if s is None:
             out.append(None)
             continue
-        if fmt is None:
-            dt = datetime.datetime.fromisoformat(s)
+        if fmt is None and inferred is None:
+            try:
+                dt = datetime.datetime.fromisoformat(s)
+            except ValueError:
+                out.append(None)
+                continue
         else:
+            use_fmt = inferred
             target = s
-            if not exact:
-                m = re.search(_FMT_PATTERNS[fmt], s)
+            if not exact and use_fmt in _FMT_PATTERNS:
+                m = re.search(_FMT_PATTERNS[use_fmt], s)
                 if not m:
                     out.append(None)
                     continue
                 target = m.group(0)
             try:
-                dt = datetime.datetime.strptime(target, fmt)
+                dt = datetime.datetime.strptime(target, use_fmt)
             except ValueError:
                 out.append(None)
                 continue

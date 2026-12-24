@@ -1,12 +1,21 @@
 id = "KWR-2026-0279"
 package = "scipy"
-title = "scipy.signal.ss2tf truncates numerator coefficients to integers when A, B, C, D are integer arrays"
-symbols = ["scipy.signal.ss2tf"]
-condition = "A, B, C and D are all integer-typed and the floating-point characteristic-polynomial calculation puts a nonzero numerator coefficient just below its exact integer value; ss2tf allocates the numerator with an integer dtype and truncates that coefficient toward zero."
-consequence = "An analyst receives plausible-looking transfer-function coefficients with missing units, such as [0, 0, 0, 4] instead of [0, 0, 1, 5], without any warning."
+title = "scipy.signal.ss2tf truncates numerator coefficients when A, B, C, D are all integer arrays"
+symbols = [
+    "scipy.signal.ss2tf",
+    "scipy.signal.ss2zpk",
+    "scipy.signal.StateSpace.to_tf",
+    "scipy.signal.StateSpace.to_zpk",
+    "scipy.signal.lti.to_tf",
+    "scipy.signal.dlti.to_tf",
+]
+condition = "A, B, C and D are all integer-typed (including unsigned ints and mixed integer dtypes). The numerator output array inherits an integer dtype, so floating-point values just below an integer truncate toward zero and negative values wrap in unsigned dtypes."
+consequence = "Numerator coefficients lose units silently, such as [0, 0, 0, 4] instead of [0, 0, 1, 5], with no warning from ss2tf. Wrapper methods to_tf and to_zpk also return wrong transfer functions or zeros."
 workaround = "Convert A, B, C and D to floating-point arrays before calling ss2tf, for example with np.asarray(x, dtype=float)."
+right_by_chance = "Whether an integer system is truncated depends on floating-point rounding inside the characteristic-polynomial computation, so roughly a third of random integer systems round at or above the exact integer and return the right values by chance."
+limits = "sample() tests ss2tf across signed integer and float dtypes and 2x2-4x4 systems; unsigned wrap-around and wrapper methods (ss2zpk, StateSpace/lti/dlti.to_tf, StateSpace.to_zpk) were verified with probe."
 kind = "wrong numeric value"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scipy/scipy/issues/13140"
 fixes = ["https://github.com/scipy/scipy/pull/13141"]
 reported = 2020-11-25

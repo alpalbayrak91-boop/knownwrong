@@ -25,8 +25,6 @@ def observed(p):
 
 
 def expected(p):
-    # Definition of a rank: position in sorted order; equal values share the average, lowest or highest position, or count
-    # as one ("dense"); missing values have no rank.
     known = sorted(v for v in p["values"] if v is not None)
     distinct = sorted(set(known))
     seen, out = {}, []

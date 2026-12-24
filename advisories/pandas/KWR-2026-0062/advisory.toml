@@ -1,13 +1,13 @@
 id = "KWR-2026-0062"
 package = "pandas"
-title = "read_clipboard() misparses tab-separated text when a sampled line starts with a tab"
+title = "read_clipboard misparses tab-separated text when a sampled line starts with a tab"
 symbols = ["pandas.read_clipboard"]
-condition = "Clipboard text has at least two lines before the final newline with uniform tab counts across the first ten lines, and either (a) sep is default, the header has no leading tab, and a data row in the first ten lines starts with a tab (or spaces then a tab), or (b) the header starts with leading tab(s) for index columns and either sep='\\t' is passed or a data row has an empty cell."
-consequence = "Affected releases strip leading tabs during separator inference, fall back to whitespace parsing (shifting values left and splitting cells with spaces), and fail to infer index_col for leading header tabs."
-workaround = "Pass sep='\\t' explicitly to read_clipboard(), and pass index_col=list(range(n)) when the header line has n leading tabs for index columns."
+condition = "Clipboard text has at least two lines with uniform tab counts in the first ten lines, and either sep is omitted with an empty first cell on a sampled data row, or the header starts with leading tabs for index columns and sep='\\t' or empty cells appear."
+consequence = "Affected releases strip leading tabs when guessing the separator, fall back to splitting on any whitespace (shifting columns left or splitting cells that contain spaces), and fail to treat leading header tabs as index columns."
+workaround = "Pass sep='\\t' explicitly to read_clipboard, and pass index_col=list(range(n)) when the header line starts with n leading tabs for index columns."
 kind = "wrong rows or labels"
 typical = "rare"
-limits = "Text with only two lines and no trailing newline has one sampled line and falls back to whitespace on 1.3.0 as well; with a leading-tab header, default sep, and no empty/spaced cells, whitespace fallback happens to match via implicit index parsing."
+limits = "When cells contain internal spaces and sep is omitted, whitespace fallback can raise ParserError instead of silently returning shifted columns. Text with only two lines and no trailing newline falls back to whitespace on 1.3.0 as well."
 issue = "https://github.com/pandas-dev/pandas/issues/41108"
 fixes = ["https://github.com/pandas-dev/pandas/pull/41109"]
 reported = 2021-04-22

@@ -110,7 +110,7 @@ def observed(p):
 
     if method == "select":
         sel = [pl.col("row_id"), pl.col("group"), pl.col("value")]
-        if p.get("two_windows_diff_key"):
+        if p.get("two_windows_diff_key") or "group2" in (over_cols if isinstance(over_cols, list) else [over_cols]) or p.get("filter_column") == "group2" or p.get("overwrite") == "group2":
             sel.append(pl.col("group2"))
         ow_col = p["overwrite"]
         sel = [s for s in sel if ow_col is None or s.meta.output_name() != ow_col]

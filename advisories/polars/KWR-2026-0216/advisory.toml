@@ -1,6 +1,6 @@
 id = "KWR-2026-0216"
 package = "polars"
-title = "group_by slice() followed by first() or single-row reduction reads wrong row index"
+title = "group_by slice() followed by first() or a single-row reduction reads the wrong row"
 symbols = [
     "polars.Expr.slice",
     "polars.Expr.first",
@@ -9,11 +9,11 @@ symbols = [
     "polars.Expr.min",
     "polars.Expr.max",
 ]
-condition = "Inside group_by().agg() on a non-contiguous or reordered group (such as after sort_by), slicing with a resolved offset > 0 and reducing with first(), or sum/mean/min/max on a length-1 slice, reads row (first + offset) instead of the sliced row index."
-consequence = "A per-group value can silently come from another row or group (or return null bytes / segfault if out of bounds) while group keys remain correct."
-workaround = "Aggregate the full group (or sorted group) as a list without slice(), then index or reduce the slice in Python."
-right_by_chance = "Results coincide when first + offset equals the sliced row index or holds an equal value; out-of-bounds reads can return null bytes or segfault."
-limits = "sample() avoids cases where first + offset exceeds the table length (which segfault on Polars 0.20.16) and negative offsets reaching before index 0 of a group (a separate pre-1.7.1 clamping bug)."
+condition = "Inside group_by().agg() on a group whose rows are not contiguous in the table (or after sort_by), you slice with a non-zero start position and then call first(), or call sum(), mean(), min(), or max() on a slice that contains only one row."
+consequence = "Polars reads the wrong table row, silently pulling a value from another row or another group while keeping the group keys intact, or crashing if the shifted position falls past the end of the table."
+workaround = "Collect each group (or sorted group) into a list inside group_by().agg() without slice(), then slice and reduce each list in Python."
+right_by_chance = "The output matches by coincidence if the shifted position happens to land on the intended row or holds the same value."
+limits = "Automated tests avoid slices whose shifted position falls past the end of the table (which can crash on Polars 0.20.16) and negative offsets before the start of a group (a separate pre-1.7.1 bug)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18551"

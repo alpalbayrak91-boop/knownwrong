@@ -2,12 +2,11 @@ import random
 
 
 def sample(rng: random.Random):
-    n_rg = rng.choice([1, 2, 3, 4])
-    rgs = rng.choice([5, 10])
-    n_rows = n_rg * rgs
+    rgs = rng.choice([5, 10, 20])
+    n_rows = rng.choice([rgs, rgs + rgs // 2, 2 * rgs, 2 * rgs + 1, 2 * rgs + rgs // 2, 3 * rgs, 4 * rgs])
     n_cols = rng.choice([1, 2])
     parallel = rng.choice(["auto", "auto", "row_groups", "columns", "none"])
-    offset = rng.choice([0, 3, rgs - 2, rgs, rgs + 2, 2 * rgs])
+    offset = rng.choice([0, 3, max(0, rgs - 2), rgs, rgs + 2, min(n_rows - 1, 2 * rgs)])
     if offset > n_rows:
         offset = max(0, n_rows - 2)
     length = rng.choice([0, 2, 4, 6, rgs])
@@ -33,12 +32,15 @@ def applies(p):
     if p["length"] <= 0 or p["offset"] <= 0 or p["offset"] >= p["n_rows"]:
         return False
     rgs = p["row_group_size"]
-    n_rg = (p["n_rows"] + rgs - 1) // rgs
+    # Polars write_parquet(row_group_size=rgs) splits n_rows into max(1, n_rows // rgs)
+    # roughly equal row groups (not ceil(n_rows / rgs) with a short trailing group).
+    n_rg = max(1, p["n_rows"] // rgs)
     if n_rg < 2:
         return False
-    # Slice must reach a row group after the first (RG0 is rows 0..rgs-1).
+    rg0_rows = p["n_rows"] // n_rg
+    # Slice must reach a row group after the first (RG0 is rows 0..rg0_rows-1).
     end = min(p["n_rows"], p["offset"] + p["length"])
-    if end <= rgs:
+    if end <= rg0_rows:
         return False
     parallel = p.get("parallel", "auto")
     n_cols = p.get("n_cols", 1)

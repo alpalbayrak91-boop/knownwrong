@@ -83,6 +83,8 @@ def expected(p):
     rows = p["rows"]
     if dropna:
         rows = [r for r in rows if r[0] is not None and r[1] is not None]
+    if not rows:
+        return []
     r_labels = sorted({r[0] for r in rows if r[0] is not None})
     if any(r[0] is None for r in rows):
         r_labels.append(None)

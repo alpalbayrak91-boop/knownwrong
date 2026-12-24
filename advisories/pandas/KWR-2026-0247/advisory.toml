@@ -1,13 +1,13 @@
 id = "KWR-2026-0247"
 package = "pandas"
-title = "read_csv, read_table, and pd.array silently wrap out-of-range integers for integer dtypes"
+title = "read_csv, read_table, and pd.array silently wrap out-of-range integers"
 symbols = ["pandas.read_csv", "pandas.read_table", "pandas.array"]
-condition = "read_csv or read_table (engine='c' or 'python') reads an integer within int64/uint64 range into a narrower or incompatible integer dtype (nullable or NumPy), or pd.array converts a nullable integer array to a nullable integer dtype that cannot hold its values."
-consequence = "Out-of-range integers silently wrap modulo the dtype width, such as -1 becoming 255 in UInt8/uint8 or 2**63 becoming -2**63 in Int64, with no error or warning."
-workaround = "Read integer columns as strings with dtype=str (or inspect Python ints from a wider nullable array) and validate bounds before casting to the target integer dtype."
+condition = "read_csv or read_table reads an integer outside the requested integer dtype's range (except NumPy int64 with the C engine), or pd.array converts a nullable integer array to a narrower or incompatible nullable integer dtype."
+consequence = "Out-of-range integers silently wrap around instead of raising an error, turning values like -1 into 255 in UInt8 or uint8, or 2**63 into -2**63 in Int64 or Python-engine int64."
+workaround = "Read integer columns as strings with dtype=str (or inspect Python ints from a wider nullable array) and check bounds before casting to the target integer dtype."
 kind = "wrong numeric value"
 typical = "rare"
-limits = "With NumPy dtype='int64' and values in [2**63, 2**64 - 1], affected releases silently ignore the requested dtype and return uint64 without wrapping the numeric value."
+limits = "With NumPy dtype='int64' and values between 2**63 and 2**64 - 1, engine='c' silently ignores the requested dtype and returns uint64 without wrapping, whereas engine='python' wraps to negative values. Older releases (0.25.2 through 1.5.3) are partially affected across dtypes and engines."
 issue = "https://github.com/pandas-dev/pandas/issues/55232"
 fixes = ["https://github.com/DiversionCompany/pandas/pull/40", "https://github.com/DiversionCompany/pandas/pull/65", "https://github.com/pandas-dev/pandas/pull/68587"]
 reported = 2023-09-21

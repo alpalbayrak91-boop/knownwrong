@@ -1,13 +1,18 @@
 id = "KWR-2026-0081"
 package = "pandas"
-title = "Rolling.count() or sem() with min_periods=None permanently lowers min_periods to 0"
-symbols = ["pandas.Series.rolling", "pandas.DataFrame.rolling"]
-condition = "An integer-window Rolling object (Series, DataFrame, or GroupBy) is created with min_periods=None, .count() or .sem() is called before another aggregation on the same object, and at least one window has fewer than window non-NA values (and at least one non-NA value for aggregations other than sum)."
-consequence = "Calling .count() (directly or via .sem()) mutates self.min_periods to 0, so later aggregations on the same Rolling object silently return values for partial windows (or 0.0 for all-NA sum windows) instead of NaN."
-workaround = "Pass an explicit min_periods equal to the window size (or create a fresh Rolling object for the later aggregation)."
+title = "Calling count or sem on a rolling window makes later aggregations ignore min_periods"
+symbols = [
+    "pandas.Series.rolling",
+    "pandas.DataFrame.rolling",
+    "pandas.core.groupby.SeriesGroupBy.rolling",
+    "pandas.core.groupby.DataFrameGroupBy.rolling",
+]
+condition = "You create a fixed-size rolling window without setting min_periods, call count or sem on it, then reuse the same rolling object for another aggregation when at least one window is incomplete (with at least two values for std or var, or one for other non-sum operations)."
+consequence = "Calling count or sem permanently resets the rolling object's minimum observation requirement to zero, so later aggregations on that same object return numbers for incomplete windows (or 0.0 for all-missing sum windows) instead of missing values."
+workaround = "Pass min_periods equal to the window size explicitly, or create a new rolling object for the second aggregation."
 kind = "wrong aggregate"
 typical = "rare"
-limits = "Time-based offset windows (such as '2D') are not affected because min_periods=None already defaults to 1. Both 1.2.1 and 1.2.2 emit a FutureWarning from .count() with min_periods=None, which knownwrong's silence gate flags as not silent."
+limits = "Time-based windows (such as '2D') are unaffected because they already require only one observation by default. Both pandas 1.2.1 and 1.2.2 emit a FutureWarning when count is called without min_periods."
 issue = "https://github.com/pandas-dev/pandas/issues/39554"
 fixes = ["https://github.com/pandas-dev/pandas/pull/39604"]
 reported = 2021-02-02
