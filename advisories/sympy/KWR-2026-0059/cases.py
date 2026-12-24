@@ -1,42 +1,63 @@
-"""sympy Sum.expand() splits convergent infinite sums into divergent pieces (issue #21151)."""
-import math
+"""expand() splits infinite Sum and Integral objects across additive terms, turning convergent expressions into oo - oo."""
 
 
 def cases():
     return [
-        ("convergent sum, 3/(4k)", True, {"a": 3, "b": 4, "lo": 1}),
-        ("convergent sum, 1/(2k)", True, {"a": 1, "b": 2, "lo": 1}),
-        ("convergent sum, 5/(6k)", True, {"a": 5, "b": 6, "lo": 2}),
-        ("finite sum, 3/(4k)", False, {"a": 3, "b": 4, "lo": 1, "hi": 10}),
-        ("finite sum, 1/(2k)", False, {"a": 1, "b": 2, "lo": 1, "hi": 5}),
-        ("finite sum, 5/(6k)", False, {"a": 5, "b": 6, "lo": 2, "hi": 7}),
-        ("infinite sum of a single convergent term", False, {"a": 3, "b": 4, "lo": 1, "single": True}),
+        ("Sum -log(1+3/(4k))+3/(4k), 1..oo", True,
+         {"cls": "Sum", "via": "method", "form": "log", "a": 3, "b": 4, "inf": "pos", "basic": True}),
+        ("expand(Sum(1/k - 1/(k+1), 1..oo))", True,
+         {"cls": "Sum", "via": "func", "form": "tele", "a": 1, "b": 1, "inf": "pos", "basic": True}),
+        ("Integral(1/k - 1/(k+1), 1..oo).expand()", True,
+         {"cls": "Integral", "via": "method", "form": "tele", "a": 1, "b": 1, "inf": "pos", "basic": True}),
+        ("Sum(1/k - 1/(k+1), -oo..-3).expand()", True,
+         {"cls": "Sum", "via": "method", "form": "tele", "a": 1, "b": 1, "inf": "neg", "basic": True}),
+        ("finite Sum 1..10", False,
+         {"cls": "Sum", "via": "method", "form": "tele", "a": 1, "b": 1, "inf": "none", "basic": True}),
+        ("finite Integral 1..10", False,
+         {"cls": "Integral", "via": "func", "form": "tele", "a": 1, "b": 1, "inf": "none", "basic": True}),
+        ("infinite Sum with basic=False", False,
+         {"cls": "Sum", "via": "method", "form": "tele", "a": 1, "b": 1, "inf": "pos", "basic": False}),
+        ("infinite Sum of single term", False,
+         {"cls": "Sum", "via": "method", "form": "single", "a": 1, "b": 2, "inf": "pos", "basic": True}),
     ]
 
 
-def observed(p):
-    from sympy import Sum, log, oo, Rational, Symbol
+def _build(p):
+    from sympy import Integral, Rational, Sum, Symbol, log, oo
+
     k = Symbol("k")
-    a, b, lo = p["a"], p["b"], p["lo"]
-    hi = p.get("hi", oo)
-    if p.get("single"):
-        # Summand is a single term that converges on its own: 1/k**2.
-        expr = Sum(Rational(a, b) / k ** 2, (k, lo, hi))
+    a, b = p["a"], p["b"]
+    if p["form"] == "log":
+        body = -log(1 + Rational(a, b) / k) + Rational(a, b) / k
+    elif p["form"] == "tele":
+        body = Rational(a, 1) / k - Rational(a, 1) / (k + b)
     else:
-        expr = Sum(-log(1 + Rational(a, b) / k) + Rational(a, b) / k, (k, lo, hi))
-    expanded = expr.expand()
-    # Count how many separate Sum objects the expansion produced.
-    return int(expanded.count(Sum))
+        body = Rational(a, b) / k ** 2
+    if p["inf"] == "pos":
+        lim = (k, 1, oo)
+    elif p["inf"] == "neg":
+        lim = (k, -oo, -b - 2)
+    else:
+        lim = (k, 1, 8)
+    cls = Sum if p["cls"] == "Sum" else Integral
+    return cls, cls(body, lim)
+
+
+def observed(p):
+    from sympy import expand
+
+    cls, expr = _build(p)
+    if p["via"] == "func":
+        res = expand(expr, basic=p["basic"])
+    else:
+        res = expr.expand(basic=p["basic"])
+    return int(res.count(cls))
 
 
 def expected(p):
-    # A convergent infinite sum must stay a single Sum object after expand():
-    # splitting it into -Sum(log(1 + a/(b*k))) + Sum(a/(b*k)) produces two
-    # divergent series (the second is a harmonic series), which is not a valid
-    # rearrangement.  A finite sum may legitimately be split into two Sums.
-    # A single convergent term has nothing to split, so it stays one Sum.
-    # So the correct number of Sum objects is 1 for infinite limits and 2 for
-    # finite limits.
-    if "hi" in p:
+    # Infinite sums/integrals must not be split across additive terms (stays 1 object).
+    # Single-term bodies and basic=False also stay 1 object.
+    # Finite multi-term sums/integrals with basic=True split into 2 objects.
+    if p["inf"] == "none" and p["form"] != "single" and p["basic"]:
         return 2
     return 1
