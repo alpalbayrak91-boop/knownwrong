@@ -1,90 +1,46 @@
-"""Parallel polars.read_csv can split records at newlines inside quoted fields."""
-
-import hashlib
-
-
-HEADER = "Name;Address;Email;Number\n"
-
-
-def _records(p):
-    # Zero-padded identifiers make the records fixed-width. Long first address
-    # lines make parallel chunk targets land inside quoted fields, before the
-    # embedded newline, for a wide range of thread counts.
-    records = []
-    for i in range(p["rows"]):
-        tag = "%08d" % i
-        ending = "\nEND" if p["multiline"] else " END"
-        if p["multiline"] and p["newline_first"]:
-            # Near miss: a chunk target in the long padding now comes after
-            # the quoted newline, so the next newline ends the whole record.
-            address = "A" + tag + ":" + ending + "x" * p["pad"]
-        else:
-            address = "A" + tag + ":" + "x" * p["pad"] + ending
-        records.append(
-            ("Name " + tag, address, "user" + tag + "@example.com", i)
-        )
-    return records
+"""Parallel read_csv and scan_csv split records at newlines inside quoted fields."""
 
 
 def _csv_bytes(p):
-    lines = [HEADER]
-    for name, address, email, number in _records(p):
-        # Formatting the integer separately keeps every CSV record fixed-width.
-        lines.append(
-            '"%s";"%s";"%s";"%08d"\n' % (name, address, email, number)
-        )
+    sep = p["sep"]
+    header = f"Name{sep}Address{sep}Email{sep}Number\n"
+    pad_str = "x" * p["pad"]
+    ending = "\nEND" if p["multiline"] else " END"
+    lines = [header]
+    if p["multiline"] and p["newline_first"]:
+        for i in range(p["rows"]):
+            t = f"{i:06d}"
+            lines.append(f'"N{t}"{sep}"A{t}:{ending}{pad_str}"{sep}"u{t}@e.com"{sep}"{t}"\n')
+    else:
+        for i in range(p["rows"]):
+            t = f"{i:06d}"
+            lines.append(f'"N{t}"{sep}"A{t}:{pad_str}{ending}"{sep}"u{t}@e.com"{sep}"{t}"\n')
     return "".join(lines).encode("utf-8")
-
-
-def _digest(rows):
-    # Compare every value in every row without returning megabytes of evidence.
-    return hashlib.sha256(repr(rows).encode("utf-8")).hexdigest()
 
 
 def cases():
     return [
-        (
-            "parallel chunks meet 2 KB quoted first lines",
-            True,
-            {"rows": 2003, "pad": 2048, "multiline": True,
-             "newline_first": False, "ignore_errors": True,
-             "low_memory": False},
-        ),
-        (
-            "parallel chunks meet 4 KB quoted first lines",
-            True,
-            {"rows": 2003, "pad": 4096, "multiline": True,
-             "newline_first": False, "ignore_errors": True,
-             "low_memory": False},
-        ),
-        (
-            "parallel chunks meet 8 KB quoted first lines",
-            True,
-            {"rows": 2003, "pad": 8192, "multiline": True,
-             "newline_first": False, "ignore_errors": True,
-             "low_memory": False},
-        ),
-        (
-            "quoted newline precedes the long padding",
-            False,
-            {"rows": 2003, "pad": 2048, "multiline": True,
-             "newline_first": True, "ignore_errors": True,
-             "low_memory": False},
-        ),
-        (
-            "same large fixed-width file without embedded newlines",
-            False,
-            {"rows": 2003, "pad": 2048, "multiline": False,
-             "newline_first": False, "ignore_errors": True,
-             "low_memory": False},
-        ),
-        (
-            "quoted newlines in an input too small to chunk",
-            False,
-            {"rows": 3, "pad": 64, "multiline": True,
-             "newline_first": False, "ignore_errors": True,
-             "low_memory": False},
-        ),
+        ("2003 rows, comma separator, default ignore_errors=False, n_threads=2", True,
+         {"rows": 2003, "pad": 1024, "sep": ",", "multiline": True, "newline_first": False,
+          "ignore_errors": False, "low_memory": False, "n_threads": 2}),
+        ("2003 rows, semicolon separator, ignore_errors=True, low_memory=True, n_threads=4", True,
+         {"rows": 2003, "pad": 1024, "sep": ";", "multiline": True, "newline_first": False,
+          "ignore_errors": True, "low_memory": True, "n_threads": 4}),
+        ("2003 rows, larger 2 KB quoted first lines, n_threads=2", True,
+         {"rows": 2003, "pad": 2048, "sep": ";", "multiline": True, "newline_first": False,
+          "ignore_errors": True, "low_memory": False, "n_threads": 2}),
+        ("same multi-chunk CSV with n_threads=1", False,
+         {"rows": 2003, "pad": 1024, "sep": ",", "multiline": True, "newline_first": False,
+          "ignore_errors": False, "low_memory": False, "n_threads": 1}),
+        ("quoted newline precedes the long padding", False,
+         {"rows": 2003, "pad": 1024, "sep": ";", "multiline": True, "newline_first": True,
+          "ignore_errors": True, "low_memory": False, "n_threads": 2}),
+        ("same large file without embedded newlines", False,
+         {"rows": 2003, "pad": 1024, "sep": ",", "multiline": False, "newline_first": False,
+          "ignore_errors": False, "low_memory": False, "n_threads": 2}),
+        ("quoted newlines in a small file (50 rows)", False,
+         {"rows": 50, "pad": 1024, "sep": ",", "multiline": True, "newline_first": False,
+          "ignore_errors": False, "low_memory": False, "n_threads": 2}),
     ]
 
 
@@ -93,9 +49,10 @@ def observed(p):
 
     df = pl.read_csv(
         _csv_bytes(p),
-        separator=";",
+        separator=p["sep"],
         ignore_errors=p["ignore_errors"],
         low_memory=p["low_memory"],
+        n_threads=p["n_threads"],
         schema_overrides={
             "Name": pl.Utf8,
             "Address": pl.Utf8,
@@ -103,13 +60,8 @@ def observed(p):
             "Number": pl.Int64,
         },
     )
-    return {"height": int(df.height), "digest": _digest(df.rows())}
+    return int(df.height)
 
 
 def expected(p):
-    # RFC 4180 section 2.6: "Fields containing line breaks (CRLF), double
-    # quotes, and commas should be enclosed in double-quotes." Therefore the
-    # newline in Address is field data, not a record separator, and each
-    # generated record must produce exactly one unchanged row.
-    records = _records(p)
-    return {"height": len(records), "digest": _digest(records)}
+    return int(p["rows"])

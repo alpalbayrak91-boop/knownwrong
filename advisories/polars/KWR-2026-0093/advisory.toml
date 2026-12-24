@@ -1,10 +1,10 @@
 id = "KWR-2026-0093"
 package = "polars"
-title = "Adding a very large untyped integer literal to a typed integer literal silently returns null instead of widening to Int128"
-symbols = ["polars.lit", "polars.select"]
-condition = "An untyped integer literal outside both the Int64 and UInt64 ranges but within Int128 (the cases use 2**70 and -2**70) is added to a typed Int8, Int32, or Int64 literal, and the exact sum fits Int128."
-consequence = "The demonstrated expressions produce null (None from .item()) with no error instead of the exact integer sum."
-workaround = "For an exact result, explicitly construct both operands as Int128 so dynamic-integer supertype resolution is avoided, e.g. pl.lit(2**70, dtype=pl.Int128) + pl.lit(1, dtype=pl.Int128). Float64 only provides an approximation."
+title = "Arithmetic with untyped integers outside 64-bit range and typed integers silently returns null"
+symbols = ["polars.lit", "polars.select", "polars.col"]
+condition = "An untyped integer literal outside the 64-bit range (below -2**63 or at least 2**64, within Int128) is combined in arithmetic with a typed Int8..Int64 or UInt8..UInt64 literal or column, or a negative literal below -2**63 is combined with UInt128."
+consequence = "Arithmetic expressions silently return null instead of widening to Int128 or UInt128, and conditional expressions such as when/then/otherwise can raise InvalidOperationError."
+workaround = "Explicitly type the large literal and cast the other operand to Int128 (or UInt128 for non-negative unsigned values), e.g. pl.lit(2**70, dtype=pl.Int128) + pl.lit(1, dtype=pl.Int128)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/20829"

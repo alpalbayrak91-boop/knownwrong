@@ -1,10 +1,14 @@
 id = "KWR-2026-0013"
 package = "statsmodels"
-title = "samplesize_proportions_2indep_onetail ignores the sample size ratio in the null standard deviation"
-symbols = ["statsmodels.stats.proportion.samplesize_proportions_2indep_onetail"]
-condition = "The two groups have unequal sample sizes (ratio != 1) and the null hypothesis is the pooled-proportion one (the default, value=None), so the null standard deviation must be computed with the given ratio."
-consequence = "The required sample size can be off by tens of percent for unbalanced designs (e.g. about 175 instead of 143 for ratio 2), and the result looks plausible, so the error is easy to miss."
-workaround = "On the affected release, compute nobs1 directly from the corrected formula instead of passing anything through value: for the default two-sided pooled-null case, set p1=p2+diff, p_pooled=(p1+ratio*p2)/(1+ratio), std_null=sqrt(p_pooled*(1-p_pooled)*(1+1/ratio)), std_alt=sqrt(p1*(1-p1)+p2*(1-p2)/ratio), and nobs1=((z_(1-alpha/2)*std_null+z_power*std_alt)/abs(diff))**2, where z_power is the standard-normal quantile at the requested power. Alternatively, use a balanced design with ratio=1."
+title = "Two-proportion sample size and power ignore ratio in the null standard deviation"
+symbols = [
+    "statsmodels.stats.proportion.samplesize_proportions_2indep_onetail",
+    "statsmodels.stats.proportion.power_proportions_2indep",
+]
+condition = "Call samplesize_proportions_2indep_onetail or power_proportions_2indep with ratio != 1 (any alternative). In power_proportions_2indep, a non-zero value is also silently ignored instead of raising NotImplementedError."
+consequence = "Sample size and power can be off by tens of percent for unbalanced designs (for example 175 instead of 143, or power 0.68 instead of 0.82 at ratio 2), while looking plausible."
+workaround = "Compute p1 = prop2 + diff, p_pool = (p1 + ratio * prop2) / (1 + ratio), std_null = sqrt(p_pool * (1 - p_pool) * (1 + 1 / ratio)), and std_alt = sqrt(p1 * (1 - p1) + prop2 * (1 - prop2) / ratio), then pass std_null and std_alt to statsmodels.stats.power.normal_sample_size_one_tail or normal_power_het."
+limits = "Random tests keep value=0 because non-zero value raises NotImplementedError on fixed releases."
 kind = "wrong statistic"
 typical = "some"
 issue = "https://github.com/statsmodels/statsmodels/issues/8049"
