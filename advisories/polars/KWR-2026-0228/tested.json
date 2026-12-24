@@ -129,8 +129,8 @@
   },
   "example": {
    "ok": false,
-   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/polars/KWR-2026-0228/example.py\", line 9, in <module>\n    heaviest = cars.pivot(on=\"origin\", index=\"year\", values=\"model\", aggregate_function=pl.element().top_k_by(by=\"weight\", k=1).first())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-rwrbwmzo/env/lib/python3.12/site-packages/polars/_utils/deprecation.py\", line 128, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-rwrbwmzo/env/lib/python3.12/site-packages/polars/dataframe/frame.py\", line 9143, in pivot\n    self._df.pivot_expr(\npolars.exceptions.InvalidOperationError: explicit column references are not allowed in aggregate_function\n"
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/polars/KWR-2026-0228/example.py\", line 9, in <module>\n    heaviest = cars.pivot(on=\"origin\", index=\"year\", values=\"model\", aggregate_function=pl.element().top_k_by(by=\"weight\", k=1).first())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-rhmn_h0a/env/lib/python3.12/site-packages/polars/_utils/deprecation.py\", line 128, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-rhmn_h0a/env/lib/python3.12/site-packages/polars/dataframe/frame.py\", line 9143, in pivot\n    self._df.pivot_expr(\npolars.exceptions.InvalidOperationError: explicit column references are not allowed in aggregate_function\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

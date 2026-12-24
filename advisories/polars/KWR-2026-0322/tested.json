@@ -5,20 +5,36 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 60
+     "right": 2,
+     "wrong": 68
     },
     "other": {
-     "right": 340
+     "right": 330
     }
    },
    "python": "3.12.16",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'n': 300, 'layout': 'max_ext', 'op': '>=', 'binary': False, 'page_size': 16384, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "6",
+     "observed": "6",
+     "outcome": "right",
+     "payload": "{'n': 300, 'layout': 'max_ext', 'op': '>', 'binary': True, 'page_size': 16384, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 6}"
+    }
+   ],
    "workaround": {
-    "right": 60
+    "right": 70
    },
-   "wrong_without_warning": 60
+   "wrong_without_warning": 68
   },
   "example": {
    "ok": true,
@@ -31,10 +47,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 60
+     "right": 70
     },
     "other": {
-     "right": 340
+     "right": 330
     }
    },
    "python": "3.13.18",
@@ -46,46 +62,46 @@
      "expected": "2",
      "observed": "2",
      "outcome": "right",
-     "payload": "{'layout': 'max_ext', 'op': '==', 'binary': True, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 2}"
+     "payload": "{'n': 100, 'layout': 'max_ext', 'op': '>=', 'binary': False, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 2}"
     },
     {
      "applies": true,
-     "expected": "5",
-     "observed": "5",
+     "expected": "6",
+     "observed": "6",
      "outcome": "right",
-     "payload": "{'layout': 'max_ext', 'op': '>=', 'binary': False, 'page_size': 8192, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 5}"
+     "payload": "{'n': 200, 'layout': 'max_ext', 'op': '==', 'binary': True, 'page_size': 16384, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 6}"
     },
     {
      "applies": true,
      "expected": "3",
      "observed": "3",
      "outcome": "right",
-     "payload": "{'layout': 'min_prefix', 'op': '==', 'binary': False, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 3}"
+     "payload": "{'n': 150, 'layout': 'min_prefix', 'op': '<=', 'binary': False, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'n': 200, 'layout': 'max_ext', 'op': '==', 'binary': False, 'page_size': 16384, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "4",
+     "observed": "4",
+     "outcome": "right",
+     "payload": "{'n': 200, 'layout': 'min_empty', 'op': '==', 'binary': False, 'page_size': 2048, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 4}"
     },
     {
      "applies": true,
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'layout': 'min_empty', 'op': '<=', 'binary': False, 'page_size': 8192, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "1",
-     "observed": "1",
-     "outcome": "right",
-     "payload": "{'layout': 'min_empty', 'op': '<=', 'binary': False, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "1",
-     "observed": "1",
-     "outcome": "right",
-     "payload": "{'layout': 'max_ext', 'op': '>', 'binary': False, 'page_size': 8192, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
+     "payload": "{'n': 300, 'layout': 'max_ext', 'op': '>=', 'binary': False, 'page_size': 16384, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
     }
    ],
    "workaround": {
-    "right": 60
+    "right": 70
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +110,5 @@
    "output": "5\n5\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

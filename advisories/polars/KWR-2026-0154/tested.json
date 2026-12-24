@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 141
+     "wrong": 158
     },
     "other": {
-     "right": 259
+     "right": 242
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 141
+    "right": 158
    },
-   "wrong_without_warning": 141
+   "wrong_without_warning": 158
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 141
+     "right": 158
     },
     "other": {
-     "right": 259
+     "right": 242
     }
    },
    "python": "3.12.16",
@@ -43,10 +43,38 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[1, 'L0', 'R0'], [2, 'L1', 'R1'], [3, 'L2', 'R2']]",
-     "observed": "[[1, 'L0', 'R0'], [2, 'L1', 'R1'], [3, 'L2', 'R2']]",
+     "expected": "[[1, 'L0', 'R0'], [2, 'L1', 'R1'], [3, 'L2', 'R2'], [4, 'L3', 'R3']]",
+     "observed": "[[1, 'L0', 'R0'], [2, 'L1', 'R1'], [3, 'L2', 'R2'], [4, 'L3', 'R3']]",
      "outcome": "right",
-     "payload": "{'left': {'id': [1, 2, 3], 'data': ['L0', 'L1', 'L2']}, 'right': {'id': [1, 2, 3], 'data': ['R0', 'R1', 'R2']}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b USING (id)'}"
+     "payload": "{'left': {'id': [1, 2, 3, 4], 'data': ['L0', 'L1', 'L2', 'L3']}, 'right': {'id': [1, 2, 3, 4], 'data': ['R0', 'R1', 'R2', 'R3']}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a LEFT JOIN b USING (id)'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 10, 100], [1, 10, 101], [2, 11, 100], [2, 11, 101]]",
+     "observed": "[[1, 10, 100], [1, 10, 101], [2, 11, 100], [2, 11, 101]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2], 'data': [10, 11]}, 'right': {'id': [1, 2], 'data': [100, 101]}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a CROSS JOIN b'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 100], [2, 101], [3, 102], [4, 103]]",
+     "observed": "[[1, 100], [2, 101], [3, 102], [4, 103]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3, 4], 'data': [10, 11, 12, 13]}, 'right': {'id': [1, 2, 3, 4], 'data': [100, 101, 102, 103]}, 'sql': 'SELECT a.id, b.data AS d2 FROM a LEFT JOIN b USING (id)'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 1, 'R0']]",
+     "observed": "[[1, 1, 'R0']]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1], 'data': ['L0']}, 'right': {'id': [1], 'data': ['R0']}, 'sql': 'SELECT a.id AS lid, b.id AS rid, b.data AS d2 FROM a CROSS JOIN b'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 1, 'R0'], [2, 2, 'R1'], [3, 3, 'R2'], [4, 4, 'R3']]",
+     "observed": "[[1, 1, 'R0'], [2, 2, 'R1'], [3, 3, 'R2'], [4, 4, 'R3']]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3, 4], 'data': ['L0', 'L1', 'L2', 'L3']}, 'right': {'id': [1, 2, 3, 4], 'data': ['R0', 'R1', 'R2', 'R3']}, 'sql': 'SELECT a.id AS lid, b.id AS rid, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
     },
     {
      "applies": true,
@@ -54,38 +82,10 @@
      "observed": "[[1, 100], [1, 101], [2, 100], [2, 101]]",
      "outcome": "right",
      "payload": "{'left': {'id': [1, 2], 'data': [10, 11]}, 'right': {'id': [1, 2], 'data': [100, 101]}, 'sql': 'SELECT a.id, b.data AS d2 FROM a CROSS JOIN b'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[1, 10, 100], [2, 11, 101]]",
-     "observed": "[[1, 10, 100], [2, 11, 101]]",
-     "outcome": "right",
-     "payload": "{'left': {'id': [1, 2], 'data': [10, 11]}, 'right': {'id': [1, 2], 'data': [100, 101]}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[1, 100]]",
-     "observed": "[[1, 100]]",
-     "outcome": "right",
-     "payload": "{'left': {'id': [1], 'data': [10]}, 'right': {'id': [1], 'data': [100]}, 'sql': 'SELECT a.id, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[1, 'L0', 'R0'], [2, 'L1', 'R1']]",
-     "observed": "[[1, 'L0', 'R0'], [2, 'L1', 'R1']]",
-     "outcome": "right",
-     "payload": "{'left': {'id': [1, 2], 'data': ['L0', 'L1']}, 'right': {'id': [1, 2], 'data': ['R0', 'R1']}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[1, 10, 100], [2, 11, 101], [3, 12, 102]]",
-     "observed": "[[1, 10, 100], [2, 11, 101], [3, 12, 102]]",
-     "outcome": "right",
-     "payload": "{'left': {'id': [1, 2, 3], 'data': [10, 11, 12]}, 'right': {'id': [1, 2, 3], 'data': [100, 101, 102]}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
     }
    ],
    "workaround": {
-    "right": 141
+    "right": 158
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "{'id': [1, 2], 'order_status': ['open', 'pending'], 'audit_status': ['closed', 'shut']}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 139
+     "wrong": 134
     },
     "other": {
-     "right": 261
+     "right": 266
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 139
+    "right": 134
    },
-   "wrong_without_warning": 139
+   "wrong_without_warning": 134
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 139
+     "right": 134
     },
     "other": {
-     "right": 261
+     "right": 266
     }
    },
    "python": "3.12.16",
@@ -46,14 +46,7 @@
      "expected": "{'columns': ['idx', 'A'], 'rows': [[5, 48], [6, 4], [7, 16], [8, 7]]}",
      "observed": "{'columns': ['idx', 'A'], 'rows': [[5, 48], [6, 4], [7, 16], [8, 7]]}",
      "outcome": "right",
-     "payload": "{'csv': 'A\\n48\\n4\\n16\\n7\\n', 'row_index': 'idx', 'via': 'scan', 'offset': 5, 'include_file_paths': 'fpath', 'select': ['idx', 'A'], 'streaming': True, 'no_opt': False}"
-    },
-    {
-     "applies": true,
-     "expected": "{'columns': ['idx', 'A', 'B', 'C'], 'rows': [[1, 7, 47, 21], [2, 46, 45, 32]]}",
-     "observed": "{'columns': ['idx', 'A', 'B', 'C'], 'rows': [[1, 7, 47, 21], [2, 46, 45, 32]]}",
-     "outcome": "right",
-     "payload": "{'csv': 'A,B,C\\n7,47,21\\n46,45,32\\n', 'row_index': 'idx', 'via': 'method', 'offset': 1, 'include_file_paths': None, 'select': None, 'streaming': True, 'no_opt': True}"
+     "payload": "{'csv': 'A\\n48\\n4\\n16\\n7\\n', 'row_index': 'idx', 'via': 'scan', 'offset': 5, 'include_file_paths': 'fpath', 'select': ['idx', 'A'], 'streaming': True, 'no_opt': True}"
     },
     {
      "applies": true,
@@ -64,28 +57,35 @@
     },
     {
      "applies": true,
-     "expected": "{'columns': ['index', 'A', 'B', 'C'], 'rows': [[0, 21, 29, 38], [1, 1, 14, 40], [2, 11, 35, 37], [3, 11, 5, 35]]}",
-     "observed": "{'columns': ['index', 'A', 'B', 'C'], 'rows': [[0, 21, 29, 38], [1, 1, 14, 40], [2, 11, 35, 37], [3, 11, 5, 35]]}",
+     "expected": "{'columns': ['rid', 'B'], 'rows': [[0, 14], [1, 11], [2, 37], [3, 5]]}",
+     "observed": "{'columns': ['rid', 'B'], 'rows': [[0, 14], [1, 11], [2, 37], [3, 5]]}",
      "outcome": "right",
-     "payload": "{'csv': 'A,B,C\\n21,29,38\\n1,14,40\\n11,35,37\\n11,5,35\\n', 'row_index': 'index', 'via': 'method', 'offset': 0, 'include_file_paths': None, 'select': None, 'streaming': True, 'no_opt': False}"
+     "payload": "{'csv': 'A,B\\n1,14\\n40,11\\n35,37\\n11,5\\n', 'row_index': 'rid', 'via': 'scan', 'offset': 0, 'include_file_paths': 'fpath', 'select': ['rid', 'B'], 'streaming': True, 'no_opt': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['rid', 'B'], 'rows': [[1, 7]]}",
-     "observed": "{'columns': ['rid', 'B'], 'rows': [[1, 7]]}",
+     "expected": "{'columns': ['rid', 'A'], 'rows': [[5, 41], [6, 1], [7, 25], [8, 43]]}",
+     "observed": "{'columns': ['rid', 'A'], 'rows': [[5, 41], [6, 1], [7, 25], [8, 43]]}",
      "outcome": "right",
-     "payload": "{'csv': 'A,B\\n17,7\\n', 'row_index': 'rid', 'via': 'method', 'offset': 1, 'include_file_paths': None, 'select': ['rid', 'B'], 'streaming': True, 'no_opt': False}"
+     "payload": "{'csv': 'A\\n41\\n1\\n25\\n43\\n', 'row_index': 'rid', 'via': 'scan', 'offset': 5, 'include_file_paths': None, 'select': None, 'streaming': True, 'no_opt': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['idx', 'A', 'B'], 'rows': [[0, 41, 45], [1, 29, 44]]}",
-     "observed": "{'columns': ['idx', 'A', 'B'], 'rows': [[0, 41, 45], [1, 29, 44]]}",
+     "expected": "{'columns': ['index', 'A'], 'rows': [[0, 4], [1, 4]]}",
+     "observed": "{'columns': ['index', 'A'], 'rows': [[0, 4], [1, 4]]}",
      "outcome": "right",
-     "payload": "{'csv': 'A,B,C\\n41,45,18\\n29,44,20\\n', 'row_index': 'idx', 'via': 'scan', 'offset': 0, 'include_file_paths': None, 'select': ['idx', 'A', 'B'], 'streaming': True, 'no_opt': False}"
+     "payload": "{'csv': 'A\\n4\\n4\\n', 'row_index': 'index', 'via': 'scan', 'offset': 0, 'include_file_paths': None, 'select': None, 'streaming': True, 'no_opt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['A'], 'rows': [[20]]}",
+     "observed": "{'columns': ['A'], 'rows': [[20]]}",
+     "outcome": "right",
+     "payload": "{'csv': 'A\\n20\\n', 'row_index': 'rid', 'via': 'method', 'offset': 1, 'include_file_paths': None, 'select': ['A'], 'streaming': True, 'no_opt': True}"
     }
    ],
    "workaround": {
-    "right": 139
+    "right": 134
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (2, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 row_id \u2506 store \u2506 units \u2502\n\u2502 ---    \u2506 ---   \u2506 ---   \u2502\n\u2502 u32    \u2506 i64   \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0      \u2506 10    \u2506 25    \u2502\n\u2502 1      \u2506 20    \u2506 40    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\nshape: (2, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 row_id \u2506 store \u2506 units \u2502\n\u2502 ---    \u2506 ---   \u2506 ---   \u2502\n\u2502 u32    \u2506 i64   \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0      \u2506 10    \u2506 25    \u2502\n\u2502 1      \u2506 20    \u2506 40    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

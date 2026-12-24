@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 69
+     "wrong": 51
     },
     "other": {
-     "right": 331
+     "right": 349
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 69
+    "right": 51
    },
-   "wrong_without_warning": 69
+   "wrong_without_warning": 51
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 69
+     "right": 51
     },
     "other": {
-     "right": 331
+     "right": 349
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[4.0, 6.0, 6.0]",
-     "observed": "[4.0, 6.0, 6.0]",
+     "expected": "[8, 9, 9, 9, 9]",
+     "observed": "[8, 9, 9, 9, 9]",
      "outcome": "right",
-     "payload": "{'values': [4.0, 8.0, 12.0], 'lower': [None, 6.0, None], 'upper': 6.0, 'api': 'Series', 'dtype': 'f64'}"
+     "payload": "{'values': [-5, 12, 12, 11, 13], 'lower': [8, 0, None, 8, 8], 'upper': 9, 'api': 'Expr', 'dtype': 'i64'}"
     },
     {
      "applies": true,
-     "expected": "[1.0, 0.0, 3.0]",
-     "observed": "[1.0, 0.0, 3.0]",
+     "expected": "[10, 9, 5]",
+     "observed": "[10, 9, 5]",
      "outcome": "right",
-     "payload": "{'values': [12.0, -3.0, 3.0], 'lower': 0.0, 'upper': [1.0, None, None], 'api': 'Expr', 'dtype': 'f64'}"
+     "payload": "{'values': [13, 9, 5], 'lower': [None, None, None], 'upper': 10, 'api': 'Series', 'dtype': 'i64'}"
     },
     {
      "applies": true,
-     "expected": "[None, 5.0, 5.0, 5.0]",
-     "observed": "[None, 5.0, 5.0, 5.0]",
+     "expected": "[None, 5.0]",
+     "observed": "[None, 5.0]",
      "outcome": "right",
-     "payload": "{'values': [None, -4.0, -3.0, 4.0], 'lower': 5.0, 'upper': [9.0, None, 5.0, 8.0], 'api': 'Expr', 'dtype': 'f64'}"
+     "payload": "{'values': [None, 3.0], 'lower': 5.0, 'upper': [12.0, None], 'api': 'Series', 'dtype': 'f64'}"
     },
     {
      "applies": true,
-     "expected": "[4, 8, 4, None, 4]",
-     "observed": "[4, 8, 4, None, 4]",
+     "expected": "[8.0, 2.0, 2.0, 8.0, 2.0]",
+     "observed": "[8.0, 2.0, 2.0, 8.0, 2.0]",
      "outcome": "right",
-     "payload": "{'values': [-2, 8, 10, None, 4], 'lower': 4, 'upper': [None, 10, 4, None, 6], 'api': 'Expr', 'dtype': 'i64'}"
+     "payload": "{'values': [8.0, 15.0, -2.0, 8.0, -2.0], 'lower': 2.0, 'upper': [None, 2.0, 12.0, 8.0, None], 'api': 'Series', 'dtype': 'f64'}"
     },
     {
      "applies": true,
-     "expected": "[6.0, 6.0, 6.0, 6.0]",
-     "observed": "[6.0, 6.0, 6.0, 6.0]",
+     "expected": "[4.0, 10.0, 4.0, 4.0, 13.0]",
+     "observed": "[4.0, 10.0, 4.0, 4.0, 13.0]",
      "outcome": "right",
-     "payload": "{'values': [7.0, 6.0, 12.0, 12.0], 'lower': [0.0, None, None, 2.0], 'upper': 6.0, 'api': 'Expr', 'dtype': 'f64'}"
+     "payload": "{'values': [-2.0, 15.0, -1.0, 3.0, 13.0], 'lower': 4.0, 'upper': [10.0, 10.0, None, None, None], 'api': 'Expr', 'dtype': 'f64'}"
     },
     {
      "applies": true,
-     "expected": "[7, 7, 8]",
-     "observed": "[7, 7, 8]",
+     "expected": "[0, 2, None, 7]",
+     "observed": "[0, 2, None, 7]",
      "outcome": "right",
-     "payload": "{'values': [-2, 7, 12], 'lower': [7, None, None], 'upper': 8, 'api': 'Expr', 'dtype': 'i64'}"
+     "payload": "{'values': [0, 2, None, 12], 'lower': [None, None, None, None], 'upper': 7, 'api': 'Expr', 'dtype': 'i64'}"
     }
    ],
    "workaround": {
-    "right": 69
+    "right": 51
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[2, 5, 7]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

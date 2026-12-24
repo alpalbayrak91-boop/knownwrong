@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 75
+     "wrong": 53
     },
     "other": {
-     "right": 325
+     "right": 347
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 75
+    "right": 53
    },
-   "wrong_without_warning": 75
+   "wrong_without_warning": 53
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 75
+     "right": 53
     },
     "other": {
-     "right": 325
+     "right": 347
     }
    },
    "python": "3.12.16",
@@ -46,46 +46,46 @@
      "expected": "2",
      "observed": "2",
      "outcome": "right",
-     "payload": "{'n': 2, 'exprs': ['scalar', 'col'], 'scalar': 'lit', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+     "payload": "{'n': 2, 'exprs': ['scalar', 'col'], 'scalar': 'lit', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'no_opt': False, 'direct': False}"
     },
     {
      "applies": true,
      "expected": "6",
      "observed": "6",
      "outcome": "right",
-     "payload": "{'n': 6, 'exprs': ['col', 'scalar'], 'scalar': 'max', 'alias_scalar': False, 'two_cols': False, 'streaming': True, 'direct': False}"
+     "payload": "{'n': 6, 'exprs': ['scalar', 'col'], 'scalar': 'max', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'no_opt': False, 'direct': False}"
     },
     {
      "applies": true,
-     "expected": "2",
-     "observed": "2",
+     "expected": "4",
+     "observed": "4",
      "outcome": "right",
-     "payload": "{'n': 2, 'exprs': ['col', 'scalar'], 'scalar': 'lit', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
-    },
-    {
-     "applies": true,
-     "expected": "6",
-     "observed": "6",
-     "outcome": "right",
-     "payload": "{'n': 6, 'exprs': ['scalar', 'col'], 'scalar': 'last', 'alias_scalar': False, 'two_cols': False, 'streaming': True, 'direct': False}"
+     "payload": "{'n': 4, 'exprs': ['scalar', 'col'], 'scalar': 'lit', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'no_opt': False, 'direct': False}"
     },
     {
      "applies": true,
      "expected": "5",
      "observed": "5",
      "outcome": "right",
-     "payload": "{'n': 5, 'exprs': ['col', 'scalar'], 'scalar': 'last', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+     "payload": "{'n': 5, 'exprs': ['scalar', 'col'], 'scalar': 'sum', 'alias_scalar': False, 'two_cols': False, 'streaming': True, 'no_opt': False, 'direct': False}"
     },
     {
      "applies": true,
      "expected": "6",
      "observed": "6",
      "outcome": "right",
-     "payload": "{'n': 6, 'exprs': ['col', 'scalar'], 'scalar': 'sum', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+     "payload": "{'n': 6, 'exprs': ['col', 'scalar'], 'scalar': 'sum', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'no_opt': False, 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'n': 2, 'exprs': ['col', 'scalar'], 'scalar': 'first', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'no_opt': False, 'direct': False}"
     }
    ],
    "workaround": {
-    "right": 75
+    "right": 53
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "4\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

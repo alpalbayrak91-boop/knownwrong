@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.10.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 318
+    },
+    "other": {
+     "right": 82
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 318
+   },
+   "wrong_without_warning": 318
+  },
+  "example": {
+   "ok": true,
+   "output": "2**n*C0 + C0*(1 - n)\n"
+  }
+ },
+ "fixed": {
+  "version": "1.11",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 318
+    },
+    "other": {
+     "right": 82
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0']",
+     "outcome": "right",
+     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [1, -1, -2, 2], 'init': None}"
+    },
+    {
+     "applies": true,
+     "expected": "['0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0']",
+     "outcome": "right",
+     "payload": "{'fn': 'rsolve_hyper', 'c': [-2, 1], 'rhs': [-2, 1, 1], 'init': None}"
+    },
+    {
+     "applies": true,
+     "expected": "['0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0']",
+     "outcome": "right",
+     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [-1, 1, -2, -1], 'init': None}"
+    },
+    {
+     "applies": true,
+     "expected": "['0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0']",
+     "outcome": "right",
+     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [-2, -1, 1], 'init': None}"
+    },
+    {
+     "applies": true,
+     "expected": "['0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0']",
+     "outcome": "right",
+     "payload": "{'fn': 'rsolve', 'c': [9, -6, 1], 'rhs': [2, -1], 'init': None}"
+    },
+    {
+     "applies": true,
+     "expected": "['0', '0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0', '0']",
+     "outcome": "right",
+     "payload": "{'fn': 'rsolve', 'c': [-3, 1], 'rhs': [2, -2], 'init': [1]}"
+    }
+   ],
+   "workaround": {
+    "right": 318
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2**n*C0 + n\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
+}

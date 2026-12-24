@@ -5,20 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 53
+     "right": 24,
+     "wrong": 73
     },
     "other": {
-     "right": 347
+     "right": 303
     }
    },
    "python": "3.12.16",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1025",
+     "observed": "1025",
+     "outcome": "right",
+     "payload": "{'rows': 1025, 'pad': 2048, 'sep': ',', 'multiline': True, 'newline_first': True, 'ignore_errors': True, 'low_memory': False, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "1025",
+     "observed": "1025",
+     "outcome": "right",
+     "payload": "{'rows': 1025, 'pad': 2048, 'sep': ',', 'multiline': True, 'newline_first': True, 'ignore_errors': True, 'low_memory': True, 'n_threads': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "1025",
+     "observed": "1025",
+     "outcome": "right",
+     "payload": "{'rows': 1025, 'pad': 64, 'sep': '|', 'multiline': True, 'newline_first': False, 'ignore_errors': True, 'low_memory': False, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "2003",
+     "observed": "2003",
+     "outcome": "right",
+     "payload": "{'rows': 2003, 'pad': 256, 'sep': '\\t', 'multiline': True, 'newline_first': True, 'ignore_errors': True, 'low_memory': True, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "1025",
+     "observed": "1025",
+     "outcome": "right",
+     "payload": "{'rows': 1025, 'pad': 2048, 'sep': '|', 'multiline': True, 'newline_first': True, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "2003",
+     "observed": "2003",
+     "outcome": "right",
+     "payload": "{'rows': 2003, 'pad': 512, 'sep': '\\t', 'multiline': True, 'newline_first': True, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
+    }
+   ],
    "workaround": {
-    "right": 53
+    "right": 97
    },
-   "wrong_without_warning": 53
+   "wrong_without_warning": 73
   },
   "example": {
    "ok": true,
@@ -31,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 53
+     "right": 97
     },
     "other": {
-     "right": 347
+     "right": 303
     }
    },
    "python": "3.12.16",
@@ -43,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "2011",
-     "observed": "2011",
-     "outcome": "right",
-     "payload": "{'rows': 2011, 'pad': 512, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': True, 'low_memory': True, 'n_threads': 4}"
-    },
-    {
-     "applies": true,
      "expected": "2003",
      "observed": "2003",
      "outcome": "right",
-     "payload": "{'rows': 2003, 'pad': 512, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': True, 'n_threads': 4}"
+     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ';', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': True, 'n_threads': 2}"
     },
     {
      "applies": true,
-     "expected": "2003",
-     "observed": "2003",
+     "expected": "1500",
+     "observed": "1500",
      "outcome": "right",
-     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ';', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': True, 'n_threads': 4}"
+     "payload": "{'rows': 1500, 'pad': 64, 'sep': '|', 'multiline': True, 'newline_first': True, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
     },
     {
      "applies": true,
-     "expected": "2003",
-     "observed": "2003",
+     "expected": "1025",
+     "observed": "1025",
      "outcome": "right",
-     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
+     "payload": "{'rows': 1025, 'pad': 2048, 'sep': ',', 'multiline': True, 'newline_first': True, 'ignore_errors': True, 'low_memory': False, 'n_threads': 4}"
     },
     {
      "applies": true,
-     "expected": "2011",
-     "observed": "2011",
+     "expected": "1025",
+     "observed": "1025",
      "outcome": "right",
-     "payload": "{'rows': 2011, 'pad': 512, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': False, 'n_threads': 4}"
+     "payload": "{'rows': 1025, 'pad': 2048, 'sep': ',', 'multiline': True, 'newline_first': True, 'ignore_errors': True, 'low_memory': True, 'n_threads': 2}"
     },
     {
      "applies": true,
-     "expected": "2003",
-     "observed": "2003",
+     "expected": "1500",
+     "observed": "1500",
      "outcome": "right",
-     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ';', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
+     "payload": "{'rows': 1500, 'pad': 256, 'sep': ',', 'multiline': True, 'newline_first': True, 'ignore_errors': False, 'low_memory': True, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "1500",
+     "observed": "1500",
+     "outcome": "right",
+     "payload": "{'rows': 1500, 'pad': 256, 'sep': ';', 'multiline': True, 'newline_first': False, 'ignore_errors': True, 'low_memory': True, 'n_threads': 4}"
     }
    ],
    "workaround": {
-    "right": 53
+    "right": 97
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +138,5 @@
    "output": "2003\n2003\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

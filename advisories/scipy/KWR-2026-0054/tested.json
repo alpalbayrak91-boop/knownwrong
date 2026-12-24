@@ -5,25 +5,69 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 70
+     "right": 15,
+     "wrong": 59
     },
     "other": {
-     "right": 330
+     "right": 326
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'sylvester', 'a': [[(-1.5-0.5j), (0.25+0j)], [0j, (-3+0j)]], 'dt_a': 'complex128', 'b': [[-2.5, 0.0], [0.5, -2.5]], 'dt_b': 'float64', 'q': [[(2+0j), (0.5+0.5j)], [(-0.5-0.5j), (1+0j)]], 'dt_q': 'complex64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'sylvester', 'a': [[-3.0, 0.0, 0.0], [0.5, -2.0, 0.5], [0.0, 0.0, -2.0]], 'dt_a': 'float32', 'b': [[(-3+0.5j), (-0.25-0.25j), 0.25j], [0j, (-1.5+0.5j), (-0.25+0j)], [0j, 0j, (-1.5-0.5j)]], 'dt_b': 'complex64', 'q': [[(2-0.25j), (0.5+0.5j), (0.5+0.5j)], [(0.5+0.5j), (1-0.25j), 0.25j], [(-0.5+0.5j), (0.5-0.5j), (1.5-0.5j)]], 'dt_q': 'complex128'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'sylvester', 'a': [[-3.0]], 'dt_a': 'float32', 'b': [[-1, 0], [0, -1]], 'dt_b': 'int64', 'q': [[(1.5+0.5j), (0.5-0.25j)]], 'dt_q': 'complex128'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'continuous', 'a': [[-2.5, 0.0, -0.5], [-0.5, -1.5, -0.5], [0.0, 0.0, -2.5]], 'dt_a': 'float64', 'q': [[(2+0.5j), (-0.5-0.25j), (0.5+0.5j)], [(-0.5+0.25j), (2+0.25j), -0.25j], [0.5j, 0j, (2+0.5j)]], 'dt_q': 'complex64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "2.7755575615628914e-17",
+     "outcome": "right",
+     "payload": "{'fn': 'continuous', 'a': [[-3, -1, -1], [0, -3, 0], [0, 0, -3]], 'dt_a': 'int64', 'q': [[(2+0j), (-0.5+0j), (-0.5+0j)], [(0.5+0j), (1.5+0j), (-0.5+0j)], [(0.5+0j), (0.5+0j), (1+0j)]], 'dt_q': 'complex128'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'sylvester', 'a': [[-1, 1, -1], [0, -3, -1], [0, 0, -3]], 'dt_a': 'int64', 'b': [[-3.0]], 'dt_b': 'float64', 'q': [[(2+0j)], [(0.5+0j)], [0j]], 'dt_q': 'complex64'}"
+    }
+   ],
    "workaround": {
-    "right": 70
+    "right": 74
    },
-   "wrong_without_warning": 70
+   "wrong_without_warning": 59
   },
   "example": {
    "ok": true,
    "output": "3.1113\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

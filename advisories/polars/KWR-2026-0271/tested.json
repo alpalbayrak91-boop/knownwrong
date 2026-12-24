@@ -5,20 +5,20 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 64
+     "wrong": 136
     },
     "other": {
-     "right": 92
+     "right": 264
     }
    },
    "python": "3.13.18",
    "seed": 1,
-   "tested": 156,
+   "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 64
+    "right": 136
    },
-   "wrong_without_warning": 64
+   "wrong_without_warning": 136
   },
   "example": {
    "ok": true,
@@ -31,61 +31,61 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 64
+     "right": 136
     },
     "other": {
-     "right": 92
+     "right": 264
     }
    },
    "python": "3.13.18",
    "seed": 1,
-   "tested": 156,
+   "tested": 400,
    "unexpected": [
     {
      "applies": true,
-     "expected": "[0, 1, 1]",
-     "observed": "[0, 1, 1]",
+     "expected": "[0, 1, 2, 3, 3, 5]",
+     "observed": "[0, 1, 2, 3, 3, 5]",
      "outcome": "right",
-     "payload": "{'ts': ['2024-01-01T00:00:00', '2024-03-25T00:00:00', '2024-04-01T00:00:00'], 'period': '84d', 'offset': '-3mo', 'closed': 'right', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': None}"
+     "payload": "{'ts': ['2024-05-04T00:00:00', '2024-05-13T00:00:00', '2024-05-27T00:00:00', '2024-06-18T00:00:00', '2024-06-19T00:00:00', '2024-07-02T00:00:00'], 'period': '56d', 'offset': '-2mo', 'closed': 'right', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'date', 'time_zone': None}"
     },
     {
      "applies": true,
-     "expected": "[1, 2, 2]",
-     "observed": "[1, 2, 2]",
+     "expected": "[1, 2, 3, 3, 4]",
+     "observed": "[1, 2, 3, 3, 4]",
      "outcome": "right",
-     "payload": "{'ts': ['2024-02-01T00:00:00', '2024-02-28T00:00:00', '2024-03-01T00:00:00'], 'period': '1mo', 'offset': '-28d', 'closed': 'none', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'date', 'time_zone': None}"
+     "payload": "{'ts': ['2023-03-03T00:00:00', '2023-03-26T00:00:00', '2023-04-01T00:00:00', '2023-04-02T00:00:00', '2023-04-07T00:00:00'], 'period': '1mo', 'offset': '-28d', 'closed': 'both', 'container': 'dataframe', 'engine': 'streaming', 'dtype': 'date', 'time_zone': None}"
     },
     {
      "applies": true,
-     "expected": "[1, 2, 2]",
-     "observed": "[1, 2, 2]",
+     "expected": "[2, 2, 3, 4, 5]",
+     "observed": "[2, 2, 3, 4, 5]",
      "outcome": "right",
-     "payload": "{'ts': ['2024-03-31T00:00:00', '2024-04-01T00:00:00', '2024-04-01T01:00:00'], 'period': '24h', 'offset': '-1d', 'closed': 'right', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': 'Europe/Amsterdam'}"
-    },
-    {
-     "applies": true,
-     "expected": "[1, 2, 2]",
-     "observed": "[1, 2, 2]",
-     "outcome": "right",
-     "payload": "{'ts': ['2024-02-01T00:00:00', '2024-02-28T00:00:00', '2024-03-01T00:00:00'], 'period': '1mo', 'offset': '-28d', 'closed': 'left', 'container': 'lazyframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': None}"
-    },
-    {
-     "applies": true,
-     "expected": "[0, 1, 1]",
-     "observed": "[0, 1, 1]",
-     "outcome": "right",
-     "payload": "{'ts': ['2024-03-01T00:00:00', '2024-03-31T00:00:00', '2024-04-01T00:00:00'], 'period': '28d', 'offset': '-1mo', 'closed': 'left', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': None}"
+     "payload": "{'ts': ['2023-03-12T00:00:00', '2023-03-14T00:00:00', '2023-03-21T00:00:00', '2023-04-26T00:00:00', '2023-05-05T00:00:00'], 'period': '2mo', 'offset': '-56d', 'closed': 'none', 'container': 'dataframe', 'engine': 'streaming', 'dtype': 'date', 'time_zone': None}"
     },
     {
      "applies": true,
      "expected": "[1, 1, 1]",
      "observed": "[1, 1, 1]",
      "outcome": "right",
-     "payload": "{'ts': ['2024-03-31T00:00:00', '2024-04-01T00:00:00', '2024-04-01T01:00:00'], 'period': '1d', 'offset': '-24h', 'closed': 'right', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': 'Europe/Amsterdam'}"
+     "payload": "{'ts': ['2024-03-31T11:00:00', '2024-04-01T07:00:00', '2024-04-01T18:00:00'], 'period': '24h', 'offset': '-1d', 'closed': 'none', 'container': 'lazyframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': 'Europe/Amsterdam'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 1, 1, 3, 4]",
+     "observed": "[0, 1, 1, 3, 4]",
+     "outcome": "right",
+     "payload": "{'ts': ['2023-03-09T00:00:00', '2023-03-21T00:00:00', '2023-03-22T00:00:00', '2023-04-02T00:00:00', '2023-05-07T00:00:00'], 'period': '84d', 'offset': '-3mo', 'closed': 'left', 'container': 'dataframe', 'engine': 'in-memory', 'dtype': 'datetime', 'time_zone': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 1, 2, 2, 3, 4]",
+     "observed": "[0, 1, 2, 2, 3, 4]",
+     "outcome": "right",
+     "payload": "{'ts': ['2024-05-04T00:00:00', '2024-05-15T00:00:00', '2024-06-09T00:00:00', '2024-06-13T00:00:00', '2024-06-19T00:00:00', '2024-06-23T00:00:00'], 'period': '84d', 'offset': '-3mo', 'closed': 'both', 'container': 'dataframe', 'engine': 'streaming', 'dtype': 'datetime', 'time_zone': None}"
     }
    ],
    "workaround": {
-    "right": 64
+    "right": 136
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[0, 1, 0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

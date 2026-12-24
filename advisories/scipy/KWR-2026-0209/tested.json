@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 276
+     "right": 271
     },
     "other": {
-     "right": 124
+     "right": 129
     }
    },
    "python": "3.8.20",
@@ -39,27 +39,27 @@
     {
      "applies": true,
      "expected": "0.0",
-     "observed": "6.358337405032444e-06",
+     "observed": "5.026245117889516e-06",
      "outcome": "right",
-     "payload": "{'fn': 'eigvalsh', 'a': [[-3.84, (-0.21+0.28j), (-0.05-0.23j)], [(-0.21-0.28j), -4.04, (0.24-0.4j)], [(-0.05+0.23j), (0.24+0.4j), 2.18]], 'b': [[3.29, (-0.13+0.01j), (0.23+0.03j)], [(-0.13-0.01j), 2.69, (-0.12+0.02j)], [(0.23-0.03j), (-0.12-0.02j), 3.44]], 'type': 2, 'driver': 'gvd', 'lower': False, 'dtype': 'complex64'}"
+     "payload": "{'fn': 'eigvalsh', 'a': [[-3.84, (-0.21+0.28j), (-0.05-0.23j), (0.56+0.14j)], [(-0.21-0.28j), 3.23, (-0.53-0.33j), (-0.78-0.36j)], [(-0.05+0.23j), (-0.53+0.33j), 4.26, (-0.15-0.19j)], [(0.56-0.14j), (-0.78+0.36j), (-0.15+0.19j), -4.04]], 'b': [[2.82, (0.23-0.2j), (0.14+0.13j), (0.19+0.1j)], [(0.23+0.2j), 3.21, (0.01+0.02j), (-0.04-0.18j)], [(0.14-0.13j), (0.01-0.02j), 3.31, (0.03-0.12j)], [(0.19-0..."
     },
     {
      "applies": true,
      "expected": "0.0",
-     "observed": "8.186340334503939e-07",
+     "observed": "1.1901855501150749e-07",
      "outcome": "right",
-     "payload": "{'fn': 'eigvalsh', 'a': [[-2.94, 0.11], [0.11, -2.1]], 'b': [[2.52, 0.02], [0.02, 2.94]], 'type': 3, 'driver': 'gv', 'lower': True, 'dtype': 'float32'}"
+     "payload": "{'fn': 'eigvalsh', 'a': [[-2.44, -0.13, -0.5], [-0.13, 1.83, 0.74], [-0.5, 0.74, 2.79]], 'b': [[2.05, 0.23, -0.03], [0.23, 2.76, -0.04], [-0.03, -0.04, 3.25]], 'type': 3, 'driver': 'gvd', 'lower': False, 'dtype': 'float32'}"
     },
     {
      "applies": true,
      "expected": "0.0",
-     "observed": "1.7763568394002505e-15",
+     "observed": "9.103828801926284e-15",
      "outcome": "right",
-     "payload": "{'fn': 'eigvalsh', 'a': [[-2.86, -0.01], [-0.01, -1.84]], 'b': [[2.28, -0.2], [-0.2, 3.35]], 'type': 3, 'driver': 'gv', 'lower': False, 'dtype': 'float64'}"
+     "payload": "{'fn': 'eigh', 'a': [[-1.55, 0.64, -0.77, -0.48], [0.64, 2.48, -0.26, -0.46], [-0.77, -0.26, -3.52, 0.69], [-0.48, -0.46, 0.69, -2.53]], 'b': [[2.1, -0.23, -0.18, -0.17], [-0.23, 2.81, -0.12, -0.08], [-0.18, -0.12, 2.76, -0.12], [-0.17, -0.08, -0.12, 2.51]], 'type': 3, 'driver': None, 'lower': False, 'dtype': 'float64'}"
     }
    ],
    "workaround": {
-    "right": 276
+    "right": 271
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 276
+     "wrong": 271
     },
     "other": {
-     "right": 124
+     "right": 129
     }
    },
    "python": "3.8.20",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 276
+    "right": 271
    },
-   "wrong_without_warning": 276
+   "wrong_without_warning": 271
   },
   "example": {
    "ok": true,
    "output": "4.256511\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

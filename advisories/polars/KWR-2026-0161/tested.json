@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 95
+     "right": 99
     },
     "other": {
-     "right": 305
+     "right": 301
     }
    },
    "python": "3.13.18",
@@ -17,55 +17,55 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[2, 3, 4, 5]",
-     "observed": "[2, 3, 4, 5]",
+     "expected": "[1, 3, 5]",
+     "observed": "[1, 3, 5]",
      "outcome": "right",
-     "payload": "{'rows': [5, 2, 3, 3, 5, 4], 'n': 10, 'op': 'group_by_first', 'keep': 'first', 'maintain_order': True, 'engine': 'in-memory', 'parquet': False}"
+     "payload": "{'rows': [5, 1, 3], 'n': 10, 'tail_op': 'tail', 'op': 'unique', 'keep': 'first', 'maintain_order': True, 'engine': 'in-memory', 'parquet': False}"
     },
     {
      "applies": true,
-     "expected": "[1, 2, 3, 4, 5]",
-     "observed": "[1, 2, 3, 4, 5]",
+     "expected": "[1, 2, 5]",
+     "observed": "[1, 2, 5]",
      "outcome": "right",
-     "payload": "{'rows': [4, 2, 3, 5, 3, 1], 'n': 8, 'op': 'unique', 'keep': 'last', 'maintain_order': False, 'engine': 'in-memory', 'parquet': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[1, 4, 5]",
-     "observed": "[1, 4, 5]",
-     "outcome": "right",
-     "payload": "{'rows': [5, 5, 1, 4], 'n': 10, 'op': 'unique', 'keep': 'last', 'maintain_order': False, 'engine': 'in-memory', 'parquet': False}"
+     "payload": "{'rows': [5, 1, 2, 3, 1, 3], 'n': 5, 'tail_op': 'slice', 'op': 'group_by_first', 'keep': 'first', 'maintain_order': True, 'engine': 'in-memory', 'parquet': False, 'offset': -6}"
     },
     {
      "applies": true,
      "expected": "[1, 2, 4, 5]",
      "observed": "[1, 2, 4, 5]",
      "outcome": "right",
-     "payload": "{'rows': [4, 5, 1, 2, 2], 'n': 10, 'op': 'unique', 'keep': 'first', 'maintain_order': False, 'engine': 'in-memory', 'parquet': False}"
+     "payload": "{'rows': [1, 4, 5, 1, 2], 'n': 7, 'tail_op': 'tail', 'op': 'group_by_first', 'keep': 'first', 'maintain_order': True, 'engine': 'in-memory', 'parquet': True}"
     },
     {
      "applies": true,
-     "expected": "[1, 2, 3, 4, 5]",
-     "observed": "[1, 2, 3, 4, 5]",
+     "expected": "[3, 4]",
+     "observed": "[3, 4]",
      "outcome": "right",
-     "payload": "{'rows': [5, 2, 4, 1, 4, 3], 'n': 10, 'op': 'group_by_first', 'keep': 'first', 'maintain_order': True, 'engine': 'in-memory', 'parquet': False}"
+     "payload": "{'rows': [4, 3, 4, 4], 'n': 5, 'tail_op': 'tail', 'op': 'unique', 'keep': 'first', 'maintain_order': False, 'engine': 'in-memory', 'parquet': False}"
     },
     {
      "applies": true,
-     "expected": "[3, 5]",
-     "observed": "[3, 5]",
+     "expected": "[4, 5]",
+     "observed": "[4, 5]",
      "outcome": "right",
-     "payload": "{'rows': [3, 3, 5], 'n': 10, 'op': 'unique', 'keep': 'any', 'maintain_order': False, 'engine': 'in-memory', 'parquet': True}"
+     "payload": "{'rows': [4, 5], 'n': 10, 'tail_op': 'slice', 'op': 'group_by_first', 'keep': 'first', 'maintain_order': True, 'engine': 'in-memory', 'parquet': False, 'offset': -4}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 2, 5]",
+     "observed": "[1, 2, 5]",
+     "outcome": "right",
+     "payload": "{'rows': [5, 2, 1, 1, 1, 2, 2], 'n': 4, 'tail_op': 'tail', 'op': 'unique', 'keep': 'last', 'maintain_order': False, 'engine': 'in-memory', 'parquet': False}"
     }
    ],
    "workaround": {
-    "right": 95
+    "right": 99
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
-   "output": "shape: (4, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 region \u2502\n\u2502 ---    \u2502\n\u2502 str    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 south  \u2502\n\u2502 east   \u2502\n\u2502 west   \u2502\n\u2502 north  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+   "output": "shape: (4, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 region \u2502\n\u2502 ---    \u2502\n\u2502 str    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 east   \u2502\n\u2502 north  \u2502\n\u2502 south  \u2502\n\u2502 west   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
  "affected": {
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 95
+     "wrong": 99
     },
     "other": {
-     "right": 305
+     "right": 301
     }
    },
    "python": "3.13.18",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 95
+    "right": 99
    },
-   "wrong_without_warning": 95
+   "wrong_without_warning": 99
   },
   "example": {
    "ok": true,
    "output": "shape: (0, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 region \u2502\n\u2502 ---    \u2502\n\u2502 str    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

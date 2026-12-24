@@ -5,29 +5,20 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 1,
-     "wrong": 54
+     "wrong": 50
     },
     "other": {
-     "right": 345
+     "right": 350
     }
    },
    "python": "3.12.16",
    "seed": 1,
    "tested": 400,
-   "unexpected": [
-    {
-     "applies": true,
-     "expected": "['long_string_value_000', 'v41']",
-     "observed": "['long_string_value_000', 'v41']",
-     "outcome": "right",
-     "payload": "{'n': 130, 'n_long': 20, 'targets': ['v41', 'long_string_value_000', 'v41', 'zzz1'], 'binary': True, 'has_null': False, 'pushdown': True}"
-    }
-   ],
+   "unexpected": [],
    "workaround": {
-    "right": 55
+    "right": 50
    },
-   "wrong_without_warning": 54
+   "wrong_without_warning": 50
   },
   "example": {
    "ok": true,
@@ -40,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 55
+     "right": 50
     },
     "other": {
-     "right": 345
+     "right": 350
     }
    },
    "python": "3.12.16",
@@ -52,38 +43,24 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['v117', 'v56']",
-     "observed": "['v117', 'v56']",
+     "expected": "['v112', 'v130', 'v22', 'v27', 'v95']",
+     "observed": "['v112', 'v130', 'v22', 'v27', 'v95']",
      "outcome": "right",
-     "payload": "{'n': 140, 'n_long': 0, 'targets': ['v56', 'v117', 'absent_long_value_999', 'absent_long_value_999', 'absent_long_value_999'], 'binary': True, 'has_null': False, 'pushdown': True}"
+     "payload": "{'n': 160, 'n_long': 0, 'targets': ['v95', 'v22', 'v112', 'v130', 'v27', 'bbbbbbbbbbbbb', 'absent_long_value_999', 'absent_long_value_999'], 'binary': False, 'has_null': False, 'pushdown': True}"
     },
     {
      "applies": true,
-     "expected": "['long_string_value_013', 'long_string_value_016', 'v85']",
-     "observed": "['long_string_value_013', 'long_string_value_016', 'v85']",
+     "expected": "['long_string_value_002', 'long_string_value_008', 'v0', 'v100', 'v49', 'v93']",
+     "observed": "['long_string_value_002', 'long_string_value_008', 'v0', 'v100', 'v49', 'v93']",
      "outcome": "right",
-     "payload": "{'n': 160, 'n_long': 20, 'targets': ['v85', 'long_string_value_016', 'long_string_value_013', 'long_string_value_016'], 'binary': True, 'has_null': False, 'pushdown': True}"
+     "payload": "{'n': 129, 'n_long': 10, 'targets': ['zzz2', 'v93', 'v0', 'v49', 'v100', 'absent_long_value_999', 'long_string_value_008', 'long_string_value_002'], 'binary': True, 'has_null': False, 'pushdown': True}"
     },
     {
      "applies": true,
-     "expected": "['long_string_value_005', 'long_string_value_009', 'v0', 'v68', 'v69', 'v79']",
-     "observed": "['long_string_value_005', 'long_string_value_009', 'v0', 'v68', 'v69', 'v79']",
+     "expected": "['long_string_value_005', 'long_string_value_009', 'v69']",
+     "observed": "['long_string_value_005', 'long_string_value_009', 'v69']",
      "outcome": "right",
-     "payload": "{'n': 130, 'n_long': 10, 'targets': ['v0', 'v68', 'v69', 'v79', 'long_string_value_009', 'long_string_value_005'], 'binary': False, 'has_null': False, 'pushdown': True}"
-    },
-    {
-     "applies": true,
-     "expected": "['long_string_value_009', 'v12', 'v32', 'v54', 'v76']",
-     "observed": "['long_string_value_009', 'v12', 'v32', 'v54', 'v76']",
-     "outcome": "right",
-     "payload": "{'n': 160, 'n_long': 20, 'targets': ['v76', 'v32', 'v54', 'v12', 'long_string_value_009'], 'binary': False, 'has_null': False, 'pushdown': True}"
-    },
-    {
-     "applies": true,
-     "expected": "['v88']",
-     "observed": "['v88']",
-     "outcome": "right",
-     "payload": "{'n': 130, 'n_long': 0, 'targets': ['v88', 'absent_long_value_999', 'absent_long_value_999'], 'binary': False, 'has_null': False, 'pushdown': True}"
+     "payload": "{'n': 129, 'n_long': 10, 'targets': ['v69', 'long_string_value_009', 'long_string_value_009', 'long_string_value_005'], 'binary': False, 'has_null': False, 'pushdown': True}"
     },
     {
      "applies": true,
@@ -91,10 +68,24 @@
      "observed": "['v25', 'v26', 'v31', 'v39', 'v46']",
      "outcome": "right",
      "payload": "{'n': 129, 'n_long': 10, 'targets': ['v26', 'v39', 'v25', 'v31', 'v46'], 'binary': False, 'has_null': False, 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['v10', 'v58', 'v78', 'v86', 'v99']",
+     "observed": "['v10', 'v58', 'v78', 'v86', 'v99']",
+     "outcome": "right",
+     "payload": "{'n': 130, 'n_long': 0, 'targets': ['v86', 'v58', 'v99', 'v78', 'v10'], 'binary': False, 'has_null': False, 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['v19', 'v2', 'v5', 'v74', 'v91']",
+     "observed": "['v19', 'v2', 'v5', 'v74', 'v91']",
+     "outcome": "right",
+     "payload": "{'n': 130, 'n_long': 0, 'targets': ['v19', 'v5', 'v2', 'v74', 'v91', 'absent_long_value_999'], 'binary': False, 'has_null': False, 'pushdown': True}"
     }
    ],
    "workaround": {
-    "right": 55
+    "right": 50
    },
    "wrong_without_warning": 0
   },
@@ -103,5 +94,5 @@
    "output": "['v1', 'v2', 'v3', 'v4', 'v5']\n['v1', 'v2', 'v3', 'v4', 'v5']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

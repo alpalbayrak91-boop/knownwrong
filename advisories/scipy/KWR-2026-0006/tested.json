@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 93
+     "wrong": 101
     },
     "other": {
-     "right": 307
+     "right": 299
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 93
+    "right": 101
    },
-   "wrong_without_warning": 93
+   "wrong_without_warning": 101
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 93
+     "right": 101
     },
     "other": {
-     "right": 307
+     "right": 299
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[4, 0]",
-     "observed": "[4, 0]",
+     "expected": "[5, 0]",
+     "observed": "[5, 0]",
      "outcome": "right",
-     "payload": "{'rows': [[0, 0, 0, 0, 0, 0, 0], [-1, -1, 0, 0, 0, 0, 0], [0, 0, -1, 0, 0, 0, 0], [0, 0, 0, -1, 0, 0, 0], [0, 0, 0, 0, -1, 0, 0], [0, -1, 0, 0, 0, -1, 0], [0, 0, 0, 0, 0, 0, -1]], 'order': 'F', 'dtype': 'int32'}"
-    },
-    {
-     "applies": true,
-     "expected": "[3, 4]",
-     "observed": "[3, 4]",
-     "outcome": "right",
-     "payload": "{'rows': [[0, 0, 2, 0, 0, 0, 0], [0, 2, 0, 0, 0, 2, 0], [0, 0, 2, 0, 0, 0, 0], [2, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0], [0, 0, 2, 0, 0, 2, 0]], 'order': 'C', 'dtype': 'int32'}"
-    },
-    {
-     "applies": true,
-     "expected": "[3, 2]",
-     "observed": "[3, 2]",
-     "outcome": "right",
-     "payload": "{'rows': [[0, 2, 0, 0, 0], [0, 2, 2, 0, 0], [0, 0, 2, 0, 2], [2, 0, 2, 0, 0], [0, 0, 0, 0, 2]], 'order': 'NC', 'dtype': 'float64'}"
+     "payload": "{'rows': [[True, 0, 0, 0, 0, 0, 0], [0, True, 0, 0, 0, 0, 0], [True, 0, True, 0, 0, 0, 0], [0, 0, 0, True, 0, 0, 0], [0, 0, 0, 0, True, 0, 0], [0, 0, 0, 0, 0, True, 0], [0, True, 0, 0, 0, 0, True]], 'order': 'F', 'dtype': 'bool'}"
     },
     {
      "applies": true,
      "expected": "[3, 1]",
      "observed": "[3, 1]",
      "outcome": "right",
-     "payload": "{'rows': [[2, 0, 0, 0, 0, 0], [2, 2, 0, 0, 0, 0], [0, 0, 2, 2, 0, 0], [0, 0, 2, 2, 0, 0], [0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 2, 0], [0, 0, 0, 2, 0, 0]], 'order': 'F', 'dtype': 'int32'}"
+     "payload": "{'rows': [[-1, -1, 0, 0, 0, 0], [-1, -1, 0, 0, 0, 0], [0, 0, -1, 0, 0, 0], [0, -1, 0, 0, 0, 0], [0, -1, 0, -1, -1, 0]], 'order': 'F', 'dtype': 'float64'}"
     },
     {
      "applies": true,
-     "expected": "[1, 4]",
-     "observed": "[1, 4]",
+     "expected": "[2, 4]",
+     "observed": "[2, 4]",
      "outcome": "right",
-     "payload": "{'rows': [[0, 0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]], 'order': 'C', 'dtype': 'float64'}"
+     "payload": "{'rows': [[True, 0, True, 0, 0, 0], [0, True, 0, 0, 0, True], [0, 0, True, 0, True, 0], [0, 0, 0, True, 0, 0], [0, 0, True, 0, True, 0]], 'order': 'C', 'dtype': 'bool'}"
     },
     {
      "applies": true,
-     "expected": "[2, 0]",
-     "observed": "[2, 0]",
+     "expected": "[2, 3]",
+     "observed": "[2, 3]",
      "outcome": "right",
-     "payload": "{'rows': [[-1, 0, 0, 0], [-1, -1, 0, 0], [0, -1, 0, 0], [0, -1, 0, -1]], 'order': 'F', 'dtype': 'float64'}"
+     "payload": "{'rows': [[1, 0, 0, 0, 0], [1, 1, 0, 0, 1], [0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 0, 0]], 'order': 'F', 'dtype': 'int8'}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 0]",
+     "observed": "[3, 0]",
+     "outcome": "right",
+     "payload": "{'rows': [[1, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 1, 0, 0], [0, 0, 1, 1, 0, 0, 0]], 'order': 'F', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 4]",
+     "observed": "[2, 4]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 0, 0, -1, 0, 0], [0, -1, 0, 0, 0, -1], [-1, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, -1, 0], [0, 0, 0, 0, 0, 0]], 'order': 'C', 'dtype': 'float64'}"
     }
    ],
    "workaround": {
-    "right": 93
+    "right": 101
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "(2, 2)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

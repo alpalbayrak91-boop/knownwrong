@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.9",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 257
+    },
+    "other": {
+     "right": 143
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-0.4472136, 0.0]",
+     "observed": "[-0.4472136, 0.0]",
+     "outcome": "right",
+     "payload": "{'a': 1, 'b': -3, 'c': 1, 'sign': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, -0.20851441]",
+     "observed": "[0.0, -0.20851441]",
+     "outcome": "right",
+     "payload": "{'a': 2, 'b': 3, 'c': 4, 'sign': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 0.37796447]",
+     "observed": "[0.0, 0.37796447]",
+     "outcome": "right",
+     "payload": "{'a': 1, 'b': -3, 'c': 4, 'sign': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[-0.1767767, 0.0]",
+     "observed": "[-0.1767767, 0.0]",
+     "outcome": "right",
+     "payload": "{'a': 1, 'b': -4, 'c': -4, 'sign': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 0.20851441]",
+     "observed": "[0.0, 0.20851441]",
+     "outcome": "right",
+     "payload": "{'a': 2, 'b': -1, 'c': 3, 'sign': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, -0.14586499]",
+     "observed": "[0.0, -0.14586499]",
+     "outcome": "right",
+     "payload": "{'a': 3, 'b': -1, 'c': 4, 'sign': 1}"
+    }
+   ],
+   "workaround": {
+    "right": 257
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "(4*sqrt(3) - 12*I)/(12*sqrt(3) + 12*I)\n"
+  }
+ },
+ "affected": {
+  "version": "1.8",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 257
+    },
+    "other": {
+     "right": 143
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 257
+   },
+   "wrong_without_warning": 257
+  },
+  "example": {
+   "ok": true,
+   "output": "0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
+}

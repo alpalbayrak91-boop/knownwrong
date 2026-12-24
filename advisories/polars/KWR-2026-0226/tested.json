@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 79
+     "wrong": 63
     },
     "other": {
-     "right": 321
+     "right": 337
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 79
+    "right": 63
    },
-   "wrong_without_warning": 79
+   "wrong_without_warning": 63
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 79
+     "right": 63
     },
     "other": {
-     "right": 321
+     "right": 337
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'is_null': [True, False], 'values': [None, {'x': 5, 'y': 1}]}",
-     "observed": "{'is_null': [True, False], 'values': [None, {'x': 5, 'y': 1}]}",
+     "expected": "{'is_null': [True, False, False, False, False], 'values': [None, {'x': 5, 'y': 4}, {'x': 5, 'y': 1}, {'x': -5, 'y': -3}, {'x': 5, 'y': -2}]}",
+     "observed": "{'is_null': [True, False, False, False, False], 'values': [None, {'x': 5, 'y': 4}, {'x': 5, 'y': 1}, {'x': -5, 'y': -3}, {'x': 5, 'y': -2}]}",
      "outcome": "right",
-     "payload": "{'cond': [True, False], 's': [{'x': 2, 'y': 2}, {'x': 5, 'y': 1}], 'then_null': True, 'swap': False, 'struct': True}"
+     "payload": "{'cond': [True, False, None, False, None], 's': [{'x': None, 'y': -1}, {'x': 5, 'y': 4}, {'x': 5, 'y': 1}, {'x': -5, 'y': -3}, {'x': 5, 'y': -2}], 'then_null': True, 'swap': False, 'struct': True}"
     },
     {
      "applies": true,
-     "expected": "{'is_null': [False, False], 'values': [{'x': -2, 'y': 5}, {'x': -2, 'y': 2}]}",
-     "observed": "{'is_null': [False, False], 'values': [{'x': -2, 'y': 5}, {'x': -2, 'y': 2}]}",
+     "expected": "{'is_null': [False, False, False, False], 'values': [{'x': 1, 'y': -4}, {'x': None, 'y': -1}, {'x': 1, 'y': 0}, {'x': 1, 'y': -2}]}",
+     "observed": "{'is_null': [False, False, False, False], 'values': [{'x': 1, 'y': -4}, {'x': None, 'y': -1}, {'x': 1, 'y': 0}, {'x': 1, 'y': -2}]}",
      "outcome": "right",
-     "payload": "{'cond': [None, None], 's': [{'x': -2, 'y': 5}, {'x': -2, 'y': 2}], 'then_null': True, 'swap': False, 'struct': True}"
+     "payload": "{'cond': [False, False, False, None], 's': [{'x': 1, 'y': -4}, {'x': None, 'y': -1}, {'x': 1, 'y': 0}, {'x': 1, 'y': -2}], 'then_null': True, 'swap': False, 'struct': True}"
     },
     {
      "applies": true,
-     "expected": "{'is_null': [False, False, False], 'values': [{'x': 0, 'y': -5}, {'x': 3, 'y': 3}, {'x': 4, 'y': 4}]}",
-     "observed": "{'is_null': [False, False, False], 'values': [{'x': 0, 'y': -5}, {'x': 3, 'y': 3}, {'x': 4, 'y': 4}]}",
+     "expected": "{'is_null': [False, False, False, False], 'values': [{'x': -5, 'y': 4}, {'x': 1, 'y': -3}, {'x': 5, 'y': 3}, {'x': None, 'y': 0}]}",
+     "observed": "{'is_null': [False, False, False, False], 'values': [{'x': -5, 'y': 4}, {'x': 1, 'y': -3}, {'x': 5, 'y': 3}, {'x': None, 'y': 0}]}",
      "outcome": "right",
-     "payload": "{'cond': [False, None, None], 's': [{'x': 0, 'y': -5}, {'x': 3, 'y': 3}, {'x': 4, 'y': 4}], 'then_null': True, 'swap': False, 'struct': True}"
+     "payload": "{'cond': [False, False, False, False], 's': [{'x': -5, 'y': 4}, {'x': 1, 'y': -3}, {'x': 5, 'y': 3}, {'x': None, 'y': 0}], 'then_null': True, 'swap': False, 'struct': True}"
     },
     {
      "applies": true,
-     "expected": "{'is_null': [False, False, True], 'values': [{'x': 4, 'y': 2}, {'x': -3, 'y': 4}, None]}",
-     "observed": "{'is_null': [False, False, True], 'values': [{'x': 4, 'y': 2}, {'x': -3, 'y': 4}, None]}",
+     "expected": "{'is_null': [False, True, True], 'values': [{'x': 5, 'y': 5}, None, None]}",
+     "observed": "{'is_null': [False, True, True], 'values': [{'x': 5, 'y': 5}, None, None]}",
      "outcome": "right",
-     "payload": "{'cond': [False, False, True], 's': [{'x': 4, 'y': 2}, {'x': -3, 'y': 4}, {'x': 3, 'y': -4}], 'then_null': True, 'swap': False, 'struct': True}"
+     "payload": "{'cond': [False, True, True], 's': [{'x': 5, 'y': 5}, {'x': None, 'y': -4}, {'x': 1, 'y': -4}], 'then_null': True, 'swap': False, 'struct': True}"
     },
     {
      "applies": true,
-     "expected": "{'is_null': [True, False, False, False], 'values': [None, {'x': 1, 'y': -4}, {'x': 4, 'y': 3}, {'x': -2, 'y': 4}]}",
-     "observed": "{'is_null': [True, False, False, False], 'values': [None, {'x': 1, 'y': -4}, {'x': 4, 'y': 3}, {'x': -2, 'y': 4}]}",
+     "expected": "{'is_null': [False, False, False, False, True], 'values': [{'x': 0, 'y': 4}, {'x': 0, 'y': -2}, {'x': 0, 'y': -4}, {'x': 5, 'y': 4}, None]}",
+     "observed": "{'is_null': [False, False, False, False, True], 'values': [{'x': 0, 'y': 4}, {'x': 0, 'y': -2}, {'x': 0, 'y': -4}, {'x': 5, 'y': 4}, None]}",
      "outcome": "right",
-     "payload": "{'cond': [True, None, False, False], 's': [{'x': 4, 'y': 4}, {'x': 1, 'y': -4}, {'x': 4, 'y': 3}, {'x': -2, 'y': 4}], 'then_null': True, 'swap': False, 'struct': True}"
+     "payload": "{'cond': [False, False, None, False, True], 's': [{'x': 0, 'y': 4}, {'x': 0, 'y': -2}, {'x': 0, 'y': -4}, {'x': 5, 'y': 4}, {'x': 5, 'y': 4}], 'then_null': True, 'swap': False, 'struct': True}"
     },
     {
      "applies": true,
-     "expected": "{'is_null': [False, True, False], 'values': [{'x': -5, 'y': -1}, None, {'x': 5, 'y': -5}]}",
-     "observed": "{'is_null': [False, True, False], 'values': [{'x': -5, 'y': -1}, None, {'x': 5, 'y': -5}]}",
+     "expected": "{'is_null': [False, False, False, False], 'values': [{'x': 5, 'y': 5}, {'x': 5, 'y': -2}, {'x': -5, 'y': -1}, {'x': 1, 'y': 3}]}",
+     "observed": "{'is_null': [False, False, False, False], 'values': [{'x': 5, 'y': 5}, {'x': 5, 'y': -2}, {'x': -5, 'y': -1}, {'x': 1, 'y': 3}]}",
      "outcome": "right",
-     "payload": "{'cond': [False, True, None], 's': [{'x': -5, 'y': -1}, {'x': -5, 'y': 4}, {'x': 5, 'y': -5}], 'then_null': True, 'swap': False, 'struct': True}"
+     "payload": "{'cond': [False, False, False, False], 's': [{'x': 5, 'y': 5}, {'x': 5, 'y': -2}, {'x': -5, 'y': -1}, {'x': 1, 'y': 3}], 'then_null': True, 'swap': False, 'struct': True}"
     }
    ],
    "workaround": {
-    "right": 79
+    "right": 63
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "{'literal': [None, {'x': 3, 'y': 4}]}\n{'pt': [None, {'x': 3, 'y': 4}]}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }

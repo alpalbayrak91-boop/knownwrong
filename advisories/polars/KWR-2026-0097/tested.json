@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 80
+     "wrong": 71
     },
     "other": {
-     "right": 320
+     "right": 329
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 80
+    "right": 71
    },
-   "wrong_without_warning": 80
+   "wrong_without_warning": 71
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 80
+     "right": 71
     },
     "other": {
-     "right": 320
+     "right": 329
     }
    },
    "python": "3.13.18",
@@ -53,21 +53,21 @@
      "expected": "{'s': 9, 'n': 2}",
      "observed": "{'s': 9, 'n': 2}",
      "outcome": "right",
-     "payload": "{'a': [9, -6], 'slice': 'first', 'k': 2, 'offset': 0, 'extra': None, 'len_op': 'len', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+     "payload": "{'a': [9, -6], 'slice': 'first', 'k': 2, 'offset': 0, 'extra': 'lit', 'len_op': 'len', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
     },
     {
      "applies": true,
-     "expected": "{'s': 5, 'n': 5}",
-     "observed": "{'s': 5, 'n': 5}",
+     "expected": "{'s': 'x', 'n': 3}",
+     "observed": "{'s': 'x', 'n': 3}",
      "outcome": "right",
-     "payload": "{'a': [-3, 18, 0, 33, 5], 'slice': 'last', 'k': 6, 'offset': 0, 'extra': None, 'len_op': 'count', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+     "payload": "{'a': ['w', 'x', 'y'], 'slice': 'slice', 'k': 1, 'offset': 1, 'extra': 'lit', 'len_op': 'len', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
     },
     {
      "applies": true,
      "expected": "{'s': 11, 'n': 6}",
      "observed": "{'s': 11, 'n': 6}",
      "outcome": "right",
-     "payload": "{'a': [11, 50, 4, 14, 9, -8], 'slice': 'head', 'k': 2, 'offset': 0, 'extra': None, 'len_op': 'cast', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+     "payload": "{'a': [11, 50, 4, 14, 9, -8], 'slice': 'head', 'k': 2, 'offset': 0, 'extra': 'lit', 'len_op': 'cast', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
     },
     {
      "applies": true,
@@ -78,14 +78,14 @@
     },
     {
      "applies": true,
-     "expected": "{'s': -10, 'n': 6}",
-     "observed": "{'s': -10, 'n': 6}",
+     "expected": "{'s': 39, 'n': 5}",
+     "observed": "{'s': 39, 'n': 5}",
      "outcome": "right",
-     "payload": "{'a': [5, 14, 37, 25, -10, 2], 'slice': 'slice', 'k': 2, 'offset': 4, 'extra': None, 'len_op': 'len', 'engine': 'streaming', 'container': 'lazyframe', 'slice_pushdown': True}"
+     "payload": "{'a': [-8, 39, 10, 42, 47], 'slice': 'slice', 'k': 4, 'offset': 1, 'extra': None, 'len_op': 'cast', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
     }
    ],
    "workaround": {
-    "right": 80
+    "right": 71
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[{'first_amount': 12.5, 'total_rows': 4}]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
 }
