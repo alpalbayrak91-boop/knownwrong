@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,74 +256,46 @@
  "example_release": "1.3.5",
  "example": [
   {
-   "name": "min, Int64, ts not representable in float64",
+   "name": "df.agg min, Int64, ts not representable in float64",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1618556707013635840",
-   "expected": "1618556707013635762"
+   "observed": "[1618556707013635840]",
+   "expected": "[1618556707013635762]"
   },
   {
-   "name": "max, Int64, ts not representable in float64",
+   "name": "s.max, UInt64, 2**62 + 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1618556707013635840",
-   "expected": "1618556707013635763"
+   "observed": "[4611686018427387904]",
+   "expected": "[4611686018427387907]"
   },
   {
-   "name": "min, Int64, 2**53 + 1",
+   "name": "s.transform min, Int64 with NA, 2**53 + 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "9007199254740992",
-   "expected": "9007199254740993"
+   "observed": "[9007199254740992, 9007199254740992, 9007199254740992]",
+   "expected": "[9007199254740993, 9007199254740993, 9007199254740993]"
   },
   {
-   "name": "max, Int64, 2**53 + 1",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "9007199254740996",
-   "expected": "9007199254740995"
-  },
-  {
-   "name": "min, int64 (non-nullable) is exact",
+   "name": "df.min, int64 (non-nullable) is exact",
    "trigger": false,
    "outcome": "right",
-   "observed": "1618556707013635762",
-   "expected": "1618556707013635762"
+   "observed": "[1618556707013635762]",
+   "expected": "[1618556707013635762]"
   },
   {
-   "name": "max, int64 (non-nullable) is exact",
+   "name": "s.max, Int64, values below 2**53 are exact",
    "trigger": false,
    "outcome": "right",
-   "observed": "1618556707013635763",
-   "expected": "1618556707013635763"
+   "observed": "[9007199254740991]",
+   "expected": "[9007199254740991]"
   },
   {
-   "name": "min, Int64, values below 2**53 are exact",
+   "name": "df.agg min, Int64, 2**53 + 2 is exact in float64",
    "trigger": false,
    "outcome": "right",
-   "observed": "9007199254740989",
-   "expected": "9007199254740989"
-  },
-  {
-   "name": "max, Int64, values below 2**53 are exact",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "9007199254740991",
-   "expected": "9007199254740991"
-  },
-  {
-   "name": "min, Int64, 2**53 + 2 is exactly representable",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "9007199254740994",
-   "expected": "9007199254740994"
-  },
-  {
-   "name": "max, Int64, 2**53 + 2 is exactly representable",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "9007199254740996",
-   "expected": "9007199254740996"
+   "observed": "[9007199254740994]",
+   "expected": "[9007199254740994]"
   }
  ]
 }

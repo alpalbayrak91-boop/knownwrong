@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,74 +256,116 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "mul 1.0 on 2**53+1",
+   "name": "Timedelta mul 1.0 on 2**53+1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "9007199254740992",
    "expected": "9007199254740993"
   },
   {
-   "name": "floordiv 1.0 on 2**53+1",
+   "name": "Timedelta rmul 1.0 on 2**53+1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "9007199254740992",
    "expected": "9007199254740993"
   },
   {
-   "name": "mul 2.0 on 2**53+1",
+   "name": "Timedelta truediv 1.0 on 2**53+1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "9007199254740992",
+   "expected": "9007199254740993"
+  },
+  {
+   "name": "Timedelta floordiv 1.0 on 2**53+1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "9007199254740992",
+   "expected": "9007199254740993"
+  },
+  {
+   "name": "Timedelta mul -1.0 on 2**53+1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-9007199254740992",
+   "expected": "-9007199254740993"
+  },
+  {
+   "name": "Timedelta mul 2.0 on 2**53+1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "18014398509481984",
    "expected": "18014398509481986"
   },
   {
-   "name": "truediv 1.0 on 2**53+1",
+   "name": "TimedeltaIndex mul 1.0 on 2**53+1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "9007199254740992",
    "expected": "9007199254740993"
   },
   {
-   "name": "mul 1.0 on 2**53+3",
+   "name": "Series truediv 1.0 on 2**53+1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "9007199254740996",
-   "expected": "9007199254740995"
+   "observed": "9007199254740992",
+   "expected": "9007199254740993"
   },
   {
-   "name": "mul 1 (int) on 2**53+1",
+   "name": "DataFrame floordiv 1.0 on 2**53+1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "9007199254740992",
+   "expected": "9007199254740993"
+  },
+  {
+   "name": "Timedelta mul 1.0 on 2**53+1 us",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "9007199254740992000",
+   "expected": "9007199254740993000"
+  },
+  {
+   "name": "Timedelta mul 1 (int) on 2**53+1",
    "trigger": false,
    "outcome": "right",
    "observed": "9007199254740993",
    "expected": "9007199254740993"
   },
   {
-   "name": "truediv 2 (int) on 2**53+1",
+   "name": "Timedelta truediv 2 (int) on 2**53+1",
    "trigger": false,
    "outcome": "right",
    "observed": "4503599627370496",
    "expected": "4503599627370496"
   },
   {
-   "name": "mul 1.5 (non-integral) on 8",
+   "name": "Timedelta mul 1.5 (non-integral) on 8",
    "trigger": false,
    "outcome": "right",
    "observed": "12",
-   "expected": "12.0"
+   "expected": "12"
   },
   {
-   "name": "truediv 2.0 on small value",
+   "name": "Timedelta truediv 2.0 on small value",
    "trigger": false,
    "outcome": "right",
    "observed": "5",
    "expected": "5"
   },
   {
-   "name": "mul 2.0 on 2**53 (result is float64-representable)",
+   "name": "Timedelta mul 2.0 on 2**53 (exact in float64)",
    "trigger": false,
    "outcome": "right",
    "observed": "18014398509481984",
    "expected": "18014398509481984"
+  },
+  {
+   "name": "Timedelta mul 0.0 on 2**53+1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0",
+   "expected": "0"
   }
  ]
 }

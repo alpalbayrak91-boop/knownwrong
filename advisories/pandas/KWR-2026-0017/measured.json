@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,53 @@
  "example_release": "1.0.5",
  "example": [
   {
-   "name": "std, constant values, as_index=False",
+   "name": "df.std, as_index=False",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1.0, 0.0], [1.4142135623730951, 0.0], [1.7320508075688772, 0.0]]",
-   "expected": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]"
+   "observed": "[[1.0, 1.414214], [1.414214, 1.414214], [1.732051, 1.414214]]",
+   "expected": "[[1.0, 1.414214], [2.0, 1.414214], [3.0, 1.414214]]"
   },
   {
-   "name": "sem, constant values, as_index=False",
+   "name": "df.sem, as_index=False, keys [0, 1]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1.0, 0.0], [1.0, 0.0], [1.0, 0.0]]",
-   "expected": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]"
+   "observed": "[[None, 1.0], [1.0, 1.0]]",
+   "expected": "[[0.0, 1.0], [1.0, 1.0]]"
   },
   {
-   "name": "std, varying values, as_index=False",
+   "name": "s.std, as_index=False",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1.0, 1.4142135623730951], [1.4142135623730951, 1.4142135623730951], [1.7320508075688772, 1.4142135623730951]]",
-   "expected": "[[1.0, 1.4142135623730951], [2.0, 1.4142135623730951], [3.0, 1.4142135623730951]]"
-  },
-  {
-   "name": "std, as_index=True",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]",
+   "observed": "[[1.0, 0.0], [1.414214, 0.0], [1.732051, 0.0]]",
    "expected": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]"
   },
   {
-   "name": "sem, as_index=True",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]",
-   "expected": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]"
+   "name": "df.agg('sem'), as_index=False",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1.0, 1.0], [1.0, 1.0], [1.0, 1.0]]",
+   "expected": "[[1.0, 1.0], [2.0, 1.0], [3.0, 1.0]]"
   },
   {
-   "name": "mean, as_index=False is unaffected",
+   "name": "df.std, as_index=True",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1.0, 5.0], [2.0, 5.0], [3.0, 5.0]]",
-   "expected": "[[1.0, 5.0], [2.0, 5.0], [3.0, 5.0]]"
+   "observed": "[[1.0, 1.414214], [2.0, 1.414214], [3.0, 1.414214]]",
+   "expected": "[[1.0, 1.414214], [2.0, 1.414214], [3.0, 1.414214]]"
+  },
+  {
+   "name": "df.std, as_index=False, keys [0, 1] fixed points of sqrt",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[0.0, 1.414214], [1.0, 1.414214]]",
+   "expected": "[[0.0, 1.414214], [1.0, 1.414214]]"
+  },
+  {
+   "name": "df.var, as_index=False is unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1.0, 2.0], [2.0, 2.0], [3.0, 2.0]]",
+   "expected": "[[1.0, 2.0], [2.0, 2.0], [3.0, 2.0]]"
   }
  ]
 }

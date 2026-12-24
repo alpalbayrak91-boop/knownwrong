@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -92,46 +92,53 @@
  "example_release": "0.14.0",
  "example": [
   {
-   "name": "group 1 dummy, equation 0",
+   "name": "wald_test one-hot row 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.743789718843125",
+   "observed": "3.743789718843171",
    "expected": "11.29519880693344"
   },
   {
-   "name": "group 2 dummy, equation 0",
+   "name": "t_test difference contrast",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7.562872244642393",
-   "expected": "3.4309972986399755"
+   "observed": "-3.559865089605364",
+   "expected": "3.769195207824145"
   },
   {
-   "name": "intercept, equation 1",
+   "name": "f_test multi-row contrast",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "16.092652810834483",
-   "expected": "6.406040185576018"
+   "observed": "8.491708823733955",
+   "expected": "7.147105975746381"
   },
   {
-   "name": "near miss: coefficient 0 has the same C/F position",
+   "name": "near miss: wald_test index 0",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.4187595681740246",
+   "observed": "1.4187595681740794",
    "expected": "1.4187595681740293"
   },
   {
-   "name": "near miss: two outcomes make C/F orders identical",
+   "name": "near miss: two outcomes (1D params)",
    "trigger": false,
    "outcome": "right",
    "observed": "3.4309972986399693",
    "expected": "3.4309972986399755"
   },
   {
-   "name": "near miss: one explanatory column makes C/F orders identical",
+   "name": "near miss: intercept only (1 regressor)",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.9933020368544294",
-   "expected": "1.993302036854541"
+   "observed": "1.4118434887955762",
+   "expected": "1.4118434887956033"
+  },
+  {
+   "name": "near miss: symmetric contrast",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "5.241355685029269",
+   "expected": "5.241355685029229"
   }
  ]
 }

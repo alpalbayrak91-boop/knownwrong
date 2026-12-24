@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.22": {
    "verdict": "fixed",
@@ -164,46 +164,46 @@
  "example_release": "1.8.0",
  "example": [
   {
-   "name": "classical_mds, n_init=1, n_components=3",
+   "name": "classical_mds, n_components=1 (k < 2), fit_transform",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "2",
-   "expected": "3"
+   "observed": "[10, 2]",
+   "expected": "[10, 1]"
   },
   {
-   "name": "classical_mds, n_init=1, n_components=4",
+   "name": "classical_mds, n_components=3, fit().embedding_",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "2",
-   "expected": "4"
+   "observed": "[12, 2]",
+   "expected": "[12, 3]"
   },
   {
-   "name": "classical_mds, n_init=1, n_components=5",
+   "name": "classical_mds, n_components=4, non-metric MDS, precomputed",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "2",
-   "expected": "5"
+   "observed": "[12, 2]",
+   "expected": "[12, 4]"
   },
   {
-   "name": "classical_mds, n_init=1, n_components=2 is the default width",
+   "name": "classical_mds, n_components=2 matches default ClassicalMDS width",
    "trigger": false,
    "outcome": "right",
-   "observed": "2",
-   "expected": "2"
+   "observed": "[10, 2]",
+   "expected": "[10, 2]"
   },
   {
-   "name": "random init, n_init=1, n_components=3",
+   "name": "random init, n_components=1",
    "trigger": false,
    "outcome": "right",
-   "observed": "3",
-   "expected": "3"
+   "observed": "[10, 1]",
+   "expected": "[10, 1]"
   },
   {
-   "name": "random init, n_init=1, n_components=4",
+   "name": "classical_mds, n_components=3 with explicit fit-time init array",
    "trigger": false,
    "outcome": "right",
-   "observed": "4",
-   "expected": "4"
+   "observed": "[10, 3]",
+   "expected": "[10, 3]"
   }
  ]
 }

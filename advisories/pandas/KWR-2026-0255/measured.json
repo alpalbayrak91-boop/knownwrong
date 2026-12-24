@@ -3,10 +3,10 @@
  "last_affected": "1.5.3",
  "first_fixed": "2.0.0",
  "oldest_measured": "0.25.2",
- "newest_measured": "3.1.2",
+ "newest_measured": "2.3.3",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -217,85 +217,92 @@
    "python": "3.14.11"
   },
   "3.0.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.0.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.0.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.0.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.0.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.0.6": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.1.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.1.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   },
   "3.1.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.14.11"
   }
  },
  "example_release": "1.5.3",
  "example": [
   {
-   "name": "as_index=False, two groups",
+   "name": "as_index=False, single numeric key",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'columns': ['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 3.0, nan, 3.0, 3.0, 3.0, 3.0, 3.0, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
-   "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[1.0, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [3.0, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
+   "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[1, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [3, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   },
   {
-   "name": "as_index=False, one group",
+   "name": "as_index=False, single string key",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'columns': ['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[3.0, 5.0, 0.0, 5.0, 5.0, 5.0, 5.0, 5.0, 3.0, 3.6666666666666665, 3.0550504633038935, 1.0, 2.0, 3.0, 5.0, 7.0]]}",
-   "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[5.0, 3.0, 3.6666666666666665, 3.0550504633038935, 1.0, 2.0, 3.0, 5.0, 7.0]]}"
+   "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
+   "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [['x', 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], ['y', 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   },
   {
-   "name": "as_index=False, unsorted three groups",
+   "name": "as_index=False, two mixed keys",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'columns': ['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 3.0, 2.8284271247461903, 1.0, 2.0, 3.0, 4.0, 5.0], [2.0, 2.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 3.0, nan, 3.0, 3.0, 3.0, 3.0, 3.0, 1.0, 9.0, nan, 9.0, 9.0, 9.0, 9.0, 9.0]]}",
-   "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[1.0, 2.0, 3.0, 2.8284271247461903, 1.0, 2.0, 3.0, 4.0, 5.0], [2.0, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [3.0, 1.0, 9.0, nan, 9.0, 9.0, 9.0, 9.0, 9.0]]}"
+   "observed": "{'columns': ['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 10.0, 0.0, 10.0, 10.0, 10.0, 10.0, 10.0, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 20.0, nan, 20.0, 20.0, 20.0, 20.0, 20.0, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
+   "expected": "{'columns': ['A', 'C', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [['x', 10, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], ['y', 20, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   },
   {
-   "name": "as_index=True, two groups",
+   "name": "as_index=False, selected value column list",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
+   "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[1, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [3, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
+  },
+  {
+   "name": "as_index=True, single numeric key",
    "trigger": false,
    "outcome": "right",
    "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
    "expected": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   },
   {
-   "name": "as_index=True, one group",
+   "name": "as_index=True, single string key",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[3.0, 3.6666666666666665, 3.0550504633038935, 1.0, 2.0, 3.0, 5.0, 7.0]]}",
-   "expected": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[3.0, 3.6666666666666665, 3.0550504633038935, 1.0, 2.0, 3.0, 5.0, 7.0]]}"
+   "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
+   "expected": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   },
   {
-   "name": "as_index=True, unsorted three groups",
+   "name": "as_index=False, external Series grouper",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 2.8284271247461903, 1.0, 2.0, 3.0, 4.0, 5.0], [2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 9.0, nan, 9.0, 9.0, 9.0, 9.0, 9.0]]}",
-   "expected": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 2.8284271247461903, 1.0, 2.0, 3.0, 4.0, 5.0], [2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 9.0, nan, 9.0, 9.0, 9.0, 9.0, 9.0]]}"
+   "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
+   "expected": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   }
  ]
 }

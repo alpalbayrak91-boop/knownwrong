@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -266,8 +266,15 @@
    "name": "gt sparse with additional stored positions",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.0, 0.0, -1.0, nan]",
+   "observed": "[1.0, 0.0, -1.0, None]",
    "expected": "[1.0]"
+  },
+  {
+   "name": "ne sparse with nan fill, stored True remains",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[None]",
+   "expected": "[1.0, -1.0, None]"
   },
   {
    "name": "gt all-zero sparse, stored False values remain",

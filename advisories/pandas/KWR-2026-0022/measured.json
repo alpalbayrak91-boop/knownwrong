@@ -1,12 +1,12 @@
 {
- "first_affected": "1.3.3",
+ "first_affected": "2.1.0",
  "last_affected": "2.3.3",
  "first_fixed": "3.0.0",
- "oldest_measured": "1.3.3",
+ "oldest_measured": "2.1.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -65,83 +65,83 @@
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "1.5.3": {
@@ -149,19 +149,19 @@
    "python": "3.11.18"
   },
   "2.0.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "2.0.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "2.0.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "2.0.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "2.1.0": {
@@ -256,46 +256,46 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "reversed index, identity transform",
+   "name": "SeriesGroupBy reversed index, UDF",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3.0, 2.0, 1.0, 0.0]",
-   "expected": "[0.0, 1.0, 2.0, 3.0]"
+   "observed": "[40.0, 30.0, 20.0, 10.0]",
+   "expected": "[10.0, 20.0, 30.0, 40.0]"
   },
   {
-   "name": "shuffled index, identity transform",
+   "name": "DataFrameGroupBy shuffled index, UDF",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[40.0, 20.0, 50.0, 30.0, 10.0]",
    "expected": "[10.0, 20.0, 30.0, 40.0, 50.0]"
   },
   {
-   "name": "reversed index, doubling transform",
+   "name": "SeriesGroupBy reversed index, UDF double",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4.0, 3.0, 2.0, 1.0]",
-   "expected": "[1.0, 2.0, 3.0, 4.0]"
+   "observed": "[8.0, 6.0, 4.0, 2.0]",
+   "expected": "[2.0, 4.0, 6.0, 8.0]"
   },
   {
-   "name": "increasing index, identity transform",
+   "name": "SeriesGroupBy increasing index, UDF",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.0, 1.0, 2.0, 3.0]",
-   "expected": "[0.0, 1.0, 2.0, 3.0]"
+   "observed": "[10.0, 20.0, 30.0, 40.0]",
+   "expected": "[10.0, 20.0, 30.0, 40.0]"
   },
   {
-   "name": "increasing index, doubling transform",
+   "name": "SeriesGroupBy reversed index, built-in sum",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.0, 2.0, 3.0, 4.0]",
-   "expected": "[1.0, 2.0, 3.0, 4.0]"
+   "observed": "[40.0, 60.0, 40.0, 60.0]",
+   "expected": "[40.0, 60.0, 40.0, 60.0]"
   },
   {
-   "name": "reversed index, default engine",
+   "name": "DataFrameGroupBy reversed index, default engine",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.0, 1.0, 2.0, 3.0]",
-   "expected": "[0.0, 1.0, 2.0, 3.0]"
+   "observed": "[10.0, 20.0, 30.0, 40.0]",
+   "expected": "[10.0, 20.0, 30.0, 40.0]"
   }
  ]
 }

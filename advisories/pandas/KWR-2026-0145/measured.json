@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -256,25 +256,39 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "interleaved outer groups, missing cells",
+   "name": "interleaved outer groups, missing cells, level=-1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'index': ['t', 'r', 's', 'z', 'v'], 'columns': ['z', 'a'], 'values': [[1.0, 5.0], [None, 2.0], [None, 2.0], [4.0, None], [3.0, None]]}",
    "expected": "{'index': ['t', 'r', 's', 'z', 'v'], 'columns': ['z', 'a'], 'values': [[1.0, None], [3.0, 5.0], [2.0, None], [None, 2.0], [None, 4.0]]}"
   },
   {
-   "name": "interleaved outer groups, full two-by-two grid",
+   "name": "interleaved outer groups, full 2x2 grid, level=-1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'index': ['b', 'a'], 'columns': ['y', 'x'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
    "expected": "{'index': ['b', 'a'], 'columns': ['y', 'x'], 'values': [[1.0, 3.0], [4.0, 2.0]]}"
   },
   {
-   "name": "interleaved outer groups, three columns",
+   "name": "grouped input, unstack level=0, sort=False",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['c', 'a', 'b'], 'columns': ['z', 'y', 'x'], 'values': [[None, 1.0, 2.0], [3.0, None, None], [4.0, None, 5.0]]}",
-   "expected": "{'index': ['c', 'a', 'b'], 'columns': ['z', 'y', 'x'], 'values': [[1.0, None, 4.0], [5.0, 2.0, None], [None, None, 3.0]]}"
+   "observed": "{'index': ['Urban', 'Rural'], 'columns': ['2020', '2021'], 'values': [[21.0, 11.0], [22.0, 12.0]]}",
+   "expected": "{'index': ['Urban', 'Rural'], 'columns': ['2020', '2021'], 'values': [[21.0, 22.0], [11.0, 12.0]]}"
+  },
+  {
+   "name": "DataFrame interleaved outer groups, level=-1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': ['b', 'a'], 'columns': ['y', 'x'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
+   "expected": "{'index': ['b', 'a'], 'columns': ['y', 'x'], 'values': [[1.0, 3.0], [4.0, 2.0]]}"
+  },
+  {
+   "name": "contiguous sorted outer groups, unsorted col order with NaN",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': ['a', 'b'], 'columns': ['y', 'x'], 'values': [[None, 1.0], [2.0, 3.0]]}",
+   "expected": "{'index': ['a', 'b'], 'columns': ['y', 'x'], 'values': [[1.0, None], [3.0, 2.0]]}"
   },
   {
    "name": "contiguous sorted outer groups, sort=False",
@@ -291,11 +305,11 @@
    "expected": "{'index': ['r', 's', 't', 'v', 'z'], 'columns': ['a', 'z'], 'values': [[5.0, 3.0], [None, 2.0], [None, 1.0], [4.0, None], [2.0, None]]}"
   },
   {
-   "name": "full grid with interleaving but sort=True",
+   "name": "grouped input, level=0, sort=True",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'index': ['a', 'b'], 'columns': ['x', 'y'], 'values': [[2.0, 4.0], [3.0, 1.0]]}",
-   "expected": "{'index': ['a', 'b'], 'columns': ['x', 'y'], 'values': [[2.0, 4.0], [3.0, 1.0]]}"
+   "observed": "{'index': ['Rural', 'Urban'], 'columns': ['2020', '2021'], 'values': [[11.0, 12.0], [21.0, 22.0]]}",
+   "expected": "{'index': ['Rural', 'Urban'], 'columns': ['2020', '2021'], 'values': [[11.0, 12.0], [21.0, 22.0]]}"
   }
  ]
 }

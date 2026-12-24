@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -224,6 +224,48 @@
    "expected": "0.33064008243748"
   },
   {
+   "name": "logcdf, skew -1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-1.0419443466394527",
+   "expected": "-0.43505064253846326"
+  },
+  {
+   "name": "cdf, positive skew, left of the support",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "0.0"
+  },
+  {
+   "name": "logpdf, positive skew, left of the support",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "nan",
+   "expected": "-inf"
+  },
+  {
+   "name": "pdf, skew 2, left of the support",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "33.11545195869231",
+   "expected": "0.0"
+  },
+  {
+   "name": "entropy, skew 2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-inf, 0.0001]",
+   "expected": "[1.0, 0.0001]"
+  },
+  {
+   "name": "conditional expectation in a window, skew -1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-0.03891102987486022, 0.0001]",
+   "expected": "[0.03891102987485805, 0.0001]"
+  },
+  {
    "name": "cdf, skew +2",
    "trigger": false,
    "outcome": "right",
@@ -235,7 +277,7 @@
    "trigger": false,
    "outcome": "right",
    "observed": "0.2650259152973615",
-   "expected": "0.26502591529736175"
+   "expected": "0.2650259152973617"
   },
   {
    "name": "cdf, zero skew is the normal distribution",
@@ -243,6 +285,27 @@
    "outcome": "right",
    "observed": "0.6179114221889526",
    "expected": "0.6179114221889526"
+  },
+  {
+   "name": "pdf, negative skew, inside the support",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.42493853150029387",
+   "expected": "0.4249385315002939"
+  },
+  {
+   "name": "cdf, positive skew, inside the support",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.9231083999496388",
+   "expected": "0.9231083999496387"
+  },
+  {
+   "name": "entropy, skew -1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1.3302592833400406, 0.0001]",
+   "expected": "[1.3302592833727083, 0.0001]"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "3.7",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "1.9": {
    "verdict": "noenv",
@@ -21,15 +21,15 @@
    "python": "3.8"
   },
   "2.4": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "2.5": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "2.5.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "2.6.2": {
@@ -136,55 +136,53 @@
  "example_release": "2.6.3",
  "example": [
   {
-   "name": "issue #4998 example",
+   "name": "directed graph, defaults",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "nan",
-   "expected": "0.14852213144650114",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in double_scalars"
-   ]
+   "observed": "0.3333333333333333",
+   "expected": "-0.2294157338705618"
   },
   {
-   "name": "six-edge directed graph with positive correlation",
+   "name": "in-degree of the source, out-degree of the target",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "nan",
-   "expected": "0.15811388300841897",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in double_scalars"
-   ]
+   "observed": "-0.3333333333333333",
+   "expected": "0.10703853682964815"
   },
   {
-   "name": "six-edge directed graph with negative correlation",
+   "name": "weighted degrees",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "nan",
-   "expected": "-0.25",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in double_scalars"
-   ]
+   "observed": "0.9999999999999978",
+   "expected": "0.5196355146867646"
   },
   {
-   "name": "directed, every edge endpoint degree occurs as a total degree",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "-0.4999999999999988",
-   "expected": "-0.5"
+   "name": "parallel edges",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.3333333333333348",
+   "expected": "0.28736848324283987"
   },
   {
-   "name": "directed, larger complete degree mapping",
+   "name": "the first graph, undirected",
    "trigger": false,
    "outcome": "right",
-   "observed": "-0.40824829046386923",
-   "expected": "-0.4082482904638631"
+   "observed": "0.4999999999999945",
+   "expected": "0.5"
   },
   {
-   "name": "undirected path is outside the directed-graph condition",
+   "name": "sources without incoming, targets without outgoing edges: in and out are total degrees",
    "trigger": false,
    "outcome": "right",
-   "observed": "-0.4999999999999988",
-   "expected": "-0.5"
+   "observed": "-0.02941176470588193",
+   "expected": "-0.029411764705882314"
+  },
+  {
+   "name": "every in-degree and out-degree of an edge is also a total degree",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-0.4000000000000027",
+   "expected": "-0.39999999999999997"
   }
  ]
 }

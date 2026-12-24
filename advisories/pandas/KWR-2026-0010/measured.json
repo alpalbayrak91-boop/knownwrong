@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -270,14 +270,35 @@
    "expected": "[False, True]"
   },
   {
-   "name": "nan in second position",
+   "name": "nan in first position",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False, False]",
    "expected": "[True, False]"
   },
   {
-   "name": "same nan object",
+   "name": "MultiIndex.isin with shared nan on float level",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[False, False]",
+   "expected": "[True, False]"
+  },
+  {
+   "name": "MultiIndex.isin with distinct nan",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[False, False]",
+   "expected": "[True, False]"
+  },
+  {
+   "name": "Series.isin complex with nan",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[False, False]",
+   "expected": "[True, False]"
+  },
+  {
+   "name": "same nan object on Series.isin",
    "trigger": false,
    "outcome": "right",
    "observed": "[True, False]",

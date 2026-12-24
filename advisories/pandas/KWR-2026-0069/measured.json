@@ -1,12 +1,12 @@
 {
- "first_affected": "1.3.0",
+ "first_affected": "2.3.3",
  "last_affected": "3.0.3",
  "first_fixed": "3.0.5",
- "oldest_measured": "1.3.0",
+ "oldest_measured": "2.3.3",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -89,127 +89,127 @@
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.0.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.0.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.0.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.0.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.1.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.1.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.1.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.1.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.1.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.2.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.2.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.2.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "2.2.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "2.3.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "2.3.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "2.3.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "2.3.3": {
@@ -256,42 +256,56 @@
  "example_release": "3.0.3",
  "example": [
   {
-   "name": "^foo|bar, xbar",
+   "name": "Series string[pyarrow], ^foo|bar",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True, True, True, False]",
    "expected": "[False, True, True, False]"
   },
   {
-   "name": "^a|b, cab",
+   "name": "Index string[pyarrow], ^a|b",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True, True, True, False]",
    "expected": "[False, True, True, False]"
   },
   {
-   "name": "^cat|dog, hotdog",
+   "name": "Series ArrowDtype(string), ^(foo)|bar",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[True, True, True, False]",
    "expected": "[False, True, True, False]"
   },
   {
-   "name": "grouped alternation is already anchored",
+   "name": "Series string[pyarrow], case=False",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[True, True, True]",
+   "expected": "[False, True, True]"
+  },
+  {
+   "name": "grouped alternation is anchored",
    "trigger": false,
    "outcome": "right",
    "observed": "[False, True, True, False]",
    "expected": "[False, True, True, False]"
   },
   {
-   "name": "single branch with anchor",
+   "name": "no leading caret is wrapped by pandas",
    "trigger": false,
    "outcome": "right",
-   "observed": "[False, False, True, False]",
-   "expected": "[False, False, True, False]"
+   "observed": "[False, True, True, False]",
+   "expected": "[False, True, True, False]"
   },
   {
    "name": "anchor on both branches",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[False, True, True, False]",
+   "expected": "[False, True, True, False]"
+  },
+  {
+   "name": "object dtype is unaffected",
    "trigger": false,
    "outcome": "right",
    "observed": "[False, True, True, False]",

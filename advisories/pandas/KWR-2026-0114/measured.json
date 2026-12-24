@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "imprecise",
@@ -259,43 +259,43 @@
    "name": "dropna=any, selection [b]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}",
-   "expected": "{'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}"
+   "observed": "{'kind': 'frame', 'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}",
+   "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}"
   },
   {
-   "name": "dropna=all, selection [b]",
+   "name": "dropna=all, selection [b] with NA in b",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}",
-   "expected": "{'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}"
+   "observed": "{'kind': 'frame', 'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, None, 6.0], [2.0, 5.0, 8.0]]}",
+   "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [1, 2], 'values': [[4.0], [5.0]]}"
   },
   {
-   "name": "dropna=any, selection [b, c]",
+   "name": "dropna=any, reordered all cols [c, b, a]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'columns': ['a', 'b', 'c'], 'index': [1], 'values': [[1.0, 4.0, 7.0]]}",
-   "expected": "{'columns': ['b', 'c'], 'index': [1], 'values': [[4.0, 7.0]]}"
+   "observed": "{'kind': 'frame', 'columns': ['a', 'b', 'c'], 'index': [1, 2], 'values': [[1.0, 4.0, 7.0], [2.0, 5.0, 8.0]]}",
+   "expected": "{'kind': 'frame', 'columns': ['c', 'b', 'a'], 'index': [1, 2], 'values': [[7.0, 4.0, 1.0], [8.0, 5.0, 2.0]]}"
   },
   {
    "name": "dropna=None, selection [b]",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}",
-   "expected": "{'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}"
+   "observed": "{'kind': 'frame', 'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}",
+   "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [0, 2], 'values': [[3.0], [5.0]]}"
+  },
+  {
+   "name": "SeriesGroupBy selection 'b', dropna=any",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'kind': 'series', 'name': 'b', 'index': [1, 2], 'values': [4.0, 5.0]}",
+   "expected": "{'kind': 'series', 'name': 'b', 'index': [1, 2], 'values': [4.0, 5.0]}"
   },
   {
    "name": "dropna=any, no selection",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}",
-   "expected": "{'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}"
-  },
-  {
-   "name": "dropna=all, no selection",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "{'columns': ['a', 'b', 'c'], 'index': [1], 'values': [[1.0, 4.0, 7.0]]}",
-   "expected": "{'columns': ['a', 'b', 'c'], 'index': [1], 'values': [[1.0, 4.0, 7.0]]}"
+   "observed": "{'kind': 'frame', 'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}",
+   "expected": "{'kind': 'frame', 'columns': ['a', 'b', 'c'], 'index': [0, 2], 'values': [[1.0, 3.0, 6.0], [2.0, 5.0, 8.0]]}"
   }
  ]
 }

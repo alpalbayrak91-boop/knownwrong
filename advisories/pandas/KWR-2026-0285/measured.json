@@ -2,18 +2,18 @@
  "first_affected": "1.0.0",
  "last_affected": "1.0.5",
  "first_fixed": "1.1.0",
- "oldest_measured": "0.25.2",
+ "oldest_measured": "1.0.0",
  "newest_measured": "3.1.2",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.0": {
@@ -256,42 +256,56 @@
  "example_release": "1.0.5",
  "example": [
   {
-   "name": "string, three short strings",
+   "name": "Series, string dtype, short strings",
    "trigger": true,
    "outcome": "wrong",
    "observed": "False",
    "expected": "True"
   },
   {
-   "name": "string, longer strings",
+   "name": "DataFrame, string dtype, longer strings",
    "trigger": true,
    "outcome": "wrong",
    "observed": "False",
    "expected": "True"
   },
   {
-   "name": "string, with a missing value",
+   "name": "Series, string dtype, with NA",
    "trigger": true,
    "outcome": "wrong",
    "observed": "False",
    "expected": "True"
   },
   {
-   "name": "object, deep counts the strings",
+   "name": "DataFrame, string dtype, all NA",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "False",
+   "expected": "True"
+  },
+  {
+   "name": "Series, string dtype, empty",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "False",
+   "expected": "False"
+  },
+  {
+   "name": "Series, string dtype, deep=False",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "False",
+   "expected": "False"
+  },
+  {
+   "name": "Series, object dtype, deep counts strings",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "object, longer strings",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "True",
-   "expected": "True"
-  },
-  {
-   "name": "int64, deep equals shallow",
+   "name": "DataFrame, int64 dtype, deep equals shallow",
    "trigger": false,
    "outcome": "right",
    "observed": "False",

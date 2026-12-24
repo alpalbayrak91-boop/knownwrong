@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -277,6 +277,27 @@
    "expected": "['x', 'y', 'z', 'x']"
   },
   {
+   "name": "Series concat, categories reversed",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['a', 'a']",
+   "expected": "['a', 'b']"
+  },
+  {
+   "name": "CategoricalIndex.append, categories reversed",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['a', 'a', 'a', 'a']",
+   "expected": "['a', 'a', 'b', 'b']"
+  },
+  {
+   "name": "DataFrame axis=1 column concat, reversed",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['a', 'b', 'a', 'b']",
+   "expected": "['a', 'b', 'b', 'a']"
+  },
+  {
    "name": "same category order",
    "trigger": false,
    "outcome": "right",
@@ -289,6 +310,13 @@
    "outcome": "right",
    "observed": "['a', 'a', 'b', 'b']",
    "expected": "['a', 'a', 'b', 'b']"
+  },
+  {
+   "name": "later index only uses unchanged category position",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['a', 'a']",
+   "expected": "['a', 'a']"
   },
   {
    "name": "single frame, no concat",

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -282,6 +282,20 @@
    "outcome": "wrong",
    "observed": "{'x': 2.0}",
    "expected": "{'x': 2.0, None: 3.0}"
+  },
+  {
+   "name": "DataFrame.groupby sum, NaN category",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': 1.0, 'b': 3.0}",
+   "expected": "{'a': 1.0, None: 2.0, 'b': 3.0}"
+  },
+  {
+   "name": "all-NaN categorical, sum",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{}",
+   "expected": "{None: 5.0}"
   },
   {
    "name": "sum, dropna=True keeps dropping NaN",

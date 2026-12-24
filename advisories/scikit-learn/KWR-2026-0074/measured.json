@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.22": {
    "verdict": "fixed",
@@ -164,53 +164,60 @@
  "example_release": "1.8.0",
  "example": [
   {
-   "name": "uint8 labels",
+   "name": "RidgeClassifier binary uint8 decision_function",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[191.5, 149.16666666666666, 106.83333333333333, 64.5]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[269.1111111111111, 222.07407407407408, 33.925925925925924, -13.111111111111114]",
+   "expected": "[-1.1111111111111112, -0.7407407407407407, 0.7407407407407407, 1.1111111111111112]"
   },
   {
-   "name": "uint16 labels",
+   "name": "RidgeClassifier multiclass uint64 predict",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[49151.5, 38229.166666666664, 27306.833333333332, 16384.5]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[2.0, 2.0, 2.0, 2.0, 0.0, 0.0]",
+   "expected": "[0.0, 0.0, 1.0, 1.0, 2.0, 2.0]"
   },
   {
-   "name": "uint32 labels",
+   "name": "RidgeClassifierCV multiclass uint16 score",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3221225471.5, 2505397589.1666665, 1789569706.8333333, 1073741824.5]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[0.0]",
+   "expected": "[1.0]"
   },
   {
-   "name": "uint64 labels",
+   "name": "LabelBinarizer(neg_label=-1) uint32 transform",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.3835058055282164e+19, 1.0760600709663906e+19, 7.686143364045647e+18, 4.611686018427388e+18]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[1.0, 4294967295.0, 4294967295.0, 1.0, 4294967295.0, 4294967295.0, 4294967295.0, 1.0, 4294967295.0, 4294967295.0, 1.0, 4294967295.0, 4294967295.0, 4294967295.0, 1.0, 4294967295.0, 4294967295.0, 1.0]",
+   "expected": "[1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0, 1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0, 1.0, -1.0, -1.0, 1.0]"
   },
   {
-   "name": "int64 labels",
+   "name": "label_binarize(neg_label=-1) uint8 binary",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[255.0, 255.0, 1.0, 1.0]",
+   "expected": "[-1.0, -1.0, 1.0, 1.0]"
+  },
+  {
+   "name": "RidgeClassifier binary int64 signed",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[-1.1111111111111112, -0.7407407407407407, 0.7407407407407407, 1.1111111111111112]",
+   "expected": "[-1.1111111111111112, -0.7407407407407407, 0.7407407407407407, 1.1111111111111112]"
   },
   {
-   "name": "int32 labels",
+   "name": "LabelBinarizer default neg_label=0 on uint8",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[0.0, 0.0, 1.0, 1.0]",
+   "expected": "[0.0, 0.0, 1.0, 1.0]"
   },
   {
-   "name": "float64 labels",
+   "name": "RidgeClassifierCV multiclass int32 predict",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]",
-   "expected": "[-0.5, -0.16666666666666669, 0.16666666666666663, 0.5]"
+   "observed": "[0.0, 0.0, 1.0, 1.0, 2.0, 2.0]",
+   "expected": "[0.0, 0.0, 1.0, 1.0, 2.0, 2.0]"
   }
  ]
 }

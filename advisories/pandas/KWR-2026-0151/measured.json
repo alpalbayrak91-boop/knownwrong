@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -259,57 +259,78 @@
    "name": "int index 10..12",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0', '1', '2']",
-   "expected": "['10', '11', '12']"
+   "observed": "{'index': ['0', '1', '2'], 'name': None}",
+   "expected": "{'index': ['10', '11', '12'], 'name': None}"
   },
   {
    "name": "string index",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0', '1', '2']",
-   "expected": "['a', 'b', 'c']"
+   "observed": "{'index': ['0', '1', '2'], 'name': None}",
+   "expected": "{'index': ['a', 'b', 'c'], 'name': None}"
   },
   {
    "name": "non-contiguous index",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0', '1', '2']",
-   "expected": "['5', '2', '9']"
+   "observed": "{'index': ['0', '1', '2'], 'name': None}",
+   "expected": "{'index': ['5', '2', '9'], 'name': None}"
   },
   {
    "name": "single element, index 7",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0']",
-   "expected": "['7']"
+   "observed": "{'index': ['0'], 'name': None}",
+   "expected": "{'index': ['7'], 'name': None}"
   },
   {
    "name": "labels 0..n-1 but reversed order",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0', '1', '2']",
-   "expected": "['2', '1', '0']"
+   "observed": "{'index': ['0', '1', '2'], 'name': None}",
+   "expected": "{'index': ['2', '1', '0'], 'name': None}"
   },
   {
-   "name": "default RangeIndex",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['0', '1', '2']",
-   "expected": "['0', '1', '2']"
+   "name": "default RangeIndex with name",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': ['0', '1', '2'], 'name': None}",
+   "expected": "{'index': ['0', '1', '2'], 'name': 'dates'}"
   },
   {
-   "name": "plain int Index 0..3",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['0', '1', '2', '3']",
-   "expected": "['0', '1', '2', '3']"
+   "name": "empty Series with name",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': [], 'name': None}",
+   "expected": "{'index': [], 'name': 'dates'}"
   },
   {
-   "name": "single element, label 0",
+   "name": "default RangeIndex, no name",
    "trigger": false,
    "outcome": "right",
-   "observed": "['0']",
-   "expected": "['0']"
+   "observed": "{'index': ['0', '1', '2'], 'name': None}",
+   "expected": "{'index': ['0', '1', '2'], 'name': None}"
+  },
+  {
+   "name": "plain int Index 0..3, no name",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'index': ['0', '1', '2', '3'], 'name': None}",
+   "expected": "{'index': ['0', '1', '2', '3'], 'name': None}"
+  },
+  {
+   "name": "single element, label 0, no name",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'index': ['0'], 'name': None}",
+   "expected": "{'index': ['0'], 'name': None}"
+  },
+  {
+   "name": "empty Series, no name",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'index': [], 'name': None}",
+   "expected": "{'index': [], 'name': None}"
   }
  ]
 }

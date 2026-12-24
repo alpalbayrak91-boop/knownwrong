@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,46 @@
  "example_release": "1.0.5",
  "example": [
   {
-   "name": "two datetime groups",
+   "name": "series datetime64[ns] transform('nunique')",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002']",
-   "expected": "[2, 2, 2, 2, 2, 2]"
+   "observed": "['1970-01-01 00:00:00.000000002', '1970-01-01 00:00:00.000000002', '1970-01-01 00:00:00.000000002', '1970-01-01 00:00:00.000000002', '1970-01-01 00:00:00.000000002']",
+   "expected": "[2, 2, 2, 2, 2]"
   },
   {
-   "name": "single datetime group",
+   "name": "series tz-aware datetime64 transform('nunique')",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002']",
+   "observed": "['1970-01-01 00:00:00.000000002+00:00', '1970-01-01 00:00:00.000000002+00:00', '1970-01-01 00:00:00.000000001+00:00', '1970-01-01 00:00:00.000000001+00:00']",
+   "expected": "[2, 2, 1, 1]"
+  },
+  {
+   "name": "series timedelta64[ns] transform('nunique')",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['0 days 00:00:00.000000', '0 days 00:00:00.000000', '0 days 00:00:00.000000']",
    "expected": "[2, 2, 2]"
   },
   {
-   "name": "three datetime groups with different counts",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "['1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000001', '1970-01-01T00:00:00.000000001', '1970-01-01T00:00:00.000000001', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002', '1970-01-01T00:00:00.000000002']",
-   "expected": "[2, 2, 2, 1, 1, 1, 2, 2, 2]"
-  },
-  {
-   "name": "integer dtype is unaffected",
+   "name": "frame datetime64[ns] transform('nunique') is unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 2, 2, 2, 2, 2]",
-   "expected": "[2, 2, 2, 2, 2, 2]"
+   "observed": "[2, 2, 2, 2, 2]",
+   "expected": "[2, 2, 2, 2, 2]"
   },
   {
-   "name": "string dtype is unaffected",
+   "name": "series datetime64[ns] callable nunique is unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 2, 2, 2, 2, 2]",
-   "expected": "[2, 2, 2, 2, 2, 2]"
+   "observed": "[2, 2, 2]",
+   "expected": "[2, 2, 2]"
   },
   {
-   "name": "float dtype is unaffected",
+   "name": "series int64 transform('nunique') is unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 2, 2, 2, 2, 2]",
-   "expected": "[2, 2, 2, 2, 2, 2]"
+   "observed": "[1, 1, 2, 2]",
+   "expected": "[1, 1, 2, 2]"
   }
  ]
 }

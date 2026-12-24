@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,46 @@
  "example_release": "1.1.5",
  "example": [
   {
-   "name": "reported example, two multi-month groups",
+   "name": "reported example, dict agg mean, unsorted dates",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['cat_1', '2019-01', 12.5], ['cat_1', '2019-02', 3.0], ['cat_1', '2019-03', 40.0], ['cat_2', '2019-02', 13.0], ['cat_2', '2019-03', 10.0]]",
    "expected": "[['cat_1', '2019-01', 25.0], ['cat_1', '2019-02', 4.0], ['cat_1', '2019-03', 50.0], ['cat_2', '2019-02', 4.0], ['cat_2', '2019-03', 16.0]]"
   },
   {
-   "name": "both groups span the same two months",
+   "name": "column-selected mean, unsorted dates",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['a', '2020-01', 2.0], ['b', '2020-02', 6.0]]",
    "expected": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]"
   },
   {
-   "name": "multi-month groups with an interior empty bin",
+   "name": "single group, dict agg sum, unsorted dates",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a', '2021-01', 1.5], ['b', '2021-02', 3.5], ['b', '2021-03', 5.0]]",
-   "expected": "[['a', '2021-01', 1.0], ['a', '2021-02', nan], ['a', '2021-03', 2.0], ['b', '2021-01', 3.0], ['b', '2021-02', 4.5]]"
+   "observed": "[['a', '2021-01', 10.0], ['a', '2021-02', 20.0], ['a', '2021-03', 30.0]]",
+   "expected": "[['a', '2021-01', 20.0], ['a', '2021-02', 10.0], ['a', '2021-03', 30.0]]"
   },
   {
-   "name": "only one group spans multiple months",
+   "name": "two groups globally sorted by date",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['a', '2022-01', 1.0], ['a', '2022-02', 6.5], ['b', '2022-02', 5.0]]",
-   "expected": "[['a', '2022-01', 1.0], ['a', '2022-02', 6.5], ['b', '2022-02', 5.0]]"
+   "observed": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]",
+   "expected": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]"
   },
   {
-   "name": "second group has two rows in one month",
+   "name": "DatetimeIndex instead of on= column",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['a', '2023-01', 2.0], ['a', '2023-02', 4.0], ['b', '2023-02', 7.0]]",
-   "expected": "[['a', '2023-01', 2.0], ['a', '2023-02', 4.0], ['b', '2023-02', 7.0]]"
+   "observed": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]",
+   "expected": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]"
   },
   {
-   "name": "single group spanning three months",
+   "name": "DataFrame-level .mean() with on=",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['a', '2024-01', 2.0], ['a', '2024-02', 4.0], ['a', '2024-03', 6.0]]",
-   "expected": "[['a', '2024-01', 2.0], ['a', '2024-02', 4.0], ['a', '2024-03', 6.0]]"
+   "observed": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]",
+   "expected": "[['a', '2020-01', 1.0], ['a', '2020-02', 3.0], ['b', '2020-01', 5.0], ['b', '2020-02', 7.0]]"
   }
  ]
 }

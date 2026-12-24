@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -277,6 +277,27 @@
    "expected": "{'codes': [0, 1, 1, 2], 'uniques': ['a', 'b', 'c']}"
   },
   {
+   "name": "two chunks with sort=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'codes': [0, 0], 'uniques': ['b']}",
+   "expected": "{'codes': [1, 0], 'uniques': ['a', 'b']}"
+  },
+  {
+   "name": "pd.factorize on two chunks",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'codes': [0, 1], 'uniques': ['a']}",
+   "expected": "{'codes': [0, 1], 'uniques': ['a', 'b']}"
+  },
+  {
+   "name": "Index.factorize on two chunks",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'codes': [0, 1], 'uniques': ['a']}",
+   "expected": "{'codes': [0, 1], 'uniques': ['a', 'b']}"
+  },
+  {
    "name": "single chunk, no concat",
    "trigger": false,
    "outcome": "right",
@@ -296,6 +317,13 @@
    "outcome": "right",
    "observed": "{'codes': [0, 1, 0], 'uniques': ['a', 'b']}",
    "expected": "{'codes': [0, 1, 0], 'uniques': ['a', 'b']}"
+  },
+  {
+   "name": "empty first chunk, single value in second",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'codes': [0], 'uniques': ['b']}",
+   "expected": "{'codes': [0], 'uniques': ['b']}"
   }
  ]
 }

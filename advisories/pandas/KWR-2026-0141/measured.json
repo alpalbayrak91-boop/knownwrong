@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,53 @@
  "example_release": "1.4.4",
  "example": [
   {
-   "name": "2h, subtract first",
+   "name": "2h PeriodIndex - Period",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 4, 8]",
    "expected": "[0, 2, 4]"
   },
   {
-   "name": "2h, subtract middle",
+   "name": "3D Series - Period with rsub",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-4, 0, 4, 8]",
-   "expected": "[-2, 0, 2, 4]"
+   "observed": "[9, 0, -9, -18]",
+   "expected": "[3, 0, -3, -6]"
   },
   {
-   "name": "3D, subtract first",
+   "name": "2min PeriodArray - Period, length 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 9, 18]",
-   "expected": "[0, 3, 6]"
+   "observed": "[12]",
+   "expected": "[6]"
   },
   {
-   "name": "1h, multiplier one",
+   "name": "2h PeriodIndex with NaT - Period",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0, None, 8]",
+   "expected": "[0, None, 4]"
+  },
+  {
+   "name": "1h PeriodIndex, multiplier one",
    "trigger": false,
    "outcome": "right",
    "observed": "[0, 1, 2]",
    "expected": "[0, 1, 2]"
   },
   {
-   "name": "1D, multiplier one",
+   "name": "2h PeriodIndex, all equal to Period",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-1, 0, 1, 2]",
-   "expected": "[-1, 0, 1, 2]"
+   "observed": "[0, 0, 0]",
+   "expected": "[0, 0, 0]"
   },
   {
-   "name": "1min, multiplier one",
+   "name": "2h PeriodIndex, subtract NaT",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 1, 2]",
-   "expected": "[0, 1, 2]"
+   "observed": "[None, None, None]",
+   "expected": "[None, None, None]"
   }
  ]
 }

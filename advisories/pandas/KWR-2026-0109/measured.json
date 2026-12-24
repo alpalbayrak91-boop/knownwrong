@@ -1,91 +1,91 @@
 {
- "first_affected": "0.25.2",
+ "first_affected": "1.3.0",
  "last_affected": "1.3.3",
  "first_fixed": "1.3.4",
- "oldest_measured": "0.25.2",
+ "oldest_measured": "1.3.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.3.0": {
@@ -256,46 +256,46 @@
  "example_release": "1.3.3",
  "example": [
   {
-   "name": "single group with NaT",
+   "name": "timedelta transform('mean'), mixed group",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[-3074342145618258432, -3074342145618258432, -3074342145618258432]",
    "expected": "[172800000000000, 172800000000000, 172800000000000]"
   },
   {
-   "name": "two groups, one mixed",
+   "name": "datetime mean(), two groups one mixed",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-3074284545618258432, -3074284545618258432, -3074284545618258432, 518400000000000]",
-   "expected": "[259200000000000, 259200000000000, 259200000000000, 518400000000000]"
+   "observed": "[-2022393345618258688, 1578355200000000000]",
+   "expected": "[1578096000000000000, 1578355200000000000]"
   },
   {
-   "name": "NaT first in group",
+   "name": "tz-aware datetime agg('mean'), NaT first",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-3073593345618258432, -3073593345618258432, -3073593345618258432]",
-   "expected": "[1296000000000000, 1296000000000000, 1296000000000000]"
+   "observed": "[-2021702145618258688]",
+   "expected": "[1579132800000000000]"
   },
   {
-   "name": "no NaT",
+   "name": "timedelta mean(), no NaT",
    "trigger": false,
    "outcome": "right",
-   "observed": "[259200000000000, 259200000000000, 259200000000000]",
-   "expected": "[259200000000000, 259200000000000, 259200000000000]"
+   "observed": "[259200000000000]",
+   "expected": "[259200000000000]"
   },
   {
-   "name": "no NaT, two groups",
+   "name": "datetime transform('mean'), all-NaT group",
    "trigger": false,
    "outcome": "right",
-   "observed": "[259200000000000, 259200000000000, 518400000000000]",
-   "expected": "[259200000000000, 259200000000000, 518400000000000]"
+   "observed": "[1578096000000000000, 1578096000000000000, None, None]",
+   "expected": "[1578096000000000000, 1578096000000000000, None, None]"
   },
   {
-   "name": "NaT alone in its own group",
+   "name": "timedelta transform(callable), mixed group",
    "trigger": false,
    "outcome": "right",
-   "observed": "[172800000000000, 172800000000000, None]",
-   "expected": "[172800000000000, 172800000000000, None]"
+   "observed": "[172800000000000, 172800000000000, 172800000000000]",
+   "expected": "[172800000000000, 172800000000000, 172800000000000]"
   }
  ]
 }

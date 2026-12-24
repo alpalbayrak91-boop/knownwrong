@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -277,6 +277,20 @@
    "expected": "[-1, 0]"
   },
   {
+   "name": "None in object level, query value absent",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0, 1]",
+   "expected": "[-1, 1]"
+  },
+  {
+   "name": "nan in both levels, both query values absent",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0]",
+   "expected": "[-1]"
+  },
+  {
    "name": "nan in both, exact match",
    "trigger": false,
    "outcome": "right",
@@ -291,18 +305,18 @@
    "expected": "[-1, 1]"
   },
   {
-   "name": "nan in both, exact match on second level",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[0, 1]",
-   "expected": "[0, 1]"
-  },
-  {
    "name": "nan in index, query value present elsewhere in level",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 0]",
-   "expected": "[1, 0]"
+   "observed": "[-1, 1]",
+   "expected": "[-1, 1]"
+  },
+  {
+   "name": "other level does not match nan entry",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-1]",
+   "expected": "[-1]"
   }
  ]
 }

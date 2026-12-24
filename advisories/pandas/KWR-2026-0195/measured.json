@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -113,39 +113,39 @@
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "2.0.0": {
@@ -270,11 +270,32 @@
    "expected": "'2023-01-01T00:00:00.000000001'"
   },
   {
-   "name": "999 nanoseconds, ns timespec",
+   "name": "999 nanoseconds, sep=' '",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2023-06-15T12:34:56.000000.000000999'",
-   "expected": "'2023-06-15T12:34:56.000000999'"
+   "observed": "'2023-06-15 12:34:56.000000.000000999'",
+   "expected": "'2023-06-15 12:34:56.000000999'"
+  },
+  {
+   "name": "pre-1970 whole second, ns timespec",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'1969-12-31T23:59:59.000000.000000000'",
+   "expected": "'1969-12-31T23:59:59.000000000'"
+  },
+  {
+   "name": "UTC tz-aware whole second, ns timespec",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2023-01-01T00:00:00.000000.000000000+00:00'",
+   "expected": "'2023-01-01T00:00:00.000000000+00:00'"
+  },
+  {
+   "name": "unit='s' whole second, ns timespec",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2023-01-01T00:00:00.000000.000000000'",
+   "expected": "'2023-01-01T00:00:00.000000000'"
   },
   {
    "name": "one microsecond, ns timespec",
@@ -291,11 +312,32 @@
    "expected": "'2023-06-15T12:34:56.500000007'"
   },
   {
+   "name": "whole second, auto timespec",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'2023-01-01T00:00:00'",
+   "expected": "'2023-01-01T00:00:00'"
+  },
+  {
+   "name": "one nanosecond, auto timespec",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'2023-01-01T00:00:00.000000001'",
+   "expected": "'2023-01-01T00:00:00.000000001'"
+  },
+  {
    "name": "whole second, microseconds timespec",
    "trigger": false,
    "outcome": "right",
    "observed": "'2023-01-01T00:00:00.000000'",
    "expected": "'2023-01-01T00:00:00.000000'"
+  },
+  {
+   "name": "whole second, milliseconds timespec",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'2023-01-01T00:00:00.000'",
+   "expected": "'2023-01-01T00:00:00.000'"
   }
  ]
 }

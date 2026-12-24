@@ -1,135 +1,135 @@
 {
- "first_affected": "1.1.0",
+ "first_affected": "1.5.0",
  "last_affected": "3.0.6",
  "first_fixed": "3.1.0",
- "oldest_measured": "0.25.2",
+ "oldest_measured": "1.5.0",
  "newest_measured": "3.1.2",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.25.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.5.0": {
@@ -270,18 +270,46 @@
    "expected": "1e-09"
   },
   {
-   "name": "42 ns",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.0",
-   "expected": "4.2e-08"
-  },
-  {
    "name": "999 ns",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "9.99e-07"
+  },
+  {
+   "name": "1 us + 500 ns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1e-06",
+   "expected": "1.5e-06"
+  },
+  {
+   "name": "1 ms + 2 us + 3 ns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.001002",
+   "expected": "0.001002003"
+  },
+  {
+   "name": "1 s + 500 ns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.0",
+   "expected": "1.0000005"
+  },
+  {
+   "name": "negative 1 ns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-1.0000000000287557e-06",
+   "expected": "-9.999999717180685e-10"
+  },
+  {
+   "name": "negative 1 us + 500 ns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-1.999999999946489e-06",
+   "expected": "-1.4999999999876223e-06"
   },
   {
    "name": "1 microsecond",
@@ -296,6 +324,13 @@
    "outcome": "right",
    "observed": "0.0001",
    "expected": "0.0001"
+  },
+  {
+   "name": "negative 1 microsecond",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-1.0000000000287557e-06",
+   "expected": "-1.0000000000287557e-06"
   },
   {
    "name": "1 second",

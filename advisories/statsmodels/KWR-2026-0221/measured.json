@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -102,42 +102,42 @@
    "name": "NegativeBinomial nb1 explicit nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.959963984540054",
+   "observed": "1.9599639845400538",
    "expected": "2.012895598919431"
   },
   {
    "name": "GeneralizedPoisson default nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.9599639845400545",
+   "observed": "1.9599639845400538",
    "expected": "2.001717484145238"
   },
   {
    "name": "ZeroInflatedPoisson nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.9599639845400538",
+   "observed": "1.9599639845400543",
    "expected": "2.001717484145238"
   },
   {
    "name": "ZeroInflatedNegativeBinomialP default nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.9599639845400538",
+   "observed": "1.959963984540054",
    "expected": "2.001717484145238"
   },
   {
    "name": "TruncatedLFPoisson default nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.959963984540054",
+   "observed": "1.9599639845400538",
    "expected": "2.001717484145238"
   },
   {
    "name": "near miss: NegativeBinomial HC0 honors use_t=True",
    "trigger": false,
    "outcome": "right",
-   "observed": "2.001717484145236",
+   "observed": "2.0017174841452356",
    "expected": "2.001717484145238"
   },
   {

@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
  "releases": {
   "0.22": {
    "verdict": "broken",
@@ -101,27 +101,27 @@
    "python": "3.12.16"
   },
   "1.4.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.4.1.post1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.4.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.5.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.5.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.6.0": {
@@ -164,53 +164,60 @@
  "example_release": "1.8.0",
  "example": [
   {
-   "name": "float32, 600k rows, collinear",
+   "name": "float32 tall n=4000, fit_intercept=False, coef_",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.1636147499084473, 0.4380400478839874]",
-   "expected": "[0.4142990968754997, 2.428532019231578]"
+   "observed": "[1.600000023841858, 1.2000000476837158]",
+   "expected": "[1.0000021695243027, 1.9999971070853464]"
   },
   {
-   "name": "float32, 1M rows, collinear",
+   "name": "float32 tall n=4000, default fit_intercept=True, weighted predict",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.1636111736297607, 0.43803510069847107]",
-   "expected": "[0.41428319848207945, 2.4285754440922824]"
+   "observed": "[7.500004291534424]",
+   "expected": "[8.499994004528691]"
   },
   {
-   "name": "float32, 2M rows, collinear",
+   "name": "float32 wide n=3, p=4000, fit_intercept=True, score",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.1636083126068115, 0.43803003430366516]",
-   "expected": "[0.41428219132904137, 2.4285832232993734]"
+   "observed": "[-3.552713678800501e-15]",
+   "expected": "[0.9999999986653866]"
   },
   {
-   "name": "float64, 600k rows, collinear",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[0.4142990968755052, 2.4285320192315596]",
-   "expected": "[0.4142990968754997, 2.428532019231578]"
+   "name": "float16 n=40, ratio=2e-2, fit_intercept=False, coef_",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.5999215841293335, 1.1999882459640503]",
+   "expected": "[0.9981494278246387, 2.0023197457825503]"
   },
   {
-   "name": "float32, 2000 rows, collinear",
+   "name": "float64 n=4000, ratio=3e-4",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.4142036437988281, 2.428819417953491]",
-   "expected": "[0.41420350208515283, 2.428819762434304]"
+   "observed": "[0.9999999999999726, 2.000000000000036]",
+   "expected": "[1.0000000009701278, 2.000000000646752]"
   },
   {
-   "name": "float32, 600k rows, well conditioned",
+   "name": "float32 n=400, ratio=3e-4 above max(X.shape)*eps32",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.5428580641746521, 2.0428552627563477]",
-   "expected": "[0.5428588792106045, 2.0428554977515923]"
+   "observed": "[1.0000277757644653, 1.9999631643295288]",
+   "expected": "[1.0000148267775613, 1.9999802417424428]"
   },
   {
-   "name": "float32, 600k rows, positive=True uses NNLS",
+   "name": "float32 n=4000, ratio=3e-4, positive=True uses NNLS",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.41429909685910704, 2.4285320192880837]",
-   "expected": "[0.4142990968754997, 2.428532019231578]"
+   "observed": "[1.0000021697446841, 1.9999971064105122]",
+   "expected": "[1.0000021695243027, 1.9999971070853464]"
+  },
+  {
+   "name": "float32 n=4000, ratio=3e-4, sparse CSR uses lsqr(tol=1e-6)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1.0000028976404565, 1.9999953607975272]",
+   "expected": "[1.0000021695243027, 1.9999971070853464]"
   }
  ]
 }
