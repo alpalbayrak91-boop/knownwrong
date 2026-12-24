@@ -1,10 +1,10 @@
 id = "KWR-2026-0058"
 package = "sympy"
-title = "MatrixSymbol reverse slices with out-of-range starts are not clipped and can contain nonexistent entries"
-symbols = ["sympy.MatrixSymbol.__getitem__"]
-condition = "A concrete n-by-n MatrixSymbol is reverse-sliced with an out-of-range positive start (n+1 or n+2), with stop=0 or omitted, on one or both axes; Python's slice normalization and clipping are not applied."
-consequence = "The symbolic slice has the wrong shape and can contain A[5,5]-style entries that do not exist, while slicing A.as_explicit() silently returns the correct block."
-workaround = "Slice A.as_explicit() rather than A; for the 4x4 A[5:0:-1, 5:0:-1] example, A[3:0:-1, 3:0:-1] also gives the intended 3x3 block."
+title = "MatrixExpr slicing returns wrong shape or out-of-bounds entries for unclipped reverse or strided slices"
+symbols = ["sympy.MatrixSymbol.__getitem__", "sympy.MatrixSlice"]
+condition = "Slicing a concrete n-by-m MatrixExpr (such as MatrixSymbol or Identity) without raising IndexError, when a reverse slice has start >= n or stop < -n - 1 (or stop=None with start > n), or when abs(step) > 1 and (stop - start) is not divisible by step."
+consequence = "The resulting MatrixSlice has the wrong shape or references nonexistent entries such as A[4, 0] instead of matching Python slice semantics."
+workaround = "Convert to an explicit matrix first with A.as_explicit()[rows, cols], or normalize slice bounds with slice(...).indices(n)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/18411"

@@ -1,10 +1,10 @@
 id = "KWR-2026-0133"
 package = "sympy"
-title = "Circle(equation) can return the wrong radius for a scaled circle equation"
-symbols = ["sympy.geometry.Circle"]
-condition = "The input is an expanded polynomial a*x**2 + a*y**2 + c*x + d*y + e with no other terms, a > 1, and e < 0. In this regime the affected release silently returns a real radius that is too large."
-consequence = "The returned Circle has the right centre but a radius that is too large, and the object looks perfectly normal so the error is easy to miss."
-workaround = "Divide the equation by the common x**2 coefficient before passing it to Circle."
+title = "Circle(equation) returns the wrong radius when the x**2 coefficient is not 1"
+symbols = ["sympy.geometry.Circle", "sympy.Circle"]
+condition = "The input is an expanded circle equation a*x**2 + a*y**2 + c*x + d*y + e (as an expression or Eq) with a != 1, nonzero constant term e, and (c/(2*a))**2 + (d/(2*a))**2 - e >= 0 (otherwise GeometryError is raised)."
+consequence = "Circle returns the right centre but a wrong radius (too large or too small), with no error or warning."
+workaround = "Divide the expanded equation (or lhs - rhs for an Eq) by the x**2 coefficient before passing it to Circle."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/23264"

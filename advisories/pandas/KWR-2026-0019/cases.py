@@ -1,56 +1,132 @@
-"""pandas: df.loc[(level0, indexer), :] = values ignores the order of the indexer list."""
+"""pandas: .loc with a scalar level-0 MultiIndex key ignores the order of a list-like indexer on a later level."""
+from itertools import product
 
 
 def cases():
+    idx2 = [["a", 0], ["a", 1], ["a", 2], ["b", 0]]
+    idx3 = [["a", "x", 0], ["a", "x", 1], ["a", "y", 0], ["b", "x", 0]]
     return [
-        ("reversed indexer, 2 rows", True,
-         {"index": [["a", 0], ["a", 1], ["b", 0], ["b", 1]], "level0": "a",
-          "indexer": [1, 0], "values": [[9, 10], [11, 12]]}),
-        ("reversed indexer, 3 rows", True,
-         {"index": [["a", 0], ["a", 1], ["a", 2], ["b", 0]], "level0": "a",
-          "indexer": [2, 0, 1], "values": [[1, 1], [2, 2], [3, 3]]}),
-        ("rotated indexer, 3 rows", True,
-         {"index": [["a", 0], ["a", 1], ["a", 2], ["b", 0]], "level0": "a",
-          "indexer": [1, 2, 0], "values": [[4, 5], [6, 7], [8, 9]]}),
-        ("indexer already in frame order", False,
-         {"index": [["a", 0], ["a", 1], ["b", 0], ["b", 1]], "level0": "a",
-          "indexer": [0, 1], "values": [[9, 10], [11, 12]]}),
-        ("single label indexer", False,
-         {"index": [["a", 0], ["a", 1], ["b", 0], ["b", 1]], "level0": "a",
-          "indexer": [1], "values": [[9, 10]]}),
-        ("plain (non-Multi) index, reversed indexer", False,
-         {"index": [[0], [1], [2], [3]], "level0": None,
-          "indexer": [3, 1], "values": [[9, 10], [11, 12]]}),
+        ("df set, reversed level-1 list", True,
+         {"target": "df_rows", "op": "set", "index": idx2, "key": ["a", [1, 0]],
+          "box": "list", "col_sel": "slice", "values": [[9, 10], [11, 12]]}),
+        ("series get, rotated level-1 Index", True,
+         {"target": "series", "op": "get", "index": idx2, "key": ["a", [2, 0, 1]],
+          "box": "index", "col_sel": "slice", "values": None}),
+        ("3-level df set, reversed middle level", True,
+         {"target": "df_rows", "op": "set", "index": idx3, "key": ["a", ["y", "x"], 0],
+          "box": "ndarray", "col_sel": "single", "values": [91, 81]}),
+        ("df columns MultiIndex get, reversed level-1", True,
+         {"target": "df_cols", "op": "get", "index": idx2, "key": ["a", [1, 0]],
+          "box": "list", "col_sel": "slice", "values": None}),
+        ("indexer already in MultiIndex order", False,
+         {"target": "df_rows", "op": "set", "index": idx2, "key": ["a", [0, 1]],
+          "box": "list", "col_sel": "slice", "values": [[9, 10], [11, 12]]}),
+        ("list indexer on level 0", False,
+         {"target": "df_rows", "op": "set", "index": idx2, "key": [["b", "a"], 0],
+          "box": "list", "col_sel": "slice", "values": [[9, 10], [11, 12]]}),
+        ("scalar assignment value", False,
+         {"target": "series", "op": "set", "index": idx2, "key": ["a", [1, 0]],
+          "box": "list", "col_sel": "slice", "values": 99}),
+        ("plain non-MultiIndex, reversed list", False,
+         {"target": "df_rows", "op": "set", "index": [[0], [1], [2], [3]], "key": [[3, 1]],
+          "box": "list", "col_sel": "slice", "values": [[9, 10], [11, 12]]}),
     ]
 
 
 def observed(p):
+    import numpy as np
     import pandas as pd
-    if p["level0"] is None:
+
+    def wrap(seq):
+        if p["box"] == "ndarray":
+            return np.array(seq)
+        if p["box"] == "index":
+            return pd.Index(seq)
+        return list(seq)
+
+    n = len(p["index"])
+    if len(p["index"][0]) == 1:
         idx = pd.Index([row[0] for row in p["index"]])
-        df = pd.DataFrame([[0, 0] for _ in p["index"]], index=idx)
-        df.loc[p["indexer"], :] = p["values"]
+        key = wrap(p["key"][0])
     else:
         idx = pd.MultiIndex.from_tuples([tuple(row) for row in p["index"]])
-        df = pd.DataFrame([[0, 0] for _ in p["index"]], index=idx)
-        df.loc[(p["level0"], p["indexer"]), :] = p["values"]
-    return df.values.tolist()
+        key = tuple(wrap(k) if isinstance(k, list) else k for k in p["key"])
+
+    if p["target"] == "series":
+        s = pd.Series([i * 10 + 1 for i in range(n)], index=idx)
+        if p["op"] == "get":
+            return [int(v) for v in s.loc[key].tolist()]
+        s.loc[key] = p["values"]
+        return [int(v) for v in s.tolist()]
+
+    base = [[i * 10 + 1, i * 10 + 2] for i in range(n)]
+    if p["target"] == "df_cols":
+        df = pd.DataFrame([ [r[0] for r in base], [r[1] for r in base] ], columns=idx)
+        if p["op"] == "get":
+            return [[int(v) for v in row] for row in df.loc[:, key].values.tolist()]
+        df.loc[:, key] = p["values"]
+        return [[int(v) for v in row] for row in df.values.tolist()]
+
+    df = pd.DataFrame(base, index=idx, columns=["c1", "c2"])
+    cols = slice(None) if p["col_sel"] == "slice" else ("c1" if p["col_sel"] == "single" else ["c1", "c2"])
+    if p["op"] == "get":
+        sel = df.loc[key, cols]
+        if p["col_sel"] == "single":
+            return [int(v) for v in sel.tolist()]
+        return [[int(v) for v in row] for row in sel.values.tolist()]
+    df.loc[key, cols] = p["values"]
+    return [[int(v) for v in row] for row in df.values.tolist()]
 
 
 def expected(p):
-    # .loc with a list of labels selects the rows in the order the labels are given,
-    # and the right-hand side is assigned positionally to that selection.
-    # So row (level0, indexer[k]) receives values[k]; all other rows keep their old value.
-    rows = [[0, 0] for _ in p["index"]]
-    if p["level0"] is None:
-        positions = [p["indexer"][k] for k in range(len(p["indexer"]))]
+    # .loc selects entries in the cartesian order of the requested label sequence,
+    # and positional assignment writes values[k] to the k-th selected position.
+    n = len(p["index"])
+    if len(p["index"][0]) == 1:
+        tuples = [(k,) for k in p["key"][0]]
+        entries = [(r[0],) for r in p["index"]]
     else:
-        positions = []
-        for label in p["indexer"]:
-            for i, row in enumerate(p["index"]):
-                if row[0] == p["level0"] and row[1] == label:
-                    positions.append(i)
-                    break
+        parts = [k if isinstance(k, list) else [k] for k in p["key"]]
+        tuples = list(product(*parts))
+        entries = [tuple(r) for r in p["index"]]
+
+    positions = [entries.index(t) for t in tuples]
+
+    if p["target"] == "series":
+        vals = [i * 10 + 1 for i in range(n)]
+        if p["op"] == "get":
+            return [vals[pos] for pos in positions]
+        for k, pos in enumerate(positions):
+            vals[pos] = p["values"] if isinstance(p["values"], int) else p["values"][k]
+        return vals
+
+    rows = [[i * 10 + 1, i * 10 + 2] for i in range(n)]
+    if p["target"] == "df_cols":
+        cols_mat = [[r[0] for r in rows], [r[1] for r in rows]]
+        if p["op"] == "get":
+            return [[cols_mat[0][pos] for pos in positions], [cols_mat[1][pos] for pos in positions]]
+        for k, pos in enumerate(positions):
+            if isinstance(p["values"], int):
+                cols_mat[0][pos] = cols_mat[1][pos] = p["values"]
+            else:
+                cols_mat[0][pos] = p["values"][0][k]
+                cols_mat[1][pos] = p["values"][1][k]
+        return cols_mat
+
+    if p["op"] == "get":
+        if p["col_sel"] == "single":
+            return [rows[pos][0] for pos in positions]
+        return [list(rows[pos]) for pos in positions]
+
     for k, pos in enumerate(positions):
-        rows[pos] = list(p["values"][k])
+        v = p["values"]
+        if isinstance(v, int):
+            if p["col_sel"] == "single":
+                rows[pos][0] = v
+            else:
+                rows[pos] = [v, v]
+        elif p["col_sel"] == "single":
+            rows[pos][0] = v[k]
+        else:
+            rows[pos] = list(v[k])
     return rows

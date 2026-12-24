@@ -1,10 +1,15 @@
 id = "KWR-2026-0019"
 package = "pandas"
-title = "DataFrame.loc assignment with a MultiIndex row key ignores the order of the indexer list"
-symbols = ["pandas.DataFrame.loc.__setitem__"]
-condition = "Assigning with df.loc[(level0, indexer), :] = values where the indexer is a list/Index of second-level labels given in an order different from their order in the frame's MultiIndex."
-consequence = "The right-hand-side rows are written to the sorted positions instead of the requested ones, so values land on the wrong rows with no error and the frame looks plausible."
-workaround = "Reindex the right-hand-side values to the frame's own order before assigning, or assign row by row with df.loc[(level0, label), :] = row."
+title = "DataFrame.loc and Series.loc with a scalar level-0 key ignore list indexer order on a later level"
+symbols = [
+    "pandas.DataFrame.loc.__getitem__",
+    "pandas.DataFrame.loc.__setitem__",
+    "pandas.Series.loc.__getitem__",
+    "pandas.Series.loc.__setitem__",
+]
+condition = "On a MultiIndex DataFrame or Series, .loc receives a tuple key whose first level is a scalar label and a later level is a list, array, or Index of labels out of their MultiIndex order (and for assignment, positional values are not all equal)."
+consequence = "Selection returns items in the existing MultiIndex order instead of the requested order, and positional assignment writes values onto the wrong rows or columns without warning or error."
+workaround = "Expand the key into a list of full tuple labels, such as [(level0, k) for k in indexer], before calling .loc."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/34603"

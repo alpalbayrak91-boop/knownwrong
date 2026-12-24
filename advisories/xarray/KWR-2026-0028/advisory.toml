@@ -1,10 +1,15 @@
 id = "KWR-2026-0028"
 package = "xarray"
-title = "DataFrame.to_xarray() attaches values to the wrong labels when a MultiIndex level is unsorted"
-symbols = ["pandas.DataFrame.to_xarray"]
-condition = "The DataFrame has a unique MultiIndex containing the full Cartesian product of its levels, at least one levels entry is unsorted, and the rows follow that unsorted level order. The affected conversion sorts the data by label but retains the original unsorted coordinate levels."
-consequence = "The Dataset has plausible coordinates and dimensions, but label-based lookups silently return values belonging to a different label."
-workaround = "On affected releases, rebuild the MultiIndex with sorted levels and correspondingly adjusted codes before calling to_xarray()."
+title = "MultiIndex conversion to xarray mislabels values when a level is unsorted after dropping unused labels"
+symbols = [
+    "xarray.Dataset.from_dataframe",
+    "xarray.DataArray.from_series",
+    "pandas.DataFrame.to_xarray",
+    "pandas.Series.to_xarray",
+]
+condition = "A pandas DataFrame or Series has a MultiIndex of at least two levels where any level is unsorted (either stored unsorted when all labels are used, or with unused labels whose used labels first appear out of sorted order)."
+consequence = "The resulting Dataset or DataArray keeps the coordinate labels, but label-based lookups silently return values belonging to other labels or NaN."
+workaround = "Rebuild the MultiIndex with sorted levels via pd.MultiIndex.from_tuples(index.tolist(), names=index.names) before converting to xarray."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/4186"
