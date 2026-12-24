@@ -1,11 +1,19 @@
 id = "KWR-2026-0071"
 package = "polars"
-title = "polars rolling_mean returns wrong centered weighted edge means when n_rows < window_size"
-symbols = ["polars.Expr.rolling_mean"]
-condition = "rolling_mean is called with explicit weights, center=True, and n_rows < window_size, and a partial centered window contains at least min_samples values so an edge result is emitted. The affected release applies weights from the wrong positions instead of those corresponding to the in-bounds values."
-consequence = "Edge rows contain plausible but misweighted floats, such as 1.25 instead of 1.333333 or 1.666667, with no error or null to reveal the bias."
-workaround = "On an affected release, compute the edge means explicitly from the in-bounds values and their corresponding renormalized weights."
+title = "Centered weighted rolling aggregations misalign weights in partial edge windows"
+symbols = [
+    "polars.Expr.rolling_mean",
+    "polars.Expr.rolling_sum",
+    "polars.Expr.rolling_var",
+    "polars.Expr.rolling_std",
+    "polars.Expr.rolling_min",
+    "polars.Expr.rolling_max",
+]
+condition = "rolling_mean, rolling_sum, rolling_var, rolling_std, rolling_min, or rolling_max (Expr or Series) is called with explicit weights, center=True, min_samples < window_size, and non-null rows emitting at least one partial centered edge window."
+consequence = "Edge rows use weights from the wrong positions (and mean, var, std divide by the wrong weight sum), returning plausible but biased floats with no error or warning."
+workaround = "Set min_samples=window_size and compute partial centered edge rows explicitly from the in-bounds values and their aligned weights."
 keywords = { center = true }
+right_by_chance = "Rolling sum, min, and max can coincide when weights are equal or pick the same extremum, and zero-row or all-null outputs have no partial windows."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/24126"

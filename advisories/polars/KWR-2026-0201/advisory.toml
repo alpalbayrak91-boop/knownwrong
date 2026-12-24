@@ -1,10 +1,11 @@
 id = "KWR-2026-0201"
 package = "polars"
-title = "list.set_intersection on a multi-column selector returns wrong lists and omits or skips columns"
-symbols = ["polars.Expr.list.set_intersection"]
-condition = "In DataFrame.select or with_columns, one .list.set_intersection(other) expression is applied to a selector that expands to two or more columns, such as pl.col(\"a\", \"b\"); other may be a column name or a literal list."
-consequence = "A select can silently return only the first requested column with a plausible but wrong intersection, while with_columns can also leave later selected columns unchanged."
-workaround = "Apply the operation in separate single-column expressions, e.g. df.select(pl.col(\"a\").list.set_intersection(\"c\"), pl.col(\"b\").list.set_intersection(\"c\"))."
+title = "Multi-column list.set_* and pl.datetime expressions collapse columns into one wrong result"
+symbols = ["polars.Expr.list.set_intersection", "polars.Expr.list.set_union", "polars.Expr.list.set_difference", "polars.Expr.list.set_symmetric_difference", "polars.datetime"]
+condition = "In select or with_columns, a list set operation (set_intersection, set_union, set_difference, set_symmetric_difference) or pl.datetime is applied to a selector that expands to two or more columns, such as pl.col('a', 'b') or pl.all(), with a column or literal argument."
+consequence = "select silently returns only the first column computed by folding the extra columns in as arguments, while with_columns also leaves later selected columns unchanged. On the same flag, arr.count_matches panics instead of returning a wrong value."
+workaround = "Apply the operation in separate single-column expressions, e.g. df.select(pl.col('a').list.set_intersection('c'), pl.col('b').list.set_intersection('c'))."
+limits = "sample() covers the four list.set_* methods on DataFrame; it does not sample pl.datetime or LazyFrame."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18795"

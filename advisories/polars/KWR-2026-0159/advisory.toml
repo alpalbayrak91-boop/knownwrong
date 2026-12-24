@@ -11,3 +11,5 @@ issue = "https://github.com/pola-rs/polars/issues/25486"
 fixes = ["https://github.com/pola-rs/polars/pull/25485"]
 reported = 2025-11-25
 fixed = 2025-11-26
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "The reported queries pass invalid mismatched-length operands whose expected behavior is raising ShapeError, and the other PR #25485 cases raise ShapeError on valid inputs rather than silently returning wrong values."

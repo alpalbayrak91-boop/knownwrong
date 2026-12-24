@@ -1,10 +1,19 @@
 id = "KWR-2026-0216"
 package = "polars"
-title = "group_by sort_by().slice().first() returns wrong values for positive slice offsets"
-symbols = ["polars.Expr.sort_by", "polars.Expr.slice", "polars.Expr.first"]
-condition = "In group_by(..., maintain_order=True).agg(...), sort_by(...).slice(offset, 1).first() uses offset > 0 and at least one group has more than offset rows. The grouped names are distinct, so a value read from another group cannot accidentally equal the correct result."
-consequence = "A per-group label can silently come from the next group or be garbage instead of the requested sorted element, while the group keys still look correct."
-workaround = "Aggregate the full sort_by(...) lists without slice/first and select the requested offset in Python, using None for out-of-range offsets."
+title = "group_by slice() followed by first() or single-row reduction reads wrong row index"
+symbols = [
+    "polars.Expr.slice",
+    "polars.Expr.first",
+    "polars.Expr.sum",
+    "polars.Expr.mean",
+    "polars.Expr.min",
+    "polars.Expr.max",
+]
+condition = "Inside group_by().agg() on a non-contiguous or reordered group (such as after sort_by), slicing with a resolved offset > 0 and reducing with first(), or sum/mean/min/max on a length-1 slice, reads row (first + offset) instead of the sliced row index."
+consequence = "A per-group value can silently come from another row or group (or return null bytes / segfault if out of bounds) while group keys remain correct."
+workaround = "Aggregate the full group (or sorted group) as a list without slice(), then index or reduce the slice in Python."
+right_by_chance = "Results coincide when first + offset equals the sliced row index or holds an equal value; out-of-bounds reads can return null bytes or segfault."
+limits = "sample() avoids cases where first + offset exceeds the table length (which segfault on Polars 0.20.16) and negative offsets reaching before index 0 of a group (a separate pre-1.7.1 clamping bug)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18551"

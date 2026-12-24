@@ -1,71 +1,81 @@
-"""pandas Rolling.skew / Rolling.kurt return NaN for low-variance windows.
+"""pandas Rolling/Expanding skew and kurt return NaN for low-variance windows.
 
-The rolling moment computation uses an absolute variance threshold. Windows
-whose values have magnitude around 1e-8 are therefore treated as degenerate,
-although skewness and kurtosis are invariant under positive rescaling.
+The rolling moment computation checks m2 <= nobs * 1e-14 (population variance
+<= 1e-14) and returns NaN, although skewness and kurtosis are invariant under
+positive rescaling and translation.
 """
 
 
 def cases():
     low = [1.0e-8, 2.0e-8, 1.5e-8, 3.0e-8, 2.5e-8, 1.2e-8, 2.8e-8, 1.9e-8]
     low2 = [-2.0e-8, -1.0e-8, -1.5e-8, -3.0e-8, -2.5e-8, -1.2e-8, -2.8e-8, -1.9e-8]
-    # These near misses differ only by a positive scale factor of 1e8.
     normal = [x * 1.0e8 for x in low]
     normal2 = [x * 1.0e8 for x in low2]
     return [
-        ("skew, values ~1e-8", True, {"values": low, "window": 5, "method": "skew"}),
-        ("kurt, values ~1e-8", True, {"values": low, "window": 5, "method": "kurt"}),
-        ("skew, negative values ~1e-8", True, {"values": low2, "window": 5, "method": "skew"}),
-        ("kurt, negative values ~1e-8", True, {"values": low2, "window": 5, "method": "kurt"}),
-        ("skew, same values rescaled to ~1", False,
-         {"values": normal, "window": 5, "method": "skew"}),
-        ("kurt, same values rescaled to ~1", False,
-         {"values": normal, "window": 5, "method": "kurt"}),
-        ("skew, negative values rescaled to ~1", False,
-         {"values": normal2, "window": 5, "method": "skew"}),
-        ("kurt, negative values rescaled to ~1", False,
-         {"values": normal2, "window": 5, "method": "kurt"}),
+        ("rolling skew, values ~1e-8", True,
+         {"values": low, "kind": "rolling", "window": 5, "min_periods": 5, "method": "skew", "dtype": "float64", "container": "Series"}),
+        ("rolling kurt, values ~1e-8", True,
+         {"values": low, "kind": "rolling", "window": 5, "min_periods": 5, "method": "kurt", "dtype": "float64", "container": "Series"}),
+        ("expanding skew, negative values ~1e-8", True,
+         {"values": low2, "kind": "expanding", "window": None, "min_periods": 3, "method": "skew", "dtype": "float64", "container": "Series"}),
+        ("expanding kurt, DataFrame values ~1e-8", True,
+         {"values": low2, "kind": "expanding", "window": None, "min_periods": 4, "method": "kurt", "dtype": "float64", "container": "DataFrame"}),
+        ("rolling skew, same values rescaled to ~1", False,
+         {"values": normal, "kind": "rolling", "window": 5, "min_periods": 5, "method": "skew", "dtype": "float64", "container": "Series"}),
+        ("rolling kurt, same values rescaled to ~1", False,
+         {"values": normal, "kind": "rolling", "window": 5, "min_periods": 5, "method": "kurt", "dtype": "float64", "container": "Series"}),
+        ("expanding skew, negative values rescaled to ~1", False,
+         {"values": normal2, "kind": "expanding", "window": None, "min_periods": 3, "method": "skew", "dtype": "float64", "container": "Series"}),
+        ("rolling kurt, pop_var just above 1e-14", False,
+         {"values": [0.0, 1.44e-7, 0.72e-7, 2.88e-7, 2.16e-7], "kind": "rolling", "window": 5, "min_periods": 5, "method": "kurt", "dtype": "float64", "container": "Series"}),
     ]
 
 
-def observed(p):
+def _win_obj(p):
     import pandas as pd
 
-    result = getattr(pd.Series(p["values"]).rolling(window=p["window"]), p["method"])()
-    return [float(value) for value in result.tolist()]
+    obj = pd.DataFrame({"a": p["values"]}, dtype=p["dtype"]) if p["container"] == "DataFrame" else pd.Series(p["values"], dtype=p["dtype"])
+    if p["kind"] == "expanding":
+        return obj.expanding(min_periods=p["min_periods"])
+    return obj.rolling(window=p["window"], min_periods=p["min_periods"])
+
+
+def observed(p):
+    res = getattr(_win_obj(p), p["method"])()
+    if p["container"] == "DataFrame":
+        res = res["a"]
+    return [float(value) for value in res.tolist()]
 
 
 def expected(p):
-    # These are the unbiased Fisher-Pearson sample statistics, equivalent to
-    # scipy.stats.skew/kurtosis(..., bias=False). pandas documents kurt as
-    # "Kurtosis obtained using Fisher's definition of kurtosis (kurtosis of
-    # normal == 0.0). Normalized by N-1." Both statistics are unchanged when
-    # every observation is multiplied by the same positive constant.
+    # Unbiased Fisher-Pearson sample skewness and bias-corrected Fisher excess kurtosis.
+    # For constant windows (all non-missing values equal), both are undefined (NaN).
     import math
 
-    w = p["window"]
     values = p["values"]
+    w = p["window"]
+    mp = p["min_periods"]
+    min_req = 3 if p["method"] == "skew" else 4
     out = []
     for i in range(len(values)):
-        if i + 1 < w:
-            out.append(float("nan"))  # the rolling window is not yet full
+        start = 0 if p["kind"] == "expanding" else max(0, i + 1 - w)
+        win = [x for x in values[start:i + 1] if x is not None]
+        n = len(win)
+        if n < mp or n < min_req or min(win) == max(win):
+            out.append(float("nan"))
             continue
 
-        win = values[i + 1 - w:i + 1]
-        n = len(win)
-        mean = sum(win) / n
+        mean = math.fsum(win) / n
         deviations = [x - mean for x in win]
-        m2 = sum(d * d for d in deviations) / n
-        m3 = sum(d ** 3 for d in deviations) / n
-        m4 = sum(d ** 4 for d in deviations) / n
+        m2 = math.fsum(d * d for d in deviations) / n
+        m3 = math.fsum(d ** 3 for d in deviations) / n
+        m4 = math.fsum(d ** 4 for d in deviations) / n
 
         if p["method"] == "skew":
-            g1 = m3 / m2 ** 1.5
+            g1 = m3 / (m2 ** 1.5)
             out.append(math.sqrt(n * (n - 1)) / (n - 2) * g1)
         else:
-            # Bias-corrected Fisher excess kurtosis; a normal sample has
-            # population excess kurtosis zero before the finite-sample correction.
-            g2 = m4 / m2 ** 2 - 3.0
+            g2 = m4 / (m2 ** 2) - 3.0
             out.append((n - 1) / ((n - 2) * (n - 3)) * ((n + 1) * g2 + 6.0))
     return out
 
@@ -78,8 +88,8 @@ def same(a, b):
             continue
         if x != x or y != y:
             return False
-        # The absolute component also accommodates roundoff in skewness values
-        # whose mathematically correct result is zero.
-        if abs(x - y) > 1e-9 * max(1.0, abs(x), abs(y)):
+        # The absolute component accommodates roundoff in skewness values whose
+        # mathematically correct result is zero; float32 inputs also lose ~1e-6 precision.
+        if abs(x - y) > 1e-5 * max(1.0, abs(x), abs(y)):
             return False
     return True

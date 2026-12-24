@@ -1,10 +1,11 @@
 id = "KWR-2026-0070"
 package = "polars"
-title = "replace_strict(...).over() returns the default instead of the mapped value for non-first lookup keys"
-symbols = ["polars.Expr.replace_strict"]
-condition = "replace_strict is called with a default and wrapped in over(); the mapping is applied per group against the whole lookup, so any group whose key is not the first entry of the lookup falls back to the default."
-consequence = "The over() column silently shows the default (-1) for every group except the one matching the first lookup key, while the identical expression without over() is correct, so the error is easy to miss."
-workaround = "Drop the over() wrapper (replace_strict is elementwise) or apply replace_strict after the over() expression."
+title = "replace_strict(), replace(), or lit(Series).implode() returns wrong values inside over() or group_by().agg()"
+symbols = ["polars.Expr.replace_strict", "polars.Expr.replace", "polars.Expr.implode"]
+condition = "replace_strict() with Series lookups, or replace() with Series or list lookups, is called inside over() or group_by().agg(); or pl.lit(Series).implode() is aggregated per group. Lookups fail for keys other than the first entry; replace_strict() without default raises, and imploded literals gain an extra list layer."
+consequence = "Grouped or windowed lookups silently fall back to the default (or leave the original value in replace()), and aggregated lit(Series).implode() returns a doubly nested list."
+workaround = "Pass a Python dict mapping (or for replace_strict() also Python lists), or omit over() for elementwise replace() and replace_strict()."
+right_by_chance = "Lookup calls without a default raise in replace_strict(), and lookups match when every non-first key is absent or unused."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/22870"

@@ -1,10 +1,11 @@
 id = "KWR-2026-0248"
 package = "polars"
-title = "polars when().then().otherwise() returns null for false rows when broadcasting a struct from first()/last()"
-symbols = ["polars.Expr.otherwise"]
-condition = "Both value branches have Struct dtype and otherwise is a length-1 col.first() or col.last() expression that must be broadcast to the frame length; each row with a false mask is affected."
-consequence = "The selected struct column contains nulls exactly where rows should contain the repeated fallback struct, and those nulls can silently disappear during later field access or aggregation."
-workaround = "Explicitly expand the scalar fallback to frame length, e.g. otherwise(pl.col('if_false').first().repeat_by(pl.len()).explode()), instead of relying on struct scalar broadcasting."
+title = "when().then().otherwise() corrupts nulls when mixing a nullable Struct column with a length-1 Struct"
+symbols = ["polars.Expr.then", "polars.Expr.otherwise"]
+condition = "In when().then().otherwise(), both branches have Struct dtype, one branch is a full-length column (length 2 or more) with at least one null struct, and the other branch is a length-1 expression such as first() or last() that is broadcast."
+consequence = "The output struct null bitmap is computed with the wrong polarity, turning non-null rows into null structs and null structs into structs with all-null fields."
+workaround = "Expand the length-1 Struct branch to the frame length with pl.repeat(expr, pl.len()) before passing it to then() or otherwise()."
+limits = "Broadcasting a null length-1 struct against a non-null struct column is a separate issue that also affects Polars 1.9.0 and is excluded from random sampling."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18961"

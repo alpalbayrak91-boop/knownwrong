@@ -1,10 +1,10 @@
 id = "KWR-2026-0086"
 package = "pandas"
-title = "read_csv c engine reads \"1\\x00xyz\" as integer 1 and \"True\\x00xyz\" as True, dropping the trailing bytes"
-symbols = ["pandas.read_csv"]
-condition = "With the default c engine, a quoted field containing an embedded NUL followed by other characters is converted during integer or boolean inference; the affected release accepts only the prefix before the NUL."
-consequence = "A column of junk such as \"1\\x00xyz\" is silently read as a clean int64/bool column with no error, so the analyst sees plausible values and never learns the trailing bytes were discarded."
-workaround = "Pass engine=\"python\" to read_csv, which leaves such fields as strings instead of truncating them."
+title = "read_csv, read_table, and to_numeric silently truncate fields at embedded NUL bytes"
+symbols = ["pandas.read_csv", "pandas.read_table", "pandas.to_numeric"]
+condition = "read_csv or read_table with engine='c' reads any field containing an embedded NUL byte, or read_csv/read_table with engine='python' or to_numeric parses a float-like string containing an embedded NUL byte."
+consequence = "Bytes from the NUL onward are silently discarded, turning values like \"1\\x00xyz\", \"True\\x00xyz\", or \"1.5\\x00xyz\" into clean integers, booleans, floats, or truncated strings without raising an error."
+workaround = "For read_csv and read_table, pass engine='python' and dtype=str. For to_numeric, filter or mask strings containing '\\x00' before converting."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/66524"

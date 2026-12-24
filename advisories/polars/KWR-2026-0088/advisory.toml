@@ -1,10 +1,10 @@
 id = "KWR-2026-0088"
 package = "polars"
-title = "LazyFrame.filter with fill_null(True) after a lazy left join can retain rows that should be excluded"
-symbols = ["polars.LazyFrame.filter"]
-condition = "A lazy left join with unmatched keys is followed by filter(pl.col(\"flag\").fill_null(True)), and at least one matched flag is False. Predicate pushdown across the join then retains those False-flag rows instead of excluding them."
-consequence = "The collected frame silently contains extra rows: the first trigger returns [0, 1, 2] instead of [0, 2], because id 1 is retained despite its False flag; unmatched id 2 is not dropped. An intermediate collect() hides the bug."
-workaround = "Call .collect().lazy() before the filter, or apply fill_null in a separate step after collecting the join."
+title = "LazyFrame.filter with fill_null() after left, outer, or asof join retains dropped rows as null"
+symbols = ["polars.LazyFrame.filter", "polars.LazyFrame.join", "polars.LazyFrame.join_asof", "polars.Expr.fill_null"]
+condition = "A lazy left, outer, or asof join is followed by filter() using fill_null(v) (and no blocked comparison like ==) on a non-key column from one side, dropping a row from a side that the join can pad with nulls (right for left/asof, either for outer)."
+consequence = "Predicate pushdown drops the row before the join; the join then re-adds it with null instead of excluding it, silently keeping extra rows even when no keys are unmatched."
+workaround = "Collect the join before filtering (e.g. .collect().lazy().filter(...)), apply fill_null() in with_columns() before filter(), or collect with predicate_pushdown=False."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/10058"

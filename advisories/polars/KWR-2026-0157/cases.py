@@ -1,138 +1,84 @@
-"""polars list.unique reads beyond boolean list rows in a multi-row column."""
+"""polars list.unique and arr.unique misread trailing true bits in sliced nullable Boolean rows."""
 
 
 def cases():
     return [
-        (
-            "issue reproduction",
-            True,
-            {
-                "dtype": "bool",
-                "rows": [
-                    [],
-                    [None],
-                    [None, None],
-                    [None, None, None],
-                    [None, None, None, False],
-                    [None, None, None, False, None],
-                    [None, None, None, False, None],
-                    [None, None, None, False, None, None, None],
-                    [None, None, None, False, None, None, None],
-                    [None, None, None, False, None, None, None, True, True],
-                ],
-            },
-        ),
-        (
-            "null-only prefixes before false and true",
-            True,
-            {
-                "dtype": "bool",
-                "rows": [
-                    [None],
-                    [None, None],
-                    [None, None, None, False],
-                    [None, None, None, False, None, None, None, True, True, True],
-                ],
-            },
-        ),
-        (
-            "empty row followed by null-only prefixes",
-            True,
-            {
-                "dtype": "bool",
-                "rows": [
-                    [],
-                    [None],
-                    [None, None, None],
-                    [None, None, None, False, None],
-                    [None, None, None, False, None, None, None, True, True],
-                ],
-            },
-        ),
-        (
-            "single null-only boolean row",
-            False,
-            {"dtype": "bool", "rows": [[None]]},
-        ),
-        (
-            "no valid booleans anywhere in the column",
-            False,
-            {
-                "dtype": "bool",
-                "rows": [[None], [None, None], [None, None, None]],
-            },
-        ),
-        (
-            "each row already contains null, false and true",
-            False,
-            {
-                "dtype": "bool",
-                "rows": [
-                    [None, False, True],
-                    [True, False, None, False, True],
-                ],
-            },
-        ),
-        (
-            "integer lists with the same null-only prefixes",
-            False,
-            {
-                "dtype": "int",
-                "rows": [
-                    [None],
-                    [None, None],
-                    [None, None, None, 0],
-                    [None, None, None, 0, None, None, None, 1, 1],
-                ],
-            },
-        ),
+        ("issue reproduction", True, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [
+                [], [None], [None, None], [None, None, None],
+                [None, None, None, False], [None, None, None, False, None],
+                [None, None, None, False, None],
+                [None, None, None, False, None, None, None],
+                [None, None, None, False, None, None, None],
+                [None, None, None, False, None, None, None, True, True],
+            ],
+        }),
+        ("minimal two-row [None], [True]", True, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [[None], [True]],
+        }),
+        ("drops false and adds true: [None, False], [True]", True, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [[None, False], [True]],
+        }),
+        ("arr.unique two-row Boolean Array", True, {
+            "container": "array", "dtype": "bool", "maintain_order": False,
+            "rows": [[None, None], [False, True]],
+        }),
+        ("63 nulls then [True] (same 64-bit word)", True, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [[None] * 63, [True]],
+        }),
+        ("64 nulls then [True] (next 64-bit word)", False, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [[None] * 64, [True]],
+        }),
+        ("only false follows null row", False, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [[None], [False]],
+        }),
+        ("maintain_order=True", False, {
+            "container": "list", "dtype": "bool", "maintain_order": True,
+            "rows": [[None], [True]],
+        }),
+        ("single null-only boolean row", False, {
+            "container": "list", "dtype": "bool", "maintain_order": False,
+            "rows": [[None]],
+        }),
+        ("integer list with null row then 1", False, {
+            "container": "list", "dtype": "int", "maintain_order": False,
+            "rows": [[None], [1]],
+        }),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    # Multiple rows must be materialized together: one-row frames do not expose
-    # the values beyond an individual row's bitmap slice.
     inner = pl.Boolean if p["dtype"] == "bool" else pl.Int64
-    df = pl.DataFrame(
-        {"list_col": p["rows"]},
-        schema={"list_col": pl.List(inner)},
-    )
-    out = df.with_columns(
-        pl.col("list_col").list.unique().alias("set_col")
-    )
+    if p["container"] == "array":
+        width = len(p["rows"][0])
+        df = pl.DataFrame({"list_col": p["rows"]}, schema={"list_col": pl.Array(inner, width)})
+        out = df.with_columns(pl.col("list_col").arr.unique(maintain_order=p["maintain_order"]).alias("set_col"))
+    else:
+        df = pl.DataFrame({"list_col": p["rows"]}, schema={"list_col": pl.List(inner)})
+        out = df.with_columns(pl.col("list_col").list.unique(maintain_order=p["maintain_order"]).alias("set_col"))
     return out["set_col"].to_list()
 
 
 def expected(p):
-    # The documented rule is "Get unique values in a list": each row is
-    # deduplicated independently, with null counting as one distinct value.
-    # Canonicalize as null followed by sorted non-null values; same() ignores
-    # element order because maintain_order defaults to False.
     result = []
     for row in p["rows"]:
-        seen = set()
-        for value in row:
-            seen.add(value)
-        ordered = []
-        if None in seen:
-            ordered.append(None)
-        ordered.extend(sorted(value for value in seen if value is not None))
+        seen = set(row)
+        ordered = [None] if None in seen else []
+        ordered.extend(sorted(v for v in seen if v is not None))
         result.append(ordered)
     return result
 
 
 def same(a, b):
-    # Compare each row as a multiset: order is unspecified, but spurious or
-    # duplicated elements must still make the comparison fail.
+    # Element order is unspecified when maintain_order=False; compare each row as a multiset.
     def norm(rows):
-        return [
-            sorted(
-                ("null",) if value is None else ("value", value)
-                for value in row
-            )
-            for row in rows
-        ]
-
+        return [sorted(("null",) if v is None else ("value", v) for v in row) for row in rows]
     return norm(a) == norm(b)

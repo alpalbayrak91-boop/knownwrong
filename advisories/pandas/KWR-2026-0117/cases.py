@@ -1,69 +1,113 @@
-"""pandas.pivot_table leaves the All-row subtotal for an NA column group as NaN when dropna=False."""
+"""pivot_table and crosstab drop NA group subtotals in margins when dropna=False."""
 
 
 def cases():
     return [
-        ("count, NA in columns", True,
-         {"rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]], "index": "g1", "columns": "g2",
-          "aggfunc": "count", "dropna": False, "margins": True}),
-        ("sum, NA in columns", True,
-         {"rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]], "index": "g1", "columns": "g2",
+        ("pivot_table sum, NA in columns", True,
+         {"fn": "pivot_table", "rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]],
           "aggfunc": "sum", "dropna": False, "margins": True}),
-        ("count, NA in columns, three groups", True,
-         {"rows": [["a", "x", 1], ["a", "y", 4], ["b", None, 2], ["b", None, 3]], "index": "g1",
-          "columns": "g2", "aggfunc": "count", "dropna": False, "margins": True}),
-        ("sum, NA in columns, three groups", True,
-         {"rows": [["a", "x", 1], ["a", "y", 4], ["b", None, 2], ["b", None, 3]], "index": "g1",
-          "columns": "g2", "aggfunc": "sum", "dropna": False, "margins": True}),
-        ("count, no NA, dropna=False", False,
-         {"rows": [["a", "x", 1], ["b", "y", 2], ["b", "y", 3]], "index": "g1", "columns": "g2",
+        ("pivot_table count, NA in index", True,
+         {"fn": "df_pivot_table", "rows": [["a", "x", 1], [None, "x", 2], [None, "y", 3]],
           "aggfunc": "count", "dropna": False, "margins": True}),
-        ("sum, no NA, dropna=False", False,
-         {"rows": [["a", "x", 1], ["b", "y", 2], ["b", "y", 3]], "index": "g1", "columns": "g2",
+        ("crosstab count, NA in columns", True,
+         {"fn": "crosstab", "rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]],
+          "aggfunc": None, "dropna": False, "margins": True}),
+        ("crosstab sum, NA in both", True,
+         {"fn": "crosstab", "rows": [["a", "x", 1], [None, None, 2], ["b", None, 3]],
           "aggfunc": "sum", "dropna": False, "margins": True}),
-        ("count, NA present but dropna=True", False,
-         {"rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]], "index": "g1", "columns": "g2",
-          "aggfunc": "count", "dropna": True, "margins": True}),
-        ("sum, NA present but dropna=True", False,
-         {"rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]], "index": "g1", "columns": "g2",
+        ("pivot_table sum, no NA", False,
+         {"fn": "pivot_table", "rows": [["a", "x", 1], ["b", "y", 2], ["b", "y", 3]],
+          "aggfunc": "sum", "dropna": False, "margins": True}),
+        ("pivot_table sum, NA with dropna=True", False,
+         {"fn": "pivot_table", "rows": [["a", "x", 1], ["b", None, 2], ["b", None, 3]],
           "aggfunc": "sum", "dropna": True, "margins": True}),
+        ("crosstab NA with margins=False", False,
+         {"fn": "crosstab", "rows": [["a", "x", 1], ["b", None, 2]],
+          "aggfunc": None, "dropna": False, "margins": False}),
     ]
 
 
 def observed(p):
     import pandas as pd
+
     df = pd.DataFrame(p["rows"], columns=["g1", "g2", "v"])
-    table = pd.pivot_table(df, index=p["index"], columns=p["columns"], values="v",
-                           aggfunc=p["aggfunc"], dropna=p["dropna"], margins=p["margins"])
-    # The margin row is labelled "All"; return its cells in column order as plain floats.
-    row = table.loc["All"]
-    return [float(x) for x in row.tolist()]
+    fn = p.get("fn", "pivot_table")
+    aggfunc = p.get("aggfunc", "sum")
+    dropna = p.get("dropna", False)
+    margins = p.get("margins", True)
+    if fn == "crosstab":
+        table = pd.crosstab(
+            df["g1"], df["g2"],
+            values=df["v"] if aggfunc is not None else None,
+            aggfunc=aggfunc,
+            dropna=dropna,
+            margins=margins,
+        )
+    elif fn == "df_pivot_table":
+        table = df.pivot_table(
+            index="g1", columns="g2", values="v",
+            aggfunc=aggfunc, dropna=dropna, margins=margins,
+        )
+    else:
+        table = pd.pivot_table(
+            df, index="g1", columns="g2", values="v",
+            aggfunc=aggfunc, dropna=dropna, margins=margins,
+        )
+    return [
+        [None if pd.isna(x) else round(float(x), 8) for x in row]
+        for row in table.to_numpy().tolist()
+    ]
+
+
+def _agg(vals, aggfunc, fill_zero=False):
+    if not vals:
+        return 0.0 if fill_zero else None
+    if aggfunc is None or aggfunc == "count":
+        return float(len(vals))
+    if aggfunc == "sum":
+        return float(sum(vals))
+    if aggfunc == "mean":
+        return round(sum(vals) / len(vals), 8)
+    if aggfunc == "max":
+        return float(max(vals))
+    if aggfunc == "min":
+        return float(min(vals))
+    raise ValueError(aggfunc)
 
 
 def expected(p):
-    # pivot_table's documented contract: with margins=True the "All" row holds the
-    # aggregation of all rows that appear in the table. With dropna=False the NA group
-    # is a group of the table, so its rows must be counted in the margin too.
-    # With dropna=True the NA rows are dropped from the table, so they are excluded.
+    fn = p.get("fn", "pivot_table")
+    aggfunc = p.get("aggfunc", "sum")
+    dropna = p.get("dropna", False)
+    margins = p.get("margins", True)
     rows = p["rows"]
-    if p["dropna"]:
+    if dropna:
         rows = [r for r in rows if r[0] is not None and r[1] is not None]
-    # Column order of the table: the distinct non-NA column labels sorted, then the NA
-    # group last (pandas places the NA group at the end of the columns), then the
-    # "All" margin column.
-    labels = sorted({r[1] for r in rows if r[1] is not None})
-    has_na = any(r[1] is None for r in rows)
-    order = labels + ([None] if has_na else [])
-    out = []
-    for lab in order:
-        vals = [r[2] for r in rows if r[1] == lab]
-        if p["aggfunc"] == "count":
-            out.append(float(len(vals)))
-        else:  # sum
-            out.append(float(sum(vals)))
-    # The "All" margin column aggregates every row of the table.
-    if p["aggfunc"] == "count":
-        out.append(float(len(rows)))
-    else:
-        out.append(float(sum(r[2] for r in rows)))
-    return out
+    r_labels = sorted({r[0] for r in rows if r[0] is not None})
+    if any(r[0] is None for r in rows):
+        r_labels.append(None)
+    c_labels = sorted({r[1] for r in rows if r[1] is not None})
+    if any(r[1] is None for r in rows):
+        c_labels.append(None)
+
+    fill_zero = fn == "crosstab" and aggfunc is None
+    matrix = []
+    for rl in r_labels:
+        row_out = []
+        for cl in c_labels:
+            vals = [r[2] for r in rows if r[0] == rl and r[1] == cl]
+            row_out.append(_agg(vals, aggfunc, fill_zero=fill_zero))
+        if margins:
+            row_vals = [r[2] for r in rows if r[0] == rl]
+            row_out.append(_agg(row_vals, aggfunc, fill_zero=fill_zero))
+        matrix.append(row_out)
+
+    if margins:
+        all_row = []
+        for cl in c_labels:
+            col_vals = [r[2] for r in rows if r[1] == cl]
+            all_row.append(_agg(col_vals, aggfunc, fill_zero=fill_zero))
+        all_row.append(_agg([r[2] for r in rows], aggfunc, fill_zero=fill_zero))
+        matrix.append(all_row)
+
+    return matrix

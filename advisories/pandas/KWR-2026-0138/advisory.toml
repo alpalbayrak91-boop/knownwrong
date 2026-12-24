@@ -11,3 +11,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/28244"
 fixes = ["https://github.com/pandas-dev/pandas/pull/36433"]
 reported = 2019-08-31
 fixed = 2020-09-18
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0011: upstream PR #36433 only added a documentation warning, and this same rolling variance cancellation bug was actually fixed in pandas 3.0.0 by PR #63048."
