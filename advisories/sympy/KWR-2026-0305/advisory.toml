@@ -1,10 +1,15 @@
 id = "KWR-2026-0305"
 package = "sympy"
-title = "sympy.solveset returns no solutions for rational identities instead of the domain minus their poles"
-symbols = ["sympy.solveset"]
-condition = "The rational expression is an identity: after combining its terms, the numerator is the zero polynomial while the denominator still has roots. The correct solution set is the requested domain minus those excluded denominator roots."
-consequence = "An analyst sees EmptySet and concludes that the equation is unsatisfiable, although every value except the poles satisfies it, with no warning."
-workaround = "Solve the original numerator and denominator separately, or simplify to zero and explicitly return the domain minus the original denominator's roots."
+title = "solveset returns EmptySet for rational identities instead of the domain minus their poles"
+symbols = [
+    "sympy.solveset",
+    "sympy.solvers.solveset.solveset_real",
+    "sympy.solvers.solveset.solveset_complex",
+    "sympy.solvers.solveset.solvify",
+]
+condition = "A rational expression or Eq passed to solveset, solveset_real, solveset_complex, or solvify is an identity whose combined numerator cancels to zero when put over a common denominator. Affected releases return EmptySet (or [] for solvify) instead of the domain minus the excluded poles."
+consequence = "The solver reports no solutions for an equation satisfied everywhere outside its poles, silently inverting the conclusion with no warning."
+workaround = "Check whether together(expr) simplifies to zero; if so, return domain - Union(*(solveset(d, x, domain) for d in sympy.solvers.solvers.denoms(expr, x)))."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/23254"

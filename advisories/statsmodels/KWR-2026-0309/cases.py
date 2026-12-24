@@ -3,8 +3,6 @@ import math
 
 
 def _data(variant):
-    # Deterministic, stationary bivariate series with different frequencies.
-    # Recursions keep the levels and differences on comparable, well-conditioned scales.
     rows = []
     x = 0.0
     y = 0.0
@@ -21,7 +19,6 @@ def _data(variant):
 
 def cases():
     result = []
-    # Trigger: k_ar_diff=0, for each det_order (-1, 0, 1).
     for variant in range(3):
         result.append((
             "k_ar_diff=0, det_order=-1, series %d" % variant,
@@ -38,13 +35,22 @@ def cases():
         True,
         {"data": _data(0), "k_ar_diff": 0, "det_order": 1},
     ))
-    # Near misses: changing only k_ar_diff to 1 avoids the defective regressor.
     for variant in range(3):
         result.append((
             "k_ar_diff=1, det_order=-1, series %d" % variant,
             False,
             {"data": _data(variant), "k_ar_diff": 1, "det_order": -1},
         ))
+    result.append((
+        "k_ar_diff=1, det_order=0, series 0",
+        False,
+        {"data": _data(0), "k_ar_diff": 1, "det_order": 0},
+    ))
+    result.append((
+        "k_ar_diff=1, det_order=1, series 0",
+        False,
+        {"data": _data(0), "k_ar_diff": 1, "det_order": 1},
+    ))
     return result
 
 
@@ -71,42 +77,41 @@ def _inv2(a):
 
 
 def _residualize(y, z):
-    # Least-squares residuals of y on z (z already includes any deterministic terms).
     beta = _mm(_inv2(_cross(z, z)), _cross(z, y))
     fitted = _mm(z, beta)
-    return [[y[r][j] - fitted[r][j] for j in range(2)]
+    return [[y[r][j] - fitted[r][j] for j in range(len(y[0]))]
             for r in range(len(y))]
 
 
+def _detrend(y, order):
+    if order == -1:
+        return [list(row) for row in y]
+    n = len(y)
+    if order == 0:
+        mean = [sum(row[j] for row in y) / n for j in range(len(y[0]))]
+        return [[row[j] - mean[j] for j in range(len(y[0]))] for row in y]
+    if order == 1:
+        z = [[1.0, float(i)] for i in range(n)]
+        return _residualize(y, z)
+    raise ValueError(order)
+
+
 def _trace(data, k_ar_diff, det_order):
-    # Observation t uses dy_t, lagged differences through dy_{t-k_ar_diff},
-    # and the lagged levels y_{t-1}.
-    times = range(k_ar_diff + 1, len(data))
-    dy = [[data[t][j] - data[t - 1][j] for j in range(2)] for t in times]
-    levels = [[data[t - 1][j] for j in range(2)] for t in times]
+    # Matches statsmodels coint_johansen's documented detrending and lag structure
+    # with the corrected lagged levels lx = endog[k_ar_diff:-1].
+    f = 0 if det_order >= 0 else -1
+    endog = _detrend(data, det_order)
+    dx_full = [[endog[t][j] - endog[t - 1][j] for j in range(2)]
+               for t in range(1, len(endog))]
+    dx = _detrend(dx_full[k_ar_diff:], f)
+    lx = _detrend(endog[k_ar_diff:-1], f)
 
     if k_ar_diff == 0:
-        r0, r1 = dy, levels
+        r0, r1 = dx, lx
     else:
-        # All near misses have k_ar_diff=1, so the regressor is dy_{t-1}.
-        z = [[data[t - 1][j] - data[t - 2][j] for j in range(2)]
-             for t in times]
-        r0 = _residualize(dy, z)
-        r1 = _residualize(levels, z)
-
-    if det_order == 0:
-        # Constant term: demean the residuals (equivalent to including an intercept).
-        for r in (r0, r1):
-            n = len(r)
-            mean = [sum(row[j] for row in r) / n for j in range(2)]
-            for row in r:
-                row[0] -= mean[0]
-                row[1] -= mean[1]
-    elif det_order == 1:
-        # Linear trend: regress the residuals on [1, t] and keep the residuals.
-        z = [[1.0, float(i)] for i in range(len(r0))]
-        r0 = _residualize(r0, z)
-        r1 = _residualize(r1, z)
+        z = _detrend(dx_full[k_ar_diff - 1 : len(dx_full) - 1], f)
+        r0 = _residualize(dx, z)
+        r1 = _residualize(lx, z)
 
     s00 = _cross(r0, r0)
     s11 = _cross(r1, r1)
@@ -114,12 +119,11 @@ def _trace(data, k_ar_diff, det_order):
     s01 = _cross(r0, r1)
     matrix = _mm(_inv2(s11), _mm(s10, _mm(_inv2(s00), s01)))
 
-    # The two eigenvalues of this 2x2 matrix are real canonical correlations.
     trace = matrix[0][0] + matrix[1][1]
     det = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
     root = math.sqrt(max(0.0, trace * trace - 4.0 * det))
     eigenvalues = [(trace + root) / 2.0, (trace - root) / 2.0]
-    return -len(dy) * sum(math.log1p(-value) for value in eigenvalues)
+    return -len(dx) * sum(math.log1p(-value) for value in eigenvalues)
 
 
 def observed(p):
@@ -131,11 +135,9 @@ def observed(p):
 
 
 def expected(p):
-    # Johansen's rule uses "the lagged levels y_{t-1}", not y_t. If R0 and R1
-    # are the residuals of the differences and those levels on the lagged
-    # differences (and on the deterministic terms for det_order 0 or 1), the
-    # rank-zero trace statistic is -n * sum(log(1-lambda_i)), with lambda_i the
-    # eigenvalues of inv(S11) @ S10 @ inv(S00) @ S01. Dividing the moment
-    # matrices by n is unnecessary because those factors cancel from the
-    # eigenvalues.
     return _trace(p["data"], p["k_ar_diff"], p["det_order"])
+
+
+def same(a, b):
+    # Allow tiny floating-point roundoff from QR/eigenvalue decompositions.
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-6)

@@ -1,78 +1,92 @@
-"""DecisionTreeClassifier.decision_path misroutes NaN samples (sklearn issue #32284)."""
+"""Tree and forest decision_path misroutes NaN samples when missing_go_to_left is True."""
 import math
 
 
 def cases():
     return [
-        ("NaNs at split, learned missing child is left", True,
-         {"X": [[0.0], [float("nan")], [float("nan")], [2.0], [3.0]],
-          "y": [0, 0, 0, 1, 1]}),
-        ("one NaN at split, learned missing child is left", True,
-         {"X": [[0.0], [float("nan")], [2.0], [3.0]],
-          "y": [0, 0, 1, 1]}),
-        ("NaN in second feature, learned missing child is left", True,
-         {"X": [[7.0, 0.0], [7.0, float("nan")], [7.0, float("nan")],
-                [7.0, 2.0], [7.0, 3.0]],
-          "y": [0, 0, 0, 1, 1]}),
-        ("no NaN at the split", False,
-         {"X": [[0.0], [1.0], [2.0], [3.0]],
-          "y": [0, 0, 1, 1]}),
-        ("NaN at split, learned missing child is right", False,
-         {"X": [[0.0], [1.0], [2.0], [3.0], [float("nan")], [float("nan")]],
-          "y": [0, 0, 1, 1, 1, 1]}),
-        ("NaNs only in an unused feature", False,
-         {"X": [[0.0, float("nan")], [1.0, 6.0],
-                [2.0, float("nan")], [3.0, 7.0]],
-          "y": [0, 0, 1, 1]}),
+        ("DTC: NaNs at split, missing goes left", True,
+         {"est": "DTC", "criterion": "gini", "X": [[0.0], [None], [None], [2.0], [3.0]], "y": [0, 0, 0, 1, 1]}),
+        ("DTR: NaNs at split, missing goes left", True,
+         {"est": "DTR", "criterion": "squared_error", "X": [[0.0], [None], [None], [2.0], [3.0]], "y": [0, 0, 0, 1, 1]}),
+        ("RFC: NaN in 2nd feature, missing goes left", True,
+         {"est": "RFC", "criterion": "gini", "X": [[7.0, 0.0], [7.0, None], [7.0, None], [7.0, 2.0], [7.0, 3.0]], "y": [0, 0, 0, 1, 1]}),
+        ("RFR: NaNs at split, missing goes left", True,
+         {"est": "RFR", "criterion": "squared_error", "X": [[0.0], [None], [None], [2.0], [3.0]], "y": [0, 0, 0, 1, 1]}),
+        ("DTC: no NaN at the split", False,
+         {"est": "DTC", "criterion": "gini", "X": [[0.0], [1.0], [2.0], [3.0]], "y": [0, 0, 1, 1]}),
+        ("DTR: NaN at split, missing goes right", False,
+         {"est": "DTR", "criterion": "squared_error", "X": [[0.0], [1.0], [2.0], [3.0], [None], [None]], "y": [0, 0, 1, 1, 1, 1]}),
+        ("DTC: NaNs only in an unused feature", False,
+         {"est": "DTC", "criterion": "gini", "X": [[0.0, None], [1.0, 6.0], [2.0, None], [3.0, 7.0]], "y": [0, 0, 1, 1]}),
     ]
+
+
+def _make_est(p):
+    from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+    from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+
+    est = p["est"]
+    crit = p["criterion"]
+    if est == "DTC":
+        return DecisionTreeClassifier(max_depth=1, criterion=crit, random_state=0)
+    if est == "DTR":
+        return DecisionTreeRegressor(max_depth=1, criterion=crit, random_state=0)
+    if est == "RFC":
+        return RandomForestClassifier(n_estimators=1, bootstrap=False, max_depth=1, criterion=crit, random_state=0)
+    if est == "RFR":
+        return RandomForestRegressor(n_estimators=1, bootstrap=False, max_depth=1, criterion=crit, random_state=0)
+    raise ValueError(est)
 
 
 def observed(p):
     import numpy as np
-    from sklearn.tree import DecisionTreeClassifier
 
-    X = np.array(p["X"], dtype=float)
-    y = np.array(p["y"])
-    tree = DecisionTreeClassifier(max_depth=1, random_state=0).fit(X, y)
-    return tree.decision_path(X).toarray().astype(int).tolist()
+    X = np.array([[np.nan if v is None else v for v in row] for row in p["X"]], dtype=float)
+    y = np.array(p["y"], dtype=float if p["est"] in ("DTR", "RFR") else int)
+    model = _make_est(p).fit(X, y)
+    res = model.decision_path(X)
+    ind = res[0] if isinstance(res, tuple) else res
+    return ind.toarray().astype(int).tolist()
 
 
-def expected(p):
-    # The tree guide states: "For each potential threshold on the non-missing
-    # data, the splitter will evaluate the split with all the missing values
-    # going to the left node or the right node." Prediction follows the learned
-    # child. Reproduce that search using weighted Gini impurity. Every case has
-    # a unique best stump, so the result does not depend on tie-breaking.
-    X, y = p["X"], p["y"]
+def _best_stump(X, y, is_reg):
     n = len(y)
 
-    def gini(rows):
+    def impurity(rows):
+        if is_reg:
+            m = sum(y[i] for i in rows) / len(rows)
+            return sum((y[i] - m) ** 2 for i in rows) / len(rows)
         counts = {}
         for i in rows:
             counts[y[i]] = counts.get(y[i], 0) + 1
-        return 1.0 - sum((count / len(rows)) ** 2 for count in counts.values())
+        return 1.0 - sum((c / len(rows)) ** 2 for c in counts.values())
 
     best = None
-    for feature in range(len(X[0])):
-        present = [i for i in range(n) if not math.isnan(X[i][feature])]
-        missing = [i for i in range(n) if math.isnan(X[i][feature])]
-        values = sorted({X[i][feature] for i in present})
-        for a, b in zip(values, values[1:]):
-            threshold = (a + b) / 2.0
-            base_left = [i for i in present if X[i][feature] <= threshold]
-            base_right = [i for i in present if X[i][feature] > threshold]
+    for feat in range(len(X[0])):
+        present = [i for i in range(n) if X[i][feat] is not None]
+        missing = [i for i in range(n) if X[i][feat] is None]
+        vals = sorted({X[i][feat] for i in present})
+        for a, b in zip(vals, vals[1:]):
+            thr = 0.5 * (a + b)
+            bl = [i for i in present if X[i][feat] <= thr]
+            br = [i for i in present if X[i][feat] > thr]
             for missing_left in (True, False):
-                left = base_left + (missing if missing_left else [])
-                right = base_right + ([] if missing_left else missing)
-                score = (len(left) * gini(left) + len(right) * gini(right)) / n
+                left = bl + (missing if missing_left else [])
+                right = br + ([] if missing_left else missing)
+                if not left or not right:
+                    continue
+                score = (len(left) * impurity(left) + len(right) * impurity(right)) / n
                 if best is None or score < best[0]:
-                    best = (score, feature, threshold, missing_left)
+                    best = (score, feat, thr, missing_left)
+    return best
 
-    _, feature, threshold, missing_left = best
-    # A stump is numbered in preorder: root 0, left child 1, right child 2.
-    result = []
+
+def expected(p):
+    X, y = p["X"], p["y"]
+    _, feat, thr, missing_left = _best_stump(X, y, p["est"] in ("DTR", "RFR"))
+    out = []
     for row in X:
-        value = row[feature]
-        go_left = missing_left if math.isnan(value) else value <= threshold
-        result.append([1, 1, 0] if go_left else [1, 0, 1])
-    return result
+        v = row[feat]
+        go_left = missing_left if v is None else v <= thr
+        out.append([1, 1, 0] if go_left else [1, 0, 1])
+    return out
