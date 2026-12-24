@@ -47,5 +47,5 @@ KWR-2026-0299 used to say: "with method='min', use a nullable Float32 or Float64
 -9.791984e-21, 9.3715776e-26 and 1.8790257e-28, one missing entry, and 5.4954145e29". That is the example of the report. Two
 reviewers called it too narrow, and nobody noticed what matters. The probe showed that all methods except `first` are
 affected, and that *nothing* is wrong unless a value is missing. The entry now says: at least one missing value, two
-different values 1e-13 or less apart, any method but `first`. In 400 random calls that is exactly the line between wrong and
-right.
+different values 1e-13 or less apart, any method but `first`. In 400 random calls, all 354 outside that condition were right
+and 44 of the 46 inside it were wrong; the other two sit on the threshold.
