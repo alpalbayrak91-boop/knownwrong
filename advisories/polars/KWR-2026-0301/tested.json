@@ -18,17 +18,17 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[['A', 'B', 'C', 'D'], [0, 1, 2, 3]]",
-     "observed": "[['A', 'B', 'C', 'D'], [0, 1, 2, 3]]",
+     "expected": "[[1, 2], ['v37', 'v36']]",
+     "observed": "[[1, 2], ['v37', 'v36']]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C', 'D'], 'values': [0, 1, 2, 3], 'expr': 'int_range', 'mode': 'default'}"
+     "payload": "{'keys': [1, 2], 'values': ['v37', 'v36'], 'expr': 'lit_series', 'mode': 'keep_none'}"
     },
     {
      "applies": true,
-     "expected": "[['A', 'B'], [0, 1]]",
-     "observed": "[['A', 'B'], [0, 1]]",
+     "expected": "[[1, 2, 3, 4], [40.0, 22.0, 30.0, 39.0]]",
+     "observed": "[[1, 2, 3, 4], [40.0, 22.0, 30.0, 39.0]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'arange', 'mode': 'keep_none'}"
+     "payload": "{'keys': [1, 2, 3, 4], 'values': [40.0, 22.0, 30.0, 39.0], 'expr': 'lit_series', 'mode': 'default'}"
     },
     {
      "applies": true,
@@ -39,17 +39,17 @@
     },
     {
      "applies": true,
-     "expected": "[['A', 'B'], [0, 1]]",
-     "observed": "[['A', 'B'], [0, 1]]",
+     "expected": "[['A', 'B', 'C'], [43.0, 44.0, 45.0]]",
+     "observed": "[['A', 'B', 'C'], [43.0, 44.0, 45.0]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'keep_none'}"
+     "payload": "{'keys': ['A', 'B', 'C'], 'values': [43.0, 44.0, 45.0], 'expr': 'lit_series', 'mode': 'default'}"
     },
     {
      "applies": true,
-     "expected": "[['A', 'B'], [0, 1]]",
-     "observed": "[['A', 'B'], [0, 1]]",
+     "expected": "[['A', 'B', 'C'], [0, 1, 2]]",
+     "observed": "[['A', 'B', 'C'], [0, 1, 2]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'subset_a'}"
+     "payload": "{'keys': ['A', 'B', 'C'], 'values': [0, 1, 2], 'expr': 'arange', 'mode': 'subset_a'}"
     },
     {
      "applies": true,
@@ -66,7 +66,7 @@
   },
   "example": {
    "ok": true,
-   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [50, 20, 10, 40, 30]}\n"
+   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [50, 40, 30, 20, 10]}\n"
   }
  },
  "fixed": {
@@ -138,5 +138,5 @@
    "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [10, 20, 30, 40, 50]}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51681566437"
 }

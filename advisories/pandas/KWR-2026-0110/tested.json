@@ -24,33 +24,33 @@
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 360319663439-01-16 00:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: -20281565203440243-12-12 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'B', 'start': '2021-12-20', 'periods': 7, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: -715825820-04-01 00:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 715829945-08-01 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'Series', 'freq': 'M', 'start': '2022-03-07', 'periods': 10, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10722264602-10-21 23:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 68771066588-02-06 14:56:16",
+     "outcome": "raises",
+     "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-10-18', 'periods': 3, 'step': -1, 'how': 'start'}"
+    },
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10788629961-03-21 02:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 5, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10723801418-06-26 16:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10790274797-06-22 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 9, 'step': -2, 'how': 'start'}"
-    },
-    {
-     "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10723799774-06-28 16:00:00",
-     "outcome": "raises",
-     "payload": "{'container': 'PeriodArray', 'freq': 'h', 'start': '2020-02-01', 'periods': 9, 'step': -1, 'how': 'start'}"
     }
    ],
    "workaround": {
@@ -132,5 +132,5 @@
    "output": "DatetimeIndex(['2021-10-18', '2021-10-20', '2021-10-22', '2021-10-26',\n               '2021-10-28'],\n              dtype='datetime64[ns]', freq=None)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51681566437"
 }
