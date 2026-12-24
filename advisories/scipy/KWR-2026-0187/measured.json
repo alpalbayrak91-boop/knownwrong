@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626085823",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,46 +196,74 @@
  "example_release": "1.14.1",
  "example": [
   {
-   "name": "a=0.1, x=0.01",
+   "name": "a=0.1, b=1, x=0.01",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-1135129660.6112866",
    "expected": "1.4590186053848546"
   },
   {
-   "name": "a=0.1, x=0.02",
+   "name": "a=-0.1, b=1, x=0.01",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-196025661.39965478",
+   "expected": "0.542803463035316"
+  },
+  {
+   "name": "a=0.1, b=1, x=0.02",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-32999769.369336467",
    "expected": "1.3866355085278312"
   },
   {
-   "name": "a=0.05, x=0.005",
+   "name": "a=0.05, b=1, x=0.005",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-6133314969.184881",
    "expected": "1.2657054791674605"
   },
   {
-   "name": "larger a=0.3, same small x",
+   "name": "a=-0.05, b=1, x=0.005",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-2379671787.3323493",
+   "expected": "0.7365921329592838"
+  },
+  {
+   "name": "a=0.3, b=1, x=0.01",
    "trigger": false,
    "outcome": "right",
    "observed": "2.3299412757999214",
    "expected": "2.3299412757999214"
   },
   {
-   "name": "x=2, outside the small-x region",
+   "name": "a=0.1, b=1, x=2.0",
    "trigger": false,
    "outcome": "right",
    "observed": "0.9292571669664749",
    "expected": "0.9292571669664744"
   },
   {
-   "name": "a=1.5, outside the small-a region",
+   "name": "a=0.1, b=1.5, x=0.01",
    "trigger": false,
    "outcome": "right",
-   "observed": "3.9334914634786724",
-   "expected": "3.933491463478674"
+   "observed": "2.800962664721226",
+   "expected": "2.800962664721226"
+  },
+  {
+   "name": "a=0.1, b=1, x=0.001 (below 0.5*a^2)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.7005186033713844",
+   "expected": "1.7005186033713835"
+  },
+  {
+   "name": "a=0.0, b=1, x=0.01",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "1.0"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626085823",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -200,42 +200,56 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0013498980316300946",
-   "expected": "0.0013948835439388091"
+   "expected": "0.0013948835439406588"
   },
   {
    "name": "df=3000, nc=3, x=-0.01",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0013498980316300946",
-   "expected": "0.0013062421403675843"
+   "expected": "0.0013062421403693177"
   },
   {
    "name": "df=5000, nc=2, x=-0.005",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.022750131948179212",
-   "expected": "0.022481537015115145"
+   "expected": "0.0224815370151055"
+  },
+  {
+   "name": "df=1, nc=3, x=0.01",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0013498980316300946",
+   "expected": "0.0013859333731634706"
+  },
+  {
+   "name": "df=100, nc=-3, x=0.01",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.9986501019683699",
+   "expected": "0.9986936509387694"
   },
   {
    "name": "df=3000, nc=0, x=0.01",
    "trigger": false,
    "outcome": "right",
    "observed": "0.5039890238599695",
-   "expected": "0.5039890238600351"
+   "expected": "0.5039890238607043"
   },
   {
    "name": "df=3000, nc=3, x=0.0",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0013498980316300946",
-   "expected": "0.0013498980316302839"
+   "expected": "0.0013498980316301035"
   },
   {
    "name": "df=3000, nc=3, x=5",
    "trigger": false,
    "outcome": "right",
    "observed": "0.977002140413536",
-   "expected": "0.977002140015231"
+   "expected": "0.9770021400165246"
   }
  ]
 }

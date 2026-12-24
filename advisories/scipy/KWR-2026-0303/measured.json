@@ -1,131 +1,131 @@
 {
- "first_affected": "1.3.2",
+ "first_affected": "1.13.0",
  "last_affected": "1.17.1",
  "first_fixed": "1.18.0",
- "oldest_measured": "1.3.2",
+ "oldest_measured": "1.13.0",
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626085823",
  "releases": {
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.3.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.4.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.5.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.5.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.6.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.6.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.6.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.6.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.7.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.7.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.7.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.7.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.8.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.8.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.9.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.9.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.9.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.9.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.10.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.10.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.11.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.11.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.11.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.11.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.12.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.13.0": {
@@ -196,53 +196,60 @@
  "example_release": "1.17.1",
  "example": [
   {
-   "name": "x = 1/eps",
+   "name": "j0(1/eps)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "5.627171493184187e-09",
-   "expected": "3.2676842967878746e-09"
+   "expected": "3.267684296787875e-09"
   },
   {
-   "name": "x = 1e16",
+   "name": "j0(-1e16)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-4.996099377561391e-09",
-   "expected": "8.661427680921676e-10"
+   "expected": "8.661427680921678e-10"
   },
   {
-   "name": "x = 1e17",
+   "name": "j0(1e10)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-2.234378495141036e-09",
-   "expected": "-2.4087235483673835e-09"
+   "observed": "2.1755892946936445e-06",
+   "expected": "2.1755917502468922e-06"
   },
   {
-   "name": "x = 1e18",
+   "name": "j0(1e18)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "9.444718342701709e-11",
    "expected": "-4.934387036790141e-10"
   },
   {
-   "name": "below the failure regime, x = 1",
+   "name": "jv(0, 1e16)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-4.996099377561391e-09",
+   "expected": "8.661427680921678e-10"
+  },
+  {
+   "name": "j0(1.0)",
    "trigger": false,
    "outcome": "right",
    "observed": "0.7651976865579665",
    "expected": "0.7651976865579666"
   },
   {
-   "name": "below the failure regime, x = 5",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "-0.1775967713143383",
-   "expected": "-0.1775967713143384"
-  },
-  {
-   "name": "below the failure regime, x = 10",
+   "name": "j0(-10.0)",
    "trigger": false,
    "outcome": "right",
    "observed": "-0.24593576445134832",
    "expected": "-0.24593576445137402"
+  },
+  {
+   "name": "jv(0, 1e12)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.016712505004068e-07",
+   "expected": "1.0167125050040681e-07"
   }
  ]
 }

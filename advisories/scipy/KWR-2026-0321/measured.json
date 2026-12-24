@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626085823",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,32 +196,53 @@
  "example_release": "1.16.3",
  "example": [
   {
-   "name": "reported example, upper-tail probability about 5e-8",
+   "name": "reported example, upper-tail 5e-8",
    "trigger": true,
    "outcome": "wrong",
    "observed": "3333.8385803475894",
    "expected": "29.725915443017584"
   },
   {
-   "name": "upper-tail probability about 1e-8",
+   "name": "stats.f.ppf, upper-tail 1e-7",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3333.8325985642587",
-   "expected": "32.852369804375485"
+   "observed": "3333.846081572963",
+   "expected": "28.38232360636539"
   },
   {
-   "name": "upper-tail probability about 1e-9",
+   "name": "stats.f.isf, upper-tail 5e-8",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3333.8312550293604",
-   "expected": "37.339201556464104"
+   "observed": "3333.8385803475894",
+   "expected": "29.725915443017584"
   },
   {
-   "name": "less extreme upper-tail probability 1e-4",
+   "name": "dfn=2, dfd=50000, upper-tail 5e-8",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1667.1676670755774",
+   "expected": "16.8168964557899"
+  },
+  {
+   "name": "lower tail with swapped df (50000, 1, 5e-8)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "3.151376594412741e-12",
+   "expected": "0.03364067969172867"
+  },
+  {
+   "name": "upper-tail 1e-6 (just outside)",
    "trigger": false,
    "outcome": "right",
-   "observed": "15.139148066171561",
-   "expected": "15.139148066056805"
+   "observed": "23.934092830431144",
+   "expected": "23.93409283033907"
+  },
+  {
+   "name": "dfd=20000 (just below threshold)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "29.739617555191447",
+   "expected": "29.739617552042546"
   },
   {
    "name": "ordinary 99th percentile",
@@ -229,13 +250,6 @@
    "outcome": "right",
    "observed": "6.635403196432557",
    "expected": "6.635403196338302"
-  },
-  {
-   "name": "ordinary 90th percentile",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "2.7056437120234915",
-   "expected": "2.7056437124374497"
   }
  ]
 }
