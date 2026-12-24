@@ -1,8 +1,9 @@
 """Centered time-based rolling truncates the first window when it extends past the last row."""
 import datetime
+import statistics
 
 
-def _payload(seconds, closed, agg):
+def _payload(seconds, closed, agg, container="df", center=True):
     return {
         "times": [
             "2013-01-01 09:00:00",
@@ -13,66 +14,89 @@ def _payload(seconds, closed, agg):
         "seconds": seconds,
         "closed": closed,
         "agg": agg,
+        "container": container,
+        "center": center,
     }
 
 
 def cases():
     return [
-        # 90 seconds gives a 45-second half-width: the first window ends at
-        # 09:00:45, beyond the last row at 09:00:40, and includes every row.
         ("sum, closed=right, first window ends past last row", True,
          _payload(90, "right", "sum")),
-        ("sum, closed=both, first window ends past last row", True,
-         _payload(90, "both", "sum")),
-        ("sum, closed=left, first window ends past last row", True,
-         _payload(90, "left", "sum")),
+        ("mean, closed=both, Series, first window ends past last row", True,
+         _payload(90, "both", "mean", container="series")),
+        ("max, closed=left, first window ends past last row", True,
+         _payload(90, "left", "max")),
         ("count, closed=neither, first window ends past last row", True,
          _payload(90, "neither", "count")),
-        # With 60 seconds, the first window ends at 09:00:30, before the last
-        # row. Its windows are nontrivial but do not trigger the bad bound.
-        ("sum, closed=right, first window ends before last row", False,
-         _payload(60, "right", "sum")),
+        ("sum, closed=right, exact boundary == last row", False,
+         _payload(80, "right", "sum")),
         ("sum, closed=both, first window ends before last row", False,
          _payload(60, "both", "sum")),
-        ("sum, closed=left, first window ends before last row", False,
-         _payload(60, "left", "sum")),
+        ("sum, center=False, 90s", False,
+         _payload(90, "right", "sum", center=False)),
         ("count, closed=neither, first window ends before last row", False,
          _payload(60, "neither", "count")),
     ]
 
 
+def _agg_values(members, agg):
+    if not members:
+        return None
+    if agg == "sum":
+        return round(float(sum(members)), 6)
+    if agg == "count":
+        return float(len(members))
+    if agg == "mean":
+        return round(float(sum(members)) / len(members), 6)
+    if agg == "min":
+        return round(float(min(members)), 6)
+    if agg == "max":
+        return round(float(max(members)), 6)
+    if agg == "median":
+        return round(float(statistics.median(members)), 6)
+    raise ValueError(agg)
+
+
 def expected(p):
-    # A centered window of width W around timestamp t covers
-    # [t-W/2, t+W/2], with endpoints opened according to `closed`:
-    # right=(lower, upper], left=[lower, upper), both=[lower, upper],
-    # neither=(lower, upper). No timestamp lies on an endpoint in these cases.
-    times = [datetime.datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
-             for s in p["times"]]
-    half = datetime.timedelta(seconds=p["seconds"]) / 2
+    times = [datetime.datetime.strptime(s, "%Y-%m-%d %H:%M:%S") for s in p["times"]]
+    win = datetime.timedelta(seconds=p["seconds"])
+    half = win / 2
     closed = p["closed"]
+    center = p.get("center", True)
     out = []
-    for t in times:
-        lo, hi = t - half, t + half
-        members = []
-        for s, value in zip(times, p["values"]):
-            ok_lo = s >= lo if closed in ("left", "both") else s > lo
-            ok_hi = s <= hi if closed in ("right", "both") else s < hi
-            if ok_lo and ok_hi:
-                members.append(value)
-        if not members:
-            out.append(float("nan"))  # offset windows default to min_periods=1
-        elif p["agg"] == "sum":
-            out.append(float(sum(members)))
+    for i, t in enumerate(times):
+        if center:
+            lo, hi = t - half, t + half
+            members = []
+            for s, value in zip(times, p["values"]):
+                ok_lo = s >= lo if closed in ("left", "both") else s > lo
+                ok_hi = s <= hi if closed in ("right", "both") else s < hi
+                if ok_lo and ok_hi:
+                    members.append(value)
         else:
-            out.append(float(len(members)))
+            lo = t - win
+            end_idx = i + 1 if closed in ("right", "both") else i
+            members = []
+            for j in range(end_idx):
+                s = times[j]
+                ok_lo = s >= lo if closed in ("left", "both") else s > lo
+                if ok_lo:
+                    members.append(p["values"][j])
+        out.append(_agg_values(members, p["agg"]))
     return out
 
 
 def observed(p):
     import pandas as pd
-    df = pd.DataFrame({"x": p["values"]}, index=pd.to_datetime(p["times"]))
-    rolling = df.rolling(
-        str(p["seconds"]) + "s", closed=p["closed"], center=True
-    ).x
-    result = rolling.sum() if p["agg"] == "sum" else rolling.count()
-    return [float(value) for value in result.tolist()]
+
+    idx = pd.to_datetime(p["times"])
+    center = p.get("center", True)
+    if p.get("container") == "series":
+        obj = pd.Series(p["values"], index=idx)
+        rolling = obj.rolling(f"{p['seconds']}s", closed=p["closed"], center=center)
+    else:
+        obj = pd.DataFrame({"x": p["values"]}, index=idx)
+        rolling = obj.rolling(f"{p['seconds']}s", closed=p["closed"], center=center)["x"]
+    result = getattr(rolling, p["agg"])()
+    return [None if pd.isna(v) else round(float(v), 6) for v in result.tolist()]

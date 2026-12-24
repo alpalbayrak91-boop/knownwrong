@@ -1,13 +1,16 @@
 id = "KWR-2026-0211"
 package = "statsmodels"
-title = "tost_poisson_2indep returns the smaller one-sided p-value when Wald TOST p-values differ"
-symbols = ["statsmodels.stats.rates.tost_poisson_2indep"]
-condition = "For method=\"wald\" with positive counts, define z(m)=((count1/n1)-m*(count2/n2))/sqrt(count1/n1**2+m**2*count2/n2**2); the bug occurs when z(low)+z(upp) != 0, so the one-sided p-values differ. The affected release returns their minimum instead of the maximum required by TOST."
-consequence = "The equivalence p-value is too small, so non-equivalent rates can be declared equivalent while the result still looks like an ordinary valid p-value."
-workaround = "Use max(res.results_larger.pvalue, res.results_smaller.pvalue) instead of res.pvalue."
-keywords = { method = "wald" }
+title = "tost_poisson_2indep and tost_proportions_2indep return the smaller one-sided p-value"
+symbols = [
+    "statsmodels.stats.rates.tost_poisson_2indep",
+    "statsmodels.stats.proportion.tost_proportions_2indep",
+]
+condition = "Call tost_poisson_2indep or tost_proportions_2indep (any method) whenever the two one-sided equivalence p-values differ, which occurs for any margins not exactly balanced around the observed effect."
+consequence = "The returned TOST p-value is the minimum instead of the maximum of the two one-sided p-values, so non-equivalent groups can be declared equivalent with a plausible-looking p-value."
+workaround = "Take max(res.results_larger.pvalue, res.results_smaller.pvalue) instead of res.pvalue."
+limits = "Random tests cover tost_poisson_2indep with method in ('wald', 'score') and tost_proportions_2indep with compare='diff' and method='wald'; all other methods share the same inverted min/max selection."
 kind = "wrong probability"
-typical = "some"
+typical = "most"
 issue = "https://github.com/statsmodels/statsmodels/issues/8213"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/8333"]
 reported = 2022-04-03

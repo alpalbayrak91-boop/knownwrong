@@ -1,14 +1,14 @@
 id = "KWR-2026-0200"
 package = "pandas"
-title = "read_html with bs4/html5lib duplicates the header row as a data row for a nested table selected by attrs"
+title = "read_html with bs4 or html5lib duplicates or misplaces rows in nested HTML tables"
 symbols = ["pandas.read_html"]
-condition = "With default header handling and flavor='bs4' or 'html5lib', attrs selects an inner table with explicit <thead> and <tbody> nested in a cell of an outer table's <tbody>. Flat tables and the lxml/html.parser flavors are unaffected."
-consequence = "The returned DataFrame has a spurious first data row containing the header labels, so its row count is inflated by one and calculations that consume that row can be corrupted."
-workaround = "Use flavor='lxml' or flavor='html.parser'. Alternatively, drop the spurious first row, reset the index if needed, and check or convert column dtypes."
+condition = "flavor is 'bs4' or 'html5lib' (or defaults to them without lxml) and a target table is nested inside an outer table's thead, tbody (explicit or implicit), or tfoot, while the inner table has rows in a different table section."
+consequence = "Rows from the inner table's thead, tbody, or tfoot are duplicated into the body or promoted into the column header, silently corrupting row counts, labels, and column dtypes."
+workaround = "Pass flavor='lxml' (with lxml installed), or extract the inner table element and pass its HTML to read_html separately."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/64524"
 fixes = ["https://github.com/DiversionCompany/pandas/pull/110", "https://github.com/pandas-dev/pandas/pull/64571"]
 reported = 2026-03-11
 fixed = 2026-03-31
-extra_packages = ["bs4", "html5lib"]
+extra_packages = ["bs4", "html5lib", "lxml"]

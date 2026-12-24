@@ -1,40 +1,77 @@
-"""polars: head(n) after group_by().map_groups() is ignored by slice pushdown."""
+"""polars: slice operations after LazyFrame.group_by().map_groups() are ignored by slice pushdown."""
 
 
 def cases():
     return [
-        ("head(1) after map_groups, 5 output rows", True, {"n": 1}),
-        ("head(3) after map_groups, 5 output rows", True, {"n": 3}),
-        ("head(4) after map_groups, 5 output rows", True, {"n": 4}),
-        ("head(5), exactly the output row count", False, {"n": 5}),
-        ("head(6), one more than the output row count", False, {"n": 6}),
-        ("head(10), more than the output row count", False, {"n": 10}),
+        ("head(1) after map_groups, 5 groups", True,
+         {"size": 5, "op": "head", "n": 1, "offset": 0, "maintain_order": True, "slice_pushdown": True}),
+        ("head(3) after map_groups, 5 groups", True,
+         {"size": 5, "op": "head", "n": 3, "offset": 0, "maintain_order": True, "slice_pushdown": True}),
+        ("tail(2) after map_groups, 5 groups", True,
+         {"size": 5, "op": "tail", "n": 2, "offset": 0, "maintain_order": True, "slice_pushdown": True}),
+        ("slice(1, 2) after map_groups, 5 groups", True,
+         {"size": 5, "op": "slice", "n": 2, "offset": 1, "maintain_order": True, "slice_pushdown": True}),
+        ("first() after map_groups, 5 groups", True,
+         {"size": 5, "op": "first", "n": 1, "offset": 0, "maintain_order": True, "slice_pushdown": True}),
+        ("head(5), exactly the group count", False,
+         {"size": 5, "op": "head", "n": 5, "offset": 0, "maintain_order": True, "slice_pushdown": True}),
+        ("head(6), more than the group count", False,
+         {"size": 5, "op": "head", "n": 6, "offset": 0, "maintain_order": True, "slice_pushdown": True}),
+        ("head(3) with slice_pushdown=False", False,
+         {"size": 5, "op": "head", "n": 3, "offset": 0, "maintain_order": True, "slice_pushdown": False}),
     ]
+
+
+def _apply_op(lf, p):
+    op = p["op"]
+    if op == "head":
+        return lf.head(p["n"])
+    if op == "limit":
+        return lf.limit(p["n"])
+    if op == "tail":
+        return lf.tail(p["n"])
+    if op == "slice":
+        return lf.slice(p["offset"], p["n"])
+    if op == "first":
+        return lf.first()
+    return lf.last()
 
 
 def observed(p):
     import polars as pl
 
+    size = p["size"]
     schema = {"a": pl.Float64, "b": pl.Float64}
     lf = pl.LazyFrame(
         data={
-            "a": [1.0, 2.0, 3.0, 4.0, 5.0],
-            "b": [90.0, 80.0, 70.0, 60.0, 50.0],
+            "a": [float(i) for i in range(1, size + 1)],
+            "b": [100.0 - 10.0 * i for i in range(1, size + 1)],
         },
         schema=schema,
     )
-    query = (
-        lf.group_by("a", maintain_order=True)
-        .map_groups(lambda df: df * 2.0, schema=schema)
-        .head(p["n"])
+    query = _apply_op(
+        lf.group_by("a", maintain_order=p["maintain_order"]).map_groups(lambda df: df * 2.0, schema=schema),
+        p,
     )
-    out = query.collect()
-    return [float(value) for value in out.get_column("a").to_list()]
+    out = query.collect(slice_pushdown=p["slice_pushdown"])
+    vals = [float(value) for value in out.get_column("a").to_list()]
+    return vals if p["maintain_order"] else len(vals)
 
 
 def expected(p):
-    # Each one-row group is doubled, and maintain_order=True preserves key order.
-    keys = [2.0 * key for key in range(1, 6)]
-    # Polars documents head(n) as "Get the first n rows"; if fewer than n rows
-    # exist, all of them are returned. List slicing implements both rules.
-    return keys[: p["n"]]
+    keys = [2.0 * key for key in range(1, p["size"] + 1)]
+    op = p["op"]
+    if op in ("head", "limit"):
+        res = keys[: p["n"]]
+    elif op == "tail":
+        res = keys[-p["n"] :] if p["n"] > 0 else []
+    elif op == "slice":
+        start = p["offset"]
+        if start < 0:
+            start = max(0, len(keys) + start)
+        res = keys[start : start + p["n"]]
+    elif op == "first":
+        res = keys[:1]
+    else:
+        res = keys[-1:]
+    return res if p["maintain_order"] else len(res)

@@ -1,11 +1,10 @@
 id = "KWR-2026-0290"
 package = "pandas"
-title = "read_excel fills a blank first data cell in the second index column with its level name"
-symbols = ["pandas.read_excel"]
-condition = "With header=[0, 1] and index_col=[0, 1], the row below the column headers contains index names and the second index name is non-empty. The first data cell below that second index name is blank."
-consequence = "The first row's missing second-level label appears as a real category such as 'B', so grouping or joining by the index silently uses a fabricated label."
-workaround = "Read with index_col=None, forward-fill blanks only within the data rows as needed, and then set the two index columns."
-keywords = {  }
+title = "read_excel and ExcelFile.parse fill leading blank index cells with their level names for MultiIndex headers"
+symbols = ["pandas.read_excel", "pandas.ExcelFile.parse"]
+condition = "header is a list of two or more row indices and index_col is a list of one or more column indices. In at least one index column, the index-names row right below the headers is non-empty and the first data cell below it is blank."
+consequence = "Leading blank index cells receive the index level name (such as 'B') instead of missing values, so grouping or joining by the index silently uses fabricated labels."
+workaround = "Read with index_col=None and the same header, drop the index-names row, forward-fill blanks in the index columns within data rows, then set the index."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/34673"

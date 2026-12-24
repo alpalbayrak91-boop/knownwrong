@@ -1,10 +1,14 @@
 id = "KWR-2026-0323"
 package = "statsmodels"
-title = "Wrong TOST power for unequal group sizes: power_equivalence_poisson_2indep for nobs_ratio != 1, and..."
-symbols = ["statsmodels.stats.rates.power_equivalence_poisson_2indep", "statsmodels.stats.rates.power_equivalence_neginb_2indep"]
-condition = "The Poisson function is wrong whenever nobs_ratio != 1, for both method_var='alt' and 'score' (score also uses the wrong null variance). The negative-binomial function is wrong whenever nobs_ratio != 1 and rate1 != rate2."
-consequence = "A study can look adequately powered when it is not (0.95 reported instead of about 0.65 at nobs1=200), while equal-size, equal-rate checks give no hint of the error."
-workaround = "Recompute the normal-approximation TOST power independently. Use the per-nobs1 alternative variance numerator (1/rate1 + 1/(nobs_ratio*rate2))/exposure, adding dispersion*(1 + 1/nobs_ratio) for the negative-binomial case; divide variances by nobs1 rather than nobs2. For Poisson method_var='score', use the constrained-null numerator (margin + nobs_ratio)**2/(margin*nobs_ratio*(rate1 + nobs_ratio*rate2)*exposure) at margin=low and margin=upp."
+title = "Poisson and negative-binomial TOST equivalence power is wrong for unequal group sizes"
+symbols = [
+    "statsmodels.stats.rates.power_equivalence_poisson_2indep",
+    "statsmodels.stats.rates.power_equivalence_neginb_2indep",
+]
+condition = "Call power_equivalence_poisson_2indep with nobs_ratio != 1 (any method_var), or power_equivalence_neginb_2indep with nobs_ratio != 1 and rate1 != rate2 (any method_var)."
+consequence = "An underpowered study can appear well powered (for example 0.95 instead of 0.65 at nobs1=200 and nobs_ratio=2), while equal-size or equal-rate checks look normal."
+workaround = "Compute the per-nobs1 alternative variance v1 = (1/rate1 + 1/(nobs_ratio*rate2))*dispersion/exposure (for negative binomial, (1/rate1 + 1/(nobs_ratio*rate2))/exposure + dispersion*(1 + 1/nobs_ratio)), and for Poisson method_var='score' use v0(m) = dispersion/exposure * (m + nobs_ratio)**2 / (m*nobs_ratio*(rate1 + nobs_ratio*rate2)); then evaluate TOST normal power with nobs1."
+limits = "Random tests cover Poisson method_var in ('alt', 'score') and negative-binomial method_var='alt' (negative-binomial 'score' and 'ftotal' also use the swapped alternative variance v1)."
 kind = "wrong probability"
 typical = "some"
 issue = "https://github.com/statsmodels/statsmodels/issues/10519"

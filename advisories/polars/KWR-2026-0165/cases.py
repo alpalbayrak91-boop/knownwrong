@@ -1,34 +1,56 @@
-"""polars: coalescing full join on Int32 vs Int64 keys + unique() returns garbage rows."""
+"""polars: coalescing full join with upcast left key + unique() returns corrupted rows."""
 
 
 def cases():
     return [
-        ("mixed integer keys, original repro", True,
+        ("Int32 vs Int64 keys, original repro", True,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
-          "ldtype": "Int32", "rdtype": "Int64", "unique": True, "engine": None}),
-        ("mixed integer keys, match is first left row", True,
+          "ldtype": "Int32", "rdtype": "Int64", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("Int16 vs Int64 keys", True,
          {"lk": [3, 4], "ls": ["e", "f"], "rk": [3], "rx": ["g"], "ry": ["h"],
-          "ldtype": "Int32", "rdtype": "Int64", "unique": True, "engine": None}),
-        ("mixed integer keys, larger key values", True,
-         {"lk": [12, 11], "ls": ["i", "j"], "rk": [11], "rx": ["k"], "ry": ["l"],
-          "ldtype": "Int32", "rdtype": "Int64", "unique": True, "engine": None}),
+          "ldtype": "Int16", "rdtype": "Int64", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("Float32 vs Float64 keys", True,
+         {"lk": [2.0, 1.0], "ls": ["i", "j"], "rk": [1.0], "rx": ["k"], "ry": ["l"],
+          "ldtype": "Float32", "rdtype": "Float64", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("UInt32 vs UInt64 keys", True,
+         {"lk": [12, 11], "ls": ["m", "n"], "rk": [11], "rx": ["o"], "ry": ["p"],
+          "ldtype": "UInt32", "rdtype": "UInt64", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
         # Near misses: change one part of the condition, retaining all three strings.
         ("same Int64 key dtype on both sides", False,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
-          "ldtype": "Int64", "rdtype": "Int64", "unique": True, "engine": None}),
+          "ldtype": "Int64", "rdtype": "Int64", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("swapped Int64 left vs Int32 right", False,
+         {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
+          "ldtype": "Int64", "rdtype": "Int32", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("coalesce=False", False,
+         {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
+          "ldtype": "Int32", "rdtype": "Int64", "how": "full", "coalesce": False,
+          "unique": True, "engine": None}),
         ("no unique after the join", False,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
-          "ldtype": "Int32", "rdtype": "Int64", "unique": False, "engine": None}),
+          "ldtype": "Int32", "rdtype": "Int64", "how": "full", "coalesce": True,
+          "unique": False, "engine": None}),
         ("in-memory engine", False,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
-          "ldtype": "Int32", "rdtype": "Int64", "unique": True, "engine": "in-memory"}),
+          "ldtype": "Int32", "rdtype": "Int64", "how": "full", "coalesce": True,
+          "unique": True, "engine": "in-memory"}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    dtypes = {"Int32": pl.Int32, "Int64": pl.Int64}
+    dtypes = {
+        "Int16": pl.Int16, "Int32": pl.Int32, "Int64": pl.Int64,
+        "UInt32": pl.UInt32, "UInt64": pl.UInt64,
+        "Float32": pl.Float32, "Float64": pl.Float64,
+    }
     left = pl.LazyFrame({
         "k": pl.Series(p["lk"], dtype=dtypes[p["ldtype"]]),
         "s": p["ls"],
@@ -39,7 +61,12 @@ def observed(p):
         "y": p["ry"],
     })
 
-    out = left.join(right, on="k", how="full", coalesce=True)
+    out = left.join(
+        right,
+        on="k",
+        how=p.get("how", "full"),
+        coalesce=p.get("coalesce", True),
+    )
     if p["unique"]:
         out = out.unique()
     if p["engine"] is None:
@@ -52,9 +79,11 @@ def observed(p):
 
 
 def expected(p):
-    # Documented rule: a full join keeps all rows from both sides, coalesce=True
-    # merges the join keys, and unmatched non-key columns are null. unique()
-    # then removes duplicate rows. Integer dtype does not change key equality.
+    # Documented rule: join keeps rows according to `how`; coalesce=True merges
+    # join keys while coalesce=False keeps both k and k_right. unique() removes
+    # duplicate rows. Numeric dtype width does not change key equality.
+    how = p.get("how", "full")
+    coalesce = p.get("coalesce", True)
     left = list(zip(p["lk"], p["ls"]))
     right = list(zip(p["rk"], p["rx"], p["ry"]))
 
@@ -65,13 +94,30 @@ def expected(p):
         if hits:
             for i in hits:
                 matched_right.add(i)
-                rows.append([k, s, right[i][1], right[i][2]])
-        else:
-            rows.append([k, s, None, None])
+                rk, rx, ry = right[i]
+                if coalesce:
+                    if how == "right":
+                        rows.append([s, rk, rx, ry])
+                    else:
+                        rows.append([k, s, rx, ry])
+                else:
+                    rows.append([k, s, rk, rx, ry])
+        elif how in ("full", "left"):
+            if coalesce:
+                rows.append([k, s, None, None])
+            else:
+                rows.append([k, s, None, None, None])
 
-    for i, (k, x, y) in enumerate(right):
-        if i not in matched_right:
-            rows.append([k, None, x, y])
+    if how in ("full", "right"):
+        for i, (rk, rx, ry) in enumerate(right):
+            if i not in matched_right:
+                if coalesce:
+                    if how == "right":
+                        rows.append([None, rk, rx, ry])
+                    else:
+                        rows.append([rk, None, rx, ry])
+                else:
+                    rows.append([None, None, rk, rx, ry])
 
     if p["unique"]:
         seen = set()

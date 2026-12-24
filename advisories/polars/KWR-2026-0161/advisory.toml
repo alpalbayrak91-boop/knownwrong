@@ -1,12 +1,18 @@
 id = "KWR-2026-0161"
 package = "polars"
-title = "Lazy unique().tail(n) drops rows when n exceeds the number of distinct rows"
-symbols = ["polars.LazyFrame.unique", "polars.LazyFrame.tail"]
-condition = "A lazy unique() is immediately followed by tail(n), with n strictly greater than the number of distinct rows, on an execution path where grouped distinct consumes the resulting negative slice. The affected groups-slicing path returns an empty or incomplete frame instead of all distinct rows."
-consequence = "A deduplication query silently returns zero or too few rows, so downstream counts and reports understate the data without any error."
-workaround = "Collect immediately after unique() and then call tail(n) on the resulting eager DataFrame, preventing the tail slice from being folded into lazy distinct."
+title = "Lazy unique() or group_by() followed by tail(n) drops rows when n exceeds the group count"
+symbols = [
+    "polars.LazyFrame.unique",
+    "polars.LazyFrame.group_by",
+    "polars.LazyFrame.tail",
+    "polars.LazyFrame.slice",
+]
+condition = "With slice pushdown on the in-memory engine (including scan_parquet), non-empty lazy unique(keep='first', 'last', or 'any') or group_by() followed by tail(n) or slice(-k, n) with n strictly greater than the number of distinct groups drops rows, except unique(keep='last', maintain_order=True)."
+consequence = "GroupPositions::slice truncates the slice length while keeping the negative offset, so the query silently drops rows or returns an empty frame instead of all distinct rows."
+workaround = "Call collect() before tail(n), pass slice_pushdown=False to collect(), or use collect(engine='streaming')."
 kind = "wrong rows or labels"
 typical = "rare"
+limits = "Only tail(n) is randomized across group counts; slice(-k, n) with k != n and multi-column frames are verified in probe notes."
 issue = "https://github.com/pola-rs/polars/issues/26429"
 fixes = ["https://github.com/pola-rs/polars/pull/26442"]
 reported = 2026-02-05

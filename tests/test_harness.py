@@ -144,3 +144,12 @@ def test_only_warnings_about_the_value_count(tmp_path, category, told):
         "return {observed}", f"import warnings; warnings.warn('x', {category}); return 11")
     f.write_text(source)
     assert ("warnings" in harness.run(str(f))["cases"][0]) is told
+
+
+@pytest.mark.parametrize("when, silent", [("True", 200), ("p % 2 == 1", 0)])
+def test_a_warning_that_always_comes_tells_nothing(tmp_path, when, silent):
+    body = f"import warnings\n    if {when}:\n        warnings.warn('x', UserWarning)\n    return p * 10 if p % 2 == 0 else 11"
+    (tmp_path / "cases.py").write_text(GOOD.replace("return {observed}", body))
+    (tmp_path / "rule.py").write_text(RULE.replace("{applies}", "p % 2 == 1").replace("{workaround}", "p * 10").replace("1000", "400"))
+    r = harness.run_rule(str(tmp_path / "cases.py"), str(tmp_path / "rule.py"), 400)
+    assert r["condition"]["applies"] == {"wrong": 200} and r["wrong_without_warning"] == silent

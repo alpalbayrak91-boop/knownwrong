@@ -1,12 +1,13 @@
 id = "KWR-2026-0062"
 package = "pandas"
-title = "read_clipboard() shifts Excel values into the wrong columns when a data row's first cell is empty"
+title = "read_clipboard() misparses tab-separated text when a sampled line starts with a tab"
 symbols = ["pandas.read_clipboard"]
-condition = "With the separator left at its default, the clipboard holds Excel-style tab-separated text whose header and ordinary rows have a fixed tab count, but a data row among the first ten lines has an empty first cell and therefore starts with a tab. Affected releases strip that leading tab during separator inference, see inconsistent tab counts, and fall back to whitespace parsing."
-consequence = "A value such as 'blue' appears under the first column and the last column becomes missing, with no error; the frame retains the expected columns and row count, so the shift is easy to overlook."
-workaround = "Pass sep='\\t' explicitly to read_clipboard() so the leading empty cell is preserved."
+condition = "Clipboard text has at least two lines before the final newline with uniform tab counts across the first ten lines, and either (a) sep is default, the header has no leading tab, and a data row in the first ten lines starts with a tab (or spaces then a tab), or (b) the header starts with leading tab(s) for index columns and either sep='\\t' is passed or a data row has an empty cell."
+consequence = "Affected releases strip leading tabs during separator inference, fall back to whitespace parsing (shifting values left and splitting cells with spaces), and fail to infer index_col for leading header tabs."
+workaround = "Pass sep='\\t' explicitly to read_clipboard(), and pass index_col=list(range(n)) when the header line has n leading tabs for index columns."
 kind = "wrong rows or labels"
 typical = "rare"
+limits = "Text with only two lines and no trailing newline has one sampled line and falls back to whitespace on 1.3.0 as well; with a leading-tab header, default sep, and no empty/spaced cells, whitespace fallback happens to match via implicit index parsing."
 issue = "https://github.com/pandas-dev/pandas/issues/41108"
 fixes = ["https://github.com/pandas-dev/pandas/pull/41109"]
 reported = 2021-04-22

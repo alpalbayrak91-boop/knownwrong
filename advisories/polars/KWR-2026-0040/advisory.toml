@@ -1,10 +1,11 @@
 id = "KWR-2026-0040"
 package = "polars"
-title = "Lazy join then fill_null on an aliased concat_str column returns the integer fallback instead of the string"
-symbols = ["polars.LazyFrame.join", "polars.LazyFrame.select", "polars.LazyFrame.collect"]
-condition = "Without materializing the decoding frame, a lazy join consumes an aliased concat_str result whose first input is the integer join key, and the joined result is passed to fill_null with an integer fallback column; the incorrect lazy dtype makes the projection return the fallback integers instead of the non-null concatenated strings. String-first concat_str expressions and string fallbacks are outside this trigger."
-consequence = "The result silently contains the fallback integers (e.g. 0) instead of the joined strings (e.g. '0 - Zero'), and it is easy to miss because the query runs without error and the output has the expected column name and row count."
-workaround = "Materialize the decoding frame with .collect().lazy() before joining, or cast the fallback column to Utf8 inside fill_null."
+title = "concat_str or str.concat with non-string first column reports wrong dtype and breaks fill_null"
+symbols = ["polars.concat_str", "polars.Expr.str.concat", "polars.Expr.fill_null"]
+condition = "pl.concat_str(...) or pl.col(c).str.concat(...) has a non-string first column (such as Int64 or Float64) and is followed by fill_null(fallback) with a non-string fallback column or literal. String-first calls and string fallbacks are unaffected."
+consequence = "Polars infers the concatenated output dtype from the first input instead of Utf8, so fill_null casts strings to that dtype and silently returns fallback values (e.g. 0 instead of '0 - Zero') or numeric scalars instead of strings."
+workaround = "Cast the fallback to pl.Utf8 inside fill_null(), cast the first input to pl.Utf8 before concat_str(), or materialize the concatenated result with .collect().lazy() before fill_null()."
+limits = "Bool-first concat_str with a bool fallback raises ArrowErrorException on 0.19.2 instead of returning a wrong value; random tests cover int and float first columns. Note: measured.json falsely flags 2.1.0 as partial due to an unsorted 2-row join in the earlier cases.py; the real fix is 0.19.3."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/11050"

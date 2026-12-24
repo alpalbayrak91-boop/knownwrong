@@ -161,7 +161,8 @@ def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
         draw = (load(sampler_path) if sampler_path else rule).sample
         rng, seen = random.Random(seed), set()
         count = {"applies": {}, "other": {}}
-        around, silent, odd = {}, 0, []
+        around, odd = {}, []
+        with_right, with_wrong = set(), []                 # warnings, by category
         for _ in range(20 * n):
             if len(seen) >= n:
                 break
@@ -175,8 +176,11 @@ def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
             group = "applies" if rule.applies(payload) else "other"
             r = run_case(mod, payload)
             count[group][r["outcome"]] = count[group].get(r["outcome"], 0) + 1
-            if r["outcome"] == "wrong" and "warnings" not in r:
-                silent += 1
+            kinds = {w.split(":")[0] for w in r.get("warnings", ())}
+            if r["outcome"] == "wrong":
+                with_wrong.append(kinds)
+            elif r["outcome"] == "right":
+                with_right |= kinds
             if r["outcome"] != ("wrong" if group == "applies" else "right") and len(odd) < 6:
                 odd.append(dict(r, payload=show(payload), applies=group == "applies"))
             if group == "applies" and hasattr(rule, "workaround"):
@@ -184,6 +188,8 @@ def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
                 around[w["outcome"]] = around.get(w["outcome"], 0) + 1
                 if w["outcome"] != "right" and sum("workaround" in o for o in odd) < 3:
                     odd.append(dict(w, payload=show(payload), workaround=True))
+        # A warning that also comes with right results does not tell the user that this one is wrong.
+        silent = sum(not kinds - with_right for kinds in with_wrong)
         return {"tested": len(seen), "seed": seed, "condition": count, "workaround": around, "wrong_without_warning": silent,
                 "unexpected": odd}
     except BaseException as e:  # noqa: BLE001 - report, never hide

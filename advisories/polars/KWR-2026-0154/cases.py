@@ -1,4 +1,4 @@
-"""polars SQL resolves both sides of a same-named joined column to the left table."""
+"""polars SQL resolves right-side references to a same-named joined column to the left table."""
 
 
 def cases():
@@ -11,10 +11,14 @@ def cases():
          {"left": {"id": [1, 2], "data": ["open", "open"]},
           "right": {"id": [1, 2], "data": ["closed", "shut"]},
           "sql": "SELECT a.id, a.data AS d1, b.data AS d2 FROM a JOIN b ON a.id = b.id"}),
-        ("same-named numeric column, inner join", True,
-         {"left": {"id": [1, 2], "value": [10, 20]},
-          "right": {"id": [1, 2], "value": [100, 200]},
-          "sql": "SELECT a.id, a.value AS lv, b.value AS rv FROM a JOIN b ON a.id = b.id"}),
+        ("same-named column, left join with unmatched row", True,
+         {"left": {"id": [1, 3], "data": ["open", "pending"]},
+          "right": {"id": [1, 2], "data": ["closed", "shut"]},
+          "sql": "SELECT a.id, a.data AS d1, b.data AS d2 FROM a LEFT JOIN b ON a.id = b.id"}),
+        ("only right-side same-named column projected", True,
+         {"left": {"id": [1, 2], "data": ["open", "pending"]},
+          "right": {"id": [1, 2], "data": ["closed", "shut"]},
+          "sql": "SELECT a.id, b.data AS d2 FROM a JOIN b ON a.id = b.id"}),
         ("distinct payload column names", False,
          {"left": {"id": [1], "data": ["open"]},
           "right": {"id": [1], "other": ["closed"]},
@@ -30,22 +34,29 @@ def cases():
     ]
 
 
+def _sort_key(row):
+    return tuple((v is None, str(v) if v is not None else "") for v in row)
+
+
 def observed(p):
     import polars as pl
     ctx = pl.SQLContext()
     ctx.register("a", pl.DataFrame(p["left"]))
     ctx.register("b", pl.DataFrame(p["right"]))
     out = ctx.execute(p["sql"]).collect()
-    return [list(row) for row in out.rows()]
+    return sorted([list(row) for row in out.rows()], key=_sort_key)
 
 
 def expected(p):
-    # SQL table qualification means that "a.col" reads col from the left row and
-    # "b.col" reads it from the right row. An inner join emits every pair whose
-    # join keys are equal, after which the SELECT projection is applied.
+    # SQL table qualification means "a.col" reads col from the left row and
+    # "b.col" reads it from the right row. Output rows are sorted because SQL
+    # joins without ORDER BY have no guaranteed row order (Polars 2.2.0 can
+    # emit hash-join rows in nondeterministic order).
     left, right = p["left"], p["right"]
-    select_part = p["sql"].split("SELECT", 1)[1].split("FROM", 1)[0]
+    sql = p["sql"]
+    select_part = sql.split("SELECT", 1)[1].split("FROM", 1)[0]
     items = [s.strip() for s in select_part.split(",")]
+    join_type = "CROSS" if "CROSS JOIN" in sql else ("LEFT" if "LEFT JOIN" in sql else "INNER")
 
     right_by_id = {}
     for ri, key in enumerate(right["id"]):
@@ -53,7 +64,13 @@ def expected(p):
 
     rows = []
     for li, key in enumerate(left["id"]):
-        for ri in right_by_id.get(key, []):
+        if join_type == "CROSS":
+            matches = list(range(len(right["id"])))
+        else:
+            matches = right_by_id.get(key, [])
+            if not matches and join_type == "LEFT":
+                matches = [None]
+        for ri in matches:
             row = []
             for item in items:
                 expr = item.split(" AS ")[0].strip()
@@ -61,6 +78,6 @@ def expected(p):
                 if alias == "a":
                     row.append(left[col][li])
                 else:
-                    row.append(right[col][ri])
+                    row.append(None if ri is None else right[col][ri])
             rows.append(row)
-    return rows
+    return sorted(rows, key=_sort_key)

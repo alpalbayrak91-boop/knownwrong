@@ -1,4 +1,4 @@
-"""read_excel must not use the index-names row when forward-filling index values."""
+"""read_excel and ExcelFile.parse must not forward-fill the index-names row into leading blank index cells."""
 
 
 def _xls(rows):
@@ -17,69 +17,77 @@ def _xls(rows):
 
 
 def cases():
-    # Rows 0 and 1 are column headers, row 2 contains the index names, and
-    # subsequent rows are data. Columns 0 and 1 become the MultiIndex.
     return [
-        ("blank below second index name", True, {
+        ("read_excel: blank below second index name", True, {
+            "func": "read_excel",
+            "header": [0, 1],
+            "index_col": [0, 1],
             "rows": [
                 [None, None, "V", "W"],
                 [None, None, "v1", "w1"],
                 ["A", "B", None, None],
-                ["x", None, "1", "2"],
-                ["y", "b2", "3", "4"],
+                ["x", None, 1, 2],
+                ["y", "b2", 3, 4],
             ],
-            "data_row": 0,
         }),
-        ("blank below a different second index name", True, {
+        ("read_excel: blank below first index name", True, {
+            "func": "read_excel",
+            "header": [0, 1],
+            "index_col": [0, 1],
             "rows": [
-                [None, None, "P", "Q"],
-                [None, None, "p", "q"],
+                [None, None, "V", "W"],
+                [None, None, "v1", "w1"],
                 ["Key", "Subkey", None, None],
-                ["k1", None, "1", "2"],
-                ["k2", "b2", "3", "4"],
+                [None, "b1", 1, 2],
+                ["k2", "b2", 3, 4],
             ],
-            "data_row": 0,
         }),
-        ("several rows with initial second index cells blank", True, {
+        ("ExcelFile.parse: single list index_col with 3-row header", True, {
+            "func": "ExcelFile.parse",
+            "header": [0, 1, 2],
+            "index_col": [0],
             "rows": [
-                [None, None, "V", "W"],
-                [None, None, "v1", "w1"],
-                ["ilvl1", "ilvl2", None, None],
-                ["a", None, "10", "20"],
-                ["b", None, "30", "40"],
-                ["c", "c2", "50", "60"],
+                [None, "T", "U"],
+                [None, "V", "W"],
+                [None, "v1", "w1"],
+                ["ilvl1", None, None],
+                [None, 10, 20],
+                ["b", 30, 40],
             ],
-            "data_row": 0,
         }),
-        ("second index cell is populated", False, {
+        ("first data row index cells all populated", False, {
+            "func": "read_excel",
+            "header": [0, 1],
+            "index_col": [0, 1],
             "rows": [
                 [None, None, "V", "W"],
                 [None, None, "v1", "w1"],
                 ["A", "B", None, None],
-                ["x", "b1", "1", "2"],
-                ["y", "b2", "3", "4"],
+                ["x", "b1", 1, 2],
+                ["y", "b2", 3, 4],
             ],
-            "data_row": 0,
         }),
-        ("second index name is blank", False, {
+        ("index name above blank cell is itself blank", False, {
+            "func": "read_excel",
+            "header": [0, 1],
+            "index_col": [0, 1],
             "rows": [
                 [None, None, "V", "W"],
                 [None, None, "v1", "w1"],
                 ["A", None, None, None],
-                ["x", None, "1", "2"],
-                ["y", "b2", "3", "4"],
+                ["x", None, 1, 2],
+                ["y", "b2", 3, 4],
             ],
-            "data_row": 0,
         }),
-        ("later blank inherits a data value rather than the name", False, {
+        ("single-row header with list index_col", False, {
+            "func": "read_excel",
+            "header": 0,
+            "index_col": [0, 1],
             "rows": [
-                [None, None, "V", "W"],
-                [None, None, "v1", "w1"],
-                ["A", "B", None, None],
-                ["x", "b1", "1", "2"],
-                ["y", None, "3", "4"],
+                ["A", "B", "V", "W"],
+                ["x", None, 1, 2],
+                ["y", "b2", 3, 4],
             ],
-            "data_row": 1,
         }),
     ]
 
@@ -89,21 +97,41 @@ def observed(p):
     import pandas as pd
 
     stream = io.BytesIO(_xls(p["rows"]))
-    df = pd.read_excel(
-        stream, header=[0, 1], index_col=[0, 1], engine="xlrd"
-    )
-    value = df.index[p["data_row"]][1]
-    return None if pd.isna(value) else str(value)
+    if p.get("func") == "ExcelFile.parse":
+        df = pd.ExcelFile(stream, engine="xlrd").parse(header=p["header"], index_col=p["index_col"])
+    else:
+        df = pd.read_excel(stream, header=p["header"], index_col=p["index_col"], engine="xlrd")
+    out = []
+    for idx in df.index.tolist():
+        if isinstance(idx, tuple):
+            out.append([None if pd.isna(v) else str(v) for v in idx])
+        else:
+            out.append([None if pd.isna(idx) else str(idx)])
+    return out
 
 
 def expected(p):
-    # read_excel documents: "Missing values will be forward filled to allow
-    # roundtripping with to_excel for merged_cells=True." Only earlier data
-    # values can supply that fill; row 2 contains index names, not index data.
-    # Thus an initial blank stays missing, while a later blank inherits the
-    # most recent non-blank value from the data rows.
-    value = None
-    for row in p["rows"][3:4 + p["data_row"]]:
-        if row[1] is not None:
-            value = row[1]
-    return value
+    # Multi-row headers have an index-names row right below max(header); single headers do not.
+    # For list-like index_col, blanks in data rows are forward-filled from earlier data rows only,
+    # never from the index-names row. For scalar index_col, no forward-filling occurs.
+    header = p["header"]
+    index_col = p["index_col"]
+    has_names_row = isinstance(header, list) and len(header) > 1
+    data_start = (max(header) + 2) if has_names_row else ((max(header) if isinstance(header, list) else header) + 1)
+    cols = index_col if isinstance(index_col, list) else [index_col]
+    ffill = isinstance(index_col, list)
+    last = [None] * len(cols)
+    out = []
+    for row in p["rows"][data_start:]:
+        rec = []
+        for j, c in enumerate(cols):
+            val = row[c]
+            if val is not None:
+                val = str(val)
+                if ffill:
+                    last[j] = val
+                rec.append(val)
+            else:
+                rec.append(last[j] if ffill else None)
+        out.append(rec)
+    return out

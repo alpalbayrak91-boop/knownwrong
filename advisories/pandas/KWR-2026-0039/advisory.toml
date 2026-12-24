@@ -1,10 +1,15 @@
 id = "KWR-2026-0039"
 package = "pandas"
-title = "Rolling.sem divides the rolling std by sqrt(n - 1) instead of sqrt(n) for full windows with default ddof=1"
-symbols = ["pandas.core.window.rolling.Rolling.sem"]
-condition = "For a full, nonconstant fixed integer rolling window of n >= 2 non-NaN observations with default ddof=1, Rolling.sem() returns rolling.std(ddof=1)/sqrt(n-1) instead of rolling.std(ddof=1)/sqrt(n). Constant windows still return the correct 0."
-consequence = "For a nonconstant full window the reported standard error is too large by sqrt(n/(n-1)) (0.707 instead of 0.5 for n=2, 1.080 instead of 0.882 for n=3), so confidence intervals built from it are silently too wide."
-workaround = "Compute s.rolling(n).std(ddof=1) / n**0.5 for full windows; for varying observation counts use s.rolling(n).std(ddof=1) / s.rolling(n).count()**0.5. Do not divide the affected sem result by sqrt(n)."
+title = "Rolling and Expanding .sem() ignore ddof in std() and divide by sqrt(count - ddof)"
+symbols = [
+    "pandas.core.window.rolling.Rolling.sem",
+    "pandas.core.window.expanding.Expanding.sem",
+    "pandas.core.window.rolling.RollingGroupby.sem",
+    "pandas.core.window.expanding.ExpandingGroupby.sem",
+]
+condition = "Rolling.sem(), Expanding.sem(), and their groupby forms ignore ddof when computing std() and divide by sqrt(count - ddof) instead of sqrt(count). Non-constant windows with count >= 2 and count >= ddof, or any window with count == 1 and ddof == 0, return wrong values."
+consequence = "Standard errors are too large for any ddof (e.g. 0.707 instead of 0.5 for n=2, ddof=1; 0.5 instead of 0.354 for n=2, ddof=0), and count == 1 with ddof=0 returns NaN instead of 0, distorting confidence intervals."
+workaround = "Compute w.std(ddof=ddof) / w.count()**0.5 on the rolling or expanding window object w."
 kind = "wrong statistic"
 typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/63180"

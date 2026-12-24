@@ -1,12 +1,13 @@
 id = "KWR-2026-0087"
 package = "polars"
-title = "LazyFrame.unique returns an extra row when a filter is pushed past keep='first' or 'last'"
-symbols = ["polars.LazyFrame.unique"]
-condition = "After sort(...), a lazy unique(subset=..., keep='first' or 'last') is followed by a filter on a non-subset column with predicate pushdown enabled. For some key, the row that unique should select fails that filter while another row for the same key passes it; pushdown makes unique return the other row instead of no row for that key."
-consequence = "collect() silently includes an earlier or later row that satisfies the filter but should be absent, so latest-state deduplication can show stale data while every returned row looks valid."
+title = "LazyFrame.unique returns a wrong row when a filter is pushed past keep='first' or 'last'"
+symbols = ["polars.LazyFrame.unique", "polars.LazyFrame.filter", "polars.LazyFrame.collect"]
+condition = "With predicate pushdown enabled, a lazy unique(subset=..., keep='first' or 'last') is followed by a single-column filter on a non-subset column. For some key, the row unique should select fails the filter while another row for that key passes it. Works with or without sort() or maintain_order=True."
+consequence = "collect() silently returns an earlier or later row that satisfies the filter instead of dropping that key, so deduplication can surface stale rows that look valid."
 workaround = "Apply the filter after collect(), or disable predicate pushdown with collect(predicate_pushdown=False)."
 kind = "wrong rows or labels"
 typical = "some"
+limits = "Only keep='first' and keep='last' are sampled; PR #7749 left predicate pushdown enabled for keep='none' on 0.16.15."
 issue = "https://github.com/pola-rs/polars/issues/7741"
 fixes = ["https://github.com/pola-rs/polars/pull/7749"]
 reported = 2023-03-23

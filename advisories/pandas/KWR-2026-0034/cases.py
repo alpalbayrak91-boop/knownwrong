@@ -1,10 +1,8 @@
-"""pandas.merge_asof matches the wrong group when categorical `by` columns have
-equal categories in a different order on the left and right frames."""
+"""pandas.merge_asof mismatches unordered categorical `by` columns with different category order."""
 
 
 def cases():
     return [
-        # trigger: two by keys, categorical c1 with reversed category order
         ("reversed categories, forward", True,
          {"left": [["a", "x", 1, 0], ["a", "x", 1, 1], ["b", "x", 1, 2], ["b", "x", 1, 3]],
           "right": [["b", "x", 1, 0], ["b", "x", 2, 1]],
@@ -15,12 +13,11 @@ def cases():
           "right": [["a", "x", 1, 10], ["b", "x", 2, 20]],
           "left_cats": ["a", "b"], "right_cats": ["b", "a"],
           "by": ["c1", "c2"], "direction": "backward"}),
-        ("reversed categories, nearest", True,
-         {"left": [["a", "x", 1, 0], ["b", "x", 1, 1]],
-          "right": [["a", "x", 1, 10], ["b", "x", 1, 20]],
+        ("left_by/right_by reversed, nearest", True,
+         {"left": [["a", "x", 1, 0], ["b", "x", 2, 1]],
+          "right": [["a", "x", 1, 10], ["b", "x", 2, 20]],
           "left_cats": ["a", "b"], "right_cats": ["b", "a"],
-          "by": ["c1", "c2"], "direction": "nearest"}),
-        # near misses: same categories in the same order
+          "by": ["c1", "c2"], "use_lr_by": True, "direction": "nearest"}),
         ("same category order, forward", False,
          {"left": [["a", "x", 1, 0], ["a", "x", 1, 1], ["b", "x", 1, 2], ["b", "x", 1, 3]],
           "right": [["b", "x", 1, 0], ["b", "x", 2, 1]],
@@ -31,7 +28,6 @@ def cases():
           "right": [["a", "x", 1, 10], ["b", "x", 2, 20]],
           "left_cats": ["a", "b"], "right_cats": ["a", "b"],
           "by": ["c1", "c2"], "direction": "backward"}),
-        # near miss: only one by key, so the categorical code path is not used
         ("single by key, reversed categories", False,
          {"left": [["a", "x", 1, 0], ["b", "x", 1, 1]],
           "right": [["a", "x", 1, 10], ["b", "x", 1, 20]],
@@ -42,34 +38,53 @@ def cases():
 
 def observed(p):
     import pandas as pd
-    left = pd.DataFrame(p["left"], columns=["c1", "c2", "t", "v"])
-    right = pd.DataFrame(p["right"], columns=["c1", "c2", "t", "v"])
-    left["c1"] = left["c1"].astype(pd.CategoricalDtype(p["left_cats"]))
-    right["c1"] = right["c1"].astype(pd.CategoricalDtype(p["right_cats"]))
-    out = pd.merge_asof(left, right, by=p["by"], on="t", direction=p["direction"],
-                        suffixes=("_left", "_right"))
+
+    lcols = ["k1", "k2", "t", "v"] if p.get("use_lr_by") else ["c1", "c2", "t", "v"]
+    rcols = ["m1", "m2", "t", "v"] if p.get("use_lr_by") else ["c1", "c2", "t", "v"]
+    left = pd.DataFrame(p["left"], columns=lcols)
+    right = pd.DataFrame(p["right"], columns=rcols)
+    left[lcols[0]] = left[lcols[0]].astype(pd.CategoricalDtype(p["left_cats"]))
+    right[rcols[0]] = right[rcols[0]].astype(pd.CategoricalDtype(p["right_cats"]))
+    kw = {
+        "on": "t",
+        "direction": p["direction"],
+        "suffixes": ("_left", "_right"),
+        "allow_exact_matches": p.get("allow_exact_matches", True),
+    }
+    if p.get("tolerance") is not None:
+        kw["tolerance"] = p["tolerance"]
+    if p.get("use_lr_by"):
+        kw["left_by"] = lcols[:len(p["by"])]
+        kw["right_by"] = rcols[:len(p["by"])]
+    else:
+        kw["by"] = p["by"]
+    out = pd.merge_asof(left, right, **kw)
     return [None if pd.isna(x) else float(x) for x in out["v_right"]]
 
 
 def expected(p):
-    # merge_asof matches each left row to the right row with the same values in every
-    # `by` column and the closest `t` in the requested direction (forward: smallest
-    # right t >= left t; backward: largest right t <= left t; nearest: smallest |dt|,
-    # ties going to the earlier right row). The category *order* of the dtype is not
-    # part of the matching key, only the category values are.
     by_idx = [["c1", "c2", "t", "v"].index(c) for c in p["by"]]
     t_idx = 2
+    exact = p.get("allow_exact_matches", True)
+    tol = p.get("tolerance")
     out = []
     for lrow in p["left"]:
         key = tuple(lrow[i] for i in by_idx)
         cands = [r for r in p["right"] if tuple(r[i] for i in by_idx) == key]
         if p["direction"] == "forward":
-            cands = [r for r in cands if r[t_idx] >= lrow[t_idx]]
+            cands = [r for r in cands if (r[t_idx] >= lrow[t_idx] if exact else r[t_idx] > lrow[t_idx])]
+            if tol is not None:
+                cands = [r for r in cands if r[t_idx] - lrow[t_idx] <= tol]
             best = min(cands, key=lambda r: r[t_idx]) if cands else None
         elif p["direction"] == "backward":
-            cands = [r for r in cands if r[t_idx] <= lrow[t_idx]]
+            cands = [r for r in cands if (r[t_idx] <= lrow[t_idx] if exact else r[t_idx] < lrow[t_idx])]
+            if tol is not None:
+                cands = [r for r in cands if lrow[t_idx] - r[t_idx] <= tol]
             best = max(cands, key=lambda r: r[t_idx]) if cands else None
-        else:  # nearest
+        else:
+            cands = [r for r in cands if (True if exact else r[t_idx] != lrow[t_idx])]
+            if tol is not None:
+                cands = [r for r in cands if abs(r[t_idx] - lrow[t_idx]) <= tol]
             best = min(cands, key=lambda r: (abs(r[t_idx] - lrow[t_idx]), r[t_idx])) if cands else None
         out.append(None if best is None else float(best[3]))
     return out

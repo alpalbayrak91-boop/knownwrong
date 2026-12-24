@@ -1,10 +1,11 @@
 id = "KWR-2026-0023"
 package = "polars"
-title = "Streaming group_by on a literal with pl.len() returns 1 instead of the row count"
-symbols = ["polars.LazyFrame.collect"]
-condition = "The query groups a LazyFrame by a literal expression (e.g. pl.lit(\"G\")) and aggregates with pl.len(), and is collected with engine=\"streaming\" on a frame with more than one row."
-consequence = "The single output group reports len = 1 regardless of the number of input rows, so a row count silently collapses to one and looks plausible."
-workaround = "Collect with engine=\"in-memory\" (the default) or use pl.col(\"a\").len() instead of pl.len()."
+title = "Streaming group_by with only input-independent keys and pl.len() returns 1 regardless of rows"
+symbols = ["polars.LazyFrame.collect", "polars.LazyFrame.group_by", "polars.len"]
+condition = "A LazyFrame group_by uses only input-independent expressions for its key and aggregation (such as pl.lit(\"G\") with pl.len(), including aliases or arithmetic on pl.len()), with maintain_order=False and engine=\"streaming\", on a frame with 0 or more than 1 rows."
+consequence = "The single output group reports len = 1 for every input size, including returning a row with len = 1 on an empty frame."
+workaround = "Collect with engine=\"in-memory\", set maintain_order=True on group_by, or include a real column expression such as pl.col(\"a\").len()."
+limits = "Multiple input-independent expressions with colliding default names (e.g. two unaliased pl.lit() calls) raise DuplicateError on both releases and are excluded."
 keywords = { engine = "streaming" }
 kind = "wrong aggregate"
 typical = "rare"

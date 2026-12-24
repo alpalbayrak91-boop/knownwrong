@@ -1,56 +1,83 @@
-"""pandas Rolling.count() with min_periods=None mutates the Rolling object's min_periods to 0,
-so a later .sum() on the same object no longer requires a full window (pandas 1.2.0-1.2.1)."""
+"""Rolling.count() or sem() with min_periods=None mutates self.min_periods to 0 (pandas 1.2.0-1.2.1)."""
+import statistics
 
 
 def cases():
     return [
         ("count then sum, min_periods=None", True,
-         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": None, "call_count": True}),
-        ("count then sum, leading NaN, window 3", True,
-         {"values": [None, None, 5.0, 6.0], "window": 3, "min_periods": None, "call_count": True}),
-        ("count then sum, trailing NaN", True,
-         {"values": [1.0, 2.0, None], "window": 2, "min_periods": None, "call_count": True}),
-        ("sum only, min_periods=None", False,
-         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": None, "call_count": False}),
-        ("count then sum, explicit min_periods", False,
-         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": 2, "call_count": True}),
-        ("count then sum, min_periods=1", False,
-         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": 1, "call_count": True}),
+         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": None,
+          "first_op": "count", "second_op": "sum", "container": "series", "center": False}),
+        ("sem then sum (indirect via count), min_periods=None", True,
+         {"values": [None, 1.0, 2.0, 3.0], "window": 2, "min_periods": None,
+          "first_op": "sem", "second_op": "sum", "container": "series", "center": False}),
+        ("count then mean on DataFrame, min_periods=None", True,
+         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": None,
+          "first_op": "count", "second_op": "mean", "container": "df", "center": False}),
+        ("count then sum on GroupBy rolling, min_periods=None", True,
+         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": None,
+          "first_op": "count", "second_op": "sum", "container": "groupby", "center": False}),
+        ("sum only without count/sem", False,
+         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": None,
+          "first_op": None, "second_op": "sum", "container": "series", "center": False}),
+        ("count then sum with explicit min_periods=2", False,
+         {"values": [None, 1.0, 2.0], "window": 2, "min_periods": 2,
+          "first_op": "count", "second_op": "sum", "container": "series", "center": False}),
+        ("count then mean with window=1 and no partial window", False,
+         {"values": [None, 1.0, 2.0], "window": 1, "min_periods": None,
+          "first_op": "count", "second_op": "mean", "container": "series", "center": False}),
     ]
 
 
 def observed(p):
     import pandas as pd
-    s = pd.Series(p["values"], dtype="float64")
-    r = s.rolling(window=p["window"], min_periods=p["min_periods"])
-    if p["call_count"]:
-        r.count()
-    return [float(v) for v in r.sum().tolist()]
+
+    if p["container"] == "groupby":
+        df = pd.DataFrame({"g": ["x"] * len(p["values"]), "a": p["values"]})
+        r = df.groupby("g")["a"].rolling(window=p["window"], min_periods=p["min_periods"], center=p["center"])
+    elif p["container"] == "df":
+        df = pd.DataFrame({"a": p["values"]}, dtype="float64")
+        r = df.rolling(window=p["window"], min_periods=p["min_periods"], center=p["center"])
+    else:
+        s = pd.Series(p["values"], dtype="float64")
+        r = s.rolling(window=p["window"], min_periods=p["min_periods"], center=p["center"])
+
+    if p["first_op"] is not None:
+        getattr(r, p["first_op"])()
+    out = getattr(r, p["second_op"])()
+    if p["container"] == "df":
+        out = out["a"]
+    return [None if pd.isna(v) else round(float(v), 6) for v in out.tolist()]
 
 
 def expected(p):
-    # Documented rule: for Rolling.sum, "min_periods: Minimum number of observations in window
-    # required to have a value (otherwise result is NA). The default, None, is equivalent to
-    # setting min_periods equal to the size of the window." Rolling.count must not change that.
+    vals = p["values"]
+    n = len(vals)
     w = p["window"]
     mp = w if p["min_periods"] is None else p["min_periods"]
-    vals = p["values"]
+    center = p["center"]
+    op = p["second_op"]
     out = []
-    for i in range(len(vals)):
-        window = vals[max(0, i - w + 1): i + 1]
-        present = [v for v in window if v is not None]
-        out.append(float(sum(present)) if len(present) >= mp else float("nan"))
+    for i in range(n):
+        if center:
+            offset = w // 2
+            lo = max(0, i - offset)
+            hi = min(n, i - offset + w)
+        else:
+            lo = max(0, i - w + 1)
+            hi = i + 1
+        present = [v for v in vals[lo:hi] if v is not None]
+        if len(present) < mp:
+            out.append(None)
+        elif op == "sum":
+            out.append(round(float(sum(present)), 6))
+        elif op == "mean":
+            out.append(round(float(sum(present)) / len(present), 6) if present else None)
+        elif op == "min":
+            out.append(round(float(min(present)), 6) if present else None)
+        elif op == "max":
+            out.append(round(float(max(present)), 6) if present else None)
+        elif op == "median":
+            out.append(round(float(statistics.median(present)), 6) if present else None)
+        else:
+            raise ValueError(op)
     return out
-
-
-def same(a, b):
-    if len(a) != len(b):
-        return False
-    for x, y in zip(a, b):
-        if x != x and y != y:      # both NaN
-            continue
-        if x != x or y != y:
-            return False
-        if abs(x - y) > 1e-9 * max(1.0, abs(x), abs(y)):
-            return False
-    return True

@@ -1,10 +1,10 @@
 id = "KWR-2026-0148"
 package = "pandas"
-title = "to_datetime with format='ISO8601' and utc=True gives naive timestamps the previous element's UTC offset"
+title = "to_datetime with format='ISO8601' and utc=True leaks a prior nonzero UTC offset onto naive datetimes"
 symbols = ["pandas.to_datetime"]
-condition = "In a sequence parsed with format='ISO8601' and utc=True, a run of offset-naive elements directly after an offset-aware element with a nonzero UTC offset is interpreted with that retained offset instead of being localized to UTC."
-consequence = "The resulting UTC timestamp is shifted by the previous element's offset (e.g. 12 hours), and the error is invisible because the output is still a valid, correctly-typed UTC timestamp."
-workaround = "Parse the naive elements separately (or pass a list of strings with explicit 'Z' appended to naive entries) before converting to UTC."
+condition = "format='ISO8601' and utc=True are passed on a sequence where a naive date-and-time string follows a nonzero-offset aware string without an intervening zero-offset aware or date-only string (missing values do not reset the leaked offset)."
+consequence = "The naive timestamp is shifted by the earlier element's UTC offset instead of being treated as UTC, producing a plausible UTC timestamp that is silently wrong by hours."
+workaround = "Pass format='mixed' with utc=True, or append 'Z' to naive ISO8601 strings before calling to_datetime."
 keywords = { format = "ISO8601", utc = true }
 kind = "wrong date or time"
 typical = "rare"
