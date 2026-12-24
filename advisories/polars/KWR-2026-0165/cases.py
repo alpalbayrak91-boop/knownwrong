@@ -19,7 +19,14 @@ def cases():
          {"lk": [12, 11], "ls": ["m", "n"], "rk": [11], "rx": ["o"], "ry": ["p"],
           "ldtype": "UInt32", "rdtype": "UInt64", "how": "full", "coalesce": True,
           "unique": True, "engine": None}),
-        # Near misses: change one part of the condition, retaining all three strings.
+        ("UInt32 left vs Int16 right (upcast to Int64)", True,
+         {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
+          "ldtype": "UInt32", "rdtype": "Int16", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("UInt64 left vs Int32 right (upcast to Int128)", True,
+         {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
+          "ldtype": "UInt64", "rdtype": "Int32", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
         ("same Int64 key dtype on both sides", False,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
           "ldtype": "Int64", "rdtype": "Int64", "how": "full", "coalesce": True,
@@ -27,6 +34,10 @@ def cases():
         ("swapped Int64 left vs Int32 right", False,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
           "ldtype": "Int64", "rdtype": "Int32", "how": "full", "coalesce": True,
+          "unique": True, "engine": None}),
+        ("Int64 left vs UInt32 right (left already Int64)", False,
+         {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
+          "ldtype": "Int64", "rdtype": "UInt32", "how": "full", "coalesce": True,
           "unique": True, "engine": None}),
         ("coalesce=False", False,
          {"lk": [2, 1], "ls": ["a", "b"], "rk": [1], "rx": ["c"], "ry": ["d"],
@@ -74,14 +85,10 @@ def observed(p):
     else:
         df = out.collect(engine=p["engine"])
 
-    # Row order is not part of join or unique semantics.
     return sorted([list(row) for row in df.rows()], key=repr)
 
 
 def expected(p):
-    # Documented rule: join keeps rows according to `how`; coalesce=True merges
-    # join keys while coalesce=False keeps both k and k_right. unique() removes
-    # duplicate rows. Numeric dtype width does not change key equality.
     how = p.get("how", "full")
     coalesce = p.get("coalesce", True)
     left = list(zip(p["lk"], p["ls"]))

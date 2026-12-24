@@ -26,9 +26,13 @@ def cases():
     ]
 
 
+def _sort_key(v):
+    return (v is None, "" if v is None else v)
+
+
 def same(a, b):
-    # Polars top_k/bottom_k do not guarantee output ordering; compare multisets.
-    return sorted(a) == sorted(b)
+    # Polars top_k/bottom_k do not guarantee output ordering; compare multisets (nulls allowed).
+    return sorted(a, key=_sort_key) == sorted(b, key=_sort_key)
 
 
 def observed(p):
@@ -39,10 +43,13 @@ def observed(p):
 
 
 def expected(p):
-    vals = sorted(v for v in p["values"] if v is not None)
-    k = p["k"]
-    if k == 0 or not vals:
+    raw = p["values"]
+    k = min(p["k"], len(raw))
+    if k <= 0:
         return []
-    if p["which"] == "top_k":
-        return list(reversed(vals[-k:]))
-    return vals[:k]
+    vals = sorted(v for v in raw if v is not None)
+    take = list(reversed(vals[-k:])) if p["which"] == "top_k" else vals[:k]
+    # Polars pads with nulls if k exceeds the number of non-null elements.
+    if len(take) < k:
+        take.extend([None] * (k - len(take)))
+    return take

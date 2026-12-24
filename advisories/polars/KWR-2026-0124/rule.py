@@ -2,15 +2,15 @@
 
 
 def sample(rng):
-    pool = ["a", "b", "c", "d"]
-    n_rows = rng.choice([0, 2, 3, 4, 5])
-    rows = [rng.choice(pool) for _ in range(n_rows)]
-    hit_a = rng.sample(pool, rng.randint(1, 2))
-    hit_b = rng.sample(pool, rng.randint(1, 2))
-    len_a = rng.choice([5, 999, 1000, 1001, 1020])
-    len_b = rng.choice([5, 999, 1000, 1001, 1020])
-    cse = rng.random() < 0.8
-    same_src = rng.random() < 0.8
+    pool = ["a", "b", "c", "d", ""]
+    n_rows = rng.choice([0, 1, 2, 3, 4, 5, 6])
+    rows = [None if rng.random() < 0.12 else rng.choice(pool) for _ in range(n_rows)]
+    hit_a = rng.sample(pool, rng.choice([0, 1, 1, 2, 2]))
+    hit_b = list(hit_a) if rng.random() < 0.15 else rng.sample(pool, rng.choice([0, 1, 1, 2, 2]))
+    len_a = max(len(hit_a), rng.choice([5, 999, 1000, 1000, 1001, 1020, 1200]))
+    len_b = max(len(hit_b), rng.choice([5, 999, 1000, 1000, 1001, 1020, 1200]))
+    cse = rng.random() < 0.85
+    same_src = rng.random() < 0.85
     return {
         "rows": rows,
         "hit_a": hit_a,

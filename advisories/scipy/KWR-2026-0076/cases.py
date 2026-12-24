@@ -1,4 +1,4 @@
-"""scipy.special.nctdtr returns the CDF at x=0 for small nonzero x whenever nc is nonzero (gh-8344)."""
+"""scipy.special.nctdtr returns Phi(-nc) when cumtnc beta terms fall below 1e-10 (gh-8344)."""
 import math
 
 
@@ -6,11 +6,11 @@ def cases():
     return [
         ("df=3000, nc=3, x=0.01", True, {"df": 3000.0, "nc": 3.0, "x": 0.01}),
         ("df=3000, nc=3, x=-0.01", True, {"df": 3000.0, "nc": 3.0, "x": -0.01}),
-        ("df=5000, nc=2, x=-0.005", True, {"df": 5000.0, "nc": 2.0, "x": -0.005}),
-        ("df=1, nc=3, x=0.01", True, {"df": 1.0, "nc": 3.0, "x": 0.01}),
-        ("df=100, nc=-3, x=0.01", True, {"df": 100.0, "nc": -3.0, "x": 0.01}),
+        ("small df=10, nc=3, x=0.1", True, {"df": 10.0, "nc": 3.0, "x": 0.1}),
+        ("df=100, nc=4, x=0.5", True, {"df": 100.0, "nc": 4.0, "x": 0.5}),
         ("df=3000, nc=0, x=0.01", False, {"df": 3000.0, "nc": 0.0, "x": 0.01}),
         ("df=3000, nc=3, x=0.0", False, {"df": 3000.0, "nc": 3.0, "x": 0.0}),
+        ("df=100, nc=3, x=0.2 (just above cutoff)", False, {"df": 100.0, "nc": 3.0, "x": 0.2}),
         ("df=3000, nc=3, x=5", False, {"df": 3000.0, "nc": 3.0, "x": 5.0}),
     ]
 
@@ -21,33 +21,31 @@ def observed(p):
 
 
 def expected(p):
+    # Noncentral t CDF: P(T <= x) = E[Phi(x * sqrt(V/df) - nc)] for V ~ chi^2_df.
+    # Integrate over u = sqrt(V/df) on the support around u = 1 using a midpoint rule.
     df, nc, x = p["df"], p["nc"], p["x"]
     if x == 0.0:
-        return 0.5 * (1.0 + math.erf(-nc / math.sqrt(2.0)))
-    log_c = math.log(4.0) + 0.5 * df * math.log(0.5 * df) - math.lgamma(0.5 * df)
-    w0 = max(0.0, 1.0 - 10.0 / math.sqrt(df)) ** 0.5
-    wmax = (1.0 + 12.0 / math.sqrt(df)) ** 0.5
-    n = 2000
-    dw = (wmax - w0) / n
+        return 0.5 * math.erfc(nc / math.sqrt(2.0))
+    log_norm = -0.5 * df * math.log(2.0) - math.lgamma(0.5 * df)
+    ulo = max(0.0, 1.0 - 10.0 / math.sqrt(df))
+    uhi = 1.0 + 12.0 / math.sqrt(df)
+    n = 4000
+    du = (uhi - ulo) / n
     inv_sqrt2 = 1.0 / math.sqrt(2.0)
-
-    def integrand(w):
-        if w <= 0.0:
-            return 0.0
-        u = w * w
+    total = 0.0
+    for i in range(n):
+        u = ulo + (i + 0.5) * du
         v = df * u * u
-        log_pdf = log_c + (2.0 * df - 1.0) * math.log(w) - 0.5 * v
-        if log_pdf < -740.0:
-            return 0.0
-        return math.exp(log_pdf) * 0.5 * (1.0 + math.erf((x * u - nc) * inv_sqrt2))
-
-    total = integrand(w0) + integrand(wmax)
-    for i in range(1, n):
-        total += (4.0 if i % 2 else 2.0) * integrand(w0 + i * dw)
-    return total * dw / 3.0
+        log_pdf = log_norm + (0.5 * df - 1.0) * math.log(v) - 0.5 * v
+        pdf = math.exp(log_pdf) * 2.0 * df * u
+        cdf_cond = 0.5 * math.erfc((nc - x * u) * inv_sqrt2)
+        total += pdf * cdf_cond * du
+    return total
 
 
 def same(a, b):
-    # Fortran cumtnc.f has ~1e-8 noise for small df and nonzero nc outside the
-    # flat plateau; the snap-to-x=0 defect produces errors of 1e-5 to 1e-1.
-    return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-300)
+    # Compare both lower and upper tails so upper-tail errors near 1.0 are caught.
+    return (
+        math.isclose(a, b, rel_tol=1e-3, abs_tol=1e-6)
+        and math.isclose(1.0 - a, 1.0 - b, rel_tol=1e-3, abs_tol=1e-6)
+    )

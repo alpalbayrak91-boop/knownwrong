@@ -1,19 +1,21 @@
 id = "KWR-2026-0279"
 package = "scipy"
-title = "scipy.signal.ss2tf truncates numerator coefficients when A, B, C, D are all integer arrays"
+title = "scipy.signal.ss2tf and StateSpace conversions truncate numerator coefficients for integer matrices"
 symbols = [
     "scipy.signal.ss2tf",
     "scipy.signal.ss2zpk",
     "scipy.signal.StateSpace.to_tf",
     "scipy.signal.StateSpace.to_zpk",
     "scipy.signal.lti.to_tf",
+    "scipy.signal.lti.to_zpk",
     "scipy.signal.dlti.to_tf",
+    "scipy.signal.dlti.to_zpk",
 ]
-condition = "A, B, C and D are all integer-typed (including unsigned ints and mixed integer dtypes). The numerator output array inherits an integer dtype, so floating-point values just below an integer truncate toward zero and negative values wrap in unsigned dtypes."
-consequence = "Numerator coefficients lose units silently, such as [0, 0, 0, 4] instead of [0, 0, 1, 5], with no warning from ss2tf. Wrapper methods to_tf and to_zpk also return wrong transfer functions or zeros."
-workaround = "Convert A, B, C and D to floating-point arrays before calling ss2tf, for example with np.asarray(x, dtype=float)."
-right_by_chance = "Whether an integer system is truncated depends on floating-point rounding inside the characteristic-polynomial computation, so roughly a third of random integer systems round at or above the exact integer and return the right values by chance."
-limits = "sample() tests ss2tf across signed integer and float dtypes and 2x2-4x4 systems; unsigned wrap-around and wrapper methods (ss2zpk, StateSpace/lti/dlti.to_tf, StateSpace.to_zpk) were verified with probe."
+condition = "A state-space model with at least two states and non-empty input and output matrices uses signed integer types across all four state-space matrices (or booleans mixed with at least one signed integer, including an integer scalar feedthrough such as 0)."
+consequence = "Small floating-point rounding slightly below an exact integer during polynomial reconstruction truncates toward zero when written into an integer numerator array (for example returning [0, 0, 0, 4] instead of [0, 0, 1, 5]), corrupting the resulting transfer function or zeros and gain."
+workaround = "Convert all four state-space matrices to floating point before converting to transfer-function or zero-pole-gain form."
+right_by_chance = "Polynomial reconstruction from eigenvalues rounds at or slightly above the true integer on roughly half of random signed-integer systems, avoiding truncation by coincidence; object conversion methods also emit a BadCoefficients warning when a leading nonzero numerator term drops to zero."
+limits = "All-boolean state-space matrices raise a TypeError, and unsigned integer matrices remain broken from SciPy 1.6.0 through 1.17.1 because internal unsigned matrix subtraction wraps around."
 kind = "wrong numeric value"
 typical = "some"
 issue = "https://github.com/scipy/scipy/issues/13140"

@@ -39,6 +39,7 @@ def cases():
 
 
 def same(a, b):
+    # Float32 accumulation has ~7 decimal digits of precision vs Python float64 reference.
     if len(a) != len(b):
         return False
     for x, y in zip(a, b):

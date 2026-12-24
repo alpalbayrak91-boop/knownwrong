@@ -47,16 +47,18 @@ def workaround(p):
 
 
 def sample(rng):
-    dtype = rng.choice(["Binary", "String", "Int64"])
+    dtype = rng.choice(["Binary", "String", "String", "Int64"])
     op = rng.choice(["arg_min", "arg_max"])
     n_groups = rng.randint(1, 5)
     key_pool = [f"k{i}" for i in range(n_groups)]
-    n = rng.randint(1, 10)
+    if rng.random() < 0.15:
+        key_pool.append(None)
+    n = rng.choice([0, 1, 2, 3, 4, 5, 6, 8, 10])
     keys = [rng.choice(key_pool) for _ in range(n)]
 
     null_prob = rng.choice([0.0, 0.25, 0.5, 1.0])
     if dtype in ("Binary", "String"):
-        alphabet = ["a", "b", "c", "d", "x", "y", "z"]
+        alphabet = ["", "a", "b", "c", "d", "x", "y", "z"]
         vals = [
             None if rng.random() < null_prob else rng.choice(alphabet)
             for _ in range(n)

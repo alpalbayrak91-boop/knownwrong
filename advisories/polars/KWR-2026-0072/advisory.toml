@@ -1,14 +1,14 @@
 id = "KWR-2026-0072"
 package = "polars"
-title = "polars CSE merges distinct LazyFrame.map_batches callables on a shared source"
+title = "Common subplan elimination merges different LazyFrame.map_batches functions on a shared source"
 symbols = [
     "polars.LazyFrame.map_batches",
     "polars.concat",
     "polars.collect_all",
 ]
-condition = "Two distinct Python callables are passed to LazyFrame.map_batches on the same LazyFrame and collected together (via pl.concat or pl.collect_all) with common subplan elimination enabled (the default), where the two callables produce different outputs."
-consequence = "Polars runs only one callable for both branches, silently duplicating one branch's output and dropping the other's without warning."
-workaround = "Disable common subplan elimination with collect(optimizations=pl.QueryOptFlags(comm_subplan_elim=False)) or collect_all(..., optimizations=pl.QueryOptFlags(comm_subplan_elim=False))."
+condition = "Two branches from the same LazyFrame call map_batches with different Python functions that produce different outputs, and are collected together via pl.concat or pl.collect_all with common subplan elimination enabled (the default)."
+consequence = "Polars runs only one function for both branches, silently duplicating one branch's result and dropping the other's without warning."
+workaround = "Disable common subplan elimination when collecting: collect(optimizations=pl.QueryOptFlags(comm_subplan_elim=False)) or pass the same optimizations flag to pl.collect_all."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/26808"

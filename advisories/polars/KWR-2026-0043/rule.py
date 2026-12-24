@@ -2,10 +2,20 @@
 
 
 def sample(rng):
-    n_rows = rng.choice([0, 1, 2, 3, 4, 5, 6])
-    n_cols = rng.choice([1, 2, 3])
-    names = ["a", "b", "c"][:n_cols]
-    cols = {c: [rng.randint(0, 9) for _ in range(n_rows)] for c in names}
+    n_rows = rng.choice([0, 1, 2, 3, 4, 6, 12, 50])
+    n_cols = rng.choice([1, 2, 3, 4])
+    names = ["a", "b", "c", "d"][:n_cols]
+    mode = rng.choice(["random", "random", "const_per_col", "all_same", "with_nulls"])
+    cols = {}
+    for idx, c in enumerate(names):
+        if mode == "all_same":
+            cols[c] = [7] * n_rows
+        elif mode == "const_per_col":
+            cols[c] = [idx + 1] * n_rows
+        elif mode == "with_nulls":
+            cols[c] = [None if rng.random() < 0.25 else rng.randint(0, 9) for _ in range(n_rows)]
+        else:
+            cols[c] = [rng.randint(-10, 20) for _ in range(n_rows)]
     n_exprs = rng.randint(1, n_cols)
     exprs = names[:n_exprs]
     streaming = rng.choice([True, False])

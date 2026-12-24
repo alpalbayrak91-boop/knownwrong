@@ -1,14 +1,15 @@
 id = "KWR-2026-0182"
 package = "polars"
-title = "polars rolling_quantile with default nearest interpolation picks the wrong order statistic"
+title = "rolling_quantile with default nearest interpolation picks the wrong order statistic"
 symbols = [
     "polars.Series.rolling_quantile",
     "polars.Expr.rolling_quantile",
     "polars.Series.rolling_quantile_by",
     "polars.Expr.rolling_quantile_by",
 ]
-condition = "rolling_quantile or rolling_quantile_by uses interpolation='nearest' (the default) and a window of m non-null values (m >= min_samples) has min(floor(q*m), m-1) != round_half_away(q*(m-1)) with distinct sorted values at those two positions."
-consequence = "Analysts silently get a neighboring order statistic within the observed data range, so the biased quantile looks plausible."
+condition = "rolling_quantile or rolling_quantile_by uses interpolation='nearest' (the default) and a window of m non-null values has at least two distinct values where floor(q * m) capped at m - 1 differs from rounding q * (m - 1) to the nearest integer."
+limits = "Random checks cover nearest, linear, lower, and higher; midpoint has a separate rolling_quantile bug in Polars 1.31 and 1.32 and is excluded."
+consequence = "Each affected window silently returns an adjacent value from the data instead of the true quantile, so the biased result still looks plausible."
 workaround = "Collect each window with DataFrame.rolling(...).agg(pl.col('v').drop_nulls().alias('w')) and compute pl.col('w').list.eval(pl.element().quantile(q, interpolation='nearest')).list.first()."
 kind = "wrong statistic"
 typical = "some"

@@ -1,9 +1,9 @@
 id = "KWR-2026-0272"
 package = "scipy"
-title = "scipy.stats.binom.isf returns n when q <= 2**-54 and the true quantile is below n"
+title = "scipy.stats.binom.isf returns n when 1 - q rounds to 1.0 in float64"
 symbols = ["scipy.stats.binom.isf"]
-condition = "For binom.isf(q, n, p) with 0 < p < 1, q is positive and at most 2**-54 (about 5.55e-17, where 1.0 - q rounds to 1.0 in float64) and p**n <= q so the true quantile is strictly below n."
-consequence = "binom.isf saturates at n (an ordinary-looking integer at the maximum count) instead of the much smaller true quantile, with no warning."
+condition = "q is positive and at most 2**-54 (about 5.55e-17), so 1.0 - q rounds to 1.0 in float64, while the true quantile is strictly below n (that is, p**n <= q). Any n and p satisfying p**n <= q are affected, not only small n*p."
+consequence = "An analyst gets the maximum possible count n instead of the true upper-tail quantile (for example 10000 instead of 16), with no warning."
 workaround = "Binary-search k in [0, n] for the smallest integer satisfying binom.sf(k, n, p) <= q."
 kind = "wrong numeric value"
 typical = "rare"

@@ -1,15 +1,15 @@
 id = "KWR-2026-0269"
 package = "polars"
-title = "Grouped arg_min and arg_max return wrong indices on Binary columns and single-element String groups"
+title = "Grouped arg_min and arg_max fail on Binary columns and single-row String groups"
 symbols = [
     "polars.expr.Expr.arg_min",
     "polars.expr.Expr.arg_max",
     "polars.expr.Expr.min_by",
     "polars.expr.Expr.max_by",
 ]
-condition = "On a multi-row frame inside group_by().agg() or over(), arg_min and arg_max return null for Binary groups with a non-null value; on single-element non-null String groups, arg_max returns the global row index when not at row 0, and arg_min returns null if the column contains any null."
-consequence = "Grouped positional lookups silently return null or out-of-group row indices, and min_by or max_by on affected columns can return wrong values or panic with an index-out-of-bounds error."
-workaround = "Compute the first matching in-group offset against the group extreme instead, e.g. pl.int_range(pl.len()).filter(pl.col('val') == pl.col('val').max()).first()."
+condition = "In group_by().agg() or over() on a multi-row table, arg_min or arg_max runs on a Binary column with a non-null value, or on a String column with a single-row non-null group (after row 0 for arg_max, or with any null for arg_min). Releases 0.20.3 to 1.36.1 are partially affected."
+consequence = "Grouped index lookups silently return null or out-of-group row indices, and min_by or max_by on the same columns can return wrong values or panic."
+workaround = "Find the first matching position inside each group using pl.int_range(pl.len()).filter(pl.col('val') == pl.col('val').max()).first() (or .min() for arg_min)."
 kind = "wrong rows or labels"
 typical = "some"
 issue = "https://github.com/pola-rs/polars/issues/27171"
