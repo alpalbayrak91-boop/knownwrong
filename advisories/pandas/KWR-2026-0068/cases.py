@@ -1,73 +1,69 @@
-"""DataFrame.value_counts(dropna=False) mislabels nulls in a grouped PyArrow dictionary column."""
+"""DataFrame.value_counts and groupby(dropna=False) mislabel nulls in PyArrow dictionary columns."""
 
 
 def cases():
     return [
-        ("null in dict col, null in string col", True,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", None, "c2", None]],
-          "dict_col": "D", "dropna": False}),
-        ("null in dict col, repeated", True,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", None, "c2", None],
-                   ["a2", None, "c2", None]],
-          "dict_col": "D", "dropna": False}),
-        ("null row matches a genuine row in the other grouping columns", True,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a1", "b1", "c1", None]],
-          "dict_col": "D", "dropna": False}),
-        ("null only in the dictionary column", True,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", "b2", "c2", None]],
-          "dict_col": "D", "dropna": False}),
-        ("dropna=True drops the null row", False,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", None, "c2", None]],
-          "dict_col": "D", "dropna": True}),
-        ("no nulls anywhere", False,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", "b2", "c2", "d2"]],
-          "dict_col": "D", "dropna": False}),
-        ("null only in a string column, dict col complete", False,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", None, "c2", "d2"]],
-          "dict_col": "D", "dropna": False}),
-        ("dictionary column containing a null is not grouped", False,
-         {"rows": [["a1", "b1", "c1", "d1"], ["a2", "b2", "c2", None]],
-          "dict_col": "D", "dropna": False, "subset": ["A", "B"]}),
+        ("value_counts, 2 cols, null in dict col", True,
+         {"op": "value_counts", "rows": [["a1", "d1"], ["a2", None]],
+          "dict_cols": ["B"], "ordered": False, "dropna": False, "subset": ["A", "B"]}),
+        ("value_counts, all-null dict col", True,
+         {"op": "value_counts", "rows": [["a1", None], ["a2", None]],
+          "dict_cols": ["B"], "ordered": False, "dropna": False, "subset": ["A", "B"]}),
+        ("groupby.size, 2 cols, null in ordered dict col", True,
+         {"op": "groupby_size", "rows": [["a1", "d1"], ["a2", None], ["a1", None]],
+          "dict_cols": ["B"], "ordered": True, "dropna": False, "subset": ["A", "B"]}),
+        ("value_counts, dropna=True drops null row", False,
+         {"op": "value_counts", "rows": [["a1", "d1"], ["a2", None]],
+          "dict_cols": ["B"], "ordered": False, "dropna": True, "subset": ["A", "B"]}),
+        ("groupby.size, no nulls in dict col", False,
+         {"op": "groupby_size", "rows": [["a1", "d1"], ["a2", "d2"]],
+          "dict_cols": ["B"], "ordered": False, "dropna": False, "subset": ["A", "B"]}),
+        ("value_counts, null dict col excluded from subset", False,
+         {"op": "value_counts", "rows": [["a1", "b1", "d1"], ["a2", "b2", None]],
+          "dict_cols": ["C"], "ordered": False, "dropna": False, "subset": ["A", "B"]}),
     ]
+
+
+def _build_df(p):
+    import pandas as pd
+    import pyarrow as pa
+
+    ncols = len(p["rows"][0])
+    cols = [chr(65 + i) for i in range(ncols)]
+    df = pd.DataFrame({c: [r[i] for r in p["rows"]] for i, c in enumerate(cols)})
+    dict_cols = set(p["dict_cols"])
+    ordered = p.get("ordered", False)
+    other_arrow = p.get("other_arrow", True)
+    for c in cols:
+        if c in dict_cols:
+            df[c] = df[c].astype(pd.ArrowDtype(pa.dictionary(pa.int32(), pa.utf8(), ordered=ordered)))
+        elif other_arrow:
+            df[c] = df[c].astype(pd.ArrowDtype(pa.string()))
+    return df, cols
 
 
 def observed(p):
     import pandas as pd
-    import pyarrow as pa
 
-    cols = ["A", "B", "C", "D"]
-    data = {c: [r[i] for r in p["rows"]] for i, c in enumerate(cols)}
-    df = pd.DataFrame(data)
-    for c in cols:
-        if c == p["dict_col"]:
-            df[c] = df[c].astype(pd.ArrowDtype(pa.dictionary(pa.int32(), pa.utf8())))
-        else:
-            df[c] = df[c].astype(pd.ArrowDtype(pa.string()))
-
-    subset = p.get("subset")
-    if subset is None:
-        counts = df.value_counts(dropna=p["dropna"])
+    df, _ = _build_df(p)
+    subset = p["subset"]
+    if p["op"] == "groupby_size":
+        res = df.groupby(subset, dropna=p["dropna"], observed=True).size()
     else:
-        counts = df.value_counts(subset=subset, dropna=p["dropna"])
-
-    # Return index labels and counts as plain data, representing nulls as None.
+        res = df.value_counts(subset=subset, dropna=p["dropna"])
     out = []
-    for key, n in zip(counts.index.tolist(), counts.tolist()):
+    for key, n in zip(res.index.tolist(), res.tolist()):
         if not isinstance(key, tuple):
             key = (key,)
-        labels = [None if v is None or v is pd.NA else str(v) for v in key]
+        labels = [None if pd.isna(v) else str(v) for v in key]
         out.append(labels + [int(n)])
     return out
 
 
 def expected(p):
-    # pandas documents value_counts as "counts of unique rows in the DataFrame";
-    # dropna is documented as "Don't include counts of rows that contain NA
-    # values". Thus dropna=False tallies every row and retains each null label,
-    # while dropna=True skips rows having a null in a selected grouping column.
-    cols = ["A", "B", "C", "D"]
-    subset = p.get("subset")
-    idx = [cols.index(c) for c in subset] if subset is not None else list(range(len(cols)))
+    ncols = len(p["rows"][0])
+    cols = [chr(65 + i) for i in range(ncols)]
+    idx = [cols.index(c) for c in p["subset"]]
     tally = {}
     for row in p["rows"]:
         key = tuple(row[i] for i in idx)
@@ -78,8 +74,6 @@ def expected(p):
 
 
 def same(a, b):
-    # Sorting of equal-count combinations is not part of the contract; compare
-    # the returned labels and counts as multisets. No input label is "".
     def norm(rows):
         return sorted([
             tuple("" if v is None else v for v in row[:-1]) + (row[-1],)

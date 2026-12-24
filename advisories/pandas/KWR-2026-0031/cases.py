@@ -1,36 +1,43 @@
-"""DataFrame.sort_index ignores ascending=[False] when level selects a single-level index."""
+"""Single-level Index.sortlevel and sort_index(level=...) must unwrap ascending=[False]."""
 
 
 def cases():
     return [
-        ("integer index, descending list", True,
-         {"index": [3, 1, 2], "level": ["a"], "ascending": [False]}),
-        ("string index, descending list", True,
-         {"index": ["b", "c", "a"], "level": ["a"], "ascending": [False]}),
-        ("float index, descending list", True,
-         {"index": [2.5, 0.5, 1.5], "level": ["a"], "ascending": [False]}),
-        ("plain False instead of a list", False,
-         {"index": [3, 1, 2], "level": ["a"], "ascending": False}),
-        ("one-element list requesting ascending order", False,
-         {"index": [3, 1, 2], "level": ["a"], "ascending": [True]}),
-        ("plain True instead of a list", False,
-         {"index": ["b", "c", "a"], "level": ["a"], "ascending": True}),
+        ("DataFrame sort_index axis=0 level=0 ascending=[False]", True,
+         {"kind": "df", "idx": [2, 1, 3], "level": 0, "asc": [False], "axis": 0}),
+        ("DataFrame sort_index axis=1 level=0 ascending=[False]", True,
+         {"kind": "df", "idx": [2, 1, 3], "level": 0, "asc": [False], "axis": 1}),
+        ("Series sort_index level=0 ascending=[False]", True,
+         {"kind": "series", "idx": [3, 1, 2], "level": 0, "asc": [False], "axis": 0}),
+        ("Index.sortlevel ascending=[False]", True,
+         {"kind": "index", "idx": [2, 3, 1], "level": 0, "asc": [False], "axis": 0}),
+        ("DataFrame sort_index level=0 ascending=False (bool)", False,
+         {"kind": "df", "idx": [2, 1, 3], "level": 0, "asc": False, "axis": 0}),
+        ("DataFrame sort_index level=0 ascending=[True]", False,
+         {"kind": "df", "idx": [2, 1, 3], "level": 0, "asc": [True], "axis": 0}),
+        ("Single-level all-equal index", False,
+         {"kind": "df", "idx": [1, 1, 1], "level": 0, "asc": [False], "axis": 0}),
     ]
 
 
 def observed(p):
     import pandas as pd
-    index = pd.Index(p["index"], name="a")
-    df = pd.DataFrame({"v": list(range(len(p["index"])))}, index=index)
-    out = df.sort_index(level=p["level"], ascending=p["ascending"])
-    return out.index.tolist()
+
+    idx = pd.Index(p["idx"])
+    k = p["kind"]
+    if k == "index":
+        out, _ = idx.sortlevel(ascending=p["asc"])
+        return out.tolist()
+    if k == "series":
+        s = pd.Series(range(len(idx)), index=idx)
+        return s.sort_index(level=p["level"], ascending=p["asc"]).index.tolist()
+    if p["axis"] == 1:
+        df = pd.DataFrame([list(range(len(idx)))], columns=idx)
+        return df.sort_index(axis=1, level=p["level"], ascending=p["asc"]).columns.tolist()
+    df = pd.DataFrame({"v": range(len(idx))}, index=idx)
+    return df.sort_index(axis=0, level=p["level"], ascending=p["asc"]).index.tolist()
 
 
 def expected(p):
-    # The documented ascending argument says "Sort ascending vs. descending."
-    # For one requested level, a one-element list supplies that level's direction,
-    # so [False] means the same descending order as the plain bool False.
-    ascending = p["ascending"]
-    if isinstance(ascending, list):
-        ascending = ascending[0]
-    return sorted(p["index"], reverse=not ascending)
+    asc = p["asc"][0] if isinstance(p["asc"], list) else p["asc"]
+    return sorted(p["idx"], reverse=not asc)

@@ -1,56 +1,59 @@
-"""sympy.solve invents parameter-dependent roots for certain rational equations."""
-import math
+"""solve() turns Eq(0, f) into the sum 0 - f. Taking the fraction out of this sum leaves a product, whose factors were then
+read as the terms of a sum."""
 from fractions import Fraction
+
+
+def equation(factors, number="1/2", parameter="1", form="Eq(0, f)", function="", left=0, expand=False, options=None, real=False):
+    """f = number * parameter * (x - root)**power * ... * function(x)"""
+    return {"factors": factors, "number": number, "parameter": parameter, "form": form, "function": function, "left": left,
+            "expand": expand, "options": options or {}, "real": real}
 
 
 def cases():
     return [
-        ("double root 2 over 4*a**2", True,
-         {"num": [1, -4, 4], "den": "4*a**2"}),
-        ("double root 2 over 2*a**2", True,
-         {"num": [1, -4, 4], "den": "2*a**2"}),
-        ("double root 1/2 over 4*a**2", True,
-         {"num": [4, -4, 1], "den": "4*a**2"}),
-        ("two distinct roots over a**2", False,
-         {"num": [1, -3, 2], "den": "a**2"}),
-        ("double root over a numeric denominator", False,
-         {"num": [1, -4, 4], "den": "4"}),
-        ("perfect square over a rather than a**2", False,
-         {"num": [9, -6, 1], "den": "a"}),
+        ("0 = x/2", True, equation([[0, 1]])),
+        ("0 = (x - 1)*(x - 2)/2", True, equation([[1, 1], [2, 1]])),
+        ("0 = (x**2 - 4*x + 4)/(4*a**2)", True, equation([[2, 2]], "1/4", "a**-2", expand=True)),
+        ("0 = 3*a*(x - 5)/4", True, equation([[5, 1]], "3/4", "a")),
+        ("0 = (x - 3)/(2*x)", True, equation([[3, 1], [0, -1]])),
+        ("0 = log(x)/2", True, equation([], function="log")),
+        ("x/2 = 0", False, equation([[0, 1]], form="Eq(f, 0)")),
+        ("(x - 1)*(x - 2)/2 without Eq", False, equation([[1, 1], [2, 1]], form="f")),
+        ("[0 = (x - 3)/(2*a)], a list", False, equation([[3, 1]], parameter="1/a", form="[Eq(0, f)]")),
+        ("0 = 2*a*(x - 5), no fraction", False, equation([[5, 1]], "2", "a")),
+        ("0 = x/2 - 3/2, a sum", False, equation([[3, 1]])),
+        ("1 = x/2", False, equation([[0, 1]], left=1)),
     ]
+
+
+def build(p):
+    import sympy
+
+    x = sympy.Symbol("x", real=p["real"] or None)
+    f = sympy.prod([(x - root) ** power for root, power in p["factors"]])
+    if p["expand"]:
+        f = sympy.expand(f)
+    if p["function"]:
+        f = f * {"log": sympy.log(x), "sin": sympy.sin(x), "exp - 1": sympy.exp(x) - 1}[p["function"]]
+    return x, sympy.Rational(p["number"]) * (f * sympy.sympify(p["parameter"]))
 
 
 def observed(p):
     import sympy
-    x, a = sympy.symbols("x a")
-    c2, c1, c0 = p["num"]
-    numerator = c2*x**2 + c1*x + c0
-    denominator = sympy.sympify(p["den"], locals={"a": a})
-    solutions = sympy.solve(sympy.Eq(0, numerator/denominator), x)
-    return sorted(str(solution) for solution in solutions)
+
+    x, f = build(p)
+    equation = {"Eq(0, f)": lambda: sympy.Eq(p["left"], f), "Eq(f, 0)": lambda: sympy.Eq(f, p["left"]),
+                "[Eq(0, f)]": lambda: [sympy.Eq(p["left"], f)], "f": lambda: f - p["left"]}[p["form"]]()
+    found = sympy.solve(equation, x, **p["options"])
+    if isinstance(found, dict):                        # a single linear equation in a list
+        found = [found]
+    return sorted(str(sympy.simplify(s[x] if isinstance(s, dict) else s[0] if isinstance(s, tuple) else s)) for s in found)
 
 
 def expected(p):
-    # For every parameter value for which the denominator is nonzero, N/D = 0
-    # exactly when N = 0. Thus the generic solution set is the root set of the
-    # quadratic numerator and cannot depend on the denominator's parameter a.
-    c2, c1, c0 = p["num"]
-    discriminant = c1*c1 - 4*c2*c0
-    if discriminant == 0:
-        roots = [Fraction(-c1, 2*c2)]
-    else:
-        # Every nonzero discriminant in these cases is a perfect square, so the
-        # quadratic formula requires only integer and rational arithmetic.
-        root_discriminant = math.isqrt(discriminant)
-        roots = [
-            Fraction(-c1 - root_discriminant, 2*c2),
-            Fraction(-c1 + root_discriminant, 2*c2),
-        ]
-
-    # Use exact rational notation rather than lossy floating-point strings.
-    def format_root(root):
-        if root.denominator == 1:
-            return str(root.numerator)
-        return "%d/%d" % (root.numerator, root.denominator)
-
-    return sorted(format_root(root) for root in roots)
+    if p["left"]:                                      # number * (x - root) = left
+        [[root, power]] = p["factors"]
+        return [str(root + Fraction(p["left"]) / Fraction(p["number"]))]
+    # A product is 0 where one of its factors is 0 and none is infinite.
+    zeros = {root for root, power in p["factors"] if power > 0} - {root for root, power in p["factors"] if power < 0}
+    return sorted({str(z) for z in zeros} | set({"": [], "log": ["1"], "sin": ["0", "pi"], "exp - 1": ["0"]}[p["function"]]))

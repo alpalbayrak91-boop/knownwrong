@@ -1,13 +1,12 @@
 id = "KWR-2026-0067"
 package = "pandas"
-title = "DataFrame.to_json writes mis-scaled epoch keys when the DatetimeIndex unit is s, ms or us"
-symbols = ["pandas.DataFrame.to_json"]
-condition = "With the default orient='columns', call with date_format='epoch' and the default date_unit='ms' on a naive DatetimeIndex actually stored as datetime64[s], datetime64[ms] or datetime64[us]; releases that coerce the index to datetime64[ns] are unaffected."
-consequence = "Index keys become small, mis-scaled integers instead of milliseconds since 1970, while the JSON remains valid and the data values look normal, so the timestamp corruption is easy to miss."
-workaround = "For timestamps within nanosecond bounds, cast the index to datetime64[ns] before calling to_json."
-keywords = { date_format = "epoch" }
+title = "DataFrame.to_json and Series.to_json mis-scale epoch timestamps for s, ms, or us datetimes"
+symbols = ["pandas.DataFrame.to_json", "pandas.Series.to_json"]
+condition = "to_json uses epoch format (the default, any date_unit) and serializes a non-NaT, non-1970-01-01 datetime64[s], [ms], or [us] value: either naive (index, columns, or values) or tz-aware Series values."
+consequence = "Serialized epoch integers are divided by powers of 1000 and look like dates near 1970, while the JSON stays valid and other values look normal."
+workaround = "Convert non-nanosecond datetime columns, values, and indexes to nanosecond resolution (dt.as_unit('ns') or astype('datetime64[ns]')) before calling to_json, or pass date_format='iso'."
 kind = "wrong date or time"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/53686"
 fixes = ["https://github.com/pandas-dev/pandas/pull/53757"]
 reported = 2023-06-15

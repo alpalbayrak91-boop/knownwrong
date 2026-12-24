@@ -6,10 +6,13 @@ def cases():
     x = [float(i) for i in range(20)]
     step = [0.0] * 10 + [1.0] * 10
     quadratic = [1.0 + 0.05 * i + 0.01 * i * i for i in range(20)]
+    const_out = [0.0] * 19 + [100.0]
     return [
         ("step, it=2", True, {"x": x, "y": step, "frac": 2.0 / 3.0, "it": 2}),
         ("step, it=3", True, {"x": x, "y": step, "frac": 2.0 / 3.0, "it": 3}),
         ("step, it=4", True, {"x": x, "y": step, "frac": 2.0 / 3.0, "it": 4}),
+        ("step frac=0.4, it=1", True, {"x": x, "y": step, "frac": 0.4, "it": 1}),
+        ("const+outlier, it=1", True, {"x": x, "y": const_out, "frac": 2.0 / 3.0, "it": 1}),
         ("step, it=0: initial fit only", False,
          {"x": x, "y": step, "frac": 2.0 / 3.0, "it": 0}),
         ("step, it=1: one valid robust reweighting", False,
@@ -20,23 +23,30 @@ def cases():
 
 
 def observed(p):
-    from statsmodels.nonparametric.smoothers_lowess import lowess
-    out = lowess(p["y"], p["x"], frac=p["frac"], it=p["it"],
-                 return_sorted=False)
+    if p.get("api") == "sm":
+        import statsmodels.api as sm
+        fn = sm.nonparametric.lowess
+    else:
+        from statsmodels.nonparametric.smoothers_lowess import lowess as fn
+    out = fn(
+        p["y"],
+        p["x"],
+        frac=p["frac"],
+        it=p["it"],
+        return_sorted=p.get("return_sorted", False),
+    )
+    if p.get("return_sorted", False):
+        return [float(row[1]) for row in out]
     return [float(v) for v in out]
 
 
-def expected(p):
-    # Cleveland lowess is a tricube-weighted local linear fit in a window of
-    # floor(frac*n) points, followed by `it` bisquare robustness iterations.
-    # For residuals r and s = 6*median(|r|), a point has robustness weight
-    # (1-(r/s)**2)**2 when |r| < s, and zero otherwise.
-    #
-    # The reference implementation's documented stopping rule is:
-    # "6 times the median absolute residual is less than 1e-7 times the mean
-    # absolute residual".  On the step data this stops the iterations after
-    # the first robust fit; that fit also agrees with R's stats::lowess.
-    x, y, frac = p["x"], p["y"], p["frac"]
+def same(a, b):
+    if len(a) != len(b):
+        return False
+    return all(math.isclose(x, y, rel_tol=1e-7, abs_tol=1e-9) for x, y in zip(a, b))
+
+
+def _lowess_reference(x, y, frac, it):
     n = len(x)
     k = max(2, min(n, int(math.floor(frac * n + 1e-12))))
 
@@ -46,27 +56,31 @@ def expected(p):
             h = sorted(abs(xj - xi) for xj in x)[k - 1]
             sw = swx = swxx = swy = swxy = 0.0
             for j in range(n):
-                u = abs(x[j] - xi) / h
-                if u >= 1.0:
-                    continue
-                w = robustness[j] * (1.0 - u ** 3) ** 3
+                dx = x[j] - xi
+                if h == 0.0:
+                    w = robustness[j] if dx == 0.0 else 0.0
+                else:
+                    u = abs(dx) / h
+                    if u >= 1.0:
+                        continue
+                    w = robustness[j] * (1.0 - u ** 3) ** 3
                 sw += w
-                swx += w * x[j]
-                swxx += w * x[j] * x[j]
+                swx += w * dx
+                swxx += w * dx * dx
                 swy += w * y[j]
-                swxy += w * x[j] * y[j]
+                swxy += w * dx * y[j]
+            if sw == 0.0:
+                out.append(0.0)
+                continue
             det = sw * swxx - swx * swx
             if det == 0.0:
                 out.append(swy / sw)
             else:
-                # Weighted local linear regression, evaluated at xi.
-                intercept = swxx * swy - swx * swxy
-                slope = sw * swxy - swx * swy
-                out.append((intercept + slope * xi) / det)
+                out.append((swxx * swy - swx * swxy) / det)
         return out
 
     out = fit([1.0] * n)
-    for _ in range(p["it"]):
+    for _ in range(it):
         residuals = [y[j] - out[j] for j in range(n)]
         absolute = sorted(abs(r) for r in residuals)
         if n % 2:
@@ -75,7 +89,7 @@ def expected(p):
             median = (absolute[n // 2 - 1] + absolute[n // 2]) / 2.0
         scale = 6.0 * median
         mean_absolute = sum(absolute) / n
-        if scale == 0.0 or scale < 1e-7 * mean_absolute:
+        if mean_absolute == 0.0 or scale < 1e-7 * mean_absolute:
             break
         robustness = []
         for r in residuals:
@@ -84,4 +98,12 @@ def expected(p):
             else:
                 robustness.append(0.0)
         out = fit(robustness)
+    return out
+
+
+def expected(p):
+    out = _lowess_reference(p["x"], p["y"], p["frac"], p["it"])
+    if p.get("return_sorted", False):
+        pairs = sorted(zip(p["x"], out), key=lambda t: t[0])
+        return [v for _, v in pairs]
     return out

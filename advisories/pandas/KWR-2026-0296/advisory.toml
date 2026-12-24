@@ -1,10 +1,13 @@
 id = "KWR-2026-0296"
 package = "pandas"
-title = "MultiIndex == a present tuple returns all False when its length equals the row count"
-symbols = ["pandas.MultiIndex.__eq__"]
-condition = "A MultiIndex created by `pd.Index` from equal-length tuples is compared with `==` to a full tuple label that occurs in it, and the tuple length also equals the number of rows (for example, two rows and two levels). On pandas 1.1.3 this avoids the length-mismatch exception but silently returns an all-False mask instead of marking the match."
-consequence = "An existing tuple key appears absent, so a Boolean mask used for row selection silently omits the matching row."
-workaround = "Use `[label == probe for label in idx]` to build the mask, or construct a plain tuple-valued Index with `tupleize_cols=False` before comparing."
+title = "MultiIndex == and != with a present tuple return all False or all True when len(tuple) == len(idx)"
+symbols = [
+    "pandas.MultiIndex.__eq__",
+    "pandas.MultiIndex.__ne__",
+]
+condition = "A MultiIndex (from any constructor) with scalar level values is compared with == or != (in either operand order) to a tuple label that occurs in it, and len(tuple) equals len(idx) (for example, two rows and two levels)."
+consequence = "Equality returns all False and inequality returns all True, so a Boolean mask silently omits every matching row on == or keeps every matching row on !=."
+workaround = "Use idx.isin([probe]) instead of idx == probe, and ~idx.isin([probe]) instead of idx != probe."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/34180"

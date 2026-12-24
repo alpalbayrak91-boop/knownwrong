@@ -1,10 +1,13 @@
 id = "KWR-2026-0173"
 package = "statsmodels"
-title = "FrankCopula.tau returns wrong, even negative, Kendall's tau for small positive theta"
-symbols = ["statsmodels.distributions.copula.archimedean.FrankCopula.tau"]
-condition = "The argument is a small positive theta, demonstrated here at 0.05, 0.01, 0.001, and 0.0001. The old Debye calculation uses a float32 epsilon and loses the tiny positive dependence, returning materially underestimated or negative tau."
-consequence = "An analyst modeling near-independent data silently gets negative or absurdly large Kendall's tau instead of a small positive value, such as -47.68 instead of 0.00001111 at theta=0.0001."
-workaround = "For small theta on an affected release, use tau = theta/9 - theta**3/900 + theta**5/52920 - theta**7/2721600 instead of calling tau()."
+title = "FrankCopula.tau and theta_from_tau return wrong values for small positive or negative parameters"
+symbols = [
+    "statsmodels.distributions.copula.archimedean.FrankCopula.tau",
+    "statsmodels.distributions.copula.archimedean.FrankCopula.theta_from_tau",
+]
+condition = "FrankCopula.tau is called with nonzero theta where abs(theta) <= 0.25, either as an argument or via the constructor, or FrankCopula.theta_from_tau is called with nonzero abs(tau) <= 0.025. The float32 Debye cutoff shifts tau by about -4.8e-7 / theta**2."
+consequence = "An analyst modeling near-independent data silently gets negative or wildly wrong Kendall's tau (such as -47.68 instead of 1.11e-5 at theta=0.0001) and inverted theta values (0.0166 instead of 0.0009 at tau=0.0001)."
+workaround = "For abs(theta) <= 1, compute tau with the Taylor series theta/9 - theta**3/900 + theta**5/52920 - theta**7/2721600, and invert it for theta_from_tau."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/statsmodels/statsmodels/issues/8657"

@@ -1,10 +1,10 @@
 id = "KWR-2026-0282"
 package = "statsmodels"
-title = "confint_proportions_2indep score risk-ratio interval is wrong or complex when a count equals nobs"
+title = "confint_proportions_2indep score risk-ratio interval is wrong or complex when count2 equals nobs2"
 symbols = ["statsmodels.stats.proportion.confint_proportions_2indep"]
-condition = "With compare='ratio', method='score' and default correction, exactly one count equals its nobs, so one group has 100% events; the closed-form Koopman/Nam cubic then produces a bogus or complex limit."
-consequence = "The interval can exclude the risk-ratio estimate or contain a complex limit, while the purely real wrong intervals still look plausible."
-workaround = "Numerically find the ratios on either side of the estimate where test_proportions_2indep(..., value=ratio, compare='ratio', method='score').pvalue equals alpha."
+condition = "With compare='ratio', method='score', count1 > 0, and count2 == nobs2 (including count1 == nobs1), the interval is silently wrong or complex for any alpha or correction. Tables with count1 == 0 and count2 == nobs2, or count1 == nobs1 < nobs2, can also fail or emit divide warnings."
+consequence = "The returned confidence interval can exclude the point risk-ratio estimate or contain complex numbers, while purely real wrong intervals still look plausible."
+workaround = "Invert score_test_proportions_2indep(..., value=ratio, compare='ratio', correction=correction) numerically for pvalue == alpha, or use the closed form when both counts equal nobs."
 keywords = { compare = "ratio", method = "score" }
 kind = "wrong numeric value"
 typical = "rare"

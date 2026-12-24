@@ -1,10 +1,10 @@
 id = "KWR-2026-0037"
 package = "pandas"
-title = "Series.kurt returns 0.0 instead of the true kurtosis for low-variance data"
-symbols = ["pandas.Series.kurt", "pandas.Series.kurtosis"]
-condition = "With at least 4 non-NaN observations, the data are nonconstant and (n - 2) * (n - 3) * m2**2 < 1e-14, where m2 = sum((x - mean(x))**2). This is not a direct variance cutoff."
-consequence = "kurt() silently returns 0.0, the same fallback used for constant data, instead of the unbiased excess kurtosis; for 28 zeros plus -1e-7 and 1e-7 it returns 0.0 instead of 14.5."
-workaround = "Multiply the series by a constant sufficiently large in magnitude before calling kurt() (for the supplied cases, s.mul(1e6).kurt()); kurtosis is scale invariant."
+title = "kurt(), kurtosis(), and skew() return 0.0 for nonconstant low-variance data"
+symbols = ["pandas.Series.kurt", "pandas.Series.kurtosis", "pandas.DataFrame.kurt", "pandas.DataFrame.kurtosis", "pandas.Series.skew", "pandas.DataFrame.skew"]
+condition = "On nonconstant Series or DataFrame data with m2 = sum((x - mean)**2), kurt()/kurtosis() (n >= 4) has (n - 2) * (n - 3) * m2**2 < 1e-14, or skew() (n >= 3) has m2 < 1e-14 or |sum((x - mean)**3)| < 1e-14."
+consequence = "kurt(), kurtosis(), and skew() silently return 0.0 instead of the true unbiased statistic; for 28 zeros plus -1e-7 and 1e-7, kurt() returns 0.0 instead of 14.5."
+workaround = "Center and rescale the data before computing the statistic, for example d = s - s.mean(); (d / d.abs().max()).kurt() (or .skew()), since both statistics are location and scale invariant."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/57972"

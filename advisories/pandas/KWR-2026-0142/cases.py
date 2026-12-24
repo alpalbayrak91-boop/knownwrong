@@ -1,40 +1,71 @@
-"""pandas Series.isin() on uint64 columns matches values that differ only in the low bits.
+"""pandas isin() on uint64/UInt64 matches distinct integers that round to the same float64.
 
-Before the fix, a Python list of ints passed to isin() was inferred as int64 and the
-comparison was upcast to float64, so a uint64 value and a distinct candidate that round
-to the same float64 were treated as equal. This starts at 2**53, where float64 spacing
-is 2, and is worse for larger integers.
+Before the fix, a plain Python collection of integers passed to isin() was inferred as
+int64 and the comparison with uint64/UInt64 was upcast to float64. Distinct integers
+that round to the same float64 (starting at 2**53) were treated as equal.
 """
 
 
 def cases():
     big = 1378774140726870442
     return [
-        ("single value, candidate differs in low bits", True,
-         {"values": [big], "candidates": [1378774140726870528]}),
-        ("single value, candidate differs by 80", True,
-         {"values": [big], "candidates": [1378774140726870522]}),
-        ("two values, candidate rounds onto the first", True,
-         {"values": [big, 2 ** 63 + 1], "candidates": [1378774140726870528]}),
-        ("at 2**53, candidate 2**53+1 rounds onto the value", True,
-         {"values": [2 ** 53], "candidates": [2 ** 53 + 1]}),
+        ("Series uint64, list, differs in low bits", True,
+         {"api": "series", "dtype": "uint64", "container": "list",
+          "values": [big], "candidates": [1378774140726870528]}),
+        ("Series UInt64, tuple, at 2**53", True,
+         {"api": "series", "dtype": "UInt64", "container": "tuple",
+          "values": [2 ** 53], "candidates": [2 ** 53 + 1]}),
+        ("DataFrame uint64, set, differs by 80", True,
+         {"api": "dataframe", "dtype": "uint64", "container": "set",
+          "values": [big, 2 ** 63 + 1], "candidates": [1378774140726870522]}),
+        ("Index uint64, list, differs in low bits", True,
+         {"api": "index", "dtype": "uint64", "container": "list",
+          "values": [big], "candidates": [1378774140726870528]}),
         ("candidate equals the value exactly", False,
-         {"values": [big], "candidates": [big]}),
-        ("candidate far away", False,
-         {"values": [big], "candidates": [big + 10 ** 9]}),
+         {"api": "series", "dtype": "uint64", "container": "list",
+          "values": [big], "candidates": [big]}),
+        ("uint64 ndarray avoids int64 inference", False,
+         {"api": "series", "dtype": "uint64", "container": "uint64_array",
+          "values": [big], "candidates": [1378774140726870528]}),
+        ("int64 Series is unaffected", False,
+         {"api": "series", "dtype": "int64", "container": "list",
+          "values": [big], "candidates": [1378774140726870528]}),
         ("small uint64 values are exact in float64", False,
-         {"values": [1, 2, 3], "candidates": [2, 4]}),
+         {"api": "series", "dtype": "uint64", "container": "list",
+          "values": [1, 2, 3], "candidates": [2, 4]}),
     ]
 
 
-def observed(p):
+def _wrap_candidates(candidates, container):
     import numpy as np
+    if container == "list":
+        return list(candidates)
+    if container == "tuple":
+        return tuple(candidates)
+    if container == "set":
+        return set(candidates)
+    if container == "uint64_array":
+        return np.array(candidates, dtype=np.uint64)
+    raise ValueError(container)
+
+
+def observed(p):
     import pandas as pd
-    s = pd.Series(p["values"], dtype=np.uint64)
-    return [bool(x) for x in s.isin(p["candidates"]).tolist()]
+    cands = _wrap_candidates(p["candidates"], p["container"])
+    api = p.get("api", "series")
+    dtype = p.get("dtype", "uint64")
+    if api == "series":
+        res = pd.Series(p["values"], dtype=dtype).isin(cands).tolist()
+    elif api == "dataframe":
+        res = pd.DataFrame({"a": pd.Series(p["values"], dtype=dtype)}).isin(cands)["a"].tolist()
+    elif api == "index":
+        res = pd.Index(p["values"], dtype=dtype).isin(cands).tolist()
+    else:
+        raise ValueError(api)
+    return [bool(x) for x in res]
 
 
 def expected(p):
-    # isin() is a membership test: element i is True iff values[i] appears in candidates.
-    # Plain integer equality is exact, so no rounding can occur.
-    return [v in p["candidates"] for v in p["values"]]
+    # isin() is exact membership: element i is True iff values[i] appears in candidates.
+    cset = set(p["candidates"])
+    return [v in cset for v in p["values"]]

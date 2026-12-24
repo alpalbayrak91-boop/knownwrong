@@ -1,12 +1,12 @@
 id = "KWR-2026-0302"
 package = "scipy"
-title = "scipy.linalg.pinvh returns an invalid pseudoinverse for some singular Hermitian matrices"
+title = "scipy.linalg.pinvh returns an invalid pseudoinverse and rank for some singular Hermitian matrices"
 symbols = ["scipy.linalg.pinvh"]
-condition = "With default atol/rtol, the old SYEVR eigensolver can report an exact zero eigenvalue of a singular Hermitian matrix as a small positive value that pinvh treats as nonzero and reciprocates. The 3x3 path-graph Laplacian and its positive power-of-two scalings exhibit this with the default driver."
-consequence = "The result can contain enormous entries and silently violate A+ A A+ = A+, while A A+ A = A still holds, so a partial Moore-Penrose check can miss the error."
-workaround = "Use scipy.linalg.pinv(A), or set atol/rtol large enough to exclude the spurious zero eigenvalue, such as rtol=1e-12 for the reproducer."
+condition = "With default atol=None and rtol=None, a nonzero singular Hermitian matrix of any supported real, complex, or integer dtype has a zero eigenvalue that LAPACK SYEVR or HEEVR perturbs above n * eps * max(|s|). Whether a given singular matrix crosses that roundoff cutoff is solver-dependent."
+consequence = "pinvh reciprocates the spurious eigenvalue, producing huge entries that violate A+ A A+ = A+ and over-reporting the matrix rank when return_rank=True."
+workaround = "Use scipy.linalg.pinv(A), or pass an explicit rtol (such as 1e-4 for float32/complex64 or 1e-12 for float64/complex128) large enough to filter out zero eigenvalues."
 kind = "wrong algebra"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scipy/scipy/issues/12515"
 fixes = ["https://github.com/scipy/scipy/pull/20297"]
 reported = 2020-07-09

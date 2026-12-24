@@ -1,11 +1,14 @@
 id = "KWR-2026-0031"
 package = "pandas"
-title = "DataFrame.sort_index returns ascending order for ascending=[False] with level on a single-level index"
-symbols = ["pandas.DataFrame.sort_index"]
-condition = "The frame has a single-level index, sort_index is given an explicit level (for example level=['a']), and ascending is the one-element list [False]. Affected releases treat the nonempty list as true and sort ascending instead of descending."
-consequence = "The frame is silently returned in the opposite row order, so head(1) or iloc[0] can select the smallest label when the largest was requested."
-workaround = "Pass ascending=False as a plain bool instead of [False], retaining the explicit level argument if needed."
-keywords = {  }
+title = "sort_index with level and Index.sortlevel sort ascending when given ascending=[False] on a single-level Index"
+symbols = [
+    "pandas.DataFrame.sort_index",
+    "pandas.Series.sort_index",
+    "pandas.Index.sortlevel",
+]
+condition = "Calling sort_index(..., level=..., ascending=[False]) on a DataFrame (axis=0 or axis=1) or Series with a single-level Index, or calling Index.sortlevel(ascending=[False]), when the index has at least two distinct values."
+consequence = "The one-element list [False] is evaluated as truthy, so the result is silently sorted in ascending order instead of descending."
+workaround = "Pass a plain boolean ascending=False instead of the one-element list [False]."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/32334"

@@ -1,107 +1,89 @@
-"""pinvh can reciprocate a spurious nonzero eigenvalue of a singular matrix."""
-import math
-from fractions import Fraction
+"""pinvh reciprocates spurious nonzero SYEVR/HEEVR eigenvalues of singular Hermitian matrices."""
 
 
 def cases():
-    laplacian = [[1, -1, 0], [-1, 2, -1], [0, -1, 1]]
-
-    def scaled(c):
-        return [[c * x for x in row] for row in laplacian]
-
+    p3 = [[1.0, -1.0, 0.0], [-1.0, 2.0, -1.0], [0.0, -1.0, 1.0]]
+    p3_int = [[1, -1, 0], [-1, 2, -1], [0, -1, 1]]
+    w3_f32 = [[6.25, -2.5, -3.75], [-2.5, 5.0, -2.5], [-3.75, -2.5, 6.25]]
+    p3_cplx = [[1.0, 1.0j, 0.0], [-1.0j, 2.0, 1.0j], [0.0, -1.0j, 1.0]]
+    g3_c64 = [[6 + 0j, 1 + 4j, -3 - 1j], [1 - 4j, 9 + 0j, -6 + 0j], [-3 + 1j, -6 + 0j, 6 + 0j]]
     return [
-        ("path Laplacian, default cutoff", True, {"A": scaled(1)}),
-        ("path Laplacian times 4", True, {"A": scaled(4)}),
-        ("path Laplacian times one quarter", True, {"A": scaled(0.25)}),
-        ("explicit relative cutoff excludes the zero eigenvalue", False,
-         {"A": scaled(1), "rtol": 1e-12}),
-        ("explicit absolute cutoff excludes the zero eigenvalue", False,
-         {"A": scaled(4), "atol": 1e-12}),
-        ("nonsingular shift of the same matrix", False,
-         {"A": [[2, -1, 0], [-1, 3, -1], [0, -1, 2]]}),
-        ("diagonal matrix with an exact zero eigenvalue", False,
-         {"A": [[3, 0, 0], [0, 1, 0], [0, 0, 0]]}),
+        ("3x3 path Laplacian, float64, default cutoff", True,
+         {"a": p3, "dtype": "float64", "lower": True, "return_rank": False, "rtol": None, "atol": None}),
+        ("3x3 path Laplacian times 3 (non-power-of-two), return_rank=True", True,
+         {"a": [[3.0 * v for v in row] for row in p3], "dtype": "float64",
+          "lower": False, "return_rank": True, "rtol": None, "atol": None}),
+        ("3x3 integer path Laplacian promoted to float64", True,
+         {"a": p3_int, "dtype": "int64", "lower": True, "return_rank": True, "rtol": None, "atol": None}),
+        ("3x3 weighted cycle Laplacian, float32, lower=False", True,
+         {"a": w3_f32, "dtype": "float32", "lower": False, "return_rank": False, "rtol": None, "atol": None}),
+        ("3x3 unitary-conjugated path Laplacian, complex128", True,
+         {"a": p3_cplx, "dtype": "complex128", "lower": True, "return_rank": True, "rtol": None, "atol": None}),
+        ("3x3 rank-2 Gram matrix, complex64, lower=True", True,
+         {"a": g3_c64, "dtype": "complex64", "lower": True, "return_rank": True, "rtol": None, "atol": None}),
+        ("explicit rtol=1e-12 filters spurious zero eigenvalue", False,
+         {"a": p3, "dtype": "float64", "lower": True, "return_rank": True, "rtol": 1e-12, "atol": None}),
+        ("explicit atol=1e-12 filters spurious zero eigenvalue", False,
+         {"a": [[3.0 * v for v in row] for row in p3], "dtype": "float64",
+          "lower": True, "return_rank": False, "rtol": None, "atol": 1e-12}),
+        ("zero matrix near miss", False,
+         {"a": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "dtype": "float64",
+          "lower": True, "return_rank": True, "rtol": None, "atol": None}),
+        ("nonsingular shifted Hermitian matrix near miss", False,
+         {"a": [[2.0, -1.0, 0.0], [-1.0, 3.0, -1.0], [0.0, -1.0, 2.0]], "dtype": "float64",
+          "lower": True, "return_rank": True, "rtol": None, "atol": None}),
     ]
+
+
+def _exact_rank(mat):
+    n = len(mat)
+    m = [[complex(v) for v in row] for row in mat]
+    r = 0
+    for col in range(n):
+        piv = max(range(r, n), key=lambda i: abs(m[i][col]))
+        if abs(m[piv][col]) <= 1e-9:
+            continue
+        m[r], m[piv] = m[piv], m[r]
+        d = m[r][col]
+        for j in range(col, n):
+            m[r][j] /= d
+        for i in range(n):
+            if i != r:
+                f = m[i][col]
+                for j in range(col, n):
+                    m[i][j] -= f * m[r][j]
+        r += 1
+    return r
 
 
 def observed(p):
+    import numpy as np
     from scipy.linalg import pinvh
-    result = pinvh(p["A"], atol=p.get("atol"), rtol=p.get("rtol"))
-    return result.tolist()
+
+    dtype = np.dtype(p["dtype"])
+    a = np.array(p["a"], dtype=dtype)
+    res = pinvh(a, atol=p.get("atol"), rtol=p.get("rtol"),
+                lower=p.get("lower", True), return_rank=p.get("return_rank", False))
+    if p.get("return_rank"):
+        ap, rk = res
+    else:
+        ap, rk = res, None
+    a64 = a.astype(np.complex128 if np.iscomplexobj(a) else np.float64)
+    p64 = ap.astype(np.complex128 if np.iscomplexobj(ap) else np.float64)
+    e1 = float(np.max(np.abs(a64 @ p64 @ a64 - a64)))
+    e2 = float(np.max(np.abs(p64 @ a64 @ p64 - p64)))
+    e3 = float(np.max(np.abs((a64 @ p64) - (a64 @ p64).conj().T)))
+    e4 = float(np.max(np.abs((p64 @ a64) - (p64 @ a64).conj().T)))
+    err = max(e1, e2, e3, e4)
+    if rk is not None:
+        true_rk = int(p["true_rank"]) if "true_rank" in p else _exact_rank(p["a"])
+        err = max(err, float(abs(int(rk) - true_rk)))
+    return err
 
 
 def expected(p):
-    # For real symmetric A, let B be a matrix whose columns span range(A).
-    # A is invertible when restricted to that subspace, and the Moore-Penrose
-    # pseudoinverse is A+ = B (B^T A B)^-1 B^T, with A+ equal to zero on ker(A).
-    # Exact rational arithmetic therefore gives the pseudoinverse without an
-    # eigensolver or a numerical library.
-    A = [[Fraction(x) for x in row] for row in p["A"]]
-    n = len(A)
-
-    # Construct an orthogonal basis of range(A) from its columns.
-    basis = []
-    for j in range(n):
-        v = [A[i][j] for i in range(n)]
-        for b in basis:
-            coefficient = sum(v[i] * b[i] for i in range(n)) / sum(
-                x * x for x in b
-            )
-            v = [v[i] - coefficient * b[i] for i in range(n)]
-        if any(v):
-            basis.append(v)
-
-    rank = len(basis)
-
-    def solve(M, rhs):
-        # Gauss-Jordan elimination; M is invertible by the range construction.
-        size = len(M)
-        aug = [M[i][:] + [rhs[i]] for i in range(size)]
-        for col in range(size):
-            pivot_row = next(
-                row for row in range(col, size) if aug[row][col] != 0
-            )
-            aug[col], aug[pivot_row] = aug[pivot_row], aug[col]
-            pivot = aug[col][col]
-            aug[col] = [x / pivot for x in aug[col]]
-            for row in range(size):
-                if row != col and aug[row][col] != 0:
-                    factor = aug[row][col]
-                    aug[row] = [
-                        aug[row][k] - factor * aug[col][k]
-                        for k in range(size + 1)
-                    ]
-        return [aug[i][-1] for i in range(size)]
-
-    # Ab[l] is A times basis vector l, and G = B^T A B.
-    Ab = [
-        [sum(A[i][j] * b[j] for j in range(n)) for i in range(n)]
-        for b in basis
-    ]
-    G = [
-        [sum(basis[k][i] * Ab[l][i] for i in range(n))
-         for l in range(rank)]
-        for k in range(rank)
-    ]
-
-    # Column j of A+ is B G^-1 B^T e_j.
-    columns = []
-    for j in range(n):
-        coefficients = solve(G, [b[j] for b in basis])
-        columns.append([
-            sum(coefficients[k] * basis[k][i] for k in range(rank))
-            for i in range(n)
-        ])
-
-    return [
-        [float(columns[j][i]) for j in range(n)]
-        for i in range(n)
-    ]
+    return 0.0
 
 
 def same(a, b):
-    # Permit roundoff in entries whose exact value is zero, without tolerating
-    # the enormous spurious-nullspace component produced by the affected code.
-    if isinstance(a, list):
-        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
-    return math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-10)
+    return abs(a - b) <= 1e-3
