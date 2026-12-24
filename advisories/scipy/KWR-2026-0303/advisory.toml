@@ -1,10 +1,11 @@
 id = "KWR-2026-0303"
 package = "scipy"
-title = "scipy.special.j0 returns wrong values for very large x because its phase shift loses precision"
-symbols = ["scipy.special.j0"]
-condition = "For positive float64 x >= 1/eps (about 4.5036e15), the old large-x asymptotic cannot represent x - pi/4 accurately: the phase shift is rounded to a coarse multiple of the ulp, so the returned phase is wrong."
-consequence = "The result retains the expected O(x^-1/2) amplitude and raises no warning, but its phase and sometimes its sign are wrong, making the error easy to miss without a reference."
-workaround = "For these large inputs, evaluate sqrt(1/(pi*x))*(cos(x)+sin(x)) directly, using the leading large-x asymptotic with its phase rewritten."
+title = "scipy.special.j0 and jv(0, x) return wrong phase for large |x|"
+symbols = ["scipy.special.j0", "scipy.special.jv"]
+condition = "Float input x with large magnitude: j0(x) loses accuracy from |x| >= 1e9 (and occasionally from 1e6), and jv(0, x) fails above roughly |x| >= 2.25e15 where it routes through j0. Both positive and negative x are affected because j0 is even."
+consequence = "The result retains the expected O(|x|^-1/2) amplitude and raises no warning, but its phase and sometimes its sign are wrong, making the error easy to miss without a reference."
+workaround = "For |x| >= 1e9, compute sqrt(1 / (pi * abs(x))) * (cos(abs(x)) + sin(abs(x))) directly instead of calling j0(x) or jv(0, x)."
+limits = "sample() avoids the gradual transition band (1e5 < |x| < 1e9 for j0, and 1e14 < |x| < 2.5e15 for jv) and excludes j1 and y0, which also improved in 1.18.0 at very large |x|."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/22705"
