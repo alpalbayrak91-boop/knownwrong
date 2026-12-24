@@ -41,4 +41,11 @@ uv run knownwrong validate
 uv run knownwrong measure <package> --ids KWR-YYYY-NNNN --versions <last affected> <first fixed>
 ```
 
-`measured.json` is written by the `measure` workflow, never by hand.
+The condition and the workaround are tested too, on random inputs: write `rule.py` and `example.py` as described in
+[docs/testing-conditions.md](docs/testing-conditions.md) and run
+
+```
+uv run knownwrong test-rules <package> --ids KWR-YYYY-NNNN
+```
+
+`measured.json` and `tested.json` are written by the workflows, never by hand.

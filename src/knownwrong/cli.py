@@ -115,7 +115,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def cmd_validate(args: argparse.Namespace) -> int:
     advisories = model.load_all(database(args.db))
-    bad = [(a.id, p) for a in advisories for p in model.validate(a)]
+    bad = [(a.id, p) for a in advisories for p in model.validate(a) + scan.example_problems(a)]
     ids = [a.id for a in advisories]
     bad += [(i, "duplicate id") for i in {i for i in ids if ids.count(i) > 1}]
     for i, p in bad:
@@ -180,11 +180,41 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
         for aid, res in measure.test_rules(package, group, args.n, args.seed).items():
             a = next(x for x in group if x.id == aid)
             (a.path / "tested.json").write_text(json.dumps({**res, "run": args.run_url}, indent=1) + "\n")
-            for p in a.open_problems:
+            problems = model.validate(a) + scan.example_problems(a) + a.open_problems
+            for p in problems:
                 bad += 1
                 print(f"{aid}: {p}")
+            for r in res.values() if args.ids and problems else ():
+                for x in r["rule"].get("unexpected", ())[:6]:
+                    what = "workaround()" if x.get("workaround") else f"applies() is {x['applies']}, observed()"
+                    print(f"    {r['version']}: payload {x['payload']}\n        {what} gave {x['observed']}, correct is "
+                          f"{x.get('expected')}: {x['outcome']}" + (f", warned {x['warnings']}" if x.get("warnings") else ""))
+            for r in res.values() if args.ids else ():
+                print(f"    {r['version']}: {json.dumps({k: v for k, v in r['rule'].items() if k != 'unexpected'})}")
+                if "example" in r:
+                    print("        example.py prints: " + r["example"]["output"].strip().replace("\n", "\n        "))
     print(f"{len(todo)} advisories, {bad} problems")
     return 1 if bad else 0
+
+
+def cmd_probe(args: argparse.Namespace) -> int:
+    """Compare neighbouring calls on the last affected and the first fixed release."""
+    a = next((x for x in model.load_all(database(args.db)) if x.id == args.id.upper()), None)
+    if not a:
+        print(f"unknown advisory {args.id}", file=sys.stderr)
+        return 2
+    runs = measure.probe(a, Path(args.variants))
+    for v, r in runs:
+        if r.get("error"):
+            print(f"{a.package} {v}: {r['error']}")
+    old = {x["label"]: x for x in runs[0][1]["variants"]}
+    new = {x["label"]: x for x in runs[1][1]["variants"]} if len(runs) > 1 else {}
+    for label, x in old.items():
+        y = new.get(label)
+        mark = "" if not y else "same       " if x["result"] == y["result"] else "DIFFERENT  "
+        print(f"{mark}{label}\n    {runs[0][0]}: {x['result'][:300]}" + (f"  (warns: {x['warnings']})" if x["warnings"] else "")
+              + (f"\n    {runs[1][0]}: {y['result'][:300]}" if y and mark.startswith("DIFF") else ""))
+    return 0
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
@@ -264,6 +294,10 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("--seed", type=int, default=1)
     u.add_argument("--run-url", default="")
     u.set_defaults(func=cmd_test_rules)
+    b = sub.add_parser("probe", help="compare neighbouring calls on the affected and the fixed release (needs uv)")
+    b.add_argument("id")
+    b.add_argument("variants", help="file with variants() -> [(label, function without arguments), ...]")
+    b.set_defaults(func=cmd_probe)
     n = sub.add_parser("plan", help="print the build matrix for measuring everything")
     n.add_argument("packages", nargs="*")
     n.add_argument("--per-job", type=int, default=8)

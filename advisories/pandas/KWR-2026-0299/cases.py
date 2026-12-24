@@ -1,67 +1,43 @@
-"""Nullable floating-point rank must order tiny distinct values instead of tying them."""
+"""rank() of nullable floats goes through an object array when a value is missing, and object arrays are compared with
+an absolute tolerance of 1e-13."""
 
 
 def cases():
-    values = [5.4954145e29, -9.791984e-21, 9.3715776e-26, None, 1.8790257e-28]
+    p_values = [3e-20, 0.04, None, 7e-16, 0.5]
     return [
-        ("Float64 tiny distinct values", True, {"dtype": "Float64", "values": values}),
-        ("Float32 tiny distinct values", True, {"dtype": "Float32", "values": values}),
-        (
-            "Float64 tiny values in another order",
-            True,
-            {
-                "dtype": "Float64",
-                "values": [9.3715776e-26, None, 1.8790257e-28, 5.4954145e29, -9.791984e-21],
-            },
-        ),
-        ("native float64 does not use the masked path", False, {"dtype": "float64", "values": values}),
-        (
-            "same ordering without tiny magnitudes",
-            False,
-            {
-                "dtype": "float64",
-                "values": [5.4954145e57, -9.791984e7, 937.15776, None, 1.8790257],
-            },
-        ),
-        (
-            "tiny values that really are tied",
-            False,
-            {
-                "dtype": "float64",
-                "values": [5.4954145e29, 1.8790257e-28, None, 1.8790257e-28, 1.8790257e-28],
-            },
-        ),
+        ("small p-values, one missing", True, {"dtype": "Float64", "method": "average", "values": p_values}),
+        ("the values of the report", True,
+         {"dtype": "Float64", "method": "min",
+          "values": [5.4954145e29, -9.791984e-21, 9.3715776e-26, None, 1.8790257e-28]}),
+        ("dense ranks of Float32", True, {"dtype": "Float32", "method": "dense", "values": p_values}),
+        ("nothing missing", False,
+         {"dtype": "Float64", "method": "average", "values": [3e-20, 0.04, 7e-16, 0.5]}),
+        ("NumPy float64", False, {"dtype": "float64", "method": "average", "values": p_values}),
+        ("method='first'", False, {"dtype": "Float64", "method": "first", "values": p_values}),
+        ("1e-12 apart", False,
+         {"dtype": "Float64", "method": "average", "values": [1e-12, 0.04, None, 3e-12, 0.5]}),
     ]
 
 
 def observed(p):
     import pandas as pd
 
-    ranked = pd.Series(p["values"], dtype=p["dtype"]).rank(method="min")
-    values = ranked.tolist()
-    missing = ranked.isna().tolist()
-    return [
-        None if is_missing else float(value)
-        for value, is_missing in zip(values, missing)
-    ]
+    r = pd.Series(p["values"], dtype=p["dtype"]).rank(method=p["method"])
+    return [None if missing else float(v) for v, missing in zip(r.tolist(), r.isna().tolist())]
 
 
 def expected(p):
-    # The rank documentation defines method="min" as the "lowest rank in the
-    # group". Sort non-missing values ascending, assign 1-based positions, and
-    # leave missing entries missing. These values remain distinct and retain
-    # the same ordering when pandas narrows them to Float32.
-    indexed = sorted(
-        [(value, i) for i, value in enumerate(p["values"]) if value is not None],
-        key=lambda pair: pair[0],
-    )
-    result = [None] * len(p["values"])
-    start = 0
-    while start < len(indexed):
-        stop = start + 1
-        while stop < len(indexed) and indexed[stop][0] == indexed[start][0]:
-            stop += 1
-        for _, i in indexed[start:stop]:
-            result[i] = float(start + 1)
-        start = stop
-    return result
+    # Definition of a rank: position in sorted order; equal values share the average, lowest or highest position, or count
+    # as one ("dense"); missing values have no rank.
+    known = sorted(v for v in p["values"] if v is not None)
+    distinct = sorted(set(known))
+    seen, out = {}, []
+    for v in p["values"]:
+        if v is None:
+            out.append(None)
+            continue
+        low, n = known.index(v) + 1, known.count(v)
+        seen[v] = seen.get(v, 0) + 1
+        out.append(float({"average": low + (n - 1) / 2, "min": low, "max": low + n - 1, "dense": distinct.index(v) + 1,
+                          "first": low + seen[v] - 1}[p["method"]]))
+    return out

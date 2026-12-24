@@ -184,6 +184,27 @@ def run_rule(cases_path, rule_path, n=400, seed=1):
         return {"tested": 0, "error": "".join(traceback.format_exception(type(e), e, e.__traceback__)).strip()[-900:]}
 
 
+def run_variants(path):
+    """Results of variants() -> [(label, call)], to compare two releases. No statement about which one is right."""
+    out = []
+    try:
+        for label, call in load(path).variants():
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                try:
+                    got = call()
+                    got = got if is_plain(got) else "NOT PLAIN DATA: " + type(got).__name__
+                except Exception as e:  # noqa: BLE001
+                    got = "raises " + type(e).__name__ + ": " + str(e)[:160]
+            loud = sorted({w.category.__name__ for w in caught if not issubclass(w.category, IGNORED)})
+            out.append({"label": label, "result": show(got, 3000), "warnings": loud})
+    except BaseException as e:  # noqa: BLE001
+        if isinstance(e, KeyboardInterrupt):
+            raise
+        return {"variants": out, "error": "".join(traceback.format_exception(type(e), e, e.__traceback__)).strip()[-900:]}
+    return {"variants": out}
+
+
 def run(path):
     try:
         mod = load(path)
@@ -204,7 +225,11 @@ def run(path):
 
 def main(argv):
     """python harness.py cases.py [cases.py ...]         -> one JSON line per file
-    python harness.py --rule cases.py rule.py N SEED  -> one JSON line"""
+    python harness.py --rule cases.py rule.py N SEED  -> one JSON line
+    python harness.py --variants variants.py          -> one JSON line"""
+    if argv[:1] == ["--variants"]:
+        sys.stdout.write("KNOWNWRONG " + json.dumps(run_variants(argv[1])) + "\n")
+        return 0
     if argv[:1] == ["--rule"]:
         res = run_rule(argv[1], argv[2], int(argv[3]), int(argv[4]))
         res["python"] = "%d.%d.%d" % sys.version_info[:3]

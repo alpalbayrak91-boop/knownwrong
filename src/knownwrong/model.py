@@ -213,6 +213,9 @@ def rule_problems(t: dict | None) -> list[str]:
     if not t:
         return ["rule.py has not been run"]
     bad = []
+    for role, right in (("affected", WRONG[:1]), ("fixed", RIGHT)):
+        if role in t and t[role].get("verdict", right[0]) not in right:
+            bad.append(f"cases.py gives {t[role]['verdict']!r} on {t[role]['version']}, expected {right[0]!r}")
     on = t["affected"]["rule"]
     if on.get("error"):
         return [f"rule.py failed on {t['affected']['version']}: {on['error'][-300:]}"]

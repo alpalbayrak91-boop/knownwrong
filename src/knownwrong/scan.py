@@ -234,3 +234,16 @@ def scan(advisories: Iterable[Advisory], versions: dict[str, str], paths: Iterab
             elif level == old.level and hits:
                 best[a.id] = Finding(a, old.version, level, old.calls + hits)
     return sorted(best.values(), key=lambda f: (ORDER[f.level], f.advisory.package, f.advisory.id)), unreadable
+
+
+def example_problems(a: Advisory) -> list[str]:
+    """The checker must recognise the defect in the example of its own advisory."""
+    f = a.path / "example.py"
+    if not f.exists():
+        return []
+    try:
+        level, _ = match(a, *calls_in(f.read_text(), "example.py"))
+    except SyntaxError as e:
+        return [f"example.py: {e}"]
+    return [] if level in ("likely", "called") else [
+        f"the checker does not find {', '.join(a.symbols)} with keywords {a.keywords} in example.py"]

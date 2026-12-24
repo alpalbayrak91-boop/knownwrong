@@ -116,11 +116,11 @@ ENV = {"PATH": "/usr/bin:/bin", "HOME": tempfile.gettempdir(), "OPENBLAS_NUM_THR
        "POLARS_MAX_THREADS": "2", "PYTHONHASHSEED": "0"}
 
 
-def _run(python: Path, file: Path, timeout: int, *rule: str) -> dict:
+def _run(python: Path, file: Path, timeout: int, *rule: str, flag: str = "--rule") -> dict:
     """One evidence file in one fresh interpreter. Packages keep global state (caches, options, registered categories),
     so evidence that shares a process with other evidence can change its verdict."""
     try:
-        args = ["--rule", str(file), *rule] if rule else [str(file)]
+        args = [flag, str(file), *rule] if rule or flag != "--rule" else [str(file)]
         r = subprocess.run([str(python), "-B", str(HARNESS), *args], capture_output=True, text=True,
                            timeout=timeout, env=ENV, cwd=tempfile.gettempdir())
         out, note = r.stdout, r.stderr.strip()[-300:] or f"exit code {r.returncode}"
@@ -144,6 +144,20 @@ def _example(python: Path, file: Path, timeout: int = 120) -> dict:
     return {"ok": r.returncode == 0, "output": (r.stdout if r.returncode == 0 else r.stdout + r.stderr)[-1500:]}
 
 
+def probe(a: Advisory, variants: Path) -> list[tuple[str, dict]]:
+    """Run variants() on the last affected and the first fixed release: which neighbouring calls does the fix change?"""
+    known, out = {r.version: r for r in releases(a.package)}, []
+    for v in rule_releases(a):
+        box = Path(tempfile.mkdtemp(prefix="kw-"))
+        try:
+            error = environment(a.package, known[v], a.extra_packages, box / "env") if v in known else "not on PyPI any more"
+            out.append((v, {"variants": [], "error": error} if error else
+                        _run(box / "env" / "bin" / "python", variants.resolve(), 600, flag="--variants")))
+        finally:
+            shutil.rmtree(box, ignore_errors=True)
+    return out
+
+
 def rule_releases(a: Advisory) -> list[str]:
     """The release that rule.py and example.py are tested on, and the first one after it that is no longer wrong."""
     m = a.measured
@@ -162,7 +176,8 @@ def test_rules(package: str, advisories: list[Advisory], n: int = 400, seed: int
 
     def one(python: Path, a: Advisory, role: str, version: str) -> None:
         d = a.path.resolve()
-        out[a.id][role] = {"version": version, "rule": _run(python, d / "cases.py", 600, str(d / "rule.py"), str(n), str(seed))}
+        out[a.id][role] = {"version": version, "verdict": _run(python, d / "cases.py", 180)["verdict"],
+                           "rule": _run(python, d / "cases.py", 600, str(d / "rule.py"), str(n), str(seed))}
         if (d / "example.py").exists():
             out[a.id][role]["example"] = _example(python, d / "example.py")
 

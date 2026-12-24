@@ -1,11 +1,10 @@
 id = "KWR-2026-0299"
 package = "pandas"
-title = "Series.rank(method='min') ties distinct tiny values in nullable Float32/Float64 data"
+title = "Series.rank ties different values that are 1e-13 or less apart in nullable Float columns with missing values"
 symbols = ["pandas.Series.rank"]
-condition = "With method='min', use a nullable Float32 or Float64 Series containing the distinct values -9.791984e-21, 9.3715776e-26, and 1.8790257e-28, one missing entry, and 5.4954145e29, in any order. The affected masked-array path gives all three tiny values rank 1 instead of separating them by numeric value."
-consequence = "Distinct measurements appear tied for first place while the remaining ranks look plausible, so rank-based filtering and ordering are silently wrong."
-workaround = "Cast the Series to native float64 with .astype('float64') before calling .rank(method='min')."
-keywords = { method = "min" }
+condition = "The Series is Float64 or Float32 (nullable, capital F), has at least one missing value and two different values that are 1e-13 or less apart, and method is not 'first'."
+consequence = "The close values get the same rank, as if they were equal. Small p-values, for example, all share one rank."
+workaround = "Convert to NumPy floats first: s.astype('float64').rank()."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/52471"
