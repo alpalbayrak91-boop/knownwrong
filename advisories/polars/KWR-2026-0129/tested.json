@@ -1,0 +1,128 @@
+{
+ "affected": {
+  "version": "2.1.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 4,
+     "wrong": 143
+    },
+    "other": {
+     "right": 253
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[True]",
+     "observed": "[True]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1], 'x': [False, True, True], 'dtype': 'bool', 'sorted': 'asc', 'reorder': 'sort_by_head2', 'agg': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True]",
+     "observed": "[True, True]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 1, 2, 2, 2], 'x': [False, True, True, True, False, True, True], 'dtype': 'bool', 'sorted': 'asc', 'reorder': 'sort_by_head2', 'agg': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True]",
+     "observed": "[True, True]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 2, 2, 2, 2], 'x': [False, True, True, False, True, True, True], 'dtype': 'bool', 'sorted': 'asc', 'reorder': 'sort_by_head2', 'agg': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True]",
+     "observed": "[True]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 1], 'x': [False, True, True, True], 'dtype': 'bool', 'sorted': 'asc', 'reorder': 'sort_by_head2', 'agg': 'min'}"
+    }
+   ],
+   "workaround": {
+    "right": 147
+   },
+   "wrong_without_warning": 143
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 team \u2506 pts \u2502\n\u2502 ---  \u2506 --- \u2502\n\u2502 str  \u2506 i64 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a    \u2506 30  \u2502\n\u2502 b    \u2506 60  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 147
+    },
+    "other": {
+     "right": 253
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[2.0, 6.0]",
+     "observed": "[2.0, 6.0]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 1, 2], 'x': [0.0, 1.0, 2.0, 3.0, 6.0], 'dtype': 'float', 'sorted': 'asc', 'reorder': 'sort_by_head2', 'agg': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1]",
+     "observed": "[1]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1], 'x': [1, 0], 'dtype': 'int', 'sorted': 'desc', 'reorder': 'reverse', 'agg': 'arg_max'}"
+    },
+    {
+     "applies": true,
+     "expected": "['b']",
+     "observed": "['b']",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1], 'x': ['a', 'b', 'c'], 'dtype': 'str', 'sorted': 'asc', 'reorder': 'sort_by_head2', 'agg': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 0, 0, 0, 0, 0, 0]",
+     "observed": "[0, 0, 0, 0, 0, 0, 0]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 1, 2, 2, 2], 'x': [7.0, 6.0, 5.0, 3.0, 2.0, 1.0, 0.0], 'dtype': 'float', 'sorted': 'desc', 'reorder': 'window_order_by', 'agg': 'arg_min'}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3, 3, 3]",
+     "observed": "[3, 3, 3, 3]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 1], 'x': [3, 2, 1, 0], 'dtype': 'int', 'sorted': 'desc', 'reorder': 'window_order_by', 'agg': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "[7, 2]",
+     "observed": "[7, 2]",
+     "outcome": "right",
+     "payload": "{'g': [1, 1, 1, 1, 2, 2, 2], 'x': [7, 6, 5, 3, 2, 1, 0], 'dtype': 'int', 'sorted': 'desc', 'reorder': 'sort_opposite', 'agg': 'max'}"
+    }
+   ],
+   "workaround": {
+    "right": 147
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 team \u2506 pts \u2502\n\u2502 ---  \u2506 --- \u2502\n\u2502 str  \u2506 i64 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a    \u2506 20  \u2502\n\u2502 b    \u2506 50  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

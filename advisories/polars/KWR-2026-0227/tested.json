@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.16.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 93
+    },
+    "other": {
+     "right": 307
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[True]",
+     "observed": "[True]",
+     "outcome": "right",
+     "payload": "{'api': 'expr', 'values': ['\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9'], 'prefix': '\u00e9'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, None, True]",
+     "observed": "[True, None, True]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': ['\u4e2dxxxxxxxxxxxxxxxxx', None, '\u4e2dxxxxxxxxx'], 'prefix': '\u4e2d'}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, True, True, True]",
+     "observed": "[False, True, True, True]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': ['Xxxxxxxxxxxxxx', 'P\u00e9\u00e9\u00e9\u00e9\u00e9', 'Pxxxxxxxxxxxx', 'Pxxxxxxxxxxx'], 'prefix': 'P'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True]",
+     "observed": "[True]",
+     "outcome": "right",
+     "payload": "{'api': 'column', 'values': ['P\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9'], 'prefixes': ['P']}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True]",
+     "observed": "[True, True]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': ['\u4e2dxxxxxxxxxxxxxxxxx', '\u4e2d\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9'], 'prefix': '\u4e2d'}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, True, False, True]",
+     "observed": "[False, True, False, True]",
+     "outcome": "right",
+     "payload": "{'api': 'expr', 'values': ['Xxxxxxxxxxxxxx', '\u4e2d\u00e9\u00e9\u00e9\u00e9\u00e9', 'Xxxxxxxxxxx', '\u4e2dxxxxxxxxxxxxxxxxx'], 'prefix': '\u4e2d'}"
+    }
+   ],
+   "workaround": {
+    "right": 93
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (3, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 slot \u2502\n\u2502 ---  \u2502\n\u2502 bool \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 true \u2502\n\u2502 true \u2502\n\u2502 true \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "affected": {
+  "version": "1.15.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 93
+    },
+    "other": {
+     "right": 307
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 93
+   },
+   "wrong_without_warning": 93
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (3, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 slot  \u2502\n\u2502 ---   \u2502\n\u2502 bool  \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 true  \u2502\n\u2502 false \u2502\n\u2502 true  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

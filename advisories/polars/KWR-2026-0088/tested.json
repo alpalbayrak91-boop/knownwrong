@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.18.8",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 116
+    },
+    "other": {
+     "right": 284
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 116
+   },
+   "wrong_without_warning": 116
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (3, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 id  \u2506 allow_email \u2502\n\u2502 --- \u2506 ---         \u2502\n\u2502 i64 \u2506 bool        \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1   \u2506 true        \u2502\n\u2502 2   \u2506 null        \u2502\n\u2502 3   \u2506 null        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "0.18.11",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 116
+    },
+    "other": {
+     "right": 284
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'id': [3], 'flag': [True]}",
+     "observed": "{'id': [3], 'flag': [True]}",
+     "outcome": "right",
+     "payload": "{'ids': [2, 3, 4], 'keys': [0, 1, 3, 4], 'flags': [False, False, True, False], 'how': 'asof', 'pred': 'fill_false'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'id': [2], 'flag': [True]}",
+     "observed": "{'id': [2], 'flag': [True]}",
+     "outcome": "right",
+     "payload": "{'ids': [1, 2, 3, 4], 'keys': [0, 1, 2, 3], 'flags': [True, False, True, False], 'how': 'asof', 'pred': 'fill_false'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'id': [1], 'flag': [True]}",
+     "observed": "{'id': [1], 'flag': [True]}",
+     "outcome": "right",
+     "payload": "{'ids': [0, 1, 3], 'keys': [0, 1, 4], 'flags': [False, True, False], 'how': 'outer', 'pred': 'fill_false'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'id': [4], 'flag': [True]}",
+     "observed": "{'id': [4], 'flag': [True]}",
+     "outcome": "right",
+     "payload": "{'ids': [3, 4], 'keys': [0, 4], 'flags': [False, True], 'how': 'asof', 'pred': 'fill_true'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'id': [4], 'flag': [None]}",
+     "observed": "{'id': [4], 'flag': [None]}",
+     "outcome": "right",
+     "payload": "{'ids': [3, 4], 'keys': [0, 3], 'flags': [False, False], 'how': 'outer', 'pred': 'fill_true'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'id': [2, 4], 'flag': [True, True]}",
+     "observed": "{'id': [2, 4], 'flag': [True, True]}",
+     "outcome": "right",
+     "payload": "{'ids': [0, 1, 3, 4], 'keys': [0, 2, 3, 4], 'flags': [False, True, False, True], 'how': 'outer', 'pred': 'fill_false'}"
+    }
+   ],
+   "workaround": {
+    "right": 116
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 id  \u2506 allow_email \u2502\n\u2502 --- \u2506 ---         \u2502\n\u2502 i64 \u2506 bool        \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1   \u2506 true        \u2502\n\u2502 3   \u2506 null        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

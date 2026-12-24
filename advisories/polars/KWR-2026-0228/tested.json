@@ -1,4 +1,53 @@
 {
+ "affected": {
+  "version": "1.30.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 3,
+     "wrong": 240
+    },
+    "other": {
+     "right": 157
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['hotel'], ['golf']]",
+     "observed": "[['hotel'], ['golf']]",
+     "outcome": "right",
+     "payload": "{'rows': [[1970, 'EU', 'golf', 2300], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'charlie', 2600], [1970, 'EU', 'bravo', 1700], [1970, 'EU', 'foxtrot', 1400], [1970, 'EU', 'delta', 1100], [1970, 'JP', 'echo', 2600], [1970, 'JP', 'alpha', 2300], [1970, 'JP', 'charlie', 1700], [1970, 'JP', 'foxtrot', 1400], [1970, 'JP', 'golf', 2900], [1970, 'JP', 'bravo', 1100]], 'agg': 'top_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['hotel'], ['hotel']]",
+     "observed": "[['hotel'], ['hotel']]",
+     "outcome": "right",
+     "payload": "{'rows': [[1970, 'EU', 'alpha', 2300], [1970, 'EU', 'delta', 1400], [1970, 'EU', 'golf', 1100], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'foxtrot', 2600], [1970, 'EU', 'echo', 1700], [1970, 'JP', 'delta', 1700], [1970, 'JP', 'bravo', 1400], [1970, 'JP', 'foxtrot', 2600], [1970, 'JP', 'golf', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'charlie', 1100]], 'agg': 'top_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['hotel'], ['hotel']]",
+     "observed": "[['hotel'], ['hotel']]",
+     "outcome": "right",
+     "payload": "{'rows': [[1970, 'EU', 'charlie', 1100], [1970, 'EU', 'delta', 1700], [1970, 'EU', 'bravo', 2300], [1970, 'EU', 'echo', 2600], [1970, 'EU', 'golf', 1400], [1970, 'EU', 'hotel', 2900], [1970, 'JP', 'delta', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'alpha', 1700], [1970, 'JP', 'foxtrot', 1100], [1970, 'JP', 'charlie', 1400], [1970, 'JP', 'bravo', 2600]], 'agg': 'sort_by', 'by': 'weight'}"
+    }
+   ],
+   "workaround": {
+    "right": 243
+   },
+   "wrong_without_warning": 240
+  },
+  "example": {
+   "ok": true,
+   "output": "{'year': [1970], 'EU': ['vw'], 'JP': ['toyota']}\n"
+  }
+ },
  "fixed": {
   "version": "1.31.0",
   "verdict": "raises",
@@ -59,57 +108,8 @@
   },
   "example": {
    "ok": false,
-   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/polars/KWR-2026-0228/example.py\", line 9, in <module>\n    heaviest = cars.pivot(on=\"origin\", index=\"year\", values=\"model\", aggregate_function=pl.element().top_k_by(by=\"weight\", k=1).first())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-8nkp2xii/env/lib/python3.12/site-packages/polars/_utils/deprecation.py\", line 128, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-8nkp2xii/env/lib/python3.12/site-packages/polars/dataframe/frame.py\", line 9143, in pivot\n    self._df.pivot_expr(\npolars.exceptions.InvalidOperationError: explicit column references are not allowed in aggregate_function\n"
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/polars/KWR-2026-0228/example.py\", line 9, in <module>\n    heaviest = cars.pivot(on=\"origin\", index=\"year\", values=\"model\", aggregate_function=pl.element().top_k_by(by=\"weight\", k=1).first())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-0hwnd63s/env/lib/python3.12/site-packages/polars/_utils/deprecation.py\", line 128, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-0hwnd63s/env/lib/python3.12/site-packages/polars/dataframe/frame.py\", line 9143, in pivot\n    self._df.pivot_expr(\npolars.exceptions.InvalidOperationError: explicit column references are not allowed in aggregate_function\n"
   }
  },
- "affected": {
-  "version": "1.30.0",
-  "verdict": "affected",
-  "rule": {
-   "condition": {
-    "applies": {
-     "right": 3,
-     "wrong": 240
-    },
-    "other": {
-     "right": 157
-    }
-   },
-   "python": "3.12.16",
-   "seed": 1,
-   "tested": 400,
-   "unexpected": [
-    {
-     "applies": true,
-     "expected": "[['hotel'], ['golf']]",
-     "observed": "[['hotel'], ['golf']]",
-     "outcome": "right",
-     "payload": "{'rows': [[1970, 'EU', 'golf', 2300], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'charlie', 2600], [1970, 'EU', 'bravo', 1700], [1970, 'EU', 'foxtrot', 1400], [1970, 'EU', 'delta', 1100], [1970, 'JP', 'echo', 2600], [1970, 'JP', 'alpha', 2300], [1970, 'JP', 'charlie', 1700], [1970, 'JP', 'foxtrot', 1400], [1970, 'JP', 'golf', 2900], [1970, 'JP', 'bravo', 1100]], 'agg': 'top_k_by', 'by': 'weight'}"
-    },
-    {
-     "applies": true,
-     "expected": "[['hotel'], ['hotel']]",
-     "observed": "[['hotel'], ['hotel']]",
-     "outcome": "right",
-     "payload": "{'rows': [[1970, 'EU', 'alpha', 2300], [1970, 'EU', 'delta', 1400], [1970, 'EU', 'golf', 1100], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'foxtrot', 2600], [1970, 'EU', 'echo', 1700], [1970, 'JP', 'delta', 1700], [1970, 'JP', 'bravo', 1400], [1970, 'JP', 'foxtrot', 2600], [1970, 'JP', 'golf', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'charlie', 1100]], 'agg': 'top_k_by', 'by': 'weight'}"
-    },
-    {
-     "applies": true,
-     "expected": "[['hotel'], ['hotel']]",
-     "observed": "[['hotel'], ['hotel']]",
-     "outcome": "right",
-     "payload": "{'rows': [[1970, 'EU', 'charlie', 1100], [1970, 'EU', 'delta', 1700], [1970, 'EU', 'bravo', 2300], [1970, 'EU', 'echo', 2600], [1970, 'EU', 'golf', 1400], [1970, 'EU', 'hotel', 2900], [1970, 'JP', 'delta', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'alpha', 1700], [1970, 'JP', 'foxtrot', 1100], [1970, 'JP', 'charlie', 1400], [1970, 'JP', 'bravo', 2600]], 'agg': 'sort_by', 'by': 'weight'}"
-    }
-   ],
-   "workaround": {
-    "right": 243
-   },
-   "wrong_without_warning": 240
-  },
-  "example": {
-   "ok": true,
-   "output": "{'year': [1970], 'EU': ['vw'], 'JP': ['toyota']}\n"
-  }
- },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
 }

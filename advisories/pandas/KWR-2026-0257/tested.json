@@ -1,0 +1,116 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 189
+    },
+    "other": {
+     "right": 211
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 189
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "DatetimeIndex(['2024-01-31', '2024-02-29'], dtype='datetime64[s]', freq=None)\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 189
+    },
+    "other": {
+     "right": 211
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1446422400000500000",
+     "observed": "1446422400000500000",
+     "outcome": "right",
+     "payload": "{'offset': 'CustomBusinessMonthBegin', 'unit': 's', 'ns': 500000, 'date': '2016-01-01', 'n': 2, 'op': 'sub', 'container': 'series', 'tz': 'UTC'}",
+     "warnings": [
+      "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "1446422400001000000",
+     "observed": "1446422400001000000",
+     "outcome": "right",
+     "payload": "{'offset': 'CustomBusinessMonthBegin', 'unit': 's', 'ns': 1000000, 'date': '2016-01-01', 'n': 2, 'op': 'sub', 'container': 'index', 'tz': 'UTC'}",
+     "warnings": [
+      "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "1454025601000000001",
+     "observed": "1454025601000000001",
+     "outcome": "right",
+     "payload": "{'offset': 'CustomBusinessMonthEnd', 'unit': 'ms', 'ns': 1000000001, 'date': '2016-01-01', 'n': 1, 'op': 'add', 'container': 'index', 'tz': None}",
+     "warnings": [
+      "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "1448928000000000500",
+     "observed": "1448928000000000500",
+     "outcome": "right",
+     "payload": "{'offset': 'CustomBusinessMonthBegin', 'unit': 'us', 'ns': 500, 'date': '2016-01-15', 'n': 2, 'op': 'sub', 'container': 'index', 'tz': 'UTC'}",
+     "warnings": [
+      "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "1448928000000500000",
+     "observed": "1448928000000500000",
+     "outcome": "right",
+     "payload": "{'offset': 'CustomBusinessMonthBegin', 'unit': 'ms', 'ns': 500000, 'date': '2016-01-01', 'n': 1, 'op': 'sub', 'container': 'index', 'tz': 'UTC'}",
+     "warnings": [
+      "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "1738281599999500000",
+     "observed": "1738281599999500000",
+     "outcome": "right",
+     "payload": "{'offset': 'CustomBusinessMonthEnd', 'unit': 'ms', 'ns': -500000, 'date': '2024-12-31', 'n': 1, 'op': 'add', 'container': 'series', 'tz': None}",
+     "warnings": [
+      "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+     ]
+    }
+   ],
+   "workaround": {
+    "right": 189
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "DatetimeIndex(['2024-01-31 00:00:00.000500', '2024-02-29 00:00:00.000500'],\n              dtype='datetime64[us]', freq=None)\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.42.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 51
+    },
+    "other": {
+     "right": 149
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 200,
+   "unexpected": [],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 51
+  },
+  "example": {
+   "ok": true,
+   "output": "['_POLARS_TMP_0', 'l_val', 'l_id', '_POLARS_TMP_3']\n"
+  }
+ },
+ "fixed": {
+  "version": "1.43.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 51
+    },
+    "other": {
+     "right": 149
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 200,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['l_loc', 'r_loc', 'l_val', 'r_val']",
+     "observed": "['l_loc', 'r_loc', 'l_val', 'r_val']",
+     "outcome": "right",
+     "payload": "{'mode': 'cross', 'how': 'cross', 'key': 'is_in', 'side': 'both', 'match': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "['a', 'x', 'b', 'y']",
+     "observed": "['a', 'x', 'b', 'y']",
+     "outcome": "right",
+     "payload": "{'mode': 'direct', 'how': 'left', 'key': 'is_in', 'side': 'left', 'match': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "['a', 'x']",
+     "observed": "['a', 'x']",
+     "outcome": "right",
+     "payload": "{'mode': 'direct', 'how': 'semi', 'key': 'replace', 'side': 'both', 'match': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "['a', 'x']",
+     "observed": "['a', 'x']",
+     "outcome": "right",
+     "payload": "{'mode': 'direct', 'how': 'anti', 'key': 'is_in', 'side': 'both', 'match': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "['a', 'x', 'b', 'y']",
+     "observed": "['a', 'x', 'b', 'y']",
+     "outcome": "right",
+     "payload": "{'mode': 'direct', 'how': 'inner', 'key': 'is_in', 'side': 'both', 'match': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "['a', 'x', 'b', 'y']",
+     "observed": "['a', 'x', 'b', 'y']",
+     "outcome": "right",
+     "payload": "{'mode': 'direct', 'how': 'full', 'key': 'is_in', 'side': 'both', 'match': True, 'engine': 'streaming'}"
+    }
+   ],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['l_id', 'r_id', 'l_val', 'r_val']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

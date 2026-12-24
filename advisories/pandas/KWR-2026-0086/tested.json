@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 173
+    },
+    "other": {
+     "right": 227
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 173
+   },
+   "wrong_without_warning": 173
+  },
+  "example": {
+   "ok": true,
+   "output": "[12.5, 25.0]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 173
+    },
+    "other": {
+     "right": 227
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['1.0', 'inf\\x00xyz', '2.0']",
+     "observed": "['1.0', 'inf\\x00xyz', '2.0']",
+     "outcome": "right",
+     "payload": "{'fn': 'read_csv', 'csv': 'a\\n\"1.0\"\\n\"inf\\x00xyz\"\\n\"2.0\"\\n', 'engine': 'python'}"
+    },
+    {
+     "applies": true,
+     "expected": "['-5.1', '-5.9\\x00123', '-5.7']",
+     "observed": "['-5.1', '-5.9\\x00123', '-5.7']",
+     "outcome": "right",
+     "payload": "{'fn': 'read_table', 'csv': 'a\\n\"-5.1\"\\n\"-5.9\\x00123\"\\n\"-5.7\"\\n', 'engine': 'python'}"
+    },
+    {
+     "applies": true,
+     "expected": "['4.2', '5.9\\x00xyz', '8.9']",
+     "observed": "['4.2', '5.9\\x00xyz', '8.9']",
+     "outcome": "right",
+     "payload": "{'fn': 'read_table', 'csv': 'a\\n\"4.2\"\\n\"5.9\\x00xyz\"\\n\"8.9\"\\n', 'engine': 'c'}"
+    },
+    {
+     "applies": true,
+     "expected": "['1.0', 'inf\\x00123', '2.0']",
+     "observed": "['1.0', 'inf\\x00123', '2.0']",
+     "outcome": "right",
+     "payload": "{'fn': 'read_table', 'csv': 'a\\n\"1.0\"\\n\"inf\\x00123\"\\n\"2.0\"\\n', 'engine': 'python'}"
+    },
+    {
+     "applies": true,
+     "expected": "['True', 'True\\x00', 'True']",
+     "observed": "['True', 'True\\x00', 'True']",
+     "outcome": "right",
+     "payload": "{'fn': 'read_csv', 'csv': 'a\\nTrue\\nTrue\\x00\\nTrue\\n', 'engine': 'c'}"
+    },
+    {
+     "applies": true,
+     "expected": "['0.5', '4.8\\x00', '5.8']",
+     "observed": "['0.5', '4.8\\x00', '5.8']",
+     "outcome": "right",
+     "payload": "{'fn': 'read_table', 'csv': 'a\\n\"0.5\"\\n\"4.8\\x00\"\\n\"5.8\"\\n', 'engine': 'python'}"
+    }
+   ],
+   "workaround": {
+    "right": 173
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['12.5\\x00corrupt', '25.0']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

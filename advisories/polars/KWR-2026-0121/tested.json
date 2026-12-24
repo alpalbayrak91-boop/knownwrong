@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.32.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 11,
+     "wrong": 152
+    },
+    "other": {
+     "right": 237
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[20.0, 100.0]",
+     "observed": "[20.0, 100.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_sum', 'values': [4, 16], 'window_size': 2, 'weights': [5.0, 5.0], 'min_samples': 1, 'dtype': 'Int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[21.0]",
+     "observed": "[21.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_sum', 'values': [3.0], 'window_size': 4, 'weights': [7.0, 3.0, 5.0, 7.0], 'min_samples': 1, 'dtype': 'Float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, 59.0, 94.0]",
+     "observed": "[None, None, None, 59.0, 94.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_sum', 'values': [10.0, 13.0, 8.0, 4.0, 7.0], 'window_size': 5, 'weights': [3.0, 1.0, 1.0, 2.0, 5.0], 'min_samples': 4, 'dtype': 'Float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[20.0, 95.0, 125.0]",
+     "observed": "[20.0, 95.0, 125.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_sum', 'values': [4, 15, 10], 'window_size': 2, 'weights': [5.0, 5.0], 'min_samples': 1, 'dtype': 'Int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 14.0, 14.0, 22.0, 32.0]",
+     "observed": "[None, 14.0, 14.0, 22.0, 32.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_min', 'values': [7.0, 11.0, 20.0, 16.0, 16.0], 'window_size': 3, 'weights': [2.0, 2.0, 3.0], 'min_samples': 2, 'dtype': 'Float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[84.0, 105.0, 147.0, 210.0, 210.0]",
+     "observed": "[84.0, 105.0, 147.0, 210.0, 210.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_sum', 'values': [12.0, 3.0, 18.0, 12.0, 18.0], 'window_size': 2, 'weights': [7.0, 7.0], 'min_samples': 1, 'dtype': 'Float32'}"
+    }
+   ],
+   "workaround": {
+    "right": 163
+   },
+   "wrong_without_warning": 152
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (5, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 units \u2506 wma      \u2502\n\u2502 ---   \u2506 ---      \u2502\n\u2502 f64   \u2506 f64      \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1.0   \u2506 0.333333 \u2502\n\u2502 2.0   \u2506 1.666667 \u2502\n\u2502 3.0   \u2506 2.666667 \u2502\n\u2502 4.0   \u2506 3.666667 \u2502\n\u2502 5.0   \u2506 4.666667 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.33.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 163
+    },
+    "other": {
+     "right": 237
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[20.0, 100.0]",
+     "observed": "[20.0, 100.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_sum', 'values': [4, 16], 'window_size': 2, 'weights': [5.0, 5.0], 'min_samples': 1, 'dtype': 'Int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[14.0, 16.4, 12.4]",
+     "observed": "[14.0, 16.399999618530273, 12.399999618530273]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_mean', 'values': [14.0, 20.0, 1.0], 'window_size': 2, 'weights': [3.0, 2.0], 'min_samples': 1, 'dtype': 'Float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 1.0, 2.666666666666657, 2.666666666666657]",
+     "observed": "[None, 1.0, 2.666666666666657, 2.6666666666666856]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_var', 'values': [14, 16, 12, 14], 'window_size': 3, 'weights': [7.0, 7.0, 7.0], 'min_samples': 2, 'dtype': 'Int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 1.8633899812498302, 2.4325212770526004]",
+     "observed": "[None, 1.8633917570114136, 2.4325220584869385]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_std', 'values': [9.0, 4.0, 9.0], 'window_size': 5, 'weights': [7.0, 2.0, 7.0, 5.0, 1.0], 'min_samples': 2, 'dtype': 'Float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 2.0, 3.0]",
+     "observed": "[None, 2.0, 3.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_min', 'values': [17.0, 1.0, 13.0], 'window_size': 5, 'weights': [3.0, 5.0, 1.0, 3.0, 2.0], 'min_samples': 2, 'dtype': 'Float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 15.666666666666666, 10.846153846153847, 9.307692307692308, 12.153846153846153, 10.0]",
+     "observed": "[None, 15.666666666666666, 10.846153846153847, 9.307692307692308, 12.153846153846153, 10.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'rolling_mean', 'values': [11.0, 19.0, 5.0, 11.0, 14.0, 7.0], 'window_size': 3, 'weights': [1.0, 5.0, 7.0], 'min_samples': 2, 'dtype': 'Float64'}"
+    }
+   ],
+   "workaround": {
+    "right": 163
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (5, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 units \u2506 wma      \u2502\n\u2502 ---   \u2506 ---      \u2502\n\u2502 f64   \u2506 f64      \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1.0   \u2506 1.0      \u2502\n\u2502 2.0   \u2506 1.666667 \u2502\n\u2502 3.0   \u2506 2.666667 \u2502\n\u2502 4.0   \u2506 3.666667 \u2502\n\u2502 5.0   \u2506 4.666667 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

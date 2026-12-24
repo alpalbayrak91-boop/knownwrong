@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.42.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 45,
+     "wrong": 18
+    },
+    "other": {
+     "right": 337
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [2, 2], 'group2': ['p', 'q'], 'value': [-2, 18], 'row_id': [0, 1], 'method': 'with_columns', 'win_fn': 'cum_sum', 'overwrite': 'group', 'ow_mode': 'lit', 'replacement': 20, 'over_cols': ['group', 'group2'], 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [], 'group2': [], 'value': [], 'row_id': [], 'method': 'with_columns', 'win_fn': 'sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 'B'}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': ['a', 'c', 'c'], 'group2': ['p', 'p', 'q'], 'value': [-6, -2, 3], 'row_id': [0, 1, 2], 'method': 'select', 'win_fn': 'cum_sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 'y'}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [3, 1], 'group2': ['p', 'q'], 'value': [12, -3], 'row_id': [0, 1], 'method': 'with_columns', 'win_fn': 'count', 'overwrite': 'group', 'ow_mode': 'add1', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 10}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': ['a'], 'group2': ['q'], 'value': [7], 'row_id': [0], 'method': 'select', 'win_fn': 'cum_sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': True, 'filter_column': 'group', 'filter_op': 'eq', 'filter_value': 'b'}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [], 'group2': [], 'value': [], 'row_id': [], 'method': 'with_columns', 'win_fn': 'cum_sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': True, 'filter_column': 'group', 'filter_op': 'eq', 'filter_value': 'b'}"
+    }
+   ],
+   "workaround": {
+    "right": 63
+   },
+   "wrong_without_warning": 18
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (0, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 region \u2506 amount \u2506 region_total \u2502\n\u2502 ---    \u2506 ---    \u2506 ---          \u2502\n\u2502 str    \u2506 i64    \u2506 i64          \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.43.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 63
+    },
+    "other": {
+     "right": 337
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [2, 2], 'group2': ['p', 'q'], 'value': [-2, 18], 'row_id': [0, 1], 'method': 'with_columns', 'win_fn': 'cum_sum', 'overwrite': 'group', 'ow_mode': 'lit', 'replacement': 20, 'over_cols': ['group', 'group2'], 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [], 'group2': [], 'value': [], 'row_id': [], 'method': 'with_columns', 'win_fn': 'sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 'B'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0, 'B', -4, -11], [2, 'B', -7, -11]]",
+     "observed": "[[0, 'B', -4, -11], [2, 'B', -7, -11]]",
+     "outcome": "right",
+     "payload": "{'group': ['b', 'a', 'b', 'a', 'a'], 'group2': ['q', 'q', 'q', 'p', 'q'], 'value': [-4, 5, -7, 20, 11], 'row_id': [0, 1, 2, 3, 4], 'method': 'select', 'win_fn': 'sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'ne', 'filter_value': 'A'}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': ['a', 'c', 'c'], 'group2': ['p', 'p', 'q'], 'value': [-6, -2, 3], 'row_id': [0, 1, 2], 'method': 'select', 'win_fn': 'cum_sum', 'overwrite': 'group', 'ow_mode': 'upper', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 'y'}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'group': [3, 1], 'group2': ['p', 'q'], 'value': [12, -3], 'row_id': [0, 1], 'method': 'with_columns', 'win_fn': 'count', 'overwrite': 'group', 'ow_mode': 'add1', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'is_in', 'filter_value': 10}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0, 4, 6, 3], [1, 4, -5, 3], [3, 4, 14, 3]]",
+     "observed": "[[0, 4, 6, 3], [1, 4, -5, 3], [3, 4, 14, 3]]",
+     "outcome": "right",
+     "payload": "{'group': [3, 3, 1, 3], 'group2': ['p', 'q', 'q', 'q'], 'value': [6, -5, -6, 14], 'row_id': [0, 1, 2, 3], 'method': 'with_columns', 'win_fn': 'count', 'overwrite': 'group', 'ow_mode': 'add1', 'replacement': None, 'over_cols': 'group', 'two_windows_diff_key': False, 'ow_before': False, 'filter_column': 'group', 'filter_op': 'eq', 'filter_value': 4}"
+    }
+   ],
+   "workaround": {
+    "right": 63
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (4, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 region \u2506 amount \u2506 region_total \u2502\n\u2502 ---    \u2506 ---    \u2506 ---          \u2502\n\u2502 str    \u2506 i64    \u2506 i64          \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 all    \u2506 10     \u2506 11           \u2502\n\u2502 all    \u2506 1      \u2506 11           \u2502\n\u2502 all    \u2506 100    \u2506 80           \u2502\n\u2502 all    \u2506 -20    \u2506 80           \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.30.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 185
+    },
+    "other": {
+     "right": 215
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 185
+   },
+   "wrong_without_warning": 185
+  },
+  "example": {
+   "ok": true,
+   "output": "[102, -1, 102, 102, -1]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.31.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 185
+    },
+    "other": {
+     "right": 215
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[100, 100], [101], [103]]",
+     "observed": "[[100, 100], [101], [103]]",
+     "outcome": "right",
+     "payload": "{'mode': 'replace_strict_groupby', 'lookup_kind': 'series', 'cat': ['a', 'd', 'a', 'b'], 'keys': ['a', 'b', 'c', 'd'], 'vals': [100, 101, 102, 103], 'default': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[102, 102], [103]]",
+     "observed": "[[102, 102], [103]]",
+     "outcome": "right",
+     "payload": "{'mode': 'replace_strict_groupby', 'lookup_kind': 'series', 'cat': [12, 12, 13], 'keys': [10, 11, 12, 13], 'vals': [100, 101, 102, 103], 'default': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[9, 0, 13, 16]]",
+     "observed": "[[9, 0, 13, 16]]",
+     "outcome": "right",
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [9, 0], 'vals': [13, 16], 'default': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[[2, 16, 15, 17]]",
+     "observed": "[[2, 16, 15, 17]]",
+     "outcome": "right",
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [2], 'vals': [16, 15, 17], 'default': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[102, 103, 102, 100]",
+     "observed": "[102, 103, 102, 100]",
+     "outcome": "right",
+     "payload": "{'mode': 'replace_strict_over', 'lookup_kind': 'series', 'cat': ['c', 'd', 'c', 'a'], 'keys': ['a', 'b', 'c', 'd'], 'vals': [100, 101, 102, 103], 'default': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[3, 8, 6, 15, 16]]",
+     "observed": "[[3, 8, 6, 15, 16]]",
+     "outcome": "right",
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [3, 8, 6], 'vals': [15, 16], 'default': None}"
+    }
+   ],
+   "workaround": {
+    "right": 185
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[102, 100, 102, 102, 100]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

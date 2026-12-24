@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 164
+    },
+    "other": {
+     "right": 236
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 164
+   },
+   "wrong_without_warning": 164
+  },
+  "example": {
+   "ok": true,
+   "output": "skew: [nan, nan, nan, nan, 0.0, 0.0]\nkurt: [nan, nan, nan, nan, -3.0, -3.0]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 164
+    },
+    "other": {
+     "right": 236
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[None, None, None, 4.0, 4.999999999999831, 4.999999999999831, None]",
+     "observed": "[None, None, None, 4.000000000000002, 4.999999999999997, 4.999999999999997, None]",
+     "outcome": "right",
+     "payload": "{'values': [-41.0, -42.0, -42.0, -42.0, -42.0, None, -42.0], 'kind': 'rolling', 'window': 6, 'min_periods': 1, 'stat': 'kurt', 'dtype': 'float32', 'container': 'DataFrame'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, 4.0, 4.999999999999831, 6.000000000000135, None, None]",
+     "observed": "[None, None, None, 4.000000000000002, 4.999999999999997, 6.0, None, None]",
+     "outcome": "right",
+     "payload": "{'values': [43.0, 42.0, 42.0, 42.0, 42.0, 42.0, 42.0, 42.0], 'kind': 'rolling', 'window': 6, 'min_periods': 4, 'stat': 'kurt', 'dtype': 'float32', 'container': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None, None, None, None]",
+     "observed": "[None, None, None, None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'values': [1, 1, 1, 1, 1, 1, 1], 'kind': 'rolling', 'window': 5, 'min_periods': 2, 'stat': 'kurt', 'dtype': 'int64', 'container': 'DataFrame'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None, None, None]",
+     "observed": "[None, None, None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'values': [42.0, 42.0, 42.0, 42.0, 42.0, 42.0], 'kind': 'rolling', 'window': 4, 'min_periods': 4, 'stat': 'skew', 'dtype': 'Float64', 'container': 'DataFrame'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, 2.0]",
+     "observed": "[None, None, None, 1.9999999999999998]",
+     "outcome": "right",
+     "payload": "{'values': [5.0, 5.0, 5.0, 10.0], 'kind': 'rolling', 'window': 4, 'min_periods': 3, 'stat': 'skew', 'dtype': 'float64', 'container': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None, None, None, None, 8.0]",
+     "observed": "[None, None, None, None, None, None, None, 8.000000000000002]",
+     "outcome": "right",
+     "payload": "{'values': [5, 5, 5, 5, 5, 5, 5, 7], 'kind': 'expanding', 'window': None, 'min_periods': 4, 'stat': 'kurt', 'dtype': 'int64', 'container': 'Series'}"
+    }
+   ],
+   "workaround": {
+    "right": 164
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "skew: [nan, nan, nan, nan, nan, nan]\nkurt: [nan, nan, nan, nan, nan, nan]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

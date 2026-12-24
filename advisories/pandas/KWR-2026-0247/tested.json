@@ -1,0 +1,92 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 244
+    },
+    "other": {
+     "right": 139
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 383,
+   "unexpected": [],
+   "workaround": {
+    "right": 244
+   },
+   "wrong_without_warning": 244
+  },
+  "example": {
+   "ok": true,
+   "output": "[255, 4]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "raises",
+  "rule": {
+   "condition": {
+    "applies": {
+     "raises": 244
+    },
+    "other": {
+     "right": 139
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 383,
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "ValueError: cannot safely convert passed user dtype of int16 for int64 dtyped data in column 0",
+     "outcome": "raises",
+     "payload": "{'fn': 'read_csv', 'csv': 'x\\n-32769\\n', 'dtype': 'int16', 'engine': 'c'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: cannot safely cast non-equivalent int64 to uint64",
+     "outcome": "raises",
+     "payload": "{'fn': 'read_csv', 'csv': 'x\\n-7\\n', 'dtype': 'UInt64', 'engine': 'python'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: cannot safely cast non-equivalent int64 to uint32",
+     "outcome": "raises",
+     "payload": "{'fn': 'array', 'val': 4294967305, 'src_dtype': 'Int64', 'dtype': 'UInt32'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: cannot safely cast non-equivalent int64 to uint32",
+     "outcome": "raises",
+     "payload": "{'fn': 'read_table', 'csv': 'x\\n4294967302\\n', 'dtype': 'UInt32', 'engine': 'c'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: cannot safely cast non-equivalent int64 to uint8",
+     "outcome": "raises",
+     "payload": "{'fn': 'read_table', 'csv': 'x\\n256\\n', 'dtype': 'UInt8', 'engine': 'c'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: cannot safely cast non-equivalent int64 to int8",
+     "outcome": "raises",
+     "payload": "{'fn': 'read_csv', 'csv': 'x\\n-135\\n', 'dtype': 'Int8', 'engine': 'c'}"
+    }
+   ],
+   "workaround": {
+    "right": 244
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": false,
+   "output": "ers.TextReader._convert_columns\n  File \"pandas/_libs/parsers.pyx\", line 1555, in pandas._libs.parsers.TextReader._convert_tokens\n  File \"pandas/_libs/parsers.pyx\", line 1777, in pandas._libs.parsers.TextReader._convert_with_dtype\n  File \"/tmp/kw-6ucd4ni8/env/lib/python3.14/site-packages/pandas/core/arrays/numeric.py\", line 310, in _from_sequence_of_strings\n    return cls._from_sequence(scalars, dtype=dtype, copy=copy)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6ucd4ni8/env/lib/python3.14/site-packages/pandas/core/arrays/masked.py\", line 170, in _from_sequence\n    values, mask = cls._coerce_to_array(scalars, dtype=dtype, copy=copy)\n                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6ucd4ni8/env/lib/python3.14/site-packages/pandas/core/arrays/numeric.py\", line 300, in _coerce_to_array\n    values, mask = _coerce_to_data_and_mask(value, dtype, copy, dtype_cls)\n                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6ucd4ni8/env/lib/python3.14/site-packages/pandas/core/arrays/numeric.py\", line 162, in _coerce_to_data_and_mask\n    values = dtype_cls._safe_cast(values, dtype.numpy_dtype, copy=False)\n  File \"/tmp/kw-6ucd4ni8/env/lib/python3.14/site-packages/pandas/core/arrays/integer.py\", line 71, in _safe_cast\n    raise TypeError(\n        f\"cannot safely cast non-equivalent {values.dtype} to {np.dtype(dtype)}\"\n    )\nTypeError: cannot safely cast non-equivalent int64 to uint8\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

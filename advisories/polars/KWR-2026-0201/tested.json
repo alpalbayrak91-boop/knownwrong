@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.12.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 8,
+     "wrong": 253
+    },
+    "other": {
+     "right": 139
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'x': [[1]], 'y': [[1]]}",
+     "observed": "{'x': [[1]], 'y': [[1]]}",
+     "outcome": "right",
+     "payload": "{'x': [[]], 'y': [[1]], 'z': [[]], 'cols': ['x', 'y'], 'other': [1], 'mode': 'with_columns', 'method': 'set_union', 'dtype': 'int'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'x': [[1, 4], [4]], 'y': [[], [2]], 'z': [[], [1, 2, 6]]}",
+     "observed": "{'x': [[4, 1], [4]], 'y': [[], [2]], 'z': [[], [1, 2, 6]]}",
+     "outcome": "right",
+     "payload": "{'x': [[4, 1], [4]], 'y': [[], [2]], 'z': [[], [1, 2, 6]], 'cols': ['x', 'y', 'z'], 'other': [], 'mode': 'with_columns', 'method': 'set_difference', 'dtype': 'int'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'z': [[]], 'y': [[]]}",
+     "observed": "{'y': [[]], 'z': [[]]}",
+     "outcome": "right",
+     "payload": "{'x': [[]], 'y': [[]], 'z': [['e', 'b', 'a']], 'cols': ['z', 'y'], 'other': ['c'], 'mode': 'with_columns', 'method': 'set_intersection', 'dtype': 'str'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'x': [[]], 'z': [['b']]}",
+     "observed": "{'x': [[]], 'z': [['b']]}",
+     "outcome": "right",
+     "payload": "{'x': [[]], 'y': [['e', 'c']], 'z': [['b']], 'w': [['a', 'd']], 'cols': ['x', 'z'], 'other': 'w', 'mode': 'with_columns', 'method': 'set_difference', 'dtype': 'str'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'y': [['b']], 'x': [['d']], 'z': [['b', 'c', 'd']]}",
+     "observed": "{'x': [['d']], 'y': [['b']], 'z': [['c', 'd', 'b']]}",
+     "outcome": "right",
+     "payload": "{'x': [['d']], 'y': [['b']], 'z': [['c', 'd', 'b']], 'cols': ['y', 'x', 'z'], 'other': [], 'mode': 'with_columns', 'method': 'set_difference', 'dtype': 'str'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'x': [[]], 'z': [[4]]}",
+     "observed": "{'x': [[]], 'z': [[4]]}",
+     "outcome": "right",
+     "payload": "{'x': [[]], 'y': [[6, 4, 5]], 'z': [[4]], 'cols': ['x', 'z'], 'other': [6], 'mode': 'with_columns', 'method': 'set_difference', 'dtype': 'int'}"
+    }
+   ],
+   "workaround": {
+    "right": 261
+   },
+   "wrong_without_warning": 253
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 alice      \u2502\n\u2502 ---        \u2502\n\u2502 list[str]  \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 [\"python\"] \u2502\n\u2502 [\"rust\"]   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 261
+    },
+    "other": {
+     "right": 139
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'z': [['a', 'b', 'd']], 'x': [['a', 'b', 'd', 'e']]}",
+     "observed": "{'z': [['a', 'd', 'b']], 'x': [['d', 'e', 'a', 'b']]}",
+     "outcome": "right",
+     "payload": "{'x': [['d', 'e', 'a']], 'y': [[]], 'z': [['a', 'd', 'b']], 'cols': ['z', 'x'], 'other': ['b', 'a'], 'mode': 'select', 'method': 'set_union', 'dtype': 'str'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'z': [[]], 'x': [[]], 'y': [[2, 4, 6]]}",
+     "observed": "{'z': [[]], 'x': [[]], 'y': [[6, 2, 4]]}",
+     "outcome": "right",
+     "payload": "{'x': [[]], 'y': [[6, 2, 4]], 'z': [[]], 'cols': ['z', 'x', 'y'], 'other': [3], 'mode': 'select', 'method': 'set_difference', 'dtype': 'int'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'z': [[]], 'x': [[4]], 'y': [[4]]}",
+     "observed": "{'x': [[4]], 'y': [[4]], 'z': [[]]}",
+     "outcome": "right",
+     "payload": "{'x': [[3, 4, 1]], 'y': [[1, 3, 4]], 'z': [[2]], 'cols': ['z', 'x', 'y'], 'other': [4], 'mode': 'with_columns', 'method': 'set_intersection', 'dtype': 'int'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'y': [['d'], []], 'x': [[], ['c', 'e']], 'z': [['b', 'c', 'e'], ['c', 'd']]}",
+     "observed": "{'x': [[], ['e', 'c']], 'y': [['d'], []], 'z': [['c', 'b', 'e'], ['d', 'c']]}",
+     "outcome": "right",
+     "payload": "{'x': [[], ['e', 'b', 'c']], 'y': [['d'], []], 'z': [['c', 'b', 'e'], ['d', 'c', 'b']], 'w': [[], ['b']], 'cols': ['y', 'x', 'z'], 'other': 'w', 'mode': 'with_columns', 'method': 'set_difference', 'dtype': 'str'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'y': [[]], 'x': [[]], 'z': [[]]}",
+     "observed": "{'y': [[]], 'x': [[]], 'z': [[]]}",
+     "outcome": "right",
+     "payload": "{'x': [[]], 'y': [[]], 'z': [[]], 'w': [[]], 'cols': ['y', 'x', 'z'], 'other': 'w', 'mode': 'select', 'method': 'set_union', 'dtype': 'str'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'x': [['e'], [], ['a']], 'y': [['b'], [], []], 'z': [[], [], ['a']]}",
+     "observed": "{'x': [['e'], [], ['a']], 'y': [['b'], [], []], 'z': [[], [], ['a']]}",
+     "outcome": "right",
+     "payload": "{'x': [['a', 'c', 'e'], ['a'], ['a', 'e']], 'y': [['c', 'b'], ['e', 'c', 'a'], []], 'z': [[], ['e'], ['b', 'a', 'e']], 'w': [['e', 'b', 'd'], [], ['c', 'd', 'a']], 'cols': ['x', 'y', 'z'], 'other': 'w', 'mode': 'with_columns', 'method': 'set_intersection', 'dtype': 'str'}"
+    }
+   ],
+   "workaround": {
+    "right": 261
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 alice             \u2506 bob        \u2502\n\u2502 ---               \u2506 ---        \u2502\n\u2502 list[str]         \u2506 list[str]  \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 [\"sql\", \"python\"] \u2506 [\"python\"] \u2502\n\u2502 []                \u2506 [\"go\"]     \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}

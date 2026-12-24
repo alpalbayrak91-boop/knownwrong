@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.38.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 152
+    },
+    "other": {
+     "right": 248
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 152
+   },
+   "wrong_without_warning": 152
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 raw          \u2502\n\u2502 ---          \u2502\n\u2502 datetime[ns] \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 null         \u2502\n\u2502 null         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.39.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 152
+    },
+    "other": {
+     "right": 248
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['2026-12-17T00:00:00']",
+     "observed": "['2026-12-17T00:00:00']",
+     "outcome": "right",
+     "payload": "{'api': 'expr_to_datetime', 'dtype': 'Datetime_ms', 'fmt': None, 'exact': False, 'strict': False, 'values': ['2026-12-17']}"
+    },
+    {
+     "applies": true,
+     "expected": "['2008-12-17T00:00:00', '2019-07-27T00:00:00']",
+     "observed": "['2008-12-17T00:00:00', '2019-07-27T00:00:00']",
+     "outcome": "right",
+     "payload": "{'api': 'expr_strptime', 'dtype': 'Datetime_ms', 'fmt': '%d-%m-%Y', 'exact': False, 'strict': False, 'values': ['17-12-2008', '27-07-2019']}"
+    },
+    {
+     "applies": true,
+     "expected": "['2016-11-14T00:00:00', '2020-12-17T00:00:00']",
+     "observed": "['2016-11-14T00:00:00', '2020-12-17T00:00:00']",
+     "outcome": "right",
+     "payload": "{'api': 'expr_strptime', 'dtype': 'Datetime_us', 'fmt': '%Y-%m-%d', 'exact': False, 'strict': False, 'values': ['[2016-11-14', 'date: 2020-12-17']}"
+    },
+    {
+     "applies": true,
+     "expected": "['2025-03-27T00:00:00']",
+     "observed": "['2025-03-27T00:00:00']",
+     "outcome": "right",
+     "payload": "{'api': 'series_to_datetime', 'dtype': 'Datetime_us', 'fmt': '%Y/%m/%d', 'exact': False, 'strict': False, 'values': ['2025/03/27 end']}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, '2019-09-28T00:00:00', '2021-06-09T00:00:00', '2006-05-07T00:00:00']",
+     "observed": "[None, '2019-09-28T00:00:00', '2021-06-09T00:00:00', '2006-05-07T00:00:00']",
+     "outcome": "right",
+     "payload": "{'api': 'series_to_datetime', 'dtype': 'Datetime_ns', 'fmt': '%Y/%m/%d', 'exact': False, 'strict': False, 'values': [None, '2019/09/28', '2021/06/09', '2006/05/07']}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, '2010-04-13T00:00:00', '2010-10-10T00:00:00', None]",
+     "observed": "[None, '2010-04-13T00:00:00', '2010-10-10T00:00:00', None]",
+     "outcome": "right",
+     "payload": "{'api': 'series_strptime', 'dtype': 'Datetime_ms', 'fmt': '%Y-%m-%d', 'exact': False, 'strict': False, 'values': [None, 'date: 2010-04-13', '2010-10-10 end', None]}"
+    }
+   ],
+   "workaround": {
+    "right": 152
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 raw                 \u2502\n\u2502 ---                 \u2502\n\u2502 datetime[ns]        \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 2024-01-01 00:00:00 \u2502\n\u2502 2025-06-03 00:00:00 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+}
