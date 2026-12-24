@@ -1,10 +1,11 @@
 id = "KWR-2026-0178"
 package = "pandas"
-title = "DataFrame.sort_index(axis=1, ignore_index=True) resets row index instead of columns when already sorted"
+title = "DataFrame.sort_index(axis=1, ignore_index=True) resets the row index instead of columns when already sorted"
 symbols = ["pandas.DataFrame.sort_index"]
-condition = "Calling DataFrame.sort_index with axis=1 or axis='columns' and ignore_index=True when the columns are already monotonic in the requested ascending or descending order (including single-column frames), and either the row index or columns are not already 0..n-1."
-consequence = "The early-return path resets result.index to RangeIndex(0, nrows) and leaves result.columns unchanged, silently corrupting both axes."
-workaround = "Sort with ignore_index=False, then reset the column axis explicitly: df.sort_index(axis=1, ascending=ascending).set_axis(range(df.shape[1]), axis=1)."
+condition = "Calling DataFrame.sort_index with axis=1 or axis='columns' and ignore_index=True when the columns are already in the requested ascending or descending order (including single-column tables), and either the row index or the columns are not already 0..n-1."
+consequence = "Instead of renumbering columns to 0..n-1, pandas resets the row index to 0..nrows-1 and leaves the column labels unchanged, silently corrupting both axes."
+workaround = "Sort with ignore_index=False, then renumber the columns explicitly: df.sort_index(axis=1, ascending=ascending).set_axis(range(df.shape[1]), axis=1)."
+limits = "Pandas 1.0.0 through 1.3.5 are marked imprecise in version measurements because ignore_index behavior on axis=1 differed or was not consistently supported in those releases."
 keywords = { ignore_index = true }
 kind = "wrong rows or labels"
 typical = "rare"

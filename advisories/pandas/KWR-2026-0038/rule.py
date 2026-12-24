@@ -5,31 +5,18 @@ import statistics
 
 def sample(rng: random.Random):
     func = rng.choice(["df.pivot_table", "pd.pivot_table"])
-    aggfunc = rng.choice(["count", "nunique", "mean", "median", "std", "var", "sum", "min", "max"])
+    aggfunc = rng.choice(["count", "nunique", "mean", "median", "std", "var", "sem", "sum", "min", "max"])
     margins = rng.random() < 0.8
     n_cols = rng.choice([1, 2, 2, 2])
     use_index = rng.random() < 0.15
-    pattern = rng.choice([
-        # Single z per y with 2-3 rows (triggers count, nunique, std/var)
-        ([3, 3, 4], [5, 5, 6], [7, 8, 9]),
-        ([3, 3, 3, 4], [5, 5, 5, 6], [7, 8, 9, 10]),
-        ([3, 3, 4, 4], [5, 5, 6, 6], [7, 8, 9, 10]),
-        # Multiple z per y with unequal counts (triggers count, nunique, mean, median, std, var)
-        ([3, 3, 3, 4], [5, 5, 6, 7], [10, 20, 100, 50]),
-        ([3, 3, 3, 4, 4], [5, 5, 6, 7, 8], [1, 3, 30, 5, 9]),
-        # Single row per group (safe even with non-associative aggfunc)
-        ([3, 4], [5, 6], [7, 8]),
-        # Two z per y with 1 row each (safe for count/nunique, unsafe for median/std/var? check!)
-        ([3, 3, 4], [5, 6, 7], [7, 8, 9]),
-    ])
-    y, z, w_base = pattern
-    # Slightly perturb values so payloads are distinct
-    shift = rng.randint(0, 50)
-    w = [v + shift for v in w_base]
+    n = rng.randint(2, 7)
+    y = [rng.choice([1, 2, 3]) for _ in range(n)]
+    z = [rng.choice([5, 6, 7]) for _ in range(n)]
+    w = [rng.choice([1, 2, 5, 10, 20, 50, 100]) for _ in range(n)]
     payload = {
         "func": func,
-        "y": list(y),
-        "z": list(z),
+        "y": y,
+        "z": z,
         "w": w,
         "aggfunc": aggfunc,
         "margins": margins,
@@ -37,7 +24,7 @@ def sample(rng: random.Random):
         "use_index": use_index,
     }
     if use_index:
-        payload["x"] = [1 + (i % 2) for i in range(len(y))]
+        payload["x"] = [rng.choice([1, 2]) for _ in range(n)]
     return payload
 
 
@@ -63,6 +50,8 @@ def _raw_agg(vals, fn):
         return float(statistics.stdev(clean)) if len(clean) >= 2 else None
     if fn == "var":
         return float(statistics.variance(clean)) if len(clean) >= 2 else None
+    if fn == "sem":
+        return float(statistics.stdev(clean) / math.sqrt(len(clean))) if len(clean) >= 2 else None
     return None
 
 
@@ -73,8 +62,6 @@ def _close(a, b):
 
 
 def applies(p):
-    # Bug occurs only when index=None, margins=True, and a non-associative aggfunc gives a different
-    # margin when applied to the already-aggregated subcells than when applied to raw rows.
     if p.get("use_index") or not p.get("margins"):
         return False
     fn = p["aggfunc"]

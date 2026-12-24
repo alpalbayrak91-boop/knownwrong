@@ -9,33 +9,30 @@ def sample(rng: random.Random):
     dates = ["2020-01-01", "2020-01-02", "2020-01-03", "2020-01-04", "2020-01-05"]
     rows = [[rng.choice(dates) for _ in range(ncols)] for _ in range(nrows)]
     for i in range(nrows):
-        if rng.random() < 0.45:
-            kind = rng.choice(["lead", "mid", "last", "all"])
+        if rng.random() < 0.5:
+            kind = rng.choice(["lead", "mid", "last", "lead_and_last", "all"])
             if kind == "lead":
                 rows[i][0] = "NaT"
             elif kind == "mid" and ncols >= 3:
                 rows[i][rng.randrange(1, ncols - 1)] = "NaT"
             elif kind == "last":
                 rows[i][-1] = "NaT"
+            elif kind == "lead_and_last" and ncols >= 3:
+                rows[i][0] = "NaT"
+                rows[i][-1] = "NaT"
             elif kind == "all":
                 rows[i] = ["NaT"] * ncols
     return {"op": op, "rows": rows, "tz": tz, "skipna": False}
 
 
-def _has_nat_before_valid(row):
-    seen_nat = False
-    for v in row:
-        if v == "NaT":
-            seen_nat = True
-        elif seen_nat:
-            return True
-    return False
+def _has_nat_with_valid_last(row):
+    return "NaT" in row and row[-1] != "NaT"
 
 
 def applies(p):
     if p["tz"] is None or p["skipna"]:
         return False
-    return any(_has_nat_before_valid(row) for row in p["rows"])
+    return any(_has_nat_with_valid_last(row) for row in p["rows"])
 
 
 def workaround(p):

@@ -1,13 +1,14 @@
 id = "KWR-2026-0296"
 package = "pandas"
-title = "MultiIndex == and != with a present tuple return all False or all True when len(tuple) == len(idx)"
+title = "MultiIndex equality and inequality with a present tuple return wrong masks when lengths match"
 symbols = [
     "pandas.MultiIndex.__eq__",
     "pandas.MultiIndex.__ne__",
 ]
-condition = "A MultiIndex (from any constructor) with scalar level values is compared with == or != (in either operand order) to a tuple label that occurs in it, and len(tuple) equals len(idx) (for example, two rows and two levels)."
-consequence = "Equality returns all False and inequality returns all True, so a Boolean mask silently omits every matching row on == or keeps every matching row on !=."
-workaround = "Use idx.isin([probe]) instead of idx == probe, and ~idx.isin([probe]) instead of idx != probe."
+condition = "A MultiIndex with non-missing scalar level values is compared using == or != (in either operand order) against a tuple label that appears in it, when the number of levels in the tuple equals the number of entries in the MultiIndex."
+consequence = "Equality returns all False and inequality returns all True, so a boolean filter silently drops every matching row on == or keeps every matching row on !=."
+workaround = "Test membership with index.isin([label]) instead of ==, and ~index.isin([label]) instead of !=."
+limits = "If a level contains missing values (None or NaN), == returns False even on pandas 1.2.0 and later while isin matches them. Calling DataFrame.set_index on a single column returns a plain Index rather than a MultiIndex."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/34180"

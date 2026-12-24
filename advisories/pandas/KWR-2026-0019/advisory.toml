@@ -1,15 +1,16 @@
 id = "KWR-2026-0019"
 package = "pandas"
-title = "DataFrame.loc and Series.loc with a scalar level-0 key ignore list indexer order on a later level"
+title = "DataFrame.loc and Series.loc ignore list order on later MultiIndex levels after a single label"
 symbols = [
     "pandas.DataFrame.loc.__getitem__",
     "pandas.DataFrame.loc.__setitem__",
     "pandas.Series.loc.__getitem__",
     "pandas.Series.loc.__setitem__",
 ]
-condition = "On a MultiIndex DataFrame or Series, .loc receives a tuple key whose first level is a scalar label and a later level is a list, array, or Index of labels out of their MultiIndex order (and for assignment, positional values are not all equal)."
-consequence = "Selection returns items in the existing MultiIndex order instead of the requested order, and positional assignment writes values onto the wrong rows or columns without warning or error."
-workaround = "Expand the key into a list of full tuple labels, such as [(level0, k) for k in indexer], before calling .loc."
+condition = "On a MultiIndex DataFrame or Series, .loc receives a tuple key whose first level is a single label and a later level is a list, array, or Index of labels out of their existing MultiIndex order (and, when assigning positionally, the assigned values are not all equal)."
+consequence = "Selection returns rows or columns in their existing MultiIndex order instead of the requested order, and positional assignment writes values onto the wrong rows or columns without warning. Before pandas 1.1, a list of labels on the first level also ignored the requested order on assignment."
+workaround = "Expand the key into a list of complete tuple labels covering every MultiIndex level (for example, [('north', 2020), ('north', 2019)] on two levels, or [('north', 'q2', 2020), ('north', 'q1', 2020)] on three levels) before calling .loc. Shorter tuples raise ValueError on three or more levels."
+limits = "A full slice (:) on the first level followed by an out-of-order list on a later level, as well as MultiIndex objects with duplicate keys, are also affected on the same releases."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/34603"

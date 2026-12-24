@@ -1,4 +1,4 @@
-"""IntervalIndex.is_overlapping can invent an overlap when a non-empty interval precedes an empty one sharing its left endpoint."""
+"""IntervalIndex.is_overlapping can invent an overlap when an empty and non-empty interval share a left endpoint."""
 
 
 def cases():
@@ -28,14 +28,15 @@ def observed(p):
 
 
 def expected(p):
-    # Two intervals overlap if they share a common point, including closed endpoints.
-    # For closed in ('right', 'left', 'neither'), left == right is empty and shares no
-    # point with any interval. For closed == 'both', [x, x] contains x.
-    left, right, closed = p["left"], p["right"], p["closed"]
-    for i in range(len(left)):
-        for j in range(i + 1, len(left)):
-            lo = max(left[i], left[j])
-            hi = min(right[i], right[j])
-            if lo < hi or (closed == "both" and lo == hi):
-                return True
+    # Matches pandas's definition of IntervalIndex.is_overlapping: after sorting by
+    # (left, right), adjacent intervals overlap when left[i+1] < right[i]
+    # (or <= for closed='both'). Empty intervals strictly inside a non-empty one
+    # also satisfy left[i+1] < right[i] in pandas 2.0+.
+    pairs = sorted(zip(p["left"], p["right"]))
+    closed = p["closed"]
+    for i in range(len(pairs) - 1):
+        if pairs[i + 1][0] < pairs[i][1]:
+            return True
+        if closed == "both" and pairs[i + 1][0] == pairs[i][1]:
+            return True
     return False

@@ -14,26 +14,32 @@ def _same(a, b):
 
 
 def sample(rng: random.Random):
-    kind = rng.choice(["float_nan", "obj_none"])
-    miss = float("nan") if kind == "float_nan" else None
-    pool_a = ["A", "B", "C", "D"]
-    pool_b = [1.0, 2.0, 3.0, 4.0] if kind == "float_nan" else ["w", "x", "y", "z"]
+    n_levels = rng.choice([2, 2, 2, 3])
+    level_types = [rng.choice(["str", "float"]) for _ in range(n_levels)]
 
-    n_idx = rng.randint(1, 4)
+    def draw_val(t, pool_size, allow_missing):
+        if allow_missing and rng.random() < 0.35:
+            return float("nan") if t == "float" else None
+        if t == "str":
+            return rng.choice(["A", "B", "C", "D", "E", "Z"][:pool_size])
+        return float(rng.randint(1, pool_size))
+
+    n_idx = rng.randint(1, 5)
     index = []
-    while len(index) < n_idx:
-        a = rng.choice(pool_a) if rng.random() < 0.8 else (miss if kind == "obj_none" else rng.choice(pool_a))
-        b = miss if rng.random() < 0.4 else rng.choice(pool_b)
-        tup = (a, b)
-        if not any(len(e) == 2 and _same(e[0], tup[0]) and _same(e[1], tup[1]) for e in index):
+    for _ in range(n_idx * 4):
+        if len(index) >= n_idx:
+            break
+        tup = tuple(draw_val(t, 4, True) for t in level_types)
+        if not any(all(_same(a, b) for a, b in zip(e, tup)) for e in index):
             index.append(tup)
 
-    n_qry = rng.randint(1, 3)
+    n_qry = rng.randint(1, 4)
     query = []
     for _ in range(n_qry):
-        a = rng.choice(pool_a + ["Z"]) if rng.random() < 0.85 else (miss if kind == "obj_none" else rng.choice(pool_a))
-        b = miss if rng.random() < 0.2 else rng.choice(pool_b + ([9.0] if kind == "float_nan" else ["q"]))
-        query.append((a, b))
+        if rng.random() < 0.3:
+            query.append(rng.choice(index))
+        else:
+            query.append(tuple(draw_val(t, 6, True) for t in level_types))
 
     return {"index": index, "query": query}
 
@@ -41,18 +47,14 @@ def sample(rng: random.Random):
 def applies(p):
     index, query = p["index"], p["query"]
     nlevels = len(index[0])
-    # Collect non-missing values present in each level of the index.
     level_vals = []
     for lvl in range(nlevels):
         vals = [e[lvl] for e in index if not _is_missing(e[lvl])]
         level_vals.append(vals)
 
     for key in query:
-        # Exact match exists -> get_indexer finds it correctly.
         if any(all(_same(a, b) for a, b in zip(entry, key)) for entry in index):
             continue
-        # Absent query tuple triggers when some index entry matches in every level
-        # OR is missing in that level while the query value is absent from that entire level.
         for entry in index:
             if all(
                 _same(e, q) or (_is_missing(e) and not _is_missing(q) and all(not _same(v, q) for v in level_vals[lvl]))
@@ -66,11 +68,16 @@ def workaround(p):
     import pandas as pd
 
     sentinel = "__KW_MISSING__"
+
+    def norm(v):
+        if _is_missing(v):
+            return sentinel
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+        return v
+
     def replace(tuples):
-        out = []
-        for t in tuples:
-            out.append(tuple(sentinel if _is_missing(v) else str(v) for v in t))
-        return out
+        return [tuple(norm(v) for v in t) for t in tuples]
 
     index = pd.MultiIndex.from_tuples(replace(p["index"]))
     query = pd.MultiIndex.from_tuples(replace(p["query"]))

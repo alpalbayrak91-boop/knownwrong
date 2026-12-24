@@ -3,7 +3,7 @@ import random
 
 
 def sample(rng: random.Random):
-    dtype = rng.choice(["float64", "float32", "float64", "float32", "Float64", "Float32"])
+    dtype = rng.choice(["float64", "float32", "float16", "float64", "float32", "Float64", "Float32"])
     methods = ["average", "min", "max", "dense"] if dtype.startswith("F") else ["average", "min", "max", "first", "dense"]
     method = rng.choice(methods)
     ascending = rng.choice([True, False])
@@ -16,7 +16,6 @@ def sample(rng: random.Random):
     weights = [2, 2, 2, 2, 2, 2, 2, 2, 1]
     if rng.random() < 0.75:
         # Avoid separate unfixed pandas 1.3.0+ bugs when NaN and +/-inf appear together
-        # (shift/tie-splitting for na_option='keep', and NaN tying with +/-inf for 'top'/'bottom').
         pool = pool[:-1]
         weights = weights[:-1]
     else:
@@ -37,7 +36,7 @@ def sample(rng: random.Random):
 def applies(p):
     if p["na_option"] != "keep":
         return False
-    if p["dtype"] not in ("float32", "float64"):
+    if p["dtype"] not in ("float16", "float32", "float64"):
         return False
     bad = float("inf") if p["ascending"] else float("-inf")
     return any(math.isinf(v) and v == bad for values in p["cols"].values() for v in values)

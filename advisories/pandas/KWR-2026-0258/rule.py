@@ -11,22 +11,31 @@ def sample(rng: random.Random):
     ordered = rng.choice([False, True])
     cats = rng.choice([[1, 2], [1, 2, 3]])
 
-    dates = ["d1", "d1", "d2", "d2", "d2"]
-    sector = [1, 2, 1, 2, 1]
-    metric = [10.0, 5.0, 25.0, 20.0, 28.0]
+    nrows = rng.randint(3, 6)
+    date_pool = ["d1", "d2", "d3"][:rng.choice([2, 3])]
+    dates = [rng.choice(date_pool) for _ in range(nrows)]
+    sector = [rng.choice(cats) for _ in range(nrows)]
+    metric = [float(rng.randint(1, 20)) for _ in range(nrows)]
 
-    nan_where = rng.choice(["none", "cat_d2", "cat_d1", "noncat", "both_same_row"])
-    if nan_where == "cat_d2":
-        dates = ["d1", "d1", "d2", "d2", "d2"]
-        sector[4] = None
-    elif nan_where == "cat_d1":
-        dates = ["d1", "d1", "d1", "d2", "d2"]
-        sector[2] = None
+    nan_where = rng.choice(["none", "cat", "cat", "noncat", "both_diff_rows"])
+    if nan_where == "cat":
+        idx = rng.randrange(nrows)
+        sector[idx] = None
+        metric[idx] = float(rng.randint(25, 45))
     elif nan_where == "noncat":
-        dates[4] = None
-    elif nan_where == "both_same_row":
-        dates[4] = None
-        sector[4] = None
+        idx = rng.randrange(nrows)
+        dates[idx] = None
+        metric[idx] = float(rng.randint(25, 45))
+    elif nan_where == "both_diff_rows" and nrows >= 2:
+        i1, i2 = rng.sample(range(nrows), 2)
+        dates[i1] = None
+        metric[i1] = float(rng.randint(25, 45))
+        sector[i2] = None
+        metric[i2] = float(rng.randint(25, 45))
+
+    if all(d is None or s is None for d, s in zip(dates, sector)):
+        dates[0] = date_pool[0]
+        sector[0] = cats[0]
 
     p = {
         "dates": dates,
@@ -45,7 +54,7 @@ def sample(rng: random.Random):
     elif mode == "nan_first":
         p["nan_first"] = True
     elif mode == "three_key":
-        p["extra"] = ["x", "x", "x", "x", "x"]
+        p["extra"] = [rng.choice(["x", "y"]) for _ in range(nrows)]
     elif mode == "both_cat":
         p["date_cat"] = True
     return p
@@ -59,23 +68,28 @@ def applies(p):
 
     dates = p["dates"]
     sector = p["sector"]
+    extra = p.get("extra")
     n = len(dates)
 
-    # With sort=True, any negative id (missing non-cat or cat key) gets remapped to a real group.
     if p.get("sort", True):
-        return any(dates[i] is None or sector[i] is None for i in range(n))
+        return any(dates[i] is None or sector[i] is None or (extra is not None and extra[i] is None) for i in range(n))
 
-    # With sort=False, ob_ids == -1 stays negative (dropped), while missing categorical key
-    # with ob_ids > 0 produces a non-negative id pointing to the wrong group.
     ob_order = []
-    for d in dates:
-        if d is not None and d not in ob_order:
-            ob_order.append(d)
+    for i in range(n):
+        nc = (dates[i], extra[i]) if extra is not None else (dates[i],)
+        if any(v is None for v in nc):
+            continue
+        if nc not in ob_order:
+            ob_order.append(nc)
+    if not ob_order:
+        return False
 
     for i in range(n):
-        if sector[i] is None and dates[i] is not None:
-            if ob_order.index(dates[i]) > 0:
-                return True
+        nc = (dates[i], extra[i]) if extra is not None else (dates[i],)
+        if any(v is None for v in nc):
+            return True
+        if sector[i] is None and ob_order.index(nc) > 0:
+            return True
     return False
 
 
@@ -101,16 +115,21 @@ def workaround(p):
             data["extra"] = p["extra"]
 
     df = pd.DataFrame(data)
-    if p.get("dropna", True):
-        df = df.dropna(subset=keys)
     op = p.get("op", "sum")
-    kw = {"observed": p["observed"], "sort": p.get("sort", True), "dropna": p.get("dropna", True)}
+    kw = {"observed": p["observed"], "sort": p.get("sort", True), "dropna": False}
     if p.get("api") == "series":
         gb = df["metric"].groupby([df[k] for k in keys], **kw)
         out = getattr(gb, op)()
     else:
         gb = df.groupby(keys, **kw)
         out = gb.size() if op == "size" else getattr(gb["metric"], op)()
+
+    if p.get("dropna", True):
+        if isinstance(out.index, pd.MultiIndex):
+            keep = [not any(pd.isna(v) for v in idx) for idx in out.index]
+        else:
+            keep = ~out.index.isna()
+        out = out[keep]
 
     def norm_key(k):
         def _one(x):

@@ -1,13 +1,13 @@
 import random
 
-OPS = ("s_loc_get", "s_item_get", "s_loc_set", "df_loc_get", "df_cols_get", "df_loc_set")
+OPS = ("s_loc_get", "s_item_get", "s_loc_set", "df_loc_get", "df_cols_get", "df_cols_set", "df_loc_set")
 
 
 def sample(rng: random.Random):
     op = rng.choice(OPS)
     box = rng.choice(["list", "ndarray", "index"])
     categorical = rng.random() < 0.8
-    scalar = (op in ("s_loc_get", "s_loc_set", "df_loc_get", "df_cols_get", "df_loc_set")) and (rng.random() < 0.18)
+    scalar = (op != "s_item_get") and (rng.random() < 0.18)
     use_int = rng.random() < 0.4
 
     universe = [10, 20, 30, 40] if use_int else ["a", "b", "c", "d"]
@@ -28,14 +28,15 @@ def sample(rng: random.Random):
         levels0 = universe[:3]
         categories = universe[:3]
 
-    # Pick valid present labels; when categorical and non-scalar, pick from labels present in BOTH levels0
-    # and categories[:len(levels0)] so we test silent wrong results rather than loud KeyErrors.
     reachable = [x for x in levels0 if x in categories[:len(levels0)]] if (categorical and not scalar) else list(levels0)
     k_len = 1 if scalar else rng.randint(1, min(2, len(reachable)))
-    key = rng.sample(reachable, k=k_len)
+    if not scalar and rng.random() < 0.15:
+        key = [rng.choice(reachable) for _ in range(k_len)]
+    else:
+        key = rng.sample(reachable, k=k_len)
 
     data = [(i + 1) * 100 + rng.randint(1, 9) for i in range(len(levels0))]
-    set_val = 999
+    set_val = rng.choice(data) if rng.random() < 0.12 else 999
     return {
         "op": op,
         "box": box,
@@ -89,11 +90,16 @@ def workaround(p):
         s.loc[key] = p["set_val"]
         return [int(v) for v in s.tolist()]
     if op == "df_loc_get":
-        df = pd.DataFrame({"v": p["data"]}, index=clean_mi)
+        df = pd.DataFrame({"v": p["data"]}, index=mi)
+        df.index = clean_mi
         return [int(v) for v in df.loc[key, "v"].tolist()]
     if op == "df_cols_get":
         df = pd.DataFrame([p["data"]], columns=clean_mi)
         return [int(v) for v in df.loc[:, key].iloc[0].tolist()]
+    if op == "df_cols_set":
+        df = pd.DataFrame([p["data"]], columns=clean_mi)
+        df.loc[:, key] = p["set_val"]
+        return [int(v) for v in df.iloc[0].tolist()]
     df = pd.DataFrame({"v": p["data"]}, index=clean_mi)
     df.loc[key, "v"] = p["set_val"]
     return [int(v) for v in df["v"].tolist()]

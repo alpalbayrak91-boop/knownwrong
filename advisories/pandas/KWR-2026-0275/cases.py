@@ -4,7 +4,7 @@
 def cases():
     return [
         ("Series.loc get, unused earlier category", True,
-         {"op": "s_loc_get", "box": "list", "categorical": True, " scalar": False,
+         {"op": "s_loc_get", "box": "list", "categorical": True, "scalar": False,
           "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
           "data": [20, 30, 40], "key": ["b", "c"], "set_val": 99}),
         ("DataFrame.loc get, all categories present in permuted order", True,
@@ -23,6 +23,10 @@ def cases():
          {"op": "s_item_get", "box": "list", "categorical": True, "scalar": False,
           "levels0": ["a", "b", "c"], "categories": ["b", "c", "a"],
           "data": [10, 20, 30], "key": ["a"], "set_val": 99}),
+        ("DataFrame.loc columns MultiIndex set", True,
+         {"op": "df_cols_set", "box": "list", "categorical": True, "scalar": False,
+          "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
+          "data": [20, 30, 40], "key": ["b"], "set_val": 99}),
         ("scalar .loc lookup on same CategoricalIndex", False,
          {"op": "s_loc_get", "box": "list", "categorical": True, "scalar": True,
           "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
@@ -80,17 +84,19 @@ def observed(p):
     if op == "df_cols_get":
         df = pd.DataFrame([p["data"]], columns=mi)
         return [int(v) for v in df.loc[:, key].iloc[0].tolist()]
+    if op == "df_cols_set":
+        df = pd.DataFrame([p["data"]], columns=mi)
+        df.loc[:, key] = p["set_val"]
+        return [int(v) for v in df.iloc[0].tolist()]
     df = pd.DataFrame({"v": p["data"]}, index=mi)
     df.loc[key, "v"] = p["set_val"]
     return [int(v) for v in df["v"].tolist()]
 
 
 def expected(p):
-    # .loc matches visible level-0 labels; for list-like label keys without duplicates in levels0,
-    # pandas returns matching rows in the requested key order (or index order for scalar lookup).
     lev = p["levels0"]
     data = list(p["data"])
-    if p["op"] in ("s_loc_set", "df_loc_set"):
+    if p["op"] in ("s_loc_set", "df_loc_set", "df_cols_set"):
         targets = {p["key"][0]} if p.get("scalar") else set(p["key"])
         return [p["set_val"] if lbl in targets else val for lbl, val in zip(lev, data)]
     if p.get("scalar"):

@@ -17,7 +17,13 @@ def _build_sessions(start_s, end_s, holidays):
 
 def sample(rng: random.Random):
     cls = rng.choice(["bh", "cbh"])
-    start_s, end_s = rng.choice([("09:00", "17:00"), ("08:00", "16:00"), ("09:30", "17:30"), ("10:00", "16:00")])
+    start_s, end_s = rng.choice([
+        ("09:00", "17:00"),
+        ("08:00", "16:00"),
+        ("09:30", "17:30"),
+        ("10:00", "16:00"),
+        ("09:15", "17:45"),
+    ])
     holidays = ["2000-01-10"] if (cls == "cbh" and rng.random() < 0.35) else []
     op = rng.choice(["sub", "radd_neg", "add_neg", "sub", "add_pos"])
 

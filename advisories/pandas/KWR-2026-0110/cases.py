@@ -66,7 +66,6 @@ def _gen_periods(start_iso, periods, freq):
             y, m = _add_months(d0.year, d0.month, i)
             out.append((date(y, m, 1), "M"))
     elif freq == "W":
-        # pandas period_range(..., freq='W') weeks end on Sunday, start on Monday
         monday = d0 - timedelta(days=d0.weekday())
         for i in range(periods):
             out.append((monday + timedelta(days=7 * i), "W"))

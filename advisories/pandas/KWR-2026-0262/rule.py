@@ -28,7 +28,7 @@ def sample(rng: random.Random):
         cols = rng.choice(["list1", "list1", "scalar"])
 
     if cols == "scalar":
-        rhs = "series"
+        rhs = "series" if layout == "single" else rng.choice(["series", "nd2d"])
     elif cols == "list2":
         rhs = rng.choice(["nd2d", "nd2d", "df"]) if op == "loc" else "nd2d"
     elif op == "iloc":
@@ -50,11 +50,11 @@ def sample(rng: random.Random):
 
 
 def applies(p):
-    if p["layout"] == "single" or p["cols"] == "scalar" or p["rhs"] == "df" or not p["sel"]:
+    if p["layout"] == "single" or p["rhs"] == "df" or not p["sel"]:
         return False
     if p["rhs"] == "nd2d":
         return True
-    return p["op"] == "loc" and p["rows"] != "slice" and p["rhs"] == "series"
+    return p["op"] == "loc" and p["cols"] != "scalar" and p["rows"] != "slice" and p["rhs"] == "series"
 
 
 def workaround(p):

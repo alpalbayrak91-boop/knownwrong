@@ -1,10 +1,12 @@
 id = "KWR-2026-0258"
 package = "pandas"
-title = "Multi-key groupby(observed=False) assigns rows with missing keys to the wrong group"
+title = "Multi-key groupby(observed=False) puts rows with missing keys into the wrong group"
 symbols = ["pandas.DataFrame.groupby", "pandas.Series.groupby"]
-condition = "DataFrame.groupby or Series.groupby with observed=False and dropna=True combines at least one Categorical key and one non-Categorical key with missing values: any missing key when sort=True, or a missing Categorical key in a non-first non-Categorical group when sort=False."
-consequence = "Rows with missing keys are silently added to an unrelated group instead of dropped, corrupting sums, means, counts, sizes, max, last, and other aggregations with no warning."
-workaround = "Drop rows with missing grouping keys before calling groupby, or pass observed=True."
+condition = "Grouping a DataFrame or Series with observed=False and dropna=True by a Categorical key and at least one non-Categorical key when missing values appear: any missing key if sort=True, or a missing non-Categorical key or a missing Categorical key in a later non-Categorical group if sort=False."
+consequence = "Instead of being dropped, rows with missing keys are silently merged into an unrelated group, corrupting sums, means, counts, sizes, max, last, and other aggregations with no warning."
+workaround = "Group with dropna=False and then remove rows with missing keys from the result index. Passing observed=True also avoids the bug if you do not need empty category combinations. Dropping missing rows beforehand only works when every non-Categorical group still has at least one valid row."
+right_by_chance = "For max, last, or mean, a misplaced row can leave the result unchanged by coincidence if it does not change the existing value."
+limits = "When sort=True, dropna=True, and a row has both keys missing in a small table, pandas 3.0.1 can still raise an IndexError instead of returning a result."
 keywords = { observed = false }
 kind = "wrong aggregate"
 typical = "rare"

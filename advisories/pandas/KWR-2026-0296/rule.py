@@ -2,8 +2,11 @@ import random
 
 
 def sample(rng: random.Random):
-    n = rng.choice([2, 3, 4])
-    builder = rng.choice(["index", "from_tuples", "from_arrays", "df_index", "plain_tuple_index"])
+    n = rng.choice([1, 2, 3, 4])
+    builders = ["index", "from_tuples", "from_arrays", "plain_tuple_index"]
+    if n >= 2:
+        builders.append("df_index")
+    builder = rng.choice(builders)
     op = rng.choice(["eq", "ne"])
     reflected = rng.choice([False, True])
     str_only = rng.random() < 0.45
@@ -21,13 +24,15 @@ def sample(rng: random.Random):
                 row.append(rng.choice(pool_int))
         items.append(row)
 
+    if n >= 2 and rng.random() < 0.2:
+        items[-1] = list(items[0])
+
     mode = rng.choices(["present_tuple", "absent_tuple", "scalar_str"], weights=[55, 30, 15], k=1)[0]
     if mode == "present_tuple":
         probe = list(rng.choice(items))
     elif mode == "absent_tuple":
         probe = ["z"] + [99 if (not str_only and j % 2 == 1) else "q" for j in range(1, n)]
     else:
-        # Compare string scalar only against string-level MultiIndex to avoid mixed-type FutureWarning.
         items = [[rng.choice(pool_str) for _ in range(n)] for _ in range(n)]
         probe = rng.choice(["a", "z"])
 
@@ -42,6 +47,8 @@ def sample(rng: random.Random):
 
 def applies(p):
     if p["builder"] == "plain_tuple_index":
+        return False
+    if p["builder"] == "df_index" and len(p["items"][0]) == 1:
         return False
     if not isinstance(p["probe"], list):
         return False

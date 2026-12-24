@@ -57,6 +57,8 @@ def _agg(vals, fn):
         return float(statistics.stdev(clean)) if len(clean) >= 2 else None
     if fn == "var":
         return float(statistics.variance(clean)) if len(clean) >= 2 else None
+    if fn == "sem":
+        return float(statistics.stdev(clean) / math.sqrt(len(clean))) if len(clean) >= 2 else None
     raise ValueError("unknown aggfunc: " + str(fn))
 
 
@@ -180,7 +182,6 @@ def expected(p):
                 row.append(v)
         return {"columns": cols_out, "values": [row]}
 
-    # n_cols == 2, index=None
     y_keys = sorted(set(ys))
     cols_out, row = [], []
     for yk in y_keys:

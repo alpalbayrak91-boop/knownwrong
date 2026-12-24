@@ -1,6 +1,6 @@
 id = "KWR-2026-0108"
 package = "pandas"
-title = "MultiIndex.get_indexer and set operations match absent tuples to missing-value entries"
+title = "MultiIndex lookups and set operations match missing tuples to rows containing NaN"
 symbols = [
     "pandas.MultiIndex.get_indexer",
     "pandas.MultiIndex.get_indexer_for",
@@ -10,10 +10,12 @@ symbols = [
     "pandas.MultiIndex.union",
     "pandas.Series.reindex",
     "pandas.Series.align",
+    "pandas.DataFrame.reindex",
+    "pandas.DataFrame.align",
 ]
-condition = "With default method on a unique MultiIndex containing a missing value (NaN, None, NaT, or NA) in one or more levels, an absent query tuple matches that entry when every level either equals it or is missing in the index and absent from that level."
-consequence = "Absent tuples return the position of the missing-value entry instead of -1, corrupting reindexing, alignment, and set operations silently."
-workaround = "Replace missing values with the same unused sentinel value in both index and query before calling get_indexer."
+condition = "A MultiIndex has a row with a missing value in one or more levels, and an absent lookup tuple matches that row on all other levels while its value in each missing level does not appear anywhere in that level."
+consequence = "Absent tuples return the position of the missing-value row instead of -1, silently corrupting reindexing, alignment, and set operations."
+workaround = "Replace missing values in both the index and the lookup tuples with the same unused placeholder value before calling get_indexer."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/37222"
