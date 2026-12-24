@@ -3,10 +3,10 @@
  "last_affected": "0.20.30",
  "first_fixed": "0.20.31",
  "oldest_measured": "0.17.15",
- "newest_measured": "2.2.0",
+ "newest_measured": "2.1.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1305,7 +1305,7 @@
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.13.18"
   }
  },

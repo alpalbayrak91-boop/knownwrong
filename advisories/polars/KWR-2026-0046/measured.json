@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -673,67 +673,67 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "imprecise",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.9": {
@@ -1338,20 +1338,6 @@
    "outcome": "wrong",
    "observed": "['pear', 'apple']",
    "expected": "['apple', 'banana']"
-  },
-  {
-   "name": "top_k, same elements but different order",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "['c', 'd']",
-   "expected": "['d', 'c']"
-  },
-  {
-   "name": "bottom_k, same elements but different order",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "['b', 'a']",
-   "expected": "['a', 'b']"
   },
   {
    "name": "top_k, k=1 agrees despite non-lexical codes",

@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1312,56 +1312,56 @@
  "example_release": "1.20.0",
  "example": [
   {
-   "name": "finite vs inf, default tolerance",
+   "name": "Float64 finite left vs +inf right, default tolerance",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'passed'",
    "expected": "'raised'"
   },
   {
-   "name": "finite vs inf among otherwise equal values",
+   "name": "Float32 +inf left vs -inf right",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'passed'",
    "expected": "'raised'"
   },
   {
-   "name": "finite vs -inf",
+   "name": "assert_frame_equal close finite + finite vs -inf",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'passed'",
    "expected": "'raised'"
   },
   {
-   "name": "finite vs inf, explicit tolerance",
+   "name": "Float64 finite vs +inf with rtol=0.0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'passed'",
    "expected": "'raised'"
   },
   {
-   "name": "inf vs inf is equal",
+   "name": "same-sign infinities are equal",
    "trigger": false,
    "outcome": "right",
    "observed": "'passed'",
    "expected": "'passed'"
   },
   {
-   "name": "-inf vs -inf is equal",
+   "name": "Float32 finite values within tolerance",
    "trigger": false,
    "outcome": "right",
    "observed": "'passed'",
    "expected": "'passed'"
   },
   {
-   "name": "finite values within default tolerance",
+   "name": "assert_frame_equal finite values within explicit tolerance",
    "trigger": false,
    "outcome": "right",
    "observed": "'passed'",
    "expected": "'passed'"
   },
   {
-   "name": "finite values within explicit tolerance",
+   "name": "NaN values match across series",
    "trigger": false,
    "outcome": "right",
    "observed": "'passed'",

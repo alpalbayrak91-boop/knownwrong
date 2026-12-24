@@ -6,74 +6,74 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -1312,25 +1312,32 @@
  "example_release": "1.39.3",
  "example": [
   {
-   "name": "scalar lower, Series upper with null",
+   "name": "scalar lower, Series upper null, val < lower",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 5, 7]",
    "expected": "[2, 5, 7]"
   },
   {
-   "name": "scalar lower, Series upper null on low value",
+   "name": "scalar upper, Series lower null, val > upper",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[8, 5, 3]",
+   "expected": "[6, 5, 3]"
+  },
+  {
+   "name": "Expr scalar lower, Series upper null",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1, 5]",
    "expected": "[3, 5]"
   },
   {
-   "name": "scalar lower, Series upper null on several low values",
+   "name": "Expr scalar upper, Series lower null, float64",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 1, 8]",
-   "expected": "[4, 4, 8]"
+   "observed": "[9.5, 4.0]",
+   "expected": "[6.0, 4.0]"
   },
   {
    "name": "scalar lower, Series upper without nulls",
@@ -1340,18 +1347,18 @@
    "expected": "[2, 5, 7]"
   },
   {
-   "name": "scalar lower, Series upper null but value already above lower",
+   "name": "scalar lower, Series upper null but val >= lower",
    "trigger": false,
    "outcome": "right",
    "observed": "[3, 5]",
    "expected": "[3, 5]"
   },
   {
-   "name": "scalar upper, Series lower null but value already below upper",
+   "name": "both bounds Series with nulls",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 4, 4]",
-   "expected": "[0, 4, 4]"
+   "observed": "[2, 6, 5]",
+   "expected": "[2, 6, 5]"
   }
  ]
 }

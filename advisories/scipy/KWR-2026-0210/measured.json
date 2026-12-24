@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -217,6 +217,13 @@
    "expected": "-2.0"
   },
   {
+   "name": "trf, soft_l1, float32 residual, f_scale=1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "1.0"
+  },
+  {
    "name": "trf, soft_l1, z=9e-12",
    "trigger": false,
    "outcome": "right",
@@ -232,6 +239,13 @@
   },
   {
    "name": "trf, cauchy, z=9e-18",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "3.0",
+   "expected": "3.0"
+  },
+  {
+   "name": "trf, huber, z=9e-18",
    "trigger": false,
    "outcome": "right",
    "observed": "3.0",

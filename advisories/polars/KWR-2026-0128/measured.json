@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1312,28 +1312,28 @@
  "example_release": "2.1.0",
  "example": [
   {
-   "name": "interleaved nulls, max",
+   "name": "interleaved nulls, first + max",
    "trigger": true,
    "outcome": "wrong",
    "observed": "None",
    "expected": "5"
   },
   {
-   "name": "interleaved nulls, n_unique",
+   "name": "interleaved nulls, mean + n_unique",
    "trigger": true,
    "outcome": "wrong",
    "observed": "4",
    "expected": "2"
   },
   {
-   "name": "nulls at both ends, max",
+   "name": "nulls at both ends, last + min",
    "trigger": true,
    "outcome": "wrong",
    "observed": "None",
    "expected": "5"
   },
   {
-   "name": "nulls at both ends, n_unique",
+   "name": "nulls at both ends, median + unique_len",
    "trigger": true,
    "outcome": "wrong",
    "observed": "3",
@@ -1347,7 +1347,7 @@
    "expected": "5"
   },
   {
-   "name": "nulls only at the end, n_unique",
+   "name": "nulls only at the start, n_unique",
    "trigger": false,
    "outcome": "right",
    "observed": "2",

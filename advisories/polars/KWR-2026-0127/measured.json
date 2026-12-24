@@ -2,11 +2,11 @@
  "first_affected": "0.20.17",
  "last_affected": "1.44.2",
  "first_fixed": "2.0.0",
- "oldest_measured": "0.14.17",
+ "oldest_measured": "0.20.17",
  "newest_measured": "2.2.0",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -673,119 +673,119 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.17": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.18": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.6": {
@@ -793,247 +793,247 @@
    "python": "3.11.18"
   },
   "0.16.7": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.8": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.9": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.10": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.11": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.12": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.13": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.14": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.15": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.16": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.18": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.9": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.10": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.11": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.12": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.13": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.14": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.15": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.6": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.7": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.8": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.11": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.12": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.13": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.15": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.17": {
@@ -1326,25 +1326,39 @@
    "expected": "[1, 2, 3]"
   },
   {
-   "name": "offset -10 on length 4",
+   "name": "offset -2 on length 1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[10, 20, 30, 40]"
+   "expected": "[42]"
   },
   {
-   "name": "offset -3 on length 3 (exactly the start)",
+   "name": "offset -10 on length 4 with null",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[10, None, 30, 40]"
+  },
+  {
+   "name": "offset -3 on length 3 (exact start)",
    "trigger": false,
    "outcome": "right",
    "observed": "[1, 2, 3]",
    "expected": "[1, 2, 3]"
   },
   {
-   "name": "offset -2 on length 3",
+   "name": "offset -5 with explicit length 3",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 3]",
-   "expected": "[2, 3]"
+   "observed": "[1]",
+   "expected": "[1]"
+  },
+  {
+   "name": "offset -2 on empty series",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[]",
+   "expected": "[]"
   },
   {
    "name": "offset 1 on length 3",

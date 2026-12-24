@@ -2,11 +2,11 @@
  "first_affected": "1.32.0",
  "last_affected": "1.32.3",
  "first_fixed": "1.33.0",
- "oldest_measured": "0.14.17",
- "newest_measured": "2.2.0",
+ "oldest_measured": "0.14.19",
+ "newest_measured": "1.44.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -673,11 +673,11 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.19": {
@@ -1297,61 +1297,75 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   }
  },
  "example_release": "1.32.3",
  "example": [
   {
-   "name": "129 rows, just above the boundary",
+   "name": "129 unique strings, 5 short targets",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['value100']",
-   "expected": "['value100', 'value3', 'value32', 'value33', 'value64']"
+   "observed": "['v4']",
+   "expected": "['v0', 'v1', 'v2', 'v3', 'v4']"
   },
   {
-   "name": "130 rows, same five-value predicate",
+   "name": "130 unique strings, 1 short then 1 long target",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['value100']",
-   "expected": "['value100', 'value3', 'value32', 'value33', 'value64']"
+   "observed": "['long_string_value_000']",
+   "expected": "['long_string_value_000', 'v1']"
   },
   {
-   "name": "134 rows, largest issue reproduction",
+   "name": "130 unique binary values, 5 short targets",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['value100']",
-   "expected": "['value100', 'value3', 'value32', 'value33', 'value64']"
+   "observed": "['v5']",
+   "expected": "['v1', 'v2', 'v3', 'v4', 'v5']"
   },
   {
-   "name": "128 rows, at the boundary",
+   "name": "128 unique strings (dictionary-encoded), 5 short targets",
    "trigger": false,
    "outcome": "right",
-   "observed": "['value100', 'value3', 'value32', 'value33', 'value64']",
-   "expected": "['value100', 'value3', 'value32', 'value33', 'value64']"
+   "observed": "['v0', 'v1', 'v2', 'v3', 'v4']",
+   "expected": "['v0', 'v1', 'v2', 'v3', 'v4']"
   },
   {
-   "name": "127 rows, just below the boundary",
+   "name": "130 unique strings, 4 short targets",
    "trigger": false,
    "outcome": "right",
-   "observed": "['value100', 'value3', 'value32', 'value33', 'value64']",
-   "expected": "['value100', 'value3', 'value32', 'value33', 'value64']"
+   "observed": "['v1', 'v2', 'v3', 'v4']",
+   "expected": "['v1', 'v2', 'v3', 'v4']"
   },
   {
-   "name": "101 rows, all five targets present",
+   "name": "130 unique strings, long target first then 5 short",
    "trigger": false,
    "outcome": "right",
-   "observed": "['value100', 'value3', 'value32', 'value33', 'value64']",
-   "expected": "['value100', 'value3', 'value32', 'value33', 'value64']"
+   "observed": "['long_string_value_000', 'v1', 'v2', 'v3', 'v4', 'v5']",
+   "expected": "['long_string_value_000', 'v1', 'v2', 'v3', 'v4', 'v5']"
+  },
+  {
+   "name": "130 unique strings with null, 5 short targets",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['v1', 'v2', 'v3', 'v4', 'v5']",
+   "expected": "['v1', 'v2', 'v3', 'v4', 'v5']"
+  },
+  {
+   "name": "130 unique strings, 5 short targets, predicate_pushdown=False",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['v1', 'v2', 'v3', 'v4', 'v5']",
+   "expected": "['v1', 'v2', 'v3', 'v4', 'v5']"
   }
  ]
 }

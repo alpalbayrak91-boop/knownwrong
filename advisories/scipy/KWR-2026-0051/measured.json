@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -210,11 +210,32 @@
    "expected": "1.0"
   },
   {
-   "name": "int8 odd group, middle doubled overflows",
+   "name": "int8 single element, doubled overflows",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-58.0",
-   "expected": "70.0"
+   "observed": "-28.0",
+   "expected": "100.0"
+  },
+  {
+   "name": "bool single True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.5",
+   "expected": "1.0"
+  },
+  {
+   "name": "uint8 even group, sum overflows",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "7.0",
+   "expected": "135.0"
+  },
+  {
+   "name": "int8 even group, scalar index",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "67.5",
+   "expected": "67.5"
   },
   {
    "name": "int8 even group without labels",
@@ -224,18 +245,18 @@
    "expected": "67.5"
   },
   {
-   "name": "int16 even group, sum fits",
+   "name": "int8 even group, sum fits exactly (127)",
    "trigger": false,
    "outcome": "right",
-   "observed": "67.5",
-   "expected": "67.5"
+   "observed": "63.5",
+   "expected": "63.5"
   },
   {
-   "name": "int8 odd group without labels",
+   "name": "int8 even group, negative sum fits (-128)",
    "trigger": false,
    "outcome": "right",
-   "observed": "70.0",
-   "expected": "70.0"
+   "observed": "-64.0",
+   "expected": "-64.0"
   },
   {
    "name": "bool even group, one False",

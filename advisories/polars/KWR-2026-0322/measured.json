@@ -3,10 +3,10 @@
  "last_affected": "1.36.1",
  "first_fixed": "1.37.0",
  "oldest_measured": "0.19.19",
- "newest_measured": "2.2.0",
+ "newest_measured": "1.44.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1297,57 +1297,71 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   }
  },
  "example_release": "1.36.1",
  "example": [
   {
-   "name": "empty strings between non-empty data pages",
+   "name": "empty string in later page, String, ==",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0",
-   "expected": "1000"
+   "expected": "5"
   },
   {
-   "name": "larger pages and another non-empty value layout",
+   "name": "non-empty prefix 'ab' in later page, String, ==",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0",
-   "expected": "777"
+   "expected": "5"
   },
   {
-   "name": "a single empty string in an interior page",
+   "name": "extended max string in later page, String, >=",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0",
-   "expected": "1"
+   "expected": "3"
   },
   {
-   "name": "same values but only one data page",
+   "name": "empty bytes in later page, Binary, ==",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0",
+   "expected": "5"
+  },
+  {
+   "name": "same empty-string layout in single data page",
    "trigger": false,
    "outcome": "right",
-   "observed": "1000",
-   "expected": "1000"
+   "observed": "5",
+   "expected": "5"
   },
   {
-   "name": "same pages but statistics-based pruning disabled",
+   "name": "same multi-page file with use_statistics=False",
    "trigger": false,
    "outcome": "right",
-   "observed": "1000",
-   "expected": "1000"
+   "observed": "5",
+   "expected": "5"
   },
   {
-   "name": "multiple pages with no empty or prefix-related values",
+   "name": "empty string in first page",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "5",
+   "expected": "5"
+  },
+  {
+   "name": "multiple pages with no prefix-related min/max",
    "trigger": false,
    "outcome": "right",
    "observed": "1",

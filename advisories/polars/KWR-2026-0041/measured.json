@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1201,157 +1201,164 @@
    "python": "3.12.16"
   },
   "1.31.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.32.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.32.2": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.32.3": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.33.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.33.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.34.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.35.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.35.2": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.36.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.37.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.37.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.38.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.39.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.39.3": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.40.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.40.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.41.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.41.2": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.42.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.42.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.43.2": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.44.1": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.44.2": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "raises",
+   "verdict": "fixed",
    "python": "3.13.18"
   }
  },
  "example_release": "1.30.0",
  "example": [
   {
-   "name": "below ns range",
+   "name": "date below ns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2262-04-11T23:34:33.709551'",
-   "expected": "'overflow'"
+   "observed": "['2262-04-11T23:34:33.709551']",
+   "expected": "[None]"
   },
   {
-   "name": "above ns range",
+   "name": "date above ns via Expr",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'1677-09-21T00:25:26.290448'",
-   "expected": "'overflow'"
+   "observed": "['1677-09-21T00:25:26.290448']",
+   "expected": "[None]"
   },
   {
-   "name": "far above ns range",
+   "name": "datetime us->ns overflow",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'1830-11-23T00:50:52.580896'",
-   "expected": "'overflow'"
+   "observed": "['1815-03-31T05:56:08.066277']",
+   "expected": "[None]"
   },
   {
-   "name": "lower ns limit",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'1677-09-22T00:00:00'",
-   "expected": "'1677-09-22T00:00:00'"
+   "name": "duration ms->us overflow",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-8446744073709551616]",
+   "expected": "[None]"
   },
   {
-   "name": "upper ns limit",
+   "name": "date lower ns limit",
    "trigger": false,
    "outcome": "right",
-   "observed": "'2262-04-11T00:00:00'",
-   "expected": "'2262-04-11T00:00:00'"
+   "observed": "['1677-09-22T00:00:00']",
+   "expected": "['1677-09-22T00:00:00']"
   },
   {
-   "name": "below ns range but microsecond unit fits",
+   "name": "date to us fits",
    "trigger": false,
    "outcome": "right",
-   "observed": "'1677-09-21T00:00:00'",
-   "expected": "'1677-09-21T00:00:00'"
+   "observed": "['1677-09-21T00:00:00']",
+   "expected": "['1677-09-21T00:00:00']"
+  },
+  {
+   "name": "duration downscale ns->us",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1000000000000000]",
+   "expected": "[1000000000000000]"
   }
  ]
 }
