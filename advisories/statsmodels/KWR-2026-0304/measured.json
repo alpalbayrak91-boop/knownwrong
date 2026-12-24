@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685420772",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -95,63 +95,63 @@
    "name": "Holt plain list, five-point line",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "70.00018989949795",
+   "observed": "70.00018990044298",
    "expected": "60.0"
   },
   {
    "name": "Holt ndarray, four-point line",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "11.000011938165478",
+   "observed": "11.000011938179439",
    "expected": "9.0"
   },
   {
    "name": "Holt default RangeIndex Series",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "38.00009254107074",
+   "observed": "38.00009240691334",
    "expected": "33.0"
   },
   {
    "name": "ExponentialSmoothing trend=add, plain list",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "70.00018989949795",
+   "observed": "70.00018990044298",
    "expected": "60.0"
   },
   {
    "name": "ExponentialSmoothing trend=mul, plain list",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "127.99785267890266",
+   "observed": "127.99785253119653",
    "expected": "64.0"
   },
   {
    "name": "Holt DatetimeIndex, five-point line",
    "trigger": false,
    "outcome": "right",
-   "observed": "60.000095009122184",
+   "observed": "60.000095009593736",
    "expected": "60.0"
   },
   {
    "name": "ExponentialSmoothing trend=add, DatetimeIndex",
    "trigger": false,
    "outcome": "right",
-   "observed": "60.000095009122184",
+   "observed": "60.000095009593736",
    "expected": "60.0"
   },
   {
    "name": "ExponentialSmoothing trend=mul, DatetimeIndex",
    "trigger": false,
    "outcome": "right",
-   "observed": "63.999411763043305",
+   "observed": "63.99941172269349",
    "expected": "64.0"
   },
   {
    "name": "Holt plain list, explicit start=len(endog)",
    "trigger": false,
    "outcome": "right",
-   "observed": "60.000095009122184",
+   "observed": "60.000095009593736",
    "expected": "60.0"
   }
  ]

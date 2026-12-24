@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685420772",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -95,7 +95,7 @@
    "name": "tau(0.05)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.00536468181489802",
+   "observed": "0.005364681814915784",
    "expected": "0.00555541667257152"
   },
   {
@@ -116,14 +116,14 @@
    "name": "tau(-0.01) negative",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-0.005879481463178848",
+   "observed": "-0.005879481438132217",
    "expected": "-0.0011111100000018896"
   },
   {
    "name": "tau(-0.0001) negative",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-47.68372577103486",
+   "observed": "-47.68372555642431",
    "expected": "-1.1111111110000001e-05"
   },
   {
@@ -137,21 +137,21 @@
    "name": "theta_from_tau(0.0001)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.016556276777315304",
+   "observed": "0.016556276766156345",
    "expected": "0.00090000000729"
   },
   {
    "name": "theta_from_tau(-0.01)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-0.08947105924218667",
+   "observed": "-0.08947105924382018",
    "expected": "-0.0900072907673167"
   },
   {
    "name": "tau(0.5)",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.05541534697626993",
+   "observed": "0.055415346976267266",
    "expected": "0.05541725432492319"
   },
   {
@@ -165,14 +165,14 @@
    "name": "tau(2.0)",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.21389445001033436",
+   "observed": "0.21389445001033391",
    "expected": "0.2138945692196177"
   },
   {
    "name": "tau(-0.5)",
    "trigger": false,
    "outcome": "right",
-   "observed": "-0.0554191616734272",
+   "observed": "-0.05541916167342187",
    "expected": "-0.05541725432492319"
   },
   {
@@ -186,7 +186,7 @@
    "name": "theta_from_tau(0.2)",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.8608851495130545",
+   "observed": "1.8608851495111502",
    "expected": "1.8608837808586323"
   }
  ]
