@@ -5,25 +5,34 @@ import random
 def sample(rng: random.Random):
     fn = rng.choice(["samplesize", "power"])
     alt = rng.choice(["two-sided", "larger", "smaller"])
-    p2 = rng.uniform(0.15, 0.75)
-    delta = rng.uniform(0.05, 0.2)
-    if alt == "smaller" or (alt == "two-sided" and rng.random() < 0.5):
-        p1 = max(0.03, p2 - delta)
+    p2 = round(rng.uniform(0.05, 0.90), 3)
+    if fn == "power" and rng.random() < 0.12:
+        p1 = p2
     else:
-        p1 = min(0.97, p2 + delta)
-    if abs(p1 - p2) < 0.02:
-        p1 = p2 + 0.1 if p2 < 0.8 else p2 - 0.1
-    ratio = 1.0 if rng.random() < 0.45 else rng.choice([0.25, 0.5, 0.75, 1.5, 2.0, 3.0, 4.0])
-    alpha = rng.choice([0.01, 0.05, 0.1])
+        delta = round(rng.uniform(0.03, 0.25), 3)
+        if alt == "smaller" or (alt == "two-sided" and rng.random() < 0.5):
+            p1 = max(0.02, round(p2 - delta, 3))
+        else:
+            p1 = min(0.98, round(p2 + delta, 3))
+        if abs(p1 - p2) < 0.02:
+            p1 = round(p2 + 0.1, 3) if p2 < 0.8 else round(p2 - 0.1, 3)
+    ratio = 1.0 if rng.random() < 0.35 else rng.choice([0.1, 0.25, 0.5, 0.75, 1.5, 2.0, 3.0, 5.0, 10.0])
+    alpha = rng.choice([0.005, 0.01, 0.05, 0.1, 0.2, 0.5])
     if fn == "samplesize":
-        return {"fn": fn, "p1": p1, "p2": p2, "ratio": ratio, "power": rng.choice([0.7, 0.8, 0.9]),
+        return {"fn": fn, "p1": p1, "p2": p2, "ratio": ratio, "power": rng.choice([0.5, 0.7, 0.8, 0.9, 0.95]),
                 "alpha": alpha, "alternative": alt}
-    return {"fn": fn, "p1": p1, "p2": p2, "ratio": ratio, "nobs1": rng.randint(40, 250),
+    return {"fn": fn, "p1": p1, "p2": p2, "ratio": ratio, "nobs1": rng.choice([10, 25, 50, 150, 400, 1500]),
             "alpha": alpha, "alternative": alt}
 
 
 def applies(p):
-    return p["ratio"] != 1.0
+    if p["ratio"] == 1.0:
+        return False
+    if p["fn"] == "power" and p["p1"] == p["p2"]:
+        return False
+    if p["fn"] == "samplesize" and p["alternative"] != "two-sided" and p["alpha"] == 0.5:
+        return False
+    return True
 
 
 def workaround(p):
