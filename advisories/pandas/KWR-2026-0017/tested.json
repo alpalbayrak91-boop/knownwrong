@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.0.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 95
+    },
+    "other": {
+     "right": 305
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 95
+   },
+   "wrong_without_warning": 95
+  },
+  "example": {
+   "ok": true,
+   "output": "   store_id     sales\n0  1.000000  2.828427\n1  1.414214  2.828427\n2  1.732051  2.828427\n"
+  }
+ },
+ "fixed": {
+  "version": "1.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 95
+    },
+    "other": {
+     "right": 305
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[2.0, 1.5]]",
+     "observed": "[[2.0, 1.5]]",
+     "outcome": "right",
+     "payload": "{'keys': [2, 2], 'vals': [6, 9], 'op': 'sem', 'as_index': False, 'method': 'agg', 'select': False, 'ddof': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 3.0], [1.0, 3.0]]",
+     "observed": "[[0.0, 3.0], [1.0, 3.0]]",
+     "outcome": "right",
+     "payload": "{'keys': [0, 0, 1, 1], 'vals': [7, 1, 1, 7], 'op': 'sem', 'as_index': False, 'method': 'agg', 'select': False, 'ddof': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 2.5], [1.0, 4.0]]",
+     "observed": "[[0.0, 2.5], [1.0, 4.0]]",
+     "outcome": "right",
+     "payload": "{'keys': [1, 1, 0, 0], 'vals': [9, 1, 8, 3], 'op': 'sem', 'as_index': False, 'method': 'direct', 'select': True, 'ddof': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.25, 0.353553], [1.0, 0.353553], [4.0, 0.0]]",
+     "observed": "[[0.25, 0.353553], [1.0, 0.353553], [4.0, 0.0]]",
+     "outcome": "right",
+     "payload": "{'keys': [1.0, 1.0, 4.0, 4.0, 0.25, 0.25], 'vals': [1, 2, 3, 3, 5, 6], 'op': 'sem', 'as_index': False, 'method': 'direct', 'select': True, 'ddof': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 2.12132], [1.0, 3.535534], [4.0, 2.828427]]",
+     "observed": "[[0.0, 2.12132], [1.0, 3.535534], [4.0, 2.828427]]",
+     "outcome": "right",
+     "payload": "{'keys': [0, 0, 4, 4, 1, 1], 'vals': [1, 4, 7, 3, 8, 3], 'op': 'std', 'as_index': False, 'method': 'agg', 'select': False, 'ddof': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[[4.0, 1.247219]]",
+     "observed": "[[4.0, 1.247219]]",
+     "outcome": "right",
+     "payload": "{'keys': [4.0, 4.0, 4.0], 'vals': [4, 7, 5], 'op': 'std', 'as_index': False, 'method': 'direct', 'select': True, 'ddof': 0}"
+    }
+   ],
+   "workaround": {
+    "right": 95
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "   store_id     sales\n0         1  2.828427\n1         2  2.828427\n2         3  2.828427\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

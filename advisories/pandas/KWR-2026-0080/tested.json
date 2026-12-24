@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.4.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 136
+    },
+    "other": {
+     "right": 264
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 136
+   },
+   "wrong_without_warning": 136
+  },
+  "example": {
+   "ok": true,
+   "output": "{\"2020-12-28T00:00:00.000Z\":0,\"2020-12-28T01:00:00.000Z\":1}\n"
+  }
+ },
+ "fixed": {
+  "version": "1.5.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 136
+    },
+    "other": {
+     "right": 264
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "'[\"2020-12-15T13:00:00.250\",\"2020-12-15T19:00:00.250\"]'",
+     "observed": "'[\"2020-12-15T13:00:00.250\",\"2020-12-15T19:00:00.250\"]'",
+     "outcome": "right",
+     "payload": "{'api': 'series_values', 'timestamps': ['2020-12-15T13:00:00.250', '2020-12-15T19:00:00.250'], 'values': [1, 24], 'tz': None, 'date_format': 'iso'}"
+    },
+    {
+     "applies": true,
+     "expected": "'{\"2022-06-01T05:00:00.500\":{\"a\":35},\"2022-06-01T20:00:00.500\":{\"a\":41}}'",
+     "observed": "'{\"2022-06-01T05:00:00.500\":{\"a\":35},\"2022-06-01T20:00:00.500\":{\"a\":41}}'",
+     "outcome": "right",
+     "payload": "{'api': 'df_index', 'timestamps': ['2022-06-01T05:00:00.500', '2022-06-01T20:00:00.500'], 'values': [35, 41], 'tz': None, 'date_format': 'iso'}"
+    },
+    {
+     "applies": true,
+     "expected": "'{\"2022-01-15T13:00:00.500\":47}'",
+     "observed": "'{\"2022-01-15T13:00:00.500\":47}'",
+     "outcome": "right",
+     "payload": "{'api': 'series_index', 'timestamps': ['2022-01-15T13:00:00.500'], 'values': [47], 'tz': None, 'date_format': 'iso'}"
+    },
+    {
+     "applies": true,
+     "expected": "'{\"2021-06-15T05:00:00.500\":{\"a\":42},\"2021-06-15T16:00:00.500\":{\"a\":32}}'",
+     "observed": "'{\"2021-06-15T05:00:00.500\":{\"a\":42},\"2021-06-15T16:00:00.500\":{\"a\":32}}'",
+     "outcome": "right",
+     "payload": "{'api': 'df_index', 'timestamps': ['2021-06-15T05:00:00.500', '2021-06-15T16:00:00.500'], 'values': [42, 32], 'tz': None, 'date_format': 'iso'}"
+    },
+    {
+     "applies": true,
+     "expected": "'[\"2021-12-15T06:00:00.500\",\"2021-12-15T17:00:00.500\",\"2021-12-15T07:00:00.500\"]'",
+     "observed": "'[\"2021-12-15T06:00:00.500\",\"2021-12-15T17:00:00.500\",\"2021-12-15T07:00:00.500\"]'",
+     "outcome": "right",
+     "payload": "{'api': 'series_values', 'timestamps': ['2021-12-15T06:00:00.500', '2021-12-15T17:00:00.500', '2021-12-15T07:00:00.500'], 'values': [14, 0, 49], 'tz': None, 'date_format': 'iso'}"
+    },
+    {
+     "applies": true,
+     "expected": "'{\"2021-06-15T16:00:00.250\":36,\"2021-06-15T13:00:00.250\":35}'",
+     "observed": "'{\"2021-06-15T16:00:00.250\":36,\"2021-06-15T13:00:00.250\":35}'",
+     "outcome": "right",
+     "payload": "{'api': 'series_index', 'timestamps': ['2021-06-15T16:00:00.250', '2021-06-15T13:00:00.250'], 'values': [36, 35], 'tz': None, 'date_format': 'iso'}"
+    }
+   ],
+   "workaround": {
+    "right": 136
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{\"2020-12-28T00:00:00.000\":0,\"2020-12-28T01:00:00.000\":1}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

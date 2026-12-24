@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.0.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 81
+    },
+    "other": {
+     "right": 319
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 81
+   },
+   "wrong_without_warning": 81
+  },
+  "example": {
+   "ok": true,
+   "output": "0   1970-01-01 00:00:00.000000002\n1   1970-01-01 00:00:00.000000002\n2   1970-01-01 00:00:00.000000002\nName: seen_at, dtype: datetime64[ns]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 81
+    },
+    "other": {
+     "right": 319
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[3, 3, 3, 3, 3]",
+     "observed": "[3, 3, 3, 3, 3]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'dtype': 'datetime_utc', 'func': 'nunique', 'callable': False, 'groups': ['b', 'b', 'b', 'b', 'b'], 'vals': [1, 1, 3, 4, 3]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 2, 2, 1]",
+     "observed": "[1, 2, 2, 1]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'dtype': 'datetime_utc', 'func': 'nunique', 'callable': False, 'groups': ['b', 'a', 'a', 'b'], 'vals': [3, 4, 1, 3]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 1, 2, 2]",
+     "observed": "[2, 1, 2, 2]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'dtype': 'datetime_utc', 'func': 'nunique', 'callable': False, 'groups': ['b', 'a', 'b', 'b'], 'vals': [4, 2, 1, 1]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 2, 2]",
+     "observed": "[1, 2, 2]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'dtype': 'datetime', 'func': 'nunique', 'callable': False, 'groups': ['b', 'a', 'a'], 'vals': [2, 2, 4]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 2, 2, 2, 2]",
+     "observed": "[2, 2, 2, 2, 2]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'dtype': 'datetime_utc', 'func': 'nunique', 'callable': False, 'groups': ['b', 'a', 'b', 'a', 'b'], 'vals': [3, 3, 2, 2, 3]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 2, 2]",
+     "observed": "[1, 2, 2]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'dtype': 'datetime_utc', 'func': 'nunique', 'callable': False, 'groups': ['b', 'a', 'a'], 'vals': [3, 4, 2]}"
+    }
+   ],
+   "workaround": {
+    "right": 81
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0    2\n1    2\n2    2\nName: seen_at, dtype: int64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

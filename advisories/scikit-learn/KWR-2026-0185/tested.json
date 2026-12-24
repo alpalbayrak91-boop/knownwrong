@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.8.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 60
+    },
+    "other": {
+     "right": 340
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 60
+   },
+   "wrong_without_warning": 60
+  },
+  "example": {
+   "ok": true,
+   "output": "[1.5, 1.5]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.9.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 60
+    },
+    "other": {
+     "right": 340
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[0.999999999793384]",
+     "observed": "[0.9999999941245363]",
+     "outcome": "right",
+     "payload": "{'n': 1200, 'p': 2, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
+    },
+    {
+     "applies": true,
+     "expected": "[8.497025963371136]",
+     "observed": "[8.496197916666667]",
+     "outcome": "right",
+     "payload": "{'n': 50, 'p': 2, 'ratio': 0.018, 'dtype': 'float16', 'y_dtype': 'float16', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'predict'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.9999999999150506]",
+     "observed": "[0.9999999976874171]",
+     "outcome": "right",
+     "payload": "{'n': 5000, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': True, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0000045282149388]",
+     "observed": "[0.9999997019767761]",
+     "outcome": "right",
+     "payload": "{'n': 3500, 'p': 2, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'predict'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.9999992861887783]",
+     "observed": "[0.999998407085026]",
+     "outcome": "right",
+     "payload": "{'n': 3, 'p': 5000, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.9999999999918467]",
+     "observed": "[0.99999999772266]",
+     "outcome": "right",
+     "payload": "{'n': 5000, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
+    }
+   ],
+   "workaround": {
+    "right": 60
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[1.0, 2.0]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 300
+    },
+    "other": {
+     "right": 49
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 349,
+   "unexpected": [],
+   "workaround": {
+    "right": 300
+   },
+   "wrong_without_warning": 300
+  },
+  "example": {
+   "ok": true,
+   "output": "1e-06\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 300
+    },
+    "other": {
+     "right": 49
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 349,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "60.00010025",
+     "observed": "60.00010025",
+     "outcome": "right",
+     "payload": "{'ns': 60000100250}"
+    },
+    {
+     "applies": true,
+     "expected": "3600.000100042",
+     "observed": "3600.000100042",
+     "outcome": "right",
+     "payload": "{'ns': 3600000100042}"
+    },
+    {
+     "applies": true,
+     "expected": "-3600.000000042",
+     "observed": "-3600.000000042",
+     "outcome": "right",
+     "payload": "{'ns': -3600000000042}"
+    },
+    {
+     "applies": true,
+     "expected": "-3600.00010025",
+     "observed": "-3600.00010025",
+     "outcome": "right",
+     "payload": "{'ns': -3600000100250}"
+    },
+    {
+     "applies": true,
+     "expected": "-86400.000000001",
+     "observed": "-86400.000000001",
+     "outcome": "right",
+     "payload": "{'ns': -86400000000001}"
+    },
+    {
+     "applies": true,
+     "expected": "3600.0001005",
+     "observed": "3600.0001005",
+     "outcome": "right",
+     "payload": "{'ns': 3600000100500}"
+    }
+   ],
+   "workaround": {
+    "right": 300
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1.5e-06\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

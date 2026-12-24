@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.0.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 103
+    },
+    "other": {
+     "right": 297
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 103
+   },
+   "wrong_without_warning": 103
+  },
+  "example": {
+   "ok": true,
+   "output": "24 24\n"
+  }
+ },
+ "fixed": {
+  "version": "1.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 103
+    },
+    "other": {
+     "right": 297
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "True",
+     "observed": "True",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': ['hello world'], 'dtype': 'string', 'deep': True}"
+    },
+    {
+     "applies": true,
+     "expected": "True",
+     "observed": "True",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': [None, 'a', 'alpha', 'a'], 'dtype': 'string', 'deep': True}"
+    },
+    {
+     "applies": true,
+     "expected": "True",
+     "observed": "True",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': ['', 'alpha'], 'dtype': 'string', 'deep': True}"
+    },
+    {
+     "applies": true,
+     "expected": "True",
+     "observed": "True",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': [None, 'hello world'], 'dtype': 'string', 'deep': True}"
+    },
+    {
+     "applies": true,
+     "expected": "True",
+     "observed": "True",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': ['hello world'], 'dtype': 'string', 'deep': True}"
+    },
+    {
+     "applies": true,
+     "expected": "True",
+     "observed": "True",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': ['alpha', '', 'hello world', None, '', 'a'], 'dtype': 'string', 'deep': True}"
+    }
+   ],
+   "workaround": {
+    "right": 103
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "24 185\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

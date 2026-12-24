@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.3.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 94
+  },
+  "example": {
+   "ok": true,
+   "output": "[]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.4.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'kind': 'series', 'axis': 0, 'index': [7, 7], 'values': [16, 7], 'before': 8, 'after': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'kind': 'dataframe', 'axis': 1, 'index': [3, 3, 3], 'values': [7, 8, 3], 'before': None, 'after': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'kind': 'series', 'axis': 0, 'index': [6, 6], 'values': [8, 16], 'before': None, 'after': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "[19, 13]",
+     "observed": "[19, 13]",
+     "outcome": "right",
+     "payload": "{'kind': 'dataframe', 'axis': 0, 'index': [2, 2], 'values': [19, 13], 'before': 2, 'after': 6}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'kind': 'series', 'axis': 0, 'index': [5, 5, 5, 5], 'values': [18, 8, 4, 0], 'before': 7, 'after': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[10, 19, 16]",
+     "observed": "[10, 19, 16]",
+     "outcome": "right",
+     "payload": "{'kind': 'series', 'axis': 0, 'index': [3, 3, 3], 'values': [10, 19, 16], 'before': 3, 'after': 4}"
+    }
+   ],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[10, 20, 30]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

@@ -1,0 +1,114 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 2,
+     "wrong": 104
+    },
+    "other": {
+     "right": 294
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[15.0, 32.25, 1.5]",
+     "observed": "[15.0, 32.25, 1.5]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'func': 'udf_id', 'vals': [15.0, 32.25, 1.5], 'group': [0, 2, 1], 'index': [2, 2, 2], 'engine': 'numba', 'sort': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[28.0, 78.5, 95.0]",
+     "observed": "[28.0, 78.5, 95.0]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'func': 'udf_double', 'vals': [14.0, 39.25, 47.5], 'group': [0, 0, 0], 'index': [1, 1, 1], 'engine': 'numba', 'sort': True}"
+    }
+   ],
+   "workaround": {
+    "right": 106
+   },
+   "wrong_without_warning": 104
+  },
+  "example": {
+   "ok": true,
+   "output": "3    80.0\n2    60.0\n1    40.0\n0    20.0\nName: vals, dtype: float64\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 106
+    },
+    "other": {
+     "right": 294
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[38.0, 32.5, 79.0]",
+     "observed": "[38.0, 32.5, 79.0]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'func': 'udf_double', 'vals': [19.0, 16.25, 39.5], 'group': [2, 1, 0], 'index': [1, 0, 0], 'engine': 'numba', 'sort': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[16.0, 80.5, 77.0, 51.5, 12.0]",
+     "observed": "[16.0, 80.5, 77.0, 51.5, 12.0]",
+     "outcome": "right",
+     "payload": "{'target': 'frame', 'func': 'udf_double', 'vals': [8.0, 40.25, 38.5, 25.75, 6.0], 'group': [2, 2, 0, 2, 0], 'index': [26, 24, 13, 8, -3], 'engine': 'numba', 'sort': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 80.5, 87.0, 3.5, 14.0]",
+     "observed": "[2.0, 80.5, 87.0, 3.5, 14.0]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'func': 'udf_double', 'vals': [1.0, 40.25, 43.5, 1.75, 7.0], 'group': [1, 0, 0, 0, 0], 'index': [2, 1, 0, 0, 0], 'engine': 'numba', 'sort': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[34.0, 28.5, 81.0]",
+     "observed": "[34.0, 28.5, 81.0]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'func': 'udf_double', 'vals': [17.0, 14.25, 40.5], 'group': [2, 2, 1], 'index': [24, 6, 1], 'engine': 'numba', 'sort': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[14.0, 70.5, 81.0, 77.5, 80.0]",
+     "observed": "[14.0, 70.5, 81.0, 77.5, 80.0]",
+     "outcome": "right",
+     "payload": "{'target': 'frame', 'func': 'udf_double', 'vals': [7.0, 35.25, 40.5, 38.75, 40.0], 'group': [0, 0, 0, 0, 0], 'index': [-6, 7, 25, -9, -10], 'engine': 'numba', 'sort': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[15.0, 32.25, 1.5]",
+     "observed": "[15.0, 32.25, 1.5]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'func': 'udf_id', 'vals': [15.0, 32.25, 1.5], 'group': [0, 2, 1], 'index': [2, 2, 2], 'engine': 'numba', 'sort': False}"
+    }
+   ],
+   "workaround": {
+    "right": 106
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "3    20.0\n2    40.0\n1    60.0\n0    80.0\nName: vals, dtype: float64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

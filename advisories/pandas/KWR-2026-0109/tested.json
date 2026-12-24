@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 94
+  },
+  "example": {
+   "ok": true,
+   "output": "route\nA   -35583 days +08:04:14.381741568\nName: elapsed, dtype: timedelta64[ns]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.3.4",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000]",
+     "observed": "[1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000]",
+     "outcome": "right",
+     "payload": "{'target': 'frame', 'method': 'transform', 'dtype': 'datetime', 'groups': [1, 1, 1, 1, 1, 1], 'days': [6, 4, 10, None, 8, 10]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1578355200000000000, 1578182400000000000]",
+     "observed": "[1578355200000000000, 1578182400000000000]",
+     "outcome": "right",
+     "payload": "{'target': 'frame', 'method': 'agg', 'dtype': 'datetime', 'groups': [1, 2, 1, 2], 'days': [6, 4, None, 4]}"
+    },
+    {
+     "applies": true,
+     "expected": "[432000000000000, 432000000000000, 432000000000000]",
+     "observed": "[432000000000000, 432000000000000, 432000000000000]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'method': 'transform', 'dtype': 'timedelta', 'groups': [1, 1, 1], 'days': [10, None, 0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[345600000000000]",
+     "observed": "[345600000000000]",
+     "outcome": "right",
+     "payload": "{'target': 'frame', 'method': 'mean', 'dtype': 'timedelta', 'groups': [2, 2, 2, 2, 2], 'days': [6, 4, None, 2, 4]}"
+    },
+    {
+     "applies": true,
+     "expected": "[172800000000000, 691200000000000]",
+     "observed": "[172800000000000, 691200000000000]",
+     "outcome": "right",
+     "payload": "{'target': 'frame', 'method': 'agg', 'dtype': 'timedelta', 'groups': [2, 1, 2], 'days': [8, 2, None]}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 864000000000000, 0, 0, 864000000000000]",
+     "observed": "[0, 864000000000000, 0, 0, 864000000000000]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'method': 'transform', 'dtype': 'timedelta', 'groups': [2, 1, 2, 2, 1], 'days': [None, 10, 0, 0, None]}"
+    }
+   ],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "route\nA   2 days\nName: elapsed, dtype: timedelta64[ns]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}

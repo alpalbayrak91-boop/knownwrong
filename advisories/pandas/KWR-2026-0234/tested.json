@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 52
+    },
+    "other": {
+     "right": 348
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 52
+   },
+   "wrong_without_warning": 52
+  },
+  "example": {
+   "ok": true,
+   "output": "['caf crme', 'Mller']\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 52
+    },
+    "other": {
+     "right": 348
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['\\xa0']",
+     "observed": "['\\xa0']",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['a\\xa0b'], 'method': 'replace', 'pat': '\\\\S', 'flags': 0, 'repl': ''}"
+    },
+    {
+     "applies": true,
+     "expected": "['', '', '\\xa0']",
+     "observed": "['', '', '\\xa0']",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['cafe', 'caf\u00e9', 'a\\xa0b'], 'method': 'replace', 'pat': '\\\\w+', 'flags': 0, 'repl': ''}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, False, True]",
+     "observed": "[True, False, True]",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['\u00e9clair', '\\xa0', 'M\u00fcller'], 'method': 'match', 'pat': '\\\\w', 'flags': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[True]",
+     "observed": "[True]",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['caf\u00e9'], 'method': 'contains', 'pat': '\\\\bcaf\u00e9\\\\b', 'flags': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True]",
+     "observed": "[True, True]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'dtype': 'string[pyarrow]', 'values': ['\u0662\u0663', 'naive'], 'method': 'fullmatch', 'pat': '\\\\w+', 'flags': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "['', 'hello world']",
+     "observed": "['', 'hello world']",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'dtype': 'string[pyarrow]', 'values': ['caf\u00e9', 'hello world'], 'method': 'replace', 'pat': '\\\\bcaf\u00e9\\\\b', 'flags': 0, 'repl': ''}"
+    }
+   ],
+   "workaround": {
+    "right": 52
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['caf\u00e9 cr\u00e8me', 'M\u00fcller']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51579594910"
+}
