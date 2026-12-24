@@ -142,22 +142,25 @@ def verdict(results):
     return "raises" if any(o == "raises" for o in trig) else "fixed"
 
 
-def run_rule(cases_path, rule_path, n=400, seed=1):
+def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
     """Test the documented condition and workaround on ``n`` different random payloads.
 
     ``condition`` counts the outcomes of the package separately for payloads that meet the condition and for the rest.
     On an affected release a perfect condition gives only "wrong" for the first and only "right" for the second; on a
     fixed release everything is right. ``workaround`` counts the outcomes of the workaround on payloads that meet it.
+    ``sampler_path`` names a file whose sample() is used instead of the one in rule.py, so that a reviewer can attack the
+    condition with other inputs than its author thought of.
     """
     try:
         mod, rule = load(cases_path), load(rule_path)
+        draw = (load(sampler_path) if sampler_path else rule).sample
         rng, seen = random.Random(seed), set()
         count = {"applies": {}, "other": {}}
         around, silent, odd = {}, 0, []
         for _ in range(20 * n):
             if len(seen) >= n:
                 break
-            payload = rule.sample(rng)
+            payload = draw(rng)
             if not is_plain(payload):
                 raise TypeError("sample() must return plain Python data")
             key = repr(payload)
@@ -225,13 +228,13 @@ def run(path):
 
 def main(argv):
     """python harness.py cases.py [cases.py ...]         -> one JSON line per file
-    python harness.py --rule cases.py rule.py N SEED  -> one JSON line
+    python harness.py --rule cases.py rule.py N SEED [other_sampler.py]  -> one JSON line
     python harness.py --variants variants.py          -> one JSON line"""
     if argv[:1] == ["--variants"]:
         sys.stdout.write("KNOWNWRONG " + json.dumps(run_variants(argv[1])) + "\n")
         return 0
     if argv[:1] == ["--rule"]:
-        res = run_rule(argv[1], argv[2], int(argv[3]), int(argv[4]))
+        res = run_rule(argv[1], argv[2], int(argv[3]), int(argv[4]), *argv[5:6])
         res["python"] = "%d.%d.%d" % sys.version_info[:3]
         sys.stdout.write("KNOWNWRONG " + json.dumps(res, sort_keys=True) + "\n")
         return 0
