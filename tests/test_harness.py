@@ -118,3 +118,12 @@ def test_a_failing_rule_is_reported(tmp_path):
 ])
 def test_rule_source(source, problem):
     assert any(problem in b for b in model.check_rule(source))
+
+
+def test_a_reviewer_can_bring_other_inputs(tmp_path):
+    (tmp_path / "cases.py").write_text(GOOD.replace("{observed}", "p * 10 if p % 2 == 0 or p > 5000 else 11"))
+    (tmp_path / "rule.py").write_text(RULE.replace("{applies}", "p % 2 == 1").replace("{workaround}", "p * 10"))
+    (tmp_path / "mine.py").write_text("def sample(rng):\n    return rng.randrange(10000)\n")
+    paths = [str(tmp_path / f) for f in ("cases.py", "rule.py", "mine.py")]
+    assert not model.rule_problems({"affected": {"version": "1", "rule": harness.run_rule(*paths[:2])}})
+    assert "too broad" in model.rule_problems({"affected": {"version": "1", "rule": harness.run_rule(*paths[:2], 400, 1, paths[2])}})[0]

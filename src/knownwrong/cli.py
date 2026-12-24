@@ -176,13 +176,17 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
     """Test the documented condition, the workaround and the example of each advisory. Writes tested.json next to them."""
     todo = [a for a in model.load_all(database(args.db)) if (not args.package or a.package == args.package)
             and (not args.ids or a.id in args.ids)]
+    if args.sampler and len(todo) != 1:
+        print("--sampler needs exactly one --ids", file=sys.stderr)
+        return 2
     bad = 0
     for package in sorted({a.package for a in todo}):
         group = [a for a in todo if a.package == package]
-        for aid, res in measure.test_rules(package, group, args.n, args.seed).items():
+        for aid, res in measure.test_rules(package, group, args.n, args.seed, args.sampler and Path(args.sampler)).items():
             a = next(x for x in group if x.id == aid)
-            (a.path / "tested.json").write_text(json.dumps({**res, "run": args.run_url}, indent=1) + "\n")
-            problems = model.validate(a) + scan.example_problems(a) + a.open_problems
+            if not args.sampler:
+                (a.path / "tested.json").write_text(json.dumps({**res, "run": args.run_url}, indent=1) + "\n")
+            problems = model.validate(a) + scan.example_problems(a) + model.rule_problems(res)
             for p in problems:
                 bad += 1
                 print(f"{aid}: {p}")
@@ -296,6 +300,7 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("--ids", nargs="*")
     u.add_argument("-n", type=int, default=400, help="random inputs per advisory and release")
     u.add_argument("--seed", type=int, default=1)
+    u.add_argument("--sampler", help="file with another sample(rng), to attack the condition of one entry; nothing is recorded")
     u.add_argument("--run-url", default="")
     u.set_defaults(func=cmd_test_rules)
     b = sub.add_parser("probe", help="compare neighbouring calls on the affected and the fixed release (needs uv)")
