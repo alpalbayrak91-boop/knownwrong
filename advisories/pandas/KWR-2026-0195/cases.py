@@ -1,4 +1,6 @@
 """pandas.Timestamp.isoformat(timespec='nanoseconds') inserts a stray '.000000' when microsecond is zero."""
+import datetime
+from zoneinfo import ZoneInfo
 
 
 def cases():
@@ -9,6 +11,8 @@ def cases():
         ("pre-1970 whole second, ns timespec", True, {"ts": "1969-12-31 23:59:59", "ns": 0, "spec": "nanoseconds", "sep": "T", "tz": None, "unit": "ns"}),
         ("UTC tz-aware whole second, ns timespec", True, {"ts": "2023-01-01 00:00:00", "ns": 0, "spec": "nanoseconds", "sep": "T", "tz": "UTC", "unit": "ns"}),
         ("unit='s' whole second, ns timespec", True, {"ts": "2023-01-01 00:00:00", "ns": 0, "spec": "nanoseconds", "sep": "T", "tz": None, "unit": "s"}),
+        ("America/New_York tz-aware whole second, ns timespec", True, {"ts": "2023-06-15 12:34:56", "ns": 0, "spec": "nanoseconds", "sep": "T", "tz": "America/New_York", "unit": "ns"}),
+        ("unit='s' truncating microseconds to zero, ns timespec", True, {"ts": "2023-06-15 12:34:56.000001", "ns": 0, "spec": "nanoseconds", "sep": "T", "tz": "UTC", "unit": "s"}),
         # Near misses
         ("one microsecond, ns timespec", False, {"ts": "2023-01-01 00:00:00", "ns": 1000, "spec": "nanoseconds", "sep": "T", "tz": None, "unit": "ns"}),
         ("nonzero microseconds and nanoseconds", False, {"ts": "2023-06-15 12:34:56.500000", "ns": 7, "spec": "nanoseconds", "sep": "T", "tz": None, "unit": "ns"}),
@@ -31,21 +35,41 @@ def observed(p):
     return ts.isoformat(sep=p.get("sep", "T"), timespec=p["spec"])
 
 
-def expected(p):
-    # Format according to ISO 8601 with the requested separator, timespec, and optional UTC offset.
+def _effective_parts(p):
     date_part, time_part = p["ts"].split(" ")
     hh, mm, ss = time_part.split(":")
     second_text, _, fraction = ss.partition(".")
     microsecond = int(fraction.ljust(6, "0")[:6]) if fraction else 0
-
     second = int(second_text)
-    within_second_ns = microsecond * 1000 + p["ns"]
+    unit = p.get("unit", "ns")
+    if p["ns"]:
+        within_second_ns = microsecond * 1000 + p["ns"]
+    else:
+        if unit == "s":
+            microsecond = 0
+        elif unit == "ms":
+            microsecond = (microsecond // 1000) * 1000
+        within_second_ns = microsecond * 1000
     second += within_second_ns // 1_000_000_000
     fraction_ns = within_second_ns % 1_000_000_000
+    return date_part, hh, mm, second, fraction_ns
 
+
+def expected(p):
+    date_part, hh, mm, second, fraction_ns = _effective_parts(p)
     sep = p.get("sep", "T")
     tz = p.get("tz")
-    suffix = "+00:00" if tz == "UTC" else ""
+    if tz is None:
+        suffix = ""
+    elif tz == "UTC":
+        suffix = "+00:00"
+    else:
+        dt = datetime.datetime.fromisoformat(f"{date_part}T{hh}:{mm}:{second:02d}").replace(tzinfo=ZoneInfo(tz))
+        off = dt.utcoffset()
+        total_min = int(off.total_seconds() // 60)
+        sign = "+" if total_min >= 0 else "-"
+        total_min = abs(total_min)
+        suffix = f"{sign}{total_min // 60:02d}:{total_min % 60:02d}"
     base = "%s%s%s:%s:%02d" % (date_part, sep, hh, mm, second)
     spec = p["spec"]
     if spec == "nanoseconds":

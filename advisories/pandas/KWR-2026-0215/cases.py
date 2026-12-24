@@ -33,7 +33,10 @@ def cases():
 
 
 def _make_obj(pd, p):
+    unit = p.get("unit", "ns")
     s = pd.Series(p["ts"], dtype="datetime64[ns]")
+    if unit != "ns":
+        s = s.astype(f"datetime64[{unit}]")
     if p["container"] == "Series":
         return s
     if p["container"] == "DatetimeIndex":
@@ -45,7 +48,14 @@ def _make_obj(pd, p):
 
 def _to_out(pd, res, container):
     vals = res["t"] if container == "DataFrame" else res
-    return [None if pd.isna(v) else int(v.value) for v in vals]
+    out = []
+    for v in vals:
+        if pd.isna(v):
+            out.append(None)
+        else:
+            ts = pd.Timestamp(v)
+            out.append(int(ts.as_unit("ns").value) if hasattr(ts, "as_unit") else int(ts.value))
+    return out
 
 
 def observed(p):

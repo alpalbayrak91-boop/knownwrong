@@ -56,11 +56,9 @@ def applies(p):
     if "other" in p:
         values = [float("nan") if v is None else float(v) for v in p["values"]]
         fill = float("nan") if p["fill"] == "nan" else float(p["fill"])
-        # The comparison mask's fill_value is the op applied to fill vs fill.
         mask_fill = _cmp(p["op"], fill, fill)
         def is_fill(x):
             return x != x if fill != fill else x == fill
-        # Binary op stores every position where either side differs from fill.
         stored = [i for i, (v, o) in enumerate(zip(values, p["other"]))
                   if not is_fill(v) or not is_fill(float(o))]
         return any(_cmp(p["op"], values[i], float(p["other"][i])) == mask_fill for i in stored)

@@ -14,6 +14,8 @@ def cases():
          {"unit": "s", "tz": "America/New_York", "values": vals, "groups": [0, 0, 1, 1], "field": "year", "container": "frame"}),
         ("arrow ms UTC, UDF returns len", True,
          {"unit": "ms", "tz": "UTC", "values": vals, "groups": [0, 0, 1, 1], "field": "len", "container": "series"}),
+        ("arrow s naive, UDF returns hour", True,
+         {"unit": "s", "tz": None, "values": ["2012-01-01 05:00:00", "2012-01-02 06:00:00", "2013-01-01 07:00:00", "2013-01-02 08:00:00"], "groups": [0, 0, 1, 1], "field": "hour", "container": "series"}),
         ("arrow ns UTC, UDF returns the timestamp itself", False,
          {"unit": "ns", "tz": "UTC", "values": vals, "groups": [0, 0, 1, 1], "field": "self", "container": "series"}),
         ("arrow ns UTC, UDF returns a string", False,
@@ -41,9 +43,17 @@ def observed(p):
     import pyarrow as pa
     import pandas as pd
 
-    dtype = pd.ArrowDtype(pa.timestamp(unit=p["unit"], tz=p["tz"]))
-    dti = pd.to_datetime(p["values"], utc=(p["tz"] is not None)).astype(dtype)
-    df = pd.DataFrame({"a": p["groups"], "b": dti})
+    unit = p["unit"]
+    tz = p["tz"]
+    pa_type = pa.timestamp(unit=unit, tz=tz)
+    dtype = pd.ArrowDtype(pa_type)
+    if tz is not None:
+        s = pd.Series(pd.to_datetime(p["values"], utc=True).astype(dtype))
+    else:
+        dts = [datetime.datetime.fromisoformat(v) for v in p["values"]]
+        arr = pa.array(dts, type=pa.timestamp("us")).cast(pa_type)
+        s = pd.Series(arr, dtype=dtype)
+    df = pd.DataFrame({"a": p["groups"], "b": s})
     func = _make_func(p["field"])
     if p.get("container", "series") == "frame":
         result = df.groupby("a").agg(func)["b"]

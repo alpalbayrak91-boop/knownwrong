@@ -3,20 +3,23 @@ import random
 
 def sample(rng: random.Random):
     op = rng.choice(["value_counts", "groupby_size"])
-    ncols = rng.choice([2, 3])
+    ncols = rng.choice([1, 2, 2, 3]) if op == "groupby_size" else rng.choice([2, 3])
     cols = [chr(65 + i) for i in range(ncols)]
-    nrows = rng.randint(2, 6)
+    nrows = rng.randint(1, 6)
     dict_cols = [c for c in cols if rng.random() < 0.5]
     if not dict_cols and rng.random() < 0.7:
         dict_cols = [rng.choice(cols)]
     ordered = rng.random() < 0.4
     other_arrow = rng.random() < 0.6
     dropna = rng.random() < 0.3
-    if ncols == 3 and rng.random() < 0.4:
+    if op == "groupby_size":
+        sub_k = rng.randint(1, ncols)
+        subset = rng.sample(cols, sub_k)
+    elif ncols == 3 and rng.random() < 0.4:
         subset = rng.sample(cols, 2)
     else:
         subset = list(cols)
-    pools = [["a1", "a2", None], ["b1", "b2", None], ["c1", "c2", None]]
+    pools = [["a1", "a2", "", None], ["b1", "b2", "", None], ["c1", "c2", "", None]]
     rows = []
     for _ in range(nrows):
         rows.append([rng.choice(pools[j]) for j in range(ncols)])
@@ -32,7 +35,11 @@ def sample(rng: random.Random):
 
 
 def applies(p):
-    if p["dropna"] or len(p["subset"]) < 2:
+    if p["dropna"]:
+        return False
+    if p["op"] == "value_counts" and len(p["subset"]) < 2:
+        return False
+    if len(p["subset"]) < 1:
         return False
     ncols = len(p["rows"][0])
     cols = [chr(65 + i) for i in range(ncols)]

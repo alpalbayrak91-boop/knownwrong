@@ -29,7 +29,14 @@ def _make_df(p):
 
     dtype = p["dtype"]
     c1 = [p["old"], p["old"]]
-    c2 = ["k", "k"] if dtype == "object" else ([10, 10] if dtype == "int64" else [10.0, 10.0])
+    if dtype == "object":
+        c2 = ["k", "k"]
+    elif dtype == "int64":
+        c2 = [10, 10]
+    elif dtype == "bool":
+        c2 = [True, True]
+    else:
+        c2 = [10.0, 10.0]
     if p["split"]:
         df = pd.DataFrame({"c1": pd.Series(c1, dtype=dtype)})
         if p.get("diff_dtype", False):
@@ -68,8 +75,16 @@ def observed(p):
 
     r = p.get("read", "to_numpy")
     val = df.iloc[0, 0] if r == "iloc" else df.to_numpy()[0, 0]
-    return str(val) if p["dtype"] == "object" else float(val)
+    if p["dtype"] == "object":
+        return str(val)
+    if p["dtype"] == "bool":
+        return bool(val)
+    return float(val)
 
 
 def expected(p):
-    return str(p["new"]) if p["dtype"] == "object" else float(p["new"])
+    if p["dtype"] == "object":
+        return str(p["new"])
+    if p["dtype"] == "bool":
+        return bool(p["new"])
+    return float(p["new"])

@@ -1,10 +1,14 @@
 id = "KWR-2026-0317"
 package = "pandas"
-title = "DataFrame.sparse.from_spmatrix shifts and drops nonzeros after an explicit zero in any column"
-symbols = ["pandas.DataFrame.sparse.from_spmatrix"]
-condition = "Any column of the scipy sparse matrix (CSC, CSR, COO, LIL, or DOK) has an explicitly stored zero at a smaller row index than a nonzero value in that same column."
-consequence = "Values in that column shift onto later nonzero rows and trailing nonzeros silently become 0.0 while the shape looks right."
-workaround = "Call eliminate_zeros() on a CSC or CSR copy of the matrix before calling DataFrame.sparse.from_spmatrix."
+title = "from_spmatrix shifts and drops nonzero values after an explicit zero in any column"
+symbols = [
+    "pandas.DataFrame.sparse.from_spmatrix",
+    "pandas.arrays.SparseArray.from_spmatrix",
+]
+condition = "A SciPy sparse matrix (CSC, CSR, COO, LIL, DOK, or BSR) has an explicitly stored zero above a nonzero value in the same column when passed to DataFrame.sparse.from_spmatrix or SparseArray.from_spmatrix."
+consequence = "Values in that column shift into later nonzero rows and trailing nonzeros silently turn into 0.0 while the table shape still looks right."
+workaround = "Convert a copy to CSC or CSR and call eliminate_zeros() before calling from_spmatrix."
+limits = "Pandas 3.0.0 through 3.0.6 gave imprecise results on the stored cases; 3.1.0 and later are verified fixed."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/29814"

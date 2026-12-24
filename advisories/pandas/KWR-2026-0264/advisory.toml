@@ -1,14 +1,15 @@
 id = "KWR-2026-0264"
 package = "pandas"
-title = "Index.is_unique and monotonicity flags return False on slices after the parent was checked"
+title = "Index uniqueness and sort-order flags wrongly return False on slices"
 symbols = [
     "pandas.Index.is_unique",
     "pandas.Index.is_monotonic_increasing",
     "pandas.Index.is_monotonic_decreasing",
 ]
-condition = "After is_unique is checked on a non-unique Index (or monotonicity on a one-way monotonic Index), a slice (with or without .copy()) becomes unique (or constant/length<=1) yet inherits the parent's cached False flag."
-consequence = "Uniqueness or monotonicity checks on the sliced Index silently return False even when the slice is visibly unique or constant, steering validation or fast paths down the wrong branch."
-workaround = "Construct a fresh index before checking the property, for example pd.Index(sliced.to_numpy()) or pd.Index(sliced.tolist())."
+condition = "After checking is_unique on an Index with duplicates, or checking monotonicity on an Index sorted in only one direction, a slice (even with .copy()) becomes unique, constant, or has fewer than two items."
+consequence = "The slice reuses the parent's cached False flag, so is_unique, is_monotonic_increasing, or is_monotonic_decreasing wrongly returns False on the slice."
+workaround = "Rebuild a new Index from the slice values before checking, for example pd.Index(sliced.tolist(), dtype=sliced.dtype) or pd.Index(sliced.to_numpy())."
+limits = "MultiIndex is not affected."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/57911"

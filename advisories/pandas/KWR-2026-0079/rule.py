@@ -32,10 +32,10 @@ def sample(rng: random.Random):
         op = rng.choice(["get_indexer", "get_indexer_for", "series_reindex", "df_reindex"])
 
     start = datetime.date(2019, rng.randint(1, 12), rng.randint(1, 20)).isoformat()
-    n = rng.randint(350, 500)
+    n = rng.choice([3, 5, 10, 25, 26, 50, 400])
     p_tmp = {"start": start, "n": n, "idx_order": idx_order}
     days = _index_days(p_tmp)
-    present_sample = rng.sample(days, 6)
+    present_sample = rng.sample(days, min(6, len(days)))
     missing_day = (datetime.date.fromisoformat(start) - datetime.timedelta(days=10)).isoformat()
     pool = present_sample + [missing_day]
 
@@ -69,7 +69,7 @@ def applies(p):
         return False
     days_set = set(_index_days(p))
     if p["idx_order"] == "dup":
-        return any(t in days_set for _, t in non_nat)
+        return any(k == "nat" or t in days_set for k, t in p["targets"])
     return any(k == "date" and t in days_set for k, t in non_nat)
 
 

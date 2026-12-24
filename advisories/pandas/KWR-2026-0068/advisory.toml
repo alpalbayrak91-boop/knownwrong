@@ -1,10 +1,11 @@
 id = "KWR-2026-0068"
 package = "pandas"
-title = "DataFrame.value_counts and groupby with dropna=False mislabel nulls in PyArrow dictionary columns"
+title = "value_counts and groupby with dropna=False mislabel nulls in PyArrow dictionary columns"
 symbols = ["pandas.DataFrame.value_counts", "pandas.DataFrame.groupby"]
-condition = "value_counts(dropna=False) or groupby(..., dropna=False) groups by at least two columns, including a PyArrow string dictionary column (ordered or unordered) that contains at least one null."
+condition = "groupby(..., dropna=False) on one or more columns, or DataFrame.value_counts(dropna=False) on two or more columns, includes a PyArrow dictionary column (string or numeric, ordered or unordered) that contains at least one null."
 consequence = "Nulls in the dictionary column are silently labeled as a real category (or dropped entirely when all values are null), merging distinct groups and corrupting counts or aggregates."
-workaround = "Cast the PyArrow dictionary column to string[pyarrow] or object before calling value_counts or groupby."
+workaround = "Cast the PyArrow dictionary column to a non-dictionary dtype (such as string[pyarrow] or object) before calling value_counts or groupby."
+limits = "Single-column DataFrame.value_counts on a PyArrow dictionary column raises an error rather than returning a silent wrong answer."
 keywords = { dropna = false }
 kind = "wrong rows or labels"
 typical = "rare"

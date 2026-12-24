@@ -1,6 +1,6 @@
 id = "KWR-2026-0118"
 package = "pandas"
-title = "Timedelta, TimedeltaIndex, Series and DataFrame mul/div by a whole-numbered float round results in float64"
+title = "Multiplying or dividing large Timedelta values by whole-numbered floats loses precision"
 symbols = [
     "pandas.Timedelta.__mul__",
     "pandas.Timedelta.__rmul__",
@@ -19,9 +19,10 @@ symbols = [
     "pandas.DataFrame.__truediv__",
     "pandas.DataFrame.__floordiv__",
 ]
-condition = "A Timedelta, TimedeltaIndex, or timedelta64 Series/DataFrame is multiplied or divided (/, //) by a nonzero whole-numbered float (including numpy floats) and the exact integer tick count exceeds 2**53 or differs from its float64-rounded result while staying in int64 bounds."
-consequence = "The result silently holds the rounded float64 tick count instead of the exact integer one, e.g. 9007199254740992 ns instead of 9007199254740993 ns. Timedelta.min * 1.0 and Timedelta.max * 1.0 raise instead of returning the original value."
-workaround = "Convert the whole-numbered float operand to a Python int before multiplying or floor-dividing (td * int(other) or td // int(other)). On pandas 3.0.6, Timedelta true division by an int also rounds through float64, so use // int(other) instead of / int(other)."
+condition = "You multiply or divide a Timedelta, TimedeltaIndex, or timedelta Series or DataFrame by a nonzero whole-numbered float (or divide a single Timedelta by an integer with /), and the duration has more than 2**53 ticks so floating-point rounding changes the exact integer tick count."
+limits = "Random tests cover nanosecond and microsecond units with scalar operands. Multiplying a timedelta Series by a one-dimensional float array is still rounded in pandas 3.1.0."
+consequence = "The result silently stores a rounded tick count instead of the exact duration (for example 9007199254740992 ns instead of 9007199254740993 ns). Multiplying Timedelta.min or Timedelta.max by 1.0 raises an overflow error instead of returning the value unchanged."
+workaround = "Convert whole-numbered floats to a Python integer before multiplying or floor-dividing (td * int(x) or td // int(x)). For single Timedelta division on affected versions, use integer floor division (//) instead of true division (/)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/66551"

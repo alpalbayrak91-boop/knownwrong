@@ -25,7 +25,7 @@ def sample(rng: random.Random):
         for _ in vals:
             row.append(float(rng.randint(1, 10)))
         rows.append(row)
-    select = rng.choice([None, None, vals[:1]]) if not external else None
+    select = rng.choice([None, None, vals[:1], vals[0]]) if not external else None
     return {"rows": rows, "keys": keys, "vals": vals, "as_index": as_index,
             "select": select, "external": external}
 
@@ -39,16 +39,20 @@ def workaround(p):
 
     keys, vals = p["keys"], p["vals"]
     df = pd.DataFrame(p["rows"], columns=keys + vals)
+    sel = p.get("select")
     if p.get("external"):
         gb = df[vals].groupby(df[keys[0]], as_index=True)
         out = gb.describe()
     else:
         by = keys[0] if len(keys) == 1 else keys
         gb = df.groupby(by, as_index=True)
-        if p.get("select"):
-            gb = gb[p["select"]]
+        if sel is not None:
+            gb = gb[sel]
         out = gb.describe()
         if not p["as_index"]:
             out = out.reset_index()
-    columns = [str(col[0]) if isinstance(col, tuple) else str(col) for col in out.columns]
+    if isinstance(sel, str):
+        columns = [str(col) for col in out.columns]
+    else:
+        columns = [str(col[0]) if isinstance(col, tuple) else str(col) for col in out.columns]
     return {"columns": columns, "values": out.to_numpy().tolist()}

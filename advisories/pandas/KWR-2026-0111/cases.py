@@ -12,6 +12,7 @@ def cases():
         ("1 s + 500 ns", True, {"ns": 1_000_000_500}),
         ("negative 1 ns", True, {"ns": -1}),
         ("negative 1 us + 500 ns", True, {"ns": -1500}),
+        ("10000 days + 400 ns", True, {"ns": 10000 * 86400 * 1_000_000_000 + 400}),
         # Near misses
         ("1 microsecond", False, {"ns": 1000}),
         ("100 microseconds", False, {"ns": 100_000}),
@@ -28,8 +29,6 @@ def observed(p):
 
 
 def expected(p):
-    # Split into integer floor seconds and non-negative sub-second residual,
-    # matching IEEE-754 float64 division and avoiding cancellation errors.
     floor_s, residual = divmod(p["ns"], 1_000_000_000)
     if residual == 0:
         return float(floor_s)
@@ -37,4 +36,4 @@ def expected(p):
 
 
 def same(a, b):
-    return math.isclose(a, b, rel_tol=1e-15, abs_tol=1e-300)
+    return math.isclose(a, b, rel_tol=3e-16, abs_tol=1e-300)

@@ -1,10 +1,11 @@
 id = "KWR-2026-0193"
 package = "pandas"
-title = "DataFrame.at assignment writes to a stale cache after take on an unconsolidated frame"
+title = "DataFrame.at writes to a stale cache after row selection on separately added columns"
 symbols = ["pandas.DataFrame.at", "pandas.DataFrame.to_numpy", "pandas.DataFrame.iloc"]
-condition = "A DataFrame has separately added columns of the same dtype, the target column is accessed (df[col]), a take-based row selection (df[mask], df.take, df.iloc[list], or df.loc[mask]) runs, and then df.at[row, col] sets a new value."
+condition = "Two or more columns of the same NumPy dtype (object, int64, float64, or bool) are added separately, one column is read via df[col], a row selection (mask, take, or index list) runs, and df.at assigns a different value."
 consequence = "df.at returns the new value, while to_numpy(), iloc, and print(df) silently keep showing the old value, hiding the lost write."
 workaround = "Assign with df.loc[row, col] = val or df.iat[i, j] = val, or call df = df.copy() before assigning with df.at."
+limits = "Does not affect datetime64 or nullable extension columns such as Int64."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/35521"

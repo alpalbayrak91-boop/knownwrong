@@ -60,8 +60,6 @@ def observed(p):
 
 
 def expected(p):
-    # A Timedelta stores an exact integer tick count; a whole-numbered float has an
-    # exact integer equivalent, so binary64 rounding must not change the result.
     unit = p.get("unit", "ns")
     scale = {"ns": 1, "us": 1000, "ms": 1_000_000, "s": 1_000_000_000}[unit]
     v = p["value"]
@@ -71,11 +69,9 @@ def expected(p):
     if p["op"] in ("mul", "rmul"):
         ticks = v * other
     elif p["op"] == "truediv":
-        # Integer division truncates toward zero.
         q = abs(v) // abs(other)
         ticks = q if (v >= 0) == (other > 0) else -q
     elif p.get("container", "Timedelta") != "Timedelta":
-        # TimedeltaIndex/Series/DataFrame floordiv truncates toward zero in pandas.
         q = abs(v) // abs(other)
         ticks = q if (v >= 0) == (other > 0) else -q
     else:

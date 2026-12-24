@@ -1,6 +1,6 @@
 id = "KWR-2026-0079"
 package = "pandas"
-title = "DatetimeIndex.get_indexer and reindex miss date targets after a datetime in mixed lists"
+title = "DatetimeIndex lookup and reindex miss date objects after a datetime in mixed lists"
 symbols = [
     "pandas.DatetimeIndex.get_indexer",
     "pandas.DatetimeIndex.get_indexer_for",
@@ -8,9 +8,11 @@ symbols = [
     "pandas.DataFrame.reindex",
     "pandas.api.types.infer_dtype",
 ]
-condition = "A tz-naive DatetimeIndex (with or without a frequency, in any order) is indexed or reindexed with a list whose first non-NaT target is a Timestamp or datetime.datetime followed by at least one matching datetime.date."
-consequence = "Present datetime.date targets silently resolve to -1 (or NaN in reindex) while Timestamp entries still match, and duplicate indexes return -1 for all targets."
-workaround = "Convert all targets to pd.Timestamp (or wrap them with pd.DatetimeIndex(targets)) before calling get_indexer or reindex."
+condition = "A timezone-naive DatetimeIndex (in any order, with or without a frequency) is looked up or reindexed with a list whose first non-missing item is a Timestamp or datetime followed by a matching datetime.date."
+consequence = "Present datetime.date targets silently resolve to -1 (or NaN in reindex) while Timestamp targets still match, and duplicate indexes with get_indexer_for return -1 for all targets."
+workaround = "Convert all targets to pd.Timestamp or wrap them in pd.DatetimeIndex(targets) before calling get_indexer, get_indexer_for, or reindex."
+right_by_chance = "On small indexes (especially 25 items or fewer), a datetime.date target can occasionally land in the same hash bucket as its matching Timestamp and match by coincidence."
+limits = "Duplicate indexes are only valid with get_indexer_for, where all targets return -1 when the condition holds."
 kind = "wrong join or match"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/33741"

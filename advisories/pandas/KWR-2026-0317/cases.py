@@ -42,6 +42,11 @@ def observed(p):
         matrix = matrix.tolil()
     elif p["format"] == "dok":
         matrix = matrix.todok()
+    elif p["format"] == "bsr":
+        matrix = matrix.tobsr()
+    if p.get("target", "df") == "array" and p["shape"][1] == 1:
+        arr = pd.arrays.SparseArray.from_spmatrix(matrix)
+        return [[float(v)] for v in arr.to_dense().tolist()]
     frame = pd.DataFrame.sparse.from_spmatrix(matrix)
     return [[float(value) for value in row] for row in frame.sparse.to_dense().to_numpy().tolist()]
 
