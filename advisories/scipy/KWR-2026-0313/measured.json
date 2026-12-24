@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51676847274",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51681120422",
  "releases": {
   "1.3.2": {
    "verdict": "missing",
@@ -213,7 +213,7 @@
    "name": "Covariance.colorize: one zero eigenvalue",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3.4, 1.2000000000000004]",
+   "observed": "[3.4, 1.2000000000000002]",
    "expected": "[1.7999999999999998, 2.4000000000000004]"
   },
   {
@@ -227,14 +227,14 @@
    "name": "near miss: mvn.rvs, singular matrix passed directly",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.2000000008335825, 1.600000001111444]",
+   "observed": "[1.200000000638476, 1.6000000008513013]",
    "expected": "[1.2, 1.6]"
   },
   {
    "name": "near miss: Covariance.colorize, every eigenvalue is positive",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3.4, 1.2000000000000004]",
+   "observed": "[3.4, 1.2000000000000002]",
    "expected": "[3.4, 1.2000000000000004]"
   }
  ]

@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51676847274",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51681120422",
  "releases": {
   "1.3.2": {
    "verdict": "fixed",
@@ -227,7 +227,7 @@
    "name": "decreasing x where all entries have CDF<=0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-1.7722215044155172, -2.5408532601966547, -3.8328369418453034]",
+   "observed": "[-1.772221504415517, -2.5408532601966547, -3.8328369418453034]",
    "expected": "[-1.7722215044155165, -2.5408532601966543, -3.8328369418453034]"
   },
   {
