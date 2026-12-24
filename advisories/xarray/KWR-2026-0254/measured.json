@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",

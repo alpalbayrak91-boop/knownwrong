@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.25.2": {
    "verdict": "imprecise",
@@ -310,6 +310,13 @@
    "outcome": "wrong",
    "observed": "-1.999999999946489e-06",
    "expected": "-1.4999999999876223e-06"
+  },
+  {
+   "name": "10000 days + 400 ns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "864000000.0",
+   "expected": "864000000.0000004"
   },
   {
    "name": "1 microsecond",

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -296,6 +296,20 @@
    "outcome": "wrong",
    "observed": "'2023-01-01T00:00:00.000000.000000000'",
    "expected": "'2023-01-01T00:00:00.000000000'"
+  },
+  {
+   "name": "America/New_York tz-aware whole second, ns timespec",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2023-06-15T12:34:56.000000.000000000-04:00'",
+   "expected": "'2023-06-15T12:34:56.000000000-04:00'"
+  },
+  {
+   "name": "unit='s' truncating microseconds to zero, ns timespec",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2023-06-15T12:34:56.000000.000000000+00:00'",
+   "expected": "'2023-06-15T12:34:56.000000000+00:00'"
   },
   {
    "name": "one microsecond, ns timespec",

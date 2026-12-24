@@ -3,10 +3,10 @@
  "last_affected": "2023.12.0",
  "first_fixed": "2024.1.0",
  "oldest_measured": "2022.9.0",
- "newest_measured": "2026.12.0",
+ "newest_measured": "2026.9.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -417,67 +417,53 @@
    "python": "3.13.18"
   },
   "2026.12.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.13.18"
   }
  },
  "example_release": "2023.12.0",
  "example": [
   {
-   "name": "argmax, increasing ramp",
+   "name": "DataArray argmax, increasing ramp",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1, -1, 0, 0, 0, 0, 0, 0, 0, 0]",
-   "expected": "[-1, -1, 2, 2, 2, 2, 2, 2, 2, 2]"
+   "observed": "[-1, -1, 0, 0, 0, 0]",
+   "expected": "[-1, -1, 2, 2, 2, 2]"
   },
   {
-   "name": "argmin, increasing ramp",
+   "name": "Dataset argmin, centered with min_periods=2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1, -1, 2, 2, 2, 2, 2, 2, 2, 2]",
-   "expected": "[-1, -1, 0, 0, 0, 0, 0, 0, 0, 0]"
+   "observed": "[0, 1, 2, 3, 2, 3, 0, 1]",
+   "expected": "[3, 2, 1, 0, 1, 0, 3, 2]"
   },
   {
-   "name": "argmax, mixed series",
+   "name": "2D DataArray argmax with NaN",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1, -1, -1, 3, 0, 1, 2, 3, 2, 0]",
-   "expected": "[-1, -1, -1, 0, 3, 2, 1, 0, 1, 3]"
+   "observed": "[-1, -1, 0, 1, 0, 1]",
+   "expected": "[-1, -1, 2, 1, 2, 1]"
   },
   {
-   "name": "argmin, mixed series",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[-1, -1, -1, 2, 3, 2, 3, 0, 1, 2]",
-   "expected": "[-1, -1, -1, 1, 0, 1, 0, 3, 2, 1]"
-  },
-  {
-   "name": "argmax, window 1",
+   "name": "DataArray argmax, window 1",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
-   "expected": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+   "observed": "[0, 0, 0, 0, 0, 0, 0, 0]",
+   "expected": "[0, 0, 0, 0, 0, 0, 0, 0]"
   },
   {
-   "name": "argmin, window 1",
+   "name": "Dataset argmin, bottleneck disabled",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
-   "expected": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+   "observed": "[3, 2, 1, 0, 1, 0, 3, 2]",
+   "expected": "[3, 2, 1, 0, 1, 0, 3, 2]"
   },
   {
-   "name": "argmax, bottleneck disabled",
+   "name": "DataArray argmax, extreme at window midpoint",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-1, -1, -1, 0, 3, 2, 1, 0, 1, 3]",
-   "expected": "[-1, -1, -1, 0, 3, 2, 1, 0, 1, 3]"
-  },
-  {
-   "name": "argmin, bottleneck disabled",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[-1, -1, -1, 1, 0, 1, 0, 3, 2, 1]",
-   "expected": "[-1, -1, -1, 1, 0, 1, 0, 3, 2, 1]"
+   "observed": "[-1, -1, 1]",
+   "expected": "[-1, -1, 1]"
   }
  ]
 }

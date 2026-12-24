@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,28 +96,35 @@
  "example_release": "1.13.3",
  "example": [
   {
-   "name": "derivative, right limit at 1",
+   "name": "derivative, a=1, right limit at 1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "1.0"
   },
   {
-   "name": "twice the derivative, right limit at 1",
+   "name": "derivative, a=1, twice the derivative, gruntz",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "2.0"
   },
   {
-   "name": "minus the derivative, right limit at 1",
+   "name": "quotient, a=2, Expr.limit at 2",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
-   "expected": "-1.0"
+   "expected": "-0.5"
   },
   {
-   "name": "derivative at 2, where it is continuous",
+   "name": "derivative, a=1, default dir",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "1.0"
+  },
+  {
+   "name": "derivative at 2 (continuous point)",
    "trigger": false,
    "outcome": "right",
    "observed": "0.07671320486001368",
@@ -131,7 +138,7 @@
    "expected": "0.0"
   },
   {
-   "name": "function itself, rather than its derivative, at 1",
+   "name": "function itself, rather than derivative or quotient, at 1",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",

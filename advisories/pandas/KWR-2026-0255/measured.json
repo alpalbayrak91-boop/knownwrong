@@ -6,7 +6,7 @@
  "newest_measured": "2.3.3",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -282,6 +282,13 @@
    "outcome": "wrong",
    "observed": "{'columns': ['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}",
    "expected": "{'columns': ['A', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'], 'values': [[1, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [3, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
+  },
+  {
+   "name": "as_index=False, SeriesGroupBy single column",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': ['__series__'], 'values': [[1.0], [3.0], [2.0], [1.0], [3.0], [6.0], [1.4142135623730951], [nan], [2.0], [6.0], [2.5], [6.0], [3.0], [6.0], [3.5], [6.0], [4.0], [6.0]]}",
+   "expected": "{'columns': ['A', 'count', 'mean', 'std', 'min', '25%', '50%', '75%', 'max'], 'values': [[1, 2.0, 3.0, 1.4142135623730951, 2.0, 2.5, 3.0, 3.5, 4.0], [3, 1.0, 6.0, nan, 6.0, 6.0, 6.0, 6.0, 6.0]]}"
   },
   {
    "name": "as_index=True, single numeric key",

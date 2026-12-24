@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -259,78 +259,99 @@
    "name": "int index 10..12",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['0', '1', '2'], 'name': None}",
-   "expected": "{'index': ['10', '11', '12'], 'name': None}"
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [10, 11, 12], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "string index",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['0', '1', '2'], 'name': None}",
-   "expected": "{'index': ['a', 'b', 'c'], 'name': None}"
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': ['a', 'b', 'c'], 'index_types': [\"<class 'str'>\", \"<class 'str'>\", \"<class 'str'>\"], 'index_name': None, 'name': None}"
+  },
+  {
+   "name": "string digit index '0'..'2'",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': ['0', '1', '2'], 'index_types': [\"<class 'str'>\", \"<class 'str'>\", \"<class 'str'>\"], 'index_name': None, 'name': None}"
+  },
+  {
+   "name": "float index 0.0..2.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [0.0, 1.0, 2.0], 'index_types': [\"<class 'float'>\", \"<class 'float'>\", \"<class 'float'>\"], 'index_name': None, 'name': None}"
+  },
+  {
+   "name": "named RangeIndex",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': 'row_id', 'name': None}"
   },
   {
    "name": "non-contiguous index",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['0', '1', '2'], 'name': None}",
-   "expected": "{'index': ['5', '2', '9'], 'name': None}"
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [5, 2, 9], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "single element, index 7",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['0'], 'name': None}",
-   "expected": "{'index': ['7'], 'name': None}"
+   "observed": "{'index': [0], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [7], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "labels 0..n-1 but reversed order",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['0', '1', '2'], 'name': None}",
-   "expected": "{'index': ['2', '1', '0'], 'name': None}"
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [2, 1, 0], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "default RangeIndex with name",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': ['0', '1', '2'], 'name': None}",
-   "expected": "{'index': ['0', '1', '2'], 'name': 'dates'}"
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': 'dates'}"
   },
   {
    "name": "empty Series with name",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'index': [], 'name': None}",
-   "expected": "{'index': [], 'name': 'dates'}"
+   "observed": "{'index': [], 'index_types': [], 'index_name': None, 'name': None}",
+   "expected": "{'index': [], 'index_types': [], 'index_name': None, 'name': 'dates'}"
   },
   {
    "name": "default RangeIndex, no name",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'index': ['0', '1', '2'], 'name': None}",
-   "expected": "{'index': ['0', '1', '2'], 'name': None}"
+   "observed": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [0, 1, 2], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "plain int Index 0..3, no name",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'index': ['0', '1', '2', '3'], 'name': None}",
-   "expected": "{'index': ['0', '1', '2', '3'], 'name': None}"
+   "observed": "{'index': [0, 1, 2, 3], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [0, 1, 2, 3], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "single element, label 0, no name",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'index': ['0'], 'name': None}",
-   "expected": "{'index': ['0'], 'name': None}"
+   "observed": "{'index': [0], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}",
+   "expected": "{'index': [0], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}"
   },
   {
    "name": "empty Series, no name",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'index': [], 'name': None}",
-   "expected": "{'index': [], 'name': None}"
+   "observed": "{'index': [], 'index_types': [], 'index_name': None, 'name': None}",
+   "expected": "{'index': [], 'index_types': [], 'index_name': None, 'name': None}"
   }
  ]
 }

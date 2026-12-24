@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -282,6 +282,13 @@
    "outcome": "wrong",
    "observed": "['1970-01-01 00:00:00.002000+00:00', '1970-01-01 00:00:00.002000+00:00']",
    "expected": "['2', '2']"
+  },
+  {
+   "name": "arrow s naive, UDF returns hour",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['1970-01-01 00:00:05', '1970-01-01 00:00:07']",
+   "expected": "['5', '7']"
   },
   {
    "name": "arrow ns UTC, UDF returns the timestamp itself",
