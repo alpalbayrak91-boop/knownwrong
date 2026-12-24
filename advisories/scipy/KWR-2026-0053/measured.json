@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672364045",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51676847274",
  "releases": {
   "1.3.2": {
    "verdict": "fixed",
@@ -196,71 +196,60 @@
  "example_release": "1.11.4",
  "example": [
   {
-   "name": "issue example: n*N = 4.44e9",
+   "name": "mean, issue example: n*N = 4.44e9",
    "trigger": true,
    "outcome": "wrong",
    "observed": "371.8787282051282",
    "expected": "11384.615384615385"
   },
   {
-   "name": "n*N = 2**32 exactly",
+   "name": "mean, n*N = 2**32 exact wrap to 0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "42949.67296"
   },
   {
-   "name": "stats('m') with n*N = 4.44e9",
+   "name": "stats(moments='mv'), n*N = 8e9",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "371.8787282051282",
-   "expected": "11384.615384615385"
+   "observed": "7410.065408",
+   "expected": "16000.0"
   },
   {
-   "name": "M > 2**32 - 1 with small n*N",
+   "name": "moment(1), n*N = 4.5e10",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.0014183739198571986",
-   "expected": "0.0002"
+   "observed": "2050.32704",
+   "expected": "45000.0"
   },
   {
-   "name": "var with M > 2**32 - 1",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.001418369898302678",
-   "expected": "0.00019999992004000799"
-  },
-  {
-   "name": "small M, product fits",
+   "name": "mean, small M, product fits",
    "trigger": false,
    "outcome": "right",
    "observed": "4.0",
    "expected": "4.0"
   },
   {
-   "name": "product just below 2**32",
+   "name": "mean, large M but small n, product fits",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.36923076923076925",
+   "expected": "0.36923076923076925"
+  },
+  {
+   "name": "mean, product just below 2**32",
    "trigger": false,
    "outcome": "right",
    "observed": "42948.36225",
    "expected": "42948.36225"
   },
   {
-   "name": "stats('v') with overflowing n*N but M < 2**32",
+   "name": "stats(moments='mv'), product just below 2**32",
    "trigger": false,
    "outcome": "right",
-   "observed": "565.8639907603465",
-   "expected": "565.8639907603465"
-  },
-  {
-   "name": "n=0 with M > 2**32 - 1",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.0",
-   "expected": "0.0",
-   "warnings": [
-    "RuntimeWarning: divide by zero encountered in _hypergeom_skewness",
-    "RuntimeWarning: divide by zero encountered in divide"
-   ]
+   "observed": "42948.36225",
+   "expected": "42948.36225"
   }
  ]
 }

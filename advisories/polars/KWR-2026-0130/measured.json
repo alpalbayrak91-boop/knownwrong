@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672364045",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51676847274",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1354,6 +1354,20 @@
    "expected": "[2]"
   },
   {
+   "name": "left join, head(1) then sum, maintain_order=right_left",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[2]",
+   "expected": "[1]"
+  },
+  {
+   "name": "streaming left join, head(6) then sum, maintain_order=left_right",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[97]",
+   "expected": "[72]"
+  },
+  {
    "name": "head(1) alone, maintain_order=left",
    "trigger": false,
    "outcome": "right",
@@ -1361,11 +1375,11 @@
    "expected": "[2]"
   },
   {
-   "name": "head(1) then sort, maintain_order=right (matches internal)",
+   "name": "left join, head(1) then sort, maintain_order=left (preserves left naturally)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1]",
-   "expected": "[1]"
+   "observed": "[2]",
+   "expected": "[2]"
   },
   {
    "name": "head(2) then sort, maintain_order=left (full window)",

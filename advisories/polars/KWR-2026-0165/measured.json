@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672364045",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51676847274",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1340,6 +1340,20 @@
    "expected": "[[11, 'n', 'o', 'p'], [12, 'm', None, None]]"
   },
   {
+   "name": "UInt32 left vs Int16 right (upcast to Int64)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[2147483648, '', '', ''], [2147483648, '', '', '']]",
+   "expected": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]"
+  },
+  {
+   "name": "UInt64 left vs Int32 right (upcast to Int128)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[9223372036854775808, '', '', ''], [9223372036854775808, '', '', '']]",
+   "expected": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]"
+  },
+  {
    "name": "same Int64 key dtype on both sides",
    "trigger": false,
    "outcome": "right",
@@ -1348,6 +1362,13 @@
   },
   {
    "name": "swapped Int64 left vs Int32 right",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]",
+   "expected": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]"
+  },
+  {
+   "name": "Int64 left vs UInt32 right (left already Int64)",
    "trigger": false,
    "outcome": "right",
    "observed": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]",
