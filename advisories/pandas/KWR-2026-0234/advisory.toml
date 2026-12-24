@@ -1,10 +1,21 @@
 id = "KWR-2026-0234"
 package = "pandas"
-title = "PyArrow-backed Series.str regex methods treat \\w, \\d, \\s and \\b as ASCII-only"
-symbols = ["pandas.Series.str.replace", "pandas.Series.str.contains", "pandas.Series.str.match", "pandas.Series.str.fullmatch"]
-condition = "On a PyArrow-backed string Series (dtype 'string[pyarrow]'), the regex uses \\w, \\d, \\s, \\b or their negations and a non-ASCII character changes the Unicode-aware match. Object-backed strings, all-ASCII data, and patterns without those classes are unaffected."
-consequence = "Accented or non-Latin text can be silently stripped or rejected as a non-match, and ASCII-only tests give no warning."
-workaround = "Cast the Series to object dtype before applying the regex, for example with ser.astype(object).str.replace(...)."
+title = "PyArrow-backed StringDtype str regex methods treat \\w, \\d, \\s and \\b as ASCII-only"
+symbols = [
+    "pandas.Series.str.replace",
+    "pandas.Series.str.contains",
+    "pandas.Series.str.match",
+    "pandas.Series.str.fullmatch",
+    "pandas.Series.str.count",
+    "pandas.Index.str.replace",
+    "pandas.Index.str.contains",
+    "pandas.Index.str.match",
+    "pandas.Index.str.fullmatch",
+    "pandas.Index.str.count",
+]
+condition = "A Series or Index has PyArrow-backed StringDtype (string[pyarrow] or pandas 3 default str), flags=0 (default), regex=True, the pattern uses \\w, \\d, \\s, \\b or their negations, and non-ASCII text changes the match compared with ASCII-only semantics. Object dtype, string[python], and all-ASCII data are unaffected."
+consequence = "Accented letters, Unicode digits, and non-ASCII whitespace are silently stripped, miscounted, or rejected as non-matches while ASCII-only tests pass."
+workaround = "Cast the Series or Index to object dtype before applying the regex, for example s.astype(object).str.replace(...)."
 kind = "wrong join or match"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/70770"

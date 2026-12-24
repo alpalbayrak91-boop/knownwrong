@@ -1,10 +1,10 @@
 id = "KWR-2026-0195"
 package = "pandas"
-title = "Timestamp.isoformat(timespec='nanoseconds') adds a stray dot when the microsecond field is zero"
+title = "Timestamp.isoformat(timespec='nanoseconds') inserts a stray dot when microsecond is zero"
 symbols = ["pandas.Timestamp.isoformat"]
-condition = "The call uses timespec='nanoseconds' and ts.microsecond == 0, meaning the timestamp is on a whole second or 1-999 nanoseconds after one. Affected releases insert an extra '.000000' segment before the nine-digit fractional field."
-consequence = "The result is not a valid ISO 8601 timestamp, so downstream parsing or exact string comparisons can fail even though the output looks almost correct."
-workaround = "Format with timespec='microseconds' and replace the final six digits with the nine-digit value ts.microsecond * 1000 + ts.nanosecond."
+condition = "The call passes timespec='nanoseconds' and ts.microsecond == 0 (a whole second or 1 to 999 nanoseconds after one). This happens for any separator, timezone, unit (s, ms, us, ns), and pre-1970 date."
+consequence = "An extra '.000000' is inserted before the nine-digit fractional field (e.g. '2023-01-01T00:00:00.000000.000000000'), producing invalid ISO 8601 output that breaks downstream parsing and string comparisons."
+workaround = "Format with timespec='microseconds' and insert the three-digit nanosecond field (f'{ts.nanosecond:03d}') immediately after the six microsecond digits (before any timezone offset)."
 keywords = { timespec = "nanoseconds" }
 kind = "wrong date or time"
 typical = "rare"

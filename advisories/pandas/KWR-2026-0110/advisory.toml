@@ -1,10 +1,17 @@
 id = "KWR-2026-0110"
 package = "pandas"
-title = "PeriodIndex.to_timestamp returns shifted dates for a strided business-day PeriodIndex"
-symbols = ["pandas.PeriodIndex.to_timestamp"]
-condition = "The receiver is a non-contiguous business-day PeriodIndex produced by strided slicing, such as pd.date_range(..., freq=\"B\").to_period()[::2], and to_timestamp() is called with its default arguments."
-consequence = "Dates after the first are silently shifted earlier as the gaps between periods collapse, leaving a plausible-looking DatetimeIndex that no longer round-trips to the original dates."
-workaround = "Construct the result from the individual periods instead, e.g. pd.DatetimeIndex([p.start_time for p in sliced_period_index])."
+title = "PeriodIndex, PeriodArray, and Series.dt.to_timestamp read wrong elements on non-contiguous slices"
+symbols = [
+    "pandas.PeriodIndex.to_timestamp",
+    "pandas.arrays.PeriodArray.to_timestamp",
+    "pandas.Series.dt.to_timestamp",
+    "pandas.PeriodIndex.asfreq",
+    "pandas.arrays.PeriodArray.asfreq",
+    "pandas.Series.dt.asfreq",
+]
+condition = "Calling to_timestamp() on a non-contiguous PeriodIndex, PeriodArray, or sliced period Series with stride != 1 and length >= 2, when how='start' (all frequencies) or freq='B' (any how). Positive strides collapse gaps by reading stride 1; negative strides read wrong or out-of-bounds memory."
+consequence = "Dates after the first are silently shifted earlier as gaps collapse (or replaced by 1970s/garbage dates on negative strides), leaving a plausible DatetimeIndex or Series."
+workaround = "Reconstruct from contiguous ordinals using take() or iterate over individual periods, e.g. pd.DatetimeIndex([p.start_time for p in sliced_period_index])."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/44100"

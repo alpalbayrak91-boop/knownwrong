@@ -2,7 +2,7 @@ id = "KWR-2026-0198"
 package = "pandas"
 title = "Series.unstack(level=0, sort=False) misplaces values for grouped two-level indexes"
 symbols = ["pandas.Series.unstack"]
-condition = "On a complete two-level MultiIndex Series with at least two labels per level and distinct values, unstack(0, sort=False) is wrong when the input is grouped by level 0 and every group lists level 1 in the same order. The affected implementation places that column-major value sequence row-major under the requested pivot's labels."
+condition = "Duplicate of KWR-2026-0145. On pandas 2.1.0 to 2.3.3, unstack(level=0, sort=False) fails through the same _Unstacker code path fixed in PR #56357."
 consequence = "The pivoted table has plausible labels and shape but values belonging to other index keys, with no exception or missing-value clue to expose the misassignment."
 workaround = "Use the default sort=True for the unstack and reorder the resulting rows and columns afterward if their original order matters."
 kind = "wrong rows or labels"
@@ -11,3 +11,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/54987"
 fixes = ["https://github.com/pandas-dev/pandas/pull/56357"]
 reported = 2023-09-03
 fixed = 2024-05-21
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0145: same root cause in _Unstacker when sort=False, same fix PR #56357, same affected range (2.1.0 to 2.3.3), and same workaround. pandas 3.0.0 release notes list GH#54987 and GH#55516 together as a single bug. KWR-2026-0145 now covers both Series.unstack and DataFrame.unstack at any level."

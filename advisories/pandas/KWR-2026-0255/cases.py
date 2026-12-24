@@ -1,82 +1,80 @@
-"""DataFrameGroupBy.describe treats a numeric key as data when as_index=False."""
+"""DataFrameGroupBy.describe drops or describes in-axis grouping columns when as_index=False."""
 
 
 def cases():
-    two_groups = [[1, 2.0], [1, 4.0], [3, 6.0]]
-    one_group = [[5, 1.0], [5, 3.0], [5, 7.0]]
-    three_groups = [[2, 2.0], [1, 1.0], [2, 4.0], [3, 9.0], [1, 5.0]]
     return [
-        ("as_index=False, two groups", True,
-         {"rows": two_groups, "key": "A", "val": "B", "as_index": False}),
-        ("as_index=False, one group", True,
-         {"rows": one_group, "key": "A", "val": "B", "as_index": False}),
-        ("as_index=False, unsorted three groups", True,
-         {"rows": three_groups, "key": "A", "val": "B", "as_index": False}),
-        ("as_index=True, two groups", False,
-         {"rows": two_groups, "key": "A", "val": "B", "as_index": True}),
-        ("as_index=True, one group", False,
-         {"rows": one_group, "key": "A", "val": "B", "as_index": True}),
-        ("as_index=True, unsorted three groups", False,
-         {"rows": three_groups, "key": "A", "val": "B", "as_index": True}),
+        ("as_index=False, single numeric key", True,
+         {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": False, "select": None, "external": False}),
+        ("as_index=False, single string key", True,
+         {"rows": [["x", 2.0], ["x", 4.0], ["y", 6.0]], "keys": ["A"], "vals": ["B"], "as_index": False, "select": None, "external": False}),
+        ("as_index=False, two mixed keys", True,
+         {"rows": [["x", 10, 2.0], ["x", 10, 4.0], ["y", 20, 6.0]], "keys": ["A", "C"], "vals": ["B"], "as_index": False, "select": None, "external": False}),
+        ("as_index=False, selected value column list", True,
+         {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": False, "select": ["B"], "external": False}),
+        ("as_index=True, single numeric key", False,
+         {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": True, "select": None, "external": False}),
+        ("as_index=True, single string key", False,
+         {"rows": [["x", 2.0], ["x", 4.0], ["y", 6.0]], "keys": ["A"], "vals": ["B"], "as_index": True, "select": None, "external": False}),
+        ("as_index=False, external Series grouper", False,
+         {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": False, "select": None, "external": True}),
     ]
 
 
 def observed(p):
     import pandas as pd
-    df = pd.DataFrame(p["rows"], columns=[p["key"], p["val"]])
-    out = df.groupby(p["key"], as_index=p["as_index"]).describe()
-    # Compare top-level column labels and all values. With as_index=True the
-    # group labels are in the index and therefore are not part of to_numpy().
-    columns = [
-        str(col[0]) if isinstance(col, tuple) else str(col)
-        for col in out.columns
-    ]
+
+    keys, vals = p["keys"], p["vals"]
+    df = pd.DataFrame(p["rows"], columns=keys + vals)
+    if p.get("external"):
+        gb = df[vals].groupby(df[keys[0]], as_index=p["as_index"])
+    else:
+        by = keys[0] if len(keys) == 1 else keys
+        gb = df.groupby(by, as_index=p["as_index"])
+    if p.get("select"):
+        gb = gb[p["select"]]
+    out = gb.describe()
+    columns = [str(col[0]) if isinstance(col, tuple) else str(col) for col in out.columns]
     return {"columns": columns, "values": out.to_numpy().tolist()}
 
 
+def _stats(values):
+    xs = sorted(values)
+    n = len(xs)
+    mean = sum(xs) / n
+    std = float("nan") if n == 1 else (sum((x - mean) ** 2 for x in xs) / (n - 1)) ** 0.5
+
+    def quantile(frac):
+        pos = frac * (n - 1)
+        lo = int(pos)
+        hi = min(lo + 1, n - 1)
+        return xs[lo] + (pos - lo) * (xs[hi] - xs[lo])
+
+    return [float(n), mean, std, xs[0], quantile(0.25), quantile(0.5), quantile(0.75), xs[-1]]
+
+
 def expected(p):
-    # pandas documents as_index=False as "SQL-style" grouped output: the group
-    # labels occupy a regular key column. describe() summarises the remaining
-    # numeric columns as count, mean, sample std, min, quartiles/median, max.
+    keys, vals = p["keys"], p["vals"]
+    nk = len(keys)
+    active_vals = p["select"] if p.get("select") else vals
+    val_idxs = [vals.index(v) for v in active_vals]
     groups = {}
-    for key, value in p["rows"]:
-        groups.setdefault(key, []).append(value)
+    for row in p["rows"]:
+        gkey = tuple(row[:nk])
+        groups.setdefault(gkey, [[] for _ in active_vals])
+        for j, vi in enumerate(val_idxs):
+            groups[gkey][j].append(row[nk + vi])
 
-    def stats(values):
-        xs = sorted(values)
-        n = len(xs)
-        mean = sum(xs) / n
-        if n == 1:
-            std = float("nan")
-        else:
-            std = (sum((x - mean) ** 2 for x in xs) / (n - 1)) ** 0.5
-
-        def quantile(frac):
-            # describe()'s default linear interpolation on the sorted sample.
-            pos = frac * (n - 1)
-            lo = int(pos)
-            hi = min(lo + 1, n - 1)
-            return xs[lo] + (pos - lo) * (xs[hi] - xs[lo])
-
-        return [
-            float(n), mean, std, xs[0], quantile(0.25),
-            quantile(0.5), quantile(0.75), xs[-1],
-        ]
-
-    keys = sorted(groups)
-    described_columns = [p["val"]] * 8
-    if p["as_index"]:
-        # Keys are in the index, so only the value-column statistics are values.
+    sorted_keys = sorted(groups)
+    described_columns = [c for c in active_vals for _ in range(8)]
+    include_keys = (not p["as_index"]) and (not p.get("external"))
+    if not include_keys:
         return {
             "columns": described_columns,
-            "values": [stats(groups[key]) for key in keys],
+            "values": [[x for col_vals in groups[k] for x in _stats(col_vals)] for k in sorted_keys],
         }
     return {
-        "columns": [p["key"]] + described_columns,
-        "values": [
-            [float(key)] + stats(groups[key])
-            for key in keys
-        ],
+        "columns": keys + described_columns,
+        "values": [list(k) + [x for col_vals in groups[k] for x in _stats(col_vals)] for k in sorted_keys],
     }
 
 
@@ -90,11 +88,15 @@ def same(a, b):
         if len(row_a) != len(row_b):
             return False
         for x, y in zip(row_a, row_b):
-            x_nan = x != x
-            y_nan = y != y
-            if x_nan or y_nan:
-                if x_nan != y_nan:
+            if isinstance(x, str) or isinstance(y, str):
+                if x != y:
                     return False
-            elif abs(x - y) > 1e-9 * max(1.0, abs(x), abs(y)):
-                return False
+            else:
+                x_nan = x != x
+                y_nan = y != y
+                if x_nan or y_nan:
+                    if x_nan != y_nan:
+                        return False
+                elif abs(x - y) > 1e-9 * max(1.0, abs(x), abs(y)):
+                    return False
     return True

@@ -1,10 +1,10 @@
 id = "KWR-2026-0022"
 package = "pandas"
-title = "DataFrameGroupBy.transform(engine='numba') returns values in sorted-index order when the index is not increasing"
+title = "GroupBy.transform(func, engine='numba') reorders values by index when the index is not strictly increasing"
 symbols = ["pandas.core.groupby.DataFrameGroupBy.transform", "pandas.core.groupby.SeriesGroupBy.transform"]
-condition = "The DataFrame has a non-monotonically-increasing index (e.g. reversed or shuffled) and transform is called with engine='numba'; the result is reordered by index value instead of keeping the original row order."
-consequence = "The returned Series has the right index labels but the values are attached to the wrong rows, so per-row results silently disagree with the input unless the index happens to be sorted."
-workaround = "Call transform without engine='numba' (the default engine), or sort the DataFrame by its index before transforming and restore the original order afterwards."
+condition = "Call DataFrameGroupBy.transform or SeriesGroupBy.transform with a callable UDF and engine='numba' when the index is not strictly increasing (out of order or has duplicate labels) and transformed values are not constant. Built-in string reductions are not affected."
+consequence = "The returned object keeps the original index labels, but the values are reordered by index label (with unstable tie-breaking on duplicates) instead of staying on their original rows."
+workaround = "Call transform with the default engine instead of engine='numba', or sort by index before transforming and restore the original row positions afterward."
 keywords = { engine = "numba" }
 kind = "wrong rows or labels"
 typical = "rare"

@@ -1,10 +1,22 @@
 id = "KWR-2026-0310"
 package = "pandas"
-title = "groupby().resample().agg({'num': 'mean'}) misaligns means when several groups span multiple bins"
-symbols = ["pandas.core.resample.DatetimeIndexResampler.agg"]
-condition = "Use groupby('cat').resample('MS', on='date').agg({'num': 'mean'}) with at least two groups whose own resampling ranges each contain more than one monthly bin. On affected releases, the dict-aggregation path can drop bins and attach means computed from the wrong rows to the remaining group/month labels."
-consequence = "An analyst sees a plausible-looking frame with missing bins or means attached to the wrong group and month, with no warning unless it is compared with .mean() or hand-computed bins."
-workaround = "Use .mean() on the same grouped resampler and select the desired column instead of using .agg({'num': 'mean'})."
+title = "groupby().resample(on=...) misaligns values when the date column is not sorted"
+symbols = [
+    "pandas.core.resample.Resampler.agg",
+    "pandas.core.resample.Resampler.mean",
+    "pandas.core.resample.Resampler.sum",
+    "pandas.core.resample.Resampler.min",
+    "pandas.core.resample.Resampler.max",
+    "pandas.core.resample.Resampler.count",
+    "pandas.core.resample.Resampler.median",
+    "pandas.core.resample.Resampler.first",
+    "pandas.core.resample.Resampler.last",
+]
+condition = "df.groupby(...).resample(freq, on=date_col) is aggregated with a dict .agg({...}) or a selected column ([col].mean(), .sum(), .min(), .max(), .count(), .median(), .first(), .last(), .agg(...)), and date_col is not sorted in non-decreasing order across the whole DataFrame."
+consequence = "Each row is assigned to the sorted timestamp at its positional index, silently moving values into wrong bins and dropping or shifting group/period results."
+workaround = "Sort the DataFrame by date_col and reset the index before groupby(...).resample(..., on=date_col), or call .set_index(date_col) first and omit on=."
+right_by_chance = "Unsorted dates can still agree with the expected bins when values happen to be identical across swapped positions or when swapped rows land in the same output bin."
+limits = "The random test uses RangeIndex 0..N-1 (non-default integer indices raise IndexError on both 1.1.5 and 1.2.0) and excludes first/last because pandas 1.2.0 varies row vs date ordering across paths."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/33548"

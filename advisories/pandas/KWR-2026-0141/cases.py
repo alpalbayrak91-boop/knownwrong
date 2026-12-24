@@ -1,33 +1,82 @@
-"""pandas PeriodIndex - Period scales the result by the frequency multiplier."""
+"""PeriodArray._sub_period multiplied ordinal differences by self.freq instead of self.freq.base."""
 
 
 def cases():
     return [
-        ("2h, subtract first", True, {"start": "2021-01-01", "n": 3, "freq": "2h", "idx": 0}),
-        ("2h, subtract middle", True, {"start": "2021-01-01", "n": 4, "freq": "2h", "idx": 1}),
-        ("3D, subtract first", True, {"start": "2021-01-01", "n": 3, "freq": "3D", "idx": 0}),
-        ("1h, multiplier one", False, {"start": "2021-01-01", "n": 3, "freq": "1h", "idx": 0}),
-        ("1D, multiplier one", False, {"start": "2021-01-01", "n": 4, "freq": "1D", "idx": 1}),
-        ("1min, multiplier one", False, {"start": "2021-01-01", "n": 3, "freq": "1min", "idx": 0}),
+        ("2h PeriodIndex - Period", True, {
+            "container": "PeriodIndex", "op": "sub", "freq": "2h", "ordinals": [0, 1, 2], "other": 0,
+        }),
+        ("3D Series - Period with rsub", True, {
+            "container": "Series", "op": "rsub", "freq": "3D", "ordinals": [0, 1, 2, 3], "other": 1,
+        }),
+        ("2min PeriodArray - Period, length 1", True, {
+            "container": "PeriodArray", "op": "sub", "freq": "2min", "ordinals": [5], "other": 2,
+        }),
+        ("2h PeriodIndex with NaT - Period", True, {
+            "container": "PeriodIndex", "op": "sub", "freq": "2h", "ordinals": [0, None, 2], "other": 0,
+        }),
+        ("1h PeriodIndex, multiplier one", False, {
+            "container": "PeriodIndex", "op": "sub", "freq": "1h", "ordinals": [0, 1, 2], "other": 0,
+        }),
+        ("2h PeriodIndex, all equal to Period", False, {
+            "container": "PeriodIndex", "op": "sub", "freq": "2h", "ordinals": [1, 1, 1], "other": 1,
+        }),
+        ("2h PeriodIndex, subtract NaT", False, {
+            "container": "PeriodIndex", "op": "sub", "freq": "2h", "ordinals": [0, 1, 2], "other": None,
+        }),
     ]
+
+
+def _multiplier(freq):
+    end = 0
+    while end < len(freq) and freq[end].isdigit():
+        end += 1
+    return int(freq[:end]) if end > 0 else 1
+
+
+def _make_obj(pd, p):
+    base = pd.period_range("2021-01-01", periods=10, freq=p["freq"])
+    vals = [pd.NaT if o is None else base[o] for o in p["ordinals"]]
+    pi = pd.PeriodIndex(vals, freq=p["freq"])
+    other = pd.NaT if p["other"] is None else base[p["other"]]
+    if p["container"] == "PeriodIndex":
+        return pi, other
+    if p["container"] == "PeriodArray":
+        return pi.array, other
+    if p["container"] == "Series":
+        return pd.Series(pi), other
+    if p["container"] == "DataFrame":
+        return pd.DataFrame({"p": pi}), other
+    raise ValueError(p["container"])
+
+
+def _to_out(diff, container):
+    vals = diff["p"] if container == "DataFrame" else diff
+    return [None if str(d) == "NaT" else int(d.n) for d in vals]
 
 
 def observed(p):
     import pandas as pd
-    idx = pd.period_range(start=p["start"], periods=p["n"], freq=p["freq"])
-    diff = idx - idx[p["idx"]]
-    # Each element is a DateOffset; .n is its magnitude in base units such as
-    # hours, days, or minutes.
-    return [int(d.n) for d in diff]
+
+    obj, other = _make_obj(pd, p)
+    op = p["op"]
+    if op == "sub":
+        diff = obj - other
+    elif op == "rsub":
+        diff = other - obj
+    elif op == "m_sub":
+        diff = obj.sub(other)
+    elif op == "m_rsub":
+        diff = obj.rsub(other)
+    else:
+        raise ValueError(op)
+    return _to_out(diff, p["container"])
 
 
 def expected(p):
-    # Consecutive periods are one freq apart, so element i minus element idx is
-    # (i - idx) * freq. DateOffset.n counts base units, hence each step contributes
-    # the leading multiplier of freq: 2 hours for "2h" and 3 days for "3D".
-    freq = p["freq"]
-    end = 0
-    while end < len(freq) and freq[end].isdigit():
-        end += 1
-    multiplier = int(freq[:end])
-    return [(i - p["idx"]) * multiplier for i in range(p["n"])]
+    mult = _multiplier(p["freq"])
+    other = p["other"]
+    sign = -1 if p["op"] in ("rsub", "m_rsub") else 1
+    if other is None:
+        return [None for _ in p["ordinals"]]
+    return [None if o is None else sign * (o - other) * mult for o in p["ordinals"]]

@@ -1,10 +1,13 @@
 id = "KWR-2026-0080"
 package = "pandas"
-title = "Series.to_json(date_format='iso') appends a UTC 'Z' to tz-naive datetime indexes"
-symbols = ["pandas.Series.to_json"]
-condition = "With the default orient='index', a Series with a tz-naive DatetimeIndex is serialized by to_json(date_format='iso'); each non-null index timestamp is emitted with a trailing 'Z', incorrectly designating it as UTC."
-consequence = "A consumer that parses these keys as UTC and converts to local time can shift naive wall-clock timestamps by the local offset, or otherwise treat them as UTC instants."
-workaround = "Convert the index to strings first, e.g. s.index = s.index.strftime('%Y-%m-%dT%H:%M:%S.%f'), then call s.to_json(date_format='iso'); string keys are emitted without 'Z'."
+title = "Series.to_json and DataFrame.to_json(date_format='iso') append 'Z' to tz-naive datetimes"
+symbols = [
+    "pandas.Series.to_json",
+    "pandas.DataFrame.to_json",
+]
+condition = "Series.to_json or DataFrame.to_json is called with date_format='iso' (or orient='table') on a Series or DataFrame that emits at least one non-null tz-naive datetime (in its DatetimeIndex, datetime64 values/columns, or object-dtype naive datetimes). Epoch format, all-NaT data, and non-datetime keys/values are unaffected."
+consequence = "Every emitted tz-naive timestamp gets a trailing 'Z' marking it as UTC, so downstream consumers or pd.read_json round-trips silently treat naive wall-clock times as UTC."
+workaround = "Format naive datetimes to ISO strings explicitly before calling to_json, e.g. with strftime('%Y-%m-%dT%H:%M:%S.%f').str[:-3], or use date_format='epoch'."
 keywords = { date_format = "iso" }
 kind = "wrong date or time"
 typical = "rare"

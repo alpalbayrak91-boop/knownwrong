@@ -1,10 +1,10 @@
 id = "KWR-2026-0145"
 package = "pandas"
-title = "Series.unstack(sort=False) misplaces values when MultiIndex row groups are interleaved"
-symbols = ["pandas.Series.unstack"]
-condition = "sort=False is used on a two-level MultiIndex Series in which an outer-level label recurs after another outer-level label, so records for different output rows are interleaved and input order differs from the unstacked frame's row-major order."
-consequence = "The frame has plausible row and column labels but contains numbers belonging to other keys, making the corrupted pivot easy to overlook."
-workaround = "Use unstack(sort=True) for the correct key-to-value mapping, then reindex rows and columns if first-appearance order is required."
+title = "Series.unstack and DataFrame.unstack with sort=False misplace values and missing cells"
+symbols = ["pandas.Series.unstack", "pandas.DataFrame.unstack"]
+condition = "sort=False is used on a two-level MultiIndex with at least two distinct labels in both the row and unstacked levels, unless the (row, column) keys are already sorted lexicographically and each level's first-appearance order matches sorted order."
+consequence = "The unstacked DataFrame has plausible row and column labels but places values or missing cells under the wrong keys, with no error or warning."
+workaround = "Use unstack(level=..., sort=True) and then reindex rows and columns to their first-appearance order if needed."
 keywords = { sort = false }
 kind = "wrong rows or labels"
 typical = "rare"

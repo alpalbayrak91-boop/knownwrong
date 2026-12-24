@@ -1,10 +1,10 @@
 id = "KWR-2026-0030"
 package = "pandas"
-title = "pd.concat of DataFrames with unordered CategoricalIndexes whose category orders differ relabels rows"
-symbols = ["pandas.concat"]
-condition = "Two or more DataFrames have unordered CategoricalIndexes whose category lists differ in order (e.g. ['a','b'] vs ['b','a']); concat maps the later index's codes onto the first index's categories."
-consequence = "Rows from the second frame silently get the wrong index labels (e.g. 'b' rows appear as 'a'), so groupby/lookup by label returns wrong data with no error."
-workaround = "Convert the indexes to plain object indexes (or reorder the categories to match) before calling pd.concat."
+title = "pd.concat and CategoricalIndex.append relabel unordered CategoricalIndexes with reordered categories"
+symbols = ["pandas.concat", "pandas.CategoricalIndex.append"]
+condition = "Two or more unordered CategoricalIndexes with the same set of categories in different orders are concatenated along the index or columns axis (or appended), and a later index contains at least one non-missing value whose category position differs from the first index's category list."
+consequence = "Rows or columns from later inputs silently get wrong category labels, so label lookups and groupby operations return wrong data with no error or warning."
+workaround = "Reorder each index's categories to match the first index with set_categories, or convert to plain Index before concatenating."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/24845"
