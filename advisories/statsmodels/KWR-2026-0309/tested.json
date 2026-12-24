@@ -18,12 +18,12 @@
    "workaround": {
     "right": 192
    },
-   "wrong_without_warning": 0
+   "wrong_without_warning": 192
   },
   "example": {
    "ok": true,
    "output": "coint_johansen lr1[0]: 11.6892 VECM LR: 12.9919\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
 }

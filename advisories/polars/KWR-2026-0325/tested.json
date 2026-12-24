@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.6.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 94
+  },
+  "example": {
+   "ok": true,
+   "output": "['len']\n"
+  }
+ },
+ "fixed": {
+  "version": "1.7.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['total_rows', 'total_rows']",
+     "observed": "['total_rows', 'total_rows']",
+     "outcome": "right",
+     "payload": "{'rows': {'a': [1, 5, 2, 5], 'b': [1, 9, 2, 5]}, 'alias': 'total_rows', 'source': 'ipc', 'api': 'lazy', 'filtered': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['x', 'x']",
+     "observed": "['x', 'x']",
+     "outcome": "right",
+     "payload": "{'rows': {'a': [2, 5, 5], 'b': [7, 5, 7]}, 'alias': 'x', 'source': 'ndjson', 'api': 'lazy', 'filtered': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['total_rows', 'total_rows']",
+     "observed": "['total_rows', 'total_rows']",
+     "outcome": "right",
+     "payload": "{'rows': {'a': [None], 'b': [2]}, 'alias': 'total_rows', 'source': 'csv', 'api': 'lf_sql', 'filtered': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['total_rows', 'total_rows']",
+     "observed": "['total_rows', 'total_rows']",
+     "outcome": "right",
+     "payload": "{'rows': {'a': [2, 2, 1], 'b': [4, 1, 1]}, 'alias': 'total_rows', 'source': 'ipc', 'api': 'sql_ctx', 'filtered': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['total_rows', 'total_rows']",
+     "observed": "['total_rows', 'total_rows']",
+     "outcome": "right",
+     "payload": "{'rows': {'a': [5, 2, 1, 1, 2], 'b': [9, 7, 2, 9, 8]}, 'alias': 'total_rows', 'source': 'csv', 'api': 'sql_ctx', 'filtered': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['total_rows', 'total_rows']",
+     "observed": "['total_rows', 'total_rows']",
+     "outcome": "right",
+     "payload": "{'rows': {'a': [1, None, 5, None], 'b': [0, 5, 9, 6]}, 'alias': 'total_rows', 'source': 'ipc', 'api': 'lazy', 'filtered': False}"
+    }
+   ],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['total_events']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

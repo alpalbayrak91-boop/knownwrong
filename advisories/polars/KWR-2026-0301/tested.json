@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.33.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 16,
+     "wrong": 126
+    },
+    "other": {
+     "right": 258
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'arange', 'mode': 'keep_none'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B', 'C'], [0, 1, 2]]",
+     "observed": "[['A', 'B', 'C'], [0, 1, 2]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B', 'C'], 'values': [0, 1, 2], 'expr': 'row_index', 'mode': 'keep_none'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'keep_none'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'int_range', 'mode': 'subset_a'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 2], [0, 1]]",
+     "observed": "[[1, 2], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': [1, 2], 'values': [0, 1], 'expr': 'row_index', 'mode': 'default'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'int_range', 'mode': 'sort'}"
+    }
+   ],
+   "workaround": {
+    "right": 142
+   },
+   "wrong_without_warning": 126
+  },
+  "example": {
+   "ok": true,
+   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [40, 50, 20, 30, 10]}\n"
+  }
+ },
+ "fixed": {
+  "version": "1.33.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 142
+    },
+    "other": {
+     "right": 258
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'int_range', 'mode': 'default'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], ['v28', 'v39', 'v1', 'v45', 'v29', 'v18', 'v15', 'v38']]",
+     "observed": "[['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], ['v28', 'v39', 'v1', 'v45', 'v29', 'v18', 'v15', 'v38']]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], 'values': ['v28', 'v39', 'v1', 'v45', 'v29', 'v18', 'v15', 'v38'], 'expr': 'lit_series', 'mode': 'default'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B', 'C', 'D', 'E', 'F'], [0, 1, 2, 3, 4, 5]]",
+     "observed": "[['A', 'B', 'C', 'D', 'E', 'F'], [0, 1, 2, 3, 4, 5]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B', 'C', 'D', 'E', 'F'], 'values': [0, 1, 2, 3, 4, 5], 'expr': 'arange', 'mode': 'default'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "observed": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B', 'C', 'D', 'E'], 'values': [0, 1, 2, 3, 4], 'expr': 'int_range', 'mode': 'keep_none'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "observed": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B', 'C', 'D', 'E'], 'values': [0, 1, 2, 3, 4], 'expr': 'int_range', 'mode': 'subset_a'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "observed": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B', 'C', 'D', 'E'], 'values': [0, 1, 2, 3, 4], 'expr': 'arange', 'mode': 'keep_none'}"
+    }
+   ],
+   "workaround": {
+    "right": 142
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [10, 20, 30, 40, 50]}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 185
+    },
+    "other": {
+     "right": 215
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 185
+   },
+   "wrong_without_warning": 185
+  },
+  "example": {
+   "ok": true,
+   "output": "[['A', 'B'], ['1', '2']]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 185
+    },
+    "other": {
+     "right": 215
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'columns': ['0', '1', '2'], 'rows': [['1', '2', '3'], ['11', '12', '13']]}",
+     "observed": "{'columns': ['0', '1', '2'], 'rows': [['1', '2', '3'], ['11', '12', '13']]}",
+     "outcome": "right",
+     "payload": "{'outer': 'thead', 'has_thead': False, 'headers': None, 'rows': [['1', '2', '3'], ['11', '12', '13']], 'foot_row': None, 'flavor': 'html5lib', 'use_attrs': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['H0', 'H1'], 'rows': [['1', '2'], ['11', '12'], ['21', '22'], ['F0', 'F1']]}",
+     "observed": "{'columns': ['H0', 'H1'], 'rows': [['1', '2'], ['11', '12'], ['21', '22'], ['F0', 'F1']]}",
+     "outcome": "right",
+     "payload": "{'outer': 'tfoot', 'has_thead': True, 'headers': ['H0', 'H1'], 'rows': [['1', '2'], ['11', '12'], ['21', '22']], 'foot_row': ['F0', 'F1'], 'flavor': 'bs4', 'use_attrs': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['H0', 'H1'], 'rows': [['1', '2']]}",
+     "observed": "{'columns': ['H0', 'H1'], 'rows': [['1', '2']]}",
+     "outcome": "right",
+     "payload": "{'outer': 'tbody', 'has_thead': True, 'headers': ['H0', 'H1'], 'rows': [['1', '2']], 'foot_row': None, 'flavor': 'html5lib', 'use_attrs': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['H0', 'H1', 'H2'], 'rows': [['1', '2', '3'], ['11', '12', '13'], ['21', '22', '23'], ['F0', 'F1', 'F2']]}",
+     "observed": "{'columns': ['H0', 'H1', 'H2'], 'rows': [['1', '2', '3'], ['11', '12', '13'], ['21', '22', '23'], ['F0', 'F1', 'F2']]}",
+     "outcome": "right",
+     "payload": "{'outer': 'thead', 'has_thead': True, 'headers': ['H0', 'H1', 'H2'], 'rows': [['1', '2', '3'], ['11', '12', '13'], ['21', '22', '23']], 'foot_row': ['F0', 'F1', 'F2'], 'flavor': 'html5lib', 'use_attrs': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['0', '1'], 'rows': [['1', '2'], ['11', '12'], ['21', '22']]}",
+     "observed": "{'columns': ['0', '1'], 'rows': [['1', '2'], ['11', '12'], ['21', '22']]}",
+     "outcome": "right",
+     "payload": "{'outer': 'thead', 'has_thead': False, 'headers': None, 'rows': [['1', '2'], ['11', '12'], ['21', '22']], 'foot_row': None, 'flavor': 'html5lib', 'use_attrs': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['H0'], 'rows': [['1'], ['11'], ['21']]}",
+     "observed": "{'columns': ['H0'], 'rows': [['1'], ['11'], ['21']]}",
+     "outcome": "right",
+     "payload": "{'outer': 'implicit_tbody', 'has_thead': True, 'headers': ['H0'], 'rows': [['1'], ['11'], ['21']], 'foot_row': None, 'flavor': 'bs4', 'use_attrs': True}"
+    }
+   ],
+   "workaround": {
+    "right": 185
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[[1, 2]]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

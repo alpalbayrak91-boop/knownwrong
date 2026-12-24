@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 79
+    },
+    "other": {
+     "right": 321
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 79
+   },
+   "wrong_without_warning": 79
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-03-01T00:00:00\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 79
+    },
+    "other": {
+     "right": 321
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "'2019-08-30T00:00:00'",
+     "observed": "'2019-08-30T00:00:00'",
+     "outcome": "right",
+     "payload": "{'offset': 'Week', 'n': 2, 'normalize': True, 'ts': '2019-08-30 06:06:31'}"
+    },
+    {
+     "applies": true,
+     "expected": "'2020-09-01T00:00:00'",
+     "observed": "'2020-09-01T00:00:00'",
+     "outcome": "right",
+     "payload": "{'offset': 'DateOffset', 'n': 3, 'normalize': True, 'ts': '2020-09-01 17:58:55'}"
+    },
+    {
+     "applies": true,
+     "expected": "'2022-03-15T00:00:00'",
+     "observed": "'2022-03-15T00:00:00'",
+     "outcome": "right",
+     "payload": "{'offset': 'BusinessDay', 'n': 2, 'normalize': True, 'ts': '2022-03-15 05:42:17'}"
+    },
+    {
+     "applies": true,
+     "expected": "'2023-10-15T00:00:00'",
+     "observed": "'2023-10-15T00:00:00'",
+     "outcome": "right",
+     "payload": "{'offset': 'DateOffset', 'n': 1, 'normalize': True, 'ts': '2023-10-15 08:43:06'}"
+    },
+    {
+     "applies": true,
+     "expected": "'2023-09-15T00:00:00'",
+     "observed": "'2023-09-15T00:00:00'",
+     "outcome": "right",
+     "payload": "{'offset': 'Week', 'n': 2, 'normalize': True, 'ts': '2023-09-15 10:07:18'}"
+    },
+    {
+     "applies": true,
+     "expected": "'2019-03-31T00:00:00'",
+     "observed": "'2019-03-31T00:00:00'",
+     "outcome": "right",
+     "payload": "{'offset': 'DateOffset', 'n': 3, 'normalize': True, 'ts': '2019-03-31 03:28:10'}"
+    }
+   ],
+   "workaround": {
+    "right": 79
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-04-01T00:00:00\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

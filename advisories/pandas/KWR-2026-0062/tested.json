@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.2.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 109
+    },
+    "other": {
+     "right": 291
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 109
+   },
+   "wrong_without_warning": 109
+  },
+  "example": {
+   "ok": true,
+   "output": "[['chair', 'red'], ['blue', None], ['table', 'green']]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.3.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 109
+    },
+    "other": {
+     "right": 291
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'columns': ['c0', 'c1'], 'index': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], 'values': [['beta', 'blue'], [' ', 'green'], ['south', 'delta'], ['red', 'red'], ['east', 'north'], ['south', 'green'], ['east', 'alpha'], ['north', 'delta'], ['green', 'green'], ['gamma', 'blue'], ['south', 'blue']]}",
+     "observed": "{'columns': ['c0', 'c1'], 'index': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], 'values': [['beta', 'blue'], [' ', 'green'], ['south', 'delta'], ['red', 'red'], ['east', 'north'], ['south', 'green'], ['east', 'alpha'], ['north', 'delta'], ['green', 'green'], ['gamma', 'blue'], ['south', 'blue']]}",
+     "outcome": "right",
+     "payload": "{'text': 'c0\\tc1\\r\\nbeta\\tblue\\r\\n \\tgreen\\r\\nsouth\\tdelta\\r\\nred\\tred\\r\\neast\\tnorth\\r\\nsouth\\tgreen\\r\\neast\\talpha\\r\\nnorth\\tdelta\\r\\ngreen\\tgreen\\r\\ngamma\\tblue\\r\\nsouth\\tblue\\r\\n', 'sep': None}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['c0', 'c1'], 'index': ['0', '1', '2', '3'], 'values': [['red', 'beta'], [None, 'south'], ['blue', 'south'], ['north', 'south']]}",
+     "observed": "{'columns': ['c0', 'c1'], 'index': ['0', '1', '2', '3'], 'values': [['red', 'beta'], [None, 'south'], ['blue', 'south'], ['north', 'south']]}",
+     "outcome": "right",
+     "payload": "{'text': 'c0\\tc1\\nred\\tbeta\\n\\tsouth\\nblue\\tsouth\\nnorth\\tsouth\\n', 'sep': None}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['c0', 'c1'], 'index': ['0', '1'], 'values': [['gamma', 'south'], [None, 'red']]}",
+     "observed": "{'columns': ['c0', 'c1'], 'index': ['0', '1'], 'values': [['gamma', 'south'], [None, 'red']]}",
+     "outcome": "right",
+     "payload": "{'text': 'c0\\tc1\\ngamma\\tsouth\\n\\tred\\n', 'sep': None}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['c0', 'c1', 'c2'], 'index': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], 'values': [['beta', 'red', 'delta'], [' ', 'north', 'gamma'], ['east', 'south', 'beta'], ['blue', 'alpha', 'green'], ['beta', 'green', 'gamma'], ['gamma', 'blue', 'beta'], ['east', 'east', 'green'], ['beta', 'east', 'south'], ['delta', 'east', 'beta'], ['red', 'blue', 'red'], ['east', 'south', ...",
+     "observed": "{'columns': ['c0', 'c1', 'c2'], 'index': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], 'values': [['beta', 'red', 'delta'], [' ', 'north', 'gamma'], ['east', 'south', 'beta'], ['blue', 'alpha', 'green'], ['beta', 'green', 'gamma'], ['gamma', 'blue', 'beta'], ['east', 'east', 'green'], ['beta', 'east', 'south'], ['delta', 'east', 'beta'], ['red', 'blue', 'red'], ['east', 'south', ...",
+     "outcome": "right",
+     "payload": "{'text': 'c0\\tc1\\tc2\\nbeta\\tred\\tdelta\\n \\tnorth\\tgamma\\neast\\tsouth\\tbeta\\nblue\\talpha\\tgreen\\nbeta\\tgreen\\tgamma\\ngamma\\tblue\\tbeta\\neast\\teast\\tgreen\\nbeta\\teast\\tsouth\\ndelta\\teast\\tbeta\\nred\\tblue\\tred\\neast\\tsouth\\tbeta\\nnorth\\tred\\tbeta\\n', 'sep': None}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['c0', 'c1'], 'index': ['k0', 'k1'], 'values': [['gamma', 'beta'], [None, 'green']]}",
+     "observed": "{'columns': ['c0', 'c1'], 'index': ['k0', 'k1'], 'values': [['gamma', 'beta'], [None, 'green']]}",
+     "outcome": "right",
+     "payload": "{'text': '\\tc0\\tc1\\r\\nk0\\tgamma\\tbeta\\r\\nk1\\t\\tgreen\\r\\n', 'sep': None}"
+    },
+    {
+     "applies": true,
+     "expected": "{'columns': ['c0', 'c1', 'c2', 'c3'], 'index': ['0', '1', '2'], 'values': [['red', 'beta', 'south', 'east'], [' ', 'gamma', 'delta', 'gamma'], ['south', 'alpha', 'blue', 'east']]}",
+     "observed": "{'columns': ['c0', 'c1', 'c2', 'c3'], 'index': ['0', '1', '2'], 'values': [['red', 'beta', 'south', 'east'], [' ', 'gamma', 'delta', 'gamma'], ['south', 'alpha', 'blue', 'east']]}",
+     "outcome": "right",
+     "payload": "{'text': 'c0\\tc1\\tc2\\tc3\\nred\\tbeta\\tsouth\\teast\\n \\tgamma\\tdelta\\tgamma\\nsouth\\talpha\\tblue\\teast\\n', 'sep': None}"
+    }
+   ],
+   "workaround": {
+    "right": 109
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[['chair', 'red'], [nan, 'blue'], ['table', 'green']]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.17.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 75
+    },
+    "other": {
+     "right": 325
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 75
+   },
+   "wrong_without_warning": 75
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "fixed": {
+  "version": "1.17.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 75
+    },
+    "other": {
+     "right": 325
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'n': 2, 'exprs': ['scalar', 'col'], 'scalar': 'lit', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "6",
+     "observed": "6",
+     "outcome": "right",
+     "payload": "{'n': 6, 'exprs': ['col', 'scalar'], 'scalar': 'max', 'alias_scalar': False, 'two_cols': False, 'streaming': True, 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'n': 2, 'exprs': ['col', 'scalar'], 'scalar': 'lit', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "6",
+     "observed": "6",
+     "outcome": "right",
+     "payload": "{'n': 6, 'exprs': ['scalar', 'col'], 'scalar': 'last', 'alias_scalar': False, 'two_cols': False, 'streaming': True, 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'n': 5, 'exprs': ['col', 'scalar'], 'scalar': 'last', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "6",
+     "observed": "6",
+     "outcome": "right",
+     "payload": "{'n': 6, 'exprs': ['col', 'scalar'], 'scalar': 'sum', 'alias_scalar': False, 'two_cols': False, 'streaming': False, 'direct': False}"
+    }
+   ],
+   "workaround": {
+    "right": 75
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "4\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

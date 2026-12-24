@@ -1,7 +1,7 @@
 {
  "affected": {
   "version": "1.5.3",
-  "verdict": "partial",
+  "verdict": "affected",
   "rule": {
    "condition": {
     "applies": {
@@ -94,5 +94,5 @@
    "output": "False\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
 }

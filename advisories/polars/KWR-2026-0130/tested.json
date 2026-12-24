@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "2.1.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 16,
+     "wrong": 161
+    },
+    "other": {
+     "right": 223
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[20]",
+     "observed": "[20]",
+     "outcome": "right",
+     "payload": "{'left': [1, 0], 'right': [0, 1], 'w': [10, 20], 'how': 'full', 'maintain_order': 'right', 'slice': ['tail', 1], 'then': 'sort'}"
+    },
+    {
+     "applies": true,
+     "expected": "[50]",
+     "observed": "[50]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'full', 'maintain_order': 'right', 'slice': ['tail', 2], 'then': 'sum'}"
+    },
+    {
+     "applies": true,
+     "expected": "[20]",
+     "observed": "[20]",
+     "outcome": "right",
+     "payload": "{'left': [1, 0], 'right': [0, 1], 'w': [10, 20], 'how': 'full', 'maintain_order': 'right', 'slice': ['tail', 1], 'then': 'unique'}"
+    },
+    {
+     "applies": true,
+     "expected": "[30]",
+     "observed": "[30]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'full', 'maintain_order': 'right', 'slice': ['tail', 1], 'then': 'sort'}"
+    },
+    {
+     "applies": true,
+     "expected": "[30]",
+     "observed": "[30]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'full', 'maintain_order': 'right', 'slice': ['tail', 1], 'then': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "[30]",
+     "observed": "[30]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'full', 'maintain_order': 'right', 'slice': ['slice', 2, 1], 'then': 'sort'}"
+    }
+   ],
+   "workaround": {
+    "right": 177
+   },
+   "wrong_without_warning": 161
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 k   \u2506 w   \u2502\n\u2502 --- \u2506 --- \u2502\n\u2502 i64 \u2506 i64 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0   \u2506 1   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 177
+    },
+    "other": {
+     "right": 223
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[10]",
+     "observed": "[10]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'right', 'maintain_order': 'left_right', 'slice': ['tail', 1], 'then': 'unique'}"
+    },
+    {
+     "applies": true,
+     "expected": "[20]",
+     "observed": "[20]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'inner', 'maintain_order': 'left_right', 'slice': ['head', 2], 'then': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "[20]",
+     "observed": "[20]",
+     "outcome": "right",
+     "payload": "{'left': [1, 0], 'right': [0, 1], 'w': [10, 20], 'how': 'full', 'maintain_order': 'left', 'slice': ['slice', 0, 1], 'then': 'sort'}"
+    },
+    {
+     "applies": true,
+     "expected": "[10]",
+     "observed": "[10]",
+     "outcome": "right",
+     "payload": "{'left': [1, 0], 'right': [0, 1], 'w': [10, 20], 'how': 'inner', 'maintain_order': 'left_right', 'slice': ['tail', 1], 'then': 'unique'}"
+    },
+    {
+     "applies": true,
+     "expected": "[20]",
+     "observed": "[20]",
+     "outcome": "right",
+     "payload": "{'left': [1, 0], 'right': [0, 1], 'w': [10, 20], 'how': 'full', 'maintain_order': 'right', 'slice': ['tail', 1], 'then': 'sort'}"
+    },
+    {
+     "applies": true,
+     "expected": "[10]",
+     "observed": "[10]",
+     "outcome": "right",
+     "payload": "{'left': [2, 1, 0], 'right': [0, 1, 2], 'w': [10, 20, 30], 'how': 'full', 'maintain_order': 'left_right', 'slice': ['tail', 2], 'then': 'min'}"
+    }
+   ],
+   "workaround": {
+    "right": 177
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 k   \u2506 w   \u2502\n\u2502 --- \u2506 --- \u2502\n\u2502 i64 \u2506 i64 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1   \u2506 2   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

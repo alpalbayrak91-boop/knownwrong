@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.16.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 161
+    },
+    "other": {
+     "right": 239
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 161
+   },
+   "wrong_without_warning": 161
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (5, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 a    \u2506 b     \u2502\n\u2502 ---  \u2506 ---   \u2502\n\u2502 f64  \u2506 f64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 2.0  \u2506 180.0 \u2502\n\u2502 4.0  \u2506 160.0 \u2502\n\u2502 6.0  \u2506 140.0 \u2502\n\u2502 8.0  \u2506 120.0 \u2502\n\u2502 10.0 \u2506 100.0 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.17.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 161
+    },
+    "other": {
+     "right": 239
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'size': 2, 'op': 'first', 'n': 1, 'offset': 0, 'maintain_order': False, 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 4.0, 6.0]",
+     "observed": "[2.0, 4.0, 6.0]",
+     "outcome": "right",
+     "payload": "{'size': 5, 'op': 'head', 'n': 3, 'offset': 0, 'maintain_order': True, 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 4.0, 6.0]",
+     "observed": "[2.0, 4.0, 6.0]",
+     "outcome": "right",
+     "payload": "{'size': 5, 'op': 'limit', 'n': 3, 'offset': 0, 'maintain_order': True, 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 4.0, 6.0]",
+     "observed": "[2.0, 4.0, 6.0]",
+     "outcome": "right",
+     "payload": "{'size': 6, 'op': 'head', 'n': 3, 'offset': 0, 'maintain_order': True, 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0]",
+     "observed": "[2.0]",
+     "outcome": "right",
+     "payload": "{'size': 5, 'op': 'first', 'n': 1, 'offset': 0, 'maintain_order': True, 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0]",
+     "observed": "[2.0]",
+     "outcome": "right",
+     "payload": "{'size': 2, 'op': 'first', 'n': 1, 'offset': 0, 'maintain_order': True, 'slice_pushdown': True}"
+    }
+   ],
+   "workaround": {
+    "right": 161
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (3, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 a   \u2506 b     \u2502\n\u2502 --- \u2506 ---   \u2502\n\u2502 f64 \u2506 f64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 2.0 \u2506 180.0 \u2502\n\u2502 4.0 \u2506 160.0 \u2502\n\u2502 6.0 \u2506 140.0 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

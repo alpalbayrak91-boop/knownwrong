@@ -1,0 +1,109 @@
+{
+ "affected": {
+  "version": "0.19.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 201
+    },
+    "other": {
+     "right": 199
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 201
+   },
+   "wrong_without_warning": 201
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 label \u2502\n\u2502 ---   \u2502\n\u2502 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0     \u2502\n\u2502 1     \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "2.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "missing": 89,
+     "right": 112
+    },
+    "other": {
+     "missing": 44,
+     "right": 155
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['0 - Zero', '1 - One', '2 - Two']",
+     "observed": "['0 - Zero', '1 - One', '2 - Two']",
+     "outcome": "right",
+     "payload": "{'mode': 'direct', 'a': [0, 1, 2], 'repr': ['Zero', 'One', 'Two'], 'fallback': [1.6, 7.3, 4.8], 'first': 'a', 'fb_kind': 'float'}"
+    },
+    {
+     "applies": true,
+     "expected": "['0.5 - Zero']",
+     "observed": "['0.5 - Zero']",
+     "outcome": "right",
+     "payload": "{'mode': 'join', 'a': [0.5], 'repr': ['Zero'], 'fallback': [4.4], 'first': 'a', 'fb_kind': 'float'}"
+    },
+    {
+     "applies": true,
+     "observed": "AttributeRemovedError: `concat` was removed in version 2.0; use `str.join` instead. Note also that the default `delimiter` for `str.join` is an empty string, not a hyphen.",
+     "outcome": "missing",
+     "payload": "{'mode': 'vertical', 'a': [1, 9, 4], 'repr': ['x', 'x', 'x'], 'fallback': [9.0, 5.5, 3.6], 'first': 'a', 'fb_kind': 'float'}"
+    },
+    {
+     "observed": "AttributeRemovedError: `concat` was removed in version 2.0; use `str.join` instead. Note also that the default `delimiter` for `str.join` is an empty string, not a hyphen.",
+     "outcome": "missing",
+     "payload": "{'mode': 'vertical', 'a': [1, 9, 4], 'repr': ['x', 'x', 'x'], 'fallback': [9.0, 5.5, 3.6], 'first': 'a', 'fb_kind': 'float'}",
+     "workaround": true
+    },
+    {
+     "applies": false,
+     "observed": "AttributeRemovedError: `concat` was removed in version 2.0; use `str.join` instead. Note also that the default `delimiter` for `str.join` is an empty string, not a hyphen.",
+     "outcome": "missing",
+     "payload": "{'mode': 'vertical', 'a': [5, 1, 7], 'repr': ['x', 'x', 'x'], 'fallback': ['1', '2', '4'], 'first': 'a', 'fb_kind': 'str'}"
+    },
+    {
+     "applies": true,
+     "observed": "AttributeRemovedError: `concat` was removed in version 2.0; use `str.join` instead. Note also that the default `delimiter` for `str.join` is an empty string, not a hyphen.",
+     "outcome": "missing",
+     "payload": "{'mode': 'vertical', 'a': [5, 8, 9], 'repr': ['x', 'x', 'x'], 'fallback': [5.8, 0.8, 2.7], 'first': 'a', 'fb_kind': 'float'}"
+    },
+    {
+     "observed": "AttributeRemovedError: `concat` was removed in version 2.0; use `str.join` instead. Note also that the default `delimiter` for `str.join` is an empty string, not a hyphen.",
+     "outcome": "missing",
+     "payload": "{'mode': 'vertical', 'a': [5, 8, 9], 'repr': ['x', 'x', 'x'], 'fallback': [5.8, 0.8, 2.7], 'first': 'a', 'fb_kind': 'float'}",
+     "workaround": true
+    },
+    {
+     "observed": "AttributeRemovedError: `concat` was removed in version 2.0; use `str.join` instead. Note also that the default `delimiter` for `str.join` is an empty string, not a hyphen.",
+     "outcome": "missing",
+     "payload": "{'mode': 'vertical', 'a': [9, 5], 'repr': ['x', 'x'], 'fallback': [1, 1], 'first': 'a', 'fb_kind': 'int'}",
+     "workaround": true
+    }
+   ],
+   "workaround": {
+    "missing": 89,
+    "right": 112
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 label    \u2502\n\u2502 ---      \u2502\n\u2502 str      \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0 - Zero \u2502\n\u2502 1 - One  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

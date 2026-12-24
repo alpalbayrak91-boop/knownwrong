@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "2.1.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 43,
+     "wrong": 154
+    },
+    "other": {
+     "right": 203
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[None, None, None, None]",
+     "observed": "[None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['a', 'x', 3, 0], ['a', 'y', 4, 1], ['a', 'y', 5, 2], ['b', 'x', 6, 3]], 'right': [['a', 'y', 2, 10], ['b', 'y', 3, 20]], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a'], 'by': ['c1', 'c2'], 'direction': 'forward', 'use_lr_by': True, 'allow_exact_matches': True, 'tolerance': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None]",
+     "observed": "[None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['c', 'x', 2, 0], ['c', 'x', 3, 1]], 'right': [['b', 'x', 2, 10], ['c', 'y', 4, 20]], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['c', 'b', 'a'], 'by': ['c1', 'c2'], 'direction': 'backward', 'use_lr_by': True, 'allow_exact_matches': True, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None]",
+     "observed": "[None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['b', 'y', 2, 0], ['a', 'x', 3, 1]], 'right': [['c', 'y', 2, 10], ['c', 'y', 4, 20]], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['c', 'b', 'a'], 'by': ['c1', 'c2'], 'direction': 'nearest', 'use_lr_by': False, 'allow_exact_matches': True, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None]",
+     "observed": "[None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['a', 'x', 2, 0], ['a', 'x', 3, 1]], 'right': [['b', 'x', 1, 10], ['c', 'y', 3, 20], ['a', 'y', 4, 30]], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['c', 'b', 'a'], 'by': ['c1', 'c2'], 'direction': 'forward', 'use_lr_by': True, 'allow_exact_matches': False, 'tolerance': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None]",
+     "observed": "[None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['a', 'y', 2, 0], ['a', 'y', 3, 1], ['b', 'y', 4, 2], ['b', 'y', 5, 3]], 'right': [['a', 'x', 2, 10], ['c', 'x', 3, 20]], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['c', 'b', 'a'], 'by': ['c1', 'c2'], 'direction': 'nearest', 'use_lr_by': True, 'allow_exact_matches': False, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None]",
+     "observed": "[None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['b', 'x', 2, 0], ['a', 'x', 4, 1]], 'right': [['b', 'y', 2, 10], ['b', 'x', 4, 20]], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a'], 'by': ['c1', 'c2'], 'direction': 'backward', 'use_lr_by': False, 'allow_exact_matches': False, 'tolerance': 5}"
+    }
+   ],
+   "workaround": {
+    "right": 197
+   },
+   "wrong_without_warning": 154
+  },
+  "example": {
+   "ok": true,
+   "output": "[320, 150]\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 197
+    },
+    "other": {
+     "right": 203
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[30.0, 10.0, None, 30.0]",
+     "observed": "[30.0, 10.0, None, 30.0]",
+     "outcome": "right",
+     "payload": "{'left': [['b', 'x', 2, 0], ['b', 'x', 4, 1], ['b', 'y', 6, 2], ['b', 'x', 8, 3]], 'right': [['b', 'x', 2, 10], ['a', 'x', 3, 20], ['b', 'x', 4, 30], ['a', 'x', 5, 40]], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a'], 'by': ['c1', 'c2'], 'direction': 'nearest', 'use_lr_by': False, 'allow_exact_matches': False, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, 30.0]",
+     "observed": "[None, None, 30.0]",
+     "outcome": "right",
+     "payload": "{'left': [['a', 'x', 3, 0], ['b', 'x', 4, 1], ['b', 'y', 6, 2]], 'right': [['b', 'y', 2, 10], ['a', 'y', 3, 20], ['b', 'y', 5, 30], ['b', 'x', 6, 40]], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a'], 'by': ['c1', 'c2'], 'direction': 'backward', 'use_lr_by': True, 'allow_exact_matches': True, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None]",
+     "observed": "[None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['a', 'x', 3, 0], ['a', 'y', 4, 1], ['a', 'y', 5, 2], ['b', 'x', 6, 3]], 'right': [['a', 'y', 2, 10], ['b', 'y', 3, 20]], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a'], 'by': ['c1', 'c2'], 'direction': 'forward', 'use_lr_by': True, 'allow_exact_matches': True, 'tolerance': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None]",
+     "observed": "[None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['b', 'x', 2, 0], ['b', 'x', 4, 1]], 'right': [['b', 'y', 1, 10], ['a', 'x', 3, 20], ['a', 'x', 4, 30]], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a'], 'by': ['c1', 'c2'], 'direction': 'nearest', 'use_lr_by': True, 'allow_exact_matches': False, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, 40.0]",
+     "observed": "[None, None, 40.0]",
+     "outcome": "right",
+     "payload": "{'left': [['c', 'y', 3, 0], ['c', 'y', 5, 1], ['a', 'x', 7, 2]], 'right': [['a', 'x', 2, 10], ['b', 'y', 3, 20], ['b', 'y', 5, 30], ['a', 'x', 7, 40]], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['c', 'b', 'a'], 'by': ['c1', 'c2'], 'direction': 'backward', 'use_lr_by': False, 'allow_exact_matches': True, 'tolerance': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None]",
+     "observed": "[None, None]",
+     "outcome": "right",
+     "payload": "{'left': [['a', 'x', 2, 0], ['c', 'x', 4, 1]], 'right': [['b', 'x', 2, 10], ['c', 'x', 3, 20]], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['c', 'b', 'a'], 'by': ['c1', 'c2'], 'direction': 'forward', 'use_lr_by': True, 'allow_exact_matches': True, 'tolerance': 5}"
+    }
+   ],
+   "workaround": {
+    "right": 197
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[150, 320]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

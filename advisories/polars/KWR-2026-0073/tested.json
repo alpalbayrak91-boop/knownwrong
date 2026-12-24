@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.1.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 163
+    },
+    "other": {
+     "right": 237
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 163
+   },
+   "wrong_without_warning": 163
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 id  \u2506 name \u2506 score \u2502\n\u2502 --- \u2506 ---  \u2506 ---   \u2502\n\u2502 i64 \u2506 str  \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 2   \u2506 bob  \u2506 6     \u2502\n\u2502 1   \u2506 ann  \u2506 5     \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 163
+    },
+    "other": {
+     "right": 237
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[1, 'dan', 40, 8], [2, 'eve', 20, 1], [3, 'cy', None, None], [9, None, 10, 7]]",
+     "observed": "[[1, 'dan', 40, 8], [2, 'eve', 20, 1], [3, 'cy', None, None], [9, None, 10, 7]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'name': ['dan', 'eve', 'cy']}, 'right': {'id': [40, 20, 10], 'id_right': [1, 2, 9], 'score': [8, 1, 7]}, 'left_on': 'id', 'right_on': 'id_right', 'how': 'full', 'suffix': '_right', 'coalesce': True, 'engine': 'in-memory', 'target': 'id_right', 'value': 40, 'op': 'collect'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 'cy', 20, 4], [2, 'dan', 50, 1], [3, 'eve', None, None]]",
+     "observed": "[[1, 'cy', 20, 4], [2, 'dan', 50, 1], [3, 'eve', None, None]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'name': ['cy', 'dan', 'eve']}, 'right': {'id': [20, 50, 30], 'id_r': [1, 2, 9], 'score': [4, 1, 4]}, 'left_on': 'id', 'right_on': 'id_r', 'how': 'left', 'suffix': '_r', 'coalesce': None, 'engine': 'streaming', 'target': 'id_r', 'value': 20, 'op': 'collect'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 'cy', 50, 9]]",
+     "observed": "[[1, 'cy', 50, 9]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'name': ['cy', 'ann', 'bob']}, 'right': {'id': [50, 20, 30], 'id_right': [1, 2, 9], 'score': [9, 4, 7]}, 'left_on': 'id', 'right_on': 'id_right', 'how': 'left', 'suffix': '_right', 'coalesce': None, 'engine': 'streaming', 'target': 'id_right', 'value': 50, 'op': 'filter'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10], [30]]",
+     "observed": "[[10], [30]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'name': ['eve', 'bob', 'dan']}, 'right': {'id': [30, 10, 40], 'id_r': [1, 2, 9], 'score': [3, 5, 9]}, 'left_on': 'id', 'right_on': 'id_r', 'how': 'inner', 'suffix': '_r', 'coalesce': None, 'engine': 'streaming', 'target': 'id_r', 'value': 30, 'op': 'select'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 'ann', 20, 5]]",
+     "observed": "[[1, 'ann', 20, 5]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'name': ['ann', 'cy', 'bob']}, 'right': {'id': [20, 40, 30], 'id_right': [1, 2, 9], 'score': [5, 3, 1]}, 'left_on': 'id', 'right_on': 'id_right', 'how': 'inner', 'suffix': '_right', 'coalesce': None, 'engine': 'in-memory', 'target': 'id_right', 'value': 20, 'op': 'filter'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 'ann', 40, 3]]",
+     "observed": "[[1, 'ann', 40, 3]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'name': ['ann', 'cy', 'dan']}, 'right': {'id': [40, 30, 10], 'id_r': [1, 2, 9], 'score': [3, 4, 6]}, 'left_on': 'id', 'right_on': 'id_r', 'how': 'inner', 'suffix': '_r', 'coalesce': None, 'engine': 'streaming', 'target': 'id_r', 'value': 40, 'op': 'filter'}"
+    }
+   ],
+   "workaround": {
+    "right": 163
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 4)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 id  \u2506 name \u2506 id_right \u2506 score \u2502\n\u2502 --- \u2506 ---  \u2506 ---      \u2506 ---   \u2502\n\u2502 i64 \u2506 str  \u2506 i64      \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1   \u2506 ann  \u2506 7        \u2506 5     \u2502\n\u2502 2   \u2506 bob  \u2506 8        \u2506 6     \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

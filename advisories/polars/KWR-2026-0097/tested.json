@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.41.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 80
+    },
+    "other": {
+     "right": 320
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 80
+   },
+   "wrong_without_warning": 80
+  },
+  "example": {
+   "ok": true,
+   "output": "[{'first_amount': 12.5, 'total_rows': 1}]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.42.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 80
+    },
+    "other": {
+     "right": 320
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'s': 40, 'n': 5}",
+     "observed": "{'s': 40, 'n': 5}",
+     "outcome": "right",
+     "payload": "{'a': [40, 29, 11, 19, 28], 'slice': 'first', 'k': 2, 'offset': 0, 'extra': None, 'len_op': 'len', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'s': 9, 'n': 2}",
+     "observed": "{'s': 9, 'n': 2}",
+     "outcome": "right",
+     "payload": "{'a': [9, -6], 'slice': 'first', 'k': 2, 'offset': 0, 'extra': None, 'len_op': 'len', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'s': 5, 'n': 5}",
+     "observed": "{'s': 5, 'n': 5}",
+     "outcome": "right",
+     "payload": "{'a': [-3, 18, 0, 33, 5], 'slice': 'last', 'k': 6, 'offset': 0, 'extra': None, 'len_op': 'count', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'s': 11, 'n': 6}",
+     "observed": "{'s': 11, 'n': 6}",
+     "outcome": "right",
+     "payload": "{'a': [11, 50, 4, 14, 9, -8], 'slice': 'head', 'k': 2, 'offset': 0, 'extra': None, 'len_op': 'cast', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'s': 1, 'n': 5}",
+     "observed": "{'s': 1, 'n': 5}",
+     "outcome": "right",
+     "payload": "{'a': [1, 1, 39, -1, -1], 'slice': 'head', 'k': 3, 'offset': 0, 'extra': None, 'len_op': 'cast', 'engine': 'in-memory', 'container': 'lazyframe', 'slice_pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'s': -10, 'n': 6}",
+     "observed": "{'s': -10, 'n': 6}",
+     "outcome": "right",
+     "payload": "{'a': [5, 14, 37, 25, -10, 2], 'slice': 'slice', 'k': 2, 'offset': 4, 'extra': None, 'len_op': 'len', 'engine': 'streaming', 'container': 'lazyframe', 'slice_pushdown': True}"
+    }
+   ],
+   "workaround": {
+    "right": 80
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[{'first_amount': 12.5, 'total_rows': 4}]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

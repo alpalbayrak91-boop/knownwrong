@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.42.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 41
+    },
+    "other": {
+     "right": 359
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 41
+   },
+   "wrong_without_warning": 41
+  },
+  "example": {
+   "ok": true,
+   "output": "min: 900\nsorted: ['900', '100', '500']\n"
+  }
+ },
+ "fixed": {
+  "version": "1.43.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 41
+    },
+    "other": {
+     "right": 359
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'values': ['cc', 'dedea', 'bddb', 'eca', 'eabe', 'cdad'], 'op': 'tail', 'offset': None, 'length': 3, 'agg': 'is_sorted', 'sort_input': 'asc'}"
+    },
+    {
+     "applies": true,
+     "expected": "['a', 'cd', 'ee']",
+     "observed": "['a', 'cd', 'ee']",
+     "outcome": "right",
+     "payload": "{'values': ['cdca', 'eeecd', 'abbee'], 'op': 'slice', 'offset': 3, 'length': 3, 'agg': 'sort', 'sort_input': 'asc'}"
+    },
+    {
+     "applies": true,
+     "expected": "['', '', '', 'd', 'e']",
+     "observed": "['', '', '', 'd', 'e']",
+     "outcome": "right",
+     "payload": "{'values': ['a', 'c', 'ddb', 'e', 'aeb'], 'op': 'slice', 'offset': -2, 'length': 1, 'agg': 'sort', 'sort_input': 'asc'}"
+    },
+    {
+     "applies": true,
+     "expected": "'d'",
+     "observed": "'d'",
+     "outcome": "right",
+     "payload": "{'values': ['bdcc', 'eaba', 'a', 'd'], 'op': 'tail', 'offset': None, 'length': 2, 'agg': 'max', 'sort_input': 'desc'}"
+    },
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'values': ['adcb', 'babc', 'bec'], 'op': 'tail', 'offset': None, 'length': 2, 'agg': 'is_sorted', 'sort_input': 'desc'}"
+    },
+    {
+     "applies": true,
+     "expected": "''",
+     "observed": "''",
+     "outcome": "right",
+     "payload": "{'values': ['dcd', 'dd', 'aabb'], 'op': 'slice', 'offset': 2, 'length': None, 'agg': 'min', 'sort_input': 'asc'}"
+    }
+   ],
+   "workaround": {
+    "right": 41
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "min: 100\nsorted: ['100', '500', '900']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

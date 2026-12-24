@@ -1,0 +1,29 @@
+{
+ "affected": {
+  "version": "0.15.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 146
+    },
+    "other": {
+     "right": 254
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 146
+   },
+   "wrong_without_warning": 146
+  },
+  "example": {
+   "ok": true,
+   "output": "prop2_null=0.022324 pvalue=0.757609\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

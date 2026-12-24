@@ -1,0 +1,73 @@
+{
+ "affected": {
+  "version": "1.35.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 53,
+     "wrong": 203
+    },
+    "other": {
+     "right": 144
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[49, 1, 1, 45]",
+     "observed": "[49, 1, 1, 45]",
+     "outcome": "right",
+     "payload": "{'g': ['a', 'b', 'b', 'c'], 'x': [49, 50, 1, 45], 'y': [15, 9, 8, 4], 'func': 'MIN', 'partition': True, 'order': 'ASC', 'api': 'pl_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[8, 8, 8, 8]",
+     "observed": "[8, 8, 8, 8]",
+     "outcome": "right",
+     "payload": "{'g': ['c', 'c', 'a', 'a'], 'x': [41, 47, 19, 8], 'y': [11, 17, 14, 7], 'func': 'MIN', 'partition': False, 'order': 'ASC', 'api': 'df_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[27, 27, 32]",
+     "observed": "[27, 27, 32]",
+     "outcome": "right",
+     "payload": "{'g': ['c', 'c', 'a'], 'x': [33, 27, 32], 'y': [12, 14, 19], 'func': 'MIN', 'partition': True, 'order': 'DESC', 'api': 'df_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[7, 7, 7]",
+     "observed": "[7, 7, 7]",
+     "outcome": "right",
+     "payload": "{'g': ['b', 'b', 'b'], 'x': [13, 17, 7], 'y': [9, 17, 7], 'func': 'MIN', 'partition': True, 'order': 'ASC', 'api': 'pl_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[26, 26, 40]",
+     "observed": "[26, 26, 40]",
+     "outcome": "right",
+     "payload": "{'g': ['b', 'b', 'c'], 'x': [26, 12, 40], 'y': [3, 8, 16], 'func': 'MAX', 'partition': True, 'order': 'ASC', 'api': 'df_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[21, 29, 29, 29]",
+     "observed": "[21, 29, 29, 29]",
+     "outcome": "right",
+     "payload": "{'g': ['c', 'c', 'b', 'c'], 'x': [21, 1, 8, 29], 'y': [15, 12, 10, 13], 'func': 'MAX', 'partition': False, 'order': 'DESC', 'api': 'ctx'}"
+    }
+   ],
+   "workaround": {
+    "right": 256
+   },
+   "wrong_without_warning": 203
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (4, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 day \u2506 amount \u2506 running_n \u2502\n\u2502 --- \u2506 ---    \u2506 ---       \u2502\n\u2502 i64 \u2506 i64    \u2506 u32       \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 3   \u2506 30     \u2506 1         \u2502\n\u2502 1   \u2506 10     \u2506 1         \u2502\n\u2502 4   \u2506 40     \u2506 1         \u2502\n\u2502 2   \u2506 20     \u2506 1         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

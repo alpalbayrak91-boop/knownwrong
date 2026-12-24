@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 61
+    },
+    "other": {
+     "right": 339
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 61
+   },
+   "wrong_without_warning": 61
+  },
+  "example": {
+   "ok": true,
+   "output": "[(0, '', '', ''), (0, '', '', '')]\n"
+  }
+ },
+ "fixed": {
+  "version": "2.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 61
+    },
+    "other": {
+     "right": 339
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[1.0, None, 'e', 'i'], [6.0, 'c', None, None], [7.0, None, 'e', 'h']]",
+     "observed": "[[1.0, None, 'e', 'i'], [6.0, 'c', None, None], [7.0, None, 'e', 'h']]",
+     "outcome": "right",
+     "payload": "{'lk': [6.0], 'ls': ['c'], 'rk': [7.0, 1.0], 'rx': ['e', 'e'], 'ry': ['h', 'i'], 'ldtype': 'Float32', 'rdtype': 'Float64', 'how': 'full', 'coalesce': True, 'unique': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, None, 'g', 'h'], [2, 'b', None, None], [4, None, 'f', 'h']]",
+     "observed": "[[1, None, 'g', 'h'], [2, 'b', None, None], [4, None, 'f', 'h']]",
+     "outcome": "right",
+     "payload": "{'lk': [2], 'ls': ['b'], 'rk': [1, 4], 'rx': ['g', 'f'], 'ry': ['h', 'h'], 'ldtype': 'Int32', 'rdtype': 'Int64', 'how': 'full', 'coalesce': True, 'unique': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[3, None, 'f', 'h'], [3, None, 'f', 'i'], [3, None, 'g', 'j'], [6, 'c', None, None]]",
+     "observed": "[[3, None, 'f', 'h'], [3, None, 'f', 'i'], [3, None, 'g', 'j'], [6, 'c', None, None]]",
+     "outcome": "right",
+     "payload": "{'lk': [6], 'ls': ['c'], 'rk': [3, 3, 3], 'rx': ['f', 'f', 'g'], 'ry': ['i', 'h', 'j'], 'ldtype': 'Int32', 'rdtype': 'Int64', 'how': 'full', 'coalesce': True, 'unique': True, 'engine': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[[4, 'c', None, None], [4, 'd', None, None], [6, None, 'g', 'j'], [8, 'b', 'g', 'i'], [8, 'b', 'g', 'j']]",
+     "observed": "[[4, 'c', None, None], [4, 'd', None, None], [6, None, 'g', 'j'], [8, 'b', 'g', 'i'], [8, 'b', 'g', 'j']]",
+     "outcome": "right",
+     "payload": "{'lk': [8, 4, 4], 'ls': ['b', 'd', 'c'], 'rk': [6, 8, 8], 'rx': ['g', 'g', 'g'], 'ry': ['j', 'i', 'j'], 'ldtype': 'UInt32', 'rdtype': 'UInt64', 'how': 'full', 'coalesce': True, 'unique': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 'b', None, None], [4, 'd', None, None], [6, None, 'e', 'j'], [7, None, 'g', 'i'], [8, 'a', None, None]]",
+     "observed": "[[1, 'b', None, None], [4, 'd', None, None], [6, None, 'e', 'j'], [7, None, 'g', 'i'], [8, 'a', None, None]]",
+     "outcome": "right",
+     "payload": "{'lk': [4, 1, 8], 'ls': ['d', 'b', 'a'], 'rk': [7, 6], 'rx': ['g', 'e'], 'ry': ['i', 'j'], 'ldtype': 'UInt32', 'rdtype': 'UInt64', 'how': 'full', 'coalesce': True, 'unique': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[6.0, None, 'g', 'h'], [8.0, None, 'e', 'j'], [9.0, 'c', None, None]]",
+     "observed": "[[6.0, None, 'g', 'h'], [8.0, None, 'e', 'j'], [9.0, 'c', None, None]]",
+     "outcome": "right",
+     "payload": "{'lk': [9.0], 'ls': ['c'], 'rk': [8.0, 6.0], 'rx': ['e', 'g'], 'ry': ['j', 'h'], 'ldtype': 'Float32', 'rdtype': 'Float64', 'how': 'full', 'coalesce': True, 'unique': True, 'engine': 'streaming'}"
+    }
+   ],
+   "workaround": {
+    "right": 61
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[(1, 'b', 'c', 'd'), (2, 'a', None, None)]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

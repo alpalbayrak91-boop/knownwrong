@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.41.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 15,
+     "wrong": 36
+    },
+    "other": {
+     "right": 349
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[False, 1]]",
+     "observed": "[[False, 1]]",
+     "outcome": "right",
+     "payload": "{'x': [0], 'expr': 'x > 4', 'alias': 'k', 'group_by': 'expr', 'api': 'pl_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 4]]",
+     "observed": "[[False, 4]]",
+     "outcome": "right",
+     "payload": "{'x': [10, 1, 0, 9], 'expr': 'x = 5', 'alias': 'k', 'group_by': 'expr', 'api': 'ctx'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 3]]",
+     "observed": "[[False, 3]]",
+     "outcome": "right",
+     "payload": "{'x': [3, 3, 1], 'expr': 'x >= 5', 'alias': 'k', 'group_by': 'expr', 'api': 'pl_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[True, 1]]",
+     "observed": "[[True, 1]]",
+     "outcome": "right",
+     "payload": "{'x': [2], 'expr': 'x < 5', 'alias': 'k', 'group_by': 'expr', 'api': 'pl_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 3]]",
+     "observed": "[[False, 3]]",
+     "outcome": "right",
+     "payload": "{'x': [0, 1, 3], 'expr': 'x > 4', 'alias': 'k', 'group_by': 'expr', 'api': 'ctx'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 1]]",
+     "observed": "[[False, 1]]",
+     "outcome": "right",
+     "payload": "{'x': [3], 'expr': 'x = 5', 'alias': 'k', 'group_by': 'expr', 'api': 'df_sql'}"
+    }
+   ],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 36
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 large \u2506 n   \u2502\n\u2502 ---   \u2506 --- \u2502\n\u2502 bool  \u2506 u32 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 false \u2506 1   \u2502\n\u2502 false \u2506 2   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.42.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 51
+    },
+    "other": {
+     "right": 349
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[1, 1]]",
+     "observed": "[[1, 1]]",
+     "outcome": "right",
+     "payload": "{'x': [0], 'expr': 'x + 1', 'alias': 'k', 'group_by': 'expr', 'api': 'ctx'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 1], [True, 2]]",
+     "observed": "[[False, 1], [True, 2]]",
+     "outcome": "right",
+     "payload": "{'x': [2, 7, 9], 'expr': 'x >= 5', 'alias': 'k', 'group_by': 'expr', 'api': 'lf_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 4], [True, 1]]",
+     "observed": "[[False, 4], [True, 1]]",
+     "outcome": "right",
+     "payload": "{'x': [3, 5, 7, 5, 7], 'expr': 'x < 5', 'alias': 'k', 'group_by': 'expr', 'api': 'ctx'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 2], [True, 2]]",
+     "observed": "[[False, 2], [True, 2]]",
+     "outcome": "right",
+     "payload": "{'x': [9, 5, 5, 10], 'expr': 'x = 5', 'alias': 'k', 'group_by': 'expr', 'api': 'df_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[False, 2], [True, 2]]",
+     "observed": "[[False, 2], [True, 2]]",
+     "outcome": "right",
+     "payload": "{'x': [0, 2, 7, 10], 'expr': 'x < 5', 'alias': 'k', 'group_by': 'expr', 'api': 'pl_sql'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10, 1], [30, 1], [90, 2], [100, 1]]",
+     "observed": "[[10, 1], [30, 1], [90, 2], [100, 1]]",
+     "outcome": "right",
+     "payload": "{'x': [1, 10, 3, 9, 9], 'expr': 'x * 10', 'alias': 'k', 'group_by': 'expr', 'api': 'ctx'}"
+    }
+   ],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 large \u2506 n   \u2502\n\u2502 ---   \u2506 --- \u2502\n\u2502 bool  \u2506 u32 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 false \u2506 1   \u2502\n\u2502 true  \u2506 2   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

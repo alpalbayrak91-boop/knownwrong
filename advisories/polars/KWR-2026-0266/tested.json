@@ -1,0 +1,107 @@
+{
+ "affected": {
+  "version": "1.12.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 1,
+     "wrong": 81
+    },
+    "other": {
+     "right": 318
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[('z', 2)]",
+     "observed": "[('z', 2)]",
+     "outcome": "right",
+     "payload": "{'source': 'value_counts', 'values': ['z', 'z', None], 'struct': 'a', 'filter_col': 'a', 'pred': 'ne', 'target': 'x', 'pushdown': True}"
+    }
+   ],
+   "workaround": {
+    "right": 82
+   },
+   "wrong_without_warning": 81
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (0, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 a   \u2506 count \u2502\n\u2502 --- \u2506 ---   \u2502\n\u2502 i64 \u2506 u32   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 82
+    },
+    "other": {
+     "right": 318
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'source': 'value_counts', 'values': [None], 'struct': 'a', 'filter_col': 'a', 'pred': 'ne', 'target': 2, 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[('z', 30)]",
+     "observed": "[('z', 30)]",
+     "outcome": "right",
+     "payload": "{'source': 'literal', 'values': [None, 'y', 'z'], 'struct': 'a', 'filter_col': 'a', 'pred': 'ne', 'target': 'y', 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[('x', 50), ('y', 30), ('z', 10), ('z', 40)]",
+     "observed": "[('x', 50), ('y', 30), ('z', 10), ('z', 40)]",
+     "outcome": "right",
+     "payload": "{'source': 'struct_expr', 'values': ['z', None, 'y', 'z', 'x'], 'struct': 'a', 'filter_col': 'a', 'pred': 'is_not_null', 'target': None, 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[('x', 10), ('x', 30)]",
+     "observed": "[('x', 10), ('x', 30)]",
+     "outcome": "right",
+     "payload": "{'source': 'struct_expr', 'values': ['x', 'y', 'x'], 'struct': 'a', 'filter_col': 'a', 'pred': 'eq', 'target': 'x', 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[(None, 20)]",
+     "observed": "[(None, 20)]",
+     "outcome": "right",
+     "payload": "{'source': 'struct_expr', 'values': [3, None], 'struct': 'a', 'filter_col': 'a', 'pred': 'is_null', 'target': None, 'pushdown': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[(None, 10)]",
+     "observed": "[(None, 10)]",
+     "outcome": "right",
+     "payload": "{'source': 'struct_expr', 'values': [None, 4, 3], 'struct': 'a', 'filter_col': 'a', 'pred': 'is_null', 'target': None, 'pushdown': True}"
+    }
+   ],
+   "workaround": {
+    "right": 82
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 a    \u2506 count \u2502\n\u2502 ---  \u2506 ---   \u2502\n\u2502 i64  \u2506 u32   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 null \u2506 1     \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

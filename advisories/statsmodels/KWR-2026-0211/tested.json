@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.13.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 238
+    },
+    "other": {
+     "right": 162
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 238
+   },
+   "wrong_without_warning": 238
+  },
+  "example": {
+   "ok": true,
+   "output": "poisson=0.000783 proportions=0.000398\n"
+  }
+ },
+ "fixed": {
+  "version": "0.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 238
+    },
+    "other": {
+     "right": 162
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.03229133069210375",
+     "observed": "0.03229133069210375",
+     "outcome": "right",
+     "payload": "{'fn': 'poisson', 'method': 'wald', 'count1': 56, 'n1': 100.0, 'count2': 48, 'n2': 50.0, 'low': 0.4035, 'upp': 0.9033}"
+    },
+    {
+     "applies": true,
+     "expected": "0.044774036033401805",
+     "observed": "0.04477403603340179",
+     "outcome": "right",
+     "payload": "{'fn': 'poisson', 'method': 'wald', 'count1': 26, 'n1': 50.0, 'count2': 21, 'n2': 100.0, 'low': 1.3808, 'upp': 4.2553}"
+    },
+    {
+     "applies": true,
+     "expected": "0.16039509934425272",
+     "observed": "0.16039509934425267",
+     "outcome": "right",
+     "payload": "{'fn': 'poisson', 'method': 'score', 'count1': 73, 'n1': 50.0, 'count2': 48, 'n2': 80.0, 'low': 2.0239, 'upp': 4.2109}"
+    },
+    {
+     "applies": true,
+     "expected": "0.12347821047541474",
+     "observed": "0.12347821047541463",
+     "outcome": "right",
+     "payload": "{'fn': 'proportions', 'method': 'wald', 'count1': 29, 'n1': 46, 'count2': 33, 'n2': 51, 'low': -0.24282404092071613, 'upp': 0.09647595907928389}"
+    },
+    {
+     "applies": true,
+     "expected": "0.14961603679256796",
+     "observed": "0.14961603679256802",
+     "outcome": "right",
+     "payload": "{'fn': 'poisson', 'method': 'score', 'count1': 48, 'n1': 150.0, 'count2': 55, 'n2': 80.0, 'low': 0.3793, 'upp': 0.9144}"
+    },
+    {
+     "applies": true,
+     "expected": "0.1279688195484348",
+     "observed": "0.1279688195484348",
+     "outcome": "right",
+     "payload": "{'fn': 'proportions', 'method': 'wald', 'count1': 13, 'n1': 63, 'count2': 44, 'n2': 71, 'low': -0.5007691035099485, 'upp': -0.25604910350994853}"
+    }
+   ],
+   "workaround": {
+    "right": 238
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "poisson=0.033945 proportions=0.012674\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

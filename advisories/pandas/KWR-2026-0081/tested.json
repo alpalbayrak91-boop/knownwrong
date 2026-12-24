@@ -1,0 +1,116 @@
+{
+ "affected": {
+  "version": "1.2.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 82
+    },
+    "other": {
+     "right": 318
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 82
+   },
+   "wrong_without_warning": 82
+  },
+  "example": {
+   "ok": true,
+   "output": "[0.0, 10.0, 30.0, 50.0]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.2.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 82
+    },
+    "other": {
+     "right": 318
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[None, 9.5, 5.5, None]",
+     "observed": "[None, 9.5, 5.5, None]",
+     "outcome": "right",
+     "payload": "{'values': [9.0, 10.0, 1.0, None], 'window': 2, 'min_periods': None, 'first_op': 'count', 'second_op': 'mean', 'container': 'df', 'center': True}",
+     "warnings": [
+      "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[6.0, None, None, 8.0]",
+     "observed": "[6.0, None, None, 8.0]",
+     "outcome": "right",
+     "payload": "{'values': [6.0, None, None, 8.0], 'window': 1, 'min_periods': None, 'first_op': 'sem', 'second_op': 'sum', 'container': 'df', 'center': False}",
+     "warnings": [
+      "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None, None]",
+     "observed": "[None, None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'values': [3.0, 6.0, None, 7.0, None], 'window': 3, 'min_periods': None, 'first_op': 'count', 'second_op': 'min', 'container': 'df', 'center': False}",
+     "warnings": [
+      "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None]",
+     "observed": "[None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'values': [None, None, 1.0, 10.0], 'window': 3, 'min_periods': None, 'first_op': 'count', 'second_op': 'min', 'container': 'df', 'center': True}",
+     "warnings": [
+      "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[None, 4.0, 6.5]",
+     "observed": "[None, 4.0, 6.5]",
+     "outcome": "right",
+     "payload": "{'values': [1.0, 7.0, 6.0], 'window': 2, 'min_periods': None, 'first_op': 'count', 'second_op': 'median', 'container': 'series', 'center': False}",
+     "warnings": [
+      "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[None, 1.0, 1.0, None, None]",
+     "observed": "[None, 1.0, 1.0, None, None]",
+     "outcome": "right",
+     "payload": "{'values': [1.0, 9.0, 1.0, None, 4.0], 'window': 2, 'min_periods': None, 'first_op': 'count', 'second_op': 'min', 'container': 'series', 'center': True}",
+     "warnings": [
+      "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+     ]
+    }
+   ],
+   "workaround": {
+    "right": 82
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[nan, nan, 30.0, 50.0]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

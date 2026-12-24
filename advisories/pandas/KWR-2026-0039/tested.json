@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 230
+    },
+    "other": {
+     "right": 170
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 230
+   },
+   "wrong_without_warning": 230
+  },
+  "example": {
+   "ok": true,
+   "output": "0         NaN\n1         NaN\n2    1.080123\n3    2.160247\ndtype: float64\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 230
+    },
+    "other": {
+     "right": 170
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2.782085548648711",
+     "observed": "2.782085548648711",
+     "outcome": "right",
+     "payload": "{'values': [-4.0, -7.0, 5.0, -10.0, 2.0], 'window': 4, 'ddof': 1, 'kind': 'expanding', 'container': 'series', 'min_periods': 1, 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.6634094690828145",
+     "observed": "2.6634094690828145",
+     "outcome": "right",
+     "payload": "{'values': [4, 5, 7, -3], 'window': 4, 'ddof': 2, 'kind': 'rolling', 'container': 'df', 'min_periods': 2, 'dtype': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "3.680607966083864",
+     "observed": "3.680607966083864",
+     "outcome": "right",
+     "payload": "{'values': [7, 10, -7, -5], 'window': 4, 'ddof': 0, 'kind': 'groupby_rolling', 'container': 'df', 'min_periods': 1, 'dtype': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'values': [2, 3], 'window': 1, 'ddof': 2, 'kind': 'groupby_expanding', 'container': 'df', 'min_periods': 1, 'dtype': 'Float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "4.13763217311544",
+     "observed": "4.13763217311544",
+     "outcome": "right",
+     "payload": "{'values': [9.0, -10.0, 2.0, 6.0, -6.0], 'window': 3, 'ddof': 2, 'kind': 'expanding', 'container': 'df', 'min_periods': 1, 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.7071067811865476",
+     "observed": "0.7071067811865476",
+     "outcome": "right",
+     "payload": "{'values': [3, 5, 1, 3], 'window': 3, 'ddof': 0, 'kind': 'expanding', 'container': 'df', 'min_periods': 2, 'dtype': 'Float64'}"
+    }
+   ],
+   "workaround": {
+    "right": 230
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0         NaN\n1         NaN\n2    0.881917\n3    1.763834\ndtype: float64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

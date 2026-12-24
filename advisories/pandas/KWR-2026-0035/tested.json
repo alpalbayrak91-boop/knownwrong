@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.1.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 180
+    },
+    "other": {
+     "right": 220
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 180
+   },
+   "wrong_without_warning": 180
+  },
+  "example": {
+   "ok": true,
+   "output": "2023-01-01    1.0\n2023-01-02    1.0\n2023-01-03    1.0\n2023-01-04    1.0\n2023-01-05    1.0\n2023-01-06    1.0\n2023-01-07    1.0\n2023-01-08    1.0\n2023-01-09    1.0\n2023-01-10    1.0\nFreq: D, dtype: float64\n"
+  }
+ },
+ "fixed": {
+  "version": "2.1.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 180
+    },
+    "other": {
+     "right": 220
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[0.0, 1.0, 1.0, 1.0]",
+     "observed": "[0.0, 1.0, 1.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'unit': 's', 'window_days': 1, 'days': 4, 'op': 'min', 'container': 'df_index', 'win_type': 'str', 'tz': 'UTC'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 0.5, 0.3333333333333333, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+     "observed": "[1.0, 0.5, 0.3333333333333333, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'unit': 's', 'window_days': 4, 'days': 10, 'op': 'mean', 'container': 'df_index', 'win_type': 'timedelta', 'tz': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, None, None, None]",
+     "observed": "[None, None, None, None, None, None]",
+     "outcome": "right",
+     "payload": "{'unit': 'ms', 'window_days': 1, 'days': 6, 'op': 'std', 'container': 'df_on', 'win_type': 'timedelta', 'tz': 'UTC'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 0.5, 0.0, 0.0]",
+     "observed": "[1.0, 0.5, 0.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'unit': 'ms', 'window_days': 2, 'days': 4, 'op': 'mean', 'container': 'df_on', 'win_type': 'timedelta', 'tz': 'UTC'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]",
+     "observed": "[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'unit': 'us', 'window_days': 4, 'days': 8, 'op': 'sum', 'container': 'df_on', 'win_type': 'str', 'tz': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 0.5, 0.3333333333333333, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+     "observed": "[1.0, 0.5, 0.3333333333333333, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'unit': 'ms', 'window_days': 4, 'days': 10, 'op': 'mean', 'container': 'df_index', 'win_type': 'timedelta', 'tz': 'UTC'}"
+    }
+   ],
+   "workaround": {
+    "right": 180
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2023-01-01    1.0\n2023-01-02    1.0\n2023-01-03    1.0\n2023-01-04    1.0\n2023-01-05    0.0\n2023-01-06    0.0\n2023-01-07    0.0\n2023-01-08    0.0\n2023-01-09    0.0\n2023-01-10    0.0\nFreq: D, dtype: float64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

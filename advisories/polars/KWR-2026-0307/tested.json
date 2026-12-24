@@ -1,4 +1,30 @@
 {
+ "affected": {
+  "version": "2.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 87
+    },
+    "other": {
+     "right": 313
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 87
+   },
+   "wrong_without_warning": 87
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-01-01 10:30:00 [datetime.datetime(2020, 1, 1, 10, 30), datetime.datetime(2020, 1, 1, 0, 0)]\n"
+  }
+ },
  "fixed": {
   "version": "2.1.0",
   "verdict": "fixed",
@@ -68,31 +94,5 @@
    "output": "2020-01-01 00:00:00 [datetime.datetime(2020, 1, 1, 0, 0), datetime.datetime(2020, 1, 1, 10, 30)]\n"
   }
  },
- "affected": {
-  "version": "2.0.0",
-  "verdict": "affected",
-  "rule": {
-   "condition": {
-    "applies": {
-     "wrong": 87
-    },
-    "other": {
-     "right": 313
-    }
-   },
-   "python": "3.13.18",
-   "seed": 1,
-   "tested": 400,
-   "unexpected": [],
-   "workaround": {
-    "right": 87
-   },
-   "wrong_without_warning": 87
-  },
-  "example": {
-   "ok": true,
-   "output": "2020-01-01 10:30:00 [datetime.datetime(2020, 1, 1, 10, 30), datetime.datetime(2020, 1, 1, 0, 0)]\n"
-  }
- },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
 }

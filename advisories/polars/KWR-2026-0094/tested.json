@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.21.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 98
+    },
+    "other": {
+     "right": 302
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 98
+   },
+   "wrong_without_warning": 98
+  },
+  "example": {
+   "ok": true,
+   "output": "[(1, 1)]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.22.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 98
+    },
+    "other": {
+     "right": 302
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[2, -2], [2, -2], [2, 4], [2, 4]]",
+     "observed": "[[2, -2], [2, -2], [2, 4], [2, 4]]",
+     "outcome": "right",
+     "payload": "{'left': [2, 2], 'right': [6, 4, -2, 5], 'op': 'sub', 'k': 3, 'cmp': 'gt', 'cross_filter': False, 'suffix': '_r', 'no_opt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'left': [6, -2, 4], 'right': [6, 6], 'op': 'sub', 'k': 3, 'cmp': 'eq', 'cross_filter': False, 'suffix': '_r', 'no_opt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[]",
+     "observed": "[]",
+     "outcome": "right",
+     "payload": "{'left': [-1, 6], 'right': [-2, -1, -1], 'op': 'add', 'k': 3, 'cmp': 'eq', 'cross_filter': False, 'suffix': '_r', 'no_opt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0, -1], [0, 0], [0, 2]]",
+     "observed": "[[0, -1], [0, 0], [0, 2]]",
+     "outcome": "right",
+     "payload": "{'left': [0], 'right': [2, -1, 0], 'op': 'sub', 'k': 2, 'cmp': 'ge', 'cross_filter': False, 'suffix': '_r', 'no_opt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[3, 2], [3, 4], [5, 4], [5, 4]]",
+     "observed": "[[3, 2], [3, 4], [5, 4], [5, 4]]",
+     "outcome": "right",
+     "payload": "{'left': [5, 3, 5], 'right': [-1, -2, 2, 4], 'op': 'mul', 'k': 2, 'cmp': 'lt', 'cross_filter': True, 'suffix': '_r', 'no_opt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[-1, 2], [-1, 3], [-1, 4], [2, 2], [2, 3], [2, 4], [4, 4]]",
+     "observed": "[[-1, 2], [-1, 3], [-1, 4], [2, 2], [2, 3], [2, 4], [4, 4]]",
+     "outcome": "right",
+     "payload": "{'left': [-1, 4, 2, 6], 'right': [-2, 3, 4, 2], 'op': 'add', 'k': 1, 'cmp': 'lt', 'cross_filter': False, 'suffix': '_right', 'no_opt': False}"
+    }
+   ],
+   "workaround": {
+    "right": 98
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[(2, 1)]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

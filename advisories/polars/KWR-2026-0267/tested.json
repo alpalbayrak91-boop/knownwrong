@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.30.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 161
+    },
+    "other": {
+     "right": 239
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 161
+   },
+   "wrong_without_warning": 161
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 account  \u2506 amount \u2502\n\u2502 ---      \u2506 ---    \u2502\n\u2502 str      \u2506 i64    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 checking \u2506 330    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.31.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 161
+    },
+    "other": {
+     "right": 239
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'0': 14.0}",
+     "observed": "{'0': 14.0}",
+     "outcome": "right",
+     "payload": "{'rows': [[2, 1, 0], [8, 3, 0], [2, 0, 0], [5, 2, 0]], 'inner': 'cum_sum', 'outer': 'median', 'eager_sort': False, 'maintain_order': False, 'descending': True, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'0': 4.0, '1': 7.0}",
+     "observed": "{'0': 4.0, '1': 7.0}",
+     "outcome": "right",
+     "payload": "{'rows': [[6, 3, 0], [4, 1, 0], [4, 5, 1], [2, 2, 0], [7, 4, 1], [1, 0, 0], [1, 6, 1]], 'inner': 'cum_max', 'outer': 'median', 'eager_sort': False, 'maintain_order': False, 'descending': False, 'engine': 'in-memory'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'0': 1.6666666666666667, '1': 2.5}",
+     "observed": "{'0': 1.6666666666666667, '1': 2.5}",
+     "outcome": "right",
+     "payload": "{'rows': [[7, 5, 1], [4, 3, 0], [6, 4, 1], [9, 0, 0], [9, 1, 0], [1, 6, 1], [7, 2, 0]], 'inner': 'diff', 'outer': 'mean', 'eager_sort': False, 'maintain_order': False, 'descending': True, 'engine': 'in-memory'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'0': 2.0}",
+     "observed": "{'0': 2.0}",
+     "outcome": "right",
+     "payload": "{'rows': [[4, 1, 0], [6, 2, 0], [2, 0, 0]], 'inner': 'cum_min', 'outer': 'mean', 'eager_sort': False, 'maintain_order': False, 'descending': False, 'engine': 'in-memory'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'0': 7.0, '1': 6.0}",
+     "observed": "{'0': 7.0, '1': 6.0}",
+     "outcome": "right",
+     "payload": "{'rows': [[9, 3, 1], [3, 2, 1], [2, 0, 0], [9, 1, 0]], 'inner': 'diff', 'outer': 'sum', 'eager_sort': False, 'maintain_order': False, 'descending': False, 'engine': 'in-memory'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'0': 5.0}",
+     "observed": "{'0': 5.0}",
+     "outcome": "right",
+     "payload": "{'rows': [[1, 1, 0], [9, 0, 0]], 'inner': 'cum_min', 'outer': 'mean', 'eager_sort': False, 'maintain_order': True, 'descending': False, 'engine': 'in-memory'}"
+    }
+   ],
+   "workaround": {
+    "right": 161
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 account  \u2506 amount \u2502\n\u2502 ---      \u2506 ---    \u2502\n\u2502 str      \u2506 i64    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 checking \u2506 310    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

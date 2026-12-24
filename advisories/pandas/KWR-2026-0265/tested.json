@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 88
+    },
+    "other": {
+     "right": 312
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 88
+   },
+   "wrong_without_warning": 88
+  },
+  "example": {
+   "ok": true,
+   "output": "2024-01-08T00:00:00\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 88
+    },
+    "other": {
+     "right": 312
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['1677-10-23T00:00:00+00:00', '1677-10-18T00:00:00+00:00', '2020-08-25T00:00:00+00:00']",
+     "observed": "['1677-10-23T00:00:00+00:00', '1677-10-18T00:00:00+00:00', '2020-08-25T00:00:00+00:00']",
+     "outcome": "right",
+     "payload": "{'as_dict': False, 'utc': True, 'has_time': False, 'dtypes': {'year': 'Float32', 'month': 'Float32', 'day': 'Float32'}, 'rows': [[1677, 10, 23], [1677, 10, 18], [2020, 8, 25]]}"
+    },
+    {
+     "applies": true,
+     "expected": "['1678-04-03T00:00:00', '1677-10-11T00:00:00', '1678-07-20T00:00:00']",
+     "observed": "['1678-04-03T00:00:00', '1677-10-11T00:00:00', '1678-07-20T00:00:00']",
+     "outcome": "right",
+     "payload": "{'as_dict': False, 'utc': False, 'has_time': False, 'dtypes': {'year': 'float32', 'month': 'float32', 'day': 'float32'}, 'rows': [[1678, 4, 3], [1677, 10, 11], [1678, 7, 20]]}"
+    },
+    {
+     "applies": true,
+     "expected": "['1678-08-05T21:24:18']",
+     "observed": "['1678-08-05T21:24:18']",
+     "outcome": "right",
+     "payload": "{'as_dict': False, 'utc': False, 'has_time': True, 'dtypes': {'year': 'float32', 'month': 'float32', 'day': 'float32'}, 'rows': [[1678, 8, 5, 21, 24, 18]]}"
+    },
+    {
+     "applies": true,
+     "expected": "['1678-06-27T00:00:00']",
+     "observed": "['1678-06-27T00:00:00']",
+     "outcome": "right",
+     "payload": "{'as_dict': True, 'utc': False, 'has_time': False, 'dtypes': {'year': 'Float32', 'month': 'Float32', 'day': 'Float32'}, 'rows': [[1678, 6, 27]]}"
+    },
+    {
+     "applies": true,
+     "expected": "['2261-09-13T21:34:31+00:00', '1677-12-03T02:08:10+00:00', '1678-05-26T10:38:32+00:00']",
+     "observed": "['2261-09-13T21:34:31+00:00', '1677-12-03T02:08:10+00:00', '1678-05-26T10:38:32+00:00']",
+     "outcome": "right",
+     "payload": "{'as_dict': False, 'utc': True, 'has_time': True, 'dtypes': {'year': 'Float32', 'month': 'Float32', 'day': 'Float32'}, 'rows': [[2261, 9, 13, 21, 34, 31], [1677, 12, 3, 2, 8, 10], [1678, 5, 26, 10, 38, 32]]}"
+    },
+    {
+     "applies": true,
+     "expected": "['2261-03-20T00:00:00', '1983-01-15T00:00:00']",
+     "observed": "['2261-03-20T00:00:00', '1983-01-15T00:00:00']",
+     "outcome": "right",
+     "payload": "{'as_dict': False, 'utc': False, 'has_time': False, 'dtypes': {'year': 'float32', 'month': 'float32', 'day': 'float32'}, 'rows': [[2261, 3, 20], [1983, 1, 15]]}"
+    }
+   ],
+   "workaround": {
+    "right": 88
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2024-01-07T00:00:00\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

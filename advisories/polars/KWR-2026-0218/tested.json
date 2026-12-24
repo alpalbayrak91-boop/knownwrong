@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.42.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 169,
+     "wrong": 99
+    },
+    "other": {
+     "right": 132
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[10, 20, 30, 30], [None, None, 9, 8]]",
+     "observed": "[[10, 20, 30, 30], [None, None, 9, 8]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 1, 1], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 4, 'engine': None, 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10], [9]]",
+     "observed": "[[10], [9]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 0], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 1, 'engine': 'streaming', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10], [8]]",
+     "observed": "[[10], [8]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 1, 1], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'left', 'n': 1, 'engine': 'in-memory', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[30, 40], [9, 9]]",
+     "observed": "[[30, 40], [9, 9]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 0, 1, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 1, 5], 'jx': [9, 8, 7, 6]}, 'how': 'inner', 'maintain_order': 'right_left', 'n': 2, 'engine': 'streaming', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10], [None]]",
+     "observed": "[[10], [None]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 1, 0, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 0, 0], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'left_right', 'n': 1, 'engine': None, 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10, 20], [9, 8]]",
+     "observed": "[[10, 20], [9, 8]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 0, 5], 'jx': [9, 8, 7, 6]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 2, 'engine': 'in-memory', 'opt_none': False}"
+    }
+   ],
+   "workaround": {
+    "right": 268
+   },
+   "wrong_without_warning": 99
+  },
+  "example": {
+   "ok": true,
+   "output": "[10, 20, 30] [8, 9, 8]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.43.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 268
+    },
+    "other": {
+     "right": 132
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[10, 20, 30, 30], [None, None, 9, 8]]",
+     "observed": "[[10, 20, 30, 30], [None, None, 9, 8]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 1, 1], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 4, 'engine': None, 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10], [9]]",
+     "observed": "[[10], [9]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 0], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 1, 'engine': 'streaming', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[20, 40], [9, 9]]",
+     "observed": "[[20, 40], [9, 9]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 1, 1], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'right_left', 'n': 2, 'engine': 'in-memory', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[20, 10, 30], [9, 8, 8]]",
+     "observed": "[[20, 10, 30], [9, 8, 8]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 1, 0, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 1], 'jx': [9, 8, 7]}, 'how': 'inner', 'maintain_order': 'right_left', 'n': 3, 'engine': 'in-memory', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[10], [8]]",
+     "observed": "[[10], [8]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 1, 1], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'left', 'n': 1, 'engine': 'in-memory', 'opt_none': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[30, 40], [9, 9]]",
+     "observed": "[[30, 40], [9, 9]]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 0, 1, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 1, 5], 'jx': [9, 8, 7, 6]}, 'how': 'inner', 'maintain_order': 'right_left', 'n': 2, 'engine': 'streaming', 'opt_none': False}"
+    }
+   ],
+   "workaround": {
+    "right": 268
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[10, 20, 20] [8, 9, 7]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

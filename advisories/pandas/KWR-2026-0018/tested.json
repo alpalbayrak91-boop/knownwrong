@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 271
+    },
+    "other": {
+     "right": 129
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 271
+   },
+   "wrong_without_warning": 271
+  },
+  "example": {
+   "ok": true,
+   "output": "2016-08-28 00:00:00    0.0\n2016-08-28 15:00:00    0.0\n2016-08-29 06:00:00    0.0\n2016-08-29 21:00:00    0.0\n2016-08-30 12:00:00    0.0\n2016-08-31 03:00:00    0.0\nFreq: 15h, dtype: float64\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 271
+    },
+    "other": {
+     "right": 129
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[5.0, 2.619047619047619, 0.23809523809523814, 3.0, 6.333333333333333, 7.0, 7.0]",
+     "observed": "[5.0, 2.619047619047619, 0.23809523809523814, 3.0, 6.333333333333333, 7.0, 7.0]",
+     "outcome": "right",
+     "payload": "{'start': '2016-08-28 00:00', 'step_h': 21, 'values': [5.0, 0.0, 7.0, 7.0], 'grid_h': 10, 'method': 'values', 'kind': 'frame', 'index_type': 'datetime'}"
+    },
+    {
+     "applies": true,
+     "expected": "[5.0, 2.619047619047619, 0.23809523809523814, 0.0, 0.0, 0.0, 0.0]",
+     "observed": "[5.0, 2.619047619047619, 0.23809523809523814, 0.0, 0.0, 0.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'start': '2016-08-28 00:00', 'step_h': 21, 'values': [5.0, 0.0, 0.0, 0.0], 'grid_h': 10, 'method': 'time', 'kind': 'frame', 'index_type': 'timedelta'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 5.25, 8.0, 10.0, 13.0]",
+     "observed": "[0.0, 5.25, 8.0, 10.0, 13.0]",
+     "outcome": "right",
+     "payload": "{'start': '2016-08-28 00:00', 'step_h': 20, 'values': [0.0, 7.0, 9.0, 13.0], 'grid_h': 15, 'method': 'time', 'kind': 'series', 'index_type': 'timedelta'}"
+    },
+    {
+     "applies": true,
+     "expected": "[13.0, 11.0, 7.0]",
+     "observed": "[13.0, 11.0, 7.0]",
+     "outcome": "right",
+     "payload": "{'start': '2016-08-28 00:00', 'step_h': 10, 'values': [13.0, 13.0, 9.0, 7.0, 9.0], 'grid_h': 15, 'method': 'linear', 'kind': 'frame', 'index_type': 'datetime'}"
+    },
+    {
+     "applies": true,
+     "expected": "[9.0, 0.4285714285714288, 6.333333333333333, 2.7142857142857144, 10.904761904761905, 8.428571428571429]",
+     "observed": "[9.0, 0.4285714285714288, 6.333333333333333, 2.7142857142857144, 10.904761904761905, 8.428571428571427]",
+     "outcome": "right",
+     "payload": "{'start': '2016-08-28 00:00', 'step_h': 21, 'values': [9.0, 0.0, 7.0, 2.0, 13.0, 7.0], 'grid_h': 20, 'method': 'values', 'kind': 'series', 'index_type': 'datetime'}"
+    },
+    {
+     "applies": true,
+     "expected": "[9.0, 7.6, 4.0]",
+     "observed": "[9.0, 7.6, 4.0]",
+     "outcome": "right",
+     "payload": "{'start': '2016-08-28 00:00', 'step_h': 10, 'values': [9.0, 9.0, 2.0, 7.0], 'grid_h': 12, 'method': 'index', 'kind': 'frame', 'index_type': 'datetime'}"
+    }
+   ],
+   "workaround": {
+    "right": 271
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2016-08-28 00:00:00    0.000000\n2016-08-28 15:00:00    6.428571\n2016-08-29 06:00:00    9.000000\n2016-08-29 21:00:00    8.142857\n2016-08-30 12:00:00    3.857143\n2016-08-31 03:00:00    6.428571\nFreq: 15h, dtype: float64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

@@ -1,0 +1,73 @@
+{
+ "affected": {
+  "version": "0.15.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 13,
+     "wrong": 129
+    },
+    "other": {
+     "right": 258
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "22000.0",
+     "observed": "22000.0",
+     "outcome": "right",
+     "payload": "{'fn': 'medianabs', 'dtype': 'int16', 'a': [309, -15678, -31657, -27799, -4248, 27636, -10287, -27863, 16773], 'b': [-6501, 12704, -19789, -5799, 23979, -7325, 31765, -19081, 18358]}"
+    },
+    {
+     "applies": true,
+     "expected": "18497.0",
+     "observed": "18497.0",
+     "outcome": "right",
+     "payload": "{'fn': 'medianabs', 'dtype': 'int16', 'a': [-22103, 4035, -21049, 25939, -20908], 'b': [11650, -2959, 18412, 7442, -27388]}"
+    },
+    {
+     "applies": true,
+     "expected": "8618.0",
+     "observed": "8618.0",
+     "outcome": "right",
+     "payload": "{'fn': 'medianabs', 'dtype': 'int16', 'a': [-6900, 14342, -32307, 18240, 23051, 20349, 11273, -23889, 31811], 'b': [-311, 5359, -30045, 20578, -12310, 19309, 2655, -9418, -23146]}"
+    },
+    {
+     "applies": true,
+     "expected": "34.0",
+     "observed": "34.0",
+     "outcome": "right",
+     "payload": "{'fn': 'medianbias', 'dtype': 'int8', 'a': [-121, 70, -54, -99, 66], 'b': [2, -62, -88, 108, 27]}"
+    },
+    {
+     "applies": true,
+     "expected": "50.5",
+     "observed": "50.5",
+     "outcome": "right",
+     "payload": "{'fn': 'medianbias', 'dtype': 'int8', 'a': [-106, 25, 32, 85, 24, 35], 'b': [52, 11, 38, -124, -66, -52]}"
+    },
+    {
+     "applies": true,
+     "expected": "15544.0",
+     "observed": "15544.0",
+     "outcome": "right",
+     "payload": "{'fn': 'medianabs', 'dtype': 'int16', 'a': [-15514, -9113, 7622, -2064, 23253], 'b': [28582, 27260, 8007, -10515, 7709]}"
+    }
+   ],
+   "workaround": {
+    "right": 142
+   },
+   "wrong_without_warning": 129
+  },
+  "example": {
+   "ok": true,
+   "output": "mse int16: 6421.333333333333 expected: 1666666.6666666667\nbias uint8: 85.33333333333333 expected: 0.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}

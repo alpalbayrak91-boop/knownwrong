@@ -1,4 +1,30 @@
 {
+ "affected": {
+  "version": "2.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 45
+    },
+    "other": {
+     "right": 355
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 45
+   },
+   "wrong_without_warning": 45
+  },
+  "example": {
+   "ok": true,
+   "output": "[[1], [2]]\n"
+  }
+ },
  "fixed": {
   "version": "2.1.0",
   "verdict": "fixed",
@@ -68,31 +94,5 @@
    "output": "[[], [1, 2]]\n"
   }
  },
- "affected": {
-  "version": "2.0.0",
-  "verdict": "affected",
-  "rule": {
-   "condition": {
-    "applies": {
-     "wrong": 45
-    },
-    "other": {
-     "right": 355
-    }
-   },
-   "python": "3.13.18",
-   "seed": 1,
-   "tested": 400,
-   "unexpected": [],
-   "workaround": {
-    "right": 45
-   },
-   "wrong_without_warning": 45
-  },
-  "example": {
-   "ok": true,
-   "output": "[[1], [2]]\n"
-  }
- },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
 }

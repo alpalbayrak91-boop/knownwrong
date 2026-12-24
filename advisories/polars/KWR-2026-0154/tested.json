@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.20.30",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 141
+    },
+    "other": {
+     "right": 259
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 141
+   },
+   "wrong_without_warning": 141
+  },
+  "example": {
+   "ok": true,
+   "output": "{'id': [1, 2], 'order_status': ['open', 'pending'], 'audit_status': ['open', 'pending']}\n"
+  }
+ },
+ "fixed": {
+  "version": "0.20.31",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 141
+    },
+    "other": {
+     "right": 259
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[1, 'L0', 'R0'], [2, 'L1', 'R1'], [3, 'L2', 'R2']]",
+     "observed": "[[1, 'L0', 'R0'], [2, 'L1', 'R1'], [3, 'L2', 'R2']]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'data': ['L0', 'L1', 'L2']}, 'right': {'id': [1, 2, 3], 'data': ['R0', 'R1', 'R2']}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b USING (id)'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 100], [1, 101], [2, 100], [2, 101]]",
+     "observed": "[[1, 100], [1, 101], [2, 100], [2, 101]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2], 'data': [10, 11]}, 'right': {'id': [1, 2], 'data': [100, 101]}, 'sql': 'SELECT a.id, b.data AS d2 FROM a CROSS JOIN b'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 10, 100], [2, 11, 101]]",
+     "observed": "[[1, 10, 100], [2, 11, 101]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2], 'data': [10, 11]}, 'right': {'id': [1, 2], 'data': [100, 101]}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 100]]",
+     "observed": "[[1, 100]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1], 'data': [10]}, 'right': {'id': [1], 'data': [100]}, 'sql': 'SELECT a.id, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 'L0', 'R0'], [2, 'L1', 'R1']]",
+     "observed": "[[1, 'L0', 'R0'], [2, 'L1', 'R1']]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2], 'data': ['L0', 'L1']}, 'right': {'id': [1, 2], 'data': ['R0', 'R1']}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 10, 100], [2, 11, 101], [3, 12, 102]]",
+     "observed": "[[1, 10, 100], [2, 11, 101], [3, 12, 102]]",
+     "outcome": "right",
+     "payload": "{'left': {'id': [1, 2, 3], 'data': [10, 11, 12]}, 'right': {'id': [1, 2, 3], 'data': [100, 101, 102]}, 'sql': 'SELECT a.id, a.data AS d1, b.data AS d2 FROM a INNER JOIN b ON a.id = b.id'}"
+    }
+   ],
+   "workaround": {
+    "right": 141
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{'id': [1, 2], 'order_status': ['open', 'pending'], 'audit_status': ['closed', 'shut']}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+}
