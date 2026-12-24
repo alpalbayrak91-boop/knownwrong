@@ -1,51 +1,51 @@
 {
- "first_affected": "0.23.0",
- "last_affected": "1.0",
- "first_fixed": "1.0.1",
- "oldest_measured": "0.23.0",
+ "first_affected": "0.22",
+ "last_affected": "1.0.2",
+ "first_fixed": "1.1.0",
+ "oldest_measured": "0.22",
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51615741469",
  "releases": {
   "0.22": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.22.1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.22.2": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.22.2.post1": {
-   "verdict": "imprecise",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.23.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.23.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.23.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.24.0": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "0.24.1": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "0.24.2": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.0": {
@@ -53,11 +53,11 @@
    "python": "3.9.25"
   },
   "1.0.1": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "affected",
    "python": "3.10.22"
   },
   "1.1.0": {
@@ -161,49 +161,49 @@
    "python": "3.14.11"
   }
  },
- "example_release": "1.0",
+ "example_release": "1.0.2",
  "example": [
   {
-   "name": "300 samples, single 1 at start",
+   "name": "469 samples, min average returns 3.9921875",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7.924150438072105e-14",
+   "observed": "3.9921875",
    "expected": "0.0"
   },
   {
-   "name": "300 samples, single 1 in middle",
+   "name": "500 samples, geometric average returns 3.9921875",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7.924150438072105e-14",
+   "observed": "3.9921875",
    "expected": "0.0"
   },
   {
-   "name": "300 samples, single 1 at end",
+   "name": "469 samples, arithmetic average returns nonzero residual",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7.924150438072105e-14",
+   "observed": "1.1629904336596315e-13",
    "expected": "0.0"
   },
   {
-   "name": "301 samples, single 1: returns 0.0",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.0",
-   "expected": "0.0"
-  },
-  {
-   "name": "300 samples, two adjacent 1s: returns 0.0",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.0",
-   "expected": "0.0"
-  },
-  {
-   "name": "identical nonconstant labellings",
+   "name": "both constant labellings return 1.0",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
+  },
+  {
+   "name": "identical nonconstant labellings return 1.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "0.9999999999999959"
+  },
+  {
+   "name": "two nonconstant labellings",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.14049394671331766",
+   "expected": "0.14049394671331836"
   }
  ]
 }

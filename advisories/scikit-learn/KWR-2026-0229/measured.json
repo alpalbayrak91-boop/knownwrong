@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51615741469",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -164,42 +164,42 @@
  "example_release": "1.10.0",
  "example": [
   {
-   "name": "issue example, rounding loses ties",
+   "name": "issue example, MSE rounding loses ties",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.015",
    "expected": "1.0"
   },
   {
-   "name": "same values, other permutation count and seed",
+   "name": "MAE with non-exact decimals loses ties",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.015",
+   "observed": "0.73",
    "expected": "1.0"
   },
   {
-   "name": "other non-exact decimal values",
+   "name": "MAE with integers and fold size 3 loses ties",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.134",
+   "observed": "0.92",
    "expected": "1.0"
   },
   {
-   "name": "exact integer arithmetic preserves ties",
+   "name": "exact integer arithmetic, power-of-2 fold size",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
   },
   {
-   "name": "exact repeated integers preserve ties",
+   "name": "exact integers with MAE, power-of-2 fold size",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
   },
   {
-   "name": "exact binary fractions preserve ties",
+   "name": "exact binary fractions, power-of-2 fold size",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
