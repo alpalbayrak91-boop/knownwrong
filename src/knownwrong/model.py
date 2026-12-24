@@ -59,6 +59,8 @@ class Advisory:
     workaround: str = ""
     extra_packages: tuple[str, ...] = ()
     keywords: dict = field(default_factory=dict)   # keyword arguments that must be present for a static match
+    right_by_chance: str = ""                      # why many inputs that meet the condition still give the right value
+    limits: str = ""                               # what the random test of the condition does not cover
     withdrawn: str = ""                            # time of withdrawal, as in OSV; the entry stays readable but is not reported
     withdrawn_reason: str = ""
 
@@ -75,7 +77,8 @@ class Advisory:
     @property
     def open_problems(self) -> list[str]:
         """Why the text of this advisory is not fully backed by a test yet. Empty: every claim has been executed."""
-        return rule_problems(self.tested) if (self.path / "rule.py").exists() else ["the condition has not been tested"]
+        return (rule_problems(self.tested, bool(self.right_by_chance)) if (self.path / "rule.py").exists()
+                else ["the condition has not been tested"])
 
     @property
     def fix(self) -> str:
@@ -209,7 +212,10 @@ MIN_EACH = 40                                      # random inputs on each side 
 MAX_LUCKY = 0.05                                   # share of inputs that meet the condition and are right by coincidence
 
 
-def rule_problems(t: dict | None) -> list[str]:
+CHANCY = 0.9                                       # the same for entries that explain this in right_by_chance
+
+
+def rule_problems(t: dict | None, right_by_chance: bool = False) -> list[str]:
     """Read tested.json: does the documented condition separate wrong from right, and does the workaround work?"""
     if not t:
         return ["rule.py has not been run"]
@@ -226,7 +232,7 @@ def rule_problems(t: dict | None) -> list[str]:
         bad.append(f"too few random inputs: {n_in} meet the condition, {n_out} do not, at least {MIN_EACH} of each are needed")
     if outside.get("wrong"):
         bad.append(f"the condition is too narrow: {outside['wrong']} of {n_out} inputs that do not meet it are wrong too")
-    if n_in and n_in - inside.get("wrong", 0) > MAX_LUCKY * n_in:
+    if n_in and n_in - inside.get("wrong", 0) > (CHANCY if right_by_chance else MAX_LUCKY) * n_in:
         bad.append(f"the condition is too broad: only {inside.get('wrong', 0)} of {n_in} inputs that meet it are wrong")
     if n_out and n_out - outside.get("right", 0) - outside.get("wrong", 0) > MAX_LUCKY * n_out:
         bad.append(f"sample() draws invalid inputs: {outside} for inputs that do not meet the condition")

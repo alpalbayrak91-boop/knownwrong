@@ -92,6 +92,10 @@ def tested_block(a: model.Advisory) -> str:
         text += f" On {E(fixed['version'])}, {right} of {fixed['rule']['tested']} were right."
     if around := on["rule"]["workaround"]:
         text += f" The workaround gave the right value in {around.get('right', 0)} of {sum(around.values())} calls that meet the condition."
+    if a.limits:
+        text += f" Not covered by this test: {E(a.limits)}"
+    if "def same(" in (a.path / "cases.py").read_text():
+        text += ' Values are compared with a tolerance of its own, see <code>same()</code> in <a href="cases.py">cases.py</a>.'
     return out + f'<h2>Is the condition exact?</h2><p>{text}</p><p class="soft">The condition as code: <a href="rule.py">rule.py</a>.</p>'
 
 
@@ -102,7 +106,7 @@ def advisory_page(a: model.Advisory) -> str:
         f"<td><code{' class=wrong' if c['outcome'] == 'wrong' else ''}>{E(c['observed'])}</code></td>"
         f"<td><code>{E(c.get('expected', ''))}</code></td></tr>" for c in m["example"])
     fixed = E(fixed_in(a).removeprefix("in "))
-    facts = [("When", E(a.condition)), ("Effect", E(a.consequence)), ("Fixed in", fixed)]
+    facts = [("When", E(a.condition) + (f" {E(a.right_by_chance)}" if a.right_by_chance else "")), ("Effect", E(a.consequence)), ("Fixed in", fixed)]
     if a.workaround:
         facts.append(("On an affected release", E(a.workaround)))
     if a.symbols:
