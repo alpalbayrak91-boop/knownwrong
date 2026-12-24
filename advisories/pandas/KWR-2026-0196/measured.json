@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51644593153",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -289,6 +289,20 @@
    "outcome": "wrong",
    "observed": "{'levels': [['ref'], ['2019-02-01', '2019-01-31']]}",
    "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01']]}"
+  },
+  {
+   "name": "DataFrame.align outer dup rev",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'levels': [['ref'], ['2019-02-01', '2019-01-31'], ['A', 'B']]}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']]}"
+  },
+  {
+   "name": "Series.align outer dup rev",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'levels': [['ref'], ['2019-02-01', '2019-01-31'], ['A', 'B']]}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']]}"
   },
   {
    "name": "shallower frame on the left",

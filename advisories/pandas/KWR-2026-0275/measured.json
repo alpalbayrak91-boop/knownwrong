@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51644593153",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51649280048",
  "releases": {
   "0.25.2": {
    "verdict": "partial",
@@ -289,6 +289,13 @@
    "outcome": "wrong",
    "observed": "[30]",
    "expected": "[10]"
+  },
+  {
+   "name": "DataFrame.loc columns MultiIndex set",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[20, 99, 40]",
+   "expected": "[99, 30, 40]"
   },
   {
    "name": "scalar .loc lookup on same CategoricalIndex",
