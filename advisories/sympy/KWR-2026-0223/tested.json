@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.9",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 125
+    },
+    "other": {
+     "right": 275
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 125
+   },
+   "wrong_without_warning": 125
+  },
+  "example": {
+   "ok": true,
+   "output": "steady states: [0]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.10",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 125
+    },
+    "other": {
+     "right": 275
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['0', 'pi']",
+     "observed": "['0', 'pi']",
+     "outcome": "right",
+     "payload": "{'factors': [], 'number': '1/2', 'parameter': '1/(a + b)', 'form': 'Eq(0, f)', 'function': 'sin', 'left': 0, 'expand': False, 'options': {}, 'real': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['0']",
+     "observed": "['0']",
+     "outcome": "right",
+     "payload": "{'factors': [], 'number': '-2/3', 'parameter': '1/(a + b)', 'form': 'Eq(0, f)', 'function': 'exp - 1', 'left': 0, 'expand': False, 'options': {'check': False}, 'real': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['1']",
+     "observed": "['1']",
+     "outcome": "right",
+     "payload": "{'factors': [], 'number': '1/2', 'parameter': 'pi', 'form': 'Eq(0, f)', 'function': 'log', 'left': 0, 'expand': False, 'options': {}, 'real': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['3']",
+     "observed": "['3']",
+     "outcome": "right",
+     "payload": "{'factors': [[3, 1]], 'number': '1/3', 'parameter': 'sqrt(a)', 'form': 'Eq(0, f)', 'function': '', 'left': 0, 'expand': True, 'options': {}, 'real': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['0']",
+     "observed": "['0']",
+     "outcome": "right",
+     "payload": "{'factors': [[0, 2]], 'number': '-2/3', 'parameter': 'a + 1', 'form': 'Eq(0, f)', 'function': '', 'left': 0, 'expand': False, 'options': {}, 'real': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['2', '3']",
+     "observed": "['2', '3']",
+     "outcome": "right",
+     "payload": "{'factors': [[2, 1], [3, 1]], 'number': '3/4', 'parameter': '1/(a + b)', 'form': 'Eq(0, f)', 'function': '', 'left': 0, 'expand': False, 'options': {'simplify': False}, 'real': True}"
+    }
+   ],
+   "workaround": {
+    "right": 125
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "steady states: [0, 100]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

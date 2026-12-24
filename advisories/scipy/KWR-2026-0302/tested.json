@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.13.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 72,
+     "wrong": 17
+    },
+    "other": {
+     "right": 311
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "2.3866614760255393e-06",
+     "outcome": "right",
+     "payload": "{'a': [[(6+0j), (-5-4j), (2+5j)], [(-5+4j), (9+0j), (-3-2j)], [(2-5j), (-3+2j), (7+0j)]], 'dtype': 'complex64', 'lower': True, 'return_rank': True, 'rtol': None, 'atol': None, 'true_rank': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.9953586161136627e-06",
+     "outcome": "right",
+     "payload": "{'a': [[(7.5+0j), (-5+0j), 0j, 0j, -2.5j], [(-5+0j), (10+0j), (-5+0j), 0j, 0j], [0j, (-5+0j), (10+0j), (-5+0j), 0j], [0j, 0j, (-5+0j), (10+0j), -5j], [2.5j, 0j, 0j, 5j, (7.5+0j)]], 'dtype': 'complex64', 'lower': True, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "2.346932888031006e-06",
+     "outcome": "right",
+     "payload": "{'a': [[(2.5+0j), 2.5j, 0j, 0j, 0j], [-2.5j, (7.5+0j), -5j, 0j, 0j], [0j, 5j, (7.5+0j), -2.5j, 0j], [0j, 0j, 2.5j, (5+0j), (-2.5+0j)], [0j, 0j, 0j, (-2.5+0j), (2.5+0j)]], 'dtype': 'complex64', 'lower': True, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "3.552713678800501e-15",
+     "outcome": "right",
+     "payload": "{'a': [[6, -3, 0, -3], [-3, 6, -3, 0], [0, -3, 6, -3], [-3, 0, -3, 6]], 'dtype': 'int64', 'lower': False, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.7763568394002505e-14",
+     "outcome": "right",
+     "payload": "{'a': [[7, 3, 3, -7, 6], [3, 10, -1, -2, 3], [3, -1, 10, -1, 0], [-7, -2, -1, 13, -2], [6, 3, 0, -2, 10]], 'dtype': 'int64', 'lower': False, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.4210854715202004e-14",
+     "outcome": "right",
+     "payload": "{'a': [[(5+0j), 5j, 0j, 0j], [-5j, (10+0j), 5j, 0j], [0j, -5j, (10+0j), (5+0j)], [0j, 0j, (5+0j), (5+0j)]], 'dtype': 'complex128', 'lower': False, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 3}"
+    }
+   ],
+   "workaround": {
+    "right": 89
+   },
+   "wrong_without_warning": 17
+  },
+  "example": {
+   "ok": true,
+   "output": "125099989649180.19\n"
+  }
+ },
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 89
+    },
+    "other": {
+     "right": 311
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "8.881784197001252e-16",
+     "outcome": "right",
+     "payload": "{'a': [[(1+0j), 0.5j, 0j, (0.5+0j)], [-0.5j, (1+0j), (0.5+0j), 0j], [0j, (0.5+0j), (0.75+0j), -0.25j], [(0.5+0j), 0j, 0.25j, (0.75+0j)]], 'dtype': 'complex128', 'lower': True, 'return_rank': True, 'rtol': None, 'atol': None, 'true_rank': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.2172401323155709e-06",
+     "outcome": "right",
+     "payload": "{'a': [[(6+0j), (-5-4j), (2+5j)], [(-5+4j), (9+0j), (-3-2j)], [(2-5j), (-3+2j), (7+0j)]], 'dtype': 'complex64', 'lower': True, 'return_rank': True, 'rtol': None, 'atol': None, 'true_rank': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "5.436084904886229e-06",
+     "outcome": "right",
+     "payload": "{'a': [[(7.5+0j), (-5+0j), 0j, 0j, -2.5j], [(-5+0j), (10+0j), (-5+0j), 0j, 0j], [0j, (-5+0j), (10+0j), (-5+0j), 0j], [0j, 0j, (-5+0j), (10+0j), -5j], [2.5j, 0j, 0j, 5j, (7.5+0j)]], 'dtype': 'complex64', 'lower': True, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "2.0675361156463623e-06",
+     "outcome": "right",
+     "payload": "{'a': [[(2.5+0j), 2.5j, 0j, 0j, 0j], [-2.5j, (7.5+0j), -5j, 0j, 0j], [0j, 5j, (7.5+0j), -2.5j, 0j], [0j, 0j, 2.5j, (5+0j), (-2.5+0j)], [0j, 0j, 0j, (-2.5+0j), (2.5+0j)]], 'dtype': 'complex64', 'lower': True, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "8.881784197001252e-16",
+     "outcome": "right",
+     "payload": "{'a': [[(3+0j), 2j, (1+0j)], [-2j, (4+0j), 2j], [(1+0j), -2j, (3+0j)]], 'dtype': 'complex128', 'lower': False, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.7763568394002505e-15",
+     "outcome": "right",
+     "payload": "{'a': [[6, -3, 0, -3], [-3, 6, -3, 0], [0, -3, 6, -3], [-3, 0, -3, 6]], 'dtype': 'int64', 'lower': False, 'return_rank': False, 'rtol': None, 'atol': None, 'true_rank': 3}"
+    }
+   ],
+   "workaround": {
+    "right": 89
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

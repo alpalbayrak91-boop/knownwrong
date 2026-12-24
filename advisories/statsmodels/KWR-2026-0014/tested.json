@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.13.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 181
+    },
+    "other": {
+     "right": 219
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 181
+   },
+   "wrong_without_warning": 181
+  },
+  "example": {
+   "ok": true,
+   "output": "                  0\nmean      69.775000\nstd        3.533412\nstd_err    0.441676\nlower_ci  68.909330\nupper_ci  70.640670\n"
+  }
+ },
+ "fixed": {
+  "version": "0.13.3",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 181
+    },
+    "other": {
+     "right": 219
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'upper_ci': 16.143197304002054, 'lower_ci': -21.271597304002054}",
+     "observed": "{'upper_ci': 16.143197304002083, 'lower_ci': -21.271597304002082}",
+     "outcome": "right",
+     "payload": "{'fn': 'describe', 'container': 'list', 'data': [11.549, -16.246, -18.866, 13.431, -2.689], 'stats': ['ci'], 'alpha': 0.05, 'use_t': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'upper_ci': 11.253871570317928, 'lower_ci': -1.9058715703179292}",
+     "observed": "{'upper_ci': 11.25387157031793, 'lower_ci': -1.9058715703179319}",
+     "outcome": "right",
+     "payload": "{'fn': 'describe', 'container': 'dataframe', 'data': [19.328, 3.727, -4.256, -13.186, 0.09, 19.283, 10.821, 1.585], 'stats': ['ci'], 'alpha': 0.1, 'use_t': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'mean': -0.20466666666666633, 'std_err': 4.871374204928673, 'upper_ci': 9.61138800087131, 'lower_ci': -10.020721334204643, 'std': 11.932381148231341, 'median': -0.9095}",
+     "observed": "{'mean': -0.20466666666666664, 'std_err': 4.871374204928672, 'upper_ci': 9.611387997637362, 'lower_ci': -10.020721330970694, 'std': 11.93238114823134, 'median': -0.9095}",
+     "outcome": "right",
+     "payload": "{'fn': 'describe', 'container': 'dataframe', 'data': [-3.464, 12.534, -3.423, None, -19.937, 1.604, 11.458], 'stats': None, 'alpha': 0.1, 'use_t': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'std_err': 5.369576708967117, 'mean': 4.519625}",
+     "observed": "{'std_err': 5.369576708967117, 'mean': 4.519625}",
+     "outcome": "right",
+     "payload": "{'fn': 'describe', 'container': 'array', 'data': [14.051, 17.238, -18.702, None, 17.743, -17.182, 14.723, -1.88, 10.166], 'stats': ['std_err', 'mean'], 'alpha': 0.05, 'use_t': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'mean': -2.722, 'std_err': 7.109980860264909, 'upper_ci': 14.010368978688247, 'lower_ci': -19.454368978688247, 'std': 14.219961720529819, 'median': -5.6155}",
+     "observed": "{'mean': -2.722, 'std_err': 7.109980860264909, 'upper_ci': 14.010368978688271, 'lower_ci': -19.454368978688272, 'std': 14.219961720529819, 'median': -5.6155}",
+     "outcome": "right",
+     "payload": "{'fn': 'Description', 'container': 'list', 'data': [None, None, -15.65, 15.993, 0.405, -11.636], 'stats': None, 'alpha': 0.1, 'use_t': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'std_err': 5.165629425345957}",
+     "observed": "{'std_err': 5.165629425345957}",
+     "outcome": "right",
+     "payload": "{'fn': 'describe', 'container': 'dataframe', 'data': [1.788, -11.176, 19.024, 11.912, 0.664], 'stats': ['std_err'], 'alpha': 0.05, 'use_t': False}"
+    }
+   ],
+   "workaround": {
+    "right": 181
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "                  0\nmean      69.775000\nstd        3.533412\nstd_err    1.249250\nlower_ci  67.326515\nupper_ci  72.223485\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

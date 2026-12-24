@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2025.1.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 194
+    },
+    "other": {
+     "right": 206
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 194
+   },
+   "wrong_without_warning": 194
+  },
+  "example": {
+   "ok": true,
+   "output": "2242-04-12T11:47:16.854775808\n"
+  }
+ },
+ "fixed": {
+  "version": "2025.3.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 194
+    },
+    "other": {
+     "right": 206
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "-3874574724.2",
+     "observed": "-3874574724.2",
+     "outcome": "right",
+     "payload": "{'dtype': 'datetime64[ms]', 'days': [72699692455, -14254122594, 70714826146, -59351779565, -89181490063]}"
+    },
+    {
+     "applies": true,
+     "expected": "-39085583.33",
+     "observed": "-39085583.33",
+     "outcome": "right",
+     "payload": "{'dtype': 'datetime64[us]', 'days': [56088767, -89557058, -83788459]}"
+    },
+    {
+     "applies": true,
+     "expected": "23522.75",
+     "observed": "23522.75",
+     "outcome": "right",
+     "payload": "{'dtype': 'datetime64[ns]', 'days': [-80513, 30139, 52582, 91883]}"
+    },
+    {
+     "applies": true,
+     "expected": "9285.67",
+     "observed": "9285.67",
+     "outcome": "right",
+     "payload": "{'dtype': 'datetime64[ns]', 'days': [-71785, 65402, 34240]}"
+    },
+    {
+     "applies": true,
+     "expected": "2903768.25",
+     "observed": "2903768.25",
+     "outcome": "right",
+     "payload": "{'dtype': 'datetime64[us]', 'days': [-49767439, -84462567, 54769074, 91076005]}"
+    },
+    {
+     "applies": true,
+     "expected": "4461135.5",
+     "observed": "4461135.5",
+     "outcome": "right",
+     "payload": "{'dtype': 'datetime64[us]', 'days': [3190267, 69652801, 37586283, -92584809]}"
+    }
+   ],
+   "workaround": {
+    "right": 194
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1950-01-01T12:00:00.000000000\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

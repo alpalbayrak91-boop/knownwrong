@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2023.2.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 192
+    },
+    "other": {
+     "right": 208
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 192
+   },
+   "wrong_without_warning": 192
+  },
+  "example": {
+   "ok": true,
+   "output": "(-0.9999999999999998+0j)\n"
+  }
+ },
+ "fixed": {
+  "version": "2023.3.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 192
+    },
+    "other": {
+     "right": 208
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "(0.6657502859356826+0j)",
+     "observed": "(0.6657502859356826+0j)",
+     "outcome": "right",
+     "payload": "{'api': 'corr', 'dtype': 'complex128', 'ddof': 1, 'x': [2j, 2j, 2j, 5j], 'y': [1j, -2j, -4j, 2j]}"
+    },
+    {
+     "applies": true,
+     "expected": "(4.916666666666667+0j)",
+     "observed": "(4.916666666666665+0j)",
+     "outcome": "right",
+     "payload": "{'api': 'cov', 'dtype': 'complex64', 'ddof': 0, 'x': [3j, 1j, 4j, -5j, 2j, -2j], 'y': [1j, 1j, 5j, -3j, 0j, 3j]}"
+    },
+    {
+     "applies": true,
+     "expected": "(0.18076561752615217+0j)",
+     "observed": "(0.1807656175261522+0j)",
+     "outcome": "right",
+     "payload": "{'api': 'corr', 'dtype': 'complex128', 'ddof': 1, 'x': [-3j, -3j, -1j, 3j, -3j, 5j], 'y': [-1j, 5j, -1j, 2j, 0j, 2j]}"
+    },
+    {
+     "applies": true,
+     "expected": "(18.6+0j)",
+     "observed": "(18.6+0j)",
+     "outcome": "right",
+     "payload": "{'api': 'cov', 'dtype': 'complex64', 'ddof': 1, 'x': [(4+1j), (-1-5j), (-3-2j), None, (-3+0j), (1-2j), (-1+5j)], 'y': None}"
+    },
+    {
+     "applies": true,
+     "expected": "(19.2+0j)",
+     "observed": "(19.2+0j)",
+     "outcome": "right",
+     "payload": "{'api': 'cov', 'dtype': 'complex128', 'ddof': 1, 'x': [(-4-3j), (-3-3j), (3-2j), (-1+0j), (4+3j)], 'y': None}"
+    },
+    {
+     "applies": true,
+     "expected": "(19.5+0j)",
+     "observed": "(19.5+0j)",
+     "outcome": "right",
+     "payload": "{'api': 'cov', 'dtype': 'complex64', 'ddof': 1, 'x': [(-2+4j), (2-3j), (4+3j), (-4+0j), (-5+1j), (-4+1j)], 'y': None}"
+    }
+   ],
+   "workaround": {
+    "right": 192
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "(0.9999999999999998+0j)\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

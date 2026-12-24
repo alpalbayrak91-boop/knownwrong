@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 130
+    },
+    "other": {
+     "right": 270
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 130
+   },
+   "wrong_without_warning": 130
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0 0.0\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 130
+    },
+    "other": {
+     "right": 270
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "nan",
+     "observed": "nan",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'float64', 'values': [1.0, 1.0, 1.0, 1.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "nan",
+     "observed": "nan",
+     "outcome": "right",
+     "payload": "{'api': 'rolling', 'method': 'kurt', 'dtype': 'float64', 'values': [1.0, 1.0, 1.0, 1.0, 1.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "nan",
+     "observed": "nan",
+     "outcome": "right",
+     "payload": "{'api': 'rolling', 'method': 'kurt', 'dtype': 'float64', 'values': [-2.0, -2.0, -2.0, -2.0, -2.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "nan",
+     "observed": "nan",
+     "outcome": "right",
+     "payload": "{'api': 'expanding', 'method': 'kurt', 'dtype': 'int64', 'values': [1, 1, 1, 1, 1, 1, 1]}"
+    },
+    {
+     "applies": true,
+     "expected": "nan",
+     "observed": "nan",
+     "outcome": "right",
+     "payload": "{'api': 'expanding', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "nan",
+     "observed": "nan",
+     "outcome": "right",
+     "payload": "{'api': 'groupby', 'method': 'kurt', 'dtype': 'Float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0]}"
+    }
+   ],
+   "workaround": {
+    "right": 130
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "nan nan\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

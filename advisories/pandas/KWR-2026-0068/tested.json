@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 203
+    },
+    "other": {
+     "right": 197
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 203
+   },
+   "wrong_without_warning": 203
+  },
+  "example": {
+   "ok": true,
+   "output": "country  tier\nCA       pro     1\nUS       pro     1\nName: count, dtype: int64\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 203
+    },
+    "other": {
+     "right": 197
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[None, 'b1', 1], ['a2', None, 2], ['a1', None, 1], ['a1', 'b2', 2]]",
+     "observed": "[['a1', 'b2', 2], ['a1', None, 1], ['a2', None, 2], [None, 'b1', 1]]",
+     "outcome": "right",
+     "payload": "{'op': 'groupby_size', 'rows': [[None, 'b1'], ['a2', None], ['a1', None], ['a1', 'b2'], ['a2', None], ['a1', 'b2']], 'dict_cols': ['A'], 'ordered': False, 'other_arrow': True, 'dropna': False, 'subset': ['A', 'B']}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a1', None, 1], ['a2', None, 2], [None, None, 1], [None, 'b1', 1]]",
+     "observed": "[['a2', None, 2], ['a1', None, 1], [None, None, 1], [None, 'b1', 1]]",
+     "outcome": "right",
+     "payload": "{'op': 'value_counts', 'rows': [['a1', None], ['a2', None], [None, None], ['a2', None], [None, 'b1']], 'dict_cols': ['A'], 'ordered': True, 'other_arrow': False, 'dropna': False, 'subset': ['A', 'B']}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a2', 'b2', None, 1], ['a1', 'b2', None, 1], [None, None, None, 1], ['a2', 'b1', 'c2', 1], [None, None, 'c1', 1], ['a1', None, 'c2', 1]]",
+     "observed": "[['a1', 'b2', None, 1], ['a1', None, 'c2', 1], ['a2', 'b1', 'c2', 1], ['a2', 'b2', None, 1], [None, None, 'c1', 1], [None, None, None, 1]]",
+     "outcome": "right",
+     "payload": "{'op': 'groupby_size', 'rows': [['a2', 'b2', None], ['a1', 'b2', None], [None, None, None], ['a2', 'b1', 'c2'], [None, None, 'c1'], ['a1', None, 'c2']], 'dict_cols': ['B'], 'ordered': True, 'other_arrow': False, 'dropna': False, 'subset': ['A', 'B', 'C']}"
+    },
+    {
+     "applies": true,
+     "expected": "[[None, None, 'c1', 1], ['a1', None, 'c2', 1], ['a1', None, 'c1', 1], ['a1', 'b1', 'c2', 1]]",
+     "observed": "[['a1', 'b1', 'c2', 1], ['a1', None, 'c1', 1], ['a1', None, 'c2', 1], [None, None, 'c1', 1]]",
+     "outcome": "right",
+     "payload": "{'op': 'groupby_size', 'rows': [[None, None, 'c1'], ['a1', None, 'c2'], ['a1', None, 'c1'], ['a1', 'b1', 'c2']], 'dict_cols': ['A'], 'ordered': True, 'other_arrow': True, 'dropna': False, 'subset': ['A', 'B', 'C']}"
+    },
+    {
+     "applies": true,
+     "expected": "[[None, 'b2', 1], [None, 'b1', 1], [None, None, 1]]",
+     "observed": "[[None, 'b1', 1], [None, 'b2', 1], [None, None, 1]]",
+     "outcome": "right",
+     "payload": "{'op': 'groupby_size', 'rows': [[None, 'b2'], [None, 'b1'], [None, None]], 'dict_cols': ['A', 'B'], 'ordered': False, 'other_arrow': True, 'dropna': False, 'subset': ['A', 'B']}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a1', None, 1], ['a2', 'b1', 2], ['a1', 'b1', 1], ['a1', 'b2', 1], ['a2', None, 1]]",
+     "observed": "[['a1', 'b1', 1], ['a1', 'b2', 1], ['a1', None, 1], ['a2', 'b1', 2], ['a2', None, 1]]",
+     "outcome": "right",
+     "payload": "{'op': 'groupby_size', 'rows': [['a1', None], ['a2', 'b1'], ['a1', 'b1'], ['a2', 'b1'], ['a1', 'b2'], ['a2', None]], 'dict_cols': ['B'], 'ordered': False, 'other_arrow': True, 'dropna': False, 'subset': ['A', 'B']}"
+    }
+   ],
+   "workaround": {
+    "right": 203
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "country  tier\nUS       pro     1\nCA       <NA>    1\nName: count, dtype: int64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

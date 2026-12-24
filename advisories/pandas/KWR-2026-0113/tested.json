@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.5.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 193
+    },
+    "other": {
+     "right": 207
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 193
+   },
+   "wrong_without_warning": 193
+  },
+  "example": {
+   "ok": true,
+   "output": "1970-01-01T00:00:01\n"
+  }
+ },
+ "fixed": {
+  "version": "2.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 193
+    },
+    "other": {
+     "right": 207
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "'2015-09-19T14:14:00'",
+     "observed": "'2015-09-19T14:14:00'",
+     "outcome": "right",
+     "payload": "{'container': 'dti', 'op': 'min', 'unit': 'us', 'skipna': True, 'values': [None, '2015-09-19 14:14:00', '2019-03-03 03:03:00', '2021-06-15 12:30:00']}"
+    },
+    {
+     "applies": true,
+     "expected": "'2015-09-22T08:31:00'",
+     "observed": "'2015-09-22T08:31:00'",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'op': 'median', 'unit': 'ms', 'skipna': False, 'values': ['2019-03-03 03:03:00', '2015-09-22 08:31:00', '2015-09-19 09:02:00']}"
+    },
+    {
+     "applies": true,
+     "expected": "'2015-09-19T14:14:00'",
+     "observed": "'2015-09-19T14:14:00'",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'op': 'median', 'unit': 's', 'skipna': True, 'values': ['2020-01-01 00:00:00', '2015-09-19 14:14:00', '1970-01-01 00:00:00']}"
+    },
+    {
+     "applies": true,
+     "expected": "'2021-06-15T12:30:00'",
+     "observed": "'2021-06-15T12:30:00'",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'op': 'median', 'unit': 'ms', 'skipna': True, 'values': ['2021-06-15 12:30:00']}"
+    },
+    {
+     "applies": true,
+     "expected": "'2015-09-22T08:31:00'",
+     "observed": "'2015-09-22T08:31:00'",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'op': 'median', 'unit': 's', 'skipna': True, 'values': ['2015-09-22 08:31:00']}"
+    },
+    {
+     "applies": true,
+     "expected": "'2019-03-03T03:03:00'",
+     "observed": "'2019-03-03T03:03:00'",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'op': 'median', 'unit': 'us', 'skipna': True, 'values': ['2021-06-15 12:30:00', '2019-03-03 03:03:00', '2015-09-19 09:02:00']}"
+    }
+   ],
+   "workaround": {
+    "right": 193
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2021-06-15T00:00:00\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

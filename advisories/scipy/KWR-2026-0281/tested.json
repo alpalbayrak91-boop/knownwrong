@@ -1,0 +1,67 @@
+{
+ "affected": {
+  "version": "1.18.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "raises": 17,
+     "wrong": 54
+    },
+    "other": {
+     "right": 329
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "LinAlgError: The associated Hamiltonian pencil has eigenvalues too close to the imaginary axis",
+     "outcome": "raises",
+     "payload": "{'solver': 'care', 'dtype': 'float64', 'a': [[-1.5, 0.0, 0.0], [2.625, -2.5, -2.0], [0.25, -0.375, -56.0]], 'b': [[-0.75], [1.0], [-0.25]], 'q': [[1.5, -0.25, 0.0], [-0.25, 4.0, 0.25], [0.0, 0.25, 2.0]], 'r': [[1.5]], 'e': [[1.0, 0.0, 0.0], [-1.0, 1.0, 0.0], [0.0, 0.0, 16.0]], 's': [[0.0], [0.0], [0.0]], 'balanced': True}"
+    },
+    {
+     "applies": true,
+     "observed": "LinAlgError: The associated Hamiltonian pencil has eigenvalues too close to the imaginary axis",
+     "outcome": "raises",
+     "payload": "{'solver': 'care', 'dtype': 'complex64', 'a': [[(-3.9375+0.46875j), (-2.375-0.28125j), (-1.875-0.25j)], [(0.40625-0.375j), (-4.53125-0.1875j), (-1.4375+0.0625j)], [(-0.5+0.125j), (0.15625+0.03125j), (-3.03125-0.15625j)]], 'b': [[(-0.375+0j)], [(0.75+0.125j)], [(-0.625+0j)]], 'q': [[(1.5+0j), 0.25j, (-0.25-0.125j)], [-0.25j, (1.5+0j), (-0.125-0.125j)], [(-0.25+0.125j), (-0.125+0.125j), (2+0j)]], 'r..."
+    },
+    {
+     "applies": true,
+     "observed": "LinAlgError: The associated symplectic pencil has eigenvalues too close to the unit circle",
+     "outcome": "raises",
+     "payload": "{'solver': 'dare', 'dtype': 'complex128', 'a': [[(-0.875+0j), (-0.34375+2.21875j), (0.3125-0.34375j)], [0.625j, (-6.0625+0.3125j), (0.125-0.34375j)], [(-0.125+0.125j), (1.5+4.21875j), (0.1875-0.1875j)]], 'b': [[(1.125+0j), (0.875+0j)], [(0.75-0.25j), (0.375+0j)], [(0.125-0.25j), (-0.5-0.25j)]], 'q': [[(2+0j), (-0.125+0j), 0j], [(-0.125-0j), (2+0j), (0.125+0.125j)], [-0j, (0.125-0.125j), (1.5+0j)]]..."
+    },
+    {
+     "applies": true,
+     "observed": "LinAlgError: The associated symplectic pencil has eigenvalues too close to the unit circle",
+     "outcome": "raises",
+     "payload": "{'solver': 'dare', 'dtype': 'float32', 'a': [[0.8125, 0.125, 0.1875], [0.6875, 0.375, 0.0625], [-0.1875, 0.125, 0.6875]], 'b': [[-0.625], [-0.375], [-1.5]], 'q': [[1.5, 0.125, -0.25], [0.125, 2.0, 0.0], [-0.25, 0.0, 2.0]], 'r': [[1.5]], 'e': [[2.0, 0.0, 0.0], [1.5, 1.0, -0.5], [-1.0, 0.0, 2.0]], 's': None, 'balanced': True}"
+    },
+    {
+     "applies": true,
+     "observed": "LinAlgError: The associated Hamiltonian pencil has eigenvalues too close to the imaginary axis",
+     "outcome": "raises",
+     "payload": "{'solver': 'care', 'dtype': 'complex128', 'a': [[(-4.625-0.28125j), (0.625-0.25j)], [(-3.5+0.75j), (-1.875-0.0625j)]], 'b': [[(0.5-0.125j), (-0.625-0.25j)], [(-0.125-0.125j), (0.625-0.125j)]], 'q': [[(2+0j), (0.25+0.25j)], [(0.25-0.25j), (1.5+0j)]], 'r': [[(2+0j), (0.25-0.125j)], [(0.25+0.125j), (2+0j)]], 'e': [[(2+0j), (-0.5+0j)], [(1.5-0.25j), (1+0j)]], 's': None, 'balanced': True}"
+    },
+    {
+     "applies": true,
+     "observed": "LinAlgError: The associated Hamiltonian pencil has eigenvalues too close to the imaginary axis",
+     "outcome": "raises",
+     "payload": "{'solver': 'care', 'dtype': 'float32', 'a': [[-3.625, 3.375, -11.375], [-0.125, -1.5, -6.5], [-3.5, 0.0, -224.0]], 'b': [[0.375], [-0.125], [1.375]], 'q': [[1.5, 0.125, -0.25], [0.125, 4.0, 0.25], [-0.25, 0.25, 2.0]], 'r': [[3.0]], 'e': [[1.0, -1.0, 1.0], [0.0, 1.0, -1.0], [1.0, 0.0, 64.0]], 's': None, 'balanced': True}"
+    }
+   ],
+   "workaround": {
+    "right": 71
+   },
+   "wrong_without_warning": 54
+  },
+  "example": {
+   "ok": true,
+   "output": "3.4423\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

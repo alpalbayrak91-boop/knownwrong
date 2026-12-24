@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.13.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 212
+    },
+    "other": {
+     "right": 188
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 212
+   },
+   "wrong_without_warning": 212
+  },
+  "example": {
+   "ok": true,
+   "output": "0.05 0.005365\n0.01 -0.003657\n-0.01 -0.005879\n0.0001 -47.683703\n"
+  }
+ },
+ "fixed": {
+  "version": "0.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 212
+    },
+    "other": {
+     "right": 188
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.00016774555173225826",
+     "observed": "0.00016774555173225826",
+     "outcome": "right",
+     "payload": "{'fn': 'tau', 'via': 'arg', 'theta': 0.00150971}"
+    },
+    {
+     "applies": true,
+     "expected": "-0.00010980000001323755",
+     "observed": "-0.0001097999829812515",
+     "outcome": "right",
+     "payload": "{'fn': 'theta_from_tau', 'tau': -1.22e-05}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0004900500011768502",
+     "observed": "0.0004900496616577649",
+     "outcome": "right",
+     "payload": "{'fn': 'theta_from_tau', 'tau': 5.445e-05}"
+    },
+    {
+     "applies": true,
+     "expected": "3.227999997275508e-05",
+     "observed": "3.227999997275508e-05",
+     "outcome": "right",
+     "payload": "{'fn': 'tau', 'via': 'init', 'theta': 0.00029052}"
+    },
+    {
+     "applies": true,
+     "expected": "0.000426483270499855",
+     "observed": "0.000426483270499855",
+     "outcome": "right",
+     "payload": "{'fn': 'tau', 'via': 'arg', 'theta': 0.00383835}"
+    },
+    {
+     "applies": true,
+     "expected": "-0.0009224104754025107",
+     "observed": "-0.0009224104754025107",
+     "outcome": "right",
+     "payload": "{'fn': 'tau', 'via': 'init', 'theta': -0.0083017}"
+    }
+   ],
+   "workaround": {
+    "right": 212
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0.05 0.005555\n0.01 0.001111\n-0.01 -0.001111\n0.0001 1.1e-05\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

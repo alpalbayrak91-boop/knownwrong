@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 180
+    },
+    "other": {
+     "right": 220
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 180
+   },
+   "wrong_without_warning": 180
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 180
+    },
+    "other": {
+     "right": 220
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2.058720946050337",
+     "observed": "2.0587209460503364",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, -1e-08, 5e-09, 3.0000000000000004e-08]}"
+    },
+    {
+     "applies": true,
+     "expected": "7.842249112830346",
+     "observed": "7.842249112830346",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'method': 'kurt', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-08, 5e-09, 3.0000000000000004e-08]}"
+    },
+    {
+     "applies": true,
+     "expected": "2.6145503230361284",
+     "observed": "2.6145503230361284",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-06, 5e-07, 3e-06]}"
+    },
+    {
+     "applies": true,
+     "expected": "-1.1780425567884643",
+     "observed": "-1.1780425567884647",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'method': 'kurt', 'dtype': 'float64', 'values': [0.0, 4e-05, 1e-05, 4e-05, 0.0, 0.0, 0.0, 4e-05, 1e-05, 4e-05, 1e-05, 4e-05, -2e-05, 1e-05, 0.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "1.141840457628061",
+     "observed": "1.141840457628061",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'method': 'kurtosis', 'dtype': 'float64', 'values': [1.0, 0.99998, 1.00001, 1.00004, 0.99998, 1.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "9.740686632578527",
+     "observed": "9.740686632578527",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'method': 'kurtosis', 'dtype': 'Float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-08, 2e-08]}"
+    }
+   ],
+   "workaround": {
+    "right": 180
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "14.5\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

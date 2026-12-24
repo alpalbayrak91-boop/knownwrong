@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2026.7.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 207
+    },
+    "other": {
+     "right": 193
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 207
+   },
+   "wrong_without_warning": 207
+  },
+  "example": {
+   "ok": true,
+   "output": "(2, 5)\n"
+  }
+ },
+ "fixed": {
+  "version": "2026.9.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 207
+    },
+    "other": {
+     "right": 193
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['j', 'k', 'i'], [5, 2, 2]]",
+     "observed": "[['j', 'k', 'i'], [5, 2, 2]]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['j', 'k', 'i'], 'sizes': {'k': 2, 'j': 5, 'i': 2}}"
+    },
+    {
+     "applies": true,
+     "expected": "[['k', 'i', 'j'], [2, 2, 3]]",
+     "observed": "[['k', 'i', 'j'], [2, 2, 3]]",
+     "outcome": "right",
+     "payload": "{'api': 'da.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['k', 'i', 'j'], 'sizes': {'k': 2, 'j': 3, 'i': 2}}"
+    },
+    {
+     "applies": true,
+     "expected": "[['x', 'y'], [3, 6]]",
+     "observed": "[['x', 'y'], [3, 6]]",
+     "outcome": "right",
+     "payload": "{'api': 'da.T', 'orig_dims': ['y', 'x'], 'order': ['x', 'y'], 'sizes': {'y': 6, 'x': 3}}"
+    },
+    {
+     "applies": true,
+     "expected": "[['k', 'i', 'j'], [3, 3, 5]]",
+     "observed": "[['k', 'i', 'j'], [3, 3, 5]]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['k', 'i', 'j'], 'sizes': {'k': 3, 'j': 5, 'i': 3}}"
+    },
+    {
+     "applies": true,
+     "expected": "[['x', 'y'], [4, 6]]",
+     "observed": "[['x', 'y'], [4, 6]]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.transpose', 'orig_dims': ['y', 'x'], 'order': ['x', 'y'], 'sizes': {'y': 6, 'x': 4}}"
+    },
+    {
+     "applies": true,
+     "expected": "[['i', 'j', 'k'], [5, 6, 2]]",
+     "observed": "[['i', 'j', 'k'], [5, 6, 2]]",
+     "outcome": "right",
+     "payload": "{'api': 'da.T', 'orig_dims': ['k', 'j', 'i'], 'order': ['i', 'j', 'k'], 'sizes': {'k': 2, 'j': 6, 'i': 5}}"
+    }
+   ],
+   "workaround": {
+    "right": 207
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "(5, 2)\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.12.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 114
+    },
+    "other": {
+     "right": 286
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 114
+   },
+   "wrong_without_warning": 114
+  },
+  "example": {
+   "ok": true,
+   "output": "0\n"
+  }
+ },
+ "fixed": {
+  "version": "1.13.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 114
+    },
+    "other": {
+     "right": 286
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (0.000902, 2.0), 'B': (0.000602, 3.4), 'h': 3.0, 'v': 4.0}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (-0.001308, 1.0), 'B': (-0.001008, 1.7), 'h': 6.0, 'v': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (0.001801, -3.0), 'B': (0.001301, -5.1), 'h': 5, 'v': 6.0}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (0.001023, 1.0), 'B': (0.000823, 1.7), 'h': 6.0, 'v': 2.0}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (0.001255, -1.0), 'B': (0.000855, -1.7), 'h': 5, 'v': 2.0}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (-0.001155, 3.0), 'B': (-0.000855, 5.1), 'h': 5.0, 'v': 6}"
+    }
+   ],
+   "workaround": {
+    "right": 114
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}

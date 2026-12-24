@@ -1,0 +1,107 @@
+{
+ "affected": {
+  "version": "1.0.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 1,
+     "wrong": 92
+    },
+    "other": {
+     "right": 307
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[284, 234, 237, 237]",
+     "observed": "[284, 234, 237, 237]",
+     "outcome": "right",
+     "payload": "{'op': 'get_indexer', 'idx_order': 'mono_inc_freq', 'start': '2019-02-08', 'n': 380, 'targets': [['dt', '2019-11-19'], ['date', '2019-09-30'], ['ts', '2019-10-03'], ['ts', '2019-10-03']]}"
+    }
+   ],
+   "workaround": {
+    "right": 93
+   },
+   "wrong_without_warning": 92
+  },
+  "example": {
+   "ok": true,
+   "output": "[0, -1]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 93
+    },
+    "other": {
+     "right": 307
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[17, 301, 201]",
+     "observed": "[17, 301, 201]",
+     "outcome": "right",
+     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_inc_nofreq', 'start': '2019-05-19', 'n': 477, 'targets': [['dt', '2019-06-22'], ['date', '2021-01-10'], ['dt', '2020-06-24']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[323, 294, 345]",
+     "observed": "[323, 294, 345]",
+     "outcome": "right",
+     "payload": "{'op': 'get_indexer_for', 'idx_order': 'dup', 'start': '2019-11-01', 'n': 451, 'targets': [['ts', '2021-08-06'], ['date', '2021-06-09'], ['dt', '2021-09-19']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1, 144, 205]",
+     "observed": "[-1, 144, 205]",
+     "outcome": "right",
+     "payload": "{'op': 'get_indexer_for', 'idx_order': 'dup', 'start': '2019-08-01', 'n': 433, 'targets': [['nat', None], ['dt', '2020-05-13'], ['date', '2020-09-12']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[234, 234, 141, None]",
+     "observed": "[234, 234, 141, None]",
+     "outcome": "right",
+     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_dec_nofreq', 'start': '2019-10-18', 'n': 379, 'targets': [['ts', '2020-08-01'], ['date', '2020-08-01'], ['ts', '2021-02-03'], ['dt', '2019-10-08']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1, 340]",
+     "observed": "[-1, 340]",
+     "outcome": "right",
+     "payload": "{'op': 'get_indexer_for', 'idx_order': 'nonmono', 'start': '2019-02-17', 'n': 433, 'targets': [['dt', '2019-02-07'], ['date', '2020-12-26']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[369, 161, None, 279]",
+     "observed": "[369, 161, None, 279]",
+     "outcome": "right",
+     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_inc_freq', 'start': '2019-03-07', 'n': 386, 'targets': [['dt', '2020-03-10'], ['date', '2019-08-15'], ['nat', None], ['dt', '2019-12-11']]}"
+    }
+   ],
+   "workaround": {
+    "right": 93
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[0, 1]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51574626324"
+}
