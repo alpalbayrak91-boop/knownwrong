@@ -126,4 +126,5 @@ def test_a_reviewer_can_bring_other_inputs(tmp_path):
     (tmp_path / "mine.py").write_text("def sample(rng):\n    return rng.randrange(10000)\n")
     paths = [str(tmp_path / f) for f in ("cases.py", "rule.py", "mine.py")]
     assert not model.rule_problems({"affected": {"version": "1", "rule": harness.run_rule(*paths[:2])}})
-    assert "too broad" in model.rule_problems({"affected": {"version": "1", "rule": harness.run_rule(*paths[:2], 400, 1, paths[2])}})[0]
+    attacked = harness.run_rule(*paths[:2], 400, 1, paths[2])
+    assert "too broad" in model.rule_problems({"affected": {"version": "1", "rule": attacked}})[0]

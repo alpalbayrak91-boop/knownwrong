@@ -147,8 +147,9 @@ def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
 
     ``condition`` counts the outcomes of the package separately for payloads that meet the condition and for the rest.
     On an affected release a perfect condition gives only "wrong" for the first and only "right" for the second; on a
-    fixed release everything is right. ``sampler_path`` names a file whose sample() is used instead of the one in rule.py, so
-    that a reviewer can attack the condition with other inputs than its author thought of. ``workaround`` counts the outcomes of the workaround on payloads that meet it.
+    fixed release everything is right. ``workaround`` counts the outcomes of the workaround on payloads that meet it.
+    ``sampler_path`` names a file whose sample() is used instead of the one in rule.py, so that a reviewer can attack the
+    condition with other inputs than its author thought of.
     """
     try:
         mod, rule = load(cases_path), load(rule_path)
