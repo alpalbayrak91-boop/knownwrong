@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 165
+     "wrong": 162
     },
     "other": {
-     "right": 235
+     "right": 238
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 165
+    "right": 162
    },
-   "wrong_without_warning": 165
+   "wrong_without_warning": 162
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 165
+     "right": 162
     },
     "other": {
-     "right": 235
+     "right": 238
     }
    },
    "python": "3.9.25",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[True, True, True, False]",
-     "observed": "[True, True, True, False]",
-     "outcome": "right",
-     "payload": "{'builder': 'from_arrays', 'op': 'ne', 'reflected': True, 'items': [['a', 1, 'c', 4], ['c', 4, 'b', 3], ['a', 3, 'y', 5], ['b', 5, 'd', 1]], 'probe': ['b', 5, 'd', 1]}"
-    },
-    {
-     "applies": true,
-     "expected": "[False, True, True, True]",
-     "observed": "[False, True, True, True]",
-     "outcome": "right",
-     "payload": "{'builder': 'index', 'op': 'ne', 'reflected': True, 'items': [['d', 1, 'y', 3], ['b', 2, 'a', 3], ['a', 1, 'c', 3], ['y', 2, 'd', 5]], 'probe': ['d', 1, 'y', 3]}"
-    },
-    {
-     "applies": true,
      "expected": "[True, False]",
      "observed": "[True, False]",
      "outcome": "right",
-     "payload": "{'builder': 'from_tuples', 'op': 'eq', 'reflected': True, 'items': [['d', 'b'], ['y', 'b']], 'probe': ['d', 'b']}"
+     "payload": "{'builder': 'df_index', 'op': 'eq', 'reflected': True, 'items': [['d', 'd'], ['y', 'd']], 'probe': ['d', 'd']}"
     },
     {
      "applies": true,
-     "expected": "[False, True, True]",
-     "observed": "[False, True, True]",
+     "expected": "[False, False, False, True]",
+     "observed": "[False, False, False, True]",
      "outcome": "right",
-     "payload": "{'builder': 'index', 'op': 'ne', 'reflected': False, 'items': [['d', 1, 'y'], ['x', 6, 'c'], ['b', 4, 'c']], 'probe': ['d', 1, 'y']}"
+     "payload": "{'builder': 'df_index', 'op': 'eq', 'reflected': True, 'items': [['b', 'd', 'c', 'a'], ['d', 'x', 'y', 'a'], ['b', 'y', 'y', 'c'], ['a', 'y', 'c', 'y']], 'probe': ['a', 'y', 'c', 'y']}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, False, False, False]",
+     "observed": "[True, False, False, False]",
+     "outcome": "right",
+     "payload": "{'builder': 'df_index', 'op': 'eq', 'reflected': False, 'items': [['a', 'd', 'c', 'x'], ['x', 'b', 'x', 'd'], ['d', 'c', 'd', 'c'], ['a', 'x', 'x', 'x']], 'probe': ['a', 'd', 'c', 'x']}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True]",
+     "observed": "[True, True]",
+     "outcome": "right",
+     "payload": "{'builder': 'from_tuples', 'op': 'eq', 'reflected': False, 'items': [['c', 1], ['c', 1]], 'probe': ['c', 1]}"
     },
     {
      "applies": true,
      "expected": "[False, False, True, False]",
      "observed": "[False, False, True, False]",
      "outcome": "right",
-     "payload": "{'builder': 'index', 'op': 'eq', 'reflected': False, 'items': [['c', 3, 'd', 4], ['b', 1, 'x', 3], ['a', 5, 'y', 2], ['b', 2, 'b', 3]], 'probe': ['a', 5, 'y', 2]}"
+     "payload": "{'builder': 'index', 'op': 'eq', 'reflected': False, 'items': [['a', 'y', 'b', 'd'], ['y', 'x', 'y', 'd'], ['x', 'b', 'y', 'y'], ['x', 'd', 'b', 'x']], 'probe': ['x', 'b', 'y', 'y']}"
     },
     {
      "applies": true,
-     "expected": "[True, False]",
-     "observed": "[True, False]",
+     "expected": "[True, True, False, True]",
+     "observed": "[True, True, False, True]",
      "outcome": "right",
-     "payload": "{'builder': 'from_tuples', 'op': 'ne', 'reflected': False, 'items': [['d', 4], ['x', 3]], 'probe': ['x', 3]}"
+     "payload": "{'builder': 'index', 'op': 'ne', 'reflected': True, 'items': [['a', 3, 'x', 4], ['c', 1, 'b', 2], ['c', 5, 'b', 3], ['a', 3, 'x', 4]], 'probe': ['c', 5, 'b', 3]}"
     }
    ],
    "workaround": {
-    "right": 165
+    "right": 162
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "region  year\nsouth   2025    185\ndtype: int64\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

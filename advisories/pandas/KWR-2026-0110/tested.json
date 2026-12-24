@@ -5,20 +5,58 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 96
+     "raises": 35,
+     "wrong": 87
     },
     "other": {
-     "right": 304
+     "right": 278
     }
    },
    "python": "3.10.22",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 16464879-07-07 00:00:00",
+     "outcome": "raises",
+     "payload": "{'container': 'PeriodArray', 'freq': 'B', 'start': '2021-10-18', 'periods': 4, 'step': -1, 'how': 'end'}"
+    },
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 362164264985-01-04 00:00:00",
+     "outcome": "raises",
+     "payload": "{'container': 'PeriodIndex', 'freq': 'B', 'start': '2021-12-20', 'periods': 7, 'step': -1, 'how': 'start'}"
+    },
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 1002373672-09-01 00:00:00",
+     "outcome": "raises",
+     "payload": "{'container': 'Series', 'freq': 'M', 'start': '2022-03-07', 'periods': 10, 'step': -1, 'how': 'start'}"
+    },
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: -249847531394-04-23 07:58:24",
+     "outcome": "raises",
+     "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-10-18', 'periods': 3, 'step': -1, 'how': 'start'}"
+    },
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10777106246-06-29 09:00:00",
+     "outcome": "raises",
+     "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 5, 'step': -1, 'how': 'start'}"
+    },
+    {
+     "applies": true,
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10778698630-01-10 08:00:00",
+     "outcome": "raises",
+     "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 9, 'step': -2, 'how': 'start'}"
+    }
+   ],
    "workaround": {
-    "right": 96
+    "right": 122
    },
-   "wrong_without_warning": 96
+   "wrong_without_warning": 87
   },
   "example": {
    "ok": true,
@@ -31,10 +69,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 96
+     "right": 122
     },
     "other": {
-     "right": 304
+     "right": 278
     }
    },
    "python": "3.10.22",
@@ -43,49 +81,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['2020-02-03T00:00:00', '2020-02-06T00:00:00']",
-     "observed": "['2020-02-03T00:00:00', '2020-02-06T00:00:00']",
+     "expected": "['2020-02-01T00:00:00', '2020-02-01T00:02:00', '2020-02-01T00:04:00', '2020-02-01T00:06:00', '2020-02-01T00:08:00', '2020-02-01T00:10:00']",
+     "observed": "['2020-02-01T00:00:00', '2020-02-01T00:02:00', '2020-02-01T00:04:00', '2020-02-01T00:06:00', '2020-02-01T00:08:00', '2020-02-01T00:10:00']",
      "outcome": "right",
-     "payload": "{'container': 'PeriodArray', 'freq': 'B', 'start': '2020-02-01', 'periods': 6, 'step': 3, 'how': 'start'}"
+     "payload": "{'container': 'PeriodArray', 'freq': 'min', 'start': '2020-02-01', 'periods': 12, 'step': 2, 'how': 'start'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2021-12-20T00:00:00', '2021-12-20T00:02:00', '2021-12-20T00:04:00']",
+     "observed": "['2021-12-20T00:00:00', '2021-12-20T00:02:00', '2021-12-20T00:04:00']",
+     "outcome": "right",
+     "payload": "{'container': 'PeriodArray', 'freq': 'min', 'start': '2021-12-20', 'periods': 5, 'step': 2, 'how': 'start'}"
     },
     {
      "applies": true,
      "expected": "['2021-12-20T00:00:00', '2022-01-17T00:00:00']",
      "observed": "['2021-12-20T00:00:00', '2022-01-17T00:00:00']",
      "outcome": "right",
-     "payload": "{'container': 'PeriodArray', 'freq': 'W', 'start': '2021-12-20', 'periods': 6, 'step': 4, 'how': 'start'}"
+     "payload": "{'container': 'PeriodArray', 'freq': 'W', 'start': '2021-12-20', 'periods': 5, 'step': 4, 'how': 'start'}"
     },
     {
      "applies": true,
-     "expected": "['2020-02-01T00:00:00', '2020-02-04T00:00:00', '2020-02-07T00:00:00']",
-     "observed": "['2020-02-01T00:00:00', '2020-02-04T00:00:00', '2020-02-07T00:00:00']",
+     "expected": "['2020-02-01T00:00:00', '2020-04-01T00:00:00', '2020-06-01T00:00:00', '2020-08-01T00:00:00', '2020-10-01T00:00:00']",
+     "observed": "['2020-02-01T00:00:00', '2020-04-01T00:00:00', '2020-06-01T00:00:00', '2020-08-01T00:00:00', '2020-10-01T00:00:00']",
      "outcome": "right",
-     "payload": "{'container': 'Series', 'freq': 'D', 'start': '2020-02-01', 'periods': 7, 'step': 3, 'how': 'start'}"
+     "payload": "{'container': 'Series', 'freq': 'M', 'start': '2020-02-01', 'periods': 10, 'step': 2, 'how': 'start'}"
     },
     {
      "applies": true,
-     "expected": "['2021-10-18T00:00:00', '2021-11-15T00:00:00']",
-     "observed": "['2021-10-18T00:00:00', '2021-11-15T00:00:00']",
+     "expected": "['2021-10-18T00:00:00', '2021-10-20T00:00:00', '2021-10-22T00:00:00', '2021-10-24T00:00:00', '2021-10-26T00:00:00', '2021-10-28T00:00:00']",
+     "observed": "['2021-10-18T00:00:00', '2021-10-20T00:00:00', '2021-10-22T00:00:00', '2021-10-24T00:00:00', '2021-10-26T00:00:00', '2021-10-28T00:00:00']",
      "outcome": "right",
-     "payload": "{'container': 'PeriodArray', 'freq': 'W', 'start': '2021-10-18', 'periods': 6, 'step': 4, 'how': 'start'}"
+     "payload": "{'container': 'Series', 'freq': 'D', 'start': '2021-10-18', 'periods': 12, 'step': 2, 'how': 'start'}"
     },
     {
      "applies": true,
-     "expected": "['2022-03-07T00:00:00', '2022-03-21T00:00:00', '2022-04-04T00:00:00', '2022-04-18T00:00:00']",
-     "observed": "['2022-03-07T00:00:00', '2022-03-21T00:00:00', '2022-04-04T00:00:00', '2022-04-18T00:00:00']",
+     "expected": "['2021-10-18T00:00:00', '2021-11-01T00:00:00', '2021-11-15T00:00:00']",
+     "observed": "['2021-10-18T00:00:00', '2021-11-01T00:00:00', '2021-11-15T00:00:00']",
      "outcome": "right",
-     "payload": "{'container': 'PeriodArray', 'freq': 'W', 'start': '2022-03-07', 'periods': 7, 'step': 2, 'how': 'start'}"
-    },
-    {
-     "applies": true,
-     "expected": "['2020-02-01T00:00:00', '2020-02-01T02:00:00', '2020-02-01T04:00:00']",
-     "observed": "['2020-02-01T00:00:00', '2020-02-01T02:00:00', '2020-02-01T04:00:00']",
-     "outcome": "right",
-     "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2020-02-01', 'periods': 5, 'step': 2, 'how': 'start'}"
+     "payload": "{'container': 'PeriodArray', 'freq': 'W', 'start': '2021-10-18', 'periods': 6, 'step': 2, 'how': 'start'}"
     }
    ],
    "workaround": {
-    "right": 96
+    "right": 122
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +132,5 @@
    "output": "DatetimeIndex(['2021-10-18', '2021-10-20', '2021-10-22', '2021-10-26',\n               '2021-10-28'],\n              dtype='datetime64[ns]', freq=None)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

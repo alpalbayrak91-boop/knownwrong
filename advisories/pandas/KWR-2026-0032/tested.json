@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 116
+     "wrong": 91
     },
     "other": {
-     "right": 284
+     "right": 309
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 116
+    "right": 91
    },
-   "wrong_without_warning": 116
+   "wrong_without_warning": 91
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 116
+     "right": 91
     },
     "other": {
-     "right": 284
+     "right": 309
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "'2000-01-11T08:00:00'",
-     "observed": "'2000-01-11T08:00:00'",
+     "expected": "'2000-01-11T09:15:00'",
+     "observed": "'2000-01-11T09:15:00'",
      "outcome": "right",
-     "payload": "{'ts': '2000-01-11 09:00:00', 'n': 1, 'op': 'sub', 'cls': 'cbh', 'start': '08:00', 'end': '16:00', 'holidays': []}"
-    },
-    {
-     "applies": true,
-     "expected": "'2000-01-13T09:00:00'",
-     "observed": "'2000-01-13T09:00:00'",
-     "outcome": "right",
-     "payload": "{'ts': '2000-01-14 13:00:00', 'n': 12, 'op': 'sub', 'cls': 'bh', 'start': '09:00', 'end': '17:00', 'holidays': []}"
-    },
-    {
-     "applies": true,
-     "expected": "'2000-01-12T10:00:00'",
-     "observed": "'2000-01-12T10:00:00'",
-     "outcome": "right",
-     "payload": "{'ts': '2000-01-13 13:00:00', 'n': 9, 'op': 'sub', 'cls': 'bh', 'start': '10:00', 'end': '16:00', 'holidays': []}"
-    },
-    {
-     "applies": true,
-     "expected": "'2000-01-11T10:00:00'",
-     "observed": "'2000-01-11T10:00:00'",
-     "outcome": "right",
-     "payload": "{'ts': '2000-01-11 15:00:00', 'n': 5, 'op': 'sub', 'cls': 'cbh', 'start': '10:00', 'end': '16:00', 'holidays': []}"
+     "payload": "{'ts': '2000-01-11 13:15:00', 'n': 4, 'op': 'sub', 'cls': 'bh', 'start': '09:15', 'end': '17:45', 'holidays': []}"
     },
     {
      "applies": true,
      "expected": "'2000-01-13T10:00:00'",
      "observed": "'2000-01-13T10:00:00'",
      "outcome": "right",
-     "payload": "{'ts': '2000-01-14 15:00:00', 'n': 11, 'op': 'radd_neg', 'cls': 'cbh', 'start': '10:00', 'end': '16:00', 'holidays': []}"
+     "payload": "{'ts': '2000-01-14 15:00:00', 'n': 11, 'op': 'add_neg', 'cls': 'bh', 'start': '10:00', 'end': '16:00', 'holidays': []}"
     },
     {
      "applies": true,
-     "expected": "'2000-01-14T09:30:00'",
-     "observed": "'2000-01-14T09:30:00'",
+     "expected": "'2000-01-11T08:00:00'",
+     "observed": "'2000-01-11T08:00:00'",
      "outcome": "right",
-     "payload": "{'ts': '2000-01-14 10:30:00', 'n': 1, 'op': 'sub', 'cls': 'bh', 'start': '09:30', 'end': '17:30', 'holidays': []}"
+     "payload": "{'ts': '2000-01-11 12:00:00', 'n': 4, 'op': 'sub', 'cls': 'bh', 'start': '08:00', 'end': '16:00', 'holidays': []}"
+    },
+    {
+     "applies": true,
+     "expected": "'2000-01-10T10:00:00'",
+     "observed": "'2000-01-10T10:00:00'",
+     "outcome": "right",
+     "payload": "{'ts': '2000-01-11 13:00:00', 'n': 9, 'op': 'sub', 'cls': 'bh', 'start': '10:00', 'end': '16:00', 'holidays': []}"
+    },
+    {
+     "applies": true,
+     "expected": "'2000-01-05T09:30:00'",
+     "observed": "'2000-01-05T09:30:00'",
+     "outcome": "right",
+     "payload": "{'ts': '2000-01-07 11:30:00', 'n': 18, 'op': 'add_neg', 'cls': 'bh', 'start': '09:30', 'end': '17:30', 'holidays': []}"
+    },
+    {
+     "applies": true,
+     "expected": "'2000-01-11T08:00:00'",
+     "observed": "'2000-01-11T08:00:00'",
+     "outcome": "right",
+     "payload": "{'ts': '2000-01-12 09:00:00', 'n': 9, 'op': 'sub', 'cls': 'bh', 'start': '08:00', 'end': '16:00', 'holidays': []}"
     }
    ],
    "workaround": {
-    "right": 116
+    "right": 91
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2026-03-16 09:00:00\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

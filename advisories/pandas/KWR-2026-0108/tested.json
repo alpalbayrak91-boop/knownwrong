@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 113
+     "wrong": 101
     },
     "other": {
-     "right": 287
+     "right": 299
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 113
+    "right": 101
    },
-   "wrong_without_warning": 113
+   "wrong_without_warning": 101
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 113
+     "right": 101
     },
     "other": {
-     "right": 287
+     "right": 299
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[-1, -1, -1]",
-     "observed": "[-1, -1, -1]",
+     "expected": "[-1, 1, -1, -1]",
+     "observed": "[-1, 1, -1, -1]",
      "outcome": "right",
-     "payload": "{'index': [('C', None), ('A', None), (None, None), (None, 'z')], 'query': [('A', 'w'), ('B', 'q'), ('Z', 'z')]}"
+     "payload": "{'index': [(4.0, nan), (4.0, 3.0), (3.0, nan), (1.0, 4.0), (1.0, 3.0)], 'query': [(nan, nan), (4.0, 3.0), (2.0, 3.0), (4.0, 6.0)]}"
     },
     {
      "applies": true,
-     "expected": "[2, -1, -1]",
-     "observed": "[2, -1, -1]",
+     "expected": "[-1, 1, -1, 1]",
+     "observed": "[-1, 1, -1, 1]",
      "outcome": "right",
-     "payload": "{'index': [('C', 4.0), ('B', nan), ('C', nan), ('D', nan)], 'query': [('C', nan), ('B', 3.0), ('Z', 4.0)]}"
+     "payload": "{'index': [(nan, 'C'), (nan, None), (3.0, 'C')], 'query': [(nan, 'D'), (nan, None), (5.0, 'A'), (nan, None)]}"
     },
     {
      "applies": true,
-     "expected": "[-1, -1, -1]",
-     "observed": "[-1, -1, -1]",
+     "expected": "[-1, 0, -1]",
+     "observed": "[-1, 0, -1]",
      "outcome": "right",
-     "payload": "{'index': [('A', nan)], 'query': [('A', 2.0), ('A', 4.0), ('Z', 3.0)]}"
+     "payload": "{'index': [(4.0, None), (nan, 'D'), (3.0, 'A'), (nan, 'C'), (nan, None)], 'query': [(2.0, None), (4.0, None), (3.0, 'Z')]}"
     },
     {
      "applies": true,
-     "expected": "[1, -1, 0]",
-     "observed": "[1, -1, 0]",
+     "expected": "[0, -1]",
+     "observed": "[0, -1]",
      "outcome": "right",
-     "payload": "{'index': [('C', nan), ('A', nan), ('B', 3.0)], 'query': [('A', nan), ('C', 2.0), ('C', nan)]}"
+     "payload": "{'index': [(None, nan), ('C', nan), (None, 1.0)], 'query': [(None, nan), (None, 6.0)]}"
     },
     {
      "applies": true,
-     "expected": "[-1, -1, -1]",
-     "observed": "[-1, -1, -1]",
+     "expected": "[-1, -1]",
+     "observed": "[-1, -1]",
      "outcome": "right",
-     "payload": "{'index': [('B', nan), ('D', 3.0)], 'query': [('Z', 4.0), ('B', 1.0), ('D', 1.0)]}"
+     "payload": "{'index': [('B', 3.0), ('C', 2.0), (None, nan), ('C', nan)], 'query': [('E', 6.0), ('A', 5.0)]}"
     },
     {
      "applies": true,
-     "expected": "[-1]",
-     "observed": "[-1]",
+     "expected": "[-1, -1, -1, -1]",
+     "observed": "[-1, -1, -1, -1]",
      "outcome": "right",
-     "payload": "{'index': [('B', nan), ('C', nan), ('A', nan)], 'query': [('C', 4.0)]}"
+     "payload": "{'index': [(3.0, nan), (4.0, 4.0), (nan, 4.0), (nan, nan), (nan, 2.0)], 'query': [(6.0, 3.0), (6.0, 3.0), (5.0, 4.0), (6.0, 6.0)]}"
     }
    ],
    "workaround": {
-    "right": 113
+    "right": 101
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[-1, 1]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

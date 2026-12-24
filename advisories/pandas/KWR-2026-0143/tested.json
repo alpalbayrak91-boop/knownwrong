@@ -5,20 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 61
+     "right": 48,
+     "wrong": 78
     },
     "other": {
-     "right": 339
+     "right": 274
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'left': [-7, -2, 2, 4, 4], 'right': [-3, 2, 3, 4, 5], 'closed': 'left'}"
+    },
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'left': [-10, -10], 'right': [-10, -9], 'closed': 'right'}"
+    },
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'left': [14, 22, 26, 37, -12, 52, 54, -6, 5, -2, 67, -9, 31, 36, 59, 47, 40, 17, 11, 4, 43, 65, 2, 2], 'right': [15, 26, 29, 39, -11, 53, 57, -4, 9, 2, 68, -8, 35, 37, 63, 50, 42, 21, 13, 5, 47, 67, 2, 3], 'closed': 'left'}"
+    },
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'left': [11, 28, 1, 24, -13, -16, -9, 6, 12, 12, -3, 8, 16, 3, 22, 18, -5], 'right': [12, 30, 2, 26, -9, -15, -7, 7, 16, 12, 0, 9, 18, 6, 23, 22, -4], 'closed': 'right'}"
+    },
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'left': [-3, 0, 3, 8, 8, 11], 'right': [0, 3, 6, 8, 11, 14], 'closed': 'neither'}"
+    },
+    {
+     "applies": true,
+     "expected": "False",
+     "observed": "False",
+     "outcome": "right",
+     "payload": "{'left': [54, 61, 45, 27, -10, 47, 61, 14, 39, 57, 30, -8, 3, 7, 1, 50, 12, 21, 16, 35, -4], 'right': [57, 63, 46, 30, -9, 48, 61, 15, 43, 61, 34, -6, 5, 11, 2, 54, 14, 25, 19, 39, -1], 'closed': 'neither'}"
+    }
+   ],
    "workaround": {
-    "right": 61
+    "right": 126
    },
-   "wrong_without_warning": 61
+   "wrong_without_warning": 78
   },
   "example": {
    "ok": true,
@@ -31,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 61
+     "right": 126
     },
     "other": {
-     "right": 339
+     "right": 274
     }
    },
    "python": "3.11.18",
@@ -46,46 +90,46 @@
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'left': [-10, -10, -6, -1, 1, 7, 10, 12, 14, 18], 'right': [-7, -10, -2, 1, 6, 8, 12, 14, 17, 19], 'closed': 'right'}"
+     "payload": "{'left': [-7, -2, 2, 4, 4], 'right': [-3, 2, 3, 4, 5], 'closed': 'left'}"
     },
     {
      "applies": true,
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'left': [1, 5, 7, 11, 17, 17, 21, 26], 'right': [3, 7, 10, 15, 21, 17, 26, 28], 'closed': 'right'}"
+     "payload": "{'left': [-2, 2, 4, 5, 8, 13, 13, 19], 'right': [0, 3, 5, 6, 13, 17, 13, 21], 'closed': 'neither'}"
     },
     {
      "applies": true,
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'left': [-4, -1, 0, 3, 6, 11, 13, 13, 19], 'right': [-2, 0, 1, 4, 9, 13, 18, 13, 24], 'closed': 'neither'}"
+     "payload": "{'left': [10, 10, 17, 19], 'right': [15, 10, 19, 24], 'closed': 'neither'}"
     },
     {
      "applies": true,
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'left': [1, 5, 5, 9, 13, 15, 20, 23, 28, 31, 34], 'right': [5, 7, 5, 11, 14, 18, 23, 28, 30, 34, 35], 'closed': 'neither'}"
+     "payload": "{'left': [-10, -10], 'right': [-10, -9], 'closed': 'right'}"
     },
     {
      "applies": true,
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'left': [5, 5], 'right': [8, 5], 'closed': 'left'}"
+     "payload": "{'left': [4, 9, 9], 'right': [9, 14, 9], 'closed': 'left'}"
     },
     {
      "applies": true,
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'left': [-10, -6, -6, -1], 'right': [-8, -1, -6, 4], 'closed': 'left'}"
+     "payload": "{'left': [8, 12, 15, 15, 17, 20, 22], 'right': [12, 15, 17, 15, 20, 21, 25], 'closed': 'left'}"
     }
    ],
    "workaround": {
-    "right": 61
+    "right": 126
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +138,5 @@
    "output": "False\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

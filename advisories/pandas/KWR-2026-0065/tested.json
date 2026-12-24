@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 94
+     "wrong": 68
     },
     "other": {
-     "right": 306
+     "right": 332
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 94
+    "right": 68
    },
-   "wrong_without_warning": 94
+   "wrong_without_warning": 68
   },
   "example": {
    "ok": true,
@@ -31,37 +31,16 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 94
+     "right": 68
     },
     "other": {
-     "right": 306
+     "right": 332
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
    "unexpected": [
-    {
-     "applies": true,
-     "expected": "['2020-01-05T00:00:00+00:00', 'NaT']",
-     "observed": "['2020-01-05T00:00:00+00:00', 'NaT']",
-     "outcome": "right",
-     "payload": "{'op': 'max', 'rows': [['2020-01-04', '2020-01-05', '2020-01-02', '2020-01-03'], ['NaT', '2020-01-02', '2020-01-04', '2020-01-03']], 'tz': 'UTC', 'skipna': False}"
-    },
-    {
-     "applies": true,
-     "expected": "['NaT', '2020-01-02T00:00:00+01:00', '2020-01-02T00:00:00+01:00']",
-     "observed": "['NaT', '2020-01-02T00:00:00+01:00', '2020-01-02T00:00:00+01:00']",
-     "outcome": "right",
-     "payload": "{'op': 'min', 'rows': [['NaT', '2020-01-04', '2020-01-05', '2020-01-01'], ['2020-01-04', '2020-01-02', '2020-01-04', '2020-01-04'], ['2020-01-02', '2020-01-03', '2020-01-05', '2020-01-03']], 'tz': 'Europe/Berlin', 'skipna': False}"
-    },
-    {
-     "applies": true,
-     "expected": "['2020-01-05T00:00:00+00:00', '2020-01-05T00:00:00+00:00', '2020-01-04T00:00:00+00:00', 'NaT']",
-     "observed": "['2020-01-05T00:00:00+00:00', '2020-01-05T00:00:00+00:00', '2020-01-04T00:00:00+00:00', 'NaT']",
-     "outcome": "right",
-     "payload": "{'op': 'max', 'rows': [['2020-01-05', '2020-01-05', '2020-01-02'], ['2020-01-05', '2020-01-04', '2020-01-04'], ['2020-01-03', '2020-01-04', '2020-01-03'], ['2020-01-01', 'NaT', '2020-01-05']], 'tz': 'UTC', 'skipna': False}"
-    },
     {
      "applies": true,
      "expected": "['2020-01-04T00:00:00+09:00', '2020-01-04T00:00:00+09:00', 'NaT']",
@@ -71,21 +50,42 @@
     },
     {
      "applies": true,
-     "expected": "['NaT']",
-     "observed": "['NaT']",
+     "expected": "['2020-01-01T00:00:00+01:00', 'NaT', 'NaT', 'NaT']",
+     "observed": "['2020-01-01T00:00:00+01:00', 'NaT', 'NaT', 'NaT']",
      "outcome": "right",
-     "payload": "{'op': 'min', 'rows': [['NaT', '2020-01-04']], 'tz': 'UTC', 'skipna': False}"
+     "payload": "{'op': 'min', 'rows': [['2020-01-01', '2020-01-02', '2020-01-02'], ['NaT', 'NaT', 'NaT'], ['NaT', 'NaT', 'NaT'], ['NaT', '2020-01-01', '2020-01-04']], 'tz': 'Europe/Berlin', 'skipna': False}"
     },
     {
      "applies": true,
-     "expected": "['NaT', '2020-01-04T00:00:00+01:00', '2020-01-03T00:00:00+01:00', 'NaT']",
-     "observed": "['NaT', '2020-01-04T00:00:00+01:00', '2020-01-03T00:00:00+01:00', 'NaT']",
+     "expected": "['2020-01-04T00:00:00+09:00', 'NaT', 'NaT', 'NaT']",
+     "observed": "['2020-01-04T00:00:00+09:00', 'NaT', 'NaT', 'NaT']",
      "outcome": "right",
-     "payload": "{'op': 'min', 'rows': [['NaT', '2020-01-01'], ['2020-01-04', '2020-01-05'], ['2020-01-03', '2020-01-05'], ['2020-01-04', 'NaT']], 'tz': 'Europe/Berlin', 'skipna': False}"
+     "payload": "{'op': 'max', 'rows': [['2020-01-04', '2020-01-01', '2020-01-01'], ['NaT', 'NaT', 'NaT'], ['2020-01-01', 'NaT', '2020-01-02'], ['2020-01-05', '2020-01-05', 'NaT']], 'tz': 'Asia/Tokyo', 'skipna': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['NaT']",
+     "observed": "['NaT']",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'rows': [['2020-01-02', 'NaT', '2020-01-03']], 'tz': 'Asia/Tokyo', 'skipna': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['NaT', '2020-01-03T00:00:00-05:00', 'NaT']",
+     "observed": "['NaT', '2020-01-03T00:00:00-05:00', 'NaT']",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'rows': [['NaT', '2020-01-05', '2020-01-04', '2020-01-02'], ['2020-01-04', '2020-01-03', '2020-01-03', '2020-01-04'], ['NaT', '2020-01-01', '2020-01-02', 'NaT']], 'tz': 'US/Eastern', 'skipna': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['2020-01-02T00:00:00-05:00', 'NaT', '2020-01-05T00:00:00-05:00', 'NaT']",
+     "observed": "['2020-01-02T00:00:00-05:00', 'NaT', '2020-01-05T00:00:00-05:00', 'NaT']",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'rows': [['2020-01-02', '2020-01-01'], ['2020-01-01', 'NaT'], ['2020-01-02', '2020-01-05'], ['NaT', '2020-01-05']], 'tz': 'US/Eastern', 'skipna': False}"
     }
    ],
    "workaround": {
-    "right": 94
+    "right": 68
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[NaT, Timestamp('2020-01-01 00:00:00+0000', tz='UTC')]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

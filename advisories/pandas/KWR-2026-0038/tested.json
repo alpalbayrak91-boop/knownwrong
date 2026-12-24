@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 106
+     "wrong": 99
     },
     "other": {
-     "right": 294
+     "right": 301
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 106
+    "right": 99
    },
-   "wrong_without_warning": 106
+   "wrong_without_warning": 99
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 106
+     "right": 99
     },
     "other": {
-     "right": 294
+     "right": 301
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'columns': ['(3, 5)', '(3, 6)', \"(3, 'All')\", '(4, 7)', \"(4, 'All')\"], 'values': [[2.0, 1.0, 3.0, 1.0, 1.0]]}",
-     "observed": "{'columns': ['(3, 5)', '(3, 6)', \"(3, 'All')\", '(4, 7)', \"(4, 'All')\"], 'values': [[2.0, 1.0, 3.0, 1.0, 1.0]]}",
+     "expected": "{'columns': ['(2, 5)', \"(2, 'All')\"], 'values': [[9.0, 30.118285328]]}",
+     "observed": "{'columns': ['(2, 5)', \"(2, 'All')\"], 'values': [[9.0, 30.118285328]]}",
      "outcome": "right",
-     "payload": "{'func': 'df.pivot_table', 'y': [3, 3, 3, 4], 'z': [5, 5, 6, 7], 'w': [51, 61, 141, 91], 'aggfunc': 'nunique', 'margins': True, 'n_cols': 2, 'use_index': False}"
+     "payload": "{'func': 'df.pivot_table', 'y': [1, 2, 2, 3, 1, 2], 'z': [5, 7, 5, 6, 6, 5], 'w': [10, 100, 20, 50, 1, 2], 'aggfunc': 'sem', 'margins': True, 'n_cols': 2, 'use_index': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['3', 'All', '4', 'All'], 'values': [[3.0, 3.0, 1.0, 1.0]]}",
-     "observed": "{'columns': ['3', 'All', '4', 'All'], 'values': [[3.0, 3.0, 1.0, 1.0]]}",
+     "expected": "{'columns': ['(1, 7)', \"(1, 'All')\", '(2, 5)', '(2, 6)', '(2, 7)', \"(2, 'All')\", '(3, 5)', '(3, 6)', \"(3, 'All')\"], 'values': [[1.0, 1.0, 1.0, 2.0, 1.0, 3.0, 1.0, 1.0, 2.0]]}",
+     "observed": "{'columns': ['(1, 7)', \"(1, 'All')\", '(2, 5)', '(2, 6)', '(2, 7)', \"(2, 'All')\", '(3, 5)', '(3, 6)', \"(3, 'All')\"], 'values': [[1.0, 1.0, 1.0, 2.0, 1.0, 3.0, 1.0, 1.0, 2.0]]}",
      "outcome": "right",
-     "payload": "{'func': 'df.pivot_table', 'y': [3, 3, 3, 4], 'z': [5, 5, 6, 7], 'w': [53, 63, 143, 93], 'aggfunc': 'count', 'margins': True, 'n_cols': 1, 'use_index': False}"
+     "payload": "{'func': 'pd.pivot_table', 'y': [1, 2, 2, 3, 2, 3, 2], 'z': [7, 5, 6, 5, 7, 6, 6], 'w': [50, 2, 5, 20, 50, 100, 50], 'aggfunc': 'nunique', 'margins': True, 'n_cols': 2, 'use_index': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[0.5, 0.5, 0.5, 0.5]]}",
-     "observed": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[0.5, 0.5, 0.5, 0.5]]}",
+     "expected": "{'columns': ['1', 'All', '2', 'All', '3', 'All'], 'values': [[1.0, 1.0, 3.0, 3.0, 1.0, 1.0]]}",
+     "observed": "{'columns': ['1', 'All', '2', 'All', '3', 'All'], 'values': [[1.0, 1.0, 3.0, 3.0, 1.0, 1.0]]}",
      "outcome": "right",
-     "payload": "{'func': 'df.pivot_table', 'y': [3, 3, 4, 4], 'z': [5, 5, 6, 6], 'w': [8, 9, 10, 11], 'aggfunc': 'var', 'margins': True, 'n_cols': 2, 'use_index': False}"
+     "payload": "{'func': 'pd.pivot_table', 'y': [2, 2, 2, 3, 1, 2], 'z': [5, 6, 7, 7, 7, 7], 'w': [10, 50, 2, 2, 20, 2], 'aggfunc': 'nunique', 'margins': True, 'n_cols': 1, 'use_index': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['(3, 5)', \"(3, 'All')\"], 'values': [[1.414213562, 16.196707484]]}",
-     "observed": "{'columns': ['(3, 5)', \"(3, 'All')\"], 'values': [[1.414213562, 16.196707484]]}",
+     "expected": "{'columns': ['(2, 6)', \"(2, 'All')\", '(3, 6)', '(3, 7)', \"(3, 'All')\"], 'values': [[1.0, 1.0, 1.0, 1.0, 2.0]]}",
+     "observed": "{'columns': ['(2, 6)', \"(2, 'All')\", '(3, 6)', '(3, 7)', \"(3, 'All')\"], 'values': [[1.0, 1.0, 1.0, 1.0, 2.0]]}",
      "outcome": "right",
-     "payload": "{'func': 'pd.pivot_table', 'y': [3, 3, 3, 4, 4], 'z': [5, 5, 6, 7, 8], 'w': [26, 28, 55, 30, 34], 'aggfunc': 'std', 'margins': True, 'n_cols': 2, 'use_index': False}"
+     "payload": "{'func': 'pd.pivot_table', 'y': [3, 2, 3], 'z': [7, 6, 6], 'w': [50, 5, 10], 'aggfunc': 'nunique', 'margins': True, 'n_cols': 2, 'use_index': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['3', 'All', '4', 'All'], 'values': [[3.0, 3.0, 2.0, 2.0]]}",
-     "observed": "{'columns': ['3', 'All', '4', 'All'], 'values': [[3.0, 3.0, 2.0, 2.0]]}",
+     "expected": "{'columns': ['(1, 7)', \"(1, 'All')\", '(2, 5)', '(2, 7)', \"(2, 'All')\"], 'values': [[1.0, 1.0, 1.0, 1.0, 2.0]]}",
+     "observed": "{'columns': ['(1, 7)', \"(1, 'All')\", '(2, 5)', '(2, 7)', \"(2, 'All')\"], 'values': [[1.0, 1.0, 1.0, 1.0, 2.0]]}",
      "outcome": "right",
-     "payload": "{'func': 'pd.pivot_table', 'y': [3, 3, 3, 4, 4], 'z': [5, 5, 6, 7, 8], 'w': [26, 28, 55, 30, 34], 'aggfunc': 'nunique', 'margins': True, 'n_cols': 1, 'use_index': False}"
+     "payload": "{'func': 'pd.pivot_table', 'y': [2, 1, 2], 'z': [7, 7, 5], 'w': [20, 10, 100], 'aggfunc': 'nunique', 'margins': True, 'n_cols': 2, 'use_index': False}"
     },
     {
      "applies": true,
-     "expected": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[3.0, 3.0, 1.0, 1.0]]}",
-     "observed": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[3.0, 3.0, 1.0, 1.0]]}",
+     "expected": "{'columns': ['2', 'All', '3', 'All'], 'values': [[1.5, 1.5, 30.118285328, 30.118285328]]}",
+     "observed": "{'columns': ['2', 'All', '3', 'All'], 'values': [[1.5, 1.5, 30.118285328, 30.118285328]]}",
      "outcome": "right",
-     "payload": "{'func': 'pd.pivot_table', 'y': [3, 3, 3, 4], 'z': [5, 5, 5, 6], 'w': [39, 40, 41, 42], 'aggfunc': 'count', 'margins': True, 'n_cols': 2, 'use_index': False}"
+     "payload": "{'func': 'pd.pivot_table', 'y': [2, 3, 3, 2, 3, 1], 'z': [5, 7, 5, 5, 5, 5], 'w': [2, 20, 2, 5, 100, 5], 'aggfunc': 'sem', 'margins': True, 'n_cols': 1, 'use_index': False}"
     }
    ],
    "workaround": {
-    "right": 106
+    "right": 99
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "region  North     South    \nchannel   web All store All\namount      2   2     1   1\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

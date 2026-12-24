@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 183
+     "right": 180
     },
     "other": {
-     "right": 217
+     "right": 220
     }
    },
    "python": "3.14.11",
@@ -17,49 +17,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[['10', '10', '2', '1', '10']]",
-     "observed": "[['10', '10', '2', '1', '10']]",
+     "expected": "[['10']]",
+     "observed": "[['10']]",
      "outcome": "right",
-     "payload": "{'dtype': 'UInt8', 'op': 'loc', 'rows': 'slice', 'mask_box': 'ea', 'values': [10, 10, 2, 1, 10], 'mask': [False], 'value': 'NA'}"
+     "payload": "{'dtype': 'UInt16', 'op': 'loc', 'rows': 'all', 'mask_box': 'index', 'values': [10], 'mask': [False], 'value': 'NA'}"
     },
     {
      "applies": true,
-     "expected": "[['1', '2', '10', '10', '2']]",
-     "observed": "[['1', '2', '10', '10', '2']]",
+     "expected": "[['4.0', '1.0', '2.5', '4.0']]",
+     "observed": "[['4.0', '1.0', '2.5', '4.0']]",
      "outcome": "right",
-     "payload": "{'dtype': 'Int64', 'op': 'loc', 'rows': 'all', 'mask_box': 'ndarray', 'values': [1, 2, 10, 10, 2], 'mask': [False], 'value': 0}"
+     "payload": "{'dtype': 'Float64', 'op': 'loc', 'rows': 'slice', 'mask_box': 'ea', 'values': [4.0, 1.0, 2.5, 4.0], 'mask': [False], 'value': 9.5}"
     },
     {
      "applies": true,
-     "expected": "[['4.0', '4.0', '1.0', '1.0', '4.0']]",
-     "observed": "[['4.0', '4.0', '1.0', '1.0', '4.0']]",
+     "expected": "[['10', '1', '10']]",
+     "observed": "[['10', '1', '10']]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'op': 'loc', 'rows': 'slice', 'mask_box': 'list', 'values': [4.0, 4.0, 1.0, 1.0, 4.0], 'mask': [False], 'value': 9.5}"
+     "payload": "{'dtype': 'Int16', 'op': 'iloc', 'rows': 'all', 'mask_box': 'ea', 'values': [10, 1, 10], 'mask': [False], 'value': 'NA'}"
     },
     {
      "applies": true,
-     "expected": "[['b', 'c']]",
-     "observed": "[['b', 'c']]",
+     "expected": "[['2']]",
+     "observed": "[['2']]",
      "outcome": "right",
-     "payload": "{'dtype': 'string', 'op': 'iloc', 'rows': 'all', 'mask_box': 'index', 'values': ['b', 'c'], 'mask': [False], 'value': 'b'}"
+     "payload": "{'dtype': 'UInt8', 'op': 'iloc', 'rows': 'all', 'mask_box': 'ndarray', 'values': [2], 'mask': [False], 'value': 99}"
     },
     {
      "applies": true,
-     "expected": "[['10', '1']]",
-     "observed": "[['10', '1']]",
+     "expected": "[['1', '10', '2', '2', '10']]",
+     "observed": "[['1', '10', '2', '2', '10']]",
      "outcome": "right",
-     "payload": "{'dtype': 'Int32', 'op': 'loc', 'rows': 'slice', 'mask_box': 'ea', 'values': [10, 1], 'mask': [False], 'value': 0}"
+     "payload": "{'dtype': 'UInt32', 'op': 'iloc', 'rows': 'slice', 'mask_box': 'index', 'values': [1, 10, 2, 2, 10], 'mask': [False], 'value': 'NA'}"
     },
     {
      "applies": true,
-     "expected": "[['5', '1', '2']]",
-     "observed": "[['5', '1', '2']]",
+     "expected": "[['2']]",
+     "observed": "[['2']]",
      "outcome": "right",
-     "payload": "{'dtype': 'Int32', 'op': 'loc', 'rows': 'slice', 'mask_box': 'index', 'values': [5, 1, 2], 'mask': [False], 'value': 0}"
+     "payload": "{'dtype': 'UInt64', 'op': 'loc', 'rows': 'slice', 'mask_box': 'index', 'values': [2], 'mask': [False], 'value': 0}"
     }
    ],
    "workaround": {
-    "right": 183
+    "right": 180
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 183
+     "wrong": 180
     },
     "other": {
-     "right": 217
+     "right": 220
     }
    },
    "python": "3.14.11",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 183
+    "right": 180
    },
-   "wrong_without_warning": 183
+   "wrong_without_warning": 180
   },
   "example": {
    "ok": true,
    "output": "   score\n0   <NA>\n1   <NA>\n2   <NA>\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 81
+     "wrong": 89
     },
     "other": {
-     "right": 319
+     "right": 311
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 81
+    "right": 89
    },
-   "wrong_without_warning": 81
+   "wrong_without_warning": 89
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 81
+     "right": 89
     },
     "other": {
-     "right": 319
+     "right": 311
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'index': ['r1', 'r2', 'r0'], 'columns': [0, 1]}",
-     "observed": "{'index': ['r1', 'r2', 'r0'], 'columns': [0, 1]}",
+     "expected": "{'index': [0, 1, 2], 'columns': [0]}",
+     "observed": "{'index': [0, 1, 2], 'columns': [0]}",
      "outcome": "right",
-     "payload": "{'cols': ['a', 'c'], 'idx': ['r1', 'r2', 'r0'], 'axis': 'columns', 'asc': True, 'ignore': True}"
+     "payload": "{'cols': [2], 'idx': [0, 1, 2], 'axis': 1, 'asc': False, 'ignore': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'index': ['r1', 'r0', 'r2'], 'columns': [0]}",
+     "observed": "{'index': ['r1', 'r0', 'r2'], 'columns': [0]}",
+     "outcome": "right",
+     "payload": "{'cols': ['d'], 'idx': ['r1', 'r0', 'r2'], 'axis': 'columns', 'asc': False, 'ignore': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'index': ['r0', 'r1', 'r2'], 'columns': [0, 1, 2]}",
+     "observed": "{'index': ['r0', 'r1', 'r2'], 'columns': [0, 1, 2]}",
+     "outcome": "right",
+     "payload": "{'cols': [0, 2, 8], 'idx': ['r0', 'r1', 'r2'], 'axis': 'columns', 'asc': True, 'ignore': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'index': [0], 'columns': [0]}",
+     "observed": "{'index': [0], 'columns': [0]}",
+     "outcome": "right",
+     "payload": "{'cols': ['b'], 'idx': [0], 'axis': 'columns', 'asc': False, 'ignore': True}"
     },
     {
      "applies": true,
      "expected": "{'index': ['r1', 'r0'], 'columns': [0]}",
      "observed": "{'index': ['r1', 'r0'], 'columns': [0]}",
      "outcome": "right",
-     "payload": "{'cols': [0], 'idx': ['r1', 'r0'], 'axis': 'columns', 'asc': False, 'ignore': True}"
-    },
-    {
-     "applies": true,
-     "expected": "{'index': [0, 1, 2], 'columns': [0, 1, 2]}",
-     "observed": "{'index': [0, 1, 2], 'columns': [0, 1, 2]}",
-     "outcome": "right",
-     "payload": "{'cols': ['d', 'c', 'b'], 'idx': [0, 1, 2], 'axis': 'columns', 'asc': False, 'ignore': True}"
+     "payload": "{'cols': [0], 'idx': ['r1', 'r0'], 'axis': 1, 'asc': False, 'ignore': True}"
     },
     {
      "applies": true,
      "expected": "{'index': ['r0', 'r1'], 'columns': [0]}",
      "observed": "{'index': ['r0', 'r1'], 'columns': [0]}",
      "outcome": "right",
-     "payload": "{'cols': ['c'], 'idx': ['r0', 'r1'], 'axis': 1, 'asc': True, 'ignore': True}"
-    },
-    {
-     "applies": true,
-     "expected": "{'index': ['r1', 'r0'], 'columns': [0]}",
-     "observed": "{'index': ['r1', 'r0'], 'columns': [0]}",
-     "outcome": "right",
-     "payload": "{'cols': ['a'], 'idx': ['r1', 'r0'], 'axis': 1, 'asc': False, 'ignore': True}"
-    },
-    {
-     "applies": true,
-     "expected": "{'index': ['r0'], 'columns': [0]}",
-     "observed": "{'index': ['r0'], 'columns': [0]}",
-     "outcome": "right",
-     "payload": "{'cols': [0], 'idx': ['r0'], 'axis': 1, 'asc': False, 'ignore': True}"
+     "payload": "{'cols': [0], 'idx': ['r0', 'r1'], 'axis': 1, 'asc': True, 'ignore': True}"
     }
    ],
    "workaround": {
-    "right": 81
+    "right": 89
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "      0  1\nrow1  1  3\nrow2  2  4\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

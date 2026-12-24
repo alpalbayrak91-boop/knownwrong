@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 141
+     "wrong": 145
     },
     "other": {
-     "right": 259
+     "right": 255
     }
    },
    "python": "3.14.11",
@@ -16,14 +16,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 141
+    "right": 145
    },
-   "wrong_without_warning": 141
+   "wrong_without_warning": 145
   },
   "example": {
    "ok": true,
    "output": "tier      year\ngold      2025    300\nplatinum  2025    400\nName: sales, dtype: int64\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

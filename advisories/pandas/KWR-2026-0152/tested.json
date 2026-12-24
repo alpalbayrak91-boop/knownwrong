@@ -5,20 +5,58 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 141
+     "wrong": 153
     },
     "other": {
-     "right": 259
+     "raises": 7,
+     "right": 240
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": false,
+     "observed": "TypeError: Left and right arrays must have matching signedness. Got int64 and uint64.",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ia', 'closed': 'left', 'pairs': [[-1, 0], [0, 9223372036854775808]]}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Left and right arrays must have matching signedness. Got int64 and uint64.",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ia', 'closed': 'both', 'pairs': [[-1, 0], [0, 9223372036854775808]]}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Left and right arrays must have matching signedness. Got int64 and uint64.",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'neither', 'pairs': [[-1, 0], [0, 9223372036854775808]]}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Left and right arrays must have matching signedness. Got int64 and uint64.",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'right', 'pairs': [[-1, 0], [0, 9223372036854775808]]}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Left and right arrays must have matching signedness. Got int64 and uint64.",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'both', 'pairs': [[-1, 0], [0, 9223372036854775808]]}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Left and right arrays must have matching signedness. Got int64 and uint64.",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'left', 'pairs': [[-1, 0], [0, 9223372036854775808]]}"
+    }
+   ],
    "workaround": {
-    "right": 141
+    "right": 153
    },
-   "wrong_without_warning": 141
+   "wrong_without_warning": 153
   },
   "example": {
    "ok": true,
@@ -31,10 +69,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "raises": 141
+     "raises": 153
     },
     "other": {
-     "right": 259
+     "raises": 7,
+     "right": 240
     }
    },
    "python": "3.14.11",
@@ -45,48 +84,48 @@
      "applies": true,
      "observed": "TypeError: category, object, and string subtypes are not supported for IntervalArray",
      "outcome": "raises",
-     "payload": "{'ctor': 'ia_tuples', 'closed': 'right', 'pairs': [[1, 50], [1, 18446744073709551623]]}"
-    },
-    {
-     "applies": true,
-     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
-     "outcome": "raises",
-     "payload": "{'ctor': 'ii_arrays', 'closed': 'neither', 'pairs': [[1, 18446744073709551616]]}"
-    },
-    {
-     "applies": true,
-     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
-     "outcome": "raises",
-     "payload": "{'ctor': 'ii', 'closed': 'neither', 'pairs': [[1, 19], [-5, 33], [-100, 18446744073709551623]]}"
-    },
-    {
-     "applies": true,
-     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
-     "outcome": "raises",
-     "payload": "{'ctor': 'ii', 'closed': 'right', 'pairs': [[10, 18446744073709551616], None]}"
-    },
-    {
-     "applies": true,
-     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
-     "outcome": "raises",
-     "payload": "{'ctor': 'ii_arrays', 'closed': 'right', 'pairs': [[1, 18446744073709551616]]}"
+     "payload": "{'ctor': 'ia', 'closed': 'neither', 'pairs': [[-1e+20, -9223372036854775908]]}"
     },
     {
      "applies": true,
      "observed": "TypeError: category, object, and string subtypes are not supported for IntervalArray",
      "outcome": "raises",
-     "payload": "{'ctor': 'ia_arrays', 'closed': 'left', 'pairs': [[1099511627776, 1099511627788], [0, 18446744073709551623]]}"
+     "payload": "{'ctor': 'ia', 'closed': 'both', 'pairs': [[-100, 1180591620717411303424]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii_tuples', 'closed': 'right', 'pairs': [[-1e+20, -9223372036854775813]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii_arrays', 'closed': 'right', 'pairs': [[-1e+20, -9223372036854775813]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'left', 'pairs': [[-1e+20, -9223372036854775908]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalArray",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ia_tuples', 'closed': 'neither', 'pairs': [[1, 37], [-100, 18446744073709551616]]}"
     }
    ],
    "workaround": {
-    "right": 141
+    "right": 153
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": false,
-   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0152/example.py\", line 3, in <module>\n    bins = pd.IntervalIndex.from_tuples([(0, 2**32), (2**32, 2**64)])\n  File \"/tmp/kw-mqi5d059/env/lib/python3.14/site-packages/pandas/core/indexes/interval.py\", line 788, in from_tuples\n    arr = IntervalArray.from_tuples(data, closed=closed, copy=copy, dtype=dtype)\n  File \"/tmp/kw-mqi5d059/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 594, in from_tuples\n    return cls.from_arrays(left, right, closed, copy=False, dtype=dtype)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-mqi5d059/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 515, in from_arrays\n    left, right, dtype = cls._ensure_simple_new_inputs(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        left,\n        ^^^^^\n    ...<3 lines>...\n        dtype=dtype,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/kw-mqi5d059/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 335, in _ensure_simple_new_inputs\n    raise TypeError(msg)\nTypeError: category, object, and string subtypes are not supported for IntervalIndex\n"
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0152/example.py\", line 3, in <module>\n    bins = pd.IntervalIndex.from_tuples([(0, 2**32), (2**32, 2**64)])\n  File \"/tmp/kw-to098y_q/env/lib/python3.14/site-packages/pandas/core/indexes/interval.py\", line 788, in from_tuples\n    arr = IntervalArray.from_tuples(data, closed=closed, copy=copy, dtype=dtype)\n  File \"/tmp/kw-to098y_q/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 594, in from_tuples\n    return cls.from_arrays(left, right, closed, copy=False, dtype=dtype)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-to098y_q/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 515, in from_arrays\n    left, right, dtype = cls._ensure_simple_new_inputs(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        left,\n        ^^^^^\n    ...<3 lines>...\n        dtype=dtype,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/kw-to098y_q/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 335, in _ensure_simple_new_inputs\n    raise TypeError(msg)\nTypeError: category, object, and string subtypes are not supported for IntervalIndex\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

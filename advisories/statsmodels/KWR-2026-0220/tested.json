@@ -44,42 +44,42 @@
     {
      "applies": true,
      "expected": "8.55827308814433",
-     "observed": "8.558273088144297",
+     "observed": "8.558273088144292",
      "outcome": "right",
      "payload": "{'method': 'f_test', 'design': 'full', 'container': 'pandas', 'counts': [[27, 54, 76], [66, 76, 36]], 'rows': [[0, 0, 1, 1]], 'use_f': True, 'use_t': False}"
     },
     {
      "applies": true,
      "expected": "5.055525223045944",
-     "observed": "5.0555252230459935",
+     "observed": "5.0555252230458665",
      "outcome": "right",
      "payload": "{'method': 'f_test', 'design': 'full', 'container': 'numpy', 'counts': [[63, 65, 34], [58, 82, 59], [23, 68, 77]], 'rows': [[0, 0, 0, 0, 1, 0]], 'use_f': True, 'use_t': False}"
     },
     {
      "applies": true,
      "expected": "7.560177800189799",
-     "observed": "7.560177800189713",
+     "observed": "7.560177800189666",
      "outcome": "right",
      "payload": "{'method': 'f_test', 'design': 'full', 'container': 'formula', 'counts': [[85, 57, 70], [46, 82, 12], [61, 77, 28]], 'rows': [[0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0]], 'use_f': True, 'use_t': False}"
     },
     {
      "applies": true,
      "expected": "0.023251620392043048",
-     "observed": "0.023251620392042087",
+     "observed": "0.023251620392043735",
      "outcome": "right",
      "payload": "{'method': 'wald_test', 'design': 'full', 'container': 'pandas', 'counts': [[16, 21, 22], [14, 69, 13]], 'rows': [[1, 0, -1, 0]], 'use_f': False, 'use_t': False}"
     },
     {
      "applies": true,
      "expected": "3.5707698451153917",
-     "observed": "3.570769845115376",
+     "observed": "3.570769845115361",
      "outcome": "right",
      "payload": "{'method': 'f_test', 'design': 'full', 'container': 'pandas', 'counts': [[66, 19, 50], [28, 39, 18], [51, 21, 21]], 'rows': [[0, 1, 0, 0, 0, 1]], 'use_f': True, 'use_t': False}"
     },
     {
      "applies": true,
      "expected": "3.609768834063371",
-     "observed": "3.6097688340634",
+     "observed": "3.6097688340633862",
      "outcome": "right",
      "payload": "{'method': 'f_test', 'design': 'full', 'container': 'numpy', 'counts': [[80, 74, 80], [42, 20, 17], [22, 29, 33]], 'rows': [[0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0]], 'use_f': True, 'use_t': False}"
     }
@@ -94,5 +94,5 @@
    "output": "11.295199\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }

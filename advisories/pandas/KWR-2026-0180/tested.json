@@ -5,20 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 73
+     "right": 30,
+     "wrong": 88
     },
     "other": {
-     "right": 327
+     "right": 282
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['r0', 'r1', 'u', 'r3', 'r4', 'z']",
+     "observed": "['r0', 'r1', 'u', 'r3', 'r4', 'z']",
+     "outcome": "right",
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 'df_loc', 'box': 'list', 'data': ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'], 'idx': [5, 5, 2], 'vals': ['z', 'u', 'u']}"
+    },
+    {
+     "applies": true,
+     "expected": "['w', 'r1', 'r2', 'w', 'v', 'r5']",
+     "observed": "['w', 'r1', 'r2', 'w', 'v', 'r5']",
+     "outcome": "right",
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 's_iloc', 'box': 'ndarray', 'data': ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'], 'idx': [0, 4, 4, 3, 4], 'vals': ['w', 'v', 'v', 'w', 'w']}"
+    },
+    {
+     "applies": true,
+     "expected": "['u', 'r1', 'r2', 'w', 'r4', 'r5']",
+     "observed": "['u', 'r1', 'r2', 'w', 'r4', 'r5']",
+     "outcome": "right",
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 'df_iloc', 'box': 'list', 'data': ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'], 'idx': [3, 3, 0], 'vals': ['w', 'u', 'u']}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, False, False, False, False]",
+     "observed": "[False, False, False, False, False]",
+     "outcome": "right",
+     "payload": "{'dtype': 'bool[pyarrow]', 'op': 's_loc', 'box': 'ndarray', 'data': [False, False, False, False, False], 'idx': [2, 4, 4], 'vals': [False, False, True]}"
+    },
+    {
+     "applies": true,
+     "expected": "['z', 'r1', 'r2', 'v', 'r4', 'u']",
+     "observed": "['z', 'r1', 'r2', 'v', 'r4', 'u']",
+     "outcome": "right",
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 'df_iloc', 'box': 'list', 'data': ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'], 'idx': [-3, -1, -3, 0], 'vals': ['v', 'u', 'u', 'z']}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, False, False, False]",
+     "observed": "[False, False, False, False]",
+     "outcome": "right",
+     "payload": "{'dtype': 'bool[pyarrow]', 'op': 's_loc', 'box': 'index', 'data': [False, False, False, False], 'idx': [3, 3, 1, 3, 1], 'vals': [False, True, False, False, False]}"
+    }
+   ],
    "workaround": {
-    "right": 73
+    "right": 118
    },
-   "wrong_without_warning": 73
+   "wrong_without_warning": 88
   },
   "example": {
    "ok": true,
@@ -31,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 73
+     "right": 118
     },
     "other": {
-     "right": 327
+     "right": 282
     }
    },
    "python": "3.14.11",
@@ -43,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['v', 'w', 'r2', 'w', 'u']",
-     "observed": "['v', 'w', 'r2', 'w', 'u']",
+     "expected": "['r0', 'z', 'u', 'z', 'v']",
+     "observed": "['r0', 'z', 'u', 'z', 'v']",
      "outcome": "right",
-     "payload": "{'dtype': 'string[pyarrow]', 'op': 's_loc', 'box': 'index', 'data': ['r0', 'r1', 'r2', 'r3', 'r4'], 'idx': [3, 4, 0, 3, 1], 'vals': ['w', 'u', 'v', 'w', 'w']}"
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 's_item', 'box': 'index', 'data': ['r0', 'r1', 'r2', 'r3', 'r4'], 'idx': [3, 4, 1, 2, 2], 'vals': ['z', 'v', 'z', 'u', 'u']}"
     },
     {
      "applies": true,
-     "expected": "[40.5, 1.5, 2.5, 10.5]",
-     "observed": "[40.5, 1.5, 2.5, 10.5]",
+     "expected": "['r0', 'r1', 'w', 'z']",
+     "observed": "['r0', 'r1', 'w', 'z']",
      "outcome": "right",
-     "payload": "{'dtype': 'float64[pyarrow]', 'op': 'df_loc', 'box': 'index', 'data': [0.5, 1.5, 2.5, 3.5], 'idx': [0, 3, 0], 'vals': [40.5, 10.5, 40.5]}"
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 'df_loc', 'box': 'index', 'data': ['r0', 'r1', 'r2', 'r3'], 'idx': [3, 3, 2, 3, 2], 'vals': ['z', 'z', 'w', 'z', 'w']}"
+    },
+    {
+     "applies": true,
+     "expected": "['r0', 'r1', 'u', 'r3', 'r4', 'z']",
+     "observed": "['r0', 'r1', 'u', 'r3', 'r4', 'z']",
+     "outcome": "right",
+     "payload": "{'dtype': 'string[pyarrow]', 'op': 'df_loc', 'box': 'list', 'data': ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'], 'idx': [5, 5, 2], 'vals': ['z', 'u', 'u']}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 30, 10, 3]",
+     "observed": "[0, 30, 10, 3]",
+     "outcome": "right",
+     "payload": "{'dtype': 'int64[pyarrow]', 'op': 's_iloc', 'box': 'list', 'data': [0, 1, 2, 3], 'idx': [1, 2, 1, -2, 2], 'vals': [30, 10, 30, 10, 10]}"
     },
     {
      "applies": true,
      "expected": "[30.5, 1.5, 20.5, 3.5]",
      "observed": "[30.5, 1.5, 20.5, 3.5]",
      "outcome": "right",
-     "payload": "{'dtype': 'float64[pyarrow]', 'op': 's_loc', 'box': 'list', 'data': [0.5, 1.5, 2.5, 3.5], 'idx': [0, 2, 0], 'vals': [30.5, 20.5, 30.5]}"
+     "payload": "{'dtype': 'float64[pyarrow]', 'op': 's_loc', 'box': 'list', 'data': [0.5, 1.5, 2.5, 3.5], 'idx': [0, 2, 0], 'vals': [30.5, 20.5, 40.5]}"
     },
     {
      "applies": true,
-     "expected": "[0, 20, 30, 3, 4, 10]",
-     "observed": "[0, 20, 30, 3, 4, 10]",
+     "expected": "[20.5, 20.5, 30.5, 3.5]",
+     "observed": "[20.5, 20.5, 30.5, 3.5]",
      "outcome": "right",
-     "payload": "{'dtype': 'int64[pyarrow]', 'op': 's_loc', 'box': 'index', 'data': [0, 1, 2, 3, 4, 5], 'idx': [5, 5, 1, 1, 2], 'vals': [10, 10, 20, 20, 30]}"
-    },
-    {
-     "applies": true,
-     "expected": "['w', 'z', 'r2', 'r3', 'v', 'r5']",
-     "observed": "['w', 'z', 'r2', 'r3', 'v', 'r5']",
-     "outcome": "right",
-     "payload": "{'dtype': 'string[pyarrow]', 'op': 's_loc', 'box': 'ndarray', 'data': ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'], 'idx': [1, 4, 0, 1], 'vals': ['z', 'v', 'w', 'z']}"
-    },
-    {
-     "applies": true,
-     "expected": "['r0', 'z', 'v', 'w', 'r4']",
-     "observed": "['r0', 'z', 'v', 'w', 'r4']",
-     "outcome": "right",
-     "payload": "{'dtype': 'string[pyarrow]', 'op': 's_loc', 'box': 'index', 'data': ['r0', 'r1', 'r2', 'r3', 'r4'], 'idx': [1, 1, 2, 3], 'vals': ['z', 'z', 'v', 'w']}"
+     "payload": "{'dtype': 'float64[pyarrow]', 'op': 's_loc', 'box': 'ndarray', 'data': [0.5, 1.5, 2.5, 3.5], 'idx': [2, 1, 1, 1, 0], 'vals': [30.5, 20.5, 20.5, 20.5, 20.5]}"
     }
    ],
    "workaround": {
-    "right": 73
+    "right": 118
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +138,5 @@
    "output": "['closed', 'pending', 'open']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
 }
