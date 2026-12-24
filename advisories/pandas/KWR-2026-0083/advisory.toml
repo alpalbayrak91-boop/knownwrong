@@ -1,10 +1,10 @@
 id = "KWR-2026-0083"
 package = "pandas"
-title = "DataFrame.join can attach right-hand values to the wrong labels when joining CategoricalIndexes with different category orders"
-symbols = ["pandas.DataFrame.join"]
-condition = "A default left join on the index (no on=) where both CategoricalIndexes contain the same unique labels, each index is monotonically increasing in its own category order, the left-hand categories are increasing, and the two indexes have the same category set in different orders; non-monotonic indexes can use the correct fallback."
-consequence = "The joined frame looks well-formed with the right index labels, but the right-hand column's values are attached to the wrong rows, so downstream aggregation silently mixes up records."
-workaround = "Use pd.concat([df1, df2], axis=1), or run df2.index = df2.index.reorder_categories(df1.index.categories) before joining so the category orders are identical."
+title = "Joins misalign rows when unordered CategoricalIndexes share categories in different orders"
+symbols = ["pandas.DataFrame.join", "pandas.Index.join", "pandas.merge"]
+condition = "Joining on two unordered CategoricalIndexes (via DataFrame.join, Index.join, or merge with left_index and right_index) with the same category set in different orders, where both indexes hold the same unique labels and are monotonically increasing in their own category order. Affects all how values and both sort settings."
+consequence = "The joined result pairs rows by position instead of matching index label, silently attaching the wrong values to each label."
+workaround = "Use pd.concat([df1, df2], axis=1) or reorder the right index categories first: df2.index = df2.index.reorder_categories(df1.index.categories)."
 kind = "wrong join or match"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/47812"

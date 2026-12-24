@@ -1,25 +1,27 @@
-"""pandas DataFrame.min(axis=1, skipna=False) ignores a leading NaT in UTC datetime rows."""
+"""pandas DataFrame.min(axis=1, skipna=False) and max(axis=1, skipna=False) ignore NaT values that precede valid
+timestamps in timezone-aware datetime rows."""
 import datetime
 
 
 def cases():
     return [
-        ("UTC, skipna=False, row with leading NaT", True,
-         {"rows": [["NaT", "1900-01-02"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
-        ("UTC, skipna=False, leading NaT, three columns", True,
-         {"rows": [["NaT", "1900-01-02", "1900-01-05"], ["1900-01-01", "1900-01-03", "1900-01-04"]],
+        ("UTC min, leading NaT", True,
+         {"op": "min", "rows": [["NaT", "1900-01-02"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
+        ("UTC max, leading NaT", True,
+         {"op": "max", "rows": [["NaT", "1900-01-02"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
+        ("UTC min, middle NaT, three columns", True,
+         {"op": "min", "rows": [["1900-01-01", "NaT", "1900-01-05"], ["1900-01-01", "1900-01-03", "1900-01-04"]],
           "tz": "UTC", "skipna": False}),
-        ("UTC, skipna=False, leading NaT, later row", True,
-         {"rows": [["1900-01-01", "1900-01-03"], ["NaT", "1900-01-02"]], "tz": "UTC", "skipna": False}),
-        ("UTC, skipna=False, NaT in second column", False,
-         {"rows": [["1900-01-02", "NaT"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
-        ("naive datetimes, skipna=False, leading NaT", False,
-         {"rows": [["NaT", "1900-01-02"], ["1900-01-01", "1900-01-03"]], "tz": None, "skipna": False}),
-        ("UTC, skipna=False, no NaT at all", False,
-         {"rows": [["1900-01-02", "1900-01-05"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
-        ("UTC, skipna=False, NaT in last column", False,
-         {"rows": [["1900-01-02", "1900-01-05", "NaT"], ["1900-01-01", "1900-01-03", "1900-01-04"]],
-          "tz": "UTC", "skipna": False}),
+        ("US/Eastern min, leading NaT", True,
+         {"op": "min", "rows": [["NaT", "2020-01-02"], ["2020-01-01", "2020-01-03"]], "tz": "US/Eastern", "skipna": False}),
+        ("UTC min, NaT in last column only", False,
+         {"op": "min", "rows": [["1900-01-02", "NaT"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
+        ("naive datetimes, min, leading NaT", False,
+         {"op": "min", "rows": [["NaT", "1900-01-02"], ["1900-01-01", "1900-01-03"]], "tz": None, "skipna": False}),
+        ("UTC min, no NaT at all", False,
+         {"op": "min", "rows": [["1900-01-02", "1900-01-05"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
+        ("UTC max, all-NaT row", False,
+         {"op": "max", "rows": [["NaT", "NaT"], ["1900-01-01", "1900-01-03"]], "tz": "UTC", "skipna": False}),
     ]
 
 
@@ -29,22 +31,28 @@ def _parse(s):
     return datetime.datetime.strptime(s, "%Y-%m-%d")
 
 
+_OFFSETS = {
+    "UTC": "+00:00",
+    "US/Eastern": "-05:00",
+    "Europe/Berlin": "+01:00",
+    "Asia/Tokyo": "+09:00",
+}
+
+
 def observed(p):
     import pandas as pd
     rows = [[_parse(v) for v in r] for r in p["rows"]]
     df = pd.DataFrame(rows, columns=["c%d" % (i + 1) for i in range(len(rows[0]))])
-    if p["tz"] is not None:
-        df = df.apply(lambda s: s.dt.tz_localize(p["tz"]))
-    res = df.min(axis=1, skipna=p["skipna"])
-    # NaT / NaN both become the string "NaT"; timestamps become ISO strings.
+    for c in df.columns:
+        s = pd.to_datetime(df[c])
+        df[c] = s.dt.tz_localize(p["tz"]) if p["tz"] is not None else s
+    res = getattr(df, p["op"])(axis=1, skipna=p["skipna"])
     return [("NaT" if pd.isna(v) else v.isoformat()) for v in res]
 
 
 def expected(p):
-    # Row-wise minimum: with skipna=False a row containing any NaT is NaT;
-    # with skipna=True NaT entries are ignored and the smallest remaining value wins.
-    # All values share one timezone, so comparing the naive wall-clock times is exact.
     rows = [[_parse(v) for v in r] for r in p["rows"]]
+    suffix = _OFFSETS[p["tz"]] if p["tz"] is not None else ""
     out = []
     for row in rows:
         vals = [v for v in row if v is not None]
@@ -53,6 +61,6 @@ def expected(p):
         elif not vals:
             out.append("NaT")
         else:
-            m = min(vals)
-            out.append(m.isoformat() + ("+00:00" if p["tz"] == "UTC" else ""))
+            m = min(vals) if p["op"] == "min" else max(vals)
+            out.append(m.isoformat() + suffix)
     return out

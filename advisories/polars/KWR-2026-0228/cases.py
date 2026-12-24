@@ -1,4 +1,4 @@
-"""pivot ignores secondary by= columns in custom top_k_by/bottom_k_by/sort_by aggregations."""
+"""pivot silently replaces explicit column references in aggregate_function with pl.element()."""
 
 
 def cases():
@@ -14,6 +14,12 @@ def cases():
         [1971, "JP", "datsun", 2130],
         [1971, "JP", "toyota", 2228],
     ]
+    num_rows = [
+        [1970, "EU", 10, 1835],
+        [1970, "EU", 20, 2672],
+        [1970, "JP", 30, 2372],
+        [1970, "JP", 40, 2130],
+    ]
     return [
         ("top_k_by must select the greatest weight", True,
          {"rows": rows_1970, "agg": "top_k_by", "by": "weight"}),
@@ -21,39 +27,54 @@ def cases():
          {"rows": rows_1970, "agg": "bottom_k_by", "by": "weight"}),
         ("sort_by descending must select the greatest weight", True,
          {"rows": rows_1971, "agg": "sort_by", "by": "weight"}),
-        # Near misses: these equivalent one-column aggregations have no
-        # secondary column reference that pivot could ignore.
+        ("filter referencing pl.col('weight')", True,
+         {"rows": num_rows, "agg": "filter_col", "by": "weight", "threshold": 2000}),
+        ("weighted sum (pl.element() * pl.col('weight')).sum()", True,
+         {"rows": num_rows, "agg": "arith_col", "by": "weight"}),
+        ("direct pl.col('weight').sum() inside pivot", True,
+         {"rows": num_rows, "agg": "direct_col", "by": "weight"}),
         ("top_k orders the values themselves", False,
          {"rows": rows_1970, "agg": "top_k", "by": None}),
         ("bottom_k orders the values themselves", False,
          {"rows": rows_1970, "agg": "bottom_k", "by": None}),
         ("sort orders the values themselves", False,
          {"rows": rows_1971, "agg": "sort", "by": None}),
+        ("sum of pl.element() without external column", False,
+         {"rows": num_rows, "agg": "sum", "by": None}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    # Build the frame from a dict of columns: the oldest constructor signature
-    # (no schema=, no orient=) and it keeps each column's dtype intact.
     cols = list(zip(*p["rows"]))
     df = pl.DataFrame(
         {"year": cols[0], "origin": cols[1], "name": cols[2], "weight": cols[3]}
     )
     element = pl.element()
-    if p["agg"] == "top_k_by":
+    agg = p["agg"]
+    if agg == "top_k_by":
         expr = element.top_k_by(by=p["by"], k=1).first()
-    elif p["agg"] == "bottom_k_by":
+    elif agg == "bottom_k_by":
         expr = element.bottom_k_by(by=p["by"], k=1).first()
-    elif p["agg"] == "sort_by":
+    elif agg == "sort_by":
         expr = element.sort_by(by=p["by"], descending=True).first()
-    elif p["agg"] == "top_k":
+    elif agg == "filter_col":
+        expr = element.filter(pl.col(p["by"]) > p["threshold"]).sum()
+    elif agg == "arith_col":
+        expr = (element * pl.col(p["by"])).sum()
+    elif agg == "direct_col":
+        expr = pl.col(p["by"]).sum()
+    elif agg == "top_k":
         expr = element.top_k(k=1).first()
-    elif p["agg"] == "bottom_k":
+    elif agg == "bottom_k":
         expr = element.bottom_k(k=1).first()
-    else:
+    elif agg == "sort":
         expr = element.sort(descending=True).first()
+    elif agg == "sum":
+        expr = element.sum()
+    else:
+        raise ValueError(agg)
 
     out = df.pivot(
         on="origin",
@@ -66,23 +87,28 @@ def observed(p):
 
 
 def expected(p):
-    # Documented rule: top_k_by returns "the `k` largest elements, ordered by
-    # the corresponding values in `by`"; bottom_k_by analogously uses the
-    # smallest elements. With k=1 and first(), the cell is therefore the name
-    # on the group's maximum/minimum weight row. Descending sort_by also puts
-    # the maximum weight first. The near misses order the names themselves.
     groups = {}
     for row in p["rows"]:
         groups.setdefault((row[0], row[1]), []).append(row)
 
-    key = 2 if p["by"] is None else 3  # name, or the secondary weight column
-    descending = p["agg"] in ("top_k_by", "sort_by", "top_k", "sort")
+    agg = p["agg"]
+    years = sorted({row[0] for row in p["rows"]})
 
     def pick(rows):
+        if agg == "filter_col":
+            t = p["threshold"]
+            return sum(r[2] for r in rows if r[3] > t)
+        if agg == "arith_col":
+            return sum(r[2] * r[3] for r in rows)
+        if agg == "direct_col":
+            return sum(r[3] for r in rows)
+        if agg == "sum":
+            return sum(r[2] for r in rows)
+        key = 2 if p["by"] is None else 3
+        descending = agg in ("top_k_by", "sort_by", "top_k", "sort")
         ordered = sorted(rows, key=lambda row: row[key], reverse=descending)
         return ordered[0][2]
 
-    years = sorted({row[0] for row in p["rows"]})
     return [
         [pick(groups[(year, origin)]) for year in years]
         for origin in ("EU", "JP")

@@ -1,11 +1,10 @@
 id = "KWR-2026-0318"
 package = "scipy"
-title = "scipy.fft.dct/dst ignore orthogonalize=False for complex input with norm='ortho'"
-symbols = ["scipy.fft.dct", "scipy.fft.dst"]
-condition = "For dct types 1, 2 or 3 and dst types 2 or 3, the input has complex dtype (even x + 0j), norm='ortho', and orthogonalize=False; the complex path applies the orthogonalized endpoint weights instead."
-consequence = "A complex array with zero imaginary part returns different coefficients from the identical real array, and the plausible spectral values give no warning that the weighting was changed."
-workaround = "On an affected release, transform x.real and x.imag separately as real arrays with the same arguments and recombine them, or cast x to real when its imaginary part is zero."
-keywords = { norm = "ortho", orthogonalize = false }
+title = "scipy.fft DCT/DST real transforms ignore orthogonalize for complex inputs across 1D and N-D calls"
+symbols = ["scipy.fft.dct", "scipy.fft.dst", "scipy.fft.idct", "scipy.fft.idst", "scipy.fft.dctn", "scipy.fft.dstn", "scipy.fft.idctn", "scipy.fft.idstn"]
+condition = "Complex input (complex64 or complex128) is passed to dct, idct, dctn, or idctn (type 1 with transformed axis length >= 3, or type 2 or 3) or dst, idst, dstn, or idstn (type 2 or 3), with orthogonalize=False and norm='ortho' or orthogonalize=True and norm None, 'backward', or 'forward'."
+consequence = "Complex arrays return coefficients with the default endpoint weighting instead of the requested orthogonalize setting, disagreeing with transforming real and imaginary parts separately."
+workaround = "Transform x.real and x.imag separately as real arrays with the same arguments and recombine them as real_out + 1j * imag_out."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/26741"

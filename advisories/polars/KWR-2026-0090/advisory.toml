@@ -1,10 +1,10 @@
 id = "KWR-2026-0090"
 package = "polars"
-title = "`cum_sum().over(order_by=...)` assigns results to the wrong rows when the grouping column is marked sorted"
-symbols = ["polars.Expr.cum_sum"]
-condition = "`cum_sum().over(...)` uses the default ascending `order_by`; the grouping column is marked sorted; `order_by` names another column; and at least one multi-row group's input row order differs from its ascending `order_by` order."
-consequence = "Cumulative sums are silently assigned to the wrong rows whenever the two orders differ: the output lists the sums computed in ascending `order_by` order instead of placing each sum on its source row."
-workaround = "Clear the sorted flag on the grouping column before calling `over(order_by=...)`, or sort the frame by the grouping column and then the `order_by` column so each group's rows already follow the required order."
+title = "Expr.over(order_by=...) assigns window results to the wrong rows when the grouping column is marked sorted"
+symbols = ["polars.Expr.over"]
+condition = "A group-to-rows window expression (such as cum_sum, shift, diff, rank, or cum_prod) calls over(..., order_by=...) with default mapping_strategy='group_to_rows', the grouping column is marked sorted, and at least one group's row order differs from its ascending order_by order."
+consequence = "The window output is exploded in order_by order instead of mapped back to each source row, silently misaligning results with rows."
+workaround = "Sort the DataFrame by the grouping column and order_by column first (preserving a row index if you need to restore original order), then call over() without order_by."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18943"

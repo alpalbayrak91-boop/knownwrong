@@ -1,4 +1,4 @@
-"""NegativeBinomial drops use_t=True under the default nonrobust covariance.
+"""Discrete models routing through _get_robustcov_results drop use_t=True under nonrobust covariance.
 
 The public confidence interval is divided by its standard error here, exposing
 the reference-distribution critical value without requiring a second model fit.
@@ -7,65 +7,136 @@ import math
 from statistics import NormalDist
 
 
+AFFECTED_MODELS = (
+    "NegativeBinomial",
+    "NegativeBinomialP",
+    "GeneralizedPoisson",
+    "ZeroInflatedPoisson",
+    "ZeroInflatedNegativeBinomialP",
+    "ZeroInflatedGeneralizedPoisson",
+    "TruncatedLFPoisson",
+    "TruncatedLFNegativeBinomialP",
+)
+
+
 def cases():
     return [
-        ("explicit nonrobust, use_t=True", True,
-         {"cov_type": "nonrobust", "use_t": True, "n": 60}),
-        ("default nonrobust, use_t=True", True,
-         {"cov_type": None, "use_t": True, "n": 60}),
-        ("explicit nonrobust, use_t=True, smaller sample", True,
-         {"cov_type": "nonrobust", "use_t": True, "n": 36}),
-        ("robust HC0 honors use_t=True", False,
-         {"cov_type": "HC0", "use_t": True, "n": 60}),
-        ("nonrobust with use_t=False", False,
-         {"cov_type": "nonrobust", "use_t": False, "n": 60}),
-        ("nonrobust with use_t omitted", False,
-         {"cov_type": "nonrobust", "use_t": None, "n": 36}),
+        ("NegativeBinomial default nonrobust, use_t=True", True,
+         {"model": "NegativeBinomial", "loglike_method": "nb2", "cov_type": None, "use_t": True, "n": 60}),
+        ("NegativeBinomial nb1 explicit nonrobust, use_t=True", True,
+         {"model": "NegativeBinomial", "loglike_method": "nb1", "cov_type": "nonrobust", "use_t": True, "n": 48}),
+        ("GeneralizedPoisson default nonrobust, use_t=True", True,
+         {"model": "GeneralizedPoisson", "p": 1, "cov_type": None, "use_t": True, "n": 60}),
+        ("ZeroInflatedPoisson nonrobust, use_t=True", True,
+         {"model": "ZeroInflatedPoisson", "cov_type": "nonrobust", "use_t": True, "n": 60}),
+        ("ZeroInflatedNegativeBinomialP default nonrobust, use_t=True", True,
+         {"model": "ZeroInflatedNegativeBinomialP", "cov_type": None, "use_t": True, "n": 60}),
+        ("TruncatedLFPoisson default nonrobust, use_t=True", True,
+         {"model": "TruncatedLFPoisson", "cov_type": None, "use_t": True, "n": 60}),
+        ("near miss: NegativeBinomial HC0 honors use_t=True", False,
+         {"model": "NegativeBinomial", "loglike_method": "nb2", "cov_type": "HC0", "use_t": True, "n": 60}),
+        ("near miss: NegativeBinomial nonrobust use_t=False", False,
+         {"model": "NegativeBinomial", "loglike_method": "nb2", "cov_type": "nonrobust", "use_t": False, "n": 60}),
+        ("near miss: Poisson honors use_t=True", False,
+         {"model": "Poisson", "cov_type": "nonrobust", "use_t": True, "n": 60}),
+        ("near miss: Logit honors use_t=True", False,
+         {"model": "Logit", "cov_type": "nonrobust", "use_t": True, "n": 60}),
     ]
 
 
-def _data(n):
-    # Deterministic overdispersed counts give a full-rank, well-conditioned
-    # negative-binomial fit with a finite, nonzero dispersion estimate.
+def _data(n, model):
     x = [-1.0 + 2.0 * i / (n - 1) for i in range(n)]
-    pattern = (0, 1, 2, 3, 5, 8)
-    y = [pattern[i % len(pattern)] for i in range(n)]
+    if model == "Logit":
+        y = [1.0 if (i % 3 == 0 or (x[i] > 0.2 and i % 2 == 0)) else 0.0 for i in range(n)]
+    elif model in ("TruncatedLFPoisson", "TruncatedLFNegativeBinomialP"):
+        pattern = (1, 2, 3, 4, 5, 8)
+        y = [float(pattern[i % len(pattern)]) for i in range(n)]
+    elif model == "ZeroInflatedNegativeBinomialP":
+        pattern = (0, 0, 0, 1, 2, 6)
+        y = [float(pattern[i % len(pattern)]) for i in range(n)]
+    else:
+        pattern = (0, 1, 2, 3, 5, 8)
+        y = [float(pattern[i % len(pattern)]) for i in range(n)]
     return x, y
+
+
+def _fit(p):
+    import numpy as np
+    import statsmodels.api as sm
+    from statsmodels.discrete.count_model import (
+        ZeroInflatedGeneralizedPoisson, ZeroInflatedNegativeBinomialP, ZeroInflatedPoisson,
+    )
+    from statsmodels.discrete.discrete_model import (
+        GeneralizedPoisson, Logit, NegativeBinomial, NegativeBinomialP, Poisson,
+    )
+    from statsmodels.discrete.truncated_model import TruncatedLFNegativeBinomialP, TruncatedLFPoisson
+
+    x, y = _data(p["n"], p["model"])
+    X = sm.add_constant(np.asarray(x, dtype=float))
+    ya = np.asarray(y, dtype=float)
+    if p.get("container") == "pandas":
+        import pandas as pd
+
+        ya = pd.Series(ya, name="y")
+        X = pd.DataFrame(X, columns=["const", "x"])
+    m = p["model"]
+    if m == "NegativeBinomial":
+        mod = NegativeBinomial(ya, X, loglike_method=p.get("loglike_method", "nb2"))
+        kw = {"disp": 0, "method": "newton", "maxiter": 200}
+    elif m == "NegativeBinomialP":
+        mod = NegativeBinomialP(ya, X, p=p.get("p", 2))
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 200}
+    elif m == "GeneralizedPoisson":
+        mod = GeneralizedPoisson(ya, X, p=p.get("p", 1))
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 200}
+    elif m == "ZeroInflatedPoisson":
+        mod = ZeroInflatedPoisson(ya, X)
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 200}
+    elif m == "ZeroInflatedNegativeBinomialP":
+        mod = ZeroInflatedNegativeBinomialP(ya, X)
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 300}
+    elif m == "ZeroInflatedGeneralizedPoisson":
+        mod = ZeroInflatedGeneralizedPoisson(ya, X)
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 200}
+    elif m == "TruncatedLFPoisson":
+        mod = TruncatedLFPoisson(ya, X)
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 200}
+    elif m == "TruncatedLFNegativeBinomialP":
+        mod = TruncatedLFNegativeBinomialP(ya, X)
+        kw = {"disp": 0, "method": "bfgs", "maxiter": 200}
+    elif m == "Poisson":
+        mod = Poisson(ya, X)
+        kw = {"disp": 0, "method": "newton", "maxiter": 200}
+    else:
+        mod = Logit(ya, X)
+        kw = {"disp": 0, "method": "newton", "maxiter": 200}
+    if p.get("cov_type") is not None:
+        kw["cov_type"] = p["cov_type"]
+    if p.get("use_t") is not None:
+        kw["use_t"] = p["use_t"]
+    return mod.fit(**kw)
 
 
 def observed(p):
     import numpy as np
-    import statsmodels.api as sm
 
-    x, y = _data(p["n"])
-    X = sm.add_constant(np.asarray(x, dtype=float))
-    model = sm.NegativeBinomial(np.asarray(y, dtype=float), X)
-    kwargs = {"disp": 0, "method": "newton", "maxiter": 200}
-    if p["cov_type"] is not None:
-        kwargs["cov_type"] = p["cov_type"]
-    if p["use_t"] is not None:
-        kwargs["use_t"] = p["use_t"]
-    res = model.fit(**kwargs)
-
-    # A two-sided 95% interval is b +/- critical * bse.  This ratio cancels
-    # the coefficient and standard error, leaving only the critical value.
-    upper = res.conf_int()[1][1]
-    return float((upper - res.params[1]) / res.bse[1])
+    res = _fit(p)
+    ci = np.asarray(res.conf_int(), dtype=float)
+    params = np.asarray(res.params, dtype=float)
+    bse = np.asarray(res.bse, dtype=float)
+    zi = ("ZeroInflatedPoisson", "ZeroInflatedNegativeBinomialP", "ZeroInflatedGeneralizedPoisson")
+    idx = 2 if p["model"] in zi else 1
+    return float((ci[idx, 1] - params[idx]) / bse[idx])
 
 
 def expected(p):
-    # Documented conf_int rule: "If use_t is True, then the t distribution is
-    # used for inference. If use_t is False, then the normal distribution is
-    # used for inference."  Student-t inference uses df_resid; this two-column
-    # design has df_resid = n - 2.  The default interval has central mass .95.
-    if not p["use_t"]:
+    if not p.get("use_t"):
         return NormalDist().inv_cdf(0.975)
-    return _t_critical(p["n"] - 2)
+    k = 3 if p["model"] == "TruncatedLFNegativeBinomialP" else 2
+    return _t_critical(p["n"] - k)
 
 
 def _t_critical(df):
-    # Solve P(|T_df| > t) = .05 by bisection.  The survival probability is
-    # I_x(df/2, 1/2), x = df/(df+t^2), where I is regularized incomplete beta.
     lo, hi = 0.0, 10.0
     for _ in range(70):
         mid = (lo + hi) / 2.0
@@ -91,7 +162,6 @@ def _regularized_beta(a, b, x):
 
 
 def _beta_continued_fraction(a, b, x):
-    # Lentz evaluation of the standard incomplete-beta continued fraction.
     tiny = 1e-300
     qab, qap, qam = a + b, a + 1.0, a - 1.0
     c = 1.0

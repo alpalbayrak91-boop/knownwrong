@@ -39,16 +39,8 @@ def observed(p):
 
 
 def expected(p):
-    # Affinity propagation with a precomputed similarity matrix and a uniform preference
-    # assigns each point to the exemplar that maximizes the net similarity. For these
-    # block matrices the similarity between distinct blocks is 0 and within a block is 1,
-    # so the optimal solution is one exemplar per block: identical rows (points 1 and 2
-    # in the 4x4 case, points 0 and 1 in the 3x3 case) must share a cluster, and every
-    # other point is its own cluster. The preference only shifts the objective by a
-    # constant per exemplar and does not change the optimal partition here.
     k = p["k"]
     n = len(k)
-    # Group points by identical rows; each group is one cluster.
     groups = []
     for i in range(n):
         for g in groups:

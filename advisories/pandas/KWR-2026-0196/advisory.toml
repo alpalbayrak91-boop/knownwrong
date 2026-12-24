@@ -1,10 +1,30 @@
 id = "KWR-2026-0196"
 package = "pandas"
-title = "MultiIndex multiplication with the deeper-indexed frame on the left makes .loc date slices return rows after the cutoff"
-symbols = ["pandas.DataFrame.mul"]
-condition = "The left operand of DataFrame.mul is a (ref, date, code)-indexed frame with code A then B at the common date; the right is a (ref, date)-indexed frame with the earlier date then the common date. With the product left unsorted, filtering to code A, dropping ref and slicing .loc[:cutoff] at the earlier date wrongly includes the later row."
-consequence = "A date-bounded Series silently contains a row dated after its bound, even though the product equals the correctly ordered product, so value-based checks miss it."
-workaround = "Call sort_index() on the product before filtering and taking the date slice."
+title = "MultiIndex.join and binary ops leave levels unsorted when left has duplicates and right adds earlier keys"
+symbols = [
+    "pandas.MultiIndex.join",
+    "pandas.DataFrame.align",
+    "pandas.Series.align",
+    "pandas.DataFrame.add",
+    "pandas.DataFrame.sub",
+    "pandas.DataFrame.mul",
+    "pandas.DataFrame.div",
+    "pandas.DataFrame.truediv",
+    "pandas.DataFrame.floordiv",
+    "pandas.DataFrame.mod",
+    "pandas.DataFrame.pow",
+    "pandas.Series.add",
+    "pandas.Series.sub",
+    "pandas.Series.mul",
+    "pandas.Series.div",
+    "pandas.Series.truediv",
+    "pandas.Series.floordiv",
+    "pandas.Series.mod",
+    "pandas.Series.pow",
+]
+condition = "A MultiIndex outer join (via MultiIndex.join, align, or binary ops such as mul, add, sub, div, truediv, floordiv, mod, pow) has duplicate keys on the left index in a shared level and a right index that inserts a smaller key before or between left's values in that level."
+consequence = "The joined MultiIndex has an unsorted level array, so later label slices such as .loc[:cutoff] can silently return rows past the cutoff even though .equals() matches a correctly sorted result."
+workaround = "Call .sort_index() on the joined or computed DataFrame or Series before slicing; for a standalone MultiIndex from MultiIndex.join, rebuild it with pd.MultiIndex.from_tuples(sorted(idx.tolist()), names=idx.names)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/53093"

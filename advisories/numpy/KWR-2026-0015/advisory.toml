@@ -1,10 +1,21 @@
 id = "KWR-2026-0015"
 package = "numpy"
-title = "numpy ufunc.at silently skips updates when indices is an array containing negative integers"
-symbols = ["numpy.add.at", "numpy.multiply.at", "numpy.subtract.at"]
-condition = "The indices argument is an array (or list) of integers that contains at least one negative value, rather than a scalar index; the update for those negative positions is silently dropped."
-consequence = "The target array is left unchanged at the positions addressed by negative indices, so accumulations look plausible but are missing contributions, and no error is raised."
-workaround = "Convert negative indices to their positive equivalents (idx % len(x)) before calling ufunc.at, or pass the index as a scalar."
+title = "ufunc.at silently skips negative indices on 1-D arrays for indexed binary ufuncs"
+symbols = [
+  "numpy.add.at",
+  "numpy.subtract.at",
+  "numpy.multiply.at",
+  "numpy.divide.at",
+  "numpy.true_divide.at",
+  "numpy.floor_divide.at",
+  "numpy.maximum.at",
+  "numpy.minimum.at",
+  "numpy.fmax.at",
+  "numpy.fmin.at",
+]
+condition = "Target a is 1-D, b matches a's dtype (no casting), ufunc is one of add, subtract, multiply, divide, true_divide, floor_divide, maximum, minimum, fmax, or fmin, and indices is a non-scalar sequence or array containing a negative integer whose update changes a."
+consequence = "Updates at negative indices are silently dropped while positive indices still apply, leaving plausible but wrong values in a without raising an error."
+workaround = "Convert negative indices to non-negative ones (np.asarray(indices) % len(a)) before calling ufunc.at."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/numpy/numpy/issues/24147"

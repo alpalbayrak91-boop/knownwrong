@@ -1,48 +1,76 @@
-"""sympy: evalf(subs=...) of a negative power at a zero base returns 0 instead of zoo."""
+"""evalf() stores an exact zero as "no value". A negative power of it was returned as "no value" too, that is, as 0."""
+import cmath
 import math
+from fractions import Fraction
+
+
+def at(x, base="x", power=1, num="1", y=None, add=0, factor=1, outer="", call="Expr.evalf", digits=15, **more):
+    return dict({"x": x, "y": y, "num": num, "base": base, "power": power, "add": add, "factor": factor, "outer": outer,
+                 "call": call, "digits": digits, "chop": False, "real": False}, **more)
 
 
 def cases():
     return [
-        ("1/x at x=0", True, {"expr": "1/x", "subs": {"x": 0}}),
-        ("x**-2 at x=0", True, {"expr": "x**-2", "subs": {"x": 0}}),
-        ("1/x**3 at x=0", True, {"expr": "1/x**3", "subs": {"x": 0}}),
-        ("1/x at x=2", False, {"expr": "1/x", "subs": {"x": 2}}),
-        ("x**-2 at x=3", False, {"expr": "x**-2", "subs": {"x": 3}}),
-        ("1/x**3 at x=-2", False, {"expr": "1/x**3", "subs": {"x": -2}}),
+        ("1/x", True, at(0)),
+        ("1 + 1/x", True, at(0, add=1)),
+        ("y/(x**2 + y**2)**(3/2) at the origin", True, at(0, "x**2 + y**2", "3/2", "y", y=0)),
+        ("cos(x)/sin(x)", True, at(0, "sin(x)", num="cos(x)")),
+        ("exp(-1/x)", True, at(0, factor=-1, outer="exp")),
+        ("N(2/x**2, 30, subs={x: 0})", True, at(0, power=2, factor=2, call="N", digits=30)),
+        ("1/x at 2", False, at(2)),
+        ("1 + 1/x at 1/2", False, at("1/2", add=1)),
+        ("sin(x)/(x + 2) at 0: the denominator is not 0", False, at(0, "x + 2", num="sin(x)")),
+        ("y/x at x = 0, y left as a symbol", False, at(0, num="y")),
     ]
 
 
-def expected(p):
-    # Each expression is a reciprocal power of the symbol x with exponent -n.
-    # Substituting the value gives the finite number 1/x**n when x != 0, and
-    # complex infinity (zoo) when x == 0, since 1/0 is not a finite number.
-    expr = p["expr"]
-    xv = p["subs"]["x"]
-    if expr == "1/x":
-        n = 1
-    elif expr == "x**-2":
-        n = 2
-    elif expr == "1/x**3":
-        n = 3
-    else:
-        raise ValueError(expr)
-    if xv == 0:
-        return "zoo"
-    return float(1.0 / xv ** n)
+def number(v):
+    import sympy
+
+    return sympy.Rational(v) if isinstance(v, str) else v
+
+
+def build(p):
+    """The expression and the values for its symbols."""
+    import sympy
+
+    x, y = (sympy.Symbol(s, real=p["real"] or None) for s in "xy")
+    known = {"x": x, "y": y, "sin": sympy.sin, "cos": sympy.cos, "tan": sympy.tan}
+    e = number(p["add"]) + number(p["factor"]) * eval(p["num"], known) * eval(p["base"], known) ** -number(p["power"])
+    e = {"": sympy.sympify, "exp": sympy.exp, "Abs": sympy.Abs, "1/(1 + ...)": lambda e: 1 / (1 + e)}[p["outer"]](e)
+    return e, dict([(x, number(p["x"]))] + ([] if p["y"] is None else [(y, number(p["y"]))]))
+
+
+def plain(value):
+    import sympy
+
+    return "no finite value" if value.has(sympy.zoo, sympy.nan, sympy.oo, -sympy.oo) else complex(value)
 
 
 def observed(p):
-    import sympy as sp
-    x = sp.Symbol("x")
-    expr = sp.sympify(p["expr"])
-    return str(expr.evalf(subs={x: p["subs"]["x"]}))
+    import sympy
+
+    e, values = build(p)
+    where, _, method = p["call"].rpartition(".")
+    if where == "Matrix":
+        return plain(getattr(sympy.Matrix([e, 1]), method)(p["digits"], subs=values, chop=p["chop"])[0])
+    if where == "Expr":
+        return plain(getattr(e, method)(p["digits"], subs=values, chop=p["chop"]))
+    return plain(sympy.N(e, p["digits"], subs=values, chop=p["chop"]))
+
+
+def expected(p):
+    # Ordinary arithmetic. A quotient with a zero denominator has no finite value, and neither has anything computed from it,
+    # except 1/(1 + q): it is 0 where q is infinite, and undefined where q is 0/0.
+    names = {"x": float(Fraction(p["x"])), "y": float(Fraction(p["y"] or 0)), "sin": math.sin, "cos": math.cos, "tan": math.tan}
+    top, bottom = eval(p["num"], names), eval(p["base"], names)
+    if bottom == 0:
+        return 0j if p["outer"] == "1/(1 + ...)" and top != 0 else "no finite value"
+    e = float(Fraction(p["add"])) + float(Fraction(p["factor"])) * top * complex(bottom) ** -float(Fraction(p["power"]))
+    return {"": complex, "exp": cmath.exp, "Abs": abs, "1/(1 + ...)": lambda e: 1 / (1 + e)}[p["outer"]](e)
 
 
 def same(a, b):
-    # Compare numerically when both sides are finite numbers, else compare strings.
-    try:
-        fa, fb = float(a), float(b)
-    except (TypeError, ValueError):
-        return str(a) == str(b)
-    return math.isclose(fa, fb, rel_tol=1e-9, abs_tol=1e-12)
+    if isinstance(a, str) or isinstance(b, str):
+        return a == b
+    return cmath.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)

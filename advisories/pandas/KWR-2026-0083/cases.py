@@ -1,45 +1,81 @@
-"""pandas.DataFrame.join pairs rows by position when two CategoricalIndexes share categories in different orders."""
+"""pandas 1.1.0-1.4.4: unordered CategoricalIndex joins align by position when category orders differ."""
 
 
 def cases():
     return [
-        ("two categories, reversed order", True,
-         {"left": ["a", "b"], "right": ["b", "a"], "left_cats": ["a", "b"], "right_cats": ["b", "a"]}),
-        ("three categories, rotated order", True,
-         {"left": ["x", "y", "z"], "right": ["z", "x", "y"], "left_cats": ["x", "y", "z"], "right_cats": ["z", "x", "y"]}),
-        ("three categories, reversed order", True,
-         {"left": ["p", "q", "r"], "right": ["r", "q", "p"], "left_cats": ["p", "q", "r"], "right_cats": ["r", "q", "p"]}),
+        ("df.join left, two categories reversed", True,
+         {"fn": "df.join", "how": "left", "sort": False, "ordered": False,
+          "left": ["a", "b"], "right": ["b", "a"], "left_cats": ["a", "b"], "right_cats": ["b", "a"]}),
+        ("df.join inner, non-lex left categories", True,
+         {"fn": "df.join", "how": "inner", "sort": False, "ordered": False,
+          "left": ["b", "a"], "right": ["a", "b"], "left_cats": ["b", "a"], "right_cats": ["a", "b"]}),
+        ("df.join right, three categories rotated", True,
+         {"fn": "df.join", "how": "right", "sort": True, "ordered": False,
+          "left": ["x", "y", "z"], "right": ["z", "x", "y"],
+          "left_cats": ["x", "y", "z"], "right_cats": ["z", "x", "y"]}),
+        ("merge outer, three categories partial swap", True,
+         {"fn": "merge", "how": "outer", "sort": False, "ordered": False,
+          "left": ["a", "b", "c"], "right": ["a", "c", "b"],
+          "left_cats": ["a", "b", "c"], "right_cats": ["a", "c", "b"]}),
+        ("idx.join left, integer categories reversed", True,
+         {"fn": "idx.join", "how": "left", "sort": False, "ordered": False,
+          "left": [1, 2], "right": [2, 1], "left_cats": [1, 2], "right_cats": [2, 1]}),
         ("same category order", False,
-         {"left": ["a", "b"], "right": ["b", "a"], "left_cats": ["a", "b"], "right_cats": ["a", "b"]}),
+         {"fn": "df.join", "how": "left", "sort": False, "ordered": False,
+          "left": ["a", "b"], "right": ["b", "a"], "left_cats": ["a", "b"], "right_cats": ["a", "b"]}),
         ("different category sets", False,
-         {"left": ["a", "b"], "right": ["b", "c"], "left_cats": ["a", "b"], "right_cats": ["b", "c"]}),
+         {"fn": "df.join", "how": "left", "sort": False, "ordered": False,
+          "left": ["a", "b"], "right": ["b", "a"], "left_cats": ["a", "b"], "right_cats": ["b", "a", "c"]}),
+        ("ordered CategoricalIndexes", False,
+         {"fn": "df.join", "how": "left", "sort": False, "ordered": True,
+          "left": ["a", "b"], "right": ["b", "a"], "left_cats": ["a", "b"], "right_cats": ["b", "a"]}),
         ("plain object index", False,
-         {"left": ["a", "b"], "right": ["b", "a"], "left_cats": None, "right_cats": None}),
+         {"fn": "df.join", "how": "left", "sort": False, "ordered": False,
+          "left": ["a", "b"], "right": ["b", "a"], "left_cats": None, "right_cats": None}),
         ("right index not monotonic in its category order", False,
-         {"left": ["a", "b"], "right": ["a", "b"], "left_cats": ["a", "b"], "right_cats": ["b", "a"]}),
+         {"fn": "df.join", "how": "left", "sort": False, "ordered": False,
+          "left": ["a", "b"], "right": ["a", "b"], "left_cats": ["a", "b"], "right_cats": ["b", "a"]}),
     ]
 
 
 def observed(p):
     import pandas as pd
+
     if p["left_cats"] is None:
-        left_index = pd.Index(p["left"])
-        right_index = pd.Index(p["right"])
+        li = pd.Index(p["left"])
+        ri = pd.Index(p["right"])
     else:
-        left_index = pd.CategoricalIndex(p["left"], categories=p["left_cats"])
-        right_index = pd.CategoricalIndex(p["right"], categories=p["right_cats"])
-    df1 = pd.DataFrame({"c1": p["left"]}, index=left_index)
-    df2 = pd.DataFrame({"c2": p["right"]}, index=right_index)
-    result = df1.join(df2)
-    # Report the right-hand value attached to each left-hand label, in left-hand row order.
-    return [[str(idx), str(row["c1"]), str(row["c2"])] for idx, row in result.iterrows()]
+        li = pd.CategoricalIndex(p["left"], categories=p["left_cats"], ordered=p["ordered"])
+        ri = pd.CategoricalIndex(p["right"], categories=p["right_cats"], ordered=p["ordered"])
+
+    if p["fn"] == "idx.join":
+        res, lidx, ridx = li.join(ri, how=p["how"], return_indexers=True)
+        out_l = [str(p["left"][i]) if i != -1 else "nan" for i in (range(len(li)) if lidx is None else lidx)]
+        out_r = [str(p["right"][i]) if i != -1 else "nan" for i in (range(len(ri)) if ridx is None else ridx)]
+        return sorted([[str(idx), l, r] for idx, l, r in zip(res.tolist(), out_l, out_r)])
+
+    df1 = pd.DataFrame({"c1": p["left"]}, index=li)
+    df2 = pd.DataFrame({"c2": p["right"]}, index=ri)
+    if p["fn"] == "merge":
+        result = pd.merge(df1, df2, left_index=True, right_index=True, how=p["how"], sort=p["sort"])
+    else:
+        result = df1.join(df2, how=p["how"], sort=p["sort"])
+    return sorted([[str(idx), str(row["c1"]), str(row["c2"])] for idx, row in result.iterrows()])
 
 
 def expected(p):
-    # A join matches rows by index *label*: the row labelled L must carry the c2 value
-    # stored under label L in the right frame (or NaN if that label is absent).
-    right_by_label = {label: value for label, value in zip(p["right"], p["right"])}
-    rows = []
-    for label in p["left"]:
-        rows.append([str(label), str(label), str(right_by_label.get(label, "nan"))])
-    return rows
+    how = p["how"]
+    left = list(p["left"])
+    right = list(p["right"])
+    l_set, r_set = set(left), set(right)
+    if how == "left":
+        labels = left
+    elif how == "right":
+        labels = right
+    elif how == "inner":
+        labels = [x for x in left if x in r_set]
+    else:
+        labels = left + [x for x in right if x not in l_set]
+    l_map = {v: str(v) for v in left}
+    r_map = {v: str(v) for v in right}
+    return sorted([[str(x), l_map.get(x, "nan"), r_map.get(x, "nan")] for x in labels])

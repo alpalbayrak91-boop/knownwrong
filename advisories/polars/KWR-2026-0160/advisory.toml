@@ -1,10 +1,17 @@
 id = "KWR-2026-0160"
 package = "polars"
-title = "In `group_by`, an expression-valued quantile argument is evaluated once on the whole frame and reused for every group"
-symbols = ["polars.DataFrame.group_by", "polars.LazyFrame.group_by"]
-condition = "In `group_by(...).agg(...)`, `pl.col(...).quantile(q_expr)` uses an aggregated expression meant to give one scalar q per group, such as `pl.col('q').first()`. Affected releases evaluate `q_expr` once over the whole frame and reuse that q for every group, so a group is wrong when its own q selects a different quantile."
-consequence = "Groups silently use a frame-wide q instead of their own, giving plausible but wrong order statistics whenever different q values select different results; with `.first()` the reused q comes from the first row of the input frame."
-workaround = "On an affected release, partition the data by the group keys and compute each group separately in Python, passing that group's q as a scalar literal to `quantile`, then combine the results."
+title = "quantile with an expression-valued q evaluates q once over the whole frame instead of per group"
+symbols = [
+    "polars.DataFrame.group_by",
+    "polars.LazyFrame.group_by",
+    "polars.DataFrame.group_by_dynamic",
+    "polars.DataFrame.rolling",
+    "polars.Expr.quantile",
+    "polars.Expr.over",
+]
+condition = "In DataFrame/LazyFrame.group_by, eager DataFrame.group_by_dynamic or DataFrame.rolling, or Expr.over() windows, Expr.quantile(q_expr, interpolation=...) uses an aggregated expression q_expr yielding one scalar in [0, 1] per group, and a group's own q selects a different quantile than the whole-frame q_expr."
+consequence = "Every group or window silently reuses the single frame-wide q_expr value instead of its own q (and LazyFrame dynamic/rolling windows reuse q per streaming morsel), returning plausible but wrong quantiles across all interpolation methods."
+workaround = "Partition the frame by the group or window key, compute each partition's q as a Python float, call quantile with that scalar literal, and concatenate the results."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/25888"

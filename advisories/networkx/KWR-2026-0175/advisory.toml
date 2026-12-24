@@ -1,12 +1,17 @@
 id = "KWR-2026-0175"
 package = "networkx"
-title = "ISMAGS.find_isomorphisms wrongly returns no matches when the graph has an extra edge or node color"
-symbols = ["networkx.algorithms.isomorphism.ISMAGS.find_isomorphisms"]
-condition = "A callable edge_match or node_match is used, the graph has an edge or node partition color absent from the subgraph, and every nonempty subgraph color also occurs in the graph. Empty padding parts in the aligned subgraph partition are mistaken for a subgraph-only color, causing an immediate empty result."
-consequence = "The empty iterator looks like a genuine no-embedding answer, even though valid embeddings exist and an accept-all match callable should be equivalent to None."
-workaround = "For an accept-all edge_match, pass edge_match=None; otherwise use GraphMatcher with equivalent match functions instead of ISMAGS."
+title = "ISMAGS with node_match or edge_match finds nothing if the graph has labels that the subgraph lacks"
+symbols = [
+    "networkx.algorithms.isomorphism.ISMAGS",
+    "networkx.algorithms.isomorphism.ISMAGS.find_isomorphisms",
+    "networkx.algorithms.isomorphism.ISMAGS.subgraph_isomorphisms_iter",
+    "networkx.algorithms.isomorphism.ISMAGS.subgraph_is_isomorphic",
+]
+condition = "node_match is given and some node of the graph matches no node of the subgraph, or edge_match is given and some edge of the graph matches no edge of the subgraph. The answer is then always 'no match', which is wrong whenever the subgraph does occur in the graph."
+consequence = "The search ends with an empty result or False, exactly like a true negative. Looking for a C-O group in a molecule that also contains N, for example, finds nothing."
+workaround = "Use GraphMatcher(graph, subgraph, node_match, edge_match).subgraph_isomorphisms_iter(), or DiGraphMatcher, MultiGraphMatcher, MultiDiGraphMatcher. It does not remove symmetric duplicates: for one match per place, keep one mapping for each set of graph nodes."
 kind = "wrong graph result"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/networkx/networkx/issues/8738"
 fixes = ["https://github.com/networkx/networkx/pull/8800"]
 reported = 2026-07-06

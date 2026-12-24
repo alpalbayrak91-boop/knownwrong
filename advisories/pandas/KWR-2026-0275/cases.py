@@ -1,59 +1,100 @@
-"""List-like .loc misreads level codes when a MultiIndex's first level is a
-CategoricalIndex that retains categories absent from its values (GH#72206).
-"""
+"""List-like .loc and Series[key] misread level-0 codes when MultiIndex level 0 is a CategoricalIndex (GH#72206)."""
 
 
 def cases():
-    subset_rows = [["b", 2, 2], ["c", 3, 3], ["d", 4, 4]]
-    categories = ["a", "b", "c", "d"]
     return [
-        ("unused category, list key b", True,
-         {"rows": subset_rows, "categories": categories,
-          "categorical": True, "key": ["b"]}),
-        ("unused category, list key c", True,
-         {"rows": subset_rows, "categories": categories,
-          "categorical": True, "key": ["c"]}),
-        ("unused category, two list labels", True,
-         {"rows": subset_rows, "categories": categories,
-          "categorical": True, "key": ["b", "c"]}),
-        ("same categorical index, scalar key", False,
-         {"rows": subset_rows, "categories": categories,
-          "categorical": True, "key": "d"}),
-        ("level values equal all categories", False,
-         {"rows": [["a", 1, 1], ["b", 2, 2], ["c", 3, 3], ["d", 4, 4]],
-          "categories": categories, "categorical": True, "key": ["d"]}),
+        ("Series.loc get, unused earlier category", True,
+         {"op": "s_loc_get", "box": "list", "categorical": True, " scalar": False,
+          "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
+          "data": [20, 30, 40], "key": ["b", "c"], "set_val": 99}),
+        ("DataFrame.loc get, all categories present in permuted order", True,
+         {"op": "df_loc_get", "box": "index", "categorical": True, "scalar": False,
+          "levels0": ["a", "b", "c"], "categories": ["c", "a", "b"],
+          "data": [10, 20, 30], "key": ["b", "a"], "set_val": 99}),
+        ("Series.loc set, integer categories with unused earlier category", True,
+         {"op": "s_loc_set", "box": "ndarray", "categorical": True, "scalar": False,
+          "levels0": [20, 30, 40], "categories": [10, 20, 30, 40],
+          "data": [200, 300, 400], "key": [20], "set_val": 999}),
+        ("DataFrame.loc columns MultiIndex get", True,
+         {"op": "df_cols_get", "box": "list", "categorical": True, "scalar": False,
+          "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
+          "data": [20, 30, 40], "key": ["b"], "set_val": 99}),
+        ("Series[key] get with permuted categories", True,
+         {"op": "s_item_get", "box": "list", "categorical": True, "scalar": False,
+          "levels0": ["a", "b", "c"], "categories": ["b", "c", "a"],
+          "data": [10, 20, 30], "key": ["a"], "set_val": 99}),
+        ("scalar .loc lookup on same CategoricalIndex", False,
+         {"op": "s_loc_get", "box": "list", "categorical": True, "scalar": True,
+          "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
+          "data": [20, 30, 40], "key": ["b"], "set_val": 99}),
+        ("unused category is at the end (positions still align)", False,
+         {"op": "df_loc_get", "box": "list", "categorical": True, "scalar": False,
+          "levels0": ["a", "b", "c"], "categories": ["a", "b", "c", "d"],
+          "data": [10, 20, 30], "key": ["a", "b"], "set_val": 99}),
+        ("queried label sits before the dropped middle category", False,
+         {"op": "s_loc_get", "box": "ndarray", "categorical": True, "scalar": False,
+          "levels0": ["a", "c", "d"], "categories": ["a", "b", "c", "d"],
+          "data": [10, 30, 40], "key": ["a"], "set_val": 99}),
         ("plain Index instead of CategoricalIndex", False,
-         {"rows": subset_rows, "categories": categories,
-          "categorical": False, "key": ["c"]}),
+         {"op": "df_loc_set", "box": "list", "categorical": False, "scalar": False,
+          "levels0": ["b", "c", "d"], "categories": ["a", "b", "c", "d"],
+          "data": [20, 30, 40], "key": ["b"], "set_val": 99}),
     ]
+
+
+def _wrap_key(p):
+    import numpy as np
+    import pandas as pd
+
+    if p.get("scalar"):
+        return p["key"][0]
+    if p["box"] == "ndarray":
+        return np.array(p["key"])
+    if p["box"] == "index":
+        return pd.Index(p["key"])
+    return list(p["key"])
 
 
 def observed(p):
     import pandas as pd
 
-    rows = p["rows"]
-    labels = [row[0] for row in rows]
-    if p["categorical"]:
-        level = pd.CategoricalIndex(labels, categories=p["categories"])
-    else:
-        level = pd.Index(labels)
+    lev0 = pd.CategoricalIndex(p["levels0"], categories=p["categories"]) if p["categorical"] else pd.Index(p["levels0"])
+    pos = list(range(len(p["levels0"])))
+    mi = pd.MultiIndex(levels=[lev0, pos], codes=[pos, pos], names=["p", "x"])
+    key = _wrap_key(p)
+    op = p["op"]
 
-    # This makes the level values and retained categories explicit. The first
-    # three cases have the same index structure as the issue's filtered
-    # groupby(observed=True): values b,c,d but categories a,b,c,d.
-    positions = list(range(len(rows)))
-    index = pd.MultiIndex(
-        levels=[level, [row[1] for row in rows]],
-        codes=[positions, positions],
-        names=["p", "x"],
-    )
-    series = pd.Series([row[2] for row in rows], index=index)
-    return [int(value) for value in series.loc[p["key"]].tolist()]
+    if op == "s_loc_get":
+        s = pd.Series(p["data"], index=mi)
+        return [int(v) for v in s.loc[key].tolist()]
+    if op == "s_item_get":
+        s = pd.Series(p["data"], index=mi)
+        return [int(v) for v in s[key].tolist()]
+    if op == "s_loc_set":
+        s = pd.Series(p["data"], index=mi)
+        s.loc[key] = p["set_val"]
+        return [int(v) for v in s.tolist()]
+    if op == "df_loc_get":
+        df = pd.DataFrame({"v": p["data"]}, index=mi)
+        return [int(v) for v in df.loc[key, "v"].tolist()]
+    if op == "df_cols_get":
+        df = pd.DataFrame([p["data"]], columns=mi)
+        return [int(v) for v in df.loc[:, key].iloc[0].tolist()]
+    df = pd.DataFrame({"v": p["data"]}, index=mi)
+    df.loc[key, "v"] = p["set_val"]
+    return [int(v) for v in df["v"].tolist()]
 
 
 def expected(p):
-    # Documented rule: .loc provides "Access a group of rows and columns by
-    # label(s)" and accepts "A list or array of labels". Matching must therefore
-    # use the visible level-0 labels, not Categorical's internal codes.
-    keys = p["key"] if isinstance(p["key"], list) else [p["key"]]
-    return [row[2] for row in p["rows"] if row[0] in keys]
+    # .loc matches visible level-0 labels; for list-like label keys without duplicates in levels0,
+    # pandas returns matching rows in the requested key order (or index order for scalar lookup).
+    lev = p["levels0"]
+    data = list(p["data"])
+    if p["op"] in ("s_loc_set", "df_loc_set"):
+        targets = {p["key"][0]} if p.get("scalar") else set(p["key"])
+        return [p["set_val"] if lbl in targets else val for lbl, val in zip(lev, data)]
+    if p.get("scalar"):
+        k0 = p["key"][0]
+        return [val for lbl, val in zip(lev, data) if lbl == k0]
+    by_lbl = dict(zip(lev, data))
+    return [by_lbl[k] for k in p["key"]]

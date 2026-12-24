@@ -1,132 +1,90 @@
-"""ISMAGS drops valid matches when a callable creates a graph-only color."""
+"""ISMAGS sorts nodes and edges into classes of equal label. In networkx 3.6 a class that only the graph has is counted
+as a class that the graph lacks, and the search ends before it starts."""
 from itertools import permutations
 
+# N1-C2-C3(=O4)-O5: the heavy atoms of glycine
+NODES = [[1, "N"], [2, "C"], [3, "C"], [4, "O"], [5, "O"]]
+EDGES = [[1, 2, "single"], [2, 3, "single"], [3, 4, "double"], [3, 5, "single"]]
 
-def make_payload(match, sub_nodes, sub_edges, g_colors=None, s_colors=None,
-                 edge_label=None):
-    edge = [0, 1] if edge_label is None else [0, 1, {"label": edge_label}]
-    return {
-        "g_nodes": [0, 1],
-        "g_edges": [edge],
-        "g_colors": g_colors or {},
-        "s_nodes": sub_nodes,
-        "s_edges": sub_edges,
-        "s_colors": s_colors or {},
-        "match": match,
-    }
+
+def search(sub_nodes, sub_edges, node_match=None, edge_match=None, method="find_isomorphisms", symmetry=True, kind="Graph",
+           nodes=NODES, edges=EDGES):
+    return {"kind": kind, "nodes": nodes, "edges": edges, "sub_nodes": sub_nodes, "sub_edges": sub_edges,
+            "node_match": node_match, "edge_match": edge_match, "method": method, "symmetry": symmetry}
 
 
 def cases():
+    c_o = ([["a", "C"], ["b", "O"]], [["a", "b", "single"]])
+    acid = ([["x", "O"], ["y", "C"], ["z", "O"]], [["x", "y", "double"], ["y", "z", "single"]])
+    chain = ([["a", "N"], ["b", "C"], ["c", "C"], ["d", "O"]], [["a", "b", "single"], ["b", "c", "single"], ["c", "d", "double"]])
     return [
-        ("edgeless subgraph, accept-all edge_match", True,
-         make_payload("all_edges", [0], [])),
-        ("edgeless subgraph, graph-only edge label color", True,
-         make_payload("edge_labels", [0], [], edge_label="a")),
-        ("graph-only blue node color, red node still matches", True,
-         make_payload("nodes", [0], [],
-                      g_colors={0: "red", 1: "blue"},
-                      s_colors={0: "red"})),
-        # Near misses: no callable, no graph-only color, or a genuine
-        # subgraph-only color.
-        ("same edgeless subgraph without a match callable", False,
-         make_payload(None, [0], [])),
-        ("subgraph also has an edge, so no edge-color padding", False,
-         make_payload("all_edges", [0, 1], [[0, 1]])),
-        ("graph and subgraph have only the shared red node color", False,
-         make_payload("nodes", [0], [],
-                      g_colors={0: "red", 1: "red"},
-                      s_colors={0: "red"})),
-        ("blue occurs only in the subgraph, so no match exists", False,
-         make_payload("nodes", [0], [],
-                      g_colors={0: "red", 1: "red"},
-                      s_colors={0: "blue"})),
+        ("C-O in glycine, compare elements", True, search(*c_o, node_match="label")),
+        ("single bond, compare bonds", True, search(*c_o, edge_match="label")),
+        ("carboxyl group, all mappings", True, search(*acid, node_match="label", edge_match="label", symmetry=False)),
+        ("is there a carboxyl group?", True, search(*acid, node_match="label", method="subgraph_is_isomorphic")),
+        ("one carbon, every edge accepted", True, search([["a", "C"]], [], edge_match="all")),
+        ("directed graph", True, search(*c_o, node_match="label", kind="DiGraph")),
+        ("no match functions", False, search(*c_o)),
+        ("the subgraph has all elements of the graph", False, search(*chain, node_match="label")),
+        ("the subgraph has all kinds of bonds", False, search(*acid, edge_match="label")),
+        ("an element that the graph lacks", False, search([["a", "C"], ["b", "S"]], [["a", "b", "single"]], node_match="label")),
+        ("no such place in the graph", False, search([["a", "N"], ["b", "O"]], [["a", "b", "single"]], node_match="label")),
     ]
 
 
-def observed(p):
+def build(kind, nodes, edges):
     import networkx as nx
+
+    G = getattr(nx, kind)()
+    for n, label in nodes:
+        G.add_node(n, **({} if label is None else {"label": label}))
+    for u, v, label in edges:
+        G.add_edge(u, v, **({} if label is None else {"label": label}))
+    return G
+
+
+def functions(p):
+    from networkx.algorithms import isomorphism as iso
+
+    edges = iso.categorical_multiedge_match if "Multi" in p["kind"] else iso.categorical_edge_match
+    known = {"node_match": {"label": iso.categorical_node_match("label", None), "all": lambda a, b: True},
+             "edge_match": {"label": edges("label", None), "all": lambda a, b: True}}
+    return {name: f[p[name]] for name, f in known.items() if p[name]}
+
+
+def plain(p, mappings):
+    """All mappings; or, one for each place, the places: only the choice between symmetric mappings is left open."""
+    if p["symmetry"]:
+        return sorted(sorted(m) for m in mappings)
+    return sorted(sorted([a, b] for a, b in m.items()) for m in mappings)
+
+
+def observed(p):
     from networkx.algorithms.isomorphism import ISMAGS
 
-    graph = nx.Graph()
-    graph.add_nodes_from(p["g_nodes"])
-    graph.add_edges_from(p["g_edges"])
-    for node, color in p["g_colors"].items():
-        graph.nodes[node]["color"] = color
-
-    subgraph = nx.Graph()
-    subgraph.add_nodes_from(p["s_nodes"])
-    subgraph.add_edges_from(p["s_edges"])
-    for node, color in p["s_colors"].items():
-        subgraph.nodes[node]["color"] = color
-
-    kwargs = {}
-    if p["match"] == "all_edges":
-        kwargs["edge_match"] = lambda e1, e2: True
-    elif p["match"] == "edge_labels":
-        kwargs["edge_match"] = (
-            lambda e1, e2: e1.get("label") == e2.get("label")
-        )
-    elif p["match"] == "nodes":
-        kwargs["node_match"] = (
-            lambda n1, n2: n1.get("color") == n2.get("color")
-        )
-
-    mappings = ISMAGS(graph, subgraph, **kwargs).find_isomorphisms(
-        symmetry=False
-    )
-    # Canonical nested lists avoid depending on mapping or yield order.
-    return sorted(
-        [[list(item) for item in sorted(mapping.items())]
-         for mapping in mappings]
-    )
-
-
-def adjacency(nodes, edges):
-    result = {node: {} for node in nodes}
-    for edge in edges:
-        u, v = edge[:2]
-        attrs = edge[2] if len(edge) == 3 else {}
-        result[u][v] = attrs
-        result[v][u] = attrs
-    return result
+    G, S = build(p["kind"], p["nodes"], p["edges"]), build(p["kind"], p["sub_nodes"], p["sub_edges"])
+    found = getattr(ISMAGS(G, S, **functions(p)), p["method"])(symmetry=p["symmetry"])
+    return found if isinstance(found, bool) else plain(p, found)
 
 
 def expected(p):
-    # Brute-force the subgraph-isomorphism definition: enumerate injections,
-    # require matching node colors when requested, and preserve adjacency and
-    # non-adjacency. The API documents result keys as "nodes from graph" and
-    # values as nodes from subgraph, so invert each injection at the end.
-    g_adj = adjacency(p["g_nodes"], p["g_edges"])
-    s_adj = adjacency(p["s_nodes"], p["s_edges"])
-    answer = []
+    # Definition: assign different graph nodes to the nodes of the subgraph, so that nodes match and two of them are joined by
+    # an edge in the subgraph exactly if they are in the graph, and these edges match.
+    def lookup(edges):
+        both = edges if "Di" in p["kind"] else edges + [[v, u, label] for u, v, label in edges]
+        return {(u, v): [label] if p["edge_match"] == "label" else "any" for u, v, label in both}
 
-    for image in permutations(p["g_nodes"], len(p["s_nodes"])):
-        mapping = dict(zip(p["s_nodes"], image))
-
-        if p["match"] == "nodes" and any(
-            p["g_colors"].get(mapping[u]) != p["s_colors"].get(u)
-            for u in p["s_nodes"]
-        ):
-            continue
-
-        valid = True
-        for i, u in enumerate(p["s_nodes"]):
-            for v in p["s_nodes"][i + 1:]:
-                gu, gv = mapping[u], mapping[v]
-                sub_edge = v in s_adj[u]
-                graph_edge = gv in g_adj[gu]
-                if sub_edge != graph_edge:
-                    valid = False
-                    break
-                if (sub_edge and p["match"] == "edge_labels" and
-                        s_adj[u][v].get("label") !=
-                        g_adj[gu][gv].get("label")):
-                    valid = False
-                    break
-            if not valid:
-                break
-
-        if valid:
-            answer.append(sorted([mapping[u], u] for u in p["s_nodes"]))
-
-    return sorted(answer)
+    label, sub_label = dict(p["nodes"]), dict(p["sub_nodes"])
+    edge, sub_edge, S = lookup(p["edges"]), lookup(p["sub_edges"]), list(sub_label)
+    found = []
+    for places in permutations(label, len(S)):
+        at = dict(zip(S, places))
+        if (p["node_match"] != "label" or all(label[at[s]] == sub_label[s] for s in S)) and all(
+                edge.get((at[s], at[t])) == sub_edge.get((s, t)) for s in S for t in S if s != t):
+            found.append({at[s]: s for s in S})
+    if p["method"] in ("isomorphisms_iter", "is_isomorphic"):                         # the whole graph has to match
+        found = found if len(S) == len(label) else []
+    if p["method"].endswith("is_isomorphic"):
+        return bool(found)
+    # The symmetric versions of a mapping are those onto the same graph nodes.
+    return plain(p, {frozenset(m): m for m in found}.values() if p["symmetry"] else found)

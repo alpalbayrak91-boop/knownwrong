@@ -1,24 +1,32 @@
-"""pandas DataFrame.convert_dtypes() truncates columns of a sliced mixed-dtype frame."""
+"""pandas DataFrame.convert_dtypes() truncates string columns in multi-column object blocks (GH#64702)."""
 
 
 def cases():
     return [
-        ("issue repro: 2 rows, int+str columns", True,
+        ("issue repro: sliced 2 rows, int+str columns", True,
          {"data": [[1, "a"], [2, "b"], ["c", 3]],
           "columns": ["col1", "col2"], "rows": [0, 1]}),
-        ("3 rows kept, int+str columns", True,
+        ("no slice: explicit dtype=object, int+str columns", True,
+         {"data": [[1, "a"], [2, "b"]],
+          "columns": ["col1", "col2"], "rows": [0, 1], "explicit_object": True}),
+        ("3 rows kept, int+str columns, convert_string=False", True,
          {"data": [[1, "a"], [2, "b"], [3, "c"], ["d", 4]],
-          "columns": ["col1", "col2"], "rows": [0, 1, 2]}),
-        ("2 rows kept, different int+str values", True,
-         {"data": [[10, "x"], [20, "y"], ["z", 30]],
-          "columns": ["col1", "col2"], "rows": [0, 1]}),
-        ("no slice: full frame with homogeneous columns", False,
+          "columns": ["col1", "col2"], "rows": [0, 1, 2],
+          "kwargs": {"convert_string": False}}),
+        ("bool+str columns, explicit dtype=object", True,
+         {"data": [[True, "x"], [False, "y"]],
+          "columns": ["col1", "col2"], "rows": [0, 1], "explicit_object": True}),
+        ("no slice: default dtypes with homogeneous columns", False,
          {"data": [[1, "a"], [2, "b"], [3, "c"]],
           "columns": ["col1", "col2"], "rows": [0, 1, 2]}),
-        ("slice of a single-dtype frame", False,
-         {"data": [[1, 2], [3, 4], [5, 6]],
-          "columns": ["col1", "col2"], "rows": [0, 1]}),
-        ("slice of a frame with one object column", False,
+        ("infer_objects=False on sliced mixed-dtype frame", False,
+         {"data": [[1, "a"], [2, "b"], ["c", 3]],
+          "columns": ["col1", "col2"], "rows": [0, 1],
+          "kwargs": {"infer_objects": False}}),
+        ("single row kept after slice", False,
+         {"data": [[1, "a"], [2, "b"], ["c", 3]],
+          "columns": ["col1", "col2"], "rows": [0]}),
+        ("slice of a frame with only one object column", False,
          {"data": [[1, "a"], [2, "b"], [3, "c"]],
           "columns": ["col1", "col2"], "rows": [0, 1]}),
     ]
@@ -26,24 +34,38 @@ def cases():
 
 def observed(p):
     import pandas as pd
-    df = pd.DataFrame(data=p["data"], columns=p["columns"])
-    df = df.loc[p["rows"]].copy()
-    out = df.convert_dtypes()
-    # Per-column lengths expose truncation even though out.shape still looks correct.
+
+    kw = dict(p.get("kwargs", {}))
+    if p.get("explicit_object"):
+        df = pd.DataFrame(data=p["data"], columns=p["columns"], dtype=object)
+        if p["rows"] != list(range(len(p["data"]))):
+            df = df.loc[p["rows"]].copy()
+    else:
+        df = pd.DataFrame(data=p["data"], columns=p["columns"])
+        if p["rows"] != list(range(len(p["data"]))):
+            df = df.loc[p["rows"]].copy()
+    out = df.convert_dtypes(**kw)
     return {
         "shape": list(out.shape),
         "lengths": [int(out[c].shape[0]) for c in out.columns],
-        "col2": [str(v) for v in out["col2"].tolist()],
+        "values": [
+            [None if pd.isna(v) else (float(v) if isinstance(v, (bool, int, float)) else str(v))
+             for v in out[c].tolist()]
+            for c in out.columns
+        ],
     }
 
 
 def expected(p):
-    # convert_dtypes() is documented to "Convert columns to the best possible dtypes";
-    # changing dtypes cannot drop rows or change values. With the default RangeIndex,
-    # the selected labels in rows are also positional indices into data.
     rows = p["rows"]
+    data = p["data"]
+    ncols = len(p["columns"])
     return {
-        "shape": [len(rows), len(p["columns"])],
-        "lengths": [len(rows)] * len(p["columns"]),
-        "col2": [str(p["data"][i][1]) for i in rows],
+        "shape": [len(rows), ncols],
+        "lengths": [len(rows)] * ncols,
+        "values": [
+            [None if data[i][c] is None else (float(data[i][c]) if isinstance(data[i][c], (bool, int, float)) else str(data[i][c]))
+             for i in rows]
+            for c in range(ncols)
+        ],
     }

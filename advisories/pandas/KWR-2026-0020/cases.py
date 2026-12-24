@@ -1,30 +1,59 @@
-"""pandas.DataFrame.replace with a dict {a: b, b: nan} replaces b twice."""
+"""DataFrame.replace drops the precomputed mask when splitting a multi-column block
+for a dtype-upcasting replacement, re-replacing values produced by an earlier step."""
+import math
 
 
 def cases():
     return [
-        ("issue example", True, {"data": [[0, 1], [1, 0], [2, 2]], "mapping": [[0, 1], [1, None]]}),
-        ("two columns, chain 3->4", True, {"data": [[3, 4], [4, 3]], "mapping": [[3, 4], [4, None]]}),
-        ("two columns, chain 5->6", True, {"data": [[5, 6], [6, 5], [7, 7]], "mapping": [[5, 6], [6, None]]}),
-        ("no nan target", False, {"data": [[0, 1], [1, 0], [2, 2]], "mapping": [[0, 1], [1, 10]]}),
-        ("nan target not produced", False, {"data": [[0, 1], [1, 0], [2, 2]], "mapping": [[0, 7], [1, None]]}),
-        ("disjoint keys", False, {"data": [[0, 1], [2, 3]], "mapping": [[0, 9], [1, None]]}),
+        ("int64 dict chain to NaN", True,
+         {"data": [[0, 1], [1, 0], [2, 2]], "dtype": "int64", "form": "dict",
+          "pairs": [[0, 1], [1, None]]}),
+        ("int64 list form chain to float", True,
+         {"data": [[3, 4], [4, 3]], "dtype": "int64", "form": "list",
+          "pairs": [[3, 4], [4, 1.5]]}),
+        ("float64 dict chain to str", True,
+         {"data": [[0.0, 1.0], [1.0, 0.0]], "dtype": "float64", "form": "dict",
+          "pairs": [[0.0, 1.0], [1.0, "x"]]}),
+        ("bool dict chain to NaN", True,
+         {"data": [[False, True], [True, False]], "dtype": "bool", "form": "dict",
+          "pairs": [[False, True], [True, None]]}),
+        ("int64 no upcast (int target)", False,
+         {"data": [[0, 1], [1, 0], [2, 2]], "dtype": "int64", "form": "dict",
+          "pairs": [[0, 1], [1, 10]]}),
+        ("single column DataFrame", False,
+         {"data": [[0], [1], [2]], "dtype": "int64", "form": "dict",
+          "pairs": [[0, 1], [1, None]]}),
+        ("reversed order (upcast first)", False,
+         {"data": [[0, 1], [1, 0], [2, 2]], "dtype": "int64", "form": "dict",
+          "pairs": [[1, None], [0, 1]]}),
     ]
 
 
+def _norm(v):
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return bool(v)
+    if isinstance(v, int):
+        return float(v)
+    if isinstance(v, float):
+        return None if math.isnan(v) else float(v)
+    return str(v)
+
+
 def observed(p):
+    import numpy as np
     import pandas as pd
-    df = pd.DataFrame(p["data"])
-    mapping = {k: v for k, v in p["mapping"]}
-    return df.replace(mapping).values.tolist()
+
+    df = pd.DataFrame(p["data"], dtype=p["dtype"])
+    pairs = [(k, np.nan if v is None else v) for k, v in p["pairs"]]
+    if p["form"] == "dict":
+        out = df.replace(dict(pairs))
+    else:
+        out = df.replace([k for k, _ in pairs], [v for _, v in pairs])
+    return [[_norm(v) for v in row] for row in out.values.tolist()]
 
 
 def expected(p):
-    # DataFrame.replace applies the mapping to the original values only: each cell is
-    # looked up once in the dict, and a replacement value is never itself replaced.
-    # (pandas 1.3 behaviour, restored in 1.4.2.)
-    mapping = {k: v for k, v in p["mapping"]}
-    out = []
-    for row in p["data"]:
-        out.append([mapping.get(v, v) for v in row])
-    return out
+    mapping = {k: v for k, v in p["pairs"]}
+    return [[_norm(mapping.get(v, v)) for v in row] for row in p["data"]]

@@ -1,10 +1,16 @@
 id = "KWR-2026-0275"
 package = "pandas"
-title = "Series.loc with a list of labels returns wrong rows when MultiIndex level 0 is a CategoricalIndex"
-symbols = ["pandas.Series.loc.__getitem__"]
-condition = "Level 0 of the MultiIndex is a CategoricalIndex whose values differ from its full categories, as after a filtered groupby(observed=True), and .loc receives a list-like key. A silently wrong row results when an existing label's miscoded lookup lands on another existing row instead of raising KeyError."
-consequence = "A lookup such as s.loc[['c']] returns the row labelled 'd' without warning, so an analyst can silently attribute the wrong value to category 'c'."
-workaround = "Use scalar .loc lookups, or replace level 0 with a plain Index of its values (for example via astype(str)) before list-like selection."
+title = "MultiIndex list-like .loc and Series[key] misread level 0 when CategoricalIndex order differs from categories"
+symbols = [
+    "pandas.Series.loc.__getitem__",
+    "pandas.Series.loc.__setitem__",
+    "pandas.DataFrame.loc.__getitem__",
+    "pandas.DataFrame.loc.__setitem__",
+    "pandas.Series.__getitem__",
+]
+condition = "MultiIndex level 0 is a CategoricalIndex where levels[0] does not match categories[:len(levels[0])] position-for-position (from dropped earlier categories or reordered categories), and list-like .loc (or Series[key]) selects or assigns labels in categories[:len(levels[0])] whose level position differs from their category position."
+consequence = "List-like selection returns rows or columns belonging to a different category without warning, and .loc assignment overwrites the wrong category's rows."
+workaround = "Convert level 0 from CategoricalIndex to a plain Index of its values before list-like indexing: idx = idx.set_levels(pd.Index(idx.levels[0].to_numpy()), level=0)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/72206"

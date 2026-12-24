@@ -1,10 +1,10 @@
 id = "KWR-2026-0212"
 package = "numpy"
-title = "numpy.quantile returns the wrong weighted quantile when reducing over multiple axes"
-symbols = ["numpy.quantile"]
-condition = "With method='inverted_cdf', a full weights array, and axis set to a tuple of two or more axes, the values are transposed and flattened for reduction but the weights are not rearranged with them. Non-uniform weights can consequently select the wrong value, as when dominant weights on larger values are effectively ignored."
-consequence = "A quantile can remain in a low-value region despite essentially all weight being on high values, returning a plausible scalar without any warning."
-workaround = "Flatten both the values and weights in the same order and call numpy.quantile on those 1-D arrays with axis=None."
+title = "quantile and percentile return wrong weighted results when reducing over multiple axes"
+symbols = ["numpy.quantile", "numpy.percentile"]
+condition = "np.quantile or np.percentile is called with method='inverted_cdf', non-uniform weights, and axis set to a tuple of two or more axes (2-D or higher). _ureduce reshapes a without reshaping weights."
+consequence = "The returned quantile or percentile ignores the true alignment of weights along the reduced axes and returns a plausible but incorrect value without any warning."
+workaround = "Move kept axes to the front and flatten the reduced axes of both a and weights the same way, then call quantile or percentile with axis=-1 (or axis=None when reducing all axes)."
 keywords = { method = "inverted_cdf" }
 kind = "wrong statistic"
 typical = "rare"

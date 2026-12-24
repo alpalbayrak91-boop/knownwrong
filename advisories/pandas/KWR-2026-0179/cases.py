@@ -1,44 +1,61 @@
-"""pandas.DataFrame.join turns MultiIndex columns with '' level values into slice objects on Python 3.12."""
+"""On Python 3.12+, slice is hashable so DataFrame.__getitem__ treats slice(None) as a MultiIndex column key."""
 
 
 def cases():
     return [
-        ("join, both level-1 labels empty", True,
-         {"left": [["A", ""]], "right": [["B", ""]], "index": ["x", "y", "z"]}),
-        ("join, two left columns, empty labels", True,
-         {"left": [["A", ""], ["C", ""]], "right": [["B", ""]], "index": ["x", "y"]}),
-        ("join, empty level-1 label on right only", True,
-         {"left": [["A", "a"]], "right": [["B", ""]], "index": ["x", "y"]}),
-        ("join, non-empty level-1 labels", False,
-         {"left": [["A", "a"]], "right": [["B", "b"]], "index": ["x", "y", "z"]}),
-        ("join, non-empty level-0 labels", False,
-         {"left": [["A", "a"]], "right": [["B", "a"]], "index": ["x", "y"]}),
-        ("join, plain string columns", False,
-         {"left": ["A"], "right": ["B"], "index": ["x", "y", "z"]}),
+        ("df.join, both level-1 labels empty", True,
+         {"fn": "df.join", "how": "left", "left": [["A", ""]], "right": [["B", ""]], "index": ["x", "y", "z"]}),
+        ("df.join, empty level-1 label on left only", True,
+         {"fn": "df.join", "how": "left", "left": [["A", ""]], "right": [["B", "b"]], "index": ["x", "y"]}),
+        ("df.join, empty level-1 label on right only", True,
+         {"fn": "df.join", "how": "inner", "left": [["A", "a"]], "right": [["B", ""]], "index": ["x", "y"]}),
+        ("merge, empty level-1 label on right", True,
+         {"fn": "merge", "how": "outer", "left": [["A", "a"]], "right": [["B", ""]], "index": ["x", "y"]}),
+        ("df[:], 2-level MultiIndex columns", True,
+         {"fn": "df[:]", "left": [["A", "a"], ["B", "b"]], "index": ["x", "y", "z"]}),
+        ("df.join, non-empty level-1 labels", False,
+         {"fn": "df.join", "how": "left", "left": [["A", "a"]], "right": [["B", "b"]], "index": ["x", "y", "z"]}),
+        ("df.join, empty level-0 label only", False,
+         {"fn": "df.join", "how": "left", "left": [["", "a"]], "right": [["", "b"]], "index": ["x", "y"]}),
+        ("df.join, 3-level MultiIndex with empty level-2", False,
+         {"fn": "df.join", "how": "left", "left": [["A", "a", ""]], "right": [["B", "b", ""]], "index": ["x", "y"]}),
+        ("df.join, plain string columns", False,
+         {"fn": "df.join", "how": "left", "left": ["A"], "right": ["B"], "index": ["x", "y", "z"]}),
+        ("df[:], plain string columns", False,
+         {"fn": "df[:]", "left": ["A", "B"], "index": ["x", "y", "z"]}),
     ]
+
+
+def _make_df(pd, cols, index, start=1):
+    if isinstance(cols[0], list):
+        c_tuples = [tuple(c) for c in cols]
+        return pd.DataFrame({c: list(range(start, start + len(index))) for c in c_tuples}, index=index)
+    return pd.DataFrame({c: list(range(start, start + len(index))) for c in cols}, index=index)
 
 
 def observed(p):
     import pandas as pd
-    left_cols = [tuple(c) for c in p["left"]]
-    right_cols = [tuple(c) for c in p["right"]]
-    df1 = pd.DataFrame({c: list(range(1, len(p["index"]) + 1)) for c in left_cols},
-                       index=p["index"])
-    df2 = pd.DataFrame({c: list(range(11, 11 + len(p["index"]))) for c in right_cols},
-                       index=p["index"])
-    if len(left_cols[0]) == 1:
-        df1.columns = [c[0] for c in left_cols]
-        df2.columns = [c[0] for c in right_cols]
-    joined = df1.join(df2)
-    # Report the column labels as plain strings so slice objects are visible.
-    return [str(c) for c in joined.columns]
+
+    fn = p["fn"]
+    df1 = _make_df(pd, p["left"], p["index"], start=1)
+    if fn == "df[:]":
+        res = df1[:]
+        return [str(c) for c in res.columns]
+    df2 = _make_df(pd, p["right"], p["index"], start=11)
+    how = p.get("how", "left")
+    if fn == "merge":
+        res = pd.merge(df1, df2, left_index=True, right_index=True, how=how)
+    else:
+        res = df1.join(df2, how=how)
+    return [str(c) for c in res.columns]
 
 
 def expected(p):
-    # DataFrame.join concatenates the columns of the right frame after those of the left
-    # frame, keeping their labels unchanged (documented behaviour of DataFrame.join).
-    left = [tuple(c) for c in p["left"]]
-    right = [tuple(c) for c in p["right"]]
-    if len(left[0]) == 1:
-        return [c[0] for c in left] + [c[0] for c in right]
-    return [str(c) for c in left] + [str(c) for c in right]
+    def fmt(cols):
+        if isinstance(cols[0], list):
+            return [str(tuple(c)) for c in cols]
+        return [str(c) for c in cols]
+
+    if p["fn"] == "df[:]":
+        return fmt(p["left"])
+    return fmt(p["left"]) + fmt(p["right"])

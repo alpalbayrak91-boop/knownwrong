@@ -1,10 +1,10 @@
 id = "KWR-2026-0277"
 package = "polars"
-title = "list.eval() returns values from sliced-out elements for one-row slices in later chunks"
-symbols = ["polars.Expr.list.eval"]
-condition = "A list column is concatenated with rechunk=False so that a later chunk is a one-row slice with a nonzero offset, and list.eval() applies a non-elementwise expression such as first() or sum()."
-consequence = "Rows from the sliced chunk contain results computed from values that were sliced away, often plausibly repeating an earlier value without any error."
-workaround = "Call df.rechunk() before list.eval() so the column no longer has a later chunk retaining sliced-out values."
+title = "list.eval() and list.agg() read wrong elements from sliced chunks in multi-chunk list columns"
+symbols = ["polars.Expr.list.eval", "polars.Expr.list.agg", "polars.Series.list.eval"]
+condition = "A multi-chunk list column (such as from pl.concat(..., rechunk=False)) contains a sliced chunk, and list.eval() or list.agg() runs a non-elementwise expression (first, last, sum, max, is_duplicated) sequentially (select_seq, or select with at most 4 rows)."
+consequence = "Rows from the sliced chunk (and earlier chunks when the sliced chunk comes first) return results computed from offset-0 or shifted elements instead of their own list values, without any error."
+workaround = "Call df.rechunk() (or s.rechunk()) before list.eval() or list.agg() so the list column is a single contiguous chunk."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/25555"

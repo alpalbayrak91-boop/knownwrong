@@ -1,10 +1,10 @@
 id = "KWR-2026-0219"
 package = "scipy"
-title = "LSODA dense output returns wrong values within steps where the solver is about to increase its order"
+title = "LSODA dense output and t_eval jump at step boundaries whenever the solver changes order"
 symbols = ["scipy.integrate.solve_ivp", "scipy.integrate.LSODA.dense_output"]
-condition = "With method='LSODA', dense output (including t_eval interpolation and sol.sol) is affected on a step where the next order exceeds the order just used (NQCUR < NQU). The interpolant omits the highest Nordsieck term, so values inside that step are wrong and it does not reproduce the stored solution at t_old."
-consequence = "Interpolated samples and terminal event locations can be silently wrong, often by a tolerance-sized amount that is easy to overlook because accepted-step values remain plausible."
-workaround = "On affected releases, use accepted-step sol.t/sol.y without interpolation or choose another method such as RK45 or Radau for dense output."
+condition = "With method='LSODA' and interpolation active (dense_output=True, t_eval inside steps, or LSODA.dense_output()), integrating a smooth ODE with nonzero second derivative over multiple steps makes LSODA change integration order between steps and build a wrong local polynomial."
+consequence = "The local Nordsieck polynomial uses the next step's order, making sol.sol and t_eval jump by a tolerance-sized offset near step left endpoints and causing event root-finding errors."
+workaround = "Use accepted-step sol.t and sol.y without interpolation, or choose another solver such as RK45, DOP853, Radau, or BDF when dense output or t_eval is needed."
 keywords = { method = "LSODA" }
 kind = "wrong numeric value"
 typical = "some"

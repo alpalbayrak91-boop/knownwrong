@@ -1,10 +1,13 @@
 id = "KWR-2026-0316"
 package = "xarray"
-title = "DataArray.from_series(sparse=True) returns wrong row selections for reverse-ordered MultiIndex input"
-symbols = ["xarray.DataArray.from_series"]
-condition = "The Series has a complete two-level MultiIndex grid whose entries are supplied in reverse tensor-product order, and from_series is called with sparse=True. On affected releases, subsequent positional or label selections can use entries from the wrong row or return an empty row."
-consequence = "The grand total still agrees with dense conversion, but isel/sel/loc slices can return zero or otherwise incorrect subtotals, including values larger than the grand total, making wrong group results easy to miss."
-workaround = "Use DataArray.from_series(series, sparse=False) on affected releases, then convert that correctly ordered dense data to sparse storage if required."
+title = "from_series(sparse=True) and from_dataframe(sparse=True) corrupt first-axis slices when level 0 is unsorted"
+symbols = [
+    "xarray.DataArray.from_series",
+    "xarray.Dataset.from_dataframe",
+]
+condition = "A Series or DataFrame with a MultiIndex is converted with sparse=True and the first index level is not in non-decreasing order across rows (whether complete or incomplete, two or more levels)."
+consequence = "Grand totals remain unchanged, but indexing along the first dimension silently returns zero or wrong subtotals, including sums larger than the true row total."
+workaround = "Sort the MultiIndex with sort_index() before calling from_series(..., sparse=True) or from_dataframe(..., sparse=True)."
 keywords = { sparse = true }
 kind = "wrong rows or labels"
 typical = "rare"

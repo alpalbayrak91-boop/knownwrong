@@ -1,10 +1,10 @@
 id = "KWR-2026-0217"
 package = "polars"
-title = "polars group_by slice().first()/last() returns a one-row group's value when the slice is empty"
-symbols = ["polars.Expr.first", "polars.Expr.last"]
-condition = "In group_by(...).agg(...), apply .slice(1, 2).first() or .slice(1, 2).last() to a single group containing exactly one row. The slice is empty, but affected releases return that row's value instead of null."
-consequence = "A value that the slice excluded appears in the aggregation instead of null, making filtered-out data silently look present to downstream counts, joins, or validations."
-workaround = "Aggregate the sliced expression as lists and then apply .list.first() or .list.last() to the resulting list column, which yields null for an empty slice."
+title = "group_by/over empty slice or filter with first/last/min/max/mean/median returns the value of a one-row frame"
+symbols = ["polars.Expr.first", "polars.Expr.last", "polars.Expr.min", "polars.Expr.max", "polars.Expr.mean", "polars.Expr.median"]
+condition = "On a one-row DataFrame (one group of one non-null row), group_by(...).agg(...) or over(...) applies an empty slice() or filter() followed by first(), last(), min(), max(), mean(), or median(). Affected releases return that row's value instead of null."
+consequence = "A value excluded by slice() or filter() appears in the aggregation instead of null, silently making filtered-out data look present to downstream joins, counts, or checks."
+workaround = "Aggregate the sliced or filtered expression as a list and apply the reduction via .list.eval(...) and .list.first() (or .list.first()/.list.last()/.list.min()/.list.max()/.list.mean()), which yields null for an empty group."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/20115"

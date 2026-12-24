@@ -1,64 +1,120 @@
-"""pandas #49159: multi-block .loc assignment corrupts selected datetime values."""
+"""pandas #49159: multi-block .loc / .iloc assignment with a column list stores raw nanosecond integers."""
 import datetime
 
 
-def make(times, days=1, extra=True, rows="list", cols="list"):
-    return {
-        "times": times,
-        "days": days,
-        "extra": extra,
-        "rows": rows,
-        "cols": cols,
-    }
-
-
 def cases():
-    original = [
-        "2022-10-15 11:00:00",
-        "2022-10-15 12:00:00",
-        "2022-10-15 13:00:00",
-    ]
+    t3 = ["2022-10-15 11:00:00", "2022-10-15 12:00:00", "2022-10-15 13:00:00"]
     return [
-        ("multi-block with list row and column keys", True, make(original)),
-        ("same assignment with a two-day shift", True, make([
-            "2021-01-30 08:00:00",
-            "2021-01-31 09:00:00",
-            "2021-02-01 10:00:00",
-        ], days=2)),
-        ("same assignment across leap day", True, make([
-            "2020-02-28 23:00:00",
-            "2020-02-29 06:30:00",
-            "2020-03-01 07:45:00",
-        ])),
-        ("single block with the same list keys", False, make(original, extra=False)),
-        ("scalar column key on a multi-block frame", False, make(original, cols="scalar")),
-        ("row slice instead of row list", False, make(original, rows="slice")),
+        ("loc, datetime64[ns] + int block, list rows & 1-col list, Series", True,
+         {"kind": "dt", "layout": "mixed", "op": "loc", "rows": "list", "sel": [1, 2],
+          "cols": "list1", "rhs": "series", "items": t3, "shift_hours": 24}),
+        ("loc, timedelta64[ns] + float block, mask rows & 1-col list, Series", True,
+         {"kind": "td", "layout": "mixed_float", "op": "loc", "rows": "mask", "sel": [0, 2],
+          "cols": "list1", "rhs": "series", "items": [24, 48, 72], "shift_hours": 6}),
+        ("iloc, datetime64[ns] multi-block, slice rows & 1-col list, 2D ndarray", True,
+         {"kind": "dt", "layout": "unconsolidated", "op": "iloc", "rows": "slice", "sel": [1, 2],
+          "cols": "list1", "rhs": "nd2d", "items": t3, "shift_hours": 48}),
+        ("loc, 2 datetime64[ns] cols + int block, slice rows & 2-col list, 2D ndarray", True,
+         {"kind": "dt", "layout": "mixed3", "op": "loc", "rows": "slice", "sel": [1, 2],
+          "cols": "list2", "rhs": "nd2d", "items": t3, "shift_hours": 12}),
+        ("single-block DataFrame with list keys", False,
+         {"kind": "dt", "layout": "single", "op": "loc", "rows": "list", "sel": [1, 2],
+          "cols": "list1", "rhs": "series", "items": t3, "shift_hours": 24}),
+        ("scalar column key on multi-block DataFrame", False,
+         {"kind": "dt", "layout": "mixed", "op": "loc", "rows": "list", "sel": [1, 2],
+          "cols": "scalar", "rhs": "series", "items": t3, "shift_hours": 24}),
+        ("row slice on .loc with Series RHS", False,
+         {"kind": "dt", "layout": "mixed", "op": "loc", "rows": "slice", "sel": [1, 2],
+          "cols": "list1", "rhs": "series", "items": t3, "shift_hours": 24}),
+        ("DataFrame RHS on multi-block DataFrame", False,
+         {"kind": "td", "layout": "mixed", "op": "loc", "rows": "list", "sel": [1, 2],
+          "cols": "list1", "rhs": "df", "items": [24, 48, 72], "shift_hours": 6}),
     ]
+
+
+def _make_df(p):
+    import pandas as pd
+
+    base = pd.to_datetime(p["items"]) if p["kind"] == "dt" else pd.to_timedelta([f"{h} hours" for h in p["items"]])
+    lay = p["layout"]
+    if lay == "single":
+        return pd.DataFrame({"a": base})
+    if lay == "mixed":
+        return pd.DataFrame({"a": base, "b": list(range(len(p["items"])))})
+    if lay == "mixed_float":
+        return pd.DataFrame({"a": base, "b": [float(i) for i in range(len(p["items"]))]})
+    if lay == "unconsolidated":
+        df = pd.DataFrame({"a": base})
+        df["c"] = base
+        return df
+    return pd.DataFrame({"a": base, "b": list(range(len(p["items"]))), "c": base})
+
+
+def _row_indexer(p, n):
+    import pandas as pd
+
+    sel = p["sel"]
+    if p["rows"] == "list":
+        return list(sel)
+    if p["rows"] == "mask":
+        return [i in sel for i in range(n)]
+    if p["rows"] == "index":
+        return pd.Index(sel)
+    lo, hi = min(sel), max(sel)
+    return slice(lo, hi) if p["op"] == "loc" else slice(lo, hi + 1)
+
+
+def _rhs(df, p):
+    import numpy as np
+    import pandas as pd
+
+    delta = pd.Timedelta(hours=p["shift_hours"])
+    shifted = df["a"] + delta
+    sub = shifted.iloc[p["sel"]]
+    if p["rhs"] == "series":
+        return sub.to_numpy() if p["op"] == "iloc" else shifted
+    if p["rhs"] == "df":
+        if p["cols"] == "list2":
+            return pd.DataFrame({"a": sub, "c": sub})
+        return pd.DataFrame({"a": sub})
+    col1 = sub.to_numpy().reshape(len(p["sel"]), 1)
+    return np.hstack([col1, col1]) if p["cols"] == "list2" else col1
 
 
 def observed(p):
-    import pandas as pd
+    df = _make_df(p)
+    r_idx = _row_indexer(p, len(p["items"]))
+    val = _rhs(df, p)
 
-    df = pd.DataFrame({"a": pd.to_datetime(p["times"])})
-    if p["extra"]:
-        df["b"] = 12
+    if p["op"] == "loc":
+        c_key = ["a"] if p["cols"] == "list1" else (["a", "c"] if p["cols"] == "list2" else "a")
+        df.loc[r_idx, c_key] = val
+    else:
+        c_key = [0] if p["cols"] == "list1" else ([0, 2] if p["cols"] == "list2" else 0)
+        df.iloc[r_idx, c_key] = val
 
-    rows = [1, 2] if p["rows"] == "list" else slice(1, 2)
-    cols = ["a"] if p["cols"] == "list" else "a"
-    df.loc[rows, cols] = df["a"] + pd.Timedelta(days=p["days"])
+    out = [str(v) for v in df["a"].tolist()]
+    if p["cols"] == "list2":
+        out += [str(v) for v in df["c"].tolist()]
+    return out
 
-    # Corrupted integer cells remain distinguishable from timestamp strings.
-    return [str(value) for value in df["a"].tolist()]
+
+def _fmt_td(total_hours):
+    days, hours = divmod(total_hours, 24)
+    return f"{days} days {hours:02d}:00:00"
 
 
 def expected(p):
-    # Timedelta addition shifts every timestamp by the given duration; the
-    # assignment replaces only rows 1 and 2, leaving row 0 unchanged.
-    delta = datetime.timedelta(days=p["days"])
-    result = []
-    for i, text in enumerate(p["times"]):
-        stamp = datetime.datetime.fromisoformat(text)
-        if i in (1, 2):
-            stamp += delta
-        result.append(stamp.isoformat(sep=" "))
-    return result
+    delta_h = p["shift_hours"]
+    hit = set(p["sel"])
+    col_out = []
+    for i, item in enumerate(p["items"]):
+        if p["kind"] == "dt":
+            dt = datetime.datetime.fromisoformat(item)
+            if i in hit:
+                dt += datetime.timedelta(hours=delta_h)
+            col_out.append(dt.isoformat(sep=" "))
+        else:
+            h = item + (delta_h if i in hit else 0)
+            col_out.append(_fmt_td(h))
+    return col_out + col_out if p["cols"] == "list2" else col_out

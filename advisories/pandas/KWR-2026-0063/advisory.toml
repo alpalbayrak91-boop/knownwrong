@@ -1,10 +1,10 @@
 id = "KWR-2026-0063"
 package = "pandas"
-title = "DataFrame.corr(method='kendall') returns wrong tau-b when either column has tied values"
+title = "DataFrame.corr(method='kendall') returns wrong tau-b with ties or wrong diagonal with min_periods"
 symbols = ["pandas.DataFrame.corr"]
-condition = "A complete float64 column pair passed to DataFrame.corr(method='kendall') has repeated values in x or y and a nonzero tau-b denominator; the affected Cython path mishandles those tied pairs."
-consequence = "An analyst gets a silent, plausible-looking correlation that disagrees with Series.corr and scipy.stats.kendalltau, while tests on untied continuous data never expose it."
-workaround = "Compute each affected pair with scipy.stats.kendalltau(x, y)[0], or use Series.corr(..., method='kendall') with SciPy installed."
+condition = "DataFrame.corr(method='kendall') on any numeric or bool dtype has at least one tied value in x or y among non-missing rows for a pair (including all-tied columns), or evaluates a diagonal entry where the non-missing count equals min_periods."
+consequence = "Tied pairs return a wrong correlation (and all-tied columns return 1 or -1 instead of NaN), while diagonal entries with valid count equal to min_periods return NaN instead of 1.0."
+workaround = "Compute each pair with scipy.stats.kendalltau(x, y)[0] after dropping missing rows, or use Series.corr(..., method='kendall') with SciPy installed."
 keywords = { method = "kendall" }
 kind = "wrong statistic"
 typical = "some"

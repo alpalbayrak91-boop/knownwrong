@@ -1,10 +1,10 @@
 id = "KWR-2026-0262"
 package = "pandas"
-title = "DataFrame.loc stores integer nanoseconds instead of timestamps with list indexers on multi-block frames"
-symbols = ["pandas.DataFrame.loc.__setitem__"]
-condition = "On a multi-block DataFrame, such as a datetime64[ns] column followed by an integer column, assign a datetime Series back to the datetime column using .loc with both a list of row labels and a one-element list of column labels. The selected cells become integer nanosecond values instead of timestamps."
-consequence = "Selected rows display raw nanosecond integers while untouched rows still look like timestamps, making the silent partial corruption easy to overlook."
-workaround = "Assign with a scalar column key, as in df.loc[rows, \"a\"] = values, instead of the one-element column list [\"a\"]."
+title = "DataFrame.loc and DataFrame.iloc with a column list store raw nanosecond ints in multi-block frames"
+symbols = ["pandas.DataFrame.loc.__setitem__", "pandas.DataFrame.iloc.__setitem__"]
+condition = "On a multi-block DataFrame, .loc or .iloc assigns to a list of datetime64[ns] or timedelta64[ns] columns using either a 2D ndarray (with any non-empty row selector, including a slice) or, on .loc, a Series with a non-slice row selector (list, boolean mask, or Index)."
+consequence = "Selected cells are stored as raw integer nanosecond counts (casting the column to object, or int64 when all rows are replaced) while untouched rows stay timestamps or timedeltas."
+workaround = "Assign each target column individually with a scalar column key (for example df.loc[rows, col] = values), or pass a DataFrame on the right-hand side."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/49159"

@@ -1,9 +1,9 @@
 id = "KWR-2026-0228"
 package = "polars"
-title = "DataFrame.pivot ignores the by= column of top_k_by/bottom_k_by/sort_by in custom aggregations"
+title = "DataFrame.pivot silently replaces explicit column references in aggregate_function with pl.element()"
 symbols = ["polars.DataFrame.pivot"]
-condition = "pivot() receives a custom aggregate_function using top_k_by, bottom_k_by or sort_by with by= set to a separate column, and that column would select a different value than ordering the values column itself. On affected releases the by= reference is silently ignored, so the aggregation selects the wrong row."
-consequence = "An affected cell contains a plausible value from its group but not the record selected by the by= column; other cells can be correct by coincidence, so a heaviest or lightest car table can look valid while naming the wrong vehicles."
+condition = "DataFrame.pivot() receives a custom Expr aggregate_function referencing another column, such as by= in top_k_by, bottom_k_by, or sort_by, or pl.col() in filter, arithmetic, or direct aggregation."
+consequence = "Every explicit column reference is silently replaced with the values column instead of raising an error, producing plausible but wrong cell values."
 workaround = "Aggregate first with group_by(...).agg(...) using ordinary pl.col(...) expressions, then pivot the already-aggregated frame."
 kind = "wrong rows or labels"
 typical = "rare"

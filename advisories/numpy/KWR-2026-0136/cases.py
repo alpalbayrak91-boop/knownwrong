@@ -1,63 +1,75 @@
-"""np.unravel_index reuses coordinates in later iterator buffers for large
-(N, 1) index arrays (numpy 2.3.0 through 2.5.1)."""
+"""np.unravel_index reuses coordinates in later 8192-element iterator buffers for
+intp arrays with ndim >= 2 and trailing dimension 1 (numpy 2.3.0-2.5.1, PR #31985)."""
 
-# Position 8192, the first position in the second 8192-element buffer, is
-# still correct.  Later positions in that buffer repeat its coordinate, and
-# the pattern recurs in subsequent buffers.
-SHAPE = (1000, 1000)
 BOUNDARY = 8192
 
 
 def cases():
     return [
-        ("(N,1), first entry after the buffer-start entry", True,
-         {"shape": SHAPE, "n": BOUNDARY + 2, "pos": BOUNDARY + 1,
-          "layout": "2d1"}),
-        ("(N,1), later entry in the second buffer", True,
-         {"shape": SHAPE, "n": BOUNDARY + 5, "pos": BOUNDARY + 4,
-          "layout": "2d1"}),
-        ("(N,1), later entry in the third buffer", True,
-         {"shape": SHAPE, "n": 2 * BOUNDARY + 3,
-          "pos": 2 * BOUNDARY + 2, "layout": "2d1"}),
-        ("(N,1), last entry entirely inside the first buffer", False,
-         {"shape": SHAPE, "n": BOUNDARY, "pos": BOUNDARY - 1,
-          "layout": "2d1"}),
-        ("(N,1), first entry of the second buffer", False,
-         {"shape": SHAPE, "n": BOUNDARY + 1, "pos": BOUNDARY,
-          "layout": "2d1"}),
-        ("1-D input crossing the boundary", False,
-         {"shape": SHAPE, "n": BOUNDARY + 5, "pos": BOUNDARY + 4,
-          "layout": "1d"}),
-        ("(N,2) input crossing the boundary", False,
-         {"shape": SHAPE, "n": BOUNDARY + 5, "pos": BOUNDARY + 4,
-          "layout": "2d2"}),
+        ("(N,1) intp, C order, first bad entry", True,
+         {"shape": [1000, 1000], "n": BOUNDARY + 2, "pos": BOUNDARY + 1, "layout": "2d1", "order": "C", "dtype": "intp"}),
+        ("(N,1) intp, F order, later entry", True,
+         {"shape": [1000, 1000], "n": BOUNDARY + 5, "pos": BOUNDARY + 4, "layout": "2d1", "order": "F", "dtype": "intp"}),
+        ("(N,1,1) intp, 3D target shape", True,
+         {"shape": [10, 100, 100], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "3d11", "order": "C", "dtype": "intp"}),
+        ("(N/2,2,1) intp, non-trivial leading dims", True,
+         {"shape": [1000, 1000], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "3d21", "order": "C", "dtype": "intp"}),
+        ("(N,1) intp, non-contiguous strided", True,
+         {"shape": [1000, 1000], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "noncontig", "order": "C", "dtype": "intp"}),
+        ("(N,1) intp, inside first buffer", False,
+         {"shape": [1000, 1000], "n": BOUNDARY, "pos": BOUNDARY - 1, "layout": "2d1", "order": "C", "dtype": "intp"}),
+        ("(N,1) intp, buffer start entry 8192", False,
+         {"shape": [1000, 1000], "n": BOUNDARY + 1, "pos": BOUNDARY, "layout": "2d1", "order": "C", "dtype": "intp"}),
+        ("1-D intp crossing boundary", False,
+         {"shape": [1000, 1000], "n": BOUNDARY + 5, "pos": BOUNDARY + 4, "layout": "1d", "order": "C", "dtype": "intp"}),
+        ("(N,2) intp crossing boundary", False,
+         {"shape": [1000, 1000], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "2d2", "order": "C", "dtype": "intp"}),
+        ("(N,1) int32 crossing boundary (casts in iter)", False,
+         {"shape": [1000, 1000], "n": BOUNDARY + 5, "pos": BOUNDARY + 4, "layout": "2d1", "order": "C", "dtype": "int32"}),
     ]
 
 
 def observed(p):
     import numpy as np
 
+    dt = getattr(np, p["dtype"])
     n, pos = p["n"], p["pos"]
-    flat = np.arange(n, dtype=np.intp)
     layout = p["layout"]
     if layout == "2d1":
-        indices = flat[:, None].copy()
+        indices = np.arange(n, dtype=dt)[:, None].copy()
+    elif layout == "2d1_F":
+        indices = np.arange(n, dtype=dt)[:, None].copy(order="F")
+    elif layout == "3d11":
+        indices = np.arange(n, dtype=dt)[:, None, None].copy()
+    elif layout == "3d21":
+        indices = np.arange(n, dtype=dt).reshape(-1, 2, 1).copy()
+    elif layout == "noncontig":
+        indices = np.arange(n * 2, dtype=dt)[::2, None]
+    elif layout == "1dN":
+        indices = np.arange(n, dtype=dt)[None, :].copy()
     elif layout == "2d2":
-        indices = np.stack([flat, flat], axis=1)
+        indices = np.arange(n, dtype=dt).reshape(-1, 2).copy()
     else:
-        indices = flat
+        indices = np.arange(n, dtype=dt)
 
-    rows, cols = np.unravel_index(indices, p["shape"])
-    if layout == "1d":
-        return [int(rows[pos]), int(cols[pos])]
-    return [int(rows[pos, 0]), int(cols[pos, 0])]
+    coords = np.unravel_index(indices, tuple(p["shape"]), order=p["order"])
+    return [int(c.ravel()[pos]) for c in coords]
 
 
 def expected(p):
-    # The documentation says unravel_index "Converts a flat index or array of
-    # flat indices into a tuple of coordinate arrays."  With default C order
-    # and shape (rows, cols), flat index i maps to (i // cols, i % cols).
-    # Each input starts as arange(n), so the sampled flat value equals pos.
-    i = p["pos"]
-    cols = p["shape"][1]
-    return [i // cols, i % cols]
+    val = p["pos"] * 2 if p["layout"] == "noncontig" else p["pos"]
+    shape = p["shape"]
+    if p["order"] == "C":
+        out = []
+        rem = val
+        for dim in reversed(shape):
+            out.append(rem % dim)
+            rem //= dim
+        out.reverse()
+        return out
+    out = []
+    rem = val
+    for dim in shape:
+        out.append(rem % dim)
+        rem //= dim
+    return out

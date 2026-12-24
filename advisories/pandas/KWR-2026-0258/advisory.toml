@@ -1,10 +1,10 @@
 id = "KWR-2026-0258"
 package = "pandas"
-title = "Multi-key groupby(observed=False) adds a NaN categorical-key row to another group's sum"
-symbols = ["pandas.DataFrame.groupby"]
-condition = "DataFrame.groupby(..., observed=False)[...].sum() is affected when there are at least two grouping keys, including a categorical key containing NaN and another, non-categorical key."
-consequence = "The missing-key row's value is silently added to an unrelated category (for example, 13.0 instead of 5.0), while the output keeps plausible category labels and gives no warning."
-workaround = "Use observed=True, or drop rows with missing categorical keys before grouping."
+title = "Multi-key groupby(observed=False) assigns rows with missing keys to the wrong group"
+symbols = ["pandas.DataFrame.groupby", "pandas.Series.groupby"]
+condition = "DataFrame.groupby or Series.groupby with observed=False and dropna=True combines at least one Categorical key and one non-Categorical key with missing values: any missing key when sort=True, or a missing Categorical key in a non-first non-Categorical group when sort=False."
+consequence = "Rows with missing keys are silently added to an unrelated group instead of dropped, corrupting sums, means, counts, sizes, max, last, and other aggregations with no warning."
+workaround = "Drop rows with missing grouping keys before calling groupby, or pass observed=True."
 keywords = { observed = false }
 kind = "wrong aggregate"
 typical = "rare"

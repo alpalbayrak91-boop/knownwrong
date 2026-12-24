@@ -1,11 +1,10 @@
 id = "KWR-2026-0224"
 package = "numpy"
-title = "numpy.array_split drops trailing columns for a nested list with axis=1 when rows are fewer than columns"
+title = "numpy.array_split uses len(ary) as the axis length for nested sequences on non-zero axes"
 symbols = ["numpy.array_split"]
-condition = "ary is a plain list of equal-length row lists with fewer rows than columns, indices_or_sections is a positive integer, and axis=1. Because the list has no .shape, the affected release uses len(ary) (the row count) as the length of axis 1 and never includes the trailing columns."
-consequence = "The call returns plausible-looking sub-arrays with too few columns and silently loses trailing data, which can go unnoticed without checking shapes or element counts."
-workaround = "Pass numpy.asarray(ary) instead of the plain list to numpy.array_split."
-keywords = { axis = 1 }
+condition = "ary is a rectangular nested list or tuple (2-D or higher, no .shape), axis is not 0 (after normalizing negative axis), len(ary) != shape[axis], and either len(ary) < shape[axis] (any integer n or split-index sequence) or len(ary) > shape[axis] with integer n < len(ary)."
+consequence = "array_split computes split points from len(ary) instead of shape[axis], silently dropping trailing elements when len(ary) < shape[axis] or producing mis-sized chunks and empty trailing chunks when len(ary) > shape[axis]."
+workaround = "Convert the nested sequence with numpy.asarray(ary) before calling numpy.array_split."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/numpy/numpy/issues/21476"

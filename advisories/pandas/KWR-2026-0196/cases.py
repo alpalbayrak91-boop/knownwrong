@@ -1,38 +1,64 @@
-"""MultiIndex multiplication with the deeper-indexed frame on the left can make a later .loc date slice return out-of-range rows."""
+"""MultiIndex.join (and align / binary ops calling it) leaves level arrays unsorted when left has duplicates and right adds earlier keys."""
 
 
-def _payload(first, common, cutoff, base, weight, deep_first=True, sort=False):
+def _payload(first, common, cutoff, base, weight, op="mul", deep_first=True,
+             codes=("A", "B"), sort=False, container="DataFrame"):
     return {
         "first": first,
         "common": common,
         "cutoff": cutoff,
         "base": base,
         "weight": weight,
+        "op": op,
         "deep_first": deep_first,
+        "codes": list(codes),
         "sort": sort,
+        "container": container,
     }
 
 
 def cases():
     return [
-        ("deeper frame on the left, 2019 dates", True,
-         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75)),
-        ("deeper frame on the left, 2020 dates", True,
-         _payload("2020-03-31", "2020-04-01", "2020-03-31", 50.0, 0.5)),
-        ("deeper frame on the left, 2021 dates", True,
-         _payload("2021-06-30", "2021-07-01", "2021-06-30", 8.0, 0.25)),
+        ("df.mul deep first, 2019 dates", True,
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="mul")),
+        ("df.add deep first, 2020 dates", True,
+         _payload("2020-03-31", "2020-04-01", "2020-03-31", 50.0, 0.5, op="add")),
+        ("df.sub deep first, 2021 dates", True,
+         _payload("2021-06-30", "2021-07-01", "2021-06-30", 8.0, 0.25, op="sub")),
+        ("Series.mul deep first", True,
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="mul", container="Series")),
+        ("MultiIndex.join outer dup rev", True,
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="mi_join")),
         ("shallower frame on the left", False,
-         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75,
-                  deep_first=False)),
-        ("slice includes the common date", False,
-         _payload("2020-03-31", "2020-04-01", "2020-04-01", 50.0, 0.5)),
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, deep_first=False)),
+        ("single code (no duplicate on left)", False,
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, codes=("A",))),
         ("product explicitly sorted before slicing", False,
-         _payload("2021-06-30", "2021-07-01", "2021-06-30", 8.0, 0.25,
-                  sort=True)),
+         _payload("2021-06-30", "2021-07-01", "2021-06-30", 8.0, 0.25, sort=True)),
+        ("earlier key on left (no inversion)", False,
+         _payload("2019-03-01", "2019-02-01", "2019-01-31", 100.0, 0.75, op="mi_join")),
     ]
 
 
-def observed(p):
+def _apply_op(op, a, b):
+    if op == "add":
+        return a + b
+    if op == "sub":
+        return a - b
+    if op == "mul":
+        return a * b
+    if op in ("div", "truediv"):
+        return a / b
+    if op == "floordiv":
+        return a // b
+    if op == "mod":
+        return a % b
+    if op == "pow":
+        return a ** b
+    raise ValueError("unknown op: " + str(op))
+
+
+def _build_and_run(p, force_sort=False):
     import pandas as pd
 
     shallow = pd.DataFrame({
@@ -41,29 +67,54 @@ def observed(p):
         "value": [p["base"], p["base"]],
     }).set_index(["ref", "date"])
     deep = pd.DataFrame({
-        "ref": ["ref", "ref"],
-        "date": pd.to_datetime([p["common"], p["common"]]),
-        "code": ["A", "B"],
-        "value": [p["weight"], 1.0 - p["weight"]],
+        "ref": ["ref"] * len(p["codes"]),
+        "date": pd.to_datetime([p["common"]] * len(p["codes"])),
+        "code": list(p["codes"]),
+        "value": [p["weight"] if i == 0 else 1.0 - p["weight"] for i in range(len(p["codes"]))],
     }).set_index(["ref", "date", "code"])
 
-    left, right = (deep, shallow) if p["deep_first"] else (shallow, deep)
-    joined = left.mul(right)
-    if p["sort"]:
-        joined = joined.sort_index()
+    if p["op"] == "mi_join":
+        left_idx = deep.droplevel("code").index if p["deep_first"] else shallow.index
+        right_idx = shallow.index if p["deep_first"] else deep.droplevel("code").index
+        res_idx = left_idx.join(right_idx, how="outer")
+        if force_sort or p["sort"]:
+            res_idx = pd.MultiIndex.from_tuples(sorted(res_idx.tolist()), names=res_idx.names)
+        return {
+            "levels": [lvl.strftime("%Y-%m-%d").tolist() if hasattr(lvl, "strftime") else [str(x) for x in lvl.tolist()]
+                       for lvl in res_idx.levels],
+        }
 
+    left, right = (deep, shallow) if p["deep_first"] else (shallow, deep)
+    if p["container"] == "Series":
+        left_s, right_s = left["value"], right["value"]
+        joined = getattr(left_s, p["op"])(right_s).to_frame("value")
+    else:
+        joined = getattr(left, p["op"])(right)
+    if force_sort or p["sort"]:
+        joined = joined.sort_index()
     codes = ["A"]
-    result = (joined.query("code in @codes")
+    sliced = (joined.query("code in @codes")
                     .reset_index("ref", drop=True)
                     .get("value")
                     .loc[:p["cutoff"]])
-    return [float(value) for value in result.tolist()]
+    return {
+        "levels": [lvl.strftime("%Y-%m-%d").tolist() if hasattr(lvl, "strftime") else [str(x) for x in lvl.tolist()]
+                   for lvl in joined.index.levels],
+        "sliced": [float(v) for v in sliced.tolist()],
+    }
+
+
+def observed(p):
+    return _build_and_run(p, force_sort=False)
 
 
 def expected(p):
-    # Alignment on the shared (ref, date) levels leaves one code-A product,
-    # base * weight, at the common date. Label slices include the stop
-    # ("both the start and the stop are included"), so that row survives iff
-    # common <= cutoff. ISO-formatted dates compare chronologically as strings.
-    product = p["base"] * p["weight"]
-    return [product] if p["common"] <= p["cutoff"] else []
+    dates = sorted({p["first"], p["common"]})
+    if p["op"] == "mi_join":
+        return {"levels": [["ref"], dates]}
+    codes_sorted = sorted(p["codes"])
+    levels = [["ref"], dates, codes_sorted]
+    left_val, right_val = (p["weight"], p["base"]) if p["deep_first"] else (p["base"], p["weight"])
+    val = float(_apply_op(p["op"], left_val, right_val))
+    sliced = [val] if p["common"] <= p["cutoff"] else []
+    return {"levels": levels, "sliced": sliced}
