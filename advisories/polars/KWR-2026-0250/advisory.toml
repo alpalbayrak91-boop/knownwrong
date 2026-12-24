@@ -1,11 +1,11 @@
 id = "KWR-2026-0250"
 package = "polars"
-title = "DataFrame.write_csv repeats earlier float values with both float_scientific and decimal_comma enabled"
-symbols = ["polars.DataFrame.write_csv"]
-condition = "DataFrame.write_csv is called with float_scientific=True, decimal_comma=True, and separator=';' on a DataFrame with at least two rows and float columns."
-consequence = "The returned CSV silently contains accumulated numeric text after the first row, so a saved file can be malformed or misread without any error."
-workaround = "Set float_scientific=False when using decimal_comma=True, or write with decimal points and replace only the float fields' decimal points afterward."
-keywords = { float_scientific = true, decimal_comma = true, separator = ";" }
+title = "write_csv and sink_csv concatenate prior floats when float_scientific and decimal_comma have no precision"
+symbols = ["polars.DataFrame.write_csv", "polars.LazyFrame.sink_csv"]
+condition = "write_csv or sink_csv is called with float_scientific=True, decimal_comma=True, and float_precision=None (default) on a frame with at least one Float32 or Float64 column containing two or more non-null values, for any separator."
+consequence = "The scratch buffer is never cleared between rows, so each float cell appends to all earlier float values in that column without error."
+workaround = "Write with decimal_comma=False and replace '.' with ',' in float fields, or set float_scientific=False or an explicit float_precision."
+keywords = { float_scientific = true, decimal_comma = true }
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/29641"

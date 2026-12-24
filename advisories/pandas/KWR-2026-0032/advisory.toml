@@ -1,10 +1,17 @@
 id = "KWR-2026-0032"
 package = "pandas"
-title = "Subtracting BusinessHour can skip the opening time and return the previous business day's close"
-symbols = ["pandas.tseries.offsets.BusinessHour.__rsub__", "pandas.tseries.offsets.CustomBusinessHour.__rsub__"]
-condition = "On a business day, subtracting n * BusinessHour (or n * CustomBusinessHour), for a positive integer n, from a Timestamp inside the business session whose time-of-day is exactly start + n hours; the result should be that session's opening time."
-consequence = "The result is the previous business day's closing time instead of the current session's opening time (e.g. Friday 17:00 instead of Monday 09:00), without raising an exception."
-workaround = "When the result is known to remain within the same business session, replace the offset subtraction with ts - pd.Timedelta(hours=n)."
+title = "Subtracting BusinessHour or adding negative BusinessHour skips opening time to the previous close"
+symbols = [
+    "pandas.tseries.offsets.BusinessHour.__rsub__",
+    "pandas.tseries.offsets.CustomBusinessHour.__rsub__",
+    "pandas.tseries.offsets.BusinessHour.__radd__",
+    "pandas.tseries.offsets.CustomBusinessHour.__radd__",
+    "pandas.tseries.offsets.BusinessHour.__add__",
+    "pandas.tseries.offsets.CustomBusinessHour.__add__",
+]
+condition = "For daytime business hours (start < end), stepping backward by n > 0 business hours (via ts - off, ts + BusinessHour(-n), or BusinessHour(-n) + ts, including CustomBusinessHour, multi-day spans, and holidays) from a Timestamp strictly inside an active session lands exactly on a session's start time."
+consequence = "The result is the previous business session's closing time instead of the target session's opening time (for example Friday 17:00 instead of Monday 09:00), with no warning or error."
+workaround = "Add 1 nanosecond before applying the backward offset and subtract 1 nanosecond afterward: (ts + pd.Timedelta(nanoseconds=1) - off) - pd.Timedelta(nanoseconds=1)."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/33682"

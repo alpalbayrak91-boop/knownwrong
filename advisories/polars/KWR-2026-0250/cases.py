@@ -1,37 +1,62 @@
-"""polars write_csv accumulates scientific float text when decimal_comma=True."""
+"""polars write_csv and sink_csv accumulate scientific float text when decimal_comma=True and float_precision=None."""
 
 
 def cases():
     return [
-        ("three floats, both flags", True,
-         {"cols": {"a": [1.5, 2.5, 3.5]}, "sci": True, "comma": True, "sep": ";"}),
-        ("two floats, both flags", True,
-         {"cols": {"a": [0.25, 4.0]}, "sci": True, "comma": True, "sep": ";"}),
-        ("two columns, both flags", True,
-         {"cols": {"a": [1.5, 2.5], "b": [10.0, 20.0]},
-          "sci": True, "comma": True, "sep": ";"}),
-        ("scientific only, no comma", False,
-         {"cols": {"a": [1.5, 2.5, 3.5]}, "sci": True, "comma": False, "sep": ";"}),
-        ("comma only, no scientific", False,
-         {"cols": {"a": [1.5, 2.5, 3.5]}, "sci": False, "comma": True, "sep": ";"}),
-        ("neither flag", False,
-         {"cols": {"a": [1.5, 2.5, 3.5]}, "sci": False, "comma": False, "sep": ";"}),
+        ("three Float64 values, semicolon separator", True,
+         {"op": "write_csv", "dtype": "Float64", "cols": {"a": [1.5, 2.5, 3.5]},
+          "sci": True, "comma": True, "prec": None, "sep": ";"}),
+        ("Float32 with tab separator and middle null", True,
+         {"op": "write_csv", "dtype": "Float32", "cols": {"a": [1.5, None, 3.5]},
+          "sci": True, "comma": True, "prec": None, "sep": "\t"}),
+        ("sink_csv two columns, pipe separator", True,
+         {"op": "sink_csv", "dtype": "Float64", "cols": {"a": [1.5, 2.5], "b": [10.0, 20.0]},
+          "sci": True, "comma": True, "prec": None, "sep": "|"}),
+        ("explicit float_precision avoids bug", False,
+         {"op": "write_csv", "dtype": "Float64", "cols": {"a": [1.5, 2.5, 3.5]},
+          "sci": True, "comma": True, "prec": 2, "sep": ";"}),
+        ("scientific only, no decimal_comma", False,
+         {"op": "write_csv", "dtype": "Float64", "cols": {"a": [1.5, 2.5, 3.5]},
+          "sci": True, "comma": False, "prec": None, "sep": ";"}),
+        ("decimal_comma only, no float_scientific", False,
+         {"op": "write_csv", "dtype": "Float64", "cols": {"a": [1.5, 2.5, 3.5]},
+          "sci": False, "comma": True, "prec": None, "sep": ";"}),
+        ("only one non-null float row", False,
+         {"op": "write_csv", "dtype": "Float64", "cols": {"a": [1.5, None]},
+          "sci": True, "comma": True, "prec": None, "sep": ";"}),
     ]
 
 
 def observed(p):
+    import io
     import polars as pl
-    df = pl.DataFrame(p["cols"])
-    return df.write_csv(
+
+    dtype = getattr(pl, p["dtype"])
+    df = pl.DataFrame({k: pl.Series(v, dtype=dtype) for k, v in p["cols"].items()})
+    kwargs = dict(
         float_scientific=p["sci"],
         decimal_comma=p["comma"],
+        float_precision=p["prec"],
         separator=p["sep"],
     )
+    if p["op"] == "sink_csv":
+        buf = io.BytesIO()
+        df.lazy().sink_csv(buf, **kwargs)
+        return buf.getvalue().decode()
+    return df.write_csv(**kwargs)
 
 
-def scientific(value):
-    # The case values are positive and nonzero. Start with Python's shortest
-    # round-tripping decimal and move its point to leave one leading digit.
+def _fmt_float(value, sci, prec):
+    if value is None:
+        return ""
+    if prec is not None:
+        if sci:
+            mant, exp = f"{value:.{prec}e}".split("e")
+            return f"{mant}e{int(exp)}"
+        return f"{value:.{prec}f}"
+    if not sci:
+        text = repr(float(value))
+        return text[:-2] if text.endswith(".0") else text
     text = repr(float(value)).lower()
     mantissa, marker, exponent_text = text.partition("e")
     exponent = int(exponent_text) if marker else 0
@@ -45,19 +70,19 @@ def scientific(value):
 
 
 def expected(p):
-    # CSV output has one header followed by each input row exactly once.
-    # float_scientific writes mantissa + "e" + an unpadded integer exponent;
-    # decimal_comma means "use a comma as decimal separator instead of a point".
     names = list(p["cols"])
     row_count = len(p["cols"][names[0]])
     lines = [p["sep"].join(names)]
     for i in range(row_count):
         fields = []
         for name in names:
-            value = float(p["cols"][name][i])
-            text = scientific(value) if p["sci"] else repr(value)
-            if p["comma"]:
-                text = text.replace(".", ",")
+            v = p["cols"][name][i]
+            if p["dtype"] == "Int64":
+                text = "" if v is None else str(v)
+            else:
+                text = _fmt_float(v, p["sci"], p["prec"])
+                if p["comma"]:
+                    text = text.replace(".", ",")
             fields.append(text)
         lines.append(p["sep"].join(fields))
     return "\n".join(lines) + "\n"

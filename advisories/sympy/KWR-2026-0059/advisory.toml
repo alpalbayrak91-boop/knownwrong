@@ -1,10 +1,10 @@
 id = "KWR-2026-0059"
 package = "sympy"
-title = "Sum.expand() splits a convergent infinite sum into divergent infinite sums"
-symbols = ["sympy.Sum.expand"]
-condition = "expand() is called on a convergent Sum with an infinite bound whose summand is an additive combination of terms that each diverge, as in Sum(-log(1 + 3/(4*k)) + 3/(4*k), (k, 1, oo))."
-consequence = "The expanded expression is not equivalent to the original convergent sum: it combines divergent series, so later numerical evaluation can return nan instead of the finite value."
-workaround = "Do not call expand() on the Sum; evaluate the unexpanded Sum directly (e.g. expr.evalf()) or expand the summand before building the Sum."
+title = "expand splits infinite Sum and Integral objects into separate divergent sums or integrals"
+symbols = ["sympy.Sum.expand", "sympy.Integral.expand", "sympy.expand"]
+condition = "Calling expand() (with basic=True, the default) on a Sum or Integral that has at least one infinite limit (oo or -oo) and whose expanded summand or integrand is a commutative sum of terms that individually diverge."
+consequence = "The infinite Sum or Integral is split into separate divergent pieces, so later evaluation with doit() or evalf() can silently return nan instead of the finite value."
+workaround = "Pass basic=False to expand(), or expand the summand or integrand first and rebuild Sum(expr.function.expand(), *expr.limits) or Integral(...)."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/21151"

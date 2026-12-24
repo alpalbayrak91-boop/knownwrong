@@ -1,10 +1,10 @@
 id = "KWR-2026-0260"
 package = "pandas"
-title = "DataFrame.compare returns NaN for the NumPy-dtype side when the matching column is a nullable extension dtype"
-symbols = ["pandas.DataFrame.compare"]
-condition = "With keep_equal=False (the default), the same column has a NumPy dtype in one frame and a nullable extension dtype in the other, and at least one compared row differs. The NumPy-dtype frame's differing entries come back as NaN; the extension-dtype side is correct."
-consequence = "A reviewer sees only the extension-dtype side of each mismatch and can mistake the missing NumPy-dtype values for absent data, while the row and column labels still look normal."
-workaround = "Cast the nullable extension column to the NumPy dtype before calling compare so both frames use NumPy dtypes for that column."
+title = "DataFrame.compare, where, and mask drop NumPy values when combined with nullable extension dtypes"
+symbols = ["pandas.DataFrame.compare", "pandas.DataFrame.where", "pandas.DataFrame.mask"]
+condition = "DataFrame.compare with keep_equal=False compares a NumPy-dtype column against a nullable extension-dtype column with at least one differing row; or DataFrame.where or DataFrame.mask is given a nullable boolean condition on a NumPy-dtype column."
+consequence = "In compare, differing NumPy-dtype values become NaN. In where and mask, the nullable boolean condition is treated as all False (where) or all True (mask), silently replacing every value in the NumPy-dtype column with other/NaN."
+workaround = "For compare, cast the NumPy-dtype column to the matching nullable extension dtype (preserving pd.NA semantics), or pass keep_equal=True. For where and mask, convert the nullable boolean condition to NumPy bool (filling NA with False for where, True for mask)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/44014"

@@ -1,11 +1,11 @@
 id = "KWR-2026-0176"
 package = "numpy"
-title = "np.cov(rowvar=False) returns a scalar, not a covariance matrix, for one observation of several variables"
-symbols = ["numpy.cov"]
-condition = "With ddof=0 and rowvar=False, the input is 2-D with shape (1, n_variables), where n_variables > 1: one observation of several variables."
-consequence = "The analyst receives a scalar, sometimes the nonzero variance across the row, instead of an all-zero covariance matrix, and broadcasting can hide the error downstream."
-workaround = "Transpose the input to shape (n_variables, 1) and call np.cov with rowvar=True and ddof=0."
-keywords = { rowvar = false, ddof = 0 }
+title = "np.cov and np.corrcoef with rowvar=False return a scalar for one observation of multiple variables"
+symbols = ["numpy.cov", "numpy.corrcoef"]
+condition = "rowvar=False is passed and the input is 2-D with shape (1, n_variables) where n_variables > 1 (one observation of multiple variables). Both np.cov (for any ddof or bias) and np.corrcoef (with non-constant row values; constant rows warn) are affected."
+consequence = "The call silently returns a scalar computed across the single row instead of an (n_variables, n_variables) matrix, and no warning is emitted on affected releases."
+workaround = "Transpose the input to shape (n_variables, 1) and call np.cov or np.corrcoef with rowvar=True (keeping the same ddof or bias)."
+keywords = { rowvar = false }
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/numpy/numpy/issues/27658"

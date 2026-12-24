@@ -1,10 +1,10 @@
 id = "KWR-2026-0194"
 package = "pandas"
-title = "DataFrame.convert_dtypes() turns bytes into strings like b'abc' instead of preserving them"
-symbols = ["pandas.DataFrame.convert_dtypes"]
-condition = "An object-dtype column consists entirely of Python bytes objects and convert_dtypes() is called with the default infer_objects=True and convert_string=True; each bytes value is replaced by its repr text, so b'abc' becomes \"b'abc'\"."
-consequence = "A binary column silently becomes text containing literal b'...' reprs, so byte comparisons and decoding fail while the displayed values still look related to the input."
-workaround = "On an affected release, exclude bytes columns from convert_dtypes() and convert only the other columns."
+title = "DataFrame.convert_dtypes and Series.convert_dtypes turn bytes into repr strings like \"b'abc'\""
+symbols = ["pandas.DataFrame.convert_dtypes", "pandas.Series.convert_dtypes"]
+condition = "A column or Series contains only Python bytes values (plus optional missing values like None, NaN, or pd.NA) and convert_dtypes() is called with convert_string=True (the default). Fixed-width NumPy byte arrays ('S' dtype) are also affected in DataFrame.convert_dtypes."
+consequence = "Each bytes value is silently replaced by its repr string (for example, b'abc' becomes \"b'abc'\") with string dtype, breaking byte comparisons and decoding."
+workaround = "Pass convert_string=False to convert_dtypes(), or skip bytes columns when calling convert_dtypes()."
 kind = "wrong conversion"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/43183"
