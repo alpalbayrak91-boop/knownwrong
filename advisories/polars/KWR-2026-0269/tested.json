@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 121
+     "wrong": 106
     },
     "other": {
-     "right": 279
+     "right": 294
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 121
+    "right": 106
    },
-   "wrong_without_warning": 121
+   "wrong_without_warning": 106
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 121
+     "right": 106
     },
     "other": {
-     "right": 279
+     "right": 294
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[0]",
-     "observed": "[0]",
+     "expected": "[1, 0, 0]",
+     "observed": "[1, 0, 0]",
      "outcome": "right",
-     "payload": "{'key': ['k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0'], 'val': ['y', 'd', 'd', 'x', 'd', 'x', 'b'], 'op': 'arg_max', 'dtype': 'Binary'}"
+     "payload": "{'key': ['k3', 'k2', 'k3', 'k1'], 'val': [None, 'c', 'y', ''], 'op': 'arg_max', 'dtype': 'String'}"
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[0, 0, 0, 0, 0]",
+     "observed": "[0, 0, 0, 0, 0]",
      "outcome": "right",
-     "payload": "{'key': ['k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0'], 'val': [None, 'c', None, None, None, 'y', None, 'd', 'd'], 'op': 'arg_min', 'dtype': 'Binary'}"
+     "payload": "{'key': ['k1', 'k4', 'k4', 'k0', 'k3', 'k1', 'k2', 'k0'], 'val': ['y', 'z', None, 'd', '', 'y', '', None], 'op': 'arg_min', 'dtype': 'Binary'}"
     },
     {
      "applies": true,
-     "expected": "[0, 0]",
-     "observed": "[0, 0]",
+     "expected": "[0, 0, None]",
+     "observed": "[0, 0, None]",
      "outcome": "right",
-     "payload": "{'key': ['k1', 'k0', 'k1', 'k0', 'k0', 'k1', 'k1', 'k1'], 'val': ['b', 'a', 'z', 'c', 'd', 'b', 'z', 'z'], 'op': 'arg_min', 'dtype': 'Binary'}"
+     "payload": "{'key': ['k2', 'k0', 'k1', 'k2'], 'val': ['z', 'c', None, None], 'op': 'arg_min', 'dtype': 'String'}"
     },
     {
      "applies": true,
-     "expected": "[0]",
-     "observed": "[0]",
+     "expected": "[0, None, 0, None]",
+     "observed": "[0, None, 0, None]",
      "outcome": "right",
-     "payload": "{'key': ['k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0', 'k0'], 'val': ['z', 'x', 'a', 'z', 'a', 'z', 'd', 'd', 'b', 'z'], 'op': 'arg_max', 'dtype': 'Binary'}"
+     "payload": "{'key': ['k2', 'k2', 'k3', 'k2', 'k0', 'k1', 'k2', 'k0', 'k0', 'k0'], 'val': ['x', None, None, None, 'z', None, None, 'z', 'd', None], 'op': 'arg_max', 'dtype': 'Binary'}"
     },
     {
      "applies": true,
-     "expected": "[3, 0, 0, 0]",
-     "observed": "[3, 0, 0, 0]",
+     "expected": "[1, None]",
+     "observed": "[1, None]",
      "outcome": "right",
-     "payload": "{'key': ['k2', 'k2', 'k3', 'k2', 'k0', 'k1', 'k2', 'k0', 'k0'], 'val': ['c', 'c', 'c', 'a', 'x', 'a', 'z', 'x', 'd'], 'op': 'arg_max', 'dtype': 'Binary'}"
+     "payload": "{'key': ['k0', 'k1', 'k0', 'k1'], 'val': [None, None, 'a', None], 'op': 'arg_max', 'dtype': 'Binary'}"
     },
     {
      "applies": true,
-     "expected": "[2, 0]",
-     "observed": "[2, 0]",
+     "expected": "[1, 1, 1, None]",
+     "observed": "[1, 1, 1, None]",
      "outcome": "right",
-     "payload": "{'key': ['k1', 'k0', 'k1', 'k0', 'k1', 'k1', 'k0'], 'val': [None, 'z', 'b', None, 'd', None, 'a'], 'op': 'arg_max', 'dtype': 'Binary'}"
+     "payload": "{'key': ['k0', 'k0', 'k0', 'k0', 'k2', 'k2', 'k3', 'k3', 'k1', 'k0'], 'val': [None, 'b', None, None, None, 'd', None, 'd', None, None], 'op': 'arg_min', 'dtype': 'Binary'}"
     }
    ],
    "workaround": {
-    "right": 121
+    "right": 106
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "broken: [1, 0]\nfixed: [1, 0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

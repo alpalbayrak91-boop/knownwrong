@@ -72,7 +72,7 @@
     {
      "applies": true,
      "expected": "0.0",
-     "observed": "4.440892098500626e-16",
+     "observed": "2.220446049250313e-16",
      "outcome": "right",
      "payload": "{'api': 'solve_ivp_sol', 'ode': 'damped_trig', 'rate': -0.5, 't0': 0.0, 'tf': 2.45, 'method': 'LSODA', 'rtol': 1e-06, 'atol': 1e-09, 'single_step': False}"
     },
@@ -94,5 +94,5 @@
    "output": "0.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

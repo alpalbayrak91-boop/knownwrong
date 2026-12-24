@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 155
+     "wrong": 171
     },
     "other": {
-     "right": 245
+     "right": 229
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 155
+    "right": 171
    },
-   "wrong_without_warning": 155
+   "wrong_without_warning": 171
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 155
+     "right": 171
     },
     "other": {
-     "right": 245
+     "right": 229
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "36893488147419103236",
-     "observed": "36893488147419103236",
+     "expected": "1267650600228229401496703206330",
+     "observed": "1267650600228229401496703206330",
      "outcome": "right",
-     "payload": "{'small': 2, 'dtype': 'Int64', 'big': 18446744073709551618, 'op': 'mul', 'as_col': False}"
+     "payload": "{'small': -10, 'dtype': 'Int64', 'big': 1267650600228229401496703206320, 'op': 'sub', 'as_col': True}"
     },
     {
      "applies": true,
-     "expected": "36893488147419103262",
-     "observed": "36893488147419103262",
+     "expected": "-9223372036854775911",
+     "observed": "-9223372036854775911",
      "outcome": "right",
-     "payload": "{'small': 2, 'dtype': 'UInt16', 'big': 18446744073709551631, 'op': 'mul', 'as_col': False}"
+     "payload": "{'small': -10, 'dtype': 'Int16', 'big': -9223372036854775901, 'op': 'add', 'as_col': True}"
     },
     {
      "applies": true,
-     "expected": "-158456325028528675187087900782",
-     "observed": "-158456325028528675187087900782",
+     "expected": "18446744073709551689",
+     "observed": "18446744073709551689",
      "outcome": "right",
-     "payload": "{'small': 1, 'dtype': 'UInt8', 'big': -158456325028528675187087900782, 'op': 'mul', 'as_col': True}"
+     "payload": "{'small': 2, 'dtype': 'UInt64', 'big': 18446744073709551691, 'op': 'sub', 'as_col': False}"
     },
     {
      "applies": true,
-     "expected": "-73786976294838206944",
-     "observed": "-73786976294838206944",
+     "expected": "-9223372036854775822",
+     "observed": "-9223372036854775822",
      "outcome": "right",
-     "payload": "{'small': 1, 'dtype': 'Int32', 'big': -73786976294838206944, 'op': 'mul', 'as_col': True}"
+     "payload": "{'small': 2, 'dtype': 'UInt16', 'big': -9223372036854775820, 'op': 'sub', 'as_col': False}"
     },
     {
      "applies": true,
-     "expected": "18446744073709551696",
-     "observed": "18446744073709551696",
+     "expected": "309485009821345068724781557",
+     "observed": "309485009821345068724781557",
      "outcome": "right",
-     "payload": "{'small': 4, 'dtype': 'UInt64', 'big': 18446744073709551700, 'op': 'sub', 'as_col': True}"
+     "payload": "{'small': 1, 'dtype': 'UInt32', 'big': 309485009821345068724781557, 'op': 'mul', 'as_col': False}"
     },
     {
      "applies": true,
-     "expected": "396140812571321687967719755840",
-     "observed": "396140812571321687967719755840",
+     "expected": "37778931862957161709741",
+     "observed": "37778931862957161709741",
      "outcome": "right",
-     "payload": "{'small': 5, 'dtype': 'UInt8', 'big': 79228162514264337593543951168, 'op': 'mul', 'as_col': False}"
+     "payload": "{'small': -1, 'dtype': 'Int8', 'big': 37778931862957161709740, 'op': 'sub', 'as_col': False}"
     }
    ],
    "workaround": {
-    "right": 155
+    "right": 171
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "broken: 1180591620717411303425\nfixed: 1180591620717411303425\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

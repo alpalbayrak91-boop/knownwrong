@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 196
+     "wrong": 127
     },
     "other": {
-     "right": 204
+     "right": 273
     }
    },
    "python": "3.14.11",
@@ -16,13 +16,13 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 196
+    "right": 127
    },
-   "wrong_without_warning": 196
+   "wrong_without_warning": 127
   },
   "example": {
    "ok": true,
-   "output": "j0(1e+10) = 2.175589e-06\nj0(1e+16) = -4.996099e-09\nj0(-1e+16) = -4.996099e-09\njv(0, 1e16) = -4.996099e-09\n"
+   "output": "-4.996099e-09\n"
   }
  },
  "fixed": {
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 196
+     "right": 127
     },
     "other": {
-     "right": 204
+     "right": 273
     }
    },
    "python": "3.14.11",
@@ -43,56 +43,56 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "1.370775041333397e-08",
-     "observed": "1.370775041333397e-08",
+     "expected": "-2.4252454031827274e-12",
+     "observed": "-2.4252454031827274e-12",
      "outcome": "right",
-     "payload": "{'func': 'j0', 'x': -2758392937517314.5}"
+     "payload": "{'func': 'jv0', 'x': -4.395333770083281e+18}"
     },
     {
      "applies": true,
-     "expected": "6.612565230952432e-11",
-     "observed": "6.612565230952432e-11",
+     "expected": "7.131092813574063e-10",
+     "observed": "7.131092813574064e-10",
      "outcome": "right",
-     "payload": "{'func': 'j0', 'x': 7.32734011828295e+19}"
+     "payload": "{'func': 'jv1', 'x': -9.596721024213476e+17}"
     },
     {
      "applies": true,
-     "expected": "7.729641412485159e-12",
-     "observed": "7.729641412485159e-12",
+     "expected": "-1.2750466390241285e-09",
+     "observed": "-1.2750466390241287e-09",
      "outcome": "right",
-     "payload": "{'func': 'jv', 'x': -8.928664828330005e+21}"
+     "payload": "{'func': 'j1', 'x': 5348837262609685.0}"
     },
     {
      "applies": true,
-     "expected": "-1.1871500311711345e-11",
-     "observed": "-1.1871500311711345e-11",
+     "expected": "-3.8795308688324627e-10",
+     "observed": "-3.8795308688324627e-10",
      "outcome": "right",
-     "payload": "{'func': 'j0', 'x': 4.517189017095302e+21}"
+     "payload": "{'func': 'yv0', 'x': 2.6256695695235274e+17}"
     },
     {
      "applies": true,
-     "expected": "-1.0286893745540118e-06",
-     "observed": "-1.0286893745540116e-06",
+     "expected": "7.292555503866932e-11",
+     "observed": "7.292555503866934e-11",
      "outcome": "right",
-     "payload": "{'func': 'j0', 'x': 177458260667.88284}"
+     "payload": "{'func': 'yv0', 'x': 1.5849876876415017e+18}"
     },
     {
      "applies": true,
-     "expected": "7.993802073205454e-11",
-     "observed": "7.993802073205455e-11",
+     "expected": "2.1595893680467754e-09",
+     "observed": "2.1595893680467754e-09",
      "outcome": "right",
-     "payload": "{'func': 'jv', 'x': 6.0367266643248415e+19}"
+     "payload": "{'func': 'j1', 'x': 1.1124514414059275e+17}"
     }
    ],
    "workaround": {
-    "right": 196
+    "right": 127
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
-   "output": "j0(1e+10) = 2.175592e-06\nj0(1e+16) = 8.661428e-10\nj0(-1e+16) = 8.661428e-10\njv(0, 1e16) = 8.661428e-10\n"
+   "output": "8.661428e-10\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

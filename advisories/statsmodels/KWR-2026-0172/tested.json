@@ -62,13 +62,13 @@
     {
      "applies": true,
      "expected": "[4.2667, 11.2467, 9.6867]",
-     "observed": "[4.266699999999996, 11.246699999999997, 9.686699999999997]",
+     "observed": "[4.266699999999994, 11.246699999999995, 9.686699999999995]",
      "outcome": "right",
      "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 8.4, 'init': [-4.1333, 2.8467, 1.2867]}"
     },
     {
      "expected": "[4.2667, 11.2467, 9.6867]",
-     "observed": "[9.686699999999997, 11.246157999999996, 4.2661580541999955]",
+     "observed": "[9.686699999999995, 11.246157999999994, 4.266158054199994]",
      "outcome": "wrong",
      "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 8.4, 'init': [-4.1333, 2.8467, 1.2867]}",
      "workaround": true
@@ -103,5 +103,5 @@
    "output": "first cycle fitted: [20.0, 10.0, 5.0, 12.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

@@ -5,20 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 78
+     "right": 46,
+     "wrong": 93
     },
     "other": {
-     "right": 322
+     "right": 261
     }
    },
    "python": "3.12.16",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-inf, -inf]",
+     "observed": "[-inf, -inf]",
+     "outcome": "right",
+     "payload": "{'values': [-inf, -inf], 'window': 5, 'min_samples': 1, 'op': 'sum', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, -inf, -inf, -inf, -inf, -inf]",
+     "observed": "[None, -inf, -inf, -inf, -inf, -inf]",
+     "outcome": "right",
+     "payload": "{'values': [-inf, -10.0, None, None, -inf, 2.0], 'window': 5, 'min_samples': 2, 'op': 'sum', 'dtype': 'f32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, 1.0, None, None, -inf]",
+     "observed": "[None, None, 1.0, None, None, -inf]",
+     "outcome": "right",
+     "payload": "{'values': [None, 1.0, 0.0, None, -inf, -5.0], 'window': 2, 'min_samples': 2, 'op': 'sum', 'dtype': 'f32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, -20.0, -inf, -inf, -inf, -2.0, 0.0, 2.0]",
+     "observed": "[None, -20.0, -inf, -inf, -inf, -2.0, 0.0, 2.0]",
+     "outcome": "right",
+     "payload": "{'values': [-10.0, -10.0, -inf, -inf, -1.0, -1.0, 1.0, 1.0], 'window': 2, 'min_samples': 2, 'op': 'sum', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, -5.0, 0.0, -inf, -inf]",
+     "observed": "[None, None, -5.0, 0.0, -inf, -inf]",
+     "outcome": "right",
+     "payload": "{'values': [None, -5.0, 0.0, 5.0, -inf, 1.0], 'window': 5, 'min_samples': 2, 'op': 'sum', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, 0.0, 5.0, 15.0, nan, nan, nan, nan, nan, 1.0, 11.0]",
+     "observed": "[None, None, 0.0, 5.0, 15.0, nan, nan, nan, nan, nan, 1.0, 11.0]",
+     "outcome": "right",
+     "payload": "{'values': [-5.0, 0.0, 5.0, 0.0, 10.0, nan, 5.0, nan, 0.0, 0.0, 1.0, 10.0], 'window': 3, 'min_samples': 3, 'op': 'sum', 'dtype': 'f64'}"
+    }
+   ],
    "workaround": {
-    "right": 78
+    "right": 139
    },
-   "wrong_without_warning": 78
+   "wrong_without_warning": 93
   },
   "example": {
    "ok": true,
@@ -31,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 78
+     "right": 139
     },
     "other": {
-     "right": 322
+     "right": 261
     }
    },
    "python": "3.12.16",
@@ -43,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, -2.0, 4.0, inf, inf, 13.0, None, None]",
-     "observed": "[None, -2.0, 4.0, inf, inf, 13.0, None, None]",
+     "expected": "[-inf, -inf]",
+     "observed": "[-inf, -inf]",
      "outcome": "right",
-     "payload": "{'values': [-2.0, 0.0, 4.0, inf, 5.0, 8.0, None, None], 'window': 2, 'min_samples': 2, 'op': 'sum', 'dtype': 'f64'}"
+     "payload": "{'values': [-inf, -inf], 'window': 5, 'min_samples': 1, 'op': 'sum', 'dtype': 'f64'}"
     },
     {
      "applies": true,
-     "expected": "[None, inf, inf, inf, inf, inf, 5.333333333333333, 3.6666666666666665]",
-     "observed": "[None, inf, inf, inf, inf, inf, 5.333333492279053, 3.6666667461395264]",
+     "expected": "[None, -inf, -inf, -inf, -inf, -1.0, -inf, -inf, -inf, -inf]",
+     "observed": "[None, -inf, -inf, -inf, -inf, -1.0, -inf, -inf, -inf, -inf]",
      "outcome": "right",
-     "payload": "{'values': [inf, 9.0, inf, 0.0, None, 6.0, 10.0, -5.0], 'window': 4, 'min_samples': 2, 'op': 'mean', 'dtype': 'f32'}"
+     "payload": "{'values': [-inf, 5.0, -1.0, 0.0, 5.0, -10.0, -inf, -inf, 0.0, 5.0], 'window': 5, 'min_samples': 2, 'op': 'sum', 'dtype': 'f32'}"
     },
     {
      "applies": true,
-     "expected": "[None, 7.5, 6.0, -1.0, 1.0, 3.0, -inf, -inf, None, None]",
-     "observed": "[None, 7.5, 6.0, -1.0, 1.0, 3.0, -inf, -inf, None, None]",
+     "expected": "[10.0, 10.0, inf, inf, inf, inf]",
+     "observed": "[10.0, 10.0, inf, inf, inf, inf]",
      "outcome": "right",
-     "payload": "{'values': [6.0, 9.0, 3.0, -5.0, 7.0, -1.0, -inf, 8.0, None, None], 'window': 2, 'min_samples': 2, 'op': 'mean', 'dtype': 'f32'}"
+     "payload": "{'values': [10.0, None, inf, None, inf, 5.0], 'window': 5, 'min_samples': 1, 'op': 'sum', 'dtype': 'f32'}"
     },
     {
      "applies": true,
-     "expected": "[None, None, -inf, -inf]",
-     "observed": "[None, None, -inf, -inf]",
+     "expected": "[2.0, 12.0, 12.0, -inf, -inf, -inf, -inf, -17.0]",
+     "observed": "[2.0, 12.0, 12.0, -inf, -inf, -inf, -inf, -17.0]",
      "outcome": "right",
-     "payload": "{'values': [5.0, None, -inf, 2.0], 'window': 3, 'min_samples': 2, 'op': 'sum', 'dtype': 'f64'}"
+     "payload": "{'values': [2.0, 10.0, 0.0, -inf, -10.0, -5.0, -1.0, -1.0], 'window': 4, 'min_samples': 1, 'op': 'sum', 'dtype': 'f64'}"
     },
     {
      "applies": true,
-     "expected": "[None, 13.0, -inf, -inf, -inf, 1.0, 2.0, 12.0]",
-     "observed": "[None, 13.0, -inf, -inf, -inf, 1.0, 2.0, 12.0]",
+     "expected": "[None, -inf, -inf, -inf, -inf, -inf]",
+     "observed": "[None, -inf, -inf, -inf, -inf, -inf]",
      "outcome": "right",
-     "payload": "{'values': [5.0, 8.0, -inf, None, -2.0, 3.0, 1.0, 8.0], 'window': 3, 'min_samples': 2, 'op': 'sum', 'dtype': 'f64'}"
+     "payload": "{'values': [-inf, -10.0, None, None, -inf, 2.0], 'window': 5, 'min_samples': 2, 'op': 'sum', 'dtype': 'f32'}"
     },
     {
      "applies": true,
-     "expected": "[None, 2.0, inf, inf]",
-     "observed": "[None, 2.0, inf, inf]",
+     "expected": "[None, None, 1.0, None, None, -inf]",
+     "observed": "[None, None, 1.0, None, None, -inf]",
      "outcome": "right",
-     "payload": "{'values': [8.0, -4.0, inf, -1.0], 'window': 2, 'min_samples': 2, 'op': 'mean', 'dtype': 'f32'}"
+     "payload": "{'values': [None, 1.0, 0.0, None, -inf, -5.0], 'window': 2, 'min_samples': 2, 'op': 'sum', 'dtype': 'f32'}"
     }
    ],
    "workaround": {
-    "right": 78
+    "right": 139
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +138,5 @@
    "output": "[None, 1.0, 2.0, nan, nan, nan, 6.0, 7.0, 8.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

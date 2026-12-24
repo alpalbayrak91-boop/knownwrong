@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 144
+     "wrong": 146
     },
     "other": {
-     "right": 256
+     "right": 254
     }
    },
    "python": "3.14.11",
@@ -16,14 +16,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 144
+    "right": 146
    },
-   "wrong_without_warning": 144
+   "wrong_without_warning": 146
   },
   "example": {
    "ok": true,
-   "output": "binom.isf: 10000.0\n"
+   "output": "10000\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

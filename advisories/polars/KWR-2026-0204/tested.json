@@ -5,8 +5,8 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 14,
-     "wrong": 50
+     "right": 12,
+     "wrong": 52
     },
     "other": {
      "right": 336
@@ -18,31 +18,24 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[2.0, 0.0]",
-     "observed": "[2.0, 0.0]",
+     "expected": "['k2', None]",
+     "observed": "['k2', None]",
      "outcome": "right",
-     "payload": "{'data': [2.0, 0.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': 0, 'n': 2}"
+     "payload": "{'data': ['k1', 'k2', None], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 3}"
     },
     {
      "applies": true,
-     "expected": "[0, 1]",
-     "observed": "[0, 1]",
+     "expected": "[2.0, 3.0, 1.0]",
+     "observed": "[2.0, 3.0, 1.0]",
      "outcome": "right",
-     "payload": "{'data': [2, 3, 4, 0, 1], 'keep': 'last', 'op': 'slice', 'offset': -2, 'n': 5}"
+     "payload": "{'data': [0.0, 2.0, 3.0, 3.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': -3, 'n': 9}"
     },
     {
      "applies": true,
-     "expected": "[3, 4]",
-     "observed": "[3, 4]",
+     "expected": "[5]",
+     "observed": "[5]",
      "outcome": "right",
-     "payload": "{'data': [4, 3, 4, 4, 2], 'keep': 'last', 'op': 'head', 'n': 2}"
-    },
-    {
-     "applies": true,
-     "expected": "['k2', 'k0']",
-     "observed": "['k2', 'k0']",
-     "outcome": "right",
-     "payload": "{'data': ['k1', 'k2', 'k0'], 'keep': 'last', 'op': 'tail', 'n': 2}"
+     "payload": "{'data': [5, 2, 3, 6, 7, 4, 0, 1], 'keep': 'last', 'op': 'head', 'n': 1}"
     },
     {
      "applies": true,
@@ -53,20 +46,27 @@
     },
     {
      "applies": true,
-     "expected": "[0.0]",
-     "observed": "[0.0]",
+     "expected": "[1.0]",
+     "observed": "[1.0]",
      "outcome": "right",
-     "payload": "{'data': [2.0, 0.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': -2, 'n': 1}"
+     "payload": "{'data': [2.0, 2.0, 2.0, 0.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': -1, 'n': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "[None]",
+     "observed": "[None]",
+     "outcome": "right",
+     "payload": "{'data': [None, 0], 'keep': 'last', 'op': 'head', 'n': 1}"
     }
    ],
    "workaround": {
     "right": 64
    },
-   "wrong_without_warning": 50
+   "wrong_without_warning": 52
   },
   "example": {
    "ok": true,
-   "output": "[104, 105, 106]\n"
+   "output": "[104, 103, 106]\n"
   }
  },
  "fixed": {
@@ -138,5 +138,5 @@
    "output": "[105, 103, 106]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

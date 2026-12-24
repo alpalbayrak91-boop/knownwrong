@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 163
+     "wrong": 193
     },
     "other": {
-     "right": 237
+     "right": 207
     }
    },
    "python": "3.12.16",
@@ -16,13 +16,13 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 163
+    "right": 193
    },
-   "wrong_without_warning": 163
+   "wrong_without_warning": 193
   },
   "example": {
    "ok": true,
-   "output": "hypergeom.mean: 371.8787282051282\n"
+   "output": "371.8787\n"
   }
  },
  "fixed": {
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 163
+     "right": 193
     },
     "other": {
-     "right": 237
+     "right": 207
     }
    },
    "python": "3.12.16",
@@ -43,56 +43,56 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.0007145147141156877",
-     "observed": "0.0007145147141156877",
+     "expected": "60998.78057327172",
+     "observed": "60998.78057327172",
      "outcome": "right",
-     "payload": "{'fn': 'mean', 'M': 6114817391, 'n': 1043, 'N': 4189}"
+     "payload": "{'func': 'mean', 'M': 423499, 'n': 321313, 'N': 80398}"
     },
     {
      "applies": true,
-     "expected": "604026.510449352",
-     "observed": "604026.510449352",
+     "expected": "11072.761007920515",
+     "observed": "11072.761007920515",
      "outcome": "right",
-     "payload": "{'fn': 'mean', 'M': 1795853, 'n': 1042651, 'N': 1040370}"
+     "payload": "{'func': 'stats', 'M': 400984, 'n': 370000, 'N': 12000}"
     },
     {
      "applies": true,
-     "expected": "316132.28432845837",
-     "observed": "316132.28432845837",
+     "expected": "79566.01284213093",
+     "observed": "79566.01284213093",
      "outcome": "right",
-     "payload": "{'fn': 'mean', 'M': 1639660, 'n': 554241, 'N': 935242}"
+     "payload": "{'func': 'moment', 'M': 237811, 'n': 231960, 'N': 81573}"
     },
     {
      "applies": true,
-     "expected": "0.01224625911350838",
-     "observed": "0.01224625911350838",
+     "expected": "282033.4425516252",
+     "observed": "282033.4425516252",
      "outcome": "right",
-     "payload": "{'fn': 'mean', 'M': 4771046526, 'n': 7184, 'N': 8133}"
+     "payload": "{'func': 'moment', 'M': 453703, 'n': 286846, 'N': 446091}"
     },
     {
      "applies": true,
-     "expected": "49358.920788135074",
-     "observed": "49358.920788135074",
+     "expected": "230747.32471736457",
+     "observed": "230747.32471736457",
      "outcome": "right",
-     "payload": "{'fn': 'mean', 'M': 130536, 'n': 80666, 'N': 79874}"
+     "payload": "{'func': 'moment', 'M': 595909, 'n': 465935, 'N': 295115}"
     },
     {
      "applies": true,
-     "expected": "62945.06189058968",
-     "observed": "62945.06189058968",
+     "expected": "108538.86710685433",
+     "observed": "108538.86710685433",
      "outcome": "right",
-     "payload": "{'fn': 'mean', 'M': 131377, 'n': 84158, 'N': 98262}"
+     "payload": "{'func': 'moment', 'M': 424213, 'n': 246782, 'N': 186576}"
     }
    ],
    "workaround": {
-    "right": 163
+    "right": 193
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
-   "output": "hypergeom.mean: 11384.615384615385\n"
+   "output": "11384.6154\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

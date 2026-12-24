@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 57
+     "wrong": 62
     },
     "other": {
-     "right": 343
+     "right": 338
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 57
+    "right": 62
    },
-   "wrong_without_warning": 57
+   "wrong_without_warning": 62
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 57
+     "right": 62
     },
     "other": {
-     "right": 343
+     "right": 338
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['c', 'a']",
-     "observed": "['c', 'a']",
+     "expected": "['d']",
+     "observed": "['d']",
      "outcome": "right",
-     "payload": "{'rows': ['a', 'c', 'b', 'b'], 'hit_a': ['c'], 'hit_b': ['a'], 'len_a': 1000, 'len_b': 1000, 'cse': True, 'same_src': True}"
+     "payload": "{'rows': ['d'], 'hit_a': ['c', 'd'], 'hit_b': ['', 'c'], 'len_a': 1000, 'len_b': 1001, 'cse': True, 'same_src': True}"
     },
     {
      "applies": true,
-     "expected": "['d', 'a', 'a', 'c']",
-     "observed": "['d', 'a', 'a', 'c']",
+     "expected": "['a', 'c', 'a', 'a', 'a']",
+     "observed": "['a', 'c', 'a', 'a', 'a']",
      "outcome": "right",
-     "payload": "{'rows': ['c', 'd', 'a', 'a'], 'hit_a': ['d', 'a'], 'hit_b': ['b', 'c'], 'len_a': 1020, 'len_b': 1001, 'cse': True, 'same_src': True}"
+     "payload": "{'rows': ['a', 'c', '', 'a'], 'hit_a': ['c', 'a'], 'hit_b': ['a'], 'len_a': 1001, 'len_b': 1020, 'cse': True, 'same_src': True}"
     },
     {
      "applies": true,
-     "expected": "['b', 'c', 'b']",
-     "observed": "['b', 'c', 'b']",
+     "expected": "['', 'b', '', 'b']",
+     "observed": "['', 'b', '', 'b']",
      "outcome": "right",
-     "payload": "{'rows': ['a', 'a', 'c', 'b'], 'hit_a': ['b'], 'hit_b': ['c', 'b'], 'len_a': 1020, 'len_b': 1001, 'cse': True, 'same_src': True}"
+     "payload": "{'rows': ['', None, 'b', ''], 'hit_a': ['b', ''], 'hit_b': ['b', 'd'], 'len_a': 1000, 'len_b': 1001, 'cse': True, 'same_src': True}"
     },
     {
      "applies": true,
-     "expected": "['b', 'c', 'c']",
-     "observed": "['b', 'c', 'c']",
+     "expected": "['c', 'b', 'c', 'b']",
+     "observed": "['c', 'b', 'c', 'b']",
      "outcome": "right",
-     "payload": "{'rows': ['c', 'b', 'a', 'a', 'c'], 'hit_a': ['b'], 'hit_b': ['c', 'd'], 'len_a': 1000, 'len_b': 1020, 'cse': True, 'same_src': True}"
+     "payload": "{'rows': ['b', None, None, 'c', 'b'], 'hit_a': ['c'], 'hit_b': ['c', 'b'], 'len_a': 1020, 'len_b': 1020, 'cse': True, 'same_src': True}"
     },
     {
      "applies": true,
-     "expected": "['c', 'c', 'c', 'a']",
-     "observed": "['c', 'c', 'c', 'a']",
+     "expected": "['d']",
+     "observed": "['d']",
      "outcome": "right",
-     "payload": "{'rows': ['c', 'b', 'a', 'c', 'c'], 'hit_a': ['c', 'd'], 'hit_b': ['a', 'd'], 'len_a': 1001, 'len_b': 1001, 'cse': True, 'same_src': True}"
+     "payload": "{'rows': ['d', 'c', ''], 'hit_a': ['b', 'a'], 'hit_b': ['d', 'a'], 'len_a': 1020, 'len_b': 1000, 'cse': True, 'same_src': True}"
     },
     {
      "applies": true,
-     "expected": "['c', 'd', 'b', 'd', 'b']",
-     "observed": "['c', 'd', 'b', 'd', 'b']",
+     "expected": "['a']",
+     "observed": "['a']",
      "outcome": "right",
-     "payload": "{'rows': ['d', 'c', 'b', 'd', 'b'], 'hit_a': ['a', 'c'], 'hit_b': ['d', 'b'], 'len_a': 1000, 'len_b': 1020, 'cse': True, 'same_src': True}"
+     "payload": "{'rows': ['a', None], 'hit_a': [], 'hit_b': ['a'], 'len_a': 1001, 'len_b': 1000, 'cse': True, 'same_src': True}"
     }
    ],
    "workaround": {
-    "right": 57
+    "right": 62
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "['u1', 'u2']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

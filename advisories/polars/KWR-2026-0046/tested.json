@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 58
+     "wrong": 72
     },
     "other": {
-     "right": 342
+     "right": 328
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 58
+    "right": 72
    },
-   "wrong_without_warning": 58
+   "wrong_without_warning": 72
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 58
+     "right": 72
     },
     "other": {
-     "right": 342
+     "right": 328
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['pear']",
-     "observed": "['pear']",
+     "expected": "['a', 'z']",
+     "observed": "['a', 'z']",
      "outcome": "right",
-     "payload": "{'values': ['pear', 'date', 'date'], 'k': 1, 'which': 'top_k', 'dtype': 'Categorical'}"
+     "payload": "{'values': ['z', 'a', '\u00f6', '\u00fc', 'z', 'z'], 'k': 2, 'which': 'bottom_k', 'dtype': 'Categorical'}"
     },
     {
      "applies": true,
-     "expected": "['pear', 'date', 'date']",
-     "observed": "['pear', 'date', 'date']",
+     "expected": "['\u00fc', '\u00e4']",
+     "observed": "['\u00fc', '\u00e4']",
      "outcome": "right",
-     "payload": "{'values': ['pear', 'date', 'cherry', 'date'], 'k': 3, 'which': 'top_k', 'dtype': 'Categorical'}"
+     "payload": "{'values': ['', '\u00e4', '\u00e4', None, '\u00fc', 'z'], 'k': 2, 'which': 'top_k', 'dtype': 'Categorical'}"
     },
     {
      "applies": true,
-     "expected": "['pear']",
-     "observed": "['pear']",
+     "expected": "['apple', 'banana', 'banana']",
+     "observed": "['apple', 'banana', 'banana']",
      "outcome": "right",
-     "payload": "{'values': ['pear', 'fig', 'fig', 'fig', 'date'], 'k': 1, 'which': 'top_k', 'dtype': 'Categorical'}"
+     "payload": "{'values': ['fig', 'banana', 'date', 'apple', 'date', 'pear', 'cherry', 'fig', 'fig', 'banana'], 'k': 3, 'which': 'bottom_k', 'dtype': 'Categorical'}"
     },
     {
      "applies": true,
-     "expected": "['pear', 'pear', 'fig']",
-     "observed": "['pear', 'pear', 'fig']",
+     "expected": "['\u00f6', 'a']",
+     "observed": "['\u00f6', 'a']",
      "outcome": "right",
-     "payload": "{'values': ['pear', 'banana', 'fig', 'pear'], 'k': 3, 'which': 'top_k', 'dtype': 'Categorical'}"
+     "payload": "{'values': ['', '\u00f6', 'Z', 'a', 'a'], 'k': 2, 'which': 'top_k', 'dtype': 'Categorical'}"
     },
     {
      "applies": true,
-     "expected": "['banana', 'cherry']",
-     "observed": "['banana', 'cherry']",
+     "expected": "['pear', 'grape']",
+     "observed": "['pear', 'grape']",
      "outcome": "right",
-     "payload": "{'values': ['cherry', 'fig', 'fig', 'banana', 'fig', 'date'], 'k': 2, 'which': 'bottom_k', 'dtype': 'Categorical'}"
+     "payload": "{'values': ['grape', 'apple', 'pear'], 'k': 2, 'which': 'top_k', 'dtype': 'Categorical'}"
     },
     {
      "applies": true,
-     "expected": "['apple', 'date']",
-     "observed": "['apple', 'date']",
+     "expected": "['']",
+     "observed": "['']",
      "outcome": "right",
-     "payload": "{'values': ['grape', 'apple', 'date', 'grape'], 'k': 2, 'which': 'bottom_k', 'dtype': 'Categorical'}"
+     "payload": "{'values': ['\u00e4', 'z', '', 'z'], 'k': 1, 'which': 'bottom_k', 'dtype': 'Categorical'}"
     }
    ],
    "workaround": {
-    "right": 58
+    "right": 72
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "top_k(2): ['D', 'C']\nbottom_k(2): ['A', 'B']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

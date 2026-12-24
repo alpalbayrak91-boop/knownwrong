@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 58
+     "wrong": 111
     },
     "other": {
-     "right": 342
+     "right": 289
     }
    },
    "python": "3.8.20",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 58
+    "right": 111
    },
-   "wrong_without_warning": 58
+   "wrong_without_warning": 111
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 58
+     "right": 111
     },
     "other": {
-     "right": 342
+     "right": 289
     }
    },
    "python": "3.8.20",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "208.0",
-     "observed": "208.0",
+     "expected": "[-1.5, -117.0, 99.0]",
+     "observed": "[-1.5, -117.0, 99.0]",
      "outcome": "right",
-     "payload": "{'values': [208], 'dtype': 'uint8', 'index_mode': 'list'}"
+     "payload": "{'values': [100, 8, -11, -76], 'groups': [[100, 8, -11, -76], [-117, -115, -124], [112, 61, 125, 86]], 'dtype': 'int8', 'index_mode': 'range'}"
     },
     {
      "applies": true,
-     "expected": "35477.5",
-     "observed": "35477.5",
+     "expected": "[9.223372036855824e+18]",
+     "observed": "[9.223372036855824e+18]",
      "outcome": "right",
-     "payload": "{'values': [41042, 29913], 'dtype': 'uint16', 'index_mode': 'list'}"
+     "payload": "{'values': [9223372036855824384, 9223372036854775808, 13835058055282163712, 0, 13835058055282163712], 'dtype': 'uint64', 'index_mode': 'list'}"
     },
     {
      "applies": true,
-     "expected": "43648.0",
-     "observed": "43648.0",
+     "expected": "[1.0]",
+     "observed": "[1.0]",
      "outcome": "right",
-     "payload": "{'values': [43648, 44036, 36700], 'dtype': 'uint16', 'index_mode': 'list'}"
+     "payload": "{'values': [0, 1, 1, 1, 1], 'dtype': 'bool', 'index_mode': 'range'}"
     },
     {
      "applies": true,
-     "expected": "18133.5",
-     "observed": "18133.5",
+     "expected": "[-1759252985.0]",
+     "observed": "[-1759252985.0]",
      "outcome": "right",
-     "payload": "{'values': [26830, 9437, 32308, 29330, -17801, -29671], 'dtype': 'int16', 'index_mode': 'list'}"
+     "payload": "{'values': [-1163620895, -2087407839, -1654410602, -1766925363, -1759252985], 'dtype': 'int32', 'index_mode': 'list'}"
     },
     {
      "applies": true,
-     "expected": "-16837.0",
-     "observed": "-16837.0",
+     "expected": "[-78.5, -79.0]",
+     "observed": "[-78.5, -79.0]",
      "outcome": "right",
-     "payload": "{'values': [-16837], 'dtype': 'int16', 'index_mode': 'list'}"
+     "payload": "{'values': [-91, -70, -87, -65, -68, -114], 'groups': [[-91, -70, -87, -65, -68, -114], [-79]], 'dtype': 'int8', 'index_mode': 'tuple'}"
     },
     {
      "applies": true,
-     "expected": "152.0",
-     "observed": "152.0",
+     "expected": "[2042486437.0]",
+     "observed": "[2042486437.0]",
      "outcome": "right",
-     "payload": "{'values': [152, 193, 91, 168, 68], 'dtype': 'uint8', 'index_mode': 'list'}"
+     "payload": "{'values': [2047575320, 2042486437, -1179509611], 'dtype': 'int32', 'index_mode': 'range'}"
     }
    ],
    "workaround": {
-    "right": 58
+    "right": 111
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[70.]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

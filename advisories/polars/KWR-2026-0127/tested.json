@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 58
+     "wrong": 46
     },
     "other": {
-     "right": 342
+     "right": 354
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 58
+    "right": 46
    },
-   "wrong_without_warning": 58
+   "wrong_without_warning": 46
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 58
+     "right": 46
     },
     "other": {
-     "right": 342
+     "right": 354
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[-8]",
-     "observed": "[-8]",
+     "expected": "[30]",
+     "observed": "[30]",
      "outcome": "right",
-     "payload": "{'values': [-8], 'offset': -4, 'length': None}"
+     "payload": "{'values': [30], 'offset': -3, 'length': None}"
     },
     {
      "applies": true,
-     "expected": "[4]",
-     "observed": "[4]",
+     "expected": "[-93, 62, None, -77, -35]",
+     "observed": "[-93, 62, None, -77, -35]",
      "outcome": "right",
-     "payload": "{'values': [4], 'offset': -3, 'length': None}"
+     "payload": "{'values': [-93, 62, None, -77, -35], 'offset': -15, 'length': None}"
     },
     {
      "applies": true,
-     "expected": "[-1]",
-     "observed": "[-1]",
+     "expected": "[-79]",
+     "observed": "[-79]",
      "outcome": "right",
-     "payload": "{'values': [-1], 'offset': -10, 'length': None}"
+     "payload": "{'values': [-79], 'offset': -2, 'length': None}"
     },
     {
      "applies": true,
-     "expected": "[-1, 3]",
-     "observed": "[-1, 3]",
+     "expected": "[-19]",
+     "observed": "[-19]",
      "outcome": "right",
-     "payload": "{'values': [-1, 3], 'offset': -4, 'length': None}"
+     "payload": "{'values': [-19], 'offset': -11, 'length': None}"
     },
     {
      "applies": true,
-     "expected": "[8, 0, -2, 2, 1, 7, 7, -9]",
-     "observed": "[8, 0, -2, 2, 1, 7, 7, -9]",
+     "expected": "[-38, -32, -82]",
+     "observed": "[-38, -32, -82]",
      "outcome": "right",
-     "payload": "{'values': [8, 0, -2, 2, 1, 7, 7, -9], 'offset': -10, 'length': None}"
+     "payload": "{'values': [-38, -32, -82], 'offset': -5, 'length': None}"
     },
     {
      "applies": true,
-     "expected": "[-7, -1, None]",
-     "observed": "[-7, -1, None]",
+     "expected": "[-69, 31, -55, None, 45, 100, None, 83, -2, -58, -90, -77, 60, None, -79]",
+     "observed": "[-69, 31, -55, None, 45, 100, None, 83, -2, -58, -90, -77, 60, None, -79]",
      "outcome": "right",
-     "payload": "{'values': [-7, -1, None], 'offset': -12, 'length': None}"
+     "payload": "{'values': [-69, 31, -55, None, 45, 100, None, 83, -2, -58, -90, -77, 60, None, -79], 'offset': -16, 'length': None}"
     }
    ],
    "workaround": {
-    "right": 58
+    "right": 46
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[100, 200, 300]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }

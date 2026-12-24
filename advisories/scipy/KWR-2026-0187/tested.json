@@ -5,47 +5,24 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 3,
-     "wrong": 156
+     "wrong": 66
     },
     "other": {
-     "right": 241
+     "right": 334
     }
    },
    "python": "3.13.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [
-    {
-     "applies": true,
-     "expected": "0.2255667930303967",
-     "observed": "0.22556679303039662",
-     "outcome": "right",
-     "payload": "{'a': -0.21431177, 'b': 1.0, 'x': 0.02701962}"
-    },
-    {
-     "applies": true,
-     "expected": "0.2209627550286321",
-     "observed": "0.2209627550286324",
-     "outcome": "right",
-     "payload": "{'a': -0.21522234, 'b': 1.0, 'x': 0.02681861}"
-    },
-    {
-     "applies": true,
-     "expected": "0.2104510024641303",
-     "observed": "0.21045100246413054",
-     "outcome": "right",
-     "payload": "{'a': -0.21830286, 'b': 1.0, 'x': 0.0268681}"
-    }
-   ],
+   "unexpected": [],
    "workaround": {
-    "right": 159
+    "right": 66
    },
-   "wrong_without_warning": 156
+   "wrong_without_warning": 66
   },
   "example": {
    "ok": true,
-   "output": "a=0.05: hyperu(0.05, 1, 0.01) = -1.84856e+08\na=0.1: hyperu(0.1, 1, 0.01) = -1.13513e+09\na=-0.1: hyperu(-0.1, 1, 0.01) = -1.96026e+08\n"
+   "output": "-1135129660.6113\n"
   }
  },
  "fixed": {
@@ -54,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 159
+     "right": 66
     },
     "other": {
-     "right": 241
+     "right": 334
     }
    },
    "python": "3.13.18",
@@ -66,56 +43,56 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.9279995436042321",
-     "observed": "0.9279995436042356",
+     "expected": "1.2310867059346173",
+     "observed": "1.2310867059346142",
      "outcome": "right",
-     "payload": "{'a': -0.01360246, 'b': 1.0, 'x': 0.00499175}"
+     "payload": "{'a': 0.05983984053397566, 'b': 1.0, 'x': 0.02054010321465684}"
     },
     {
      "applies": true,
-     "expected": "1.0306149226013344",
-     "observed": "1.0306149226013344",
+     "expected": "1.4376765565665321",
+     "observed": "1.4376765565665313",
      "outcome": "right",
-     "payload": "{'a': 0.00564941, 'b': 1.0, 'x': 0.00444366}"
+     "payload": "{'a': 0.10590383033715015, 'b': 1.0, 'x': 0.01544328590666859}"
     },
     {
      "applies": true,
-     "expected": "0.6159434408515849",
-     "observed": "0.6159434408515865",
+     "expected": "0.8087319648333031",
+     "observed": "0.8087319648333038",
      "outcome": "right",
-     "payload": "{'a': -0.09211749, 'b': 1.0, 'x': 0.01537464}"
+     "payload": "{'a': -0.04124777386323578, 'b': 1.0, 'x': 0.009603602820342338}"
     },
     {
      "applies": true,
-     "expected": "1.0488078348348326",
-     "observed": "1.048807834834835",
+     "expected": "1.5966565463917204",
+     "observed": "1.5966565463917188",
      "outcome": "right",
-     "payload": "{'a': 0.00703064, 'b': 1.0, 'x': 0.00097538}"
+     "payload": "{'a': 0.17066247506362212, 'b': 1.0, 'x': 0.026948279960316495}"
     },
     {
      "applies": true,
-     "expected": "1.1239609730822173",
-     "observed": "1.1239609730822178",
+     "expected": "1.4266405539831841",
+     "observed": "1.4266405539831841",
      "outcome": "right",
-     "payload": "{'a': 0.02137413, 'b': 1.0, 'x': 0.00307183}"
+     "payload": "{'a': 0.12077294108363652, 'b': 1.0, 'x': 0.02713630680561177}"
     },
     {
      "applies": true,
-     "expected": "1.3253105893512056",
-     "observed": "1.3253105893512056",
+     "expected": "0.5870549314255946",
+     "observed": "0.5870549314255937",
      "outcome": "right",
-     "payload": "{'a': 0.06311978, 'b': 1.0, 'x': 0.0058504}"
+     "payload": "{'a': -0.07905091578074641, 'b': 1.0, 'x': 0.005106472100532642}"
     }
    ],
    "workaround": {
-    "right": 159
+    "right": 66
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
-   "output": "a=0.05: hyperu(0.05, 1, 0.01) = 1.23017\na=0.1: hyperu(0.1, 1, 0.01) = 1.45902\na=-0.1: hyperu(-0.1, 1, 0.01) = 0.542803\n"
+   "output": "1.459\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51677593623"
 }
