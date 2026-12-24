@@ -77,4 +77,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add advisories
-          git diff --cached --quiet || (git commit -m "Update rule tests" -m "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Update rule tests" -m "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" && git pull -q --rebase && git push)
