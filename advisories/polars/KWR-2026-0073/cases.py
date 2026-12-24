@@ -11,7 +11,7 @@ def cases():
     plain = {"id": [7, 8, 9], "key": [1, 2, 7], "score": [5, 6, 0]}
     custom_right = {"id": [7, 8, 9], "id_r": [1, 2, 7], "score": [5, 6, 0]}
 
-    def payload(right, right_on, op, how="inner", suffix="_right", engine="in-memory", coalesce=None, target=None):
+    def payload(right, right_on, op, how="inner", suffix="_right", engine="in-memory", coalesce=None, target=None, value=7):
         return {
             "left": left,
             "right": right,
@@ -22,7 +22,7 @@ def cases():
             "coalesce": coalesce,
             "engine": engine,
             "target": target if target is not None else "id" + suffix,
-            "value": 7,
+            "value": value,
             "op": op,
         }
 
@@ -41,14 +41,18 @@ def cases():
          payload(custom_right, "id_r", "filter", suffix="_r")),
         ("full join coalesce=True, collect, collides", True,
          payload(colliding, "id_right", "collect", how="full", coalesce=True)),
+        ("filter non-colliding score column still drops colliding column", True,
+         payload(colliding, "id_right", "filter", target="score", value=5)),
         ("collect, suffixed name differs from right key", False,
          payload(plain, "key", "collect")),
         ("select, suffixed name differs from right key", False,
          payload(plain, "key", "select")),
         ("filter, suffixed name differs from right key", False,
          payload(plain, "key", "filter")),
-        ("select unused non-colliding column", False,
-         payload(colliding, "id_right", "select_unused", target="name")),
+        ("select non-colliding score column", False,
+         payload(colliding, "id_right", "select", target="score")),
+        ("full join coalesce=True, filter on colliding column", False,
+         payload(colliding, "id_right", "filter", how="full", coalesce=True)),
     ]
 
 

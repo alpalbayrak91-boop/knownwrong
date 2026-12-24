@@ -1,10 +1,10 @@
 id = "KWR-2026-0241"
 package = "scipy"
-title = "assoc_legendre_p and assoc_legendre_p_all with norm=True omit normalization for m=0 at x = ±1"
+title = "assoc_legendre_p and assoc_legendre_p_all omit m=0 normalization at x = +-1 when norm=True"
 symbols = ["scipy.special.assoc_legendre_p", "scipy.special.assoc_legendre_p_all"]
-condition = "With norm=True and m=0, evaluating exactly at x=1 or x=-1 (real or complex) omits the normalization factor sqrt((2*n+1)/2) on the value entry, for any n >= 0, diff_n >= 0, and branch_cut."
-consequence = "Endpoint values are missing the factor sqrt((2*n+1)/2) (for example returning 1.0 instead of 0.7071 at n=0 or 1.5811 at n=2), creating a one-point discontinuity at the poles while nearby points are correct. Higher derivatives at x = ±1 remain unnormalized even after the fix."
-workaround = "Compute m=0 at x=1 or x=-1 with norm=False and multiply the value entry by sqrt((2*n+1)/2); this gives the right normalized value on both affected and fixed releases."
+condition = "With norm=True and m=0, for any degree n >= 0, diff_n >= 0, branch_cut (2 or 3), or real/complex dtype, evaluation at exact x = 1 or x = -1 omits the normalization factor from the value."
+consequence = "The returned value at x = +-1 is missing sqrt((2*n+1)/2), so a normalized Legendre curve has a silent discontinuity at the endpoints (e.g. 1.0 instead of 1.5811 at n=2, or 1.0 instead of 0.7071 at n=0)."
+workaround = "Compute with norm=False and multiply the m=0 value by sqrt((2*n+1)/2), which is exact on both affected and fixed releases."
 keywords = { norm = true }
 kind = "wrong numeric value"
 typical = "rare"

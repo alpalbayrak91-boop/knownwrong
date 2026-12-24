@@ -1,45 +1,39 @@
-"""fdtri, f.ppf, and f.isf lose accuracy in extreme tails for small/large df pairs."""
+"""fdtri, stats.f.ppf, and stats.f.isf return a bogus plateau near dfd/(15*dfn) in the extreme upper tail."""
 import math
 
 
 def cases():
     return [
-        ("reported example, upper-tail 5e-8", True,
-         {"dfn": 1, "dfd": 50000, "p": 1.0 - 5e-8, "func": "fdtri"}),
-        ("stats.f.ppf, upper-tail 1e-7", True,
-         {"dfn": 1, "dfd": 50000, "p": 1.0 - 1e-7, "func": "ppf"}),
-        ("stats.f.isf, upper-tail 5e-8", True,
-         {"dfn": 1, "dfd": 50000, "p": 1.0 - 5e-8, "func": "isf"}),
-        ("dfn=2, dfd=50000, upper-tail 5e-8", True,
-         {"dfn": 2, "dfd": 50000, "p": 1.0 - 5e-8, "func": "fdtri"}),
-        ("lower tail with swapped df (50000, 1, 5e-8)", True,
-         {"dfn": 50000, "dfd": 1, "p": 5e-8, "func": "fdtri"}),
-        ("upper-tail 1e-6 (just outside)", False,
-         {"dfn": 1, "dfd": 50000, "p": 1.0 - 1e-6, "func": "fdtri"}),
-        ("dfd=20000 (just below threshold)", False,
-         {"dfn": 1, "dfd": 20000, "p": 1.0 - 5e-8, "func": "fdtri"}),
-        ("ordinary 99th percentile", False,
-         {"dfn": 1, "dfd": 50000, "p": 0.99, "func": "fdtri"}),
+        ("fdtri, reported example (q=5e-8)", True, {"func": "fdtri", "dfn": 1, "dfd": 50000, "q": 5e-8}),
+        ("fdtri, dfn=1, dfd=50000, q=9e-7", True, {"func": "fdtri", "dfn": 1, "dfd": 50000, "q": 9e-7}),
+        ("fdtri, dfn=1, dfd=24000, q=1e-7", True, {"func": "fdtri", "dfn": 1, "dfd": 24000, "q": 1e-7}),
+        ("fdtri, dfn=2, dfd=50000, q=1e-8", True, {"func": "fdtri", "dfn": 2, "dfd": 50000, "q": 1e-8}),
+        ("f.ppf, dfn=1, dfd=50000, q=1e-8", True, {"func": "f.ppf", "dfn": 1, "dfd": 50000, "q": 1e-8}),
+        ("f.isf, dfn=1, dfd=100000, q=1e-9", True, {"func": "f.isf", "dfn": 1, "dfd": 100000, "q": 1e-9}),
+        ("fdtri, dfn=1, dfd=50000, q=1e-6", False, {"func": "fdtri", "dfn": 1, "dfd": 50000, "q": 1e-6}),
+        ("fdtri, dfn=1, dfd=20000, q=1e-7", False, {"func": "fdtri", "dfn": 1, "dfd": 20000, "q": 1e-7}),
+        ("fdtri, dfn=1, dfd=50000, q=1e-4", False, {"func": "fdtri", "dfn": 1, "dfd": 50000, "q": 1e-4}),
+        ("f.isf, dfn=1, dfd=50000, q=1e-2", False, {"func": "f.isf", "dfn": 1, "dfd": 50000, "q": 1e-2}),
     ]
+
+
+def same(a, b):
+    # Standard-library incomplete-beta inversion and Cephes fdtri differ by ~1e-8 relative
+    # error in the accurate regime (e.g. dfn=1, dfd=20000, q=1e-7). The Cephes failure mode
+    # is catastrophic: it returns a plateau near dfd/(15*dfn), over 50x-200x too large.
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-12)
 
 
 def observed(p):
     from scipy.special import fdtri
-    from scipy.stats import f
+    from scipy.stats import f as f_dist
 
-    fn = p.get("func", "fdtri")
-    if fn == "ppf":
-        return float(f.ppf(p["p"], p["dfn"], p["dfd"]))
-    if fn == "isf":
-        return float(f.isf(1.0 - p["p"], p["dfn"], p["dfd"]))
-    return float(fdtri(p["dfn"], p["dfd"], p["p"]))
-
-
-def same(a, b):
-    # Cephes and Boost implementations differ by up to ~1e-8 on normal extreme-tail
-    # quantiles (and 1.0 - p loses digits when p is near 1), whereas affected calls
-    # are off by orders of magnitude.
-    return math.isclose(a, b, rel_tol=1e-5, abs_tol=1e-12)
+    func = p["func"]
+    if func == "fdtri":
+        return float(fdtri(p["dfn"], p["dfd"], 1.0 - p["q"]))
+    if func == "f.ppf":
+        return float(f_dist.ppf(1.0 - p["q"], p["dfn"], p["dfd"]))
+    return float(f_dist.isf(p["q"], p["dfn"], p["dfd"]))
 
 
 def beta_fraction(a, b, x):
@@ -88,41 +82,19 @@ def regularized_beta(x, a, b):
 
 
 def expected(p):
-    # Invert the F CDF I_y(dfn/2, dfd/2) directly in the smaller tail by bisection
-    # (for p > 0.5, invert the survival function I_z(dfd/2, dfn/2) = 1 - p).
     dfn, dfd = float(p["dfn"]), float(p["dfd"])
-    prob = float(p["p"])
-    if prob > 0.5:
-        target = 1.0 - prob
+    target = p["q"]
 
-        def survival(x):
-            z = dfd / (dfd + dfn * x)
-            return regularized_beta(z, dfd / 2.0, dfn / 2.0)
+    def survival(x):
+        z = dfd / (dfd + dfn * x)
+        return regularized_beta(z, dfd / 2.0, dfn / 2.0)
 
-        lo, hi = 0.0, 1.0
-        while survival(hi) > target:
-            hi *= 2.0
-        for _ in range(70):
-            mid = (lo + hi) / 2.0
-            if survival(mid) > target:
-                lo = mid
-            else:
-                hi = mid
-        return (lo + hi) / 2.0
-
-    target = prob
-
-    def cdf(x):
-        y = dfn * x / (dfn * x + dfd)
-        return regularized_beta(y, dfn / 2.0, dfd / 2.0)
-
-    hi = 1.0
-    while cdf(hi) < target:
+    lo, hi = 0.0, 1.0
+    while survival(hi) > target:
         hi *= 2.0
-    lo = 0.0
-    for _ in range(80):
+    for _ in range(70):
         mid = (lo + hi) / 2.0
-        if cdf(mid) < target:
+        if survival(mid) > target:
             lo = mid
         else:
             hi = mid

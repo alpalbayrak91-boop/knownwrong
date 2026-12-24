@@ -2,56 +2,73 @@ import random
 
 
 def sample(rng: random.Random):
-    suffix = rng.choice(["_right", "_r"])
+    base = rng.choice(["id", "k", "x"])
+    suffix = rng.choice(["_right", "_r", "_dup"])
+    collides = rng.random() < 0.6
+    right_on = (base + suffix) if collides else rng.choice(["key", "rk", base + "_other"])
+
     how = rng.choice(["inner", "left", "full"])
-    coalesce = True if how == "full" else None
+    coalesce = True if how == "full" else rng.choice([None, True])
     engine = rng.choice(["in-memory", "streaming"])
     op = rng.choice(["collect", "select", "filter", "select_unused"])
-    # Avoid the known Rust panic in 2.1.0 for full(coalesce=True) + filter(suffixed).
-    if how == "full" and op == "filter":
-        op = rng.choice(["collect", "select"])
 
-    collides = rng.random() < 0.55
-    rk = "id" + suffix if collides else "key"
-    lk = "id"
-    left = {
-        "id": [1, 2, 3],
-        "name": rng.sample(["ann", "bob", "cy", "dan", "eve"], 3),
-    }
-    right_vals = rng.sample([10, 20, 30, 40, 50], 3)
-    target_val = right_vals[0]
-    right = {
-        "id": right_vals,
-        rk: [1, 2, 9],
-        "score": [rng.randint(1, 9) for _ in range(3)],
-    }
-    target = "name" if op == "select_unused" else "id" + suffix
+    n_left = rng.randint(1, 5)
+    n_right = rng.randint(1, 5)
+    left_keys = [rng.randint(1, 6) for _ in range(n_left)]
+    names = [rng.choice(["ann", "bob", "cy", "dan", "eve"]) for _ in range(n_left)]
+    left = {base: left_keys, "name": names}
+
+    rk_vals = [rng.randint(1, 6) for _ in range(n_right)]
+    col_vals = [rng.randint(7, 15) for _ in range(n_right)]
+    scores = [rng.randint(0, 9) for _ in range(n_right)]
+    right = {base: col_vals, right_on: rk_vals, "score": scores}
+
+    if op == "select_unused":
+        target = rng.choice(["name", "score", base])
+    else:
+        target = rng.choice([base + suffix, base + suffix, "score", "name"])
+
+    if target == "name":
+        value = rng.choice(["ann", "bob", "missing"])
+    elif target == "score":
+        value = rng.choice(scores + [99])
+    else:
+        value = rng.choice(col_vals + rk_vals)
+
     return {
         "left": left,
         "right": right,
-        "left_on": lk,
-        "right_on": rk,
+        "left_on": base,
+        "right_on": right_on,
         "how": how,
         "suffix": suffix,
         "coalesce": coalesce,
         "engine": engine,
         "target": target,
-        "value": target_val,
+        "value": value,
         "op": op,
     }
 
 
 def applies(p):
-    if p["op"] == "select_unused":
-        return False
     lk, rk = p["left_on"], p["right_on"]
     if lk == rk:
         return False
-    suffix = p.get("suffix", "_right")
-    if p.get("how") == "full" and not p.get("coalesce"):
+    how = p.get("how", "inner")
+    if how == "full" and not p.get("coalesce"):
         return False
-    right_non_keys = [c for c in p["right"] if c != rk]
-    return any(c in p["left"] and c + suffix == rk for c in right_non_keys)
+    suffix = p.get("suffix", "_right")
+    colliding = [c + suffix for c in p["right"] if c != rk and c in p["left"] and c + suffix == rk]
+    if not colliding:
+        return False
+    op = p["op"]
+    if op == "collect":
+        return True
+    if op in ("select", "select_unused"):
+        return p["target"] in colliding
+    if op == "filter":
+        return not (how == "full" and p["target"] in colliding)
+    return False
 
 
 def workaround(p):

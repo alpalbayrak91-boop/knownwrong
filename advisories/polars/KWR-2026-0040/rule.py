@@ -2,34 +2,47 @@ import random
 
 
 def sample(rng: random.Random):
-    mode = rng.choice(["direct", "join", "vertical"])
-    n = rng.randint(1, 3)
-    if mode == "vertical":
-        n = rng.randint(2, 3)
-        a = [rng.randint(1, 9) for _ in range(n)]
-        repr_vals = ["x"] * n
-        first = "a"
-    else:
-        a_is_float = rng.random() < 0.3
-        a = [i + 0.5 for i in range(n)] if a_is_float else [i for i in range(n)]
-        words = ["Zero", "One", "Two", "Three", "Four"]
-        repr_vals = [words[i] for i in range(n)]
-        first = rng.choice(["a", "a", "repr"])
+    mode = rng.choice(["direct", "direct", "join"])
+    n = rng.randint(1, 5)
+    a_kind = rng.choice(["int", "float"])
     fb_kind = rng.choice(["int", "float", "str"])
-    if fb_kind == "int":
-        fb = [rng.randint(0, 9) for _ in range(n)]
-    elif fb_kind == "float":
-        fb = [round(rng.uniform(0.5, 9.5), 1) for _ in range(n)]
+    first = rng.choice(["a", "a", "repr"])
+
+    if a_kind == "int":
+        a = [rng.randint(-4, 6) for _ in range(n)]
     else:
-        fb = [str(rng.randint(0, 9)) for _ in range(n)]
-    return {
+        base = [-2.5, -0.5, 0.0, 1.25, 3.5, 7.75]
+        a = [rng.choice(base) for _ in range(n)]
+
+    words = ["Zero", "One", "Two", "Alpha", "Beta", ""]
+    if rng.random() < 0.4:
+        rep = [None if rng.random() < 0.4 else rng.choice(words) for _ in range(n)]
+        if all(x is None for x in rep):
+            rep[0] = rng.choice(words)
+    else:
+        rep = [rng.choice(words) for _ in range(n)]
+
+    if fb_kind == "int":
+        fallback = [rng.randint(-5, 20) for _ in range(n)]
+    elif fb_kind == "float":
+        fb_pool = [-4.25, -1.5, 0.5, 2.25, 9.5, 14.75]
+        fallback = [rng.choice(fb_pool) for _ in range(n)]
+    else:
+        fallback = [str(rng.randint(0, 99)) for _ in range(n)]
+
+    p = {
         "mode": mode,
         "a": a,
-        "repr": repr_vals,
-        "fallback": fb,
+        "repr": rep,
+        "fallback": fallback,
         "first": first,
         "fb_kind": fb_kind,
     }
+    if rng.random() < 0.25:
+        p["literal_fb"] = True
+    if mode == "direct" and rng.random() < 0.25:
+        p["eager"] = True
+    return p
 
 
 def applies(p):
@@ -40,15 +53,8 @@ def workaround(p):
     import polars as pl
 
     cols = [p["first"], "repr" if p["first"] == "a" else "a"]
-    mode = p["mode"]
-    if mode == "vertical":
-        out = (
-            pl.LazyFrame({"a": p["a"], "fb": p["fallback"]})
-            .select(pl.col("a").str.concat("-").fill_null(pl.col("fb").cast(pl.Utf8)).alias("out"))
-            .collect()
-        )
-        return sorted(out["out"].to_list(), key=str)
-    if mode == "join":
+    fb_expr = str(p["fallback"][0]) if p.get("literal_fb") else pl.col("fb").cast(pl.Utf8)
+    if p["mode"] == "join":
         table = pl.LazyFrame({"a": p["a"]})
         decoding = (
             pl.LazyFrame({"a": p["a"], "repr": p["repr"]})
@@ -59,13 +65,13 @@ def workaround(p):
             table
             .join(decoding, on="a")
             .join(fallback, on="a")
-            .select(pl.col("a_repr").fill_null(pl.col("fb").cast(pl.Utf8)).alias("out"))
+            .select(pl.col("a_repr").fill_null(fb_expr).alias("out"))
             .collect()
         )
         return sorted(out["out"].to_list(), key=str)
-    out = (
-        pl.LazyFrame({"a": p["a"], "repr": p["repr"], "fb": p["fallback"]})
-        .select(pl.concat_str(cols, separator=" - ").fill_null(pl.col("fb").cast(pl.Utf8)).alias("out"))
-        .collect()
-    )
+    lf = pl.LazyFrame({"a": p["a"], "repr": p["repr"], "fb": p["fallback"]})
+    if p.get("eager"):
+        out = lf.collect().select(pl.concat_str(cols, separator=" - ").fill_null(fb_expr).alias("out"))
+    else:
+        out = lf.select(pl.concat_str(cols, separator=" - ").fill_null(fb_expr).alias("out")).collect()
     return sorted(out["out"].to_list(), key=str)

@@ -1,13 +1,14 @@
 id = "KWR-2026-0218"
 package = "polars"
-title = "LazyFrame.join with maintain_order followed by head/tail/slice returns wrong rows when optimized"
+title = "LazyFrame.join() with maintain_order followed by head, tail, or slice returns wrong rows"
 symbols = ["polars.LazyFrame.join"]
-condition = "A LazyFrame.join (full, left, or inner) with maintain_order set to left, right, left_right, or right_left, followed by head(), tail(), or slice() that does not keep the entire result, collected with default optimizations (slice pushdown enabled)."
-consequence = "The query returns the requested row count and plausible-looking join values, but rows are sliced before sorting or after premature input slicing, so the wrong rows appear."
-workaround = "Pass optimizations=pl.QueryOptFlags.none() to collect(), or materialize the join before slicing."
+condition = "With slice pushdown enabled, a lazy join takes a partial head(), tail(), or slice(): full joins with maintain_order, left joins ordered by right or right_left, right joins ordered by left or left_right, or in-memory inner joins with maintain_order."
+consequence = "Polars pushes the slice into a join input before matching or slices the output before sorting, returning the requested number of rows with the wrong records."
+workaround = "Materialize the join before slicing, or collect with optimizations=pl.QueryOptFlags(slice_pushdown=False)."
 kind = "wrong rows or labels"
-typical = "some"
-right_by_chance = "A small slice can occasionally match the true prefix when the hash-join output happens to land in the requested order before sorting; on random inputs in these shapes most calls are wrong."
+typical = "rare"
+right_by_chance = "A slice can match the expected output by coincidence when the engine's internal hash-join order happens to agree on the sliced positions."
+limits = "Polars 1.30.0 through 1.40.0 are partially affected across a subset of join and ordering modes. Single-side maintain_order ('left' or 'right') does not order multiple unmatched opposite-side rows, and on Polars 1.43.2 the streaming engine still orders multiple unmatched opposite-side rows by hash partition."
 issue = "https://github.com/pola-rs/polars/issues/28556"
 fixes = ["https://github.com/pola-rs/polars/pull/28578"]
 reported = 2026-07-28

@@ -1,61 +1,41 @@
+import math
 import random
 
 
 def sample(rng: random.Random):
-    func = rng.choice(["scalar", "scalar", "all"])
+    func = rng.choice(["p", "p_all"])
     n = rng.randint(0, 8)
-    nonzero_m = [k for k in range(1 if func == "all" else -n, n + 1) if k != 0]
-    m = 0 if (rng.random() < 0.8 or not nonzero_m) else rng.choice(nonzero_m)
-    if m == 0:
-        x = rng.choice([1.0, -1.0, 1.0, -1.0, 0.5, -0.5, 0.0, 1.0 - 1e-12, -1.0 + 1e-12])
-    else:
+    m_choices = [-1, 1, 2] if func == "p" else [1, 2]
+    m = 0 if rng.random() < 0.7 else rng.choice(m_choices)
+    if m != 0:
         x = rng.choice([1.0, -1.0])
-    if x in (1.0, -1.0):
-        dtype = rng.choice(["float64", "float32", "complex128", "int"])
-    elif abs(abs(x) - 1.0) < 1e-6:
-        dtype = rng.choice(["float64", "complex128"])
     else:
-        dtype = rng.choice(["float64", "float32", "complex128"])
-    return {
-        "n": n,
-        "m": m,
-        "x": x,
-        "norm": rng.choice([True, True, True, False]),
-        "diff_n": rng.choice([0, 0, 1, 2]),
-        "branch_cut": rng.choice([2, 3]),
-        "func": func,
-        "dtype": dtype,
-    }
+        x = rng.choice([1.0, -1.0, 1.0, -1.0, 0.9999999, -0.9999999, 0.5, 0.0, -0.5])
+    norm = rng.choice([True, True, False])
+    diff_n = rng.choice([0, 1, 2])
+    bc = rng.choice([2, 3])
+    dtype = rng.choice(["float64", "float32", "complex128"])
+    return {"func": func, "n": n, "m": m, "x": x, "norm": norm, "diff_n": diff_n, "bc": bc, "dtype": dtype}
 
 
 def applies(p):
-    return bool(p["norm"]) and p["m"] == 0 and (p["x"] == 1.0 or p["x"] == -1.0)
+    return p["norm"] and p["m"] == 0 and abs(p["x"]) == 1.0
 
 
 def workaround(p):
-    import math
     import numpy as np
     from scipy.special import assoc_legendre_p, assoc_legendre_p_all
 
-    dtype = p.get("dtype", "float64")
-    if dtype == "float32":
-        z = np.float32(p["x"])
-    elif dtype == "complex128":
-        z = complex(p["x"], 0.0)
-    elif dtype == "int":
-        z = int(p["x"])
-    else:
-        z = float(p["x"])
-    diff_n = p.get("diff_n", 0)
-    branch_cut = p.get("branch_cut", 2)
-    at_pole_m0 = bool(p["norm"]) and p["m"] == 0 and (p["x"] == 1.0 or p["x"] == -1.0)
-    use_norm = False if at_pole_m0 else bool(p["norm"])
-    if p.get("func", "scalar") == "all":
-        res = assoc_legendre_p_all(p["n"], p["m"], z, diff_n=diff_n, branch_cut=branch_cut, norm=use_norm)
-        val = res[0, p["n"], p["m"]]
-    else:
-        res = assoc_legendre_p(p["n"], p["m"], z, diff_n=diff_n, branch_cut=branch_cut, norm=use_norm)
+    dtype = p["dtype"]
+    z = np.float32(p["x"]) if dtype == "float32" else (complex(p["x"], 0.0) if dtype == "complex128" else float(p["x"]))
+    use_norm = p["norm"] and not (p["m"] == 0 and abs(p["x"]) == 1.0)
+    if p["func"] == "p":
+        res = assoc_legendre_p(p["n"], p["m"], z, branch_cut=p["bc"], norm=use_norm, diff_n=p["diff_n"])
         val = res[0]
-    if at_pole_m0:
-        val = val * math.sqrt((2 * p["n"] + 1) / 2)
-    return float(val.real) if hasattr(val, "real") else float(val)
+    else:
+        res = assoc_legendre_p_all(p["n"], p["m"], z, branch_cut=p["bc"], norm=use_norm, diff_n=p["diff_n"])
+        val = res[0, p["n"], p["m"]]
+    val = float(np.real(val))
+    if p["norm"] and p["m"] == 0 and abs(p["x"]) == 1.0:
+        val *= math.sqrt((2 * p["n"] + 1) / 2)
+    return val

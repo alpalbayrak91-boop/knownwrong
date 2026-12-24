@@ -1,14 +1,12 @@
 id = "KWR-2026-0168"
 package = "scipy"
-title = "Rotation.from_matrix returns wrong rotation for non-orthogonal matrices (and accepts det <= 0)"
+title = "Rotation.from_matrix returns wrong rotation for non-orthonormal, non-symmetric matrices"
 symbols = ["scipy.spatial.transform.Rotation.from_matrix"]
-condition = "A 3x3 input matrix (or any matrix in a batch) is non-orthogonal and not diagonal, or has non-positive determinant (det <= 0)."
-consequence = "as_matrix(), as_quat(), as_rotvec(), and as_euler() silently return a rotation far from the nearest proper rotation (22.6 degrees off in the 0.5-scaled docs example), and det <= 0 inputs silently return an invalid rotation instead of raising ValueError."
-workaround = "For positive-determinant matrices, compute U, _, Vt = np.linalg.svd(m); if np.linalg.det(U @ Vt) < 0, negate the last column of U; then pass U @ Vt to Rotation.from_matrix. Reject det <= 0 inputs explicitly."
+condition = "A 3x3 matrix (or batch) with positive determinant is non-orthonormal and non-symmetric, so Markley's direct quaternion extraction disagrees with the nearest proper rotation (orthogonal Procrustes). Exact rotations and symmetric matrices (such as positive multiples of the identity or diagonal scalings) match."
+consequence = "On affected inputs, Rotation.from_matrix returns a rotation far from the nearest proper rotation (22.6 degrees off for 0.5 * Rz(90)) without raising or warning, affecting as_matrix(), as_quat(), and all other representations. Non-positive determinants also return silently instead of raising ValueError."
+workaround = "Compute U, _, Vt = np.linalg.svd(m). If np.linalg.det(U @ Vt) < 0, negate the last column of U; then pass U @ Vt to Rotation.from_matrix."
 kind = "wrong numeric value"
 typical = "rare"
-right_by_chance = "Diagonal positive matrices (such as 2 * I or 0.5 * Rz(180)) and matrices already close to orthogonal are returned close to the exact Procrustes rotation even on affected releases."
-limits = "sample() draws single and batched 3x3 positive-determinant float64/float32 matrices (scaled rotations, anisotropic scaling, shears, and orthogonal matrices); det <= 0 matrices are omitted from sample() because SciPy 1.15.2 raises ValueError on them."
 issue = "https://github.com/scipy/scipy/issues/22417"
 fixes = ["https://github.com/scipy/scipy/pull/22418"]
 reported = 2025-01-28
