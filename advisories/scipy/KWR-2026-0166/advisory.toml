@@ -1,10 +1,11 @@
 id = "KWR-2026-0166"
 package = "scipy"
-title = "truncnorm.cdf can return 0 instead of the correct probability when the truncation interval is far in the upper tail"
-symbols = ["scipy.stats.truncnorm.cdf"]
-condition = "With the default standard normal (loc=0, scale=1), the affected release returns 0 at interior points a < x < b when the interval is far enough in the upper tail that the old normal-CDF difference loses the interval mass, e.g. (10,12,11), (13,15,14), (20,22,21)."
-consequence = "For those interior inputs the CDF is silently returned as 0.0 instead of the correct probability, which is near 1.0 at the midpoints, so probabilities taken directly from that CDF are wrong."
-workaround = "For a < x < b compute (ndtr(-a) - ndtr(-x)) / (ndtr(-a) - ndtr(-b)) with scipy.special.ndtr; return 0 for x <= a and 1 for x >= b."
+title = "truncnorm.cdf and truncnorm.sf lose precision or return 0 in far tails"
+symbols = ["scipy.stats.truncnorm.cdf", "scipy.stats.truncnorm.sf"]
+condition = "At an interior point a < (x - loc)/scale < b, truncnorm.cdf suffers catastrophic cancellation for 7 <= a <= 30 (returning 0 for a >= 8.3), and truncnorm.sf fails symmetrically for -30 <= b <= -7 (returning 0 for b <= -8.3). Beyond 30, an internal log-space branch avoids the bug."
+consequence = "Interior probabilities silently come back as 0.0 (or exceed 1.0 near a = 8) instead of values near 1.0, corrupting tail probabilities and likelihoods."
+workaround = "For standardized bounds a < z < b, compute cdf via scipy.special.ndtr as (ndtr(-a) - ndtr(-z)) / (ndtr(-a) - ndtr(-b)) when a > 0, and sf as (ndtr(b) - ndtr(z)) / (ndtr(b) - ndtr(a)) when b < 0."
+right_by_chance = "For 7 <= a < 8.3 (or -8.3 < b <= -7 for sf), float64 cancellation error can occasionally fall below the comparison tolerance."
 kind = "wrong probability"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/15110"

@@ -1,54 +1,107 @@
-"""pandas.read_html with flavor bs4/html5lib duplicates the header row of a nested table."""
-
-OUTER = (
-    "<table><thead><tr><th></th></tr></thead><tbody><tr><td>"
-    "{inner}"
-    "</td></tr></tbody></table>"
-)
+"""pandas.read_html with bs4/html5lib must scope thead/tbody/tfoot selectors to the inner table."""
 
 
-def inner_table(table_id, headers, rows):
-    head = "".join("<th>{}</th>".format(h) for h in headers)
-    body = "".join(
-        "<tr>" + "".join("<td>{}</td>".format(c) for c in row) + "</tr>" for row in rows
+def _build_html(p):
+    head_html = ""
+    if p["has_thead"]:
+        head_cells = "".join("<th>{}</th>".format(h) for h in p["headers"])
+        head_html = "<thead><tr>{}</tr></thead>".format(head_cells)
+    body_rows = "".join(
+        "<tr>" + "".join("<td>{}</td>".format(c) for c in row) + "</tr>"
+        for row in p["rows"]
     )
-    return (
-        '<table id="{id}"><thead><tr>{head}</tr></thead>'
-        "<tbody>{body}</tbody></table>"
-    ).format(id=table_id, head=head, body=body)
+    body_html = "<tbody>{}</tbody>".format(body_rows)
+    foot_html = ""
+    if p.get("foot_row"):
+        foot_cells = "".join("<td>{}</td>".format(c) for c in p["foot_row"])
+        foot_html = "<tfoot><tr>{}</tr></tfoot>".format(foot_cells)
+    inner = '<table id="inner">{}{}{}</table>'.format(head_html, body_html, foot_html)
+
+    outer = p["outer"]
+    if outer == "flat":
+        return inner
+    if outer == "implicit_tbody":
+        return "<table><tr><td>{}</td></tr></table>".format(inner)
+    if outer == "tbody":
+        return "<table><thead><tr><th>O</th></tr></thead><tbody><tr><td>{}</td></tr></tbody></table>".format(inner)
+    if outer == "thead":
+        return "<table><thead><tr><th>{}</th></tr></thead><tbody><tr><td>x</td></tr></tbody></table>".format(inner)
+    if outer == "tfoot":
+        return "<table><tbody><tr><td>x</td></tr></tbody><tfoot><tr><td>{}</td></tr></tfoot></table>".format(inner)
+    raise ValueError("unknown outer: {}".format(outer))
 
 
 def cases():
-    # Trigger: inner table with explicit thead/tbody nested in a cell of the outer tbody.
-    nested_ab = OUTER.format(
-        inner=inner_table("descendant", ["A", "B"], [["1", "2"]])
-    )
-    nested_xy = OUTER.format(
-        inner=inner_table("descendant", ["X", "Y"], [["10", "20"], ["30", "40"]])
-    )
-    nested_one = OUTER.format(
-        inner=inner_table("descendant", ["K"], [["7"]])
-    )
-    # Near misses: same inner table, but not nested inside another table.
-    flat_ab = inner_table("descendant", ["A", "B"], [["1", "2"]])
-    flat_xy = inner_table("descendant", ["X", "Y"], [["10", "20"], ["30", "40"]])
-    flat_one = inner_table("descendant", ["K"], [["7"]])
     return [
-        ("nested, bs4, 1 row", True, {"html": nested_ab, "flavor": "bs4"}),
-        ("nested, html5lib, 2 rows", True, {"html": nested_xy, "flavor": "html5lib"}),
-        ("nested, bs4, 1 column", True, {"html": nested_one, "flavor": "bs4"}),
-        ("flat, bs4, 1 row", False, {"html": flat_ab, "flavor": "bs4"}),
-        ("flat, html5lib, 2 rows", False, {"html": flat_xy, "flavor": "html5lib"}),
-        ("flat, bs4, 1 column", False, {"html": flat_one, "flavor": "bs4"}),
+        ("outer tbody, inner thead+tbody, bs4", True, {
+            "outer": "tbody",
+            "has_thead": True,
+            "headers": ["A", "B"],
+            "rows": [["1", "2"]],
+            "foot_row": None,
+            "flavor": "bs4",
+            "use_attrs": True,
+        }),
+        ("outer implicit tbody, inner thead+tbody, html5lib, no attrs", True, {
+            "outer": "implicit_tbody",
+            "has_thead": True,
+            "headers": ["X", "Y"],
+            "rows": [["10", "20"], ["30", "40"]],
+            "foot_row": None,
+            "flavor": "html5lib",
+            "use_attrs": False,
+        }),
+        ("outer thead, inner tbody, bs4", True, {
+            "outer": "thead",
+            "has_thead": True,
+            "headers": ["K", "V"],
+            "rows": [["7", "8"]],
+            "foot_row": None,
+            "flavor": "bs4",
+            "use_attrs": True,
+        }),
+        ("outer tbody, inner tbody only, bs4", False, {
+            "outer": "tbody",
+            "has_thead": False,
+            "headers": None,
+            "rows": [["1", "2"], ["3", "4"]],
+            "foot_row": None,
+            "flavor": "bs4",
+            "use_attrs": True,
+        }),
+        ("flat table, inner thead+tbody, bs4", False, {
+            "outer": "flat",
+            "has_thead": True,
+            "headers": ["A", "B"],
+            "rows": [["1", "2"]],
+            "foot_row": None,
+            "flavor": "bs4",
+            "use_attrs": True,
+        }),
+        ("outer tbody, inner thead+tbody, lxml", False, {
+            "outer": "tbody",
+            "has_thead": True,
+            "headers": ["A", "B"],
+            "rows": [["1", "2"]],
+            "foot_row": None,
+            "flavor": "lxml",
+            "use_attrs": True,
+        }),
     ]
 
 
 def observed(p):
     from io import StringIO
-
     import pandas as pd
 
-    df = pd.read_html(StringIO(p["html"]), flavor=p["flavor"], attrs={"id": "descendant"})[0]
+    html = _build_html(p)
+    kw = {"flavor": p["flavor"]}
+    if p.get("use_attrs", True):
+        kw["attrs"] = {"id": "inner"}
+        df = pd.read_html(StringIO(html), **kw)[0]
+    else:
+        tables = pd.read_html(StringIO(html), **kw)
+        df = tables[-1]
     return {
         "columns": [str(c) for c in df.columns],
         "rows": [[str(v) for v in row] for row in df.values.tolist()],
@@ -56,37 +109,13 @@ def observed(p):
 
 
 def expected(p):
-    # The HTML spec defines <thead> as header cells and <tbody> as data rows, so the
-    # table with id="descendant" has exactly the <th> texts as columns and the <td>
-    # texts of its <tbody> rows as data. The outer layout table contributes nothing.
-    # Parse the inner table's own thead/tbody directly from the payload string.
-    html = p["html"]
-    start = html.index('id="descendant"')
-    inner = html[start:]
-    thead = inner[inner.index("<thead>") + len("<thead>"): inner.index("</thead>")]
-    tbody = inner[inner.index("<tbody>") + len("<tbody>"): inner.index("</tbody>")]
-
-    def cells(chunk, tag):
-        out = []
-        pos = 0
-        open_tag, close_tag = "<{}>".format(tag), "</{}>".format(tag)
-        while True:
-            i = chunk.find(open_tag, pos)
-            if i < 0:
-                break
-            j = chunk.index(close_tag, i)
-            out.append(chunk[i + len(open_tag): j])
-            pos = j + len(close_tag)
-        return out
-
-    columns = cells(thead, "th")
-    rows = []
-    pos = 0
-    while True:
-        i = tbody.find("<tr>", pos)
-        if i < 0:
-            break
-        j = tbody.index("</tr>", i)
-        rows.append(cells(tbody[i:j], "td"))
-        pos = j + len("</tr>")
+    # Inner table columns come from its own <thead> (or RangeIndex 0..n-1 if absent).
+    # Data rows come from its own <tbody>, followed by its own <tfoot> if present.
+    rows = [list(r) for r in p["rows"]]
+    if p.get("foot_row"):
+        rows.append(list(p["foot_row"]))
+    if p["has_thead"]:
+        columns = list(p["headers"])
+    else:
+        columns = [str(i) for i in range(len(p["rows"][0]))]
     return {"columns": columns, "rows": rows}

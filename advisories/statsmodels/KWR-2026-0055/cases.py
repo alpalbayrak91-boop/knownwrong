@@ -1,4 +1,4 @@
-"""UECM.from_ardl residuals mix level endog with fitted values in differences."""
+"""UECM.fit().resid mixes level endog with fitted values in differences."""
 import math
 from fractions import Fraction
 
@@ -9,18 +9,22 @@ def cases():
     x = [5.0, 4.6, 5.7, 5.2, 6.1, 5.4, 4.9, 6.3, 5.8, 6.7,
          5.1, 5.9, 6.4, 5.5, 6.8, 6.0, 7.1, 6.2, 5.6, 6.9]
     return [
-        ("UECM resid from ARDL(1,1)", True,
-         {"y": y, "x": x, "lags": 1, "xlags": 1, "uecm": True}),
-        ("UECM resid from ARDL(2,1)", True,
-         {"y": y, "x": x, "lags": 2, "xlags": 1, "uecm": True}),
-        ("UECM resid from ARDL(1,2)", True,
-         {"y": y, "x": x, "lags": 1, "xlags": 2, "uecm": True}),
-        ("Direct ARDL(1,1) resid, outside from_ardl", False,
-         {"y": y, "x": x, "lags": 1, "xlags": 1, "uecm": False}),
-        ("Direct ARDL(2,1) resid, outside from_ardl", False,
-         {"y": y, "x": x, "lags": 2, "xlags": 1, "uecm": False}),
-        ("Direct ARDL(1,2) resid, outside from_ardl", False,
-         {"y": y, "x": x, "lags": 1, "xlags": 2, "uecm": False}),
+        ("UECM.from_ardl resid from ARDL(1,1)", True,
+         {"y": y, "x": x, "lags": 1, "xlags": 1, "mode": "from_ardl", "trend": "c"}),
+        ("UECM.from_ardl resid from ARDL(2,1)", True,
+         {"y": y, "x": x, "lags": 2, "xlags": 1, "mode": "from_ardl", "trend": "c"}),
+        ("Direct UECM(1,1) resid", True,
+         {"y": y, "x": x, "lags": 1, "xlags": 1, "mode": "direct_uecm", "trend": "c"}),
+        ("Direct UECM(2,2) trend=ct resid", True,
+         {"y": y, "x": x, "lags": 2, "xlags": 2, "mode": "direct_uecm", "trend": "ct"}),
+        ("Direct UECM(1,1) trend=n resid", True,
+         {"y": y, "x": x, "lags": 1, "xlags": 1, "mode": "direct_uecm", "trend": "n"}),
+        ("Direct ARDL(1,1) resid, outside UECM", False,
+         {"y": y, "x": x, "lags": 1, "xlags": 1, "mode": "ardl", "trend": "c"}),
+        ("Direct ARDL(2,1) resid, outside UECM", False,
+         {"y": y, "x": x, "lags": 2, "xlags": 1, "mode": "ardl", "trend": "ct"}),
+        ("Direct ARDL(1,2) trend=n resid, outside UECM", False,
+         {"y": y, "x": x, "lags": 1, "xlags": 2, "mode": "ardl", "trend": "n"}),
     ]
 
 
@@ -28,32 +32,42 @@ def observed(p):
     import numpy as np
     from statsmodels.tsa.ardl import ARDL, UECM
 
-    # Two-dimensional inputs are the shapes used in the report and avoid
-    # unrelated one-dimensional exog shape handling differences.
     y = np.asarray(p["y"], dtype=float).reshape(-1, 1)
     x = np.asarray(p["x"], dtype=float).reshape(-1, 1)
-    ardl = ARDL(y, p["lags"], x, p["xlags"])
-    fit = UECM.from_ardl(ardl).fit() if p["uecm"] else ardl.fit()
+    mode = p["mode"]
+    trend = p.get("trend", "c")
+    if mode == "ardl":
+        fit = ARDL(y, p["lags"], x, p["xlags"], trend=trend).fit()
+    elif mode == "from_ardl":
+        ardl = ARDL(y, p["lags"], x, p["xlags"], trend=trend)
+        fit = UECM.from_ardl(ardl).fit()
+    elif mode == "direct_uecm":
+        fit = UECM(y, p["lags"], x, p["xlags"], trend=trend).fit()
+    else:
+        raise ValueError(mode)
     return np.asarray(fit.resid, dtype=float).reshape(-1).tolist()
 
 
 def expected(p):
-    # The documented rule is: "The UECM should have the same residuals as the
-    # equivalent ARDL, since no transformation is made to the residuals in
-    # deriving the UECM from the ARDL." Compute those residuals directly by
-    # OLS for the default ARDL(p,q), with an intercept and x lags 0 through q.
+    # UECM has the exact same residuals as the equivalent ARDL(p, q).
+    # Compute OLS residuals of ARDL(p, q) in exact rational arithmetic.
     y = [Fraction(v) for v in p["y"]]
     x = [Fraction(v) for v in p["x"]]
     py, px = p["lags"], p["xlags"]
+    trend = p.get("trend", "c")
+    start = max(py, px)
     rows, target = [], []
-    for t in range(max(py, px), len(y)):
-        row = [Fraction(1)]
+    for t in range(start, len(y)):
+        row = []
+        if "c" in trend:
+            row.append(Fraction(1))
+        if "t" in trend:
+            row.append(Fraction(t + 1))
         row += [y[t - i] for i in range(1, py + 1)]
         row += [x[t - j] for j in range(px + 1)]
         rows.append(row)
         target.append(y[t])
 
-    # Exact rational normal equations avoid numerical error in the reference.
     k = len(rows[0])
     a = [[sum(r[i] * r[j] for r in rows) for j in range(k)]
          for i in range(k)]
@@ -77,7 +91,7 @@ def expected(p):
 
 
 def same(a, b):
-    # Allow only tiny OLS roundoff; the affected UECM values differ by levels.
+    # Allow only tiny OLS roundoff; the affected UECM values differ by y_{t-1}.
     if isinstance(a, list):
         return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
-    return math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-9)
+    return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-8)

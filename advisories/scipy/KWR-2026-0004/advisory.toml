@@ -1,10 +1,11 @@
 id = "KWR-2026-0004"
 package = "scipy"
-title = "scipy.stats.truncnorm.stats returns wrong variances when a and b are arrays"
-symbols = ["scipy.stats.truncnorm.stats"]
-condition = "On affected releases, moments requests 'v' and both a and b are supplied as non-scalar array-like bounds. The vectorized call returns incorrect variances, in these cases one negative value repeated for every element, instead of the elementwise variances."
-consequence = "A data analyst sees an impossible negative variance, often repeated for every row, and it can propagate unnoticed through downstream numerical code."
-workaround = "Compute the variance separately for each scalar pair, e.g. [truncnorm.stats(ai, bi, moments='v') for ai, bi in zip(a, b)]."
+title = "truncnorm.stats, var, std, and moment return wrong values for array bounds"
+symbols = ["scipy.stats.truncnorm.stats", "scipy.stats.truncnorm.var", "scipy.stats.truncnorm.std", "scipy.stats.truncnorm.moment"]
+condition = "With same-shape array-like bounds a and b of size >= 2, truncnorm.stats (with 'v', 's', or 'k' in moments), var, std, and moment(>=2) sum across all elements instead of elementwise, returning a single pooled variance repeated for every element. When the pooled variance stays non-negative, the error is completely silent."
+consequence = "Every element receives the same incorrect variance or standard deviation (positive and plausible for wide intervals, or negative for narrow ones), silently corrupting downstream estimates."
+workaround = "Compute moments separately for each scalar pair (ai, bi) and combine the results."
+limits = "Narrower intervals whose pooled variance 1 + sum(var_i - 1) is negative also return wrong negative variances (and NaN std), but emit a RuntimeWarning when computing skewness internally. Mixing one scalar and one array raises TypeError on affected releases."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/13642"
