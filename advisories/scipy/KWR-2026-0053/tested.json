@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.11.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 163
+    },
+    "other": {
+     "right": 237
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 163
+   },
+   "wrong_without_warning": 163
+  },
+  "example": {
+   "ok": true,
+   "output": "hypergeom.mean: 371.8787282051282\n"
+  }
+ },
+ "fixed": {
+  "version": "1.12.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 163
+    },
+    "other": {
+     "right": 237
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0007145147141156877",
+     "observed": "0.0007145147141156877",
+     "outcome": "right",
+     "payload": "{'fn': 'mean', 'M': 6114817391, 'n': 1043, 'N': 4189}"
+    },
+    {
+     "applies": true,
+     "expected": "604026.510449352",
+     "observed": "604026.510449352",
+     "outcome": "right",
+     "payload": "{'fn': 'mean', 'M': 1795853, 'n': 1042651, 'N': 1040370}"
+    },
+    {
+     "applies": true,
+     "expected": "316132.28432845837",
+     "observed": "316132.28432845837",
+     "outcome": "right",
+     "payload": "{'fn': 'mean', 'M': 1639660, 'n': 554241, 'N': 935242}"
+    },
+    {
+     "applies": true,
+     "expected": "0.01224625911350838",
+     "observed": "0.01224625911350838",
+     "outcome": "right",
+     "payload": "{'fn': 'mean', 'M': 4771046526, 'n': 7184, 'N': 8133}"
+    },
+    {
+     "applies": true,
+     "expected": "49358.920788135074",
+     "observed": "49358.920788135074",
+     "outcome": "right",
+     "payload": "{'fn': 'mean', 'M': 130536, 'n': 80666, 'N': 79874}"
+    },
+    {
+     "applies": true,
+     "expected": "62945.06189058968",
+     "observed": "62945.06189058968",
+     "outcome": "right",
+     "payload": "{'fn': 'mean', 'M': 131377, 'n': 84158, 'N': 98262}"
+    }
+   ],
+   "workaround": {
+    "right": 163
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "hypergeom.mean: 11384.615384615385\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}

@@ -1,0 +1,121 @@
+{
+ "affected": {
+  "version": "1.14.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 3,
+     "wrong": 156
+    },
+    "other": {
+     "right": 241
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.2255667930303967",
+     "observed": "0.22556679303039662",
+     "outcome": "right",
+     "payload": "{'a': -0.21431177, 'b': 1.0, 'x': 0.02701962}"
+    },
+    {
+     "applies": true,
+     "expected": "0.2209627550286321",
+     "observed": "0.2209627550286324",
+     "outcome": "right",
+     "payload": "{'a': -0.21522234, 'b': 1.0, 'x': 0.02681861}"
+    },
+    {
+     "applies": true,
+     "expected": "0.2104510024641303",
+     "observed": "0.21045100246413054",
+     "outcome": "right",
+     "payload": "{'a': -0.21830286, 'b': 1.0, 'x': 0.0268681}"
+    }
+   ],
+   "workaround": {
+    "right": 159
+   },
+   "wrong_without_warning": 156
+  },
+  "example": {
+   "ok": true,
+   "output": "a=0.05: hyperu(0.05, 1, 0.01) = -1.84856e+08\na=0.1: hyperu(0.1, 1, 0.01) = -1.13513e+09\na=-0.1: hyperu(-0.1, 1, 0.01) = -1.96026e+08\n"
+  }
+ },
+ "fixed": {
+  "version": "1.15.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 159
+    },
+    "other": {
+     "right": 241
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.9279995436042321",
+     "observed": "0.9279995436042356",
+     "outcome": "right",
+     "payload": "{'a': -0.01360246, 'b': 1.0, 'x': 0.00499175}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0306149226013344",
+     "observed": "1.0306149226013344",
+     "outcome": "right",
+     "payload": "{'a': 0.00564941, 'b': 1.0, 'x': 0.00444366}"
+    },
+    {
+     "applies": true,
+     "expected": "0.6159434408515849",
+     "observed": "0.6159434408515865",
+     "outcome": "right",
+     "payload": "{'a': -0.09211749, 'b': 1.0, 'x': 0.01537464}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0488078348348326",
+     "observed": "1.048807834834835",
+     "outcome": "right",
+     "payload": "{'a': 0.00703064, 'b': 1.0, 'x': 0.00097538}"
+    },
+    {
+     "applies": true,
+     "expected": "1.1239609730822173",
+     "observed": "1.1239609730822178",
+     "outcome": "right",
+     "payload": "{'a': 0.02137413, 'b': 1.0, 'x': 0.00307183}"
+    },
+    {
+     "applies": true,
+     "expected": "1.3253105893512056",
+     "observed": "1.3253105893512056",
+     "outcome": "right",
+     "payload": "{'a': 0.06311978, 'b': 1.0, 'x': 0.0058504}"
+    }
+   ],
+   "workaround": {
+    "right": 159
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "a=0.05: hyperu(0.05, 1, 0.01) = 1.23017\na=0.1: hyperu(0.1, 1, 0.01) = 1.45902\na=-0.1: hyperu(-0.1, 1, 0.01) = 0.542803\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.8.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 62
+    },
+    "other": {
+     "right": 338
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 62
+   },
+   "wrong_without_warning": 62
+  },
+  "example": {
+   "ok": true,
+   "output": "fisher_exact p-value: 1.0\n"
+  }
+ },
+ "fixed": {
+  "version": "1.9.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 62
+    },
+    "other": {
+     "right": 338
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.9576450488705889",
+     "observed": "0.957645048870588",
+     "outcome": "right",
+     "payload": "{'table': [[354, 354], [352, 354]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "5.9663094432186125e-05",
+     "observed": "5.9663094432186085e-05",
+     "outcome": "right",
+     "payload": "{'table': [[167, 63], [30, 36]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.951961779196638",
+     "observed": "0.9519617791966379",
+     "outcome": "right",
+     "payload": "{'table': [[275, 275], [273, 275]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.034300160984155614",
+     "observed": "0.03430016098415561",
+     "outcome": "right",
+     "payload": "{'table': [[87, 71], [150, 78]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.4878761733828875e-09",
+     "observed": "2.4878761733828866e-09",
+     "outcome": "right",
+     "payload": "{'table': [[32, 84], [89, 48]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9560693656840208",
+     "observed": "0.9560693656840197",
+     "outcome": "right",
+     "payload": "{'table': [[329, 329], [327, 329]], 'alternative': 'two-sided'}"
+    }
+   ],
+   "workaround": {
+    "right": 62
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "fisher_exact p-value: 0.9566778639926432\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}

@@ -1,0 +1,135 @@
+{
+ "affected": {
+  "version": "1.14.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 5,
+     "wrong": 180
+    },
+    "other": {
+     "right": 215
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.9999982345469483",
+     "observed": "0.9999981414128453",
+     "outcome": "right",
+     "payload": "{'df': 50.0, 'nc': -4.6266, 'x': 0.010697}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999990211060313",
+     "observed": "0.9999989324631876",
+     "outcome": "right",
+     "payload": "{'df': 100.0, 'nc': -4.7402, 'x': 0.017581}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999974019695884",
+     "observed": "0.999997487005773",
+     "outcome": "right",
+     "payload": "{'df': 2.0, 'nc': -4.5637, 'x': -0.007851}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999986307053393",
+     "observed": "0.9999986083785296",
+     "outcome": "right",
+     "payload": "{'df': 1.0, 'nc': -4.6862, 'x': 0.004168}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9910795671356292",
+     "observed": "0.9910795596976001",
+     "outcome": "right",
+     "payload": "{'df': 10.0, 'nc': -2.3892, 'x': -0.020783}"
+    }
+   ],
+   "workaround": {
+    "right": 185
+   },
+   "wrong_without_warning": 180
+  },
+  "example": {
+   "ok": true,
+   "output": "nctdtr(3000, 3, -0.01) = 0.001349898032\nnctdtr(3000, 3, +0.00) = 0.001349898032\nnctdtr(3000, 3, +0.01) = 0.001349898032\n"
+  }
+ },
+ "fixed": {
+  "version": "1.15.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 185
+    },
+    "other": {
+     "right": 215
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1.268422228254793e-05",
+     "observed": "1.2684222282553333e-05",
+     "outcome": "right",
+     "payload": "{'df': 2.0, 'nc': 4.2829, 'x': 0.077422}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999989454186018",
+     "observed": "0.9999989454186023",
+     "outcome": "right",
+     "payload": "{'df': 10.0, 'nc': -4.68, 'x': 0.064751}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999430504124919",
+     "observed": "0.9999430504124942",
+     "outcome": "right",
+     "payload": "{'df': 100.0, 'nc': -3.9486, 'x': -0.089848}"
+    },
+    {
+     "applies": true,
+     "expected": "5.489161215052549e-07",
+     "observed": "5.489161215033853e-07",
+     "outcome": "right",
+     "payload": "{'df': 3000.0, 'nc': 4.8175, 'x': -0.055745}"
+    },
+    {
+     "applies": true,
+     "expected": "4.216233847776178e-07",
+     "observed": "4.216233847763401e-07",
+     "outcome": "right",
+     "payload": "{'df': 10000.0, 'nc': 4.8567, 'x': -0.068385}"
+    },
+    {
+     "applies": true,
+     "expected": "2.005692388027414e-06",
+     "observed": "2.0056923880283536e-06",
+     "outcome": "right",
+     "payload": "{'df': 50.0, 'nc': 4.6867, 'x': 0.076155}"
+    }
+   ],
+   "workaround": {
+    "right": 185
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "nctdtr(3000, 3, -0.01) = 0.001306242140\nnctdtr(3000, 3, +0.00) = 0.001349898032\nnctdtr(3000, 3, +0.01) = 0.001394883544\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}

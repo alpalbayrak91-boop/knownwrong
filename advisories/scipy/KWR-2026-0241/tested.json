@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.17.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 109
+    },
+    "other": {
+     "right": 291
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 109
+   },
+   "wrong_without_warning": 109
+  },
+  "example": {
+   "ok": true,
+   "output": "[ 1.       -0.790569  1.      ]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.18.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 109
+    },
+    "other": {
+     "right": 291
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "-1.8708286933869707",
+     "observed": "-1.8708286933869707",
+     "outcome": "right",
+     "payload": "{'n': 3, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 0, 'branch_cut': 2, 'func': 'all', 'dtype': 'complex128'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.9154759474226504",
+     "observed": "2.9154759474226504",
+     "outcome": "right",
+     "payload": "{'n': 8, 'm': 0, 'x': 1.0, 'norm': True, 'diff_n': 0, 'branch_cut': 3, 'func': 'scalar', 'dtype': 'int'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.1213203435596424",
+     "observed": "2.1213202476501465",
+     "outcome": "right",
+     "payload": "{'n': 4, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 1, 'branch_cut': 2, 'func': 'scalar', 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "1.5811388300841898",
+     "observed": "1.5811388300841898",
+     "outcome": "right",
+     "payload": "{'n': 2, 'm': 0, 'x': 1.0, 'norm': True, 'diff_n': 2, 'branch_cut': 3, 'func': 'scalar', 'dtype': 'complex128'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.1213203435596424",
+     "observed": "2.1213203435596424",
+     "outcome": "right",
+     "payload": "{'n': 4, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 0, 'branch_cut': 2, 'func': 'all', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.7071067811865476",
+     "observed": "0.7071067811865476",
+     "outcome": "right",
+     "payload": "{'n': 0, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 0, 'branch_cut': 3, 'func': 'all', 'dtype': 'int'}"
+    }
+   ],
+   "workaround": {
+    "right": 109
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[ 1.581139 -0.790569  1.581139]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}

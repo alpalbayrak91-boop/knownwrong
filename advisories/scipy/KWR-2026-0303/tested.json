@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.17.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 196
+    },
+    "other": {
+     "right": 204
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 196
+   },
+   "wrong_without_warning": 196
+  },
+  "example": {
+   "ok": true,
+   "output": "j0(1e+10) = 2.175589e-06\nj0(1e+16) = -4.996099e-09\nj0(-1e+16) = -4.996099e-09\njv(0, 1e16) = -4.996099e-09\n"
+  }
+ },
+ "fixed": {
+  "version": "1.18.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 196
+    },
+    "other": {
+     "right": 204
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1.370775041333397e-08",
+     "observed": "1.370775041333397e-08",
+     "outcome": "right",
+     "payload": "{'func': 'j0', 'x': -2758392937517314.5}"
+    },
+    {
+     "applies": true,
+     "expected": "6.612565230952432e-11",
+     "observed": "6.612565230952432e-11",
+     "outcome": "right",
+     "payload": "{'func': 'j0', 'x': 7.32734011828295e+19}"
+    },
+    {
+     "applies": true,
+     "expected": "7.729641412485159e-12",
+     "observed": "7.729641412485159e-12",
+     "outcome": "right",
+     "payload": "{'func': 'jv', 'x': -8.928664828330005e+21}"
+    },
+    {
+     "applies": true,
+     "expected": "-1.1871500311711345e-11",
+     "observed": "-1.1871500311711345e-11",
+     "outcome": "right",
+     "payload": "{'func': 'j0', 'x': 4.517189017095302e+21}"
+    },
+    {
+     "applies": true,
+     "expected": "-1.0286893745540118e-06",
+     "observed": "-1.0286893745540116e-06",
+     "outcome": "right",
+     "payload": "{'func': 'j0', 'x': 177458260667.88284}"
+    },
+    {
+     "applies": true,
+     "expected": "7.993802073205454e-11",
+     "observed": "7.993802073205455e-11",
+     "outcome": "right",
+     "payload": "{'func': 'jv', 'x': 6.0367266643248415e+19}"
+    }
+   ],
+   "workaround": {
+    "right": 196
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "j0(1e+10) = 2.175592e-06\nj0(1e+16) = 8.661428e-10\nj0(-1e+16) = 8.661428e-10\njv(0, 1e16) = 8.661428e-10\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}

@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.17.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 197
+    },
+    "other": {
+     "right": 203
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.06890436544386339",
+     "observed": "0.06890436544364559",
+     "outcome": "right",
+     "payload": "{'dfn': 50000, 'dfd': 2, 'p': 5e-07, 'func': 'ppf'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.018486655350225853",
+     "observed": "0.018486655350151614",
+     "outcome": "right",
+     "payload": "{'dfn': 50000, 'dfd': 0.5, 'p': 5e-08, 'func': 'fdtri'}"
+    },
+    {
+     "applies": true,
+     "expected": "15.429708029862013",
+     "observed": "15.429708029905033",
+     "outcome": "right",
+     "payload": "{'dfn': 2, 'dfd': 50000, 'p': 0.9999998, 'func': 'isf'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.03957709711377663",
+     "observed": "0.039577097113724806",
+     "outcome": "right",
+     "payload": "{'dfn': 100000, 'dfd': 1, 'p': 5e-07, 'func': 'fdtri'}"
+    },
+    {
+     "applies": true,
+     "expected": "69.07575044197802",
+     "observed": "69.07575044200519",
+     "outcome": "right",
+     "payload": "{'dfn': 0.5, 'dfd': 30000, 'p': 0.999999999, 'func': 'fdtri'}"
+    },
+    {
+     "applies": true,
+     "expected": "41.85131824479868",
+     "observed": "41.851318244824256",
+     "outcome": "right",
+     "payload": "{'dfn': 1, 'dfd': 30000, 'p': 0.9999999999, 'func': 'ppf'}"
+    }
+   ],
+   "workaround": {
+    "right": 197
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "29.725915\n"
+  }
+ },
+ "affected": {
+  "version": "1.16.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 197
+    },
+    "other": {
+     "right": 203
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 197
+   },
+   "wrong_without_warning": 197
+  },
+  "example": {
+   "ok": true,
+   "output": "3333.838580\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626635928"
+}
