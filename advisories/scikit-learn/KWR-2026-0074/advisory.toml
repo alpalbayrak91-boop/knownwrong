@@ -1,12 +1,24 @@
 id = "KWR-2026-0074"
 package = "scikit-learn"
-title = "RidgeClassifier returns huge decision_function values when y has unsigned integer dtype"
-symbols = ["sklearn.linear_model.RidgeClassifier.decision_function"]
-condition = "y passed to RidgeClassifier.fit has an unsigned integer dtype (e.g. uint8/uint16/uint32/uint64) with two classes; the internal LabelBinarizer casts the -1 negative label into the unsigned dtype, wrapping it to a huge positive value."
-consequence = "decision_function returns values on the order of 2**bits instead of small signed scores, so predictions and margins are silently meaningless while no error is raised."
-workaround = "Cast y to a signed integer or object dtype (e.g. y.astype(np.int64)) before fitting."
+title = "RidgeClassifier, RidgeClassifierCV, and LabelBinarizer wrap negative targets on unsigned integer y"
+symbols = [
+    "sklearn.linear_model.RidgeClassifier.fit",
+    "sklearn.linear_model.RidgeClassifier.decision_function",
+    "sklearn.linear_model.RidgeClassifier.predict",
+    "sklearn.linear_model.RidgeClassifier.score",
+    "sklearn.linear_model.RidgeClassifierCV.fit",
+    "sklearn.linear_model.RidgeClassifierCV.decision_function",
+    "sklearn.linear_model.RidgeClassifierCV.predict",
+    "sklearn.linear_model.RidgeClassifierCV.score",
+    "sklearn.preprocessing.LabelBinarizer.fit_transform",
+    "sklearn.preprocessing.LabelBinarizer.transform",
+    "sklearn.preprocessing.label_binarize",
+]
+condition = "Passing y with an unsigned integer dtype (uint8, uint16, uint32, or uint64) and at least two classes to RidgeClassifier or RidgeClassifierCV, or to dense label_binarize or LabelBinarizer with neg_label < 0."
+consequence = "Negative binarized targets underflow modulo 2**bits into huge positive integers (such as 255 or 2**64 - 1), corrupting coef_ and decision_function by orders of magnitude and inverting binary and multiclass predictions and accuracy scores without warning."
+workaround = "Cast y to a signed integer dtype such as np.int64 (for example, np.asarray(y, dtype=np.int64)) before calling fit, fit_transform, transform, or label_binarize."
 kind = "wrong numeric value"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/33390"
 fixes = ["https://github.com/scikit-learn/scikit-learn/pull/33441"]
 reported = 2026-02-24

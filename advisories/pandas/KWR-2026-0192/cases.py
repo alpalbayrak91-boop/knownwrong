@@ -1,29 +1,22 @@
-"""pandas 1.1.0: groupby.agg with cumulative function lists collapses rows."""
+"""pandas 1.1.0: GroupBy.agg with a list of row-preserving functions reindexes to group keys."""
 
 
 def cases():
     return [
-        ("cummax+cumsum, two groups", True,
-         {"keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2],
-          "funcs": ["cummax", "cumsum"]}),
-        ("cumsum+cummax, unequal group sizes", True,
-         {"keys": [1, 1, 1, 2, 2], "vals": [2, 4, 1, 5, 3],
-          "funcs": ["cumsum", "cummax"]}),
-        ("cummin+cumsum, two groups", True,
-         {"keys": [1, 1, 2, 2, 2], "vals": [4, 2, 3, 1, 6],
-          "funcs": ["cummin", "cumsum"]}),
-        ("even a one-item cumsum list is affected", True,
-         {"keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2],
-          "funcs": ["cumsum"]}),
-        ("scalar sum+max legitimately produce group rows", False,
-         {"keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2],
-          "funcs": ["sum", "max"]}),
-        ("scalar max+sum, unequal group sizes", False,
-         {"keys": [1, 1, 1, 2, 2], "vals": [2, 4, 1, 5, 3],
-          "funcs": ["max", "sum"]}),
-        ("one scalar sum in a list", False,
-         {"keys": [1, 1, 2, 2, 2], "vals": [4, 2, 3, 1, 6],
-          "funcs": ["sum"]}),
+        ("df dict ['cummax', 'cumsum'], two groups", True,
+         {"mode": "df_dict", "keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2], "funcs": ["cummax", "cumsum"]}),
+        ("series list ['cumsum'], two groups", True,
+         {"mode": "s_list", "keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2], "funcs": ["cumsum"]}),
+        ("df list ['cummin', 'cumprod'], unequal groups", True,
+         {"mode": "df_list", "keys": [1, 1, 1, 2, 2], "vals": [4, 2, 3, 1, 6], "funcs": ["cummin", "cumprod"]}),
+        ("df dict ['cumsum'] 1-per-group keys=[10, 20] != index [0, 1]", True,
+         {"mode": "df_dict", "keys": [10, 20], "vals": [3, 5], "funcs": ["cumsum"]}),
+        ("df dict bare 'cumsum' string", False,
+         {"mode": "df_bare", "keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2], "funcs": ["cumsum"]}),
+        ("df dict ['sum', 'max'] scalar reductions", False,
+         {"mode": "df_dict", "keys": [1, 1, 2, 2], "vals": [3, 1, 5, 2], "funcs": ["sum", "max"]}),
+        ("df dict ['cumsum'] 1-per-group keys=[0, 1] == index [0, 1]", False,
+         {"mode": "df_dict", "keys": [0, 1], "vals": [3, 5], "funcs": ["cumsum"]}),
     ]
 
 
@@ -31,43 +24,60 @@ def observed(p):
     import pandas as pd
 
     df = pd.DataFrame({"k": p["keys"], "v": p["vals"]})
-    result = df.groupby("k").agg({"v": p["funcs"]})
-    return [[float(x) for x in row] for row in result.to_numpy().tolist()]
+    gb = df.groupby("k")
+    mode, funcs = p["mode"], p["funcs"]
+    if mode == "df_dict":
+        res = gb.agg({"v": funcs})
+    elif mode == "df_list":
+        res = gb.agg(funcs)
+    elif mode == "s_list":
+        res = gb["v"].agg(funcs)
+    elif mode == "df_bare":
+        res = gb.agg({"v": funcs[0]})
+    elif mode == "s_bare":
+        res = gb["v"].agg(funcs[0]).to_frame()
+    else:
+        raise ValueError(mode)
+    idx = [int(x) for x in res.index.tolist()]
+    rows = [[None if pd.isna(x) else float(x) for x in row] for row in res.to_numpy().tolist()]
+    return (idx, rows)
+
+
+def _apply_row_func(prefix, func):
+    if func == "cumsum":
+        return float(sum(prefix))
+    if func == "cummax":
+        return float(max(prefix))
+    if func == "cummin":
+        return float(min(prefix))
+    if func == "cumprod":
+        prod = 1
+        for x in prefix:
+            prod *= x
+        return float(prod)
+    raise ValueError(func)
 
 
 def expected(p):
-    # pandas documents these as "Cumulative sum for each group", "Cumulative
-    # max for each group", and "Cumulative min for each group". A cumulative
-    # operation evaluates every successive prefix, so it returns one value per
-    # input row in original row order. Scalar aggregations instead return one
-    # row per group; groupby's default sort=True orders those rows by key.
     keys, vals, funcs = p["keys"], p["vals"], p["funcs"]
-
-    if funcs[0] in ("cumsum", "cummax", "cummin"):
-        out = []
+    if funcs[0] in ("cumsum", "cummax", "cummin", "cumprod"):
+        rows = []
         for i, key in enumerate(keys):
             prefix = [vals[j] for j in range(i + 1) if keys[j] == key]
-            row = []
-            for func in funcs:
-                if func == "cumsum":
-                    row.append(sum(prefix))
-                elif func == "cummax":
-                    row.append(max(prefix))
-                else:
-                    row.append(min(prefix))
-            out.append(row)
-        return out
+            rows.append([_apply_row_func(prefix, f) for f in funcs])
+        return (list(range(len(keys))), rows)
 
-    out = []
-    for key in sorted(set(keys)):
-        group = [v for k, v in zip(keys, vals) if k == key]
+    uniq = sorted(set(keys))
+    rows = []
+    for key in uniq:
+        grp = [v for k, v in zip(keys, vals) if k == key]
         row = []
-        for func in funcs:
-            if func == "sum":
-                row.append(sum(group))
-            elif func == "max":
-                row.append(max(group))
+        for f in funcs:
+            if f == "sum":
+                row.append(float(sum(grp)))
+            elif f == "max":
+                row.append(float(max(grp)))
             else:
-                row.append(min(group))
-        out.append(row)
-    return out
+                row.append(float(min(grp)))
+        rows.append(row)
+    return (uniq, rows)

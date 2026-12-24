@@ -1,62 +1,75 @@
-"""pandas isin treats tuples containing distinct NaN objects as unequal."""
+"""pandas isin treats tuples or complex values containing NaN as unequal (GH#41836)."""
 
 
 def cases():
     return [
-        ("tuple with distinct nan", True, {"values": [("a", "nan"), ("b", 1)], "comps": [("a", "nan")]}),
-        ("two tuples with distinct nan", True, {"values": [("x", "nan"), ("y", "nan")], "comps": [("y", "nan")]}),
-        ("nan in second position", True, {"values": [(1, "nan"), (2, 3)], "comps": [(1, "nan")]}),
-        ("same nan object", False, {"values": [("a", "same"), ("b", 1)], "comps": [("a", "same")]}),
-        ("no nan in tuple", False, {"values": [("a", 1), ("b", 2)], "comps": [("a", 1)]}),
-        ("plain nan values", False, {"values": ["nan", 1.0], "comps": ["nan"]}),
-        ("tuple differs in other element", False, {"values": [("a", "nan"), ("b", 1)], "comps": [("c", "nan")]}),
+        ("tuple with distinct nan", True,
+         {"api": "series", "values": [("a", "nan"), ("b", 1)], "comps": [("a", "nan")]}),
+        ("two tuples with distinct nan", True,
+         {"api": "series", "values": [("x", "nan"), ("y", "nan")], "comps": [("y", "nan")]}),
+        ("nan in first position", True,
+         {"api": "series", "values": [("nan", 1), (2, 3)], "comps": [("nan", 1)]}),
+        ("MultiIndex.isin with shared nan on float level", True,
+         {"api": "multiindex", "values": [("a", "same"), ("b", 1.0)], "comps": [("a", "same")]}),
+        ("MultiIndex.isin with distinct nan", True,
+         {"api": "multiindex", "values": [("a", "nan"), ("b", 1.0)], "comps": [("a", "nan")]}),
+        ("Series.isin complex with nan", True,
+         {"api": "series", "values": [("cplx", "nan", 1.0), ("cplx", 2.0, 3.0)], "comps": [("cplx", "nan", 1.0)]}),
+        ("same nan object on Series.isin", False,
+         {"api": "series", "values": [("a", "same"), ("b", 1)], "comps": [("a", "same")]}),
+        ("no nan in tuple", False,
+         {"api": "series", "values": [("a", 1), ("b", 2)], "comps": [("a", 1)]}),
+        ("plain nan values", False,
+         {"api": "series", "values": ["nan", 1.0], "comps": ["nan"]}),
+        ("tuple differs in other element", False,
+         {"api": "series", "values": [("a", "nan"), ("b", 1)], "comps": [("c", "nan")]}),
     ]
+
+
+def _materialize(x, shared):
+    if x == "nan":
+        return float("nan")
+    if x == "same":
+        return shared
+    if isinstance(x, tuple):
+        if len(x) == 3 and x[0] == "cplx":
+            re = _materialize(x[1], shared)
+            im = _materialize(x[2], shared)
+            return complex(re, im)
+        return tuple(_materialize(v, shared) for v in x)
+    return x
+
+
+def _sentinelize(x):
+    if isinstance(x, float) and x != x:
+        return ("__NAN__",)
+    if isinstance(x, complex):
+        re = ("__NAN__",) if x.real != x.real else x.real
+        im = ("__NAN__",) if x.imag != x.imag else x.imag
+        return ("__CPLX__", re, im)
+    if isinstance(x, tuple):
+        return tuple(_sentinelize(v) for v in x)
+    return x
 
 
 def observed(p):
     import pandas as pd
 
     shared = float("nan")
-
-    def make(x):
-        if x == "nan":
-            return float("nan")
-        if x == "same":
-            return shared
-        return x
-
-    values = [tuple(make(v) for v in t) if isinstance(t, tuple) else make(t) for t in p["values"]]
-    comps = [tuple(make(v) for v in t) if isinstance(t, tuple) else make(t) for t in p["comps"]]
-    return [bool(x) for x in pd.Series(values).isin(comps).tolist()]
+    values = [_materialize(v, shared) for v in p["values"]]
+    comps = [_materialize(v, shared) for v in p["comps"]]
+    api = p.get("api", "series")
+    if api == "index":
+        return [bool(x) for x in pd.Index(values, dtype=object, tupleize_cols=False).isin(comps).tolist()]
+    if api == "multiindex":
+        return [bool(x) for x in pd.MultiIndex.from_tuples(values).isin(comps).tolist()]
+    if api == "dataframe":
+        return [bool(x) for x in pd.DataFrame({"a": pd.Series(values, dtype=object)}).isin(comps)["a"].tolist()]
+    return [bool(x) for x in pd.Series(values, dtype=object).isin(comps).tolist()]
 
 
 def expected(p):
-    # pandas documents that isin treats NaN as matching NaN (all NaNs are one equivalence
-    # class, as for float values). So a tuple matches when it has the same length and each
-    # element is equal, with NaN considered equal to NaN.
-    def same_elem(a, b):
-        if isinstance(a, float) and isinstance(b, float) and a != a and b != b:
-            return True
-        return a == b
-
-    def same_tuple(a, b):
-        return len(a) == len(b) and all(same_elem(x, y) for x, y in zip(a, b))
-
-    def norm(x):
-        return float("nan") if x == "nan" else x
-
-    values = [tuple(norm(v) for v in t) if isinstance(t, tuple) else norm(t) for t in p["values"]]
-    comps = [tuple(norm(v) for v in t) if isinstance(t, tuple) else norm(t) for t in p["comps"]]
-
-    out = []
-    for v in values:
-        hit = False
-        for c in comps:
-            if isinstance(v, tuple) and isinstance(c, tuple):
-                hit = same_tuple(v, c)
-            else:
-                hit = same_elem(v, c)
-            if hit:
-                break
-        out.append(hit)
-    return out
+    shared = float("nan")
+    values = [_sentinelize(_materialize(v, shared)) for v in p["values"]]
+    comps = {_sentinelize(_materialize(v, shared)) for v in p["comps"]}
+    return [v in comps for v in values]

@@ -1,10 +1,13 @@
 id = "KWR-2026-0069"
 package = "pandas"
-title = "Series.str.match on string[pyarrow] dtype ignores the start anchor for later alternation branches"
-symbols = ["pandas.Series.str.match"]
-condition = "The Series has string[pyarrow] dtype and the pattern starts with '^' and has a top-level alternation with a later branch not itself anchored at the start (e.g. r'^foo|bar'). Patterns like r'^foo|^bar' are unaffected."
-consequence = "Strings containing a later branch anywhere (e.g. 'xbar') are reported as True, silently inflating match counts compared with the object-dtype result."
-workaround = "Cast to object dtype first (s.astype(object).str.match(pat)) or wrap the alternation in a group, r'^(?:foo|bar)'."
+title = "Series.str.match and Index.str.match on PyArrow strings ignore the start anchor on later alternation branches"
+symbols = [
+    "pandas.Series.str.match",
+    "pandas.Index.str.match",
+]
+condition = "A Series or Index has a PyArrow-backed string dtype (string[pyarrow], ArrowDtype(pa.string()), or pandas 3 default str), the pattern starts with '^' with a top-level '|' whose later branch is unanchored (e.g. r'^foo|bar'), and a string matches a later branch only after position 0."
+consequence = "Strings containing a later branch anywhere (e.g. 'xbar') are reported as True, silently inflating match counts compared with object or string[python] dtype."
+workaround = "Wrap the alternation in a non-capturing group (r'^(?:foo|bar)'), drop the leading '^' (r'foo|bar'), or cast to object dtype first."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/66069"

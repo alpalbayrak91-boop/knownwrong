@@ -1,10 +1,10 @@
 id = "KWR-2026-0116"
 package = "pandas"
-title = "Series.factorize() on a chunked Arrow dictionary array returns uniques from only the first chunk"
-symbols = ["pandas.Series.factorize"]
-condition = "The Series has an ArrowDtype dictionary type backed by a multi-chunk pyarrow ChunkedArray, and a value in a later chunk is absent from the first chunk's dictionary."
-consequence = "The uniques Index is built only from the first chunk's dictionary, so later-chunk values missing from it are silently omitted and codes can have no matching entry in uniques."
-workaround = "Call s.astype(object).factorize() to factorize the values without the chunked Arrow dictionary path."
+title = "factorize() on a chunked Arrow dictionary array returns uniques from only the first chunk"
+symbols = ["pandas.Series.factorize", "pandas.factorize", "pandas.Index.factorize"]
+condition = "The input uses an ArrowDtype dictionary backed by a multi-chunk pyarrow ChunkedArray, and a later chunk holds a value absent from the first non-empty chunk's dictionary. With sort=True, codes can also contain uninitialized garbage integers."
+consequence = "The uniques Index is built only from the first chunk's dictionary, so later-chunk values are silently omitted, codes can have no matching entry in uniques, and sort=True can leak garbage integer codes."
+workaround = "Convert to object dtype before factorizing: s.astype(object).factorize()."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/54844"

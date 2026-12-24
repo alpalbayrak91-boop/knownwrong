@@ -11,3 +11,4 @@ issue = "https://github.com/scipy/scipy/issues/26555"
 fixes = ["https://github.com/scipy/scipy/pull/26557"]
 reported = 2026-10-29
 fixed = 2026-11-05
+right_by_chance = "In about a third of such calls scipy raises LinAlgError instead of returning a wrong matrix."

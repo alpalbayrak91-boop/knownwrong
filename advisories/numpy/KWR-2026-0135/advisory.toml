@@ -11,3 +11,5 @@ issue = "https://github.com/numpy/numpy/issues/22840"
 fixes = ["https://github.com/numpy/numpy/pull/22846"]
 reported = 2022-12-20
 fixed = 2022-12-21
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Only the raw bytes are affected, not the boolean values, and the length at which it starts depends on the CPU."

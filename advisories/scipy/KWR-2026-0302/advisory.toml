@@ -11,3 +11,4 @@ issue = "https://github.com/scipy/scipy/issues/12515"
 fixes = ["https://github.com/scipy/scipy/pull/20297"]
 reported = 2020-07-09
 fixed = 2024-03-29
+right_by_chance = "Whether rounding pushes a zero eigenvalue over the cutoff depends on the matrix: in our random tests 13 to 19 percent of such calls were wrong."

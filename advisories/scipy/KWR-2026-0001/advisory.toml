@@ -1,10 +1,10 @@
 id = "KWR-2026-0001"
 package = "scipy"
-title = "scipy.stats.pearson3.cdf and .sf return the opposite tail when skew is negative"
-symbols = ["scipy.stats.pearson3.cdf", "scipy.stats.pearson3.sf"]
-condition = "The shape parameter skew is negative; the CDF then decreases with x and the survival function increases with x, i.e. the two tails are swapped."
-consequence = "A negative-skew Pearson type III fit yields tail probabilities that are mirrored (CDF values near 1 where they should be near 0), which is easy to miss because the numbers are still valid probabilities in [0, 1]."
-workaround = "For negative skew, compute the CDF as pearson3.sf(x, skew) and the survival function as pearson3.cdf(x, skew), or use the mirrored variable -x with positive skew."
+title = "scipy.stats.pearson3 swaps the tails for negative skew and returns NaN beyond the support"
+symbols = ["scipy.stats.pearson3.cdf", "scipy.stats.pearson3.sf", "scipy.stats.pearson3.logcdf", "scipy.stats.pearson3.logsf", "scipy.stats.pearson3.logpdf", "scipy.stats.pearson3.pdf", "scipy.stats.pearson3.entropy", "scipy.stats.pearson3.expect"]
+condition = "cdf, sf, logcdf, logsf with skew below -0.00002 return the opposite tail, and so does expect with conditional=True. For x beyond the support end (-2/skew scale units from loc) those four and logpdf give NaN. At skew exactly 2 or -2, entropy, expect and pdf beyond the support fail too."
+consequence = "Tail probabilities are mirrored, for example 0.01 comes out as 0.99, and every value is still a valid probability. Points beyond the support give NaN or a positive density instead of 0, 1 or a density of 0."
+workaround = "For negative skew k, standardize x with loc and scale to z, then use the mirror image: cdf is sf(-z, -k), sf is cdf(-z, -k), and likewise for logcdf and logsf. Beyond the support return 0 or 1 (density 0) yourself. For entropy and expect move skew 2 or -2 by 1e-9."
 kind = "wrong probability"
 typical = "some"
 issue = "https://github.com/scipy/scipy/issues/11186"

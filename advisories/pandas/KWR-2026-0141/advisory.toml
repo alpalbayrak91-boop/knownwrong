@@ -1,10 +1,21 @@
 id = "KWR-2026-0141"
 package = "pandas"
-title = "PeriodIndex minus a Period returns offsets scaled by the frequency multiplier"
-symbols = ["pandas.PeriodIndex.__sub__"]
-condition = "Subtracting a Period from a PeriodIndex whose freq has a multiplier greater than 1 (e.g. '2h', '3D') returns offsets scaled by that multiplier instead of the true difference."
-consequence = "The result looks like a plausible Index of offsets, so a user computing elapsed periods gets values that are silently too large by the freq multiplier."
-workaround = "Compute the differences elementwise with a list comprehension over the PeriodIndex, or use the underlying integer ordinals."
+title = "Subtracting a Period from a PeriodIndex, PeriodArray, Series, or DataFrame scales offsets by freq.n"
+symbols = [
+    "pandas.PeriodIndex.__sub__",
+    "pandas.PeriodIndex.__rsub__",
+    "pandas.arrays.PeriodArray.__sub__",
+    "pandas.arrays.PeriodArray.__rsub__",
+    "pandas.Series.__sub__",
+    "pandas.Series.__rsub__",
+    "pandas.Series.sub",
+    "pandas.Series.rsub",
+    "pandas.DataFrame.__sub__",
+    "pandas.DataFrame.__rsub__",
+]
+condition = "Subtracting a non-NaT Period and a PeriodIndex, Series, DataFrame, or NaT-free PeriodArray with PeriodDtype (either order) when freq multiplier > 1 (e.g. '2h', '3D') and at least one non-NaT element differs from the Period. (PeriodArray with NaT also fails, with a RuntimeWarning.)"
+consequence = "The result looks like a plausible Index or Series of DateOffsets, so elapsed periods are silently too large by a factor of the freq multiplier."
+workaround = "Compute differences from integer ordinals multiplied by freq.base, or subtract elementwise with a list comprehension."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/45999"

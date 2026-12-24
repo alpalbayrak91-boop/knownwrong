@@ -1,10 +1,13 @@
 id = "KWR-2026-0285"
 package = "pandas"
-title = "Series.memory_usage(deep=True) omits string data for dtype='string'"
-symbols = ["pandas.Series.memory_usage"]
-condition = "For a dtype='string' Series containing at least one Python string, memory_usage(deep=True) omits the string objects' sizes and returns only the shallow measurement."
-consequence = "A memory audit understates a string column's footprint while returning a plausible number identical to the shallow measurement, making the omission easy to overlook."
-workaround = "On an affected release, cast the Series to object dtype before making the deep memory measurement."
+title = "Series.memory_usage and DataFrame.memory_usage(deep=True) omit element sizes for dtype='string'"
+symbols = [
+    "pandas.Series.memory_usage",
+    "pandas.DataFrame.memory_usage",
+]
+condition = "A non-empty Series or DataFrame column has dtype='string' (including all-NA columns) and memory_usage is called with deep=True. Empty columns, deep=False, and object or numeric dtypes are unaffected."
+consequence = "memory_usage(deep=True) omits the size of the Python string and NA objects held by StringArray and returns only the shallow buffer size, silently understating memory consumption."
+workaround = "Cast dtype='string' columns to object dtype before calling memory_usage(deep=True), for example s.astype('object').memory_usage(deep=True)."
 keywords = { deep = true }
 kind = "wrong numeric value"
 typical = "some"

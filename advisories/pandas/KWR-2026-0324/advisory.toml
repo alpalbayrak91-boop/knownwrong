@@ -12,3 +12,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/55271"
 fixes = ["https://github.com/pandas-dev/pandas/pull/55283"]
 reported = 2023-09-25
 fixed = 2023-09-26
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0214: issue #55271 reported an unreleased 2.2.0.dev0 regression for MS frequency that never shipped in pandas 2.1.x, and the recorded B-frequency case duplicates KWR-2026-0214 from the same PR #55283."

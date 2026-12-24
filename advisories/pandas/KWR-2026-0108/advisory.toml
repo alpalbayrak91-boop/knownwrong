@@ -1,10 +1,19 @@
 id = "KWR-2026-0108"
 package = "pandas"
-title = "MultiIndex.get_indexer can return a NaN-containing entry's position instead of -1 for an absent tuple"
-symbols = ["pandas.MultiIndex.get_indexer"]
-condition = "With the default method on a unique MultiIndex, the query tuple is absent because its non-NaN value in one level occurs nowhere in that level of the index, while its values in all other levels match an index entry whose value in that level is NaN."
-consequence = "The absent tuple can be assigned the position of that NaN-containing entry instead of -1, so using the result for row selection silently returns an unrelated row rather than reporting a miss."
-workaround = "Replace NaN with the same non-NaN sentinel value, not otherwise present, in both the index and the query before calling get_indexer."
+title = "MultiIndex.get_indexer and set operations match absent tuples to missing-value entries"
+symbols = [
+    "pandas.MultiIndex.get_indexer",
+    "pandas.MultiIndex.get_indexer_for",
+    "pandas.MultiIndex.get_indexer_non_unique",
+    "pandas.MultiIndex.intersection",
+    "pandas.MultiIndex.difference",
+    "pandas.MultiIndex.union",
+    "pandas.Series.reindex",
+    "pandas.Series.align",
+]
+condition = "With default method on a unique MultiIndex containing a missing value (NaN, None, NaT, or NA) in one or more levels, an absent query tuple matches that entry when every level either equals it or is missing in the index and absent from that level."
+consequence = "Absent tuples return the position of the missing-value entry instead of -1, corrupting reindexing, alignment, and set operations silently."
+workaround = "Replace missing values with the same unused sentinel value in both index and query before calling get_indexer."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/37222"

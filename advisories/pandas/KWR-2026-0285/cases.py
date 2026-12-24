@@ -1,37 +1,47 @@
-"""pandas Series.memory_usage(deep=True) omits data held by dtype='string'."""
+"""pandas Series/DataFrame.memory_usage(deep=True) omits element sizes for dtype='string'."""
 
 
 def cases():
     return [
-        ("string, three short strings", True, {"values": ["a", "b", "c"], "dtype": "string", "deep": True}),
-        ("string, longer strings", True, {"values": ["alpha", "beta", "gamma"], "dtype": "string", "deep": True}),
-        ("string, with a missing value", True, {"values": ["hello", None, "world"], "dtype": "string", "deep": True}),
-        ("object, deep counts the strings", False, {"values": ["a", "b", "c"], "dtype": "object", "deep": True}),
-        ("object, longer strings", False, {"values": ["alpha", "beta", "gamma"], "dtype": "object", "deep": True}),
-        ("int64, deep equals shallow", False, {"values": [1, 2, 3], "dtype": "int64", "deep": True}),
+        ("Series, string dtype, short strings", True,
+         {"api": "series", "values": ["a", "b", "c"], "dtype": "string", "deep": True}),
+        ("DataFrame, string dtype, longer strings", True,
+         {"api": "dataframe", "values": ["alpha", "beta", "gamma"], "dtype": "string", "deep": True}),
+        ("Series, string dtype, with NA", True,
+         {"api": "series", "values": ["hello", None, "world"], "dtype": "string", "deep": True}),
+        ("DataFrame, string dtype, all NA", True,
+         {"api": "dataframe", "values": [None, None], "dtype": "string", "deep": True}),
+        ("Series, string dtype, empty", False,
+         {"api": "series", "values": [], "dtype": "string", "deep": True}),
+        ("Series, string dtype, deep=False", False,
+         {"api": "series", "values": ["a", "b", "c"], "dtype": "string", "deep": False}),
+        ("Series, object dtype, deep counts strings", False,
+         {"api": "series", "values": ["a", "b", "c"], "dtype": "object", "deep": True}),
+        ("DataFrame, int64 dtype, deep equals shallow", False,
+         {"api": "dataframe", "values": [1, 2, 3], "dtype": "int64", "deep": True}),
     ]
 
 
 def observed(p):
     import pandas as pd
 
+    api = p.get("api", "series")
     s = pd.Series(p["values"], dtype=p["dtype"])
-    # Exclude the index and compare measurements rather than relying on
-    # platform-specific absolute byte counts.
-    shallow = s.memory_usage(index=False, deep=False)
-    measured = s.memory_usage(index=False, deep=p["deep"])
+    if api == "series":
+        shallow = s.memory_usage(index=False, deep=False)
+        measured = s.memory_usage(index=False, deep=p["deep"])
+    elif api == "dataframe":
+        df = pd.DataFrame({"a": s})
+        shallow = df.memory_usage(index=False, deep=False)["a"]
+        measured = df.memory_usage(index=False, deep=p["deep"])["a"]
+    else:
+        raise ValueError(api)
     return bool(measured > shallow)
 
 
 def expected(p):
-    # pandas documents deep=True as "introspect the data deeply by interrogating
-    # object dtypes for system-level memory consumption". Consequently, a deep
-    # measurement of an object or string array containing Python str objects
-    # must exceed its shallow measurement. Shallow calls and numeric buffers
-    # have no referenced string objects to add.
-    string_count = sum(isinstance(value, str) for value in p["values"])
     return bool(
         p["deep"]
         and p["dtype"] in ("object", "string")
-        and string_count > 0
+        and len(p["values"]) > 0
     )

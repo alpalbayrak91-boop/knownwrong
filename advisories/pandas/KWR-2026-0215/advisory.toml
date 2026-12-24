@@ -1,10 +1,24 @@
 id = "KWR-2026-0215"
 package = "pandas"
-title = "Adding a millisecond-only DateOffset to a datetime64 Series returns the original timestamps"
-symbols = ["pandas.Series.__add__", "pandas.Series.__radd__"]
-condition = "With default n=1 and normalize=False, a datetime64[ns] Series is combined using s + o or o + s, where o is a DateOffset whose only supplied component is a subsecond milliseconds value (0 < milliseconds < 1000); the increment is discarded."
-consequence = "The output remains a plausible datetime64[ns] Series and differs only in its fractional-second digits, so the silently skipped shift is easy to overlook."
-workaround = "Use an equivalent pandas.Timedelta for the shift, for example s + pd.Timedelta(milliseconds=4)."
+title = "Adding or subtracting a DateOffset with milliseconds truncates the shift to whole seconds"
+symbols = [
+    "pandas.Series.__add__",
+    "pandas.Series.__radd__",
+    "pandas.Series.__sub__",
+    "pandas.Series.add",
+    "pandas.Series.sub",
+    "pandas.DatetimeIndex.__add__",
+    "pandas.DatetimeIndex.__radd__",
+    "pandas.DatetimeIndex.__sub__",
+    "pandas.DataFrame.__add__",
+    "pandas.DataFrame.__radd__",
+    "pandas.DataFrame.__sub__",
+    "pandas.DataFrame.add",
+    "pandas.DataFrame.sub",
+]
+condition = "Adding or subtracting a non-empty, non-all-NaT datetime64[ns] Series, DatetimeIndex, or DataFrame (tz-naive or aware) with a DateOffset having milliseconds with (n * milliseconds) % 1000 != 0 and only optional hours, minutes, or seconds components. The shift is floored to whole seconds (also shifting normalize=True across midnight)."
+consequence = "The output stays a plausible datetime64[ns] object with sub-second digits silently discarded or floored down by a full second on subtraction and negative offsets."
+workaround = "Use an equivalent pandas.Timedelta instead of DateOffset, for example s + pd.Timedelta(milliseconds=4)."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/57529"

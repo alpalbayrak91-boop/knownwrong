@@ -1,10 +1,17 @@
 id = "KWR-2026-0256"
 package = "pandas"
-title = "groupby().sum() returns a huge negative timedelta when a group mixes NaT with valid durations"
-symbols = ["pandas.core.groupby.generic.SeriesGroupBy.sum"]
-condition = "With default groupby().sum(), a timedelta64[ns] column is affected when a group contains at least one NaT and at least one valid duration; NaT's raw int64 sentinel is added instead of being skipped."
-consequence = "The group total appears as a Timedelta near -106752 days rather than the sum of its valid durations, with no NaN or error to flag the corruption."
-workaround = "Drop NaT rows before grouping, e.g. df.dropna(subset=['dt']).groupby('id')['dt'].sum()."
+title = "GroupBy sum, agg('sum'), and transform('sum') on timedelta64 treat NaT as raw int64 data"
+symbols = [
+    "pandas.core.groupby.SeriesGroupBy.sum",
+    "pandas.core.groupby.DataFrameGroupBy.sum",
+    "pandas.core.groupby.SeriesGroupBy.agg",
+    "pandas.core.groupby.DataFrameGroupBy.agg",
+    "pandas.core.groupby.SeriesGroupBy.transform",
+    "pandas.core.groupby.DataFrameGroupBy.transform",
+]
+condition = "Call GroupBy sum, agg('sum'), or transform('sum') on a timedelta64[ns] Series or DataFrame column when any group contains pd.NaT, unless that group is all-NaT with min_count >= 1. Mixed groups add the NaT sentinel and count NaT toward min_count; all-NaT groups with min_count=0 return NaT instead of 0."
+consequence = "Groups with NaT return a huge negative duration near -106752 days, overflow to NaT, or return NaT instead of 0, without raising an error or warning."
+workaround = "Drop NaT rows before grouping (for example df.dropna(subset=['dt']).groupby('g')['dt'].sum(min_count=min_count)) and reindex missing all-NaT groups to Timedelta(0) when min_count=0 or NaT otherwise."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/42659"

@@ -1,9 +1,9 @@
 id = "KWR-2026-0139"
 package = "pandas"
-title = "MultiIndex.drop deletes surviving entries when a dropped tuple occurs twice apart in a non-lexsorted index"
+title = "MultiIndex.drop deletes surviving entries when a dropped tuple occurs at evenly spaced positions"
 symbols = ["pandas.MultiIndex.drop"]
-condition = "A non-lexsorted MultiIndex in which a tuple being dropped occurs exactly twice, at non-contiguous positions with at least one surviving entry between them, and drop() receives a list of present labels including that tuple."
-consequence = "A surviving entry between the repeated labels is silently deleted as well, so a set difference or filter looks plausible but is missing rows."
+condition = "A non-lexsorted MultiIndex in which a tuple being dropped occurs at evenly spaced non-contiguous positions (step > 1), so get_loc returns a slice whose step MultiIndex.drop ignores."
+consequence = "Surviving entries between the repeated labels are silently deleted as well, though PerformanceWarning is always emitted."
 workaround = "Lexsort before dropping and use the returned index: `mi, _ = mi.sortlevel(sort_remaining=True); result = mi.drop(labels)`; survivors come back in sorted order."
 kind = "wrong rows or labels"
 typical = "rare"
@@ -11,3 +11,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/33494"
 fixes = ["https://github.com/pandas-dev/pandas/pull/38070"]
 reported = 2020-04-12
 fixed = 2020-12-02
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Not silent: every wrong result on pandas 1.1.5 emits PerformanceWarning ('indexing past lexsort depth may impact performance.'), including on partially lexsorted MultiIndex (lexsort_depth=1), and therefore fails the silent wrong-result gate."

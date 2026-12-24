@@ -1,44 +1,68 @@
-"""DataFrameGroupBy.transform(engine='numba') reorders results by index when the index is not increasing."""
+"""GroupBy.transform(func, engine='numba') reorders results by index when the index is not increasing."""
 
 
 def cases():
     return [
-        ("reversed index, identity transform", True,
-         {"vals": [0, 1, 2, 3], "group": [0, 1, 0, 1], "index": [3, 2, 1, 0]}),
-        ("shuffled index, identity transform", True,
-         {"vals": [10, 20, 30, 40, 50], "group": [0, 0, 1, 1, 0], "index": [4, 1, 3, 0, 2]}),
-        ("reversed index, doubling transform", True,
-         {"vals": [1, 2, 3, 4], "group": [1, 0, 1, 0], "index": [3, 2, 1, 0]}),
-        ("increasing index, identity transform", False,
-         {"vals": [0, 1, 2, 3], "group": [0, 1, 0, 1], "index": [0, 1, 2, 3]}),
-        ("increasing index, doubling transform", False,
-         {"vals": [1, 2, 3, 4], "group": [1, 0, 1, 0], "index": [0, 1, 2, 3]}),
-        ("reversed index, default engine", False,
-         {"vals": [0, 1, 2, 3], "group": [0, 1, 0, 1], "index": [3, 2, 1, 0], "engine": "cython"}),
+        ("SeriesGroupBy reversed index, UDF", True,
+         {"target": "series", "func": "udf_id", "vals": [10.0, 20.0, 30.0, 40.0], "group": [0, 1, 0, 1], "index": [3, 2, 1, 0], "engine": "numba", "sort": True}),
+        ("DataFrameGroupBy shuffled index, UDF", True,
+         {"target": "frame", "func": "udf_id", "vals": [10.0, 20.0, 30.0, 40.0, 50.0], "group": [0, 0, 1, 1, 0], "index": [4, 1, 3, 0, 2], "engine": "numba", "sort": True}),
+        ("SeriesGroupBy reversed index, UDF double", True,
+         {"target": "series", "func": "udf_double", "vals": [1.0, 2.0, 3.0, 4.0], "group": [1, 0, 1, 0], "index": [3, 2, 1, 0], "engine": "numba", "sort": False}),
+        ("SeriesGroupBy increasing index, UDF", False,
+         {"target": "series", "func": "udf_id", "vals": [10.0, 20.0, 30.0, 40.0], "group": [0, 1, 0, 1], "index": [0, 1, 2, 3], "engine": "numba", "sort": True}),
+        ("SeriesGroupBy reversed index, built-in sum", False,
+         {"target": "series", "func": "sum", "vals": [10.0, 20.0, 30.0, 40.0], "group": [0, 1, 0, 1], "index": [3, 2, 1, 0], "engine": "numba", "sort": True}),
+        ("DataFrameGroupBy reversed index, default engine", False,
+         {"target": "frame", "func": "udf_id", "vals": [10.0, 20.0, 30.0, 40.0], "group": [0, 1, 0, 1], "index": [3, 2, 1, 0], "engine": "cython", "sort": True}),
     ]
+
+
+def _udf_numba_id(values, index):
+    return values
+
+
+def _udf_numba_double(values, index):
+    return values * 2.0
+
+
+def _udf_py_id(values):
+    return values
+
+
+def _udf_py_double(values):
+    return values * 2.0
 
 
 def observed(p):
     import pandas as pd
 
     df = pd.DataFrame({"vals": p["vals"], "group": p["group"]}, index=p["index"])
+    gb = df.groupby("group", sort=p.get("sort", True))
+    target = gb["vals"] if p.get("target", "series") == "series" else gb
     engine = p.get("engine", "numba")
-
-    if engine == "numba":
-        # The numba engine passes (values, index) to the user function.
-        def foo(values, index):
-            return values
+    fn = p.get("func", "udf_id")
+    if fn == "sum":
+        res = target.transform("sum", engine=engine)
+    elif engine == "numba":
+        f = _udf_numba_id if fn == "udf_id" else _udf_numba_double
+        res = target.transform(f, engine="numba")
     else:
-        # The default engine passes only the group's values.
-        def foo(values):
-            return values
-
-    res = df.groupby("group")["vals"].transform(foo, engine=engine)
-    # Report the values in the order of the original rows (by position), not by label.
+        f = _udf_py_id if fn == "udf_id" else _udf_py_double
+        res = target.transform(f)
+    if isinstance(res, pd.DataFrame):
+        return [float(v) for v in res["vals"].to_numpy()]
     return [float(v) for v in res.to_numpy()]
 
 
 def expected(p):
-    # transform with an identity function must return, for every row, the value of that row:
-    # the result is aligned with the input DataFrame's rows, so position i holds vals[i].
-    return [float(v) for v in p["vals"]]
+    fn = p.get("func", "udf_id")
+    vals = p["vals"]
+    if fn == "udf_id":
+        return [float(v) for v in vals]
+    if fn == "udf_double":
+        return [float(v) * 2.0 for v in vals]
+    sums = {}
+    for g, v in zip(p["group"], vals):
+        sums[g] = sums.get(g, 0.0) + float(v)
+    return [sums[g] for g in p["group"]]

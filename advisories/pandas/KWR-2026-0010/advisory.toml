@@ -1,10 +1,19 @@
 id = "KWR-2026-0010"
 package = "pandas"
-title = "pandas Series.isin and Index.isin can report otherwise matching tuples as absent when their NaNs are distinct objects"
-symbols = ["pandas.Series.isin", "pandas.Index.isin"]
-condition = "When isin compares a Series/Index value tuple with an otherwise matching comparison tuple, NaNs occupy corresponding positions but at least one corresponding pair of float NaNs consists of distinct objects; the affected release can then incorrectly report that value as absent."
-consequence = "Membership tests silently return False for a tuple that should match, so an isin-based filter can omit matching rows while returning an ordinary boolean mask."
-workaround = "Replace NaN inside tuples with a shared sentinel object (or a single NaN instance) before calling isin, or compare with a manual elementwise check."
+title = "isin and hash-table methods treat tuples or complex values with NaN as unequal"
+symbols = [
+    "pandas.Series.isin",
+    "pandas.Index.isin",
+    "pandas.MultiIndex.isin",
+    "pandas.DataFrame.isin",
+    "pandas.Series.unique",
+    "pandas.Series.duplicated",
+    "pandas.Series.factorize",
+    "pandas.Series.nunique",
+]
+condition = "Object values contain matching tuples (including nested tuples) with distinct NaN objects, or complex numbers with NaN in real or imaginary parts. In MultiIndex.isin, a float level creates fresh NaN objects, so even a shared input NaN fails to match."
+consequence = "Membership tests silently return False for matching values, while unique, duplicated, factorize, and nunique treat identical NaN-bearing tuples as distinct."
+workaround = "Replace NaN values inside tuples (or complex components) with a shared sentinel before calling isin or deduplicating, or compare elementwise."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/41836"

@@ -12,3 +12,4 @@ issue = "https://github.com/numpy/numpy/issues/30069"
 fixes = ["https://github.com/numpy/numpy/pull/30070"]
 reported = 2025-10-24
 fixed = 2025-12-08
+right_by_chance = "A weighted quantile jumps between data values, so about half of such calls give the right value by coincidence."

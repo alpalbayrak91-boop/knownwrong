@@ -1,8 +1,8 @@
 id = "KWR-2026-0107"
 package = "pandas"
-title = "Series.groupby with a categorical grouper and dropna=False silently drops the NaN group"
-symbols = ["pandas.Series.groupby"]
-condition = "The grouper is a pandas.Categorical containing NaN and dropna=False is passed; the NaN group is omitted from the result instead of being reported."
+title = "groupby with a categorical grouper and dropna=False silently drops the NaN group"
+symbols = ["pandas.Series.groupby", "pandas.DataFrame.groupby"]
+condition = "The grouper is categorical (Categorical, category Series, or CategoricalIndex) with at least one NaN and dropna=False is passed. Both Series.groupby and DataFrame.groupby omit the NaN group for every aggregation, regardless of observed, sort, ordered, or as_index."
 consequence = "The output looks like a complete, tidy aggregation over the categories, so the missing group's contribution is silently lost and totals no longer add up."
 workaround = "Convert the grouper to object dtype (cat.astype(object)) before grouping, or fill the missing category with a sentinel label first."
 keywords = { dropna = false }
