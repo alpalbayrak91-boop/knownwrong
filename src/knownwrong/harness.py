@@ -49,6 +49,11 @@ MISSING = (AttributeError, ImportError, NotImplementedError)
 IGNORED = (DeprecationWarning, PendingDeprecationWarning, SyntaxWarning, ImportWarning, ResourceWarning)
 
 
+def tells(category):
+    """False for warnings about style, future removal or speed: they say nothing about the value."""
+    return not issubclass(category, IGNORED) and category.__name__ != "PerformanceWarning"
+
+
 def default_same(a, b):
     """Equality for plain data. NaN equals NaN; floats agree within a relative tolerance."""
     if isinstance(a, bool) or isinstance(b, bool):
@@ -118,7 +123,7 @@ def run_case(mod, payload, call=None):
         raise TypeError(call.__name__ + "() must return plain Python data, got " + type(got).__name__)
     out = {"outcome": "right" if same(got, want) else "wrong", "observed": show(got), "expected": show(want)}
     notes = sorted({w.category.__name__ + ": " + str(w.message).strip().splitlines()[0][:160]
-                    for w in caught if str(w.message).strip() and not issubclass(w.category, IGNORED)})
+                    for w in caught if str(w.message).strip() and tells(w.category)})
     if notes:
         out["warnings"] = notes[:5]
     return out
@@ -199,7 +204,7 @@ def run_variants(path):
                     got = got if is_plain(got) else "NOT PLAIN DATA: " + type(got).__name__
                 except Exception as e:  # noqa: BLE001
                     got = "raises " + type(e).__name__ + ": " + str(e)[:160]
-            loud = sorted({w.category.__name__ for w in caught if not issubclass(w.category, IGNORED)})
+            loud = sorted({w.category.__name__ for w in caught if tells(w.category)})
             out.append({"label": label, "result": show(got, 3000), "warnings": loud})
     except BaseException as e:  # noqa: BLE001
         if isinstance(e, KeyboardInterrupt):

@@ -135,3 +135,12 @@ def test_an_entry_may_explain_lucky_results(tmp_path):
     (tmp_path / "rule.py").write_text(RULE.replace("{applies}", "p % 2 == 1 or p > 500").replace("{workaround}", "p * 10"))
     t = {"affected": {"version": "1", "rule": harness.run_rule(str(tmp_path / "cases.py"), str(tmp_path / "rule.py"))}}
     assert "too broad" in model.rule_problems(t)[0] and not model.rule_problems(t, right_by_chance=True)
+
+
+@pytest.mark.parametrize("category, told", [("DeprecationWarning", False), ("PerformanceWarning", False), ("UserWarning", True)])
+def test_only_warnings_about_the_value_count(tmp_path, category, told):
+    f = tmp_path / "cases.py"
+    source = "class PerformanceWarning(Warning):\n    pass\n\n" + GOOD.replace(
+        "return {observed}", f"import warnings; warnings.warn('x', {category}); return 11")
+    f.write_text(source)
+    assert ("warnings" in harness.run(str(f))["cases"][0]) is told
