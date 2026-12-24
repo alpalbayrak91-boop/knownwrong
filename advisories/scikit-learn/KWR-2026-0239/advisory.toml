@@ -1,10 +1,16 @@
 id = "KWR-2026-0239"
 package = "scikit-learn"
-title = "normalized_mutual_info_score can return a tiny nonzero score instead of 0 when exactly one labelling is constant"
-symbols = ["sklearn.metrics.normalized_mutual_info_score"]
-condition = "With average_method='arithmetic' (the default), roundoff can leave MI slightly positive when exactly one labelling is constant. Demonstrated trigger: n=300, x all 0, y with one 1 and 299 0s (1 at index 0, 150 or 299), returning 7.924150438072105e-14 instead of 0."
-consequence = "An analyst sees a spurious tiny nonzero association between a constant labelling and another labelling instead of exactly 0, with no error or warning."
-workaround = "Return 0.0 without calling the metric whenever exactly one of the two label vectors has a single distinct value."
+title = "normalized_mutual_info_score can return values above 1, NaN, or nonzero noise when one labelling is constant"
+symbols = [
+  "sklearn.metrics.normalized_mutual_info_score",
+  "sklearn.metrics.mutual_info_score",
+  "sklearn.metrics.adjusted_mutual_info_score",
+  "sklearn.metrics.cluster.entropy",
+]
+condition = "Exactly one of labels_true or labels_pred is constant (one unique value) while the other has at least two unique values. Affected releases lack an early zero return, so floating-point roundoff can produce nonzero MI or negative entropy, blowing up NMI above 1 or to NaN under min/geometric averaging."
+consequence = "An analyst can silently get an impossible NMI value such as 3.9921875 (above 1.0), NaN, or a spurious nonzero score instead of 0.0."
+workaround = "Check len(set(labels_true)) and len(set(labels_pred)): if exactly one equals 1, return 0.0 without calling the metric."
+right_by_chance = "For many sample sizes n, floating-point roundoff cancels to 0.0 so affected releases still return 0.0."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/13836"
