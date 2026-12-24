@@ -36,7 +36,7 @@ def observed(p):
 def expected(p):
     if p.get("diag"):
         valid = sum(1 for v in p["x"] if v is not None)
-        return 1.0 if valid >= p["min_periods"] and valid >= 2 else None
+        return 1.0 if valid >= p["min_periods"] and valid >= 1 else None
 
     pairs = [(a, b) for a, b in zip(p["x"], p["y"]) if a is not None and b is not None]
     n = len(pairs)

@@ -7,12 +7,10 @@ def sample(rng: random.Random):
     n = rng.randint(1, 6)
     offsets = [0]
     for _ in range(n - 1):
-        offsets.append(offsets[-1] + rng.randint(1, 3))
+        offsets.append(offsets[-1] + rng.choice([0, 1, 1, 2, 3]))
     values = [rng.randint(1, 9) for _ in range(n)]
     window = rng.choice(["1s", "2s", "3s", "20s", 2])
     closed = rng.choice(["right", "right", "left", "both", "neither"])
-    if isinstance(window, int):
-        closed = "right"
     return {
         "unit": unit,
         "kind": kind,

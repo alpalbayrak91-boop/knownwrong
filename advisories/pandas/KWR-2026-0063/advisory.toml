@@ -1,10 +1,11 @@
 id = "KWR-2026-0063"
 package = "pandas"
-title = "DataFrame.corr(method='kendall') returns wrong tau-b with ties or wrong diagonal with min_periods"
+title = "DataFrame.corr(method='kendall') returns wrong values with ties or wrong diagonal entries"
 symbols = ["pandas.DataFrame.corr"]
-condition = "DataFrame.corr(method='kendall') on any numeric or bool dtype has at least one tied value in x or y among non-missing rows for a pair (including all-tied columns), or evaluates a diagonal entry where the non-missing count equals min_periods."
-consequence = "Tied pairs return a wrong correlation (and all-tied columns return 1 or -1 instead of NaN), while diagonal entries with valid count equal to min_periods return NaN instead of 1.0."
-workaround = "Compute each pair with scipy.stats.kendalltau(x, y)[0] after dropping missing rows, or use Series.corr(..., method='kendall') with SciPy installed."
+condition = "Calling DataFrame.corr(method='kendall') on numeric or boolean columns when at least one column in a pair has repeated values among non-missing rows, or when checking a diagonal entry whose non-missing count equals min_periods."
+consequence = "Pairs with tied values return the wrong Kendall correlation (and constant columns return 1 or -1 instead of NaN), diagonal entries with exactly min_periods non-missing values return NaN instead of 1.0, and a pair with only one valid row and min_periods=1 raises ZeroDivisionError."
+workaround = "Compute pairwise Kendall correlations with scipy.stats.kendalltau(x, y)[0] after dropping missing rows, or call Series.corr(other, method='kendall') with SciPy installed."
+right_by_chance = "When concordant and discordant pairs balance out to zero or ties cancel symmetrically, the affected formula can still return the right number by coincidence."
 keywords = { method = "kendall" }
 kind = "wrong statistic"
 typical = "some"

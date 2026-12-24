@@ -7,20 +7,20 @@ def sample(rng: random.Random):
     nrows = rng.randint(1, 3)
     mode = rng.choice(["mixed", "same_consolidated", "same_unconsolidated"])
     if mode == "mixed":
-        dtypes = [rng.choice(["int64", "float64"]) for _ in range(ncols)]
+        dtypes = [rng.choice(["int64", "int32", "uint8", "float64", "float32"]) for _ in range(ncols)]
         unconsolidated = False
     elif mode == "same_consolidated":
-        dt = rng.choice(["int64", "float64"])
+        dt = rng.choice(["int64", "int32", "float64"])
         dtypes = [dt] * ncols
         unconsolidated = False
     else:
-        dt = rng.choice(["int64", "float64"])
+        dt = rng.choice(["int64", "uint8", "float64"])
         dtypes = [dt] * ncols
         unconsolidated = True
-    cols = [[rng.randint(1, 9) for _ in range(nrows)] for _ in range(ncols)]
+    cols = [[rng.randint(0, 9) for _ in range(nrows)] for _ in range(ncols)]
     periods = rng.randint(-ncols, ncols)
     axis = rng.choice([1, "columns", 0])
-    fill_value = rng.choice([None, 0])
+    fill_value = rng.choice([None, 0, -1, 99])
     return {
         "cols": cols,
         "dtypes": dtypes,

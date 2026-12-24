@@ -3,7 +3,6 @@
 
 def cases():
     return [
-        # First-appearance order (mid, low) differs from category order (low, mid).
         ("get_group, two keys, sort=False", True,
          {"rows": [[0, "mid"], [0, "low"], [1, "mid"], [1, "low"]],
           "cats": ["low", "mid"], "keys": ["x", "g"],
@@ -30,8 +29,6 @@ def cases():
           "cats": ["low", "mid"], "keys": ["x", "g"],
           "sort": False, "observed": False, "ordered": True,
           "key": None, "how": "indices", "container": "series"}),
-
-        # Near misses: change one part of the triggering condition.
         ("get_group, sort=True", False,
          {"rows": [[0, "mid"], [0, "low"], [1, "mid"], [1, "low"]],
           "cats": ["low", "mid"], "keys": ["x", "g"],
@@ -56,7 +53,6 @@ def cases():
 
 
 def _group_name(values):
-    # str(np.int64(0)) and str(0) are both "0", making labels release-stable.
     return "/".join(str(value) for value in values)
 
 
@@ -64,8 +60,7 @@ def observed(p):
     import pandas as pd
 
     nrows = len(p["rows"])
-    ncols = len(p["rows"][0]) if nrows else len(p["keys"])
-    columns = ["x", "g", "h"][:ncols]
+    columns = ["x", "g", "h"][:len(p["rows"][0])] if nrows else list(p["keys"])
     df = pd.DataFrame(p["rows"], columns=columns)
     if p.get("is_cat", True) and "g" in columns:
         df["g"] = pd.Categorical(
@@ -93,8 +88,7 @@ def observed(p):
 
 def expected(p):
     nrows = len(p["rows"])
-    ncols = len(p["rows"][0]) if nrows else len(p["keys"])
-    columns = ["x", "g", "h"][:ncols]
+    columns = ["x", "g", "h"][:len(p["rows"][0])] if nrows else list(p["keys"])
     key_columns = [columns.index(key) for key in p["keys"]]
     groups = {}
     for i, row in enumerate(p["rows"]):
@@ -104,8 +98,6 @@ def expected(p):
     if p["how"] == "get_group":
         return groups[_group_name(tuple(p["key"]))]
 
-    # Single-key categorical groupby with observed=False includes unused categories
-    # with empty position lists in .indices (GH#38642).
     if len(p["keys"]) == 1 and p["keys"][0] == "g" and not p["observed"] and p.get("is_cat", True):
         for cat in p["cats"]:
             groups.setdefault(_group_name((cat,)), [])

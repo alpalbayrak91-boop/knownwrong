@@ -4,7 +4,7 @@ import random
 
 def sample(rng: random.Random):
     rule = rng.choice(["B", "B", "C", "D"])
-    origin = rng.choice(["start_day", "start_day", "end", "end_day"])
+    origin = rng.choice(["start_day", "start_day", "start", "epoch", "end", "end_day"])
     closed = rng.choice(["right", "left", None])
     label = rng.choice(["left", "right", None])
     start_day = rng.choice([

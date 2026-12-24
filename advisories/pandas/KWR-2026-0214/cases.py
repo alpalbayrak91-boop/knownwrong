@@ -1,5 +1,6 @@
 """Right-closed B/C resampling must not push bin right edges forward by a day."""
 from datetime import datetime, timedelta
+import math
 
 
 def cases():
@@ -59,18 +60,16 @@ def expected(p):
         label = "right" if origin in ("end", "end_day") else "left"
 
     counts = {}
-    if not is_business and origin == "end":
-        anchor = stamps[-1]
+    if not is_business and origin in ("end", "start"):
+        anchor = stamps[-1] if origin == "end" else stamps[0]
         one_day = timedelta(days=1)
         for t in stamps:
             diff = (t - anchor).total_seconds() / 86400.0
             if closed == "right":
-                import math
                 k = math.ceil(diff)
                 right_edge = anchor + timedelta(days=k)
                 left_edge = right_edge - one_day
             else:
-                import math
                 k = math.floor(diff)
                 left_edge = anchor + timedelta(days=k)
                 right_edge = left_edge + one_day

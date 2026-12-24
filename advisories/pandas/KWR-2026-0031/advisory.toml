@@ -1,14 +1,15 @@
 id = "KWR-2026-0031"
 package = "pandas"
-title = "sort_index with level and Index.sortlevel sort ascending when given ascending=[False] on a single-level Index"
+title = "sort_index(level=...) and Index.sortlevel sort ascending when given ascending=[False] on a 1-level Index"
 symbols = [
     "pandas.DataFrame.sort_index",
     "pandas.Series.sort_index",
     "pandas.Index.sortlevel",
 ]
 condition = "Calling sort_index(..., level=..., ascending=[False]) on a DataFrame (axis=0 or axis=1) or Series with a single-level Index, or calling Index.sortlevel(ascending=[False]), when the index has at least two distinct values."
-consequence = "The one-element list [False] is evaluated as truthy, so the result is silently sorted in ascending order instead of descending."
+consequence = "The one-element list [False] is treated as True, so the result is silently sorted in ascending order instead of descending."
 workaround = "Pass a plain boolean ascending=False instead of the one-element list [False]."
+limits = "Passing ascending=[False] without level (level=None) on a single-level DataFrame or Series index was not fixed in pandas 1.2.0 and still sorts ascending there."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/32334"

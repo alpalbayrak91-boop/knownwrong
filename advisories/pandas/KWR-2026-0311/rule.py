@@ -41,12 +41,10 @@ def workaround(p):
     if op == "select_dtypes":
         df = pd.DataFrame({k: pd.Series([1.0, 2.0], dtype=v) if v != "int64" else pd.Series([1, 2], dtype=v)
                            for k, v in p["dtypes"].items()})
-        target = "floating" if p["target"] == "float" else p["target"]
+        target = ["float64", "float32", "Float64", "Float32"] if p["target"] == "float" else p["target"]
         if p["mode"] == "include":
-            cols = [c for c in df.select_dtypes(include=target).columns if str(df[c].dtype) != "float16"]
-            return cols
-        cols = [c for c in df.columns if c not in df.select_dtypes(include=target).columns or str(df[c].dtype) == "float16"]
-        return cols
+            return list(df.select_dtypes(include=target).columns)
+        return list(df.select_dtypes(exclude=target).columns)
 
     df = pd.DataFrame(p["data"]).astype("float64")
     axis = p["axis"]

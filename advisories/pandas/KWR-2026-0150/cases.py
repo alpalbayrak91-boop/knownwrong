@@ -101,8 +101,6 @@ def observed(p):
 
 
 def expected(p):
-    # Every key actually present in the input dicts must retain its stored values;
-    # only dicts that genuinely lack that key receive None.
     api = p["api"]
     if api in ("from_records", "DataFrame_records"):
         keys = []

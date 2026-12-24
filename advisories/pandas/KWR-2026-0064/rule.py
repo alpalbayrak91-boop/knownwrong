@@ -10,11 +10,11 @@ def sample(rng: random.Random):
     ncols = rng.randint(1, 3)
     index = [f"r{i}" for i in range(nrows)]
     columns = [f"c{j}" for j in range(ncols)]
-    data = [[rng.randint(1, 9) for _ in range(ncols)] for _ in range(nrows)]
+    data = [[rng.randint(0, 9) for _ in range(ncols)] for _ in range(nrows)]
     dtype = rng.choice([
         "uint8", "uint16", "uint32", "uint64",
         "float16", "complex64", "complex128",
-        "int64", "float64",
+        "int64", "int32", "float64", "float32",
     ])
     op = rng.choice(["reindex", "reindex", "reindex", "reindex_like"])
 
@@ -39,7 +39,7 @@ def sample(rng: random.Random):
     else:
         new_index = vary_axis(index, "r", True)
         new_columns = vary_axis(columns, "c", True)
-        fill = rng.choice([None, 15, 25, 300, -1, 2.5])
+        fill = rng.choice([None, 0, 1, 15, 25, 300, -1, 2.5])
 
     return {
         "op": op,

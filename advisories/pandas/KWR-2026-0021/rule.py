@@ -1,14 +1,27 @@
 import random
 
 
-EA_DTYPES = ["string", "Int64", "Int32", "Float64", "boolean"]
-NON_EA_DTYPES = ["object", "int64"]
+EA_DTYPES = [
+    "string",
+    "Int8",
+    "Int16",
+    "Int32",
+    "Int64",
+    "UInt8",
+    "UInt16",
+    "UInt32",
+    "UInt64",
+    "Float32",
+    "Float64",
+    "boolean",
+]
+NON_EA_DTYPES = ["object", "int64", "float64"]
 
 
-def _vals_for(dtype, rng):
+def _vals_for(dtype):
     if dtype in ("string", "object"):
         return ["a1", "a2", "a3"], ["b1", "b2", "b3", "b4"], ["c1", "c2", "c3", "c4"]
-    if dtype == "Float64":
+    if dtype in ("Float32", "Float64", "float64"):
         return [1.0, 2.0, 3.0], [10.0, 20.0, 30.0, 40.0], [50.0, 60.0, 70.0]
     if dtype == "boolean":
         return [False, True], [False, True, False, True], [False, True, False]
@@ -17,9 +30,9 @@ def _vals_for(dtype, rng):
 
 def sample(rng: random.Random):
     fn = rng.choice(["df.join", "mi.join", "idx.join", "merge"])
-    dtype = rng.choice(EA_DTYPES + EA_DTYPES + NON_EA_DTYPES)
+    dtype = rng.choice(EA_DTYPES + NON_EA_DTYPES)
     how = rng.choice(["inner", "inner", "left", "right", "outer"])
-    keys, b_pool, c_pool = _vals_for(dtype, rng)
+    keys, b_pool, c_pool = _vals_for(dtype)
     n_l = rng.randint(1, 4)
     n_r = rng.randint(1, 4)
     l_keys = [rng.choice(keys[:2] if rng.random() < 0.7 else keys) for _ in range(n_l)]
@@ -63,7 +76,6 @@ def applies(p):
         return False
     if l_unique and not r_unique:
         return how in ("inner", "left") and any(rk.count(k) > 1 for k in common)
-    # not l_unique and r_unique
     return how in ("inner", "right") and any(lk.count(k) > 1 for k in common)
 
 
