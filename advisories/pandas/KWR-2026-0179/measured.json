@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51644593153",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -288,6 +288,13 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "['a', 'b']",
+   "expected": "[\"('A', 'a')\", \"('B', 'b')\"]"
+  },
+  {
+   "name": "df['x':'y'], string MultiIndex columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
    "expected": "[\"('A', 'a')\", \"('B', 'b')\"]"
   },
   {
