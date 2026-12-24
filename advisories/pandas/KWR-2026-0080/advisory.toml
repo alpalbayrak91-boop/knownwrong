@@ -1,14 +1,14 @@
 id = "KWR-2026-0080"
 package = "pandas"
-title = "Series.to_json and DataFrame.to_json(date_format='iso') append 'Z' to tz-naive datetimes"
+title = "Series.to_json() and DataFrame.to_json() append 'Z' to timezone-naive ISO datetime outputs"
 symbols = [
     "pandas.Series.to_json",
     "pandas.DataFrame.to_json",
 ]
-condition = "Series.to_json or DataFrame.to_json is called with date_format='iso' (or orient='table') on a Series or DataFrame that emits at least one non-null tz-naive datetime (in its DatetimeIndex, datetime64 values/columns, or object-dtype naive datetimes). Epoch format, all-NaT data, and non-datetime keys/values are unaffected."
-consequence = "Every emitted tz-naive timestamp gets a trailing 'Z' marking it as UTC, so downstream consumers or pd.read_json round-trips silently treat naive wall-clock times as UTC."
-workaround = "Format naive datetimes to ISO strings explicitly before calling to_json, e.g. with strftime('%Y-%m-%dT%H:%M:%S.%f').str[:-3], or use date_format='epoch'."
-keywords = { date_format = "iso" }
+condition = "Series.to_json() or DataFrame.to_json() uses ISO date formatting (date_format='iso', or orient='table' where ISO is the default) and writes at least one non-missing timezone-naive datetime from its index, column labels, datetime64 values, or object-dtype Python datetime objects."
+consequence = "Every emitted timezone-naive timestamp receives a trailing 'Z' marking it as UTC, so downstream parsers and pd.read_json() silently interpret local or wall-clock times as UTC."
+workaround = "Format naive datetimes as ISO strings before calling to_json() using idx.strftime('%Y-%m-%dT%H:%M:%S.%f').str[:-3] (mapping NaT to 'null' on orient='index' or None elsewhere) or s.dt.strftime('%Y-%m-%dT%H:%M:%S.%f').str[:-3] on a Series or column."
+limits = "Orients that drop the index (orient='records' and orient='values') are unaffected by a naive DatetimeIndex; pandas 1.5.0 to 3.0.6 has a separate bug where timezone-aware Series.to_json(date_format='iso') drops 'Z'."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/38760"

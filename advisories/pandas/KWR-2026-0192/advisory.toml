@@ -1,13 +1,13 @@
 id = "KWR-2026-0192"
 package = "pandas"
-title = "GroupBy.agg with a list of row-preserving functions reindexes to group keys and drops or corrupts rows"
+title = "Grouped agg with a list of row-wise functions drops or scrambles rows by reindexing to group keys"
 symbols = [
     "pandas.core.groupby.DataFrameGroupBy.agg",
     "pandas.core.groupby.SeriesGroupBy.agg",
 ]
-condition = "Pass a list of one or more row-preserving functions (such as cumsum, cummax, cummin, cumprod, shift, rank, or diff) to DataFrameGroupBy.agg or SeriesGroupBy.agg when the sorted unique group keys differ from the input index. Bare function strings and scalar reductions are unaffected."
-consequence = "The output is silently reindexed to the unique group keys instead of the input row index, dropping rows, scrambling values, or filling non-matching keys with NaN."
-workaround = "Call each row-preserving GroupBy method directly (for example df.groupby('k')['v'].cumsum()) and combine the resulting Series with pd.concat."
+condition = "You pass a list of one or more row-preserving functions (such as cumsum, cummax, cummin, cumprod, shift, rank, or diff) to grouped agg when the sorted unique group keys differ from the input row index. Single string arguments and summary aggregations like sum or max are not affected."
+consequence = "The result is silently reindexed to the unique group keys instead of the original rows, dropping rows, scrambling values, or filling unmatched keys with missing values."
+workaround = "Call each row-preserving grouped method directly (for example, df.groupby('k')['v'].cumsum()) and join the resulting columns with pd.concat."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/35490"

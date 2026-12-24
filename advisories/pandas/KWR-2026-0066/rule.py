@@ -7,20 +7,40 @@ def sample(rng: random.Random):
         method = rng.choice(["kurt", "kurtosis", "skew"])
     else:
         method = rng.choice(["kurt", "skew"])
-    dtype = rng.choice(["float64", "int64", "Float64"])
-    if api in ("rolling", "expanding") and dtype == "Float64":
-        dtype = "float64"
-    n = rng.randint(2, 7)
-    is_const = rng.random() < 0.5
-    if is_const:
-        val = rng.choice([-10, -2, 0, 1, 5, 100])
-        values = [val if dtype == "int64" else float(val)] * n
+    dtype = rng.choice(["float64", "Float64", "int64", "Int64"])
+
+    mode = rng.choice(["const_clean", "const_with_na", "const_nondyadic", "short_const", "spread", "all_na"])
+    if dtype in ("int64", "Int64"):
+        c = rng.choice([-10, -2, 0, 1, 5, 42, 100])
     else:
-        values = [rng.choice([-5, -1, 0, 2, 4, 10]) for _ in range(n)]
-        if dtype != "int64":
-            values = [float(v) for v in values]
-    if dtype != "int64" and api not in ("rolling", "expanding") and rng.random() < 0.2:
-        values.append(None)
+        c = rng.choice([-10.0, -2.5, 0.0, 1.0, 5.0, 123.75])
+
+    if mode == "const_clean":
+        values = [c] * rng.randint(3, 8)
+    elif mode == "const_with_na" and dtype != "int64":
+        values = [c] * rng.randint(3, 7)
+        for _ in range(rng.randint(1, 2)):
+            values.insert(rng.randrange(len(values) + 1), None)
+    elif mode == "const_nondyadic" and dtype not in ("int64", "Int64"):
+        nd = rng.choice([0.1, 0.3, 0.7, -0.1, 1e12 + 0.1])
+        values = [nd] * rng.randint(4, 8)
+    elif mode == "short_const":
+        values = [c] * rng.randint(1, 3)
+    elif mode == "all_na" and dtype != "int64":
+        values = [None] * rng.randint(2, 5)
+    else:
+        n = rng.randint(3, 8)
+        if dtype in ("int64", "Int64"):
+            values = [rng.randint(-10, 20) for _ in range(n)]
+            if len(set(values)) == 1:
+                values[-1] += 1
+        else:
+            values = [round(rng.uniform(-5.0, 10.0), 3) for _ in range(n)]
+            if len(set(values)) == 1:
+                values[-1] += 1.5
+        if dtype != "int64" and rng.random() < 0.25:
+            values.insert(rng.randrange(len(values) + 1), None)
+
     return {"api": api, "method": method, "dtype": dtype, "values": values}
 
 
@@ -48,9 +68,9 @@ def workaround(p):
         df = pd.DataFrame({"g": [0] * len(s), "a": s})
         v = getattr(df.groupby("g")["a"], method)().iloc[0]
     elif api == "rolling":
-        v = getattr(s.rolling(len(s)), method)().iloc[-1]
+        v = getattr(s.rolling(len(s), min_periods=1), method)().iloc[-1]
     elif api == "expanding":
-        v = getattr(s.expanding(len(s)), method)().iloc[-1]
+        v = getattr(s.expanding(min_periods=1), method)().iloc[-1]
     else:
         raise ValueError(api)
     return float("nan") if pd.isna(v) else float(v)

@@ -2,9 +2,9 @@ id = "KWR-2026-0107"
 package = "pandas"
 title = "groupby with a categorical grouper and dropna=False silently drops the NaN group"
 symbols = ["pandas.Series.groupby", "pandas.DataFrame.groupby"]
-condition = "The grouper is categorical (Categorical, category Series, or CategoricalIndex) with at least one NaN and dropna=False is passed. Both Series.groupby and DataFrame.groupby omit the NaN group for every aggregation, regardless of observed, sort, ordered, or as_index."
-consequence = "The output looks like a complete, tidy aggregation over the categories, so the missing group's contribution is silently lost and totals no longer add up."
-workaround = "Convert the grouper to object dtype (cat.astype(object)) before grouping, or fill the missing category with a sentinel label first."
+condition = "The grouper is a pandas Categorical, category Series, or CategoricalIndex containing at least one missing value and dropna=False is passed. Both Series.groupby and DataFrame.groupby omit the missing group across all aggregations, regardless of observed, sort, ordered, or as_index."
+consequence = "The result looks like a complete grouped summary, so rows with missing categories are silently excluded and group totals do not add up to the full dataset."
+workaround = "Add a temporary category for missing values with cat.add_categories(['__missing__']).fillna('__missing__') before grouping (this preserves unused categories when observed=False). Converting with cat.astype(object) also works when observed=True or no unused categories exist."
 keywords = { dropna = false }
 kind = "wrong rows or labels"
 typical = "rare"

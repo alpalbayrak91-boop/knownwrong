@@ -1,10 +1,11 @@
 id = "KWR-2026-0250"
 package = "polars"
-title = "write_csv and sink_csv concatenate prior floats when float_scientific and decimal_comma have no precision"
+title = "write_csv and sink_csv append earlier floats when using scientific notation and decimal commas"
 symbols = ["polars.DataFrame.write_csv", "polars.LazyFrame.sink_csv"]
-condition = "write_csv or sink_csv is called with float_scientific=True, decimal_comma=True, and float_precision=None (default) on a frame with at least one Float32 or Float64 column containing two or more non-null values, for any separator."
-consequence = "The scratch buffer is never cleared between rows, so each float cell appends to all earlier float values in that column without error."
+condition = "You call write_csv or sink_csv with float_scientific=True, decimal_comma=True, and no float_precision on a Float32 or Float64 column that has at least two non-null values."
+consequence = "Each float cell keeps the text of earlier float values from the same column appended before it, silently corrupting the CSV output for any separator."
 workaround = "Write with decimal_comma=False and replace '.' with ',' in float fields, or set float_scientific=False or an explicit float_precision."
+limits = "Polars 1.32.0 through 1.36.1 are only partially affected in measurements, while 1.37.0 through 2.2.0 are affected. Earlier versions could not be run with this test."
 keywords = { float_scientific = true, decimal_comma = true }
 kind = "wrong rows or labels"
 typical = "rare"

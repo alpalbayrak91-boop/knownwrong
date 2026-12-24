@@ -1,16 +1,18 @@
 id = "KWR-2026-0017"
 package = "pandas"
-title = "GroupBy std and sem with as_index=False corrupt numeric grouping key columns"
+title = "Grouped std and sem with as_index=False overwrite numeric group key columns"
 symbols = [
     "pandas.core.groupby.DataFrameGroupBy.std",
     "pandas.core.groupby.DataFrameGroupBy.sem",
     "pandas.core.groupby.SeriesGroupBy.std",
     "pandas.core.groupby.SeriesGroupBy.sem",
     "pandas.core.groupby.DataFrameGroupBy.agg",
+    "pandas.core.groupby.SeriesGroupBy.agg",
 ]
-condition = "Call std, sem, agg('std'), or agg('sem') on a GroupBy object created with as_index=False and numeric grouping column(s). std replaces each numeric key k with sqrt(k) (wrong whenever any key is not 0 or 1); sem divides sqrt(k) by sqrt(k) (wrong whenever any key is not 1)."
-consequence = "Grouping key columns are silently overwritten with sqrt(k) under std or 1.0/NaN under sem, mislabeling or collapsing distinct groups while value columns look normal."
-workaround = "Group with as_index=True, call std() or sem(), and call reset_index() on the result."
+condition = "You call std, sem, agg('std'), or agg('sem') on a grouped DataFrame or Series created with as_index=False and numeric group keys. Under std, any key other than 0 or 1 is corrupted; under sem, any key other than 1 is corrupted."
+consequence = "Numeric group keys are silently replaced by their square root under std, or by 1.0 (or missing for key 0) under sem, mislabeling or merging distinct groups while the data columns look normal."
+workaround = "Group with as_index=True, compute std or sem, and then call reset_index() on the result."
+limits = "Random tests use non-negative keys; negative keys also produce wrong NaN keys under std and sem, though with a NumPy RuntimeWarning."
 kind = "wrong rows or labels"
 typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/10355"

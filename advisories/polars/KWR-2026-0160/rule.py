@@ -45,7 +45,7 @@ def _agg_q(qs, fn):
 
 def sample(rng: random.Random):
     n_groups = rng.choice([1, 2, 3, 4])
-    g, x, q = [], [], []
+    rows = []
     same_q = rng.random() < 0.25
     shared_q = rng.choice([0.0, 0.25, 0.5, 0.75, 1.0])
     dtype = rng.choice(["Int64", "Float64"])
@@ -53,16 +53,15 @@ def sample(rng: random.Random):
         size = rng.randint(2, 5)
         gq = shared_q if same_q else rng.choice([0.0, 0.25, 0.5, 0.75, 1.0])
         for _ in range(size):
-            g.append(gi)
             v = rng.randint(-20, 50)
-            if rng.random() < 0.1:
-                x.append(None)
-            else:
-                x.append(float(v) if dtype == "Float64" else v)
-            if same_q:
-                q.append(shared_q)
-            else:
-                q.append(min(1.0, max(0.0, gq + rng.choice([0.0, 0.0, 0.1, -0.1]))))
+            xv = None if rng.random() < 0.1 else (float(v) if dtype == "Float64" else v)
+            qv = shared_q if same_q else min(1.0, max(0.0, gq + rng.choice([0.0, 0.0, 0.1, -0.1])))
+            rows.append((gi, xv, qv))
+    if rng.random() < 0.5:
+        rng.shuffle(rows)
+    g = [r[0] for r in rows]
+    x = [r[1] for r in rows]
+    q = [r[2] for r in rows]
     q_fn = rng.choice(["first", "last", "min", "max", "mean", "median", "literal", "literal"])
     method = rng.choice(["nearest", "higher", "lower", "midpoint", "linear", "equiprobable"])
     mode = rng.choice(["group_by", "lazy_group_by", "over", "dynamic", "rolling"])
@@ -72,13 +71,18 @@ def sample(rng: random.Random):
 def applies(p):
     if p["q_fn"] == "literal":
         return False
+    if p["mode"] in ("lazy_dynamic", "lazy_rolling"):
+        return False
+    rows = list(zip(p["g"], p["x"], p["q"]))
+    if p["mode"] in ("dynamic", "rolling"):
+        rows.sort(key=lambda r: r[0])
     groups = {}
-    for g, x, q in zip(p["g"], p["x"], p["q"]):
+    for g, x, q in rows:
         groups.setdefault(g, ([], []))[0].append(x)
         groups[g][1].append(q)
     if len(groups) < 2:
         return False
-    frame_q = _agg_q(p["q"], p["q_fn"])
+    frame_q = _agg_q([r[2] for r in rows], p["q_fn"])
     for xs, qs in groups.values():
         group_q = _agg_q(qs, p["q_fn"])
         if _qpy(xs, group_q, p["method"]) != _qpy(xs, frame_q, p["method"]):

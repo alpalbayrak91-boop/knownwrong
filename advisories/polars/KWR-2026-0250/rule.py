@@ -1,26 +1,37 @@
 import random
 
 
+_FLOATS = [
+    -100.0, -12.5, -3.5, -2.5, -1.5, -0.5, -0.25,
+    0.0, 0.125, 0.25, 0.5, 1.0, 1.5, 2.5, 3.5, 4.0, 8.0, 10.0, 12.5, 20.0, 64.0, 100.0,
+    None,
+]
+
+
 def sample(rng: random.Random):
     dtype = rng.choice(["Float64", "Float32", "Float64", "Int64"])
-    n_rows = rng.choice([1, 2, 3, 4])
-    n_cols = rng.choice([1, 2])
+    n_rows = rng.choice([0, 1, 2, 3, 5, 8])
+    n_cols = rng.choice([1, 2, 3])
     cols = {}
     for c in range(n_cols):
         name = chr(ord("a") + c)
         if dtype == "Int64":
-            vals = [rng.choice([1, 2, 5, 10, None]) for _ in range(n_rows)]
+            vals = [rng.choice([-10, 0, 1, 2, 5, 10, None]) for _ in range(n_rows)]
         else:
-            vals = [rng.choice([0.25, 0.5, 1.5, 2.5, 3.5, 10.0, 20.0, None]) for _ in range(n_rows)]
+            vals = [rng.choice(_FLOATS) for _ in range(n_rows)]
         cols[name] = vals
+    comma = rng.choice([True, True, False])
+    sep = rng.choice([";", "\t", "|", ","])
+    if comma and sep == ",":
+        sep = ";"
     return {
         "op": rng.choice(["write_csv", "sink_csv"]),
         "dtype": dtype,
         "cols": cols,
         "sci": rng.choice([True, True, False]),
-        "comma": rng.choice([True, True, False]),
-        "prec": rng.choice([None, None, None, 2]),
-        "sep": rng.choice([";", "\t", "|"]),
+        "comma": comma,
+        "prec": rng.choice([None, None, None, 0, 2, 4]),
+        "sep": sep,
     }
 
 

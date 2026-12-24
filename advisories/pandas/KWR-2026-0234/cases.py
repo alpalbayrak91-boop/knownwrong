@@ -9,28 +9,34 @@ def cases():
           "method": "replace", "pat": r"[^\w\s]", "repl": ""}),
         ("Index contains accepts an accented word", True,
          {"api": "index", "dtype": "string[pyarrow]", "values": ["naïve"],
-          "method": "contains", "pat": r"^\w+$"}),
+          "method": "contains", "pat": r"^\w+\Z"}),
+        ("Series contains case=False accepts uppercase accented word", True,
+         {"api": "series", "dtype": "string[pyarrow]", "values": ["NAÏVE"],
+          "method": "contains", "pat": r"^\w+\Z", "case": False}),
+        ("Series match flags=IGNORECASE accepts accented word", True,
+         {"api": "series", "dtype": "string[pyarrow]", "values": ["éclair"],
+          "method": "match", "pat": r"\w+", "flags": int(re.IGNORECASE)}),
         ("Series fullmatch accepts an accented word", True,
          {"api": "series", "dtype": "string[pyarrow]", "values": ["naïve"],
           "method": "fullmatch", "pat": r"\w+"}),
-        ("Index match accepts an initial accented letter", True,
-         {"api": "index", "dtype": "string[pyarrow]", "values": ["éclair"],
-          "method": "match", "pat": r"\w+"}),
         ("Series count counts accented word characters", True,
          {"api": "series", "dtype": "string[pyarrow]", "values": ["café"],
           "method": "count", "pat": r"\w"}),
+        ("Series replace honors word boundary around accented letters", True,
+         {"api": "series", "dtype": "string[pyarrow]", "values": ["café"],
+          "method": "replace", "pat": r"\b[a-zé]+\b", "repl": "_"}),
         ("Series contains matches Unicode digit with \\d", True,
          {"api": "series", "dtype": "string[pyarrow]", "values": ["٢٣"],
           "method": "contains", "pat": r"\d"}),
         ("replace with ASCII-only data", False,
          {"api": "series", "dtype": "string[pyarrow]", "values": ["cafe creme!", "Muller-Ludenscheidt"],
           "method": "replace", "pat": r"[^\w\s]", "repl": ""}),
-        ("count with ASCII-only data", False,
-         {"api": "index", "dtype": "string[pyarrow]", "values": ["cafe"],
-          "method": "count", "pat": r"\w"}),
-        ("literal accented pattern has no character class", False,
-         {"api": "series", "dtype": "string[pyarrow]", "values": ["café crème!", "Müller"],
-          "method": "replace", "pat": "é", "repl": "e"}),
+        ("replace case=False falls back to Python regex", False,
+         {"api": "series", "dtype": "string[pyarrow]", "values": ["café!"],
+          "method": "replace", "pat": r"[^\w\s]", "repl": "", "case": False}),
+        ("escaped backslash literal \\\\w is unaffected", False,
+         {"api": "series", "dtype": "string[pyarrow]", "values": [r"\w café"],
+          "method": "replace", "pat": r"\\w", "repl": "X"}),
         ("object dtype uses Unicode-aware regexes", False,
          {"api": "series", "dtype": "object", "values": ["café!"],
           "method": "replace", "pat": r"[^\w\s]", "repl": ""}),
@@ -44,14 +50,17 @@ def observed(p):
     obj = pd.Index(p["values"], dtype=dtype) if p.get("api", "series") == "index" else pd.Series(p["values"], dtype=dtype)
     func = getattr(obj.str, p["method"])
     flags = p.get("flags", 0)
+    kwargs = {}
+    if flags != 0:
+        kwargs["flags"] = flags
+    if p["method"] != "count" and flags == 0 and "case" in p:
+        kwargs["case"] = p["case"]
     if p["method"] == "replace":
-        result = func(p["pat"], p["repl"], flags=flags, regex=True)
+        result = func(p["pat"], p["repl"], regex=True, **kwargs)
     elif p["method"] == "contains":
-        result = func(p["pat"], flags=flags, regex=True)
-    elif p["method"] == "count":
-        result = func(p["pat"], flags=flags)
+        result = func(p["pat"], regex=True, **kwargs)
     else:
-        result = func(p["pat"], flags=flags)
+        result = func(p["pat"], **kwargs)
 
     values = result.tolist()
     if p["method"] == "replace":
@@ -62,7 +71,8 @@ def observed(p):
 
 
 def _eval_re(p, extra_flags=0):
-    pattern = re.compile(p["pat"], p.get("flags", 0) | extra_flags)
+    eff_flags = p.get("flags", 0) | (0 if p.get("case", True) else re.IGNORECASE) | extra_flags
+    pattern = re.compile(p["pat"], eff_flags)
     result = []
     for text in p["values"]:
         if p["method"] == "replace":

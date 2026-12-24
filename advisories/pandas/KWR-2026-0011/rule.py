@@ -6,18 +6,15 @@ def sample(rng: random.Random):
     method = rng.choice(["std", "var"])
     container = rng.choice(["Series", "DataFrame"])
     dtype = rng.choice(["float64", "Float64"])
-    ddof = rng.choice([0, 1])
-    window = rng.randint(2, 4)
+    ddof = rng.choice([0, 1, 2])
+    window = rng.randint(max(2, ddof + 1), 5)
     min_periods = rng.randint(max(1, ddof + 1), window)
     n_after = window + rng.randint(0, 2)
     base = rng.choice([0.0, 10.0, 1000.0])
-    # Draw small varying tail values
-    tail = [base + float(rng.randint(0, 5)) for _ in range(n_after)]
+    tail = [base + round(rng.uniform(-3.0, 3.0), 3) for _ in range(n_after)]
     if rng.random() < 0.25 and len(tail) > min_periods:
         tail[rng.randrange(len(tail) - 1)] = None
-    # Either prepend no outlier (normal scale), or an outlier clearly above 1e8,
-    # keeping away from the fuzzy 1e5..1e7 boundary where cancellation may be tiny.
-    outlier_mag = rng.choice([None, None, 10.0, 100.0, 1e9, 1e12, 1e17, -1e17])
+    outlier_mag = rng.choice([None, None, 10.0, 1e4, 1e6, 1e7, -1e7, 1e9, 1e12, 1e17, -1e17])
     if outlier_mag is None:
         values = tail
     else:
@@ -36,6 +33,9 @@ def sample(rng: random.Random):
 
 
 def applies(p):
+    # pandas 3.0.0 recomputes when prev_m2 * (EpsF64 * 1e3) > ssqdm_x, i.e.,
+    # |outlier - mean| / std > ~2.1e6. Using 2e6 catches 2.3.3 cancellation
+    # errors exceeding rel_tol=5e-3 while matching 3.0.0's recompute boundary.
     vals, w, mp, ddof = p["values"], p["window"], p["min_periods"], p["ddof"]
     if len(vals) <= w:
         return False
@@ -50,7 +50,7 @@ def applies(p):
         if s == 0.0:
             continue
         removed = [x for x in vals[:start] if x is not None]
-        if removed and max(abs(x - mean) for x in removed) >= 1e7 * s:
+        if removed and max(abs(x - mean) for x in removed) >= 2e6 * s:
             return True
     return False
 

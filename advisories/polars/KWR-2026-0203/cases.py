@@ -53,14 +53,11 @@ def observed(p):
     elif op == "lf_bottom_k":
         out = df.lazy().bottom_k(k=p["k"], by=by, reverse=p["reverse"]).collect()
     else:
-        # lf_sort_head: reverse=False means descending=True (largest k)
         out = df.lazy().sort(by, descending=not p["reverse"]).head(p["k"]).collect()
     return sorted(out["a"].to_list())
 
 
 def expected(p):
-    # Selecting the k largest (or k smallest) rows by "a" (or ("a", "b"))
-    # depends only on the values, never on prior row order or sortedness flags.
     op = p["op"]
     wants_largest = p["reverse"] if op in ("df_bottom_k", "lf_bottom_k") else not p["reverse"]
     if p["by_two"]:

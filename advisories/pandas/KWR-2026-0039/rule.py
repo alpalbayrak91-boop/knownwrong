@@ -4,16 +4,23 @@ import random
 def sample(rng: random.Random):
     kind = rng.choice(["rolling", "expanding", "groupby_rolling", "groupby_expanding"])
     container = "df" if kind.startswith("groupby") else rng.choice(["series", "df"])
-    ddof = rng.choice([0, 1, 2])
+    ddof = rng.choice([0, 1, 2, 3])
     dtype = rng.choice(["float64", "int64", "float32", "Float64"])
-    window = rng.choice([1, 2, 3, 4])
-    min_periods = rng.choice([None, 1] if kind.endswith("rolling") and window < 2 else [None, 1, 2])
-    length = rng.randint(max(1, window), 6)
-    if rng.random() < 0.3:
-        c = rng.randint(-10, 10)
-        values = [c if dtype in ("int64", "Float64") else float(c)] * length
+    window = rng.choice([1, 2, 3, 4, 5])
+    if kind.endswith("rolling"):
+        mp_choices = [None] + [m for m in [1, 2, 3] if m <= window]
     else:
-        values = [rng.randint(-10, 10) if dtype in ("int64", "Float64") else float(rng.randint(-10, 10)) for _ in range(length)]
+        mp_choices = [None, 1, 2, 3]
+    min_periods = rng.choice(mp_choices)
+    length = rng.randint(max(1, window), 6)
+    if rng.random() < 0.25:
+        c = rng.randint(-10, 10) if dtype == "int64" else round(rng.uniform(-10.0, 10.0), 2)
+        values = [c] * length
+    else:
+        if dtype == "int64":
+            values = [rng.randint(-10, 10) for _ in range(length)]
+        else:
+            values = [round(rng.uniform(-10.0, 10.0), 2) for _ in range(length)]
     if dtype != "int64" and rng.random() < 0.2:
         values[rng.randrange(length)] = None
     return {

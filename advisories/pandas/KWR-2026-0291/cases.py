@@ -1,5 +1,6 @@
 """Rolling min/max discards values that a later custom window includes again."""
 from functools import wraps
+import math
 
 
 def cases():
@@ -85,3 +86,16 @@ def expected(p):
         else:
             out.append(float(max(chunk) if p["op"] == "max" else min(chunk)))
     return out
+
+
+def same(a, b):
+    # Allow 1e-6 relative tolerance so non-integer float32 values match the float64 reference.
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if x is None or y is None:
+            if x is not y:
+                return False
+        elif not math.isclose(x, y, rel_tol=1e-6, abs_tol=1e-6):
+            return False
+    return True

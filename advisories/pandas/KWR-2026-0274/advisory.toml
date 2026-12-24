@@ -7,9 +7,11 @@ symbols = [
     "pandas.core.groupby.SeriesGroupBy.mean",
     "pandas.core.groupby.DataFrameGroupBy.mean",
 ]
-condition = "A Series, DataFrame column, or GroupBy group has object dtype with at least two numeric strings, no missing values, at least one non-zero entry before the last, and a concatenation that parses as a float (such as digit strings or a leading sign/exponent)."
-consequence = "mean() silently concatenates the strings, parses that combined string as a float, and divides by the length, returning e.g. 6.0 instead of 1.5 for ['1', '2'] without raising."
-workaround = "Convert the column to a numeric dtype first with s.astype(float).mean() or pd.to_numeric(s).mean()."
+condition = "An object-dtype Series, DataFrame column, or GroupBy group contains at least two numeric strings, no missing values, and no non-string entries, and concatenating the strings in order forms a valid floating-point number (such as digit strings or a leading sign or decimal)."
+consequence = "mean() concatenates the strings, parses that combined text as one float, and divides by the row count, returning 6.0 instead of 1.5 for ['1', '2'] without raising an error (pandas 2.1.0 and newer raise TypeError)."
+workaround = "Convert string columns to a numeric dtype before computing the mean, for example pd.to_numeric(s).mean() on a Series or df.astype(float).mean() on numeric-string DataFrames."
+right_by_chance = "If every entry before the last is a plain '0' digit string (such as ['0', '4']) or a decimal string is followed only by '0' strings (such as ['1.5', '0']), the concatenated float equals the arithmetic sum by coincidence."
+limits = "Before pandas 1.3.0 (0.25.2 to 1.2.5), GroupBy.mean() skipped or raised DataError on object columns while Series.mean() and DataFrame.mean() were already affected; missing values or unparseable concatenations raise an error."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/44008"

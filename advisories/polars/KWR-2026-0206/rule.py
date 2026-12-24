@@ -26,8 +26,7 @@ def _maintained_agg(rows, agg):
     out = []
     for vals in groups.values():
         nn = [v for v in vals if v is not None]
-        if nn:
-            out.append(max(nn) if agg == "max" else min(nn))
+        out.append((max(nn) if agg == "max" else min(nn)) if nn else None)
     return out
 
 
@@ -59,7 +58,7 @@ def sample(rng: random.Random):
         z = [fmt(v) for v in base_vals]
 
     if rng.random() < 0.75:
-        s.append(rng.choice(names))
+        s.append(rng.choice(names + ["d"]) if rng.random() < 0.25 else rng.choice(names))
         z.append(None)
 
     return {
@@ -82,12 +81,13 @@ def applies(p):
     vals = _decode_vals(p["z"], p["dtype"])
     rows = _pre_sorted_rows(p["s"], vals, p["pre_sort"], p["pre_nulls_last"])
     agg_vals = _maintained_agg(rows, p["agg"])
-    if len(agg_vals) < 2:
+    nn = [v for v in agg_vals if v is not None]
+    if len(nn) < 2:
         return False
-    want = sorted(agg_vals, reverse=p["post_desc"])
+    want_nn = sorted(nn, reverse=p["post_desc"])
     same_dir = (p["pre_sort"] == "desc") == p["post_desc"]
-    got_if_stale = agg_vals if same_dir else list(reversed(agg_vals))
-    return got_if_stale != want
+    got_nn = nn if same_dir else list(reversed(nn))
+    return got_nn != want_nn
 
 
 def workaround(p):

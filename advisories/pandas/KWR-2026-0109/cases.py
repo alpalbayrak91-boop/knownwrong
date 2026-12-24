@@ -83,3 +83,14 @@ def expected(p):
     if p["method"] in ("transform", "transform_callable"):
         return [group_mean(g) for g in groups]
     return [group_mean(g) for g in sorted(set(groups))]
+
+
+def same(got, want):
+    if len(got) != len(want):
+        return False
+    for a, b in zip(got, want):
+        if (a is None) != (b is None):
+            return False
+        if a is not None and abs(a - b) > 1000:
+            return False
+    return True

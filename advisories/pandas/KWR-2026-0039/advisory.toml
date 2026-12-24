@@ -1,15 +1,15 @@
 id = "KWR-2026-0039"
 package = "pandas"
-title = "Rolling and Expanding .sem() ignore ddof in std() and divide by sqrt(count - ddof)"
+title = "rolling() and expanding() sem() ignore ddof and divide by the wrong sample size"
 symbols = [
     "pandas.core.window.rolling.Rolling.sem",
     "pandas.core.window.expanding.Expanding.sem",
     "pandas.core.window.rolling.RollingGroupby.sem",
     "pandas.core.window.expanding.ExpandingGroupby.sem",
 ]
-condition = "Rolling.sem(), Expanding.sem(), and their groupby forms ignore ddof when computing std() and divide by sqrt(count - ddof) instead of sqrt(count). Non-constant windows with count >= 2 and count >= ddof, or any window with count == 1 and ddof == 0, return wrong values."
-consequence = "Standard errors are too large for any ddof (e.g. 0.707 instead of 0.5 for n=2, ddof=1; 0.5 instead of 0.354 for n=2, ddof=0), and count == 1 with ddof=0 returns NaN instead of 0, distorting confidence intervals."
-workaround = "Compute w.std(ddof=ddof) / w.count()**0.5 on the rolling or expanding window object w."
+condition = "You call sem() on a rolling, expanding, or grouped rolling or expanding window with any degrees-of-freedom setting (ddof), and the window either has at least two distinct values with count at least ddof, or has one value with ddof=0."
+consequence = "Standard errors are inflated for every ddof setting (for example, 0.707 instead of 0.5 for two values with default ddof=1), and single-value windows with ddof=0 return NaN instead of 0, distorting confidence intervals."
+workaround = "Compute the standard error manually from the window's standard deviation and count: w.std(ddof=ddof) / w.count()**0.5."
 kind = "wrong statistic"
 typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/63180"

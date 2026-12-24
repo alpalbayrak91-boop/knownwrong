@@ -54,10 +54,13 @@ def _fmt_float(value, sci, prec):
             mant, exp = f"{value:.{prec}e}".split("e")
             return f"{mant}e{int(exp)}"
         return f"{value:.{prec}f}"
+    if value == 0:
+        return "0e0" if sci else "0"
     if not sci:
         text = repr(float(value))
         return text[:-2] if text.endswith(".0") else text
-    text = repr(float(value)).lower()
+    sign = "-" if value < 0 else ""
+    text = repr(float(abs(value))).lower()
     mantissa, marker, exponent_text = text.partition("e")
     exponent = int(exponent_text) if marker else 0
     whole, _, fraction = mantissa.partition(".")
@@ -66,7 +69,7 @@ def _fmt_float(value, sci, prec):
     exponent += len(whole) - first - 1
     digits = digits[first:].rstrip("0")
     mantissa = digits[0] + ("." + digits[1:] if len(digits) > 1 else "")
-    return mantissa + "e" + str(exponent)
+    return sign + mantissa + "e" + str(exponent)
 
 
 def expected(p):

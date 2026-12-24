@@ -1,6 +1,6 @@
 id = "KWR-2026-0160"
 package = "polars"
-title = "quantile with an expression-valued q evaluates q once over the whole frame instead of per group"
+title = "quantile() with an expression-valued q ignores per-group q values"
 symbols = [
     "polars.DataFrame.group_by",
     "polars.LazyFrame.group_by",
@@ -9,9 +9,9 @@ symbols = [
     "polars.Expr.quantile",
     "polars.Expr.over",
 ]
-condition = "In DataFrame/LazyFrame.group_by, eager DataFrame.group_by_dynamic or DataFrame.rolling, or Expr.over() windows, Expr.quantile(q_expr, interpolation=...) uses an aggregated expression q_expr yielding one scalar in [0, 1] per group, and a group's own q selects a different quantile than the whole-frame q_expr."
-consequence = "Every group or window silently reuses the single frame-wide q_expr value instead of its own q (and LazyFrame dynamic/rolling windows reuse q per streaming morsel), returning plausible but wrong quantiles across all interpolation methods."
-workaround = "Partition the frame by the group or window key, compute each partition's q as a Python float, call quantile with that scalar literal, and concatenate the results."
+condition = "In DataFrame or LazyFrame group_by, eager DataFrame group_by_dynamic or rolling, or Expr.over() windows, quantile() receives a per-group expression q instead of a scalar literal, and at least one group's q produces a different quantile than q evaluated over the whole frame."
+consequence = "Every group or window silently uses the single frame-wide q value instead of its own q, returning plausible but wrong quantiles across all interpolation methods with no error or warning."
+workaround = "Split the frame by the group or window key, compute each partition's q as a Python float, call quantile() with that scalar literal, and concatenate the results."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/25888"

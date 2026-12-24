@@ -1,6 +1,6 @@
 id = "KWR-2026-0082"
 package = "pandas"
-title = "GroupBy min and max on nullable Int64 and UInt64 round values outside float64 precision"
+title = "Grouped min and max on nullable 64-bit integers silently round very large numbers"
 symbols = [
     "pandas.core.groupby.DataFrameGroupBy.min",
     "pandas.core.groupby.DataFrameGroupBy.max",
@@ -11,9 +11,10 @@ symbols = [
     "pandas.core.groupby.DataFrameGroupBy.transform",
     "pandas.core.groupby.SeriesGroupBy.transform",
 ]
-condition = "Call GroupBy min, max, agg('min'/'max'), or transform('min'/'max') on a nullable Int64 or UInt64 Series or DataFrame column when any group's true minimum or maximum is not exactly representable in float64 (for example, 2**53 + 1). Non-nullable int64/uint64 and values representable in float64 are unaffected."
-consequence = "The grouped minimum or maximum is silently rounded through float64 and returned as a nearby wrong integer with the same Int64 or UInt64 dtype."
-workaround = "Drop missing values and cast the column to non-nullable int64 or uint64 before grouping, then reindex to preserve any all-NA groups."
+condition = "You call min, max, agg, or transform with 'min' or 'max' on a grouped nullable Int64 or UInt64 column where at least one group's true minimum or maximum cannot be represented exactly as a 64-bit float (for example, integers above 2^53). Standard int64 and uint64 columns are not affected."
+consequence = "The grouped minimum or maximum is silently rounded to a nearby wrong integer while keeping the same nullable integer dtype."
+workaround = "Drop missing values and convert the column to standard int64 or uint64 before grouping, then reindex the result to restore any all-missing groups."
+limits = "Random tests avoid all-missing UInt64 groups because pandas 1.4.0 raises a separate RuntimeError on them."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/41743"

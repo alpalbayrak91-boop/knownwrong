@@ -95,7 +95,7 @@ def _clean_group(vals, cleaner):
     if cleaner == "drop_nans":
         return [v for v in vals if v is None or not (isinstance(v, float) and math.isnan(v))]
     if cleaner == "filter":
-        return [v for v in vals if v is not None and v > 0]
+        return [v for v in vals if v is not None and ((isinstance(v, float) and math.isnan(v)) or v > 0)]
     return list(vals)
 
 
@@ -108,7 +108,7 @@ def expected(p):
     for letter in letters:
         g = _clean_group(groups[letter], p["cleaner"])
         if p["op"] == "tail":
-            values.append(g[-p["k"]:])
+            values.append(g[-p["k"]:] if p["k"] > 0 else [])
         elif p["op"] == "head":
             values.append(g[:p["k"]])
         elif p["op"] == "slice":

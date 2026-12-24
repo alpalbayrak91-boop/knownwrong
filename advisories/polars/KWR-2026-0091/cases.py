@@ -50,5 +50,4 @@ def observed(p):
 
 
 def expected(p):
-    # Stacking appends the rows of other below base; width is the number of columns.
     return [p["base_rows"] + p["other_rows"], p["other_cols"]]

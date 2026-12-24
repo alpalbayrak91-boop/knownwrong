@@ -13,6 +13,8 @@ def cases():
          {"values": [1.0, 2.0, 3.0, 4.0], "cats": ["x", None, "x", None], "agg": "mean", "dropna": False}),
         ("DataFrame.groupby sum, NaN category", True,
          {"values": [1.0, 2.0, 3.0], "cats": ["a", None, "b"], "agg": "sum", "dropna": False, "df_mode": True}),
+        ("unused category with observed=False", True,
+         {"values": [1.0, 2.0, 3.0], "cats": ["a", None, "a"], "categories": ["a", "b"], "agg": "sum", "dropna": False, "observed": False}),
         ("all-NaN categorical, sum", True,
          {"values": [2.0, 3.0], "cats": [None, None], "agg": "sum", "dropna": False}),
         ("sum, dropna=True keeps dropping NaN", False,
@@ -43,6 +45,16 @@ def expected(p):
             out[key] = float(min(vals))
         elif agg == "max":
             out[key] = float(max(vals))
+    kind = p.get("grouper_kind")
+    if kind is None:
+        kind = "object" if p.get("as_object") else "cat"
+    if kind != "object" and not p.get("observed", False) and p.get("categories"):
+        for cat in p["categories"]:
+            if cat not in out:
+                if agg in ("sum", "count", "size"):
+                    out[cat] = 0.0
+                else:
+                    out[cat] = "NaN"
     return out
 
 
@@ -55,11 +67,12 @@ def _make_grouper(p, force_object=False):
     if force_object or kind == "object":
         return pd.Series(p["cats"], dtype=object)
     ordered = p.get("ordered", False)
+    categories = p.get("categories")
     if kind == "cat_series":
-        return pd.Series(pd.Categorical(p["cats"], ordered=ordered))
+        return pd.Series(pd.Categorical(p["cats"], categories=categories, ordered=ordered))
     if kind == "cat_index":
-        return pd.CategoricalIndex(p["cats"], ordered=ordered)
-    return pd.Categorical(p["cats"], ordered=ordered)
+        return pd.CategoricalIndex(p["cats"], categories=categories, ordered=ordered)
+    return pd.Categorical(p["cats"], categories=categories, ordered=ordered)
 
 
 def observed(p):
@@ -73,9 +86,9 @@ def observed(p):
     if p.get("df_mode"):
         df = pd.DataFrame({"g": grouper, "v": pd.Series(p["values"], dtype=float)})
         res = getattr(df.groupby("g", dropna=dropna, observed=observed_flag, sort=sort_flag), agg)()
-        if agg == "size":
-            return {None if pd.isna(k) else k: float(v) for k, v in res.items()}
-        return {None if pd.isna(k) else k: float(v) for k, v in res["v"].items()}
-    values = pd.Series(p["values"], dtype=float)
-    res = getattr(values.groupby(grouper, dropna=dropna, observed=observed_flag, sort=sort_flag), agg)()
-    return {None if pd.isna(k) else k: float(v) for k, v in res.items()}
+        items = res.items() if agg == "size" else res["v"].items()
+    else:
+        values = pd.Series(p["values"], dtype=float)
+        res = getattr(values.groupby(grouper, dropna=dropna, observed=observed_flag, sort=sort_flag), agg)()
+        items = res.items()
+    return {None if pd.isna(k) else k: ("NaN" if pd.isna(v) else float(v)) for k, v in items}

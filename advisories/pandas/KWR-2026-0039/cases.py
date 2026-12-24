@@ -72,3 +72,10 @@ def expected(p):
     mean = sum(clean) / n
     var = sum((x - mean) ** 2 for x in clean) / (n - ddof)
     return math.sqrt(var) / math.sqrt(n)
+
+
+def same(a, b):
+    # Allow 1e-6 relative tolerance so non-integer float32 inputs match the float64 reference.
+    if a is None or b is None:
+        return a is b
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-6)

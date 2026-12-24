@@ -1,6 +1,6 @@
 id = "KWR-2026-0066"
 package = "pandas"
-title = "kurt(), kurtosis(), and skew() return 0.0 (or -3.0 in windows) instead of NaN for constant data"
+title = "kurt(), kurtosis(), and skew() return 0.0 or -3.0 instead of NaN on constant data"
 symbols = [
     "pandas.Series.kurt",
     "pandas.Series.kurtosis",
@@ -17,9 +17,10 @@ symbols = [
     "pandas.core.window.expanding.Expanding.kurt",
     "pandas.core.window.expanding.Expanding.skew",
 ]
-condition = "All non-missing values are equal (zero variance) with at least 4 observations for kurt()/kurtosis() or at least 3 for skew(), across Series, DataFrame, GroupBy, Rolling, or Expanding."
-consequence = "Constant data silently reports kurtosis 0.0 (or -3.0 for Rolling/Expanding) and skewness 0.0, resembling a regular distribution instead of an undefined NaN statistic."
-workaround = "Check whether the sample has at most one unique non-missing value (s.nunique(dropna=True) <= 1) and return NaN before calling kurt() or skew()."
+condition = "All non-missing values in a Series, DataFrame column, GroupBy group, Rolling window, or Expanding window are identical, with at least 4 non-missing observations for kurt() or kurtosis() or at least 3 for skew()."
+consequence = "Constant data silently reports skewness 0.0 and kurtosis 0.0 (or -3.0 in Rolling and Expanding windows), masking zero-variance columns or flat sensor windows as normal distributions instead of NaN."
+workaround = "Mask constant slices to NaN by checking that each Series, column, group, or window has more than one unique non-missing value (for example s.nunique(dropna=True) > 1) before using kurt() or skew()."
+limits = "Before pandas 1.5.0 (0.25.2 to 1.4.4), Rolling and Expanding windows already returned NaN on constant data while Series, DataFrame, and GroupBy returned 0.0."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/53639"

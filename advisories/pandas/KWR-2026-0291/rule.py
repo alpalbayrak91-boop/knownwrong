@@ -3,16 +3,17 @@ import random
 
 def sample(rng: random.Random):
     op = rng.choice(["max", "min"])
-    dtype = rng.choice(["float64", "int64", "float32"])
+    dtype = rng.choice(["float64", "int64", "float32", "Float64"])
     container = rng.choice(["series", "df"])
-    min_periods = rng.choice([1, 2])
+    min_periods = rng.choice([1, 2, 3])
     n = rng.randint(4, 7)
     if dtype == "int64":
         values = [rng.randint(-20, 20) for _ in range(n)]
     else:
-        values = [float(rng.randint(-20, 20)) for _ in range(n)]
-        if rng.random() < 0.25:
-            values[rng.randrange(n)] = None
+        values = [round(rng.uniform(-25.0, 25.0), 2) for _ in range(n)]
+        if rng.random() < 0.35:
+            for _ in range(rng.randint(1, 2)):
+                values[rng.randrange(n)] = None
 
     mode = rng.choice(["dec", "ordered", "const"])
     if mode == "const":
@@ -24,22 +25,19 @@ def sample(rng: random.Random):
             starts.append(rng.randint(starts[-1], i))
         window = [(i + 1) - starts[i] for i in range(n)]
     else:
-        # Force at least one decreasing start where the re-included slice has a unique extreme
         starts = []
         max_s = 0
         for i in range(n - 1):
             s = rng.randint(max_s, i)
             starts.append(s)
             max_s = s
-        # Make last row's start drop below max_s
         if max_s == 0:
             starts[n - 2] = n - 2
             max_s = n - 2
         last_s = rng.randint(0, max_s - 1)
         starts.append(last_s)
         window = [(i + 1) - starts[i] for i in range(n)]
-        # Ensure re-included slice [last_s, max_s) has a non-null unique extreme
-        if max_s < n:
+        if max_s < n and rng.random() < 0.7:
             if op == "max":
                 values[last_s] = 100 if dtype == "int64" else 100.0
             else:
@@ -68,9 +66,9 @@ def applies(p):
             full = [v for v in values[start:end] if v is not None]
             recent = [v for v in values[max_start:end] if v is not None]
             if len(full) >= minp:
-                full_ext = max(full) if op == "max" else min(full)
-                if not recent:
+                if len(recent) < minp:
                     return True
+                full_ext = max(full) if op == "max" else min(full)
                 rec_ext = max(recent) if op == "max" else min(recent)
                 if full_ext != rec_ext:
                     return True

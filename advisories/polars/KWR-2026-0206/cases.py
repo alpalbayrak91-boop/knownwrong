@@ -88,15 +88,19 @@ def expected(p):
     vals = _decode_vals(p["z"], p["dtype"])
     groups = {}
     for k, v in zip(p["s"], vals):
-        if v is None:
-            continue
         if k not in groups:
+            groups[k] = v
+        elif v is None:
+            continue
+        elif groups[k] is None:
             groups[k] = v
         elif p["agg"] == "max" and v > groups[k]:
             groups[k] = v
         elif p["agg"] == "min" and v < groups[k]:
             groups[k] = v
-    res = sorted(groups.values(), reverse=p["post_desc"])
+    non_null = sorted([v for v in groups.values() if v is not None], reverse=p["post_desc"])
+    nulls = [None for v in groups.values() if v is None]
+    res = (non_null + nulls) if p["post_nulls_last"] else (nulls + non_null)
     if p["dtype"] == "Date":
-        return [d.isoformat() for d in res]
+        return [None if d is None else d.isoformat() for d in res]
     return res

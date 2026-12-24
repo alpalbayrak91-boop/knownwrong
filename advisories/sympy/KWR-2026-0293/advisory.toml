@@ -1,11 +1,11 @@
 id = "KWR-2026-0293"
 package = "sympy"
-title = "manual integrate of cos(x)/(4+sin(x)**2) returns atan(Abs(sin(x))/2)/2 instead of atan(sin(x)/2)/2"
-symbols = ["sympy.integrate"]
-condition = "For real x, integrate(cos(x)/(4 + sin(x)**2), x, manual=True) on affected releases returns atan(Abs(sin(x))/2)/2 instead of atan(sin(x)/2)/2. At points with sin(x) < 0 and cos(x) != 0, differentiating the returned expression gives the negative of the integrand."
-consequence = "The plausible closed form silently fails as an antiderivative on negative-sine intervals, and the sign error is easy to miss if only positive x values are checked."
-workaround = "Call integrate without manual=True, or explicitly use atan(sin(x)/2)/2 for this integrand."
-keywords = { manual = true }
+title = "manualintegrate inserts Abs in cos(x)/(a+b*sin(x)**2) and sin(x)/(a+b*cos(x)**2) integrals"
+symbols = ["sympy.integrate", "sympy.Integral.doit", "sympy.integrals.manualintegrate.manualintegrate"]
+condition = "Manual integration (integrate(..., manual=True), Integral(...).doit(manual=True), or manualintegrate) of cos(k*x)/(a + b*sin(k*x)**2) or sin(k*x)/(a + b*cos(k*x)**2) with a, b > 0 and a real or positive symbol inserts Abs(sin(k*x)) or Abs(cos(k*x)), flipping the derivative sign wherever sin(k*x) < 0 or cos(k*x) < 0."
+consequence = "The returned antiderivative has the wrong sign wherever sin(k*x) or cos(k*x) is negative, and definite integrals across zero evaluate to the wrong number (such as 0 instead of atan(1/2))."
+workaround = "Use automatic integration (manual=False, the default) instead of manual=True, or upgrade to SymPy 1.10+ (where manualintegrate returns an unevaluated Integral)."
+limits = "sample() tests indefinite antiderivatives for positive denominators (a + b*sin(k*x)**2 and a + b*cos(k*x)**2); negative denominators (a - b*sin**2) hit an unrelated SymPy 1.9 Piecewise.diff crash, and definite integrals or unrelated Pow._eval_subs integrals (#22033, #21671) are not sampled."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/18527"
