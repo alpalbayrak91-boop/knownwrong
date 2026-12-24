@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.9.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 53
+    },
+    "other": {
+     "right": 347
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 53
+   },
+   "wrong_without_warning": 53
+  },
+  "example": {
+   "ok": true,
+   "output": "2004\n2003\n"
+  }
+ },
+ "fixed": {
+  "version": "1.10.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 53
+    },
+    "other": {
+     "right": 347
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2011",
+     "observed": "2011",
+     "outcome": "right",
+     "payload": "{'rows': 2011, 'pad': 512, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': True, 'low_memory': True, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "2003",
+     "observed": "2003",
+     "outcome": "right",
+     "payload": "{'rows': 2003, 'pad': 512, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': True, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "2003",
+     "observed": "2003",
+     "outcome": "right",
+     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ';', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': True, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "2003",
+     "observed": "2003",
+     "outcome": "right",
+     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "2011",
+     "observed": "2011",
+     "outcome": "right",
+     "payload": "{'rows': 2011, 'pad': 512, 'sep': ',', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': False, 'n_threads': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "2003",
+     "observed": "2003",
+     "outcome": "right",
+     "payload": "{'rows': 2003, 'pad': 1024, 'sep': ';', 'multiline': True, 'newline_first': False, 'ignore_errors': False, 'low_memory': False, 'n_threads': 2}"
+    }
+   ],
+   "workaround": {
+    "right": 53
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2003\n2003\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51600155196"
+}

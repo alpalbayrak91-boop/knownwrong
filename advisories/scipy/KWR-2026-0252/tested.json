@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.10.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 127
+    },
+    "other": {
+     "right": 273
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 127
+   },
+   "wrong_without_warning": 127
+  },
+  "example": {
+   "ok": true,
+   "output": "r=-0.997, one-sided p=1\n"
+  }
+ },
+ "fixed": {
+  "version": "1.10.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 127
+    },
+    "other": {
+     "right": 273
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.3781522593672942",
+     "observed": "0.3781522593672945",
+     "outcome": "right",
+     "payload": "{'x': [-0.091, -1.01, 3.032], 'y': [5.774, -8.123, -9.433], 'alt': 'less'}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'x': [1, 2, 3, 4], 'y': [4, 3, 2, 1], 'alt': 'greater'}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'x': [1, 2, 3, 4, 5], 'y': [5, 4, 3, 2, 1], 'alt': 'greater', 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.8622706616825285",
+     "observed": "0.8622706616825284",
+     "outcome": "right",
+     "payload": "{'x': [-1, 2, 0], 'y': [3, -4, -2], 'alt': 'greater', 'dtype': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.20339858809966715",
+     "observed": "0.20339858809966727",
+     "outcome": "right",
+     "payload": "{'x': [-6.669, 0.764, -4.64, -3.355], 'y': [0.118, -4.894, -3.223, -7.722], 'alt': 'less'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.7561228541777002",
+     "observed": "0.7561228541777002",
+     "outcome": "right",
+     "payload": "{'x': [-4, 10, 0], 'y': [-9, -10, -10], 'alt': 'greater', 'dtype': 'int64'}"
+    }
+   ],
+   "workaround": {
+    "right": 127
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "r=-0.997, one-sided p=7.707e-06\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51600155196"
+}

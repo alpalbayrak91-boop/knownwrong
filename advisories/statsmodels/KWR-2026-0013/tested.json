@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.13.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 221
+    },
+    "other": {
+     "right": 179
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 221
+   },
+   "wrong_without_warning": 221
+  },
+  "example": {
+   "ok": true,
+   "output": "nobs1=175.11 power=0.6808\n"
+  }
+ },
+ "fixed": {
+  "version": "0.13.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 221
+    },
+    "other": {
+     "right": 179
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.5877004826357424",
+     "observed": "0.5877004826357424",
+     "outcome": "right",
+     "payload": "{'fn': 'power', 'p1': 0.296275913038515, 'p2': 0.3777691339942366, 'ratio': 4.0, 'nobs1': 150, 'alpha': 0.05, 'alternative': 'smaller'}"
+    },
+    {
+     "applies": true,
+     "expected": "177.02706887400032",
+     "observed": "177.02706887400058",
+     "outcome": "right",
+     "payload": "{'fn': 'samplesize', 'p1': 0.16733186071623524, 'p2': 0.28301499976382105, 'ratio': 0.5, 'power': 0.7, 'alpha': 0.05, 'alternative': 'smaller'}"
+    },
+    {
+     "applies": true,
+     "expected": "110.91151287804877",
+     "observed": "110.91151287804892",
+     "outcome": "right",
+     "payload": "{'fn': 'samplesize', 'p1': 0.36906589132945283, 'p2': 0.5276117428803894, 'ratio': 3.0, 'power': 0.9, 'alpha': 0.1, 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.8778819301883185",
+     "observed": "0.8778819301883183",
+     "outcome": "right",
+     "payload": "{'fn': 'power', 'p1': 0.5399387242965735, 'p2': 0.661972770249214, 'ratio': 1.5, 'nobs1': 210, 'alpha': 0.05, 'alternative': 'smaller'}"
+    },
+    {
+     "applies": true,
+     "expected": "236.88029872433916",
+     "observed": "236.88029872433964",
+     "outcome": "right",
+     "payload": "{'fn': 'samplesize', 'p1': 0.6347353711427365, 'p2': 0.47927925683289174, 'ratio': 0.75, 'power': 0.8, 'alpha': 0.01, 'alternative': 'larger'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9286228810465269",
+     "observed": "0.9286228810465272",
+     "outcome": "right",
+     "payload": "{'fn': 'power', 'p1': 0.12687373434838628, 'p2': 0.25220951811340875, 'ratio': 4.0, 'nobs1': 178, 'alpha': 0.01, 'alternative': 'smaller'}"
+    }
+   ],
+   "workaround": {
+    "right": 221
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "nobs1=143.29 power=0.8167\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51600155196"
+}

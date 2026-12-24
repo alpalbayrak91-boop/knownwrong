@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.11.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 190
+    },
+    "other": {
+     "right": 210
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 190
+   },
+   "wrong_without_warning": 190
+  },
+  "example": {
+   "ok": true,
+   "output": "second coordinate (should all be 10.0): [10.4002 12.2409  9.0227  9.8486 10.4106]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.11.3",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 190
+    },
+    "other": {
+     "right": 210
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-0.073, 2.36]",
+     "observed": "[-0.073, 2.36]",
+     "outcome": "right",
+     "payload": "{'func': 'mvn_rvs', 'mean': [-0.073, 2.36], 'eigvals': [0.0, 0.0], 'eigvecs': [[0.3225204884354155, 0.9465624831670548], [-0.9465624831670548, 0.3225204884354155]], 'direct': False, 'seed': 9952}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.8027948702856571, -0.12274541324597199]",
+     "observed": "[0.8027948702856569, -0.12274541324597221]",
+     "outcome": "right",
+     "payload": "{'func': 'mvn_rvs', 'mean': [1.061, 1.566], 'eigvals': [3.866, 0.0], 'eigvecs': [[-0.15114114700241227, 0.9885121919747855], [-0.9885121919747855, -0.15114114700241227]], 'direct': False, 'seed': 352}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.671, 0.126]",
+     "observed": "[1.6709999999999998, 0.126]",
+     "outcome": "right",
+     "payload": "{'func': 'mvn_rvs', 'mean': [1.671, 0.126], 'eigvals': [0.0, 0.0], 'eigvecs': [[-0.03938126813846351, 0.9992242569712799], [-0.9992242569712799, -0.03938126813846351]], 'direct': False, 'seed': 8023}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.2374117707878773, -0.5021798577358613]",
+     "observed": "[-1.2374117707878771, -0.5021798577358613]",
+     "outcome": "right",
+     "payload": "{'func': 'colorize', 'x': [1.95, -2.385], 'eigvals': [0.469, 0.0], 'eigvecs': [[-0.9266019507524981, 0.3760436475486126], [-0.3760436475486126, -0.9266019507524981]], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 0.889, 0.0]",
+     "observed": "[0.0, 0.8890000000000001, 0.0]",
+     "outcome": "right",
+     "payload": "{'func': 'mvn_rvs', 'mean': [0.94, 0.889, -1.233], 'eigvals': [3.199, 0.0, 0.534], 'eigvecs': [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], 'direct': False, 'seed': 8134}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 2.0315638601825934, 0.0]",
+     "observed": "[0.0, 2.0315638601825934, 0.0]",
+     "outcome": "right",
+     "payload": "{'func': 'colorize', 'x': [-1.289, 1.013, -2.06], 'eigvals': [0.0, 4.022, 0.0], 'eigvecs': [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], 'direct': False}"
+    }
+   ],
+   "workaround": {
+    "right": 190
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "second coordinate (should all be 10.0): [10. 10. 10. 10. 10.]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51600155196"
+}
