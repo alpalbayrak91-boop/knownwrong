@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 84
+     "wrong": 141
     },
     "other": {
-     "right": 316
+     "right": 259
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 84
+    "right": 141
    },
-   "wrong_without_warning": 84
+   "wrong_without_warning": 141
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 84
+     "right": 141
     },
     "other": {
-     "right": 316
+     "right": 259
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[9], [7], [4], [3]]",
-     "observed": "[[9], [7], [4], [3]]",
+     "expected": "[['a']]",
+     "observed": "[['a']]",
      "outcome": "right",
-     "payload": "{'kind': 'int', 'rows': [9, 0, 7, 4, 3], 'direct': False}"
+     "payload": "{'kind': 'str', 'rows': ['', 'a'], 'direct': False}"
     },
     {
      "applies": true,
-     "expected": "[[{'locale': 'en', 'translation': 'eps'}]]",
-     "observed": "[[{'locale': 'en', 'translation': 'eps'}]]",
+     "expected": "[[{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}]]",
+     "observed": "[[{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}], [{'locale': 'en', 'translation': 'hello'}]]",
      "outcome": "right",
-     "payload": "{'kind': 'struct', 'rows': ['', '', '', 'eps'], 'direct': False}"
+     "payload": "{'kind': 'struct', 'rows': ['hello', 'hello', 'hello', 'hello', '', 'hello'], 'direct': False}"
     },
     {
      "applies": true,
-     "expected": "[[9], [7], [3], [6]]",
-     "observed": "[[9], [7], [3], [6]]",
+     "expected": "[['tr-\u015f'], ['world']]",
+     "observed": "[['tr-\u015f'], ['world']]",
      "outcome": "right",
-     "payload": "{'kind': 'int', 'rows': [9, 0, 7, 3, 6], 'direct': False}"
+     "payload": "{'kind': 'str', 'rows': ['tr-\u015f', '', '', 'world'], 'direct': False}"
     },
     {
      "applies": true,
-     "expected": "[[{'locale': 'en', 'translation': 'eps'}], [{'locale': 'en', 'translation': 'delta'}], [{'locale': 'en', 'translation': 'zeta'}], [{'locale': 'en', 'translation': 'alpha'}]]",
-     "observed": "[[{'locale': 'en', 'translation': 'eps'}], [{'locale': 'en', 'translation': 'delta'}], [{'locale': 'en', 'translation': 'zeta'}], [{'locale': 'en', 'translation': 'alpha'}]]",
+     "expected": "[[{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'world'}]]",
+     "observed": "[[{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'a'}], [{'locale': 'en', 'translation': 'world'}]]",
      "outcome": "right",
-     "payload": "{'kind': 'struct', 'rows': ['eps', 'delta', '', 'zeta', 'alpha'], 'direct': False}"
+     "payload": "{'kind': 'struct', 'rows': ['a', '', 'a', 'a', 'a', 'world'], 'direct': False}"
     },
     {
      "applies": true,
-     "expected": "[[7], [7]]",
-     "observed": "[[7], [7]]",
+     "expected": "[[-10]]",
+     "observed": "[[-10]]",
      "outcome": "right",
-     "payload": "{'kind': 'int', 'rows': [7, 0, 7, 0], 'direct': False}"
+     "payload": "{'kind': 'int', 'rows': [0, 0, -10], 'direct': False}"
     },
     {
      "applies": true,
-     "expected": "[[4], [8], [9], [6]]",
-     "observed": "[[4], [8], [9], [6]]",
+     "expected": "[[{'locale': 'en', 'translation': ' '}]]",
+     "observed": "[[{'locale': 'en', 'translation': ' '}]]",
      "outcome": "right",
-     "payload": "{'kind': 'int', 'rows': [4, 8, 9, 0, 6], 'direct': False}"
+     "payload": "{'kind': 'struct', 'rows': ['', ' '], 'direct': False}"
     }
    ],
    "workaround": {
-    "right": 84
+    "right": 141
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[['hello'], None, ['world']]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

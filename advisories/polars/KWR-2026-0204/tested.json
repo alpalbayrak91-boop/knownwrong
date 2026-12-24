@@ -87,38 +87,38 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[0]",
-     "observed": "[0]",
+     "expected": "[4, 0]",
+     "observed": "[4, 0]",
      "outcome": "right",
-     "payload": "{'data': [1, 0], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 1}"
+     "payload": "{'data': [2, 3, 1, 4, 0], 'keep': 'last', 'op': 'tail', 'n': 2}"
     },
     {
      "applies": true,
-     "expected": "[0.0]",
-     "observed": "[0.0]",
+     "expected": "[0, 1, 3]",
+     "observed": "[0, 1, 3]",
      "outcome": "right",
-     "payload": "{'data': [1.0, 0.0], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "['k1']",
-     "observed": "['k1']",
-     "outcome": "right",
-     "payload": "{'data': ['k2', 'k1'], 'keep': 'last', 'op': 'tail', 'n': 1}"
+     "payload": "{'data': [0, 0, 1, 3, 2], 'keep': 'last', 'op': 'head', 'n': 3}"
     },
     {
      "applies": true,
      "expected": "['k0']",
      "observed": "['k0']",
      "outcome": "right",
-     "payload": "{'data': ['k0', 'k1'], 'keep': 'last', 'op': 'head', 'n': 1}"
+     "payload": "{'data': ['k0', 'k3', 'k4', 'k1', None], 'keep': 'last', 'op': 'slice', 'offset': 0, 'n': 1}"
     },
     {
      "applies": true,
-     "expected": "['k2']",
-     "observed": "['k2']",
+     "expected": "[3, 4]",
+     "observed": "[3, 4]",
      "outcome": "right",
-     "payload": "{'data': ['k2', 'k2', 'k2', 'k1', 'k1'], 'keep': 'last', 'op': 'head', 'n': 1}"
+     "payload": "{'data': [4, 3, 4, 4, 2], 'keep': 'last', 'op': 'head', 'n': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0]",
+     "observed": "[1.0]",
+     "outcome": "right",
+     "payload": "{'data': [2.0, 2.0, 2.0, 0.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': -1, 'n': 3}"
     },
     {
      "applies": true,
@@ -135,8 +135,8 @@
   },
   "example": {
    "ok": true,
-   "output": "[101, 103, 106]\n"
+   "output": "[105, 103, 106]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

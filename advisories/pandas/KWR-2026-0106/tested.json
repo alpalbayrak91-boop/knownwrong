@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 102
+     "wrong": 87
     },
     "other": {
-     "right": 298
+     "right": 313
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 102
+    "right": 87
    },
-   "wrong_without_warning": 102
+   "wrong_without_warning": 87
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 102
+     "right": 87
     },
     "other": {
-     "right": 298
+     "right": 313
     }
    },
    "python": "3.9.25",
@@ -46,46 +46,46 @@
      "expected": "-98.8",
      "observed": "-98.8",
      "outcome": "right",
-     "payload": "{'text': 'c0,c1,c2,c3\\n\"dump\",\"-98,8\",20190515,\"dump\"', 'func': 'read_csv', 'has_header': True, 'names': ['c0', 'c1', 'c2', 'c3'], 'usecols': ['c1', 'c2'], 'parse_dates': {'dt': ['c2']}, 'decimal': ',', 'thousands': None, 'value_col': 'c1'}"
+     "payload": "{'text': 'c0,c1,c2,c3\\n\"dump\",\"-98,8\",20190515,\"dump\"', 'func': 'read_csv', 'has_header': True, 'names': ['c0', 'c1', 'c2', 'c3'], 'usecols': ['c1', 'c2'], 'parse_dates': [1], 'decimal': ',', 'thousands': None, 'value_col': 'c1'}"
     },
     {
      "applies": true,
-     "expected": "9723.0",
-     "observed": "9723.0",
+     "expected": "7762.0",
+     "observed": "7762.0",
      "outcome": "right",
-     "payload": "{'text': '\"dump\",\"9.723\",\"dump\",20190515', 'func': 'read_csv', 'has_header': False, 'names': ['c0', 'c1', 'c2', 'c3'], 'usecols': ['c1', 'c3'], 'parse_dates': ['c3'], 'decimal': '.', 'thousands': '.', 'value_col': 'c1'}"
+     "payload": "{'text': '\"dump\",\"7.762\",20190515', 'func': 'read_csv', 'has_header': False, 'names': ['c0', 'c1', 'c2'], 'usecols': ['c1', 'c2'], 'parse_dates': [1], 'decimal': '.', 'thousands': '.', 'value_col': 'c1'}"
     },
     {
      "applies": true,
-     "expected": "2373.0",
-     "observed": "2373.0",
+     "expected": "8821.0",
+     "observed": "8821.0",
      "outcome": "right",
-     "payload": "{'text': 'dump\\t2,373\\t20200101', 'func': 'read_table', 'has_header': False, 'names': ['c0', 'c1', 'c2'], 'usecols': ['c2', 'c1'], 'parse_dates': ['c2'], 'decimal': '.', 'thousands': ',', 'value_col': 'c1'}"
+     "payload": "{'text': 'c0,c1,c2\\n\"dump\",\"8,821\",20101010', 'func': 'read_csv', 'has_header': True, 'names': ['c0', 'c1', 'c2'], 'usecols': ['c1', 'c2'], 'parse_dates': {'dt': ['c2']}, 'decimal': '.', 'thousands': ',', 'value_col': 'c1'}"
     },
     {
      "applies": true,
-     "expected": "5287.0",
-     "observed": "5287.0",
+     "expected": "53.2",
+     "observed": "53.2",
      "outcome": "right",
-     "payload": "{'text': 'dump\\t5.287\\tdump\\t20101010\\tdump', 'func': 'read_table', 'has_header': False, 'names': ['c0', 'c1', 'c2', 'c3', 'c4'], 'usecols': ['c1', 'c3'], 'parse_dates': {'dt': ['c3']}, 'decimal': '.', 'thousands': '.', 'value_col': 'c1'}"
+     "payload": "{'text': 'c0,c1,c2,c3,c4\\n\"dump\",\"53,2\",\"dump\",20200101,\"dump\"', 'func': 'read_csv', 'has_header': True, 'names': ['c0', 'c1', 'c2', 'c3', 'c4'], 'usecols': ['c1', 'c3'], 'parse_dates': ['c3'], 'decimal': ',', 'thousands': None, 'value_col': 'c1'}"
     },
     {
      "applies": true,
-     "expected": "3424.0",
-     "observed": "3424.0",
+     "expected": "-10.9",
+     "observed": "-10.9",
      "outcome": "right",
-     "payload": "{'text': '\"dump\",\"3.424\",20200101', 'func': 'read_csv', 'has_header': False, 'names': ['c0', 'c1', 'c2'], 'usecols': ['c2', 'c1'], 'parse_dates': ['c2'], 'decimal': '.', 'thousands': '.', 'value_col': 'c1'}"
+     "payload": "{'text': '\"dump\",\"-10,9\",20200101', 'func': 'read_csv', 'has_header': False, 'names': ['c0', 'c1', 'c2'], 'usecols': ['c1', 'c2'], 'parse_dates': ['c2'], 'decimal': ',', 'thousands': None, 'value_col': 'c1'}"
     },
     {
      "applies": true,
-     "expected": "-88.7",
-     "observed": "-88.7",
+     "expected": "-41.7",
+     "observed": "-41.7",
      "outcome": "right",
-     "payload": "{'text': '\"dump\",\"-88,7\",20101010', 'func': 'read_csv', 'has_header': False, 'names': ['c0', 'c1', 'c2'], 'usecols': ['c1', 'c2'], 'parse_dates': ['c2'], 'decimal': ',', 'thousands': None, 'value_col': 'c1'}"
+     "payload": "{'text': 'c0\\tc1\\tc2\\tc3\\tc4\\ndump\\t-41,7\\t20200101\\tdump\\tdump', 'func': 'read_table', 'has_header': True, 'names': ['c0', 'c1', 'c2', 'c3', 'c4'], 'usecols': ['c1', 'c2', 'c3'], 'parse_dates': [1], 'decimal': ',', 'thousands': None, 'value_col': 'c1'}"
     }
    ],
    "workaround": {
-    "right": 102
+    "right": 87
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[1234]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

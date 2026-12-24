@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 70
+     "wrong": 58
     },
     "other": {
-     "right": 330
+     "right": 342
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 70
+    "right": 58
    },
-   "wrong_without_warning": 70
+   "wrong_without_warning": 58
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 70
+     "right": 58
     },
     "other": {
-     "right": 330
+     "right": 342
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'index': [10, 11], 'ref': [10, 11]}",
-     "observed": "{'index': [10, 11], 'ref': [10, 11]}",
+     "expected": "{'index': [10], 'ref': [10]}",
+     "observed": "{'index': [10], 'ref': [10]}",
      "outcome": "right",
-     "payload": "{'n_rows': 20, 'row_group_size': 5, 'offset': 10, 'length': 2, 'index_before_slice': True, 'n_cols': 2, 'parallel': 'auto', 'via_scan': False, 'streaming': False}"
+     "payload": "{'n_rows': 11, 'row_group_size': 5, 'offset': 10, 'length': 4, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'auto', 'via_scan': False, 'streaming': False}"
     },
     {
      "applies": true,
-     "expected": "{'index': [10, 11, 12, 13, 14, 15], 'ref': [10, 11, 12, 13, 14, 15]}",
-     "observed": "{'index': [10, 11, 12, 13, 14, 15], 'ref': [10, 11, 12, 13, 14, 15]}",
+     "expected": "{'index': [12, 13, 14, 15], 'ref': [12, 13, 14, 15]}",
+     "observed": "{'index': [12, 13, 14, 15], 'ref': [12, 13, 14, 15]}",
      "outcome": "right",
-     "payload": "{'n_rows': 20, 'row_group_size': 5, 'offset': 10, 'length': 6, 'index_before_slice': True, 'n_cols': 2, 'parallel': 'auto', 'via_scan': True, 'streaming': False}"
+     "payload": "{'n_rows': 30, 'row_group_size': 10, 'offset': 12, 'length': 4, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'row_groups', 'via_scan': False, 'streaming': False}"
     },
     {
      "applies": true,
-     "expected": "{'index': [3, 4, 5, 6, 7], 'ref': [3, 4, 5, 6, 7]}",
-     "observed": "{'index': [3, 4, 5, 6, 7], 'ref': [3, 4, 5, 6, 7]}",
+     "expected": "{'index': [39], 'ref': [39]}",
+     "observed": "{'index': [39], 'ref': [39]}",
      "outcome": "right",
-     "payload": "{'n_rows': 20, 'row_group_size': 5, 'offset': 3, 'length': 5, 'index_before_slice': True, 'n_cols': 2, 'parallel': 'auto', 'via_scan': False, 'streaming': False}"
+     "payload": "{'n_rows': 40, 'row_group_size': 20, 'offset': 39, 'length': 20, 'index_before_slice': True, 'n_cols': 2, 'parallel': 'row_groups', 'via_scan': False, 'streaming': False}"
     },
     {
      "applies": true,
-     "expected": "{'index': [20, 21], 'ref': [20, 21]}",
-     "observed": "{'index': [20, 21], 'ref': [20, 21]}",
+     "expected": "{'index': [3, 4, 5, 6], 'ref': [3, 4, 5, 6]}",
+     "observed": "{'index': [3, 4, 5, 6], 'ref': [3, 4, 5, 6]}",
      "outcome": "right",
-     "payload": "{'n_rows': 30, 'row_group_size': 10, 'offset': 20, 'length': 2, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'auto', 'via_scan': True, 'streaming': False}"
+     "payload": "{'n_rows': 10, 'row_group_size': 5, 'offset': 3, 'length': 4, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'auto', 'via_scan': False, 'streaming': False}"
     },
     {
      "applies": true,
-     "expected": "{'index': [7, 8], 'ref': [7, 8]}",
-     "observed": "{'index': [7, 8], 'ref': [7, 8]}",
+     "expected": "{'index': [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'ref': [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}",
+     "observed": "{'index': [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'ref': [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}",
      "outcome": "right",
-     "payload": "{'n_rows': 15, 'row_group_size': 5, 'offset': 7, 'length': 2, 'index_before_slice': True, 'n_cols': 2, 'parallel': 'auto', 'via_scan': True, 'streaming': False}"
+     "payload": "{'n_rows': 20, 'row_group_size': 10, 'offset': 3, 'length': 10, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'row_groups', 'via_scan': False, 'streaming': False}"
     },
     {
      "applies": true,
-     "expected": "{'index': [5, 6, 7, 8], 'ref': [5, 6, 7, 8]}",
-     "observed": "{'index': [5, 6, 7, 8], 'ref': [5, 6, 7, 8]}",
+     "expected": "{'index': [12, 13, 14, 15], 'ref': [12, 13, 14, 15]}",
+     "observed": "{'index': [12, 13, 14, 15], 'ref': [12, 13, 14, 15]}",
      "outcome": "right",
-     "payload": "{'n_rows': 20, 'row_group_size': 5, 'offset': 5, 'length': 4, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'row_groups', 'via_scan': True, 'streaming': False}"
+     "payload": "{'n_rows': 21, 'row_group_size': 10, 'offset': 12, 'length': 4, 'index_before_slice': True, 'n_cols': 1, 'parallel': 'auto', 'via_scan': False, 'streaming': False}"
     }
    ],
    "workaround": {
-    "right": 70
+    "right": 58
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (5, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 index \u2506 event_id \u2502\n\u2502 ---   \u2506 ---      \u2502\n\u2502 u32   \u2506 i64      \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 15    \u2506 15       \u2502\n\u2502 16    \u2506 16       \u2502\n\u2502 17    \u2506 17       \u2502\n\u2502 18    \u2506 18       \u2502\n\u2502 19    \u2506 19       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 68
+     "wrong": 66
     },
     "other": {
-     "right": 332
+     "right": 334
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 68
+    "right": 66
    },
-   "wrong_without_warning": 68
+   "wrong_without_warning": 66
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 68
+     "right": 66
     },
     "other": {
-     "right": 332
+     "right": 334
     }
    },
    "python": "3.12.16",
@@ -46,46 +46,46 @@
      "expected": "[None]",
      "observed": "[None]",
      "outcome": "right",
-     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'first', 'keys': [1], 'values': [47], 'offset': 1, 'length': 1, 'threshold': 0}"
+     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'last', 'keys': [123], 'values': [50], 'offset': 5, 'length': 1, 'threshold': 2000}"
     },
     {
      "applies": true,
      "expected": "[None]",
      "observed": "[None]",
      "outcome": "right",
-     "payload": "{'ctx': 'group_by', 'mode': 'slice', 'op': 'min', 'keys': [1], 'values': [-16], 'offset': 0, 'length': 0, 'threshold': -100}"
+     "payload": "{'ctx': 'group_by', 'mode': 'filter', 'op': 'mean', 'keys': [123], 'values': [1], 'offset': 1, 'length': 5, 'threshold': 2000}"
     },
     {
      "applies": true,
      "expected": "[None]",
      "observed": "[None]",
      "outcome": "right",
-     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'mean', 'keys': [1], 'values': [20], 'offset': 1, 'length': 2, 'threshold': 0}"
+     "payload": "{'ctx': 'group_by', 'mode': 'slice', 'op': 'min', 'keys': [1], 'values': [-1000], 'offset': 2, 'length': 1, 'threshold': 1000}"
     },
     {
      "applies": true,
      "expected": "[None]",
      "observed": "[None]",
      "outcome": "right",
-     "payload": "{'ctx': 'over', 'mode': 'filter', 'op': 'max', 'keys': [1], 'values': [2], 'offset': 1, 'length': 0, 'threshold': 100}"
+     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'first', 'keys': [123], 'values': [-1000], 'offset': 2, 'length': 0, 'threshold': -2000}"
     },
     {
      "applies": true,
      "expected": "[None]",
      "observed": "[None]",
      "outcome": "right",
-     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'first', 'keys': [1], 'values': [-27], 'offset': 2, 'length': 0, 'threshold': -100}"
+     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'mean', 'keys': [0], 'values': [1], 'offset': -2, 'length': 0, 'threshold': -2000}"
     },
     {
      "applies": true,
      "expected": "[None]",
      "observed": "[None]",
      "outcome": "right",
-     "payload": "{'ctx': 'over', 'mode': 'filter', 'op': 'median', 'keys': [1], 'values': [-41], 'offset': 0, 'length': 1, 'threshold': 100}"
+     "payload": "{'ctx': 'over', 'mode': 'slice', 'op': 'median', 'keys': [-5], 'values': [50], 'offset': 1, 'length': 2, 'threshold': 10}"
     }
    ],
    "workaround": {
-    "right": 68
+    "right": 66
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 group \u2506 price \u2502\n\u2502 ---   \u2506 ---   \u2502\n\u2502 str   \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 A     \u2506 null  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

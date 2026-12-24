@@ -6,10 +6,10 @@
    "condition": {
     "applies": {
      "right": 1,
-     "wrong": 124
+     "wrong": 148
     },
     "other": {
-     "right": 275
+     "right": 251
     }
    },
    "python": "3.13.18",
@@ -18,16 +18,16 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[-1.0, -1.0, -1.0]",
-     "observed": "[-1.0, -1.0, -1.0]",
+     "expected": "[-1.0, -1.0]",
+     "observed": "[-1.0, -1.0]",
      "outcome": "right",
-     "payload": "{'g': ['a', 'a', 'a'], 'x': [-5.0, 2.5, 2.0], 'mode': 'cum_sum', 'derive': 'sign', 'over': True, 'rebuilt': False}"
+     "payload": "{'g': ['a', 'a'], 'x': [-2.0, -1.5], 'mode': 'cum_sum', 'derive': 'sign', 'over': True, 'group_by': False, 'rebuilt': False}"
     }
    ],
    "workaround": {
-    "right": 125
+    "right": 149
    },
-   "wrong_without_warning": 124
+   "wrong_without_warning": 148
   },
   "example": {
    "ok": true,
@@ -40,10 +40,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 125
+     "right": 149
     },
     "other": {
-     "right": 275
+     "right": 251
     }
    },
    "python": "3.13.18",
@@ -55,46 +55,46 @@
      "expected": "[None, 19.5, 3.5, 20.5, None, 13.5, 62.5, 42.5]",
      "observed": "[None, 19.5, 3.5, 20.5, None, 13.5, 62.5, 42.5]",
      "outcome": "right",
-     "payload": "{'g': ['a', 'a', 'a', 'a', 'b', 'b', 'b', 'b'], 'x': [-7.0, -32.0, 39.0, -80.0, 75.0, -48.0, -77.0, -8.0], 'mode': 'rolling', 'derive': 'abs', 'over': True, 'rebuilt': False}"
+     "payload": "{'g': ['a', 'a', 'a', 'a', 'b', 'b', 'b', 'b'], 'x': [-7.0, -32.0, 39.0, -80.0, 75.0, -48.0, -77.0, -8.0], 'mode': 'rolling', 'derive': 'abs', 'over': False, 'group_by': True, 'rebuilt': False}"
     },
     {
      "applies": true,
-     "expected": "[None, None, 53.0, 8.0, 26.0, 110.0, 46.0, None, 33.0]",
-     "observed": "[None, None, 53.0, 8.0, 26.0, 110.0, 46.0, None, 33.0]",
+     "expected": "[None, 53.0, 26.0, 110.0, None, 8.0, 46.0, 33.0, None]",
+     "observed": "[None, 53.0, 26.0, 110.0, None, 8.0, 46.0, 33.0, None]",
      "outcome": "right",
-     "payload": "{'g': ['a', 'b', 'a', 'b', 'a', 'a', 'b', 'c', 'b'], 'x': [-17.0, 12.0, 36.0, 4.0, 10.0, 120.0, -42.0, -136.0, -9.0], 'mode': 'diff', 'derive': 'abs', 'over': True, 'rebuilt': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[None, -1.0, -1.0]",
-     "observed": "[None, -1.0, -1.0]",
-     "outcome": "right",
-     "payload": "{'g': ['a', 'a', 'a'], 'x': [-2.0, -1.5, -4.0], 'mode': 'shift', 'derive': 'sign', 'over': True, 'rebuilt': False}"
+     "payload": "{'g': ['a', 'b', 'a', 'b', 'a', 'a', 'b', 'c', 'b'], 'x': [-17.0, 12.0, 36.0, 4.0, 10.0, 120.0, -42.0, -136.0, -9.0], 'mode': 'diff', 'derive': 'abs', 'over': False, 'group_by': True, 'rebuilt': False}"
     },
     {
      "applies": true,
      "expected": "[None, -1.0]",
      "observed": "[None, -1.0]",
      "outcome": "right",
-     "payload": "{'g': ['a', 'a'], 'x': [-2.0, -1.5], 'mode': 'ewm', 'derive': 'sign', 'over': True, 'rebuilt': False}"
+     "payload": "{'g': ['a', 'a'], 'x': [-2.0, -1.5], 'mode': 'ewm', 'derive': 'sign', 'over': True, 'group_by': False, 'rebuilt': False}"
     },
     {
      "applies": true,
-     "expected": "[None, 16.0, 26.0, 51.0]",
-     "observed": "[None, 16.0, 26.0, 51.0]",
+     "expected": "[None, None, -1.0, None, 1.0, 1.0, -1.0]",
+     "observed": "[None, None, -1.0, None, 1.0, 1.0, -1.0]",
      "outcome": "right",
-     "payload": "{'g': ['a', 'a', 'a', 'a'], 'x': [-16.0, 26.0, 51.0, 4.0], 'mode': 'shift', 'derive': 'abs', 'over': True, 'rebuilt': False}"
+     "payload": "{'g': ['b', 'c', 'b', 'a', 'c', 'c', 'c'], 'x': [2.0, -4.5, 0.0, 6.5, 1.0, 12.5, -2.0], 'mode': 'diff', 'derive': 'sign', 'over': True, 'group_by': False, 'rebuilt': False}"
     },
     {
      "applies": true,
-     "expected": "[None, 1.0]",
-     "observed": "[None, 1.0]",
+     "expected": "[None, 1.0, None, 1.0, -1.0]",
+     "observed": "[None, 1.0, None, 1.0, -1.0]",
      "outcome": "right",
-     "payload": "{'g': ['a', 'a'], 'x': [-2.0, 2.5], 'mode': 'diff', 'derive': 'sign', 'over': True, 'rebuilt': False}"
+     "payload": "{'g': ['a', 'a', 'b', 'b', 'b'], 'x': [5.0, 2.5, 11.0, 0.5, -3.0], 'mode': 'rolling', 'derive': 'sign', 'over': True, 'group_by': False, 'rebuilt': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.0, -1.0, -1.0, -1.0, 1.0, 1.0]",
+     "observed": "[-1.0, -1.0, -1.0, -1.0, 1.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'g': ['b', 'a', 'b', 'b', 'a', 'b'], 'x': [-5.0, 5.5, -1.0, -0.5, 4.0, -2.5], 'mode': 'cum_sum', 'derive': 'sign', 'over': False, 'group_by': True, 'rebuilt': False}"
     }
    ],
    "workaround": {
-    "right": 125
+    "right": 149
    },
    "wrong_without_warning": 0
   },
@@ -103,5 +103,5 @@
    "output": "shape: (6, 3)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 g   \u2506 v    \u2506 abs_v \u2502\n\u2502 --- \u2506 ---  \u2506 ---   \u2502\n\u2502 str \u2506 f64  \u2506 f64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a   \u2506 1.0  \u2506 1.0   \u2502\n\u2502 a   \u2506 3.0  \u2506 3.0   \u2502\n\u2502 b   \u2506 10.0 \u2506 10.0  \u2502\n\u2502 a   \u2506 6.0  \u2506 6.0   \u2502\n\u2502 b   \u2506 30.0 \u2506 30.0  \u2502\n\u2502 b   \u2506 60.0 \u2506 60.0  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 152
+     "wrong": 141
     },
     "other": {
-     "right": 248
+     "right": 259
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 152
+    "right": 141
    },
-   "wrong_without_warning": 152
+   "wrong_without_warning": 141
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 152
+     "right": 141
     },
     "other": {
-     "right": 248
+     "right": 259
     }
    },
    "python": "3.13.18",
@@ -50,42 +50,42 @@
     },
     {
      "applies": true,
-     "expected": "['2008-12-17T00:00:00', '2019-07-27T00:00:00']",
-     "observed": "['2008-12-17T00:00:00', '2019-07-27T00:00:00']",
+     "expected": "['2018-06-22T00:00:00']",
+     "observed": "['2018-06-22T00:00:00']",
      "outcome": "right",
-     "payload": "{'api': 'expr_strptime', 'dtype': 'Datetime_ms', 'fmt': '%d-%m-%Y', 'exact': False, 'strict': False, 'values': ['17-12-2008', '27-07-2019']}"
+     "payload": "{'api': 'series_to_datetime', 'dtype': 'Datetime_us', 'fmt': None, 'exact': False, 'strict': False, 'values': ['2018-06-22']}"
     },
     {
      "applies": true,
-     "expected": "['2016-11-14T00:00:00', '2020-12-17T00:00:00']",
-     "observed": "['2016-11-14T00:00:00', '2020-12-17T00:00:00']",
+     "expected": "['2015-01-11T00:00:00', '2012-05-01T00:00:00', '2010-10-26T00:00:00', '2013-04-09T00:00:00']",
+     "observed": "['2015-01-11T00:00:00', '2012-05-01T00:00:00', '2010-10-26T00:00:00', '2013-04-09T00:00:00']",
      "outcome": "right",
-     "payload": "{'api': 'expr_strptime', 'dtype': 'Datetime_us', 'fmt': '%Y-%m-%d', 'exact': False, 'strict': False, 'values': ['[2016-11-14', 'date: 2020-12-17']}"
+     "payload": "{'api': 'series_to_datetime', 'dtype': 'Datetime_us', 'fmt': None, 'exact': False, 'strict': False, 'values': ['2015-01-11', '2012-05-01', '2010-10-26', '2013-04-09']}"
     },
     {
      "applies": true,
-     "expected": "['2025-03-27T00:00:00']",
-     "observed": "['2025-03-27T00:00:00']",
+     "expected": "[None, '2002-07-04T00:00:00+00:00', '2025-01-07T00:00:00+00:00']",
+     "observed": "[None, '2002-07-04T00:00:00+00:00', '2025-01-07T00:00:00+00:00']",
      "outcome": "right",
-     "payload": "{'api': 'series_to_datetime', 'dtype': 'Datetime_us', 'fmt': '%Y/%m/%d', 'exact': False, 'strict': False, 'values': ['2025/03/27 end']}"
+     "payload": "{'api': 'expr_strptime', 'dtype': 'Datetime_us_UTC', 'fmt': '%Y%m%d', 'exact': False, 'strict': False, 'values': [None, '20020704', '20250107']}"
     },
     {
      "applies": true,
-     "expected": "[None, '2019-09-28T00:00:00', '2021-06-09T00:00:00', '2006-05-07T00:00:00']",
-     "observed": "[None, '2019-09-28T00:00:00', '2021-06-09T00:00:00', '2006-05-07T00:00:00']",
+     "expected": "[None, None, '2017-12-16T00:00:00+00:00', '2008-03-18T00:00:00+00:00']",
+     "observed": "[None, None, '2017-12-16T00:00:00+00:00', '2008-03-18T00:00:00+00:00']",
      "outcome": "right",
-     "payload": "{'api': 'series_to_datetime', 'dtype': 'Datetime_ns', 'fmt': '%Y/%m/%d', 'exact': False, 'strict': False, 'values': [None, '2019/09/28', '2021/06/09', '2006/05/07']}"
+     "payload": "{'api': 'expr_to_datetime', 'dtype': 'Datetime_us_UTC', 'fmt': '%Y/%m/%d', 'exact': False, 'strict': False, 'values': [None, 'not-a-date', '2017/12/16', '2008/03/18']}"
     },
     {
      "applies": true,
-     "expected": "[None, '2010-04-13T00:00:00', '2010-10-10T00:00:00', None]",
-     "observed": "[None, '2010-04-13T00:00:00', '2010-10-10T00:00:00', None]",
+     "expected": "[None, '2002-11-19T00:00:00', '2007-07-10T00:00:00']",
+     "observed": "[None, '2002-11-19T00:00:00', '2007-07-10T00:00:00']",
      "outcome": "right",
-     "payload": "{'api': 'series_strptime', 'dtype': 'Datetime_ms', 'fmt': '%Y-%m-%d', 'exact': False, 'strict': False, 'values': [None, 'date: 2010-04-13', '2010-10-10 end', None]}"
+     "payload": "{'api': 'series_strptime', 'dtype': 'Datetime_ms', 'fmt': '%Y/%m/%d', 'exact': False, 'strict': False, 'values': [None, '2002/11/19', '2007/07/10']}"
     }
    ],
    "workaround": {
-    "right": 152
+    "right": 141
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 raw                 \u2502\n\u2502 ---                 \u2502\n\u2502 datetime[ns]        \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 2024-01-01 00:00:00 \u2502\n\u2502 2025-06-03 00:00:00 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

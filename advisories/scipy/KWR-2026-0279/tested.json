@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.5.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 76,
+     "wrong": 143
+    },
+    "other": {
+     "right": 181
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-3.0, 0.0, 16.0]",
+     "observed": "[-3.0, 0.0, 16.0]",
+     "outcome": "right",
+     "payload": "{'A': [[-4, 2], [2, 2]], 'B': [[2], [0]], 'C': [[3, -2]], 'D': [[-3]], 'input': 0, 'dtype_A': 'int64', 'dtype_B': 'int64', 'dtype_C': 'int8', 'dtype_D': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[3.0, -28.0, -98.0, 732.0]",
+     "observed": "[3.0, -28.0, -98.0, 732.0]",
+     "outcome": "right",
+     "payload": "{'A': [[0, -5, -5], [-5, 5, 3], [-5, 1, 5]], 'B': [[-2], [0], [2]], 'C': [[-3, 1, -2]], 'D': [[3]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int16', 'dtype_C': 'int16', 'dtype_D': 'int16'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.0, 0.0, -8.0]",
+     "observed": "[-1.0, 0.0, -8.0]",
+     "outcome": "right",
+     "payload": "{'A': [[1, 1], [5, -3]], 'B': [[-1, 1], [2, 3]], 'C': [[2, 2]], 'D': [[-1, -3]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int64', 'dtype_C': 'int32', 'dtype_D': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 14.0, 26.0, -68.0]",
+     "observed": "[2.0, 14.0, 26.0, -68.0]",
+     "outcome": "right",
+     "payload": "{'A': [[-4, -1, 3], [-2, 4, 1], [-5, -2, -5]], 'B': [[0], [-2], [-3]], 'C': [[2, -2, 0]], 'D': [[2]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int16', 'dtype_C': 'int16', 'dtype_D': 'int16'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.0, 1.0, 20.0]",
+     "observed": "[-1.0, 1.0, 20.0]",
+     "outcome": "right",
+     "payload": "{'A': [[-2, 4], [5, 1]], 'B': [[1, -2], [0, -3]], 'C': [[2, 0]], 'D': [[-1, 1]], 'input': 0, 'dtype_A': 'int64', 'dtype_B': 'int64', 'dtype_C': 'int64', 'dtype_D': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.0, 5.0, 0.0]",
+     "observed": "[-1.0, 5.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'A': [[3, -2], [-1, 0]], 'B': [[1], [1]], 'C': [[3, -1]], 'D': [[-1]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int16', 'dtype_C': 'int16', 'dtype_D': 'int16'}"
+    }
+   ],
+   "workaround": {
+    "right": 219
+   },
+   "wrong_without_warning": 143
+  },
+  "example": {
+   "ok": true,
+   "output": "num: [[0 0 0 4]]\nden: [1. 2. 4. 3.]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.6.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 219
+    },
+    "other": {
+     "right": 181
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-3.0, 0.0, 16.0]",
+     "observed": "[-3.0, 3.552713678800501e-15, 16.0]",
+     "outcome": "right",
+     "payload": "{'A': [[-4, 2], [2, 2]], 'B': [[2], [0]], 'C': [[3, -2]], 'D': [[-3]], 'input': 0, 'dtype_A': 'int64', 'dtype_B': 'int64', 'dtype_C': 'int8', 'dtype_D': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[3.0, -28.0, -98.0, 732.0]",
+     "observed": "[3.0, -28.000000000000007, -98.00000000000007, 732.0000000000011]",
+     "outcome": "right",
+     "payload": "{'A': [[0, -5, -5], [-5, 5, 3], [-5, 1, 5]], 'B': [[-2], [0], [2]], 'C': [[-3, 1, -2]], 'D': [[3]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int16', 'dtype_C': 'int16', 'dtype_D': 'int16'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.0, 0.0, -8.0]",
+     "observed": "[-1.0, 0.0, -8.000000000000004]",
+     "outcome": "right",
+     "payload": "{'A': [[1, 1], [5, -3]], 'B': [[-1, 1], [2, 3]], 'C': [[2, 2]], 'D': [[-1, -3]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int64', 'dtype_C': 'int32', 'dtype_D': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 12.0, 90.0, 104.0, 2088.0]",
+     "observed": "[2.0, 11.999999999999996, 89.99999999999991, 103.99999999999983, 2087.9999999999964]",
+     "outcome": "right",
+     "payload": "{'A': [[-5, -1, 4, 4], [4, 1, 5, -3], [-3, 3, -2, -5], [-2, 3, 3, -2]], 'B': [[0], [1], [-1], [3]], 'C': [[1, -1, 0, -1]], 'D': [[2]], 'input': 0, 'dtype_A': 'int8', 'dtype_B': 'int64', 'dtype_C': 'int16', 'dtype_D': 'int16'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, -5.0, -9.0, -16.0]",
+     "observed": "[1.0, -4.999999999999996, -9.000000000000028, -15.999999999999995]",
+     "outcome": "right",
+     "payload": "{'A': [[0, 4, 3], [-2, 3, 1], [2, 0, 1]], 'B': [[-1], [-3], [1]], 'C': [[1, 1, 3]], 'D': [[1]], 'input': 0, 'dtype_A': 'int16', 'dtype_B': 'int16', 'dtype_C': 'int16', 'dtype_D': 'int8'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 4.0, 43.0, -12.0, -160.0]",
+     "observed": "[0.0, 4.000000000000002, 43.00000000000003, -11.999999999999908, -160.00000000000043]",
+     "outcome": "right",
+     "payload": "{'A': [[5, -4, -4, -5], [2, -5, -1, -2], [-1, -4, 4, -3], [0, -1, -4, -3]], 'B': [[-2, -1], [1, -2], [2, -1], [2, 2]], 'C': [[-1, 0, 2, -1]], 'D': [[0, 0]], 'input': 0, 'dtype_A': 'int32', 'dtype_B': 'int32', 'dtype_C': 'int32', 'dtype_D': 'int32'}"
+    }
+   ],
+   "workaround": {
+    "right": 219
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "num: [[0. 0. 1. 5.]]\nden: [1. 2. 4. 3.]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
+}

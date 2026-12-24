@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 73
+     "wrong": 78
     },
     "other": {
-     "right": 327
+     "right": 322
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 73
+    "right": 78
    },
-   "wrong_without_warning": 73
+   "wrong_without_warning": 78
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 73
+     "right": 78
     },
     "other": {
-     "right": 327
+     "right": 322
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['s3']",
-     "observed": "['s3']",
-     "outcome": "right",
-     "payload": "{'layout': 'cross', 'dtype': 'binary', 'method': 'set_intersection', 'left': ['s4', 's1', 's3'], 'right': ['s3', 's2', 's5']}"
-    },
-    {
-     "applies": true,
      "expected": "['s1']",
      "observed": "['s1']",
      "outcome": "right",
-     "payload": "{'layout': 'head', 'dtype': 'binary', 'method': 'set_intersection', 'left': ['s5', 's1', 's4'], 'right': ['s1', 's3'], 'extra': ['s4', 's2', 's5', 's3']}"
+     "payload": "{'layout': 'head', 'dtype': 'str', 'method': 'set_symmetric_difference', 'left': ['s1', 's5', 's1', 's5'], 'right': ['s5'], 'extra': ['s5', 's5', 's1']}"
     },
     {
      "applies": true,
-     "expected": "['s1', 's2', 's3', 's4', 's5']",
-     "observed": "['s3', 's1', 's2', 's4', 's5']",
+     "expected": "['s1', 's5']",
+     "observed": "['s1', 's5']",
      "outcome": "right",
-     "payload": "{'layout': 'head', 'dtype': 'str', 'method': 'set_symmetric_difference', 'left': ['s3', 's1', 's2', 's4'], 'right': ['s5'], 'extra': ['s3', 's4', 's5']}"
+     "payload": "{'layout': 'head', 'dtype': 'str', 'method': 'set_symmetric_difference', 'left': ['s1', 's5', 's3', 's4'], 'right': ['s3', 's4'], 'extra': ['s2', 's1', 's3']}"
+    },
+    {
+     "applies": true,
+     "expected": "['s1', 's3']",
+     "observed": "['s1', 's3']",
+     "outcome": "right",
+     "payload": "{'layout': 'cross', 'dtype': 'str', 'method': 'set_symmetric_difference', 'left': ['s5', 's1', 's4'], 'right': ['s3', 's4', 's5']}"
+    },
+    {
+     "applies": true,
+     "expected": "['s1', 's5']",
+     "observed": "['s5', 's1']",
+     "outcome": "right",
+     "payload": "{'layout': 'cross', 'dtype': 'binary', 'method': 'set_intersection', 'left': ['s5', 's2', 's1'], 'right': ['s3', 's5', 's1']}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'layout': 'cross', 'dtype': 'binary', 'method': 'set_intersection', 'left': ['s5', 's4'], 'right': ['s2']}"
+     "payload": "{'layout': 'cross', 'dtype': 'str', 'method': 'set_intersection', 'left': ['s5', 's4'], 'right': ['s3']}"
     },
     {
      "applies": true,
-     "expected": "['s1', 's2', 's3', 's4']",
-     "observed": "['s4', 's2', 's1', 's3']",
+     "expected": "['s2', 's3', 's4', 's5']",
+     "observed": "['s2', 's3', 's5', 's4']",
      "outcome": "right",
-     "payload": "{'layout': 'cross', 'dtype': 'binary', 'method': 'set_symmetric_difference', 'left': ['s4', 's2'], 'right': ['s1', 's3']}"
-    },
-    {
-     "applies": true,
-     "expected": "[]",
-     "observed": "[]",
-     "outcome": "right",
-     "payload": "{'layout': 'cross', 'dtype': 'str', 'method': 'set_intersection', 'left': ['s5'], 'right': ['s3']}"
+     "payload": "{'layout': 'cross', 'dtype': 'str', 'method': 'set_symmetric_difference', 'left': ['s2'], 'right': ['s3', 's5', 's4']}"
     }
    ],
    "workaround": {
-    "right": 73
+    "right": 78
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (1, 5)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 id  \u2506 tags               \u2506 id_2 \u2506 tags_2             \u2506 overlap      \u2502\n\u2502 --- \u2506 ---                \u2506 ---  \u2506 ---                \u2506 ---          \u2502\n\u2502 str \u2506 list[str]          \u2506 str  \u2506 list[str]          \u2506 list[str]    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a   \u2506 [\"s1\", \"s2\", \"s3\"] \u2506 b    \u2506 [\"s2\", \"s3\", \"s4\"] \u2506 [\"s2\", \"s3\"] \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

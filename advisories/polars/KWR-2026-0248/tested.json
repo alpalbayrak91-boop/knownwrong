@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 103
+     "wrong": 118
     },
     "other": {
-     "right": 297
+     "right": 282
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 103
+    "right": 118
    },
-   "wrong_without_warning": 103
+   "wrong_without_warning": 118
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 103
+     "right": 118
     },
     "other": {
-     "right": 297
+     "right": 282
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[4, 'a'], [1, 'a'], None, [1, 'a']]",
-     "observed": "[[4, 'a'], [1, 'a'], None, [1, 'a']]",
+     "expected": "[[3, 'b'], [3, 'b'], [3, 'b'], [3, 'b'], [3, 'b'], [3, 'b']]",
+     "observed": "[[3, 'b'], [3, 'b'], [3, 'b'], [3, 'b'], [3, 'b'], [3, 'b']]",
      "outcome": "right",
-     "payload": "{'mask': [False, True, False, True], 'if_true': [{'foo': 3, 'bar': 'b'}, {'foo': 4, 'bar': 'a'}, {'foo': 6, 'bar': 'c'}, {'foo': 1, 'bar': 'a'}], 'if_false': [{'foo': 4, 'bar': 'a'}, {'foo': 5, 'bar': 'c'}, None, {'foo': 8, 'bar': 'c'}], 'branch': 'then', 'agg': 'last'}"
+     "payload": "{'mask': [True, True, True, True, True, True], 'if_true': [{'foo': 5, 'bar': 'c'}, {'foo': 4, 'bar': 'c'}, {'foo': 0, 'bar': 'c'}, {'foo': 2, 'bar': 'c'}, {'foo': 0, 'bar': 'b'}, {'foo': 3, 'bar': 'b'}], 'if_false': [None, {'foo': 9, 'bar': 'b'}, {'foo': 0, 'bar': 'c'}, {'foo': 9, 'bar': 'a'}, {'foo': 4, 'bar': None}, {'foo': 1, 'bar': None}], 'branch': 'then', 'agg': 'last'}"
     },
     {
      "applies": true,
-     "expected": "[[4, 'b'], [0, 'b']]",
-     "observed": "[[4, 'b'], [0, 'b']]",
+     "expected": "[[None, 'b'], [None, 'b']]",
+     "observed": "[[None, 'b'], [None, 'b']]",
      "outcome": "right",
-     "payload": "{'mask': [True, False], 'if_true': [{'foo': 4, 'bar': 'b'}, None], 'if_false': [{'foo': 7, 'bar': 'a'}, {'foo': 0, 'bar': 'b'}], 'branch': 'otherwise', 'agg': 'last'}"
+     "payload": "{'mask': [False, False], 'if_true': [None, {'foo': 4, 'bar': None}], 'if_false': [{'foo': None, 'bar': 'b'}, {'foo': 6, 'bar': 'a'}], 'branch': 'otherwise', 'agg': 'first'}"
     },
     {
      "applies": true,
-     "expected": "[[2, 'b'], [2, 'b'], [4, 'b']]",
-     "observed": "[[2, 'b'], [2, 'b'], [4, 'b']]",
+     "expected": "[[6, 'b'], None, [5, 'c'], [9, 'b'], [5, 'c']]",
+     "observed": "[[6, 'b'], None, [5, 'c'], [9, 'b'], [5, 'c']]",
      "outcome": "right",
-     "payload": "{'mask': [None, False, True], 'if_true': [None, {'foo': 1, 'bar': 'a'}, {'foo': 4, 'bar': 'b'}], 'if_false': [{'foo': 2, 'bar': 'b'}, {'foo': 9, 'bar': 'b'}, {'foo': 2, 'bar': 'a'}], 'branch': 'otherwise', 'agg': 'first'}"
+     "payload": "{'mask': [True, True, False, True, False], 'if_true': [{'foo': 6, 'bar': 'b'}, None, {'foo': 0, 'bar': 'b'}, {'foo': 9, 'bar': 'b'}, {'foo': 4, 'bar': 'b'}], 'if_false': [{'foo': 5, 'bar': 'c'}, {'foo': 8, 'bar': 'c'}, {'foo': None, 'bar': 'a'}, {'foo': 3, 'bar': 'b'}, {'foo': 4, 'bar': 'b'}], 'branch': 'otherwise', 'agg': 'first'}"
     },
     {
      "applies": true,
-     "expected": "[[9, 'b'], [7, 'b'], [7, 'a']]",
-     "observed": "[[9, 'b'], [7, 'b'], [7, 'a']]",
+     "expected": "[[3, 'b'], [4, 'a'], [3, 'a'], [0, 'a'], [3, 'a'], [9, 'a']]",
+     "observed": "[[3, 'b'], [4, 'a'], [3, 'a'], [0, 'a'], [3, 'a'], [9, 'a']]",
      "outcome": "right",
-     "payload": "{'mask': [True, True, False], 'if_true': [{'foo': 9, 'bar': 'b'}, {'foo': 7, 'bar': 'b'}, None], 'if_false': [{'foo': 1, 'bar': 'a'}, {'foo': 5, 'bar': 'c'}, {'foo': 7, 'bar': 'a'}], 'branch': 'otherwise', 'agg': 'last'}"
+     "payload": "{'mask': [True, True, False, True, False, True], 'if_true': [{'foo': 3, 'bar': 'b'}, {'foo': 4, 'bar': 'a'}, None, {'foo': 0, 'bar': 'a'}, {'foo': None, 'bar': 'a'}, {'foo': 9, 'bar': 'a'}], 'if_false': [{'foo': 3, 'bar': 'a'}, {'foo': 6, 'bar': 'c'}, {'foo': 4, 'bar': 'c'}, {'foo': 1, 'bar': 'b'}, {'foo': None, 'bar': None}, {'foo': 4, 'bar': 'b'}], 'branch': 'otherwise', 'agg': 'first'}"
     },
     {
      "applies": true,
-     "expected": "[[4, 'a'], [4, 'c'], None, [4, 'c']]",
-     "observed": "[[4, 'a'], [4, 'c'], None, [4, 'c']]",
+     "expected": "[[3, 'b'], [3, 'b'], [3, 'b']]",
+     "observed": "[[3, 'b'], [3, 'b'], [3, 'b']]",
      "outcome": "right",
-     "payload": "{'mask': [False, True, False, True], 'if_true': [{'foo': 2, 'bar': 'c'}, {'foo': 2, 'bar': 'c'}, {'foo': 1, 'bar': 'b'}, {'foo': 4, 'bar': 'c'}], 'if_false': [{'foo': 4, 'bar': 'a'}, {'foo': 8, 'bar': 'a'}, None, {'foo': 4, 'bar': 'a'}], 'branch': 'then', 'agg': 'last'}"
+     "payload": "{'mask': [False, False, False], 'if_true': [{'foo': 3, 'bar': 'a'}, {'foo': 4, 'bar': None}, None], 'if_false': [{'foo': 3, 'bar': 'b'}, {'foo': None, 'bar': 'c'}, {'foo': 4, 'bar': 'a'}], 'branch': 'otherwise', 'agg': 'first'}"
     },
     {
      "applies": true,
-     "expected": "[[4, 'a'], [1, 'c']]",
-     "observed": "[[4, 'a'], [1, 'c']]",
+     "expected": "[[4, 'c'], [4, 'c'], [4, 'a'], [8, 'a'], [1, 'a'], [4, 'c']]",
+     "observed": "[[4, 'c'], [4, 'c'], [4, 'a'], [8, 'a'], [1, 'a'], [4, 'c']]",
      "outcome": "right",
-     "payload": "{'mask': [False, True], 'if_true': [{'foo': 1, 'bar': 'c'}, {'foo': 3, 'bar': 'c'}], 'if_false': [{'foo': 4, 'bar': 'a'}, None], 'branch': 'then', 'agg': 'first'}"
+     "payload": "{'mask': [True, True, False, False, False, True], 'if_true': [{'foo': 4, 'bar': 'c'}, {'foo': 3, 'bar': 'a'}, {'foo': None, 'bar': None}, {'foo': 6, 'bar': 'b'}, {'foo': 6, 'bar': 'c'}, {'foo': 0, 'bar': None}], 'if_false': [{'foo': 8, 'bar': None}, None, {'foo': 4, 'bar': 'a'}, {'foo': 8, 'bar': 'a'}, {'foo': 1, 'bar': 'a'}, {'foo': None, 'bar': 'c'}], 'branch': 'then', 'agg': 'first'}"
     }
    ],
    "workaround": {
-    "right": 103
+    "right": 118
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[{'code': 0, 'msg': 'default'}, {'code': 200, 'msg': 'ok'}]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 156
+     "wrong": 154
     },
     "other": {
-     "right": 244
+     "right": 246
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 156
+    "right": 154
    },
-   "wrong_without_warning": 156
+   "wrong_without_warning": 154
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 156
+     "right": 154
     },
     "other": {
-     "right": 244
+     "right": 246
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['2002-02-01T00:00:00', '2002-02-01T00:00:03', '2002-02-01T00:00:06']",
-     "observed": "['2002-02-01T00:00:00', '2002-02-01T00:00:03', '2002-02-01T00:00:06']",
+     "expected": "['2002-02-01T12:00:00', '2002-02-01T12:00:03', '2002-02-01T12:00:06', '2002-02-01T12:00:09', '2002-02-01T12:00:12']",
+     "observed": "['2002-02-01T12:00:00', '2002-02-01T12:00:03', '2002-02-01T12:00:06', '2002-02-01T12:00:09', '2002-02-01T12:00:12']",
      "outcome": "right",
-     "payload": "{'mode': 'start_periods', 'start': '2002-02-01 00:00:00', 'freq': '3s', 'periods': 3, 'pass_freq': False}"
+     "payload": "{'mode': 'start_periods', 'start': '2002-02-01 12:00:00', 'freq': '3s', 'periods': 5, 'pass_freq': False}"
     },
     {
      "applies": true,
-     "expected": "['2002-01-15T00:00:00', '2002-01-30T00:00:00', '2002-02-14T00:00:00']",
-     "observed": "['2002-01-15T00:00:00', '2002-01-30T00:00:00', '2002-02-14T00:00:00']",
+     "expected": "['2002-02-03T00:00:00', '2002-03-05T00:00:00', '2002-04-04T00:00:00']",
+     "observed": "['2002-02-03T00:00:00', '2002-03-05T00:00:00', '2002-04-04T00:00:00']",
      "outcome": "right",
-     "payload": "{'mode': 'end_periods', 'end': '2002-02-14 00:00', 'freq': '15D', 'periods': 3, 'pass_freq': False}"
+     "payload": "{'mode': 'start_periods', 'start': '2002-02-03 00:00', 'freq': '30D', 'periods': 3, 'pass_freq': False}"
     },
     {
      "applies": true,
-     "expected": "['2002-02-26T23:45:00', '2002-02-27T00:00:00']",
-     "observed": "['2002-02-26T23:45:00', '2002-02-27T00:00:00']",
+     "expected": "['2002-02-13T00:00:00', '2002-02-13T00:03:00']",
+     "observed": "['2002-02-13T00:00:00', '2002-02-13T00:03:00']",
      "outcome": "right",
-     "payload": "{'mode': 'end_periods', 'end': '2002-02-27 00:00', 'freq': '15min', 'periods': 2, 'pass_freq': False}"
+     "payload": "{'mode': 'start_end', 'start': '2002-02-13 00:00', 'end': '2002-02-13 00:03', 'freq': '3min', 'pass_freq': False}"
     },
     {
      "applies": true,
-     "expected": "['2002-02-07T00:00:00', '2002-02-07T00:03:00', '2002-02-07T00:06:00']",
-     "observed": "['2002-02-07T00:00:00', '2002-02-07T00:03:00', '2002-02-07T00:06:00']",
+     "expected": "['2002-02-27T12:13:00', '2002-02-27T12:13:30', '2002-02-27T12:14:00', '2002-02-27T12:14:30', '2002-02-27T12:15:00']",
+     "observed": "['2002-02-27T12:13:00', '2002-02-27T12:13:30', '2002-02-27T12:14:00', '2002-02-27T12:14:30', '2002-02-27T12:15:00']",
      "outcome": "right",
-     "payload": "{'mode': 'start_end', 'start': '2002-02-07 00:00', 'end': '2002-02-07 00:06', 'freq': '3min', 'pass_freq': False}"
+     "payload": "{'mode': 'end_periods', 'end': '2002-02-27 12:15:00', 'freq': '30s', 'periods': 5, 'pass_freq': False}"
     },
     {
      "applies": true,
-     "expected": "['2002-01-31T00:00:00']",
-     "observed": "['2002-01-31T00:00:00']",
+     "expected": "['2002-02-17T12:00:00']",
+     "observed": "['2002-02-17T12:00:00']",
      "outcome": "right",
-     "payload": "{'mode': 'start_end', 'start': '2002-01-31 00:00', 'end': '2002-02-01 00:00', 'freq': '15D', 'pass_freq': False}"
+     "payload": "{'mode': 'start_end', 'start': '2002-02-17 12:00:00', 'end': '2002-02-17 12:00:01', 'freq': '5s', 'pass_freq': False}"
     },
     {
      "applies": true,
-     "expected": "['2002-01-24T00:00:00', '2002-01-24T00:15:00', '2002-01-24T00:30:00']",
-     "observed": "['2002-01-24T00:00:00', '2002-01-24T00:15:00', '2002-01-24T00:30:00']",
+     "expected": "['2002-01-11T00:00:00', '2002-02-10T00:00:00', '2002-03-12T00:00:00', '2002-04-11T00:00:00']",
+     "observed": "['2002-01-11T00:00:00', '2002-02-10T00:00:00', '2002-03-12T00:00:00', '2002-04-11T00:00:00']",
      "outcome": "right",
-     "payload": "{'mode': 'start_periods', 'start': '2002-01-24 00:00', 'freq': '15min', 'periods': 3, 'pass_freq': False}"
+     "payload": "{'mode': 'start_end', 'start': '2002-01-11 00:00', 'end': '2002-04-12 00:00', 'freq': '30D', 'pass_freq': False}"
     }
    ],
    "workaround": {
-    "right": 156
+    "right": 154
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "['2024-01-01 09:00', '2024-01-01 09:30', '2024-01-01 10:00', '2024-01-01 10:30']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

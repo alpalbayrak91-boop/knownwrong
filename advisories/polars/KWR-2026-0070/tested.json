@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 185
+     "wrong": 183
     },
     "other": {
-     "right": 215
+     "right": 217
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 185
+    "right": 183
    },
-   "wrong_without_warning": 185
+   "wrong_without_warning": 183
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 185
+     "right": 183
     },
     "other": {
-     "right": 215
+     "right": 217
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[100, 100], [101], [103]]",
-     "observed": "[[100, 100], [101], [103]]",
+     "expected": "[[5, 10]]",
+     "observed": "[[5, 10]]",
      "outcome": "right",
-     "payload": "{'mode': 'replace_strict_groupby', 'lookup_kind': 'series', 'cat': ['a', 'd', 'a', 'b'], 'keys': ['a', 'b', 'c', 'd'], 'vals': [100, 101, 102, 103], 'default': -1}"
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [5], 'vals': [10], 'default': None}"
     },
     {
      "applies": true,
-     "expected": "[[102, 102], [103]]",
-     "observed": "[[102, 102], [103]]",
+     "expected": "[100, 100, 101, 101]",
+     "observed": "[100, 100, 101, 101]",
      "outcome": "right",
-     "payload": "{'mode': 'replace_strict_groupby', 'lookup_kind': 'series', 'cat': [12, 12, 13], 'keys': [10, 11, 12, 13], 'vals': [100, 101, 102, 103], 'default': -1}"
+     "payload": "{'mode': 'replace_strict_over', 'lookup_kind': 'series', 'cat': [10, 10, 11, 11], 'keys': [10, 11], 'vals': [100, 101], 'default': -1}"
     },
     {
      "applies": true,
-     "expected": "[[9, 0, 13, 16]]",
-     "observed": "[[9, 0, 13, 16]]",
+     "expected": "[[5, 3, 17, 14]]",
+     "observed": "[[5, 3, 17, 14]]",
      "outcome": "right",
-     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [9, 0], 'vals': [13, 16], 'default': None}"
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [5, 3], 'vals': [17, 14], 'default': None}"
     },
     {
      "applies": true,
-     "expected": "[[2, 16, 15, 17]]",
-     "observed": "[[2, 16, 15, 17]]",
+     "expected": "[[4, 4, 18, 16, 19, 10]]",
+     "observed": "[[4, 4, 18, 16, 19, 10]]",
      "outcome": "right",
-     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [2], 'vals': [16, 15, 17], 'default': None}"
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [4, 4], 'vals': [18, 16, 19, 10], 'default': None}"
     },
     {
      "applies": true,
-     "expected": "[102, 103, 102, 100]",
-     "observed": "[102, 103, 102, 100]",
+     "expected": "[101, 101, 101, 102, 102]",
+     "observed": "[101, 101, 101, 102, 102]",
      "outcome": "right",
-     "payload": "{'mode': 'replace_strict_over', 'lookup_kind': 'series', 'cat': ['c', 'd', 'c', 'a'], 'keys': ['a', 'b', 'c', 'd'], 'vals': [100, 101, 102, 103], 'default': -1}"
+     "payload": "{'mode': 'replace_over', 'lookup_kind': 'series', 'cat': [11, 11, 11, 12, 12], 'keys': [10, 11, 12], 'vals': [100, 101, 102], 'default': None}"
     },
     {
      "applies": true,
-     "expected": "[[3, 8, 6, 15, 16]]",
-     "observed": "[[3, 8, 6, 15, 16]]",
+     "expected": "[[6, 18, 18]]",
+     "observed": "[[6, 18, 18]]",
      "outcome": "right",
-     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [3, 8, 6], 'vals': [15, 16], 'default': None}"
+     "payload": "{'mode': 'implode_groupby', 'lookup_kind': 'series', 'cat': ['a'], 'keys': [6], 'vals': [18, 18], 'default': None}"
     }
    ],
    "workaround": {
-    "right": 185
+    "right": 183
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[102, 100, 102, 102, 100]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

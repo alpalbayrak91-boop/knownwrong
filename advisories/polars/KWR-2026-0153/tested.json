@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 276
+     "wrong": 268
     },
     "other": {
-     "right": 124
+     "right": 132
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 276
+    "right": 268
    },
-   "wrong_without_warning": 276
+   "wrong_without_warning": 268
   },
   "example": {
    "ok": true,
@@ -31,23 +31,16 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 276
+     "right": 268
     },
     "other": {
-     "right": 124
+     "right": 132
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
    "unexpected": [
-    {
-     "applies": true,
-     "expected": "[-0.0021, 0.21]",
-     "observed": "[-0.0021, 0.21]",
-     "outcome": "right",
-     "payload": "{'api': 'series', 'values': ['-.0021', '.21']}"
-    },
     {
      "applies": true,
      "expected": "[0.004, -12.2]",
@@ -57,35 +50,42 @@
     },
     {
      "applies": true,
-     "expected": "[12.0, 12.213, -0.0041, 2.4]",
-     "observed": "[12.0, 12.213, -0.0041, 2.4]",
+     "expected": "[2.0021]",
+     "observed": "[2.0021]",
      "outcome": "right",
-     "payload": "{'api': 'expr', 'values': ['12.00', '12.213', '-0.0041', '2.4']}"
+     "payload": "{'api': 'series', 'values': ['2.0021']}"
     },
     {
      "applies": true,
-     "expected": "[12.0021]",
-     "observed": "[12.0021]",
+     "expected": "[0.0005, 0.005, 1.213, 12.0021]",
+     "observed": "[0.0005, 0.005, 1.213, 12.0021]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': ['12.0021']}"
+     "payload": "{'api': 'expr', 'values': ['.0005', '.005', '1.213', '12.0021']}"
     },
     {
      "applies": true,
-     "expected": "[2.0, 2.004, 1.0]",
-     "observed": "[2.0, 2.004, 1.0]",
+     "expected": "[0.004, 2.004, 1.0, 0.005]",
+     "observed": "[0.004, 2.004, 1.0, 0.005]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': ['2.000', '2.004', '1.00']}"
+     "payload": "{'api': 'series', 'values': ['.004', '2.004', '1.00', '.005']}"
     },
     {
      "applies": true,
-     "expected": "[1.2, 12.21, 0.0021]",
-     "observed": "[1.2, 12.21, 0.0021]",
+     "expected": "[2.41, 12.004, -0.21, 12.2]",
+     "observed": "[2.41, 12.004, -0.21, 12.2]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': ['1.20', '12.21', '.0021']}"
+     "payload": "{'api': 'series', 'values': ['2.41', '12.004', '-0.21', '12.20']}"
+    },
+    {
+     "applies": true,
+     "expected": "[12.2, 12.21, 0.0021, 0.0]",
+     "observed": "[12.2, 12.21, 0.0021, 0.0]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': ['12.20', '12.21', '.0021', '0.0000']}"
     }
    ],
    "workaround": {
-    "right": 276
+    "right": 268
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (3, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 amount       \u2502\n\u2502 ---          \u2502\n\u2502 decimal[*,2] \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1.20         \u2502\n\u2502 2.04         \u2502\n\u2502 3.05         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

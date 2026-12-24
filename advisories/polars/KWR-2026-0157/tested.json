@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 90
+     "right": 94
     },
     "other": {
-     "right": 310
+     "right": 306
     }
    },
    "python": "3.12.16",
@@ -20,7 +20,7 @@
      "expected": "[[None, False, True], [None], [None, False, True], [None, True]]",
      "observed": "[[False, True, None], [None], [False, True, None], [True, None]]",
      "outcome": "right",
-     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[None, False, True], [None, None, None, None, None, None, None, None], [False, None, True], [None, True]]}"
+     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[None, False, True], [None, None, None, None, None, None, None], [False, None, True], [None, True]]}"
     },
     {
      "applies": true,
@@ -31,35 +31,35 @@
     },
     {
      "applies": true,
-     "expected": "[[None, False], [False, True], [False], [False, True]]",
-     "observed": "[[False, None], [False, True], [False], [False, True]]",
+     "expected": "[[False], [None], [None], [True]]",
+     "observed": "[[False], [None], [None], [True]]",
      "outcome": "right",
-     "payload": "{'container': 'array', 'dtype': 'bool', 'maintain_order': False, 'rows': [[None, False, False], [False, True, True], [False, False, False], [False, True, False]]}"
+     "payload": "{'container': 'array', 'dtype': 'bool', 'maintain_order': False, 'rows': [[False], [None], [None], [True]]}"
     },
     {
      "applies": true,
-     "expected": "[[False, True], [], [False], [None, True], [None, False, True]]",
-     "observed": "[[False, True], [], [False], [True, None], [False, True, None]]",
+     "expected": "[[None, True], [None], [False, True], [None], [None]]",
+     "observed": "[[True, None], [None], [False, True], [None], [None]]",
      "outcome": "right",
-     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[False, True, True, True], [], [False], [None, True, None], [False, True, None, None]]}"
+     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[True, None], [None, None, None, None, None, None, None], [True, False], [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, N..."
     },
     {
      "applies": true,
-     "expected": "[[True], [], [None], [None, False, True]]",
-     "observed": "[[True], [], [None], [False, True, None]]",
+     "expected": "[[None, False, True], [None, False, True], [None, False, True]]",
+     "observed": "[[False, True, None], [False, True, None], [False, True, None]]",
      "outcome": "right",
-     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[True], [], [None], [None, True, False, True]]}"
+     "payload": "{'container': 'array', 'dtype': 'bool', 'maintain_order': False, 'rows': [[None, None, False, True, None, False, True, True], [True, False, True, True, False, False, None, True], [False, None, False, True, True, None, True, None]]}"
     },
     {
      "applies": true,
-     "expected": "[[False, True], [None], [], [None, False, True], []]",
-     "observed": "[[False, True], [None], [], [False, True, None], []]",
+     "expected": "[[False, True], [], [None, False], [None, True], [None]]",
+     "observed": "[[False, True], [], [False, None], [True, None], [None]]",
      "outcome": "right",
-     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[True, False], [None, None, None, None, None, None, None, None], [], [True, False, None], []]}"
+     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[False, True], [], [False, None, None, False], [True, True, None, True], [None, None, None, None, None, None, None, None]]}"
     }
    ],
    "workaround": {
-    "right": 90
+    "right": 94
    },
    "wrong_without_warning": 0
   },
@@ -74,25 +74,41 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 90
+     "right": 2,
+     "wrong": 92
     },
     "other": {
-     "right": 310
+     "right": 306
     }
    },
    "python": "3.12.16",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[None], [None], [None, False, True]]",
+     "observed": "[[None], [None], [False, True, None]]",
+     "outcome": "right",
+     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[None, None, None, None, None, None, None], [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ..."
+    },
+    {
+     "applies": true,
+     "expected": "[[None], [None], [None, True], [None], []]",
+     "observed": "[[None], [None], [True, None], [None], []]",
+     "outcome": "right",
+     "payload": "{'container': 'list', 'dtype': 'bool', 'maintain_order': False, 'rows': [[None, None, None, None, None, None, None], [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ..."
+    }
+   ],
    "workaround": {
-    "right": 90
+    "right": 94
    },
-   "wrong_without_warning": 90
+   "wrong_without_warning": 92
   },
   "example": {
    "ok": true,
    "output": "shape: (3, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 flags         \u2506 distinct_flags      \u2502\n\u2502 ---           \u2506 ---                 \u2502\n\u2502 list[bool]    \u2506 list[bool]          \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 [null]        \u2506 [false, true, null] \u2502\n\u2502 [null, false] \u2506 [true, null]        \u2502\n\u2502 [true]        \u2506 [true]              \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

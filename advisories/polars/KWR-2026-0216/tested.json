@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 102
+     "wrong": 78
     },
     "other": {
-     "right": 298
+     "right": 322
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 102
+    "right": 78
    },
-   "wrong_without_warning": 102
+   "wrong_without_warning": 78
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 102
+     "right": 78
     },
     "other": {
-     "right": 298
+     "right": 322
     }
    },
    "python": "3.12.16",
@@ -46,7 +46,7 @@
      "expected": "[10, 30]",
      "observed": "[10, 30]",
      "outcome": "right",
-     "payload": "{'ids': [2, 2, 3], 'names': [10, 20, 30], 'values': [49, 27, 13], 'offset': -1, 'length': 1, 'agg': 'sum', 'use_sort_by': True, 'maintain_order': False}"
+     "payload": "{'ids': [2, 2, 3], 'names': [10, 20, 30], 'values': [49, 27, 13], 'offset': -1, 'length': 3, 'agg': 'sum', 'use_sort_by': True, 'maintain_order': False}"
     },
     {
      "applies": true,
@@ -57,35 +57,35 @@
     },
     {
      "applies": true,
-     "expected": "[60, 40]",
-     "observed": "[60, 40]",
+     "expected": "['F', 'E']",
+     "observed": "['F', 'E']",
      "outcome": "right",
-     "payload": "{'ids': [2, 1, 2, 2, 1, 1], 'names': [10, 20, 30, 40, 50, 60], 'values': [2, 99, 26, 70, 71, 30], 'offset': -1, 'length': 1, 'agg': 'first', 'use_sort_by': False, 'maintain_order': False}"
+     "payload": "{'ids': [2, 1, 1, 2, 2, 1], 'names': ['A', 'B', 'C', 'D', 'E', 'F'], 'values': [72, 83, 13, 24, 81, 93], 'offset': 2, 'length': 3, 'agg': 'first', 'use_sort_by': True, 'maintain_order': False}"
     },
     {
      "applies": true,
-     "expected": "[10.0, None, 50.0]",
-     "observed": "[10.0, None, 50.0]",
+     "expected": "[30, 40]",
+     "observed": "[30, 40]",
      "outcome": "right",
-     "payload": "{'ids': [3, 1, 2, 3, 2], 'names': [10, 20, 30, 40, 50], 'values': [17, 2, 72, 5, 76], 'offset': 1, 'length': 1, 'agg': 'mean', 'use_sort_by': True, 'maintain_order': True}"
+     "payload": "{'ids': [3, 2, 3, 2, 3], 'names': [10, 20, 30, 40, 50], 'values': [62, 32, 96, 52, 54], 'offset': 1, 'length': 1, 'agg': 'first', 'use_sort_by': False, 'maintain_order': True}"
     },
     {
      "applies": true,
-     "expected": "[30, 20]",
-     "observed": "[30, 20]",
+     "expected": "[50.0, 60.0]",
+     "observed": "[50.0, 60.0]",
      "outcome": "right",
-     "payload": "{'ids': [1, 2, 1], 'names': [10, 20, 30], 'values': [27, 74, 87], 'offset': -1, 'length': 1, 'agg': 'max', 'use_sort_by': False, 'maintain_order': True}"
+     "payload": "{'ids': [1, 2, 2, 2, 1, 2], 'names': [10, 20, 30, 40, 50, 60], 'values': [6, 40, 91, 79, 76, 75], 'offset': -1, 'length': 3, 'agg': 'mean', 'use_sort_by': False, 'maintain_order': True}"
     },
     {
      "applies": true,
-     "expected": "[30, 20]",
-     "observed": "[30, 20]",
+     "expected": "[20, 0, 0]",
+     "observed": "[20, 0, 0]",
      "outcome": "right",
-     "payload": "{'ids': [2, 3, 2], 'names': [10, 20, 30], 'values': [3, 42, 79], 'offset': -1, 'length': 1, 'agg': 'max', 'use_sort_by': True, 'maintain_order': False}"
+     "payload": "{'ids': [1, 1, 1, 2, 3], 'names': [10, 20, 30, 40, 50], 'values': [22, 85, 35, 83, 92], 'offset': 2, 'length': 1, 'agg': 'sum', 'use_sort_by': True, 'maintain_order': True}"
     }
    ],
    "workaround": {
-    "right": 102
+    "right": 78
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 customer \u2506 second_cheapest \u2502\n\u2502 ---      \u2506 ---             \u2502\n\u2502 i64      \u2506 str             \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1        \u2506 A               \u2502\n\u2502 2        \u2506 null            \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

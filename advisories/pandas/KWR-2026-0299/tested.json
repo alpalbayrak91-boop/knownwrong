@@ -5,36 +5,20 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 2,
-     "wrong": 44
+     "wrong": 61
     },
     "other": {
-     "right": 354
+     "right": 339
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [
-    {
-     "applies": true,
-     "expected": "[1.0, None, 4.0, 2.0, 3.0]",
-     "observed": "[1.0, None, 4.0, 2.0, 3.0]",
-     "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'method': 'max', 'values': [2e-13, None, 5e-12, 3.0000000000000003e-13, 1e-12]}"
-    },
-    {
-     "applies": true,
-     "expected": "[None, 1.0, 1.0, 4.0, 3.0, 5.0]",
-     "observed": "[None, 1.0, 1.0, 4.0, 3.0, 5.0]",
-     "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'method': 'min', 'values': [None, -4e-13, -4e-13, 3.0000000000000003e-13, 2e-13, 5e-13]}"
-    }
-   ],
+   "unexpected": [],
    "workaround": {
-    "right": 46
+    "right": 61
    },
-   "wrong_without_warning": 44
+   "wrong_without_warning": 61
   },
   "example": {
    "ok": true,
@@ -47,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 46
+     "right": 61
     },
     "other": {
-     "right": 354
+     "right": 339
     }
    },
    "python": "3.11.18",
@@ -59,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[1.0, 4.0, 1.0, 3.0, None, 2.0]",
-     "observed": "[1.0, 4.0, 1.0, 3.0, None, 2.0]",
+     "expected": "[1.0, None, 2.0]",
+     "observed": "[1.0, None, 2.0]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'method': 'dense', 'values': [-4e-20, 7.5e-19, -4e-20, 2e-19, None, 7.5e-20]}"
+     "payload": "{'dtype': 'Float64', 'method': 'min', 'values': [-4e-14, None, 5e-14]}"
     },
     {
      "applies": true,
-     "expected": "[6.0, 2.0, 2.0, 5.0, None, 3.0, 4.0]",
-     "observed": "[6.0, 2.0, 2.0, 5.0, None, 3.0, 4.0]",
+     "expected": "[2.0, 1.0, None]",
+     "observed": "[2.0, 1.0, None]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float32', 'method': 'max', 'values': [3e-12, -4e-13, -4e-13, 1e-12, None, 1e-13, 2e-13]}"
+     "payload": "{'dtype': 'Float64', 'method': 'dense', 'values': [5e-19, -4e-20, None]}"
     },
     {
      "applies": true,
-     "expected": "[4.0, 3.0, 1.0, 1.0, None]",
-     "observed": "[4.0, 3.0, 1.0, 1.0, None]",
+     "expected": "[2.0, 3.0, None, 1.0, 4.0]",
+     "observed": "[2.0, 3.0, None, 1.0, 4.0]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'method': 'min', 'values': [1e-13, 7.5e-14, 2e-14, 2e-14, None]}"
+     "payload": "{'dtype': 'Float32', 'method': 'max', 'values': [1e-13, 2e-13, None, -4e-13, 7.5e-13]}"
     },
     {
      "applies": true,
-     "expected": "[1.0, 4.0, 2.0, 3.0, None]",
-     "observed": "[1.0, 4.0, 2.0, 3.0, None]",
+     "expected": "[3.0, 2.0, 4.0, 1.0, 5.0, None]",
+     "observed": "[3.0, 2.0, 4.0, 1.0, 5.0, None]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'method': 'dense', 'values': [-4e-20, 2e-19, 2e-20, 2.9999999999999997e-20, None]}"
+     "payload": "{'dtype': 'Float32', 'method': 'min', 'values': [2e-19, 7.5e-20, 5e-19, -4e-20, 7.5e-19, None]}"
     },
     {
      "applies": true,
-     "expected": "[4.0, 3.0, 1.0, None, 2.0]",
-     "observed": "[4.0, 3.0, 1.0, None, 2.0]",
+     "expected": "[1.0, 4.0, 4.0, None, 5.0, 2.0, 6.0]",
+     "observed": "[1.0, 4.0, 4.0, None, 5.0, 2.0, 6.0]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float32', 'method': 'min', 'values': [1e-19, 7.5e-20, 1e-20, None, 5e-20]}"
+     "payload": "{'dtype': 'Float64', 'method': 'max', 'values': [3e-14, 1e-13, 1e-13, None, 2e-13, 5e-14, 7.499999999999999e-13]}"
     },
     {
      "applies": true,
-     "expected": "[1.0, None, 4.0, 2.0, 3.0]",
-     "observed": "[1.0, None, 4.0, 2.0, 3.0]",
+     "expected": "[4.0, 6.0, 2.0, 4.0, 1.0, 5.0, None]",
+     "observed": "[4.0, 6.0, 2.0, 4.0, 1.0, 5.0, None]",
      "outcome": "right",
-     "payload": "{'dtype': 'Float64', 'method': 'max', 'values': [2e-13, None, 5e-12, 3.0000000000000003e-13, 1e-12]}"
+     "payload": "{'dtype': 'Float32', 'method': 'max', 'values': [2e-14, 7.5e-14, 1e-14, 2e-14, -4e-14, 3e-14, None]}"
     }
    ],
    "workaround": {
-    "right": 46
+    "right": 61
    },
    "wrong_without_warning": 0
   },
@@ -110,5 +94,5 @@
    "output": "    gene     p  rank\n0  BRCA2   0.0   1.0\n1   TP53  0.04   3.0\n2    MYC  <NA>   NaN\n3   KRAS   0.0   2.0\n4   EGFR   0.5   4.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }

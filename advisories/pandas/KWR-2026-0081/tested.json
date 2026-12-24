@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 82
+     "wrong": 69
     },
     "other": {
-     "right": 318
+     "right": 331
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 82
+    "right": 69
    },
-   "wrong_without_warning": 82
+   "wrong_without_warning": 69
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 82
+     "right": 69
     },
     "other": {
-     "right": 318
+     "right": 331
     }
    },
    "python": "3.9.25",
@@ -43,10 +43,10 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, 9.5, 5.5, None]",
-     "observed": "[None, 9.5, 5.5, None]",
+     "expected": "[None, None, 7.0, 7.0, None]",
+     "observed": "[None, None, 7.0, 7.0, None]",
      "outcome": "right",
-     "payload": "{'values': [9.0, 10.0, 1.0, None], 'window': 2, 'min_periods': None, 'first_op': 'count', 'second_op': 'mean', 'container': 'df', 'center': True}",
+     "payload": "{'values': [None, 6.0, 7.0, 1.0, None], 'window': 2, 'min_periods': None, 'first_op': 'sem', 'second_op': 'max', 'container': 'series', 'center': False}",
      "warnings": [
       "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
      ]
@@ -93,17 +93,17 @@
     },
     {
      "applies": true,
-     "expected": "[None, 1.0, 1.0, None, None]",
-     "observed": "[None, 1.0, 1.0, None, None]",
+     "expected": "[None, None, None, None, None]",
+     "observed": "[None, None, None, None, None]",
      "outcome": "right",
-     "payload": "{'values': [1.0, 9.0, 1.0, None, 4.0], 'window': 2, 'min_periods': None, 'first_op': 'count', 'second_op': 'min', 'container': 'series', 'center': True}",
+     "payload": "{'values': [None, 1.0, None, 9.0, None], 'window': 3, 'min_periods': None, 'first_op': 'count', 'second_op': 'median', 'container': 'df', 'center': True}",
      "warnings": [
       "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
      ]
     }
    ],
    "workaround": {
-    "right": 82
+    "right": 69
    },
    "wrong_without_warning": 0
   },
@@ -112,5 +112,5 @@
    "output": "[nan, nan, 30.0, 50.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51664864001"
 }
