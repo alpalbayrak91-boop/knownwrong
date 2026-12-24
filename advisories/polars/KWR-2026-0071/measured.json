@@ -6,74 +6,74 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -1312,46 +1312,74 @@
  "example_release": "1.32.3",
  "example": [
   {
-   "name": "2 rows, window 3, symmetric weights",
+   "name": "mean, 2 rows, window 3, symmetric weights",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.25, 1.25]",
    "expected": "[1.3333333333333333, 1.6666666666666667]"
   },
   {
-   "name": "3 rows, window 5, symmetric weights",
+   "name": "mean, 4 rows, window 3, asymmetric weights (n > w)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.6999999999999997, 1.6999999999999997, 1.6999999999999997]",
-   "expected": "[1.5714285714285714, 2.0, 2.4285714285714284]"
+   "observed": "[0.5, 2.5999999999999996, 3.5999999999999996, 1.1]",
+   "expected": "[1.777777777777778, 2.5999999999999996, 3.6, 3.6666666666666665]"
   },
   {
-   "name": "2 rows, window 4, asymmetric weights",
+   "name": "sum, 1 row, window 6, asymmetric weights",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[5.0, 5.0]",
-   "expected": "[15.714285714285715, 16.0]"
+   "observed": "[1.0]",
+   "expected": "[1000.0]"
   },
   {
-   "name": "3 rows, window 3, complete windows only",
+   "name": "var, 3 rows, window 3, asymmetric weights",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.65, 0.44000000000000217, 1.56]",
+   "expected": "[0.17283950617283939, 0.4400000000000013, 0.22222222222222232]"
+  },
+  {
+   "name": "std, 3 rows, window 3, asymmetric weights",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.8062257766723633, 0.6633253693580627, 1.2489995956420898]",
+   "expected": "[0.4157397096415489, 0.6633249580710809, 0.4714045207910318]"
+  },
+  {
+   "name": "min, 2 rows, window 3, asymmetric weights",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0, 1.0]",
+   "expected": "[2.0, 1.0]"
+  },
+  {
+   "name": "max, 3 rows, window 5, asymmetric weights",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[9.0, 9.0, 9.0]",
+   "expected": "[15.0, 12.0, 9.0]"
+  },
+  {
+   "name": "mean, 3 rows, window 3, complete windows only",
    "trigger": false,
    "outcome": "right",
    "observed": "[None, 2.0, None]",
    "expected": "[None, 2.0, None]"
   },
   {
-   "name": "4 rows, window 3, complete windows only",
+   "name": "sum, 4 rows, window 3, complete windows only",
    "trigger": false,
    "outcome": "right",
-   "observed": "[None, 2.0, 3.0, None]",
-   "expected": "[None, 2.0, 3.0, None]"
+   "observed": "[None, 2.5999999999999996, 3.5999999999999996, None]",
+   "expected": "[None, 2.5999999999999996, 3.6, None]"
   },
   {
-   "name": "5 rows, window 3, complete windows only",
+   "name": "mean, 2 rows, window 3, weights=None",
    "trigger": false,
    "outcome": "right",
-   "observed": "[None, 2.0, 3.0, 4.0, None]",
-   "expected": "[None, 2.0, 3.0, 4.0, None]"
+   "observed": "[1.5, 1.5]",
+   "expected": "[1.5, 1.5]"
   }
  ]
 }

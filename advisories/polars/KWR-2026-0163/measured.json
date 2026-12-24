@@ -2,11 +2,11 @@
  "first_affected": "1.25.2",
  "last_affected": "1.42.1",
  "first_fixed": "1.43.2",
- "oldest_measured": "0.19.3",
+ "oldest_measured": "1.0.0",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -929,19 +929,19 @@
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.11": {
@@ -1061,19 +1061,19 @@
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.26": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.30": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.0.0": {
@@ -1177,11 +1177,11 @@
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.27.1": {
@@ -1193,11 +1193,11 @@
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.30.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.31.0": {
@@ -1253,19 +1253,19 @@
    "python": "3.13.18"
   },
   "1.39.0": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "1.39.3": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "1.40.0": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "1.40.1": {
-   "verdict": "broken",
+   "verdict": "affected",
    "python": "3.13.18"
   },
   "1.41.1": {
@@ -1312,49 +1312,70 @@
  "example_release": "1.42.1",
  "example": [
   {
-   "name": "case2: select l_loc, r_loc",
+   "name": "inner join, is_in on both keys, streaming",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['_POLARS_TMP_0', 'l_loc', '_POLARS_TMP_3', 'r_loc']",
-   "expected": "['l_loc', 'r_loc']"
+   "observed": "['_POLARS_TMP_0', 'a', 'x', '_POLARS_TMP_3', 'b', 'y']",
+   "expected": "['a', 'x', 'b', 'y']"
   },
   {
-   "name": "case3: select all four columns",
+   "name": "semi join, is_in on both keys, streaming",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['_POLARS_TMP_6', 'l_val', 'l_loc', '_POLARS_TMP_9']",
+   "observed": "['_POLARS_TMP_6', 'a', 'x']",
+   "expected": "['a', 'x']"
+  },
+  {
+   "name": "anti join, is_in with surviving row, streaming",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['_POLARS_TMP_12', 'a', 'x']",
+   "expected": "['a', 'x']"
+  },
+  {
+   "name": "inner join, replace on left key, streaming",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['_POLARS_TMP_18', 'a', 'x', 'b', 'y']",
+   "expected": "['a', 'x', 'b', 'y']"
+  },
+  {
+   "name": "cross join + is_in eq filter, select all four",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['_POLARS_TMP_19', 'l_val', 'l_loc', '_POLARS_TMP_22']",
    "expected": "['l_loc', 'r_loc', 'l_val', 'r_val']"
   },
   {
-   "name": "two rows survive, select l_loc, r_loc",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "['_POLARS_TMP_12', 'l_loc', '_POLARS_TMP_15', 'r_loc']",
-   "expected": "['l_loc', 'r_loc']"
+   "name": "inner join, is_in, in-memory",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['a', 'x', 'b', 'y']",
+   "expected": "['a', 'x', 'b', 'y']"
   },
   {
-   "name": "zero surviving rows: schema is correct",
+   "name": "inner join, plain column keys, streaming",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['a', 'x', 'y']",
+   "expected": "['a', 'x', 'y']"
+  },
+  {
+   "name": "inner join, arithmetic keys (a+1), streaming",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['a', 'x', 'b', 'y']",
+   "expected": "['a', 'x', 'b', 'y']"
+  },
+  {
+   "name": "cross join + is_in eq filter, zero surviving rows",
    "trigger": false,
    "outcome": "right",
    "observed": "['l_loc', 'r_loc', 'l_val', 'r_val']",
    "expected": "['l_loc', 'r_loc', 'l_val', 'r_val']"
   },
   {
-   "name": "no equality filter at all",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['l_loc', 'r_loc', 'l_val', 'r_val']",
-   "expected": "['l_loc', 'r_loc', 'l_val', 'r_val']"
-  },
-  {
-   "name": "equality rewritten as (s & d) | (~s & ~d)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['l_loc', 'r_loc']",
-   "expected": "['l_loc', 'r_loc']"
-  },
-  {
-   "name": "plain column equality l_loc == r_loc",
+   "name": "cross join + rewritten (s & d) | (~s & ~d)",
    "trigger": false,
    "outcome": "right",
    "observed": "['l_loc', 'r_loc', 'l_val', 'r_val']",

@@ -1,12 +1,12 @@
 {
- "first_affected": "1.8.2",
+ "first_affected": "0.20.3",
  "last_affected": "1.8.2",
  "first_fixed": "1.9.0",
  "oldest_measured": "0.20.3",
  "newest_measured": "2.2.0",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -989,111 +989,111 @@
    "python": "3.11.18"
   },
   "0.20.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.4": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.17": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.18": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.19": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.21": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.22": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.23": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.26": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.30": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.0": {
@@ -1312,25 +1312,32 @@
  "example_release": "1.8.2",
  "example": [
   {
-   "name": "first() struct broadcast, mask [F, T]",
+   "name": "otherwise first() struct broadcast, mask [F, T], left has null",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[None, [0, '1']]",
    "expected": "[[0, '1'], [0, '1']]"
   },
   {
-   "name": "first() struct broadcast, mask [F, F, T]",
+   "name": "otherwise first() struct broadcast, mask [T, T], left has null",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[None, None, [7, 'x']]",
-   "expected": "[[1, 'a'], [1, 'a'], [7, 'x']]"
+   "observed": "[[None, None], [7, 'x']]",
+   "expected": "[None, [7, 'x']]"
   },
   {
-   "name": "last() struct broadcast, mask [T, F]",
+   "name": "then first() struct broadcast, mask [T, F], right has null",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[5, 't'], None]",
-   "expected": "[[5, 't'], [2, 'b']]"
+   "observed": "[[0, '1'], [None, None]]",
+   "expected": "[[0, '1'], None]"
+  },
+  {
+   "name": "then last() struct broadcast, mask [T, F], right has null",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[2, 'b'], [None, None]]",
+   "expected": "[[2, 'b'], None]"
   },
   {
    "name": "full-length struct otherwise needs no broadcast",
@@ -1340,18 +1347,18 @@
    "expected": "[[0, '1'], [0, '1']]"
   },
   {
-   "name": "first() struct broadcast but every mask is true",
+   "name": "otherwise first() struct broadcast, left has no nulls",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 'a'], [2, 'b']]",
-   "expected": "[[1, 'a'], [2, 'b']]"
+   "observed": "[[9, 'z'], [2, 'b']]",
+   "expected": "[[9, 'z'], [2, 'b']]"
   },
   {
-   "name": "first() integer broadcast with every mask false",
+   "name": "otherwise first() integer broadcast with null left",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4, 4]",
-   "expected": "[4, 4]"
+   "observed": "[4, 1]",
+   "expected": "[4, 1]"
   }
  ]
 }

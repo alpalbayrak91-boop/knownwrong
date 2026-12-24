@@ -6,10 +6,10 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.3": {
@@ -18,62 +18,62 @@
   },
   "0.7.4": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.5": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.6": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.7": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.8": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.9": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.11": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.12": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.13": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.14": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.15": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.16": {
    "verdict": "broken",
-   "python": "3.8"
+   "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -673,91 +673,91 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.15.17": {
@@ -917,75 +917,75 @@
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.3": {
@@ -1312,46 +1312,67 @@
  "example_release": "1.12.0",
  "example": [
   {
-   "name": "two columns, column other, select",
+   "name": "two columns, set_intersection, select",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'a': [[1, 2], [1], [4]]}",
    "expected": "{'a': [[1, 2], [1], []], 'b': [[1, 2], [1, 2], []]}"
   },
   {
-   "name": "two columns, column other, with_columns",
+   "name": "two columns, set_intersection, with_columns",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'a': [[1], [2]], 'b': [[1, 3], [2, 3]]}",
    "expected": "{'a': [[1, 2], [1, 2]], 'b': [[1], [2]]}"
   },
   {
-   "name": "two columns, literal other",
+   "name": "two columns, set_intersection, literal other",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'a': [[2, 3], [4]]}",
    "expected": "{'a': [[2], [4]], 'b': [[2, 4], [4]]}"
   },
   {
-   "name": "one column, column other, select",
+   "name": "two columns, set_union, select",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': [[1, 2, 3, 4], [1, 2, 12], [4]]}",
+   "expected": "{'a': [[1, 2, 3], [1, 2, 76], [4, 8, 9]], 'b': [[1, 2, 4], [1, 2, 12, 76], [4, 8, 9]]}"
+  },
+  {
+   "name": "two columns, set_difference, with_columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': [[3], [], []], 'b': [[4, 2, 1], [2, 1, 12], [4]]}",
+   "expected": "{'a': [[3], [], [4]], 'b': [[4], [12], [4]]}"
+  },
+  {
+   "name": "two columns, set_symmetric_difference, str",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': [['x', 'z'], []]}",
+   "expected": "{'a': [['y', 'z'], ['w', 'z']], 'b': [['x', 'y'], ['w', 'z']]}"
+  },
+  {
+   "name": "one column, set_intersection, select",
    "trigger": false,
    "outcome": "right",
    "observed": "{'a': [[1, 2], [1], []]}",
    "expected": "{'a': [[1, 2], [1], []]}"
   },
   {
-   "name": "one column, column other, with_columns",
+   "name": "one column, set_union, with_columns",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'b': [[1], [2]]}",
-   "expected": "{'b': [[1], [2]]}"
+   "observed": "{'b': [[1, 3, 2], [2, 3, 1]]}",
+   "expected": "{'b': [[1, 2, 3], [1, 2, 3]]}"
   },
   {
-   "name": "one column, literal other",
+   "name": "one column, set_difference, literal other",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'a': [[2], [4]]}",
-   "expected": "{'a': [[2], [4]]}"
+   "observed": "{'a': [[1, 3], []]}",
+   "expected": "{'a': [[1, 3], []]}"
   }
  ]
 }

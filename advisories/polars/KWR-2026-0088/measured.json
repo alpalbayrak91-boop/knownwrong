@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -801,47 +801,47 @@
    "python": "3.11.18"
   },
   "0.16.9": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.10": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.11": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.12": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.13": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.14": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.15": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.16": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.16.18": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.17.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.17.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.17.9": {
@@ -1297,15 +1297,15 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.13.18"
   }
  },
@@ -1315,43 +1315,71 @@
    "name": "left join, fill_null(True), one False flag, one unmatched",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 1, 2]",
-   "expected": "[0, 2]"
+   "observed": "{'id': [0, 1, 2], 'flag': [True, None, None]}",
+   "expected": "{'id': [0, 2], 'flag': [True, None]}"
   },
   {
-   "name": "left join, fill_null(True), two False flags, one unmatched",
+   "name": "left join, fill_null(True), no unmatched keys",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 1, 2, 3]",
-   "expected": "[0, 3]"
+   "observed": "{'id': [0, 1], 'flag': [True, None]}",
+   "expected": "{'id': [0], 'flag': [True]}"
   },
   {
-   "name": "left join, fill_null(True), all matched flags False, one unmatched",
+   "name": "outer join, fill_null(True), one False flag",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 1, 2]",
-   "expected": "[2]"
+   "observed": "{'id': [0, 1, 2], 'flag': [True, None, None]}",
+   "expected": "{'id': [0, 2], 'flag': [True, None]}"
   },
   {
-   "name": "left join, fill_null(True), no False flags (all matched True)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[0, 1, 2]",
-   "expected": "[0, 1, 2]"
+   "name": "left join, ~fill_null(False), one True flag",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'id': [0, 1, 2], 'flag': [None, False, None]}",
+   "expected": "{'id': [1, 2], 'flag': [False, None]}"
   },
   {
-   "name": "left join, fill_null(False), one False flag, one unmatched",
+   "name": "left join, int fill_null(1) != 2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'id': [0, 1, 2], 'flag': [1, None, None]}",
+   "expected": "{'id': [0, 2], 'flag': [1, None]}"
+  },
+  {
+   "name": "asof join, fill_null(True), one False flag",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'id': [0, 1, 2], 'flag': [None, True, True]}",
+   "expected": "{'id': [0, 1], 'flag': [None, True]}"
+  },
+  {
+   "name": "left join, fill_null(True), all matched True",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0]",
-   "expected": "[0]"
+   "observed": "{'id': [0, 1, 2], 'flag': [True, True, None]}",
+   "expected": "{'id': [0, 1, 2], 'flag': [True, True, None]}"
+  },
+  {
+   "name": "left join, fill_null(False), one False flag",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'id': [0], 'flag': [True]}",
+   "expected": "{'id': [0], 'flag': [True]}"
   },
   {
    "name": "inner join, fill_null(True), one False flag",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0]",
-   "expected": "[0]"
+   "observed": "{'id': [0], 'flag': [True]}",
+   "expected": "{'id': [0], 'flag': [True]}"
+  },
+  {
+   "name": "left join, fill_null(1) == 1 (blocked comparison)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'id': [0, 2], 'flag': [1, None]}",
+   "expected": "{'id': [0, 2], 'flag': [1, None]}"
   }
  ]
 }

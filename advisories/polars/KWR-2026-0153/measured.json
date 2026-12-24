@@ -1,12 +1,12 @@
 {
- "first_affected": "0.18.0",
+ "first_affected": "0.20.3",
  "last_affected": "0.20.3",
  "first_fixed": "0.20.4",
- "oldest_measured": "0.18.0",
+ "oldest_measured": "0.20.3",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -873,119 +873,119 @@
    "python": "3.11.18"
   },
   "0.18.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.6": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.7": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.8": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.11": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.12": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.13": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.15": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.3": {
@@ -1338,6 +1338,27 @@
    "outcome": "wrong",
    "observed": "[1.21, 2.41]",
    "expected": "[1.21, 2.041]"
+  },
+  {
+   "name": "negative value with leading fractional zero",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-2.4, 1.2]",
+   "expected": "[-2.04, 1.2]"
+  },
+  {
+   "name": "missing integer part .04",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.4, 1.2]",
+   "expected": "[0.04, 1.2]"
+  },
+  {
+   "name": "0.005 with 1.23 collapses to 0.00",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 1.23]",
+   "expected": "[0.005, 1.23]"
   },
   {
    "name": "no leading fractional zeros",

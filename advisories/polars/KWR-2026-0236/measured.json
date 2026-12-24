@@ -1,68 +1,68 @@
 {
- "first_affected": "1.15.0",
+ "first_affected": "0.20.7",
  "last_affected": "1.31.0",
  "first_fixed": "1.32.0",
- "oldest_measured": "0.18.11",
+ "oldest_measured": "0.20.7",
  "newest_measured": "2.2.0",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.17": {
    "verdict": "missing",
@@ -901,91 +901,91 @@
    "python": "3.11.18"
   },
   "0.18.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.3": {
@@ -1001,135 +1001,135 @@
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.17": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.18": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.19": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.21": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.22": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.23": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.26": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.30": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.6.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.7.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.8.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.9.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.10.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.11.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.12.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.14.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.15.0": {
@@ -1312,46 +1312,81 @@
  "example_release": "1.31.0",
  "example": [
   {
-   "name": "string overlap, right broadcast from filtered self cross join",
+   "name": "str set_intersection overlap, filtered self cross join",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['seq1', 'seq2', 'seq3']",
    "expected": "['seq2', 'seq3']"
   },
   {
-   "name": "disjoint strings, right broadcast from filtered self cross join",
+   "name": "str set_intersection disjoint, filtered self cross join",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['seq1', 'seq2']",
    "expected": "[]"
   },
   {
-   "name": "one shared string, right broadcast from filtered self cross join",
+   "name": "str set_symmetric_difference overlap, filtered self cross join",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['seq4']",
+   "expected": "['seq1', 'seq4']"
+  },
+  {
+   "name": "binary set_intersection overlap, filtered self cross join",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['a', 'b', 'c']",
+   "expected": "['b', 'c']"
+  },
+  {
+   "name": "str set_intersection, head(1) broadcast right",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['seq1', 'seq2', 'seq3']",
-   "expected": "['seq2']"
+   "expected": "['seq2', 'seq3']"
   },
   {
-   "name": "integer lists, right broadcast from filtered self cross join",
+   "name": "str set_symmetric_difference, head(1) broadcast right",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['seq1', 'seq3', 'seq9']",
+   "expected": "['seq1', 'seq3']"
+  },
+  {
+   "name": "int set_intersection, filtered self cross join",
    "trigger": false,
    "outcome": "right",
    "observed": "[2, 3]",
    "expected": "[2, 3]"
   },
   {
-   "name": "string lists, right side not broadcast (two rows, no cross join)",
+   "name": "str set_intersection, literal right",
    "trigger": false,
    "outcome": "right",
    "observed": "['seq2', 'seq3']",
    "expected": "['seq2', 'seq3']"
   },
   {
-   "name": "disjoint string lists, right side not broadcast",
+   "name": "str set_intersection, direct two-row column",
    "trigger": false,
    "outcome": "right",
-   "observed": "[]",
-   "expected": "[]"
+   "observed": "['seq2', 'seq3']",
+   "expected": "['seq2', 'seq3']"
+  },
+  {
+   "name": "str set_union, filtered self cross join",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['seq1', 'seq2', 'seq3', 'seq4']",
+   "expected": "['seq1', 'seq2', 'seq3', 'seq4']"
+  },
+  {
+   "name": "str set_difference, filtered self cross join",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['seq1']",
+   "expected": "['seq1']"
   }
  ]
 }

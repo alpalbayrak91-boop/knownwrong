@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,60 +256,60 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "skew, values ~1e-8",
+   "name": "rolling skew, values ~1e-8",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[nan, nan, nan, nan, nan, nan, nan, nan]",
    "expected": "[nan, nan, nan, nan, -1.1422767291161858e-15, 0.24824831699920505, -0.4729622870057336, -0.8365625098698914]"
   },
   {
-   "name": "kurt, values ~1e-8",
+   "name": "rolling kurt, values ~1e-8",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[nan, nan, nan, nan, nan, nan, nan, nan]",
    "expected": "[nan, nan, nan, nan, -1.200000000000001, -1.5010436870135788, -2.629529475392104, -0.5202709029056518]"
   },
   {
-   "name": "skew, negative values ~1e-8",
+   "name": "expanding skew, negative values ~1e-8",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[nan, nan, nan, nan, nan, nan, nan, nan]",
-   "expected": "[nan, nan, nan, nan, 1.1422767291161858e-15, -0.6084906529813002, 0.4729622870057336, 0.8365625098698914]"
+   "expected": "[nan, nan, -3.0305713732137097e-15, -0.7528371991317254, 1.1422767291161858e-15, -0.45429652281927707, -1.0606002888829356e-15, -0.0674918929314428]"
   },
   {
-   "name": "kurt, negative values ~1e-8",
+   "name": "expanding kurt, DataFrame values ~1e-8",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[nan, nan, nan, nan, nan, nan, nan, nan]",
-   "expected": "[nan, nan, nan, nan, -1.200000000000001, -2.093141378708277, -2.629529475392104, -0.5202709029056518]"
+   "expected": "[nan, nan, nan, 0.34285714285714164, -1.200000000000001, -1.322485207100593, -1.938271604938272, -1.4500264015488913]"
   },
   {
-   "name": "skew, same values rescaled to ~1",
+   "name": "rolling skew, same values rescaled to ~1",
    "trigger": false,
    "outcome": "right",
    "observed": "[nan, nan, nan, nan, -3.7448890331484835e-16, 0.2482483169992061, -0.47296228700573395, -0.8365625098698922]",
    "expected": "[nan, nan, nan, nan, -1.263900048687613e-15, 0.24824831699920455, -0.47296228700573617, -0.8365625098698913]"
   },
   {
-   "name": "kurt, same values rescaled to ~1",
+   "name": "rolling kurt, same values rescaled to ~1",
    "trigger": false,
    "outcome": "right",
    "observed": "[nan, nan, nan, nan, -1.2000000000000015, -1.5010436870135824, -2.6295294753921064, -0.5202709029056518]",
    "expected": "[nan, nan, nan, nan, -1.200000000000001, -1.50104368701358, -2.6295294753921015, -0.520270902905653]"
   },
   {
-   "name": "skew, negative values rescaled to ~1",
+   "name": "expanding skew, negative values rescaled to ~1",
    "trigger": false,
    "outcome": "right",
-   "observed": "[nan, nan, nan, nan, 3.7448890331484835e-16, -0.6084906529813002, 0.4729622870057341, 0.8365625098698914]",
-   "expected": "[nan, nan, nan, nan, 1.263900048687613e-15, -0.6084906529813002, 0.47296228700573617, 0.8365625098698913]"
+   "observed": "[nan, nan, -1.3322676295501878e-15, -0.7528371991317251, 3.7448890331484835e-16, -0.4542965228192765, 3.1083322994456134e-16, -0.06749189293144338]",
+   "expected": "[nan, nan, 1.3137173103045158e-46, -0.7528371991317256, 1.263900048687613e-15, -0.4542965228192769, 9.065969206716371e-16, -0.06749189293144378]"
   },
   {
-   "name": "kurt, negative values rescaled to ~1",
+   "name": "rolling kurt, pop_var just above 1e-14",
    "trigger": false,
    "outcome": "right",
-   "observed": "[nan, nan, nan, nan, -1.2000000000000015, -2.093141378708277, -2.629529475392104, -0.520270902905653]",
-   "expected": "[nan, nan, nan, nan, -1.200000000000001, -2.0931413787082755, -2.6295294753921015, -0.520270902905653]"
+   "observed": "[nan, nan, nan, nan, -1.199999999999998]",
+   "expected": "[nan, nan, nan, nan, -1.200000000000001]"
   }
  ]
 }

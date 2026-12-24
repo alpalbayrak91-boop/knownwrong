@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -276,11 +276,21 @@
    ]
   },
   {
-   "name": "MonthEnd, millisecond index, 1 ns offset",
+   "name": "MonthEnd, millisecond index, 500 us offset",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1454025600000000000",
-   "expected": "1454025600000000001",
+   "expected": "1454025600000500000",
+   "warnings": [
+    "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
+   ]
+  },
+  {
+   "name": "MonthBegin, microsecond Series, 1 ns offset",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1454284800000000000",
+   "expected": "1454284800000000001",
    "warnings": [
     "PerformanceWarning: Non-vectorized DateOffset being applied to Series or DatetimeIndex."
    ]

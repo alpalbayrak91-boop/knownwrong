@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -270,7 +270,7 @@
    "expected": "[0.0, 0.0, -10.0, 1.0, -10.0]"
   },
   {
-   "name": "max, start bound falls from 2 to 1",
+   "name": "max, DataFrame, int64, start bound falls from 2 to 1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.0, 5.0, 2.0, 3.0]",

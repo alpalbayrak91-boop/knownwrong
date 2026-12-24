@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -65,8 +65,8 @@
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "missing",
-   "python": "3.8.20"
+   "verdict": "broken",
+   "python": "3.8"
   },
   "0.7.18": {
    "verdict": "missing",
