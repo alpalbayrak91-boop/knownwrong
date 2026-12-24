@@ -1,10 +1,11 @@
 id = "KWR-2026-0163"
 package = "polars"
-title = "Streaming engine leaks temp join-key columns and drops right-side payload columns after cross join + equality filter"
-symbols = ["polars.LazyFrame.collect"]
-condition = "A successful streaming collect where a cross join is filtered by an equality of computed expressions on opposite inputs, rewritten to an equi-join on temporary keys, with at least one surviving row and ordinary columns selected."
-consequence = "The streaming result's column names are wrong: temporary _POLARS_TMP_* key columns appear and right-side payload columns vanish, so downstream code silently reads the wrong columns."
-workaround = "Rewrite the equality as (s & d) | (~s & ~d) so the predicate is not turned into a join key, or collect with engine=\"in-memory\"."
+title = "Streaming join with is_in or replace key expressions leaks _POLARS_TMP_* and drops right columns"
+symbols = ["polars.LazyFrame.collect", "polars.LazyFrame.join"]
+condition = "A LazyFrame join with engine=\"streaming\" uses is_in or replace on left_on or right_on (or a cross join with an equality of is_in expressions), for inner/left/right/full joins, or on left_on for semi/anti joins, with at least one surviving row."
+consequence = "Temporary _POLARS_TMP_* key columns leak into the output, and a downstream select can silently drop right-side payload columns and return the wrong columns."
+workaround = "Collect with engine=\"in-memory\", or rewrite a cross-join boolean equality as (s & d) | (~s & ~d) so it is not lowered to an equi-join key."
+limits = "Only is_in and replace key expressions are tested; other expressions that trigger temporary join-key lowering may also be affected."
 keywords = { engine = "streaming" }
 kind = "wrong rows or labels"
 typical = "rare"

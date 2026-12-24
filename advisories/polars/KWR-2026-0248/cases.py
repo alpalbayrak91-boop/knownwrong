@@ -1,67 +1,71 @@
-"""polars when/then/otherwise nulls false rows instead of broadcasting a struct fallback."""
+"""polars when/then/otherwise corrupts struct validity when broadcasting a length-1 struct against a nullable struct column."""
 
 
 def cases():
     return [
-        ("first() struct broadcast, mask [F, T]", True,
+        ("otherwise first() struct broadcast, mask [F, T], left has null", True,
          {"mask": [False, True], "if_true": [None, {"foo": 0, "bar": "1"}],
-          "if_false": [{"foo": 0, "bar": "1"}, {"foo": 0, "bar": "1"}], "agg": "first"}),
-        ("first() struct broadcast, mask [F, F, T]", True,
-         {"mask": [False, False, True], "if_true": [None, None, {"foo": 7, "bar": "x"}],
-          "if_false": [{"foo": 1, "bar": "a"}, {"foo": 2, "bar": "b"}, {"foo": 3, "bar": "c"}],
-          "agg": "first"}),
-        ("last() struct broadcast, mask [T, F]", True,
-         {"mask": [True, False], "if_true": [{"foo": 5, "bar": "t"}, None],
-          "if_false": [{"foo": 1, "bar": "a"}, {"foo": 2, "bar": "b"}], "agg": "last"}),
+          "if_false": [{"foo": 0, "bar": "1"}, {"foo": 0, "bar": "1"}], "branch": "otherwise", "agg": "first"}),
+        ("otherwise first() struct broadcast, mask [T, T], left has null", True,
+         {"mask": [True, True], "if_true": [None, {"foo": 7, "bar": "x"}],
+          "if_false": [{"foo": 1, "bar": "a"}, {"foo": 2, "bar": "b"}], "branch": "otherwise", "agg": "first"}),
+        ("then first() struct broadcast, mask [T, F], right has null", True,
+         {"mask": [True, False], "if_true": [{"foo": 0, "bar": "1"}, {"foo": 2, "bar": "b"}],
+          "if_false": [{"foo": 5, "bar": "t"}, None], "branch": "then", "agg": "first"}),
+        ("then last() struct broadcast, mask [T, F], right has null", True,
+         {"mask": [True, False], "if_true": [{"foo": 1, "bar": "a"}, {"foo": 2, "bar": "b"}],
+          "if_false": [{"foo": 5, "bar": "t"}, None], "branch": "then", "agg": "last"}),
         ("full-length struct otherwise needs no broadcast", False,
          {"mask": [False, True], "if_true": [None, {"foo": 0, "bar": "1"}],
-          "if_false": [{"foo": 0, "bar": "1"}, {"foo": 0, "bar": "1"}], "agg": "none"}),
-        ("first() struct broadcast but every mask is true", False,
-         {"mask": [True, True], "if_true": [{"foo": 1, "bar": "a"}, {"foo": 2, "bar": "b"}],
-          "if_false": [{"foo": 9, "bar": "z"}, {"foo": 8, "bar": "y"}], "agg": "first"}),
-        ("first() integer broadcast with every mask false", False,
-         {"mask": [False, False], "if_true": [None, None],
-          "if_false": [4, 5], "agg": "first"}),
+          "if_false": [{"foo": 0, "bar": "1"}, {"foo": 0, "bar": "1"}], "branch": "otherwise", "agg": "none"}),
+        ("otherwise first() struct broadcast, left has no nulls", False,
+         {"mask": [False, True], "if_true": [{"foo": 1, "bar": "a"}, {"foo": 2, "bar": "b"}],
+          "if_false": [{"foo": 9, "bar": "z"}, {"foo": 8, "bar": "y"}], "branch": "otherwise", "agg": "first"}),
+        ("otherwise first() integer broadcast with null left", False,
+         {"mask": [False, True], "if_true": [None, 1],
+          "if_false": [4, 5], "branch": "otherwise", "agg": "first"}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    is_struct = isinstance(p["if_false"][0], dict)
+    sample_val = next((v for v in p["if_false"] + p["if_true"] if v is not None), None)
+    is_struct = isinstance(sample_val, dict)
     value_dtype = pl.Struct({"foo": pl.Int32, "bar": pl.String}) if is_struct else pl.Int64
     df = pl.DataFrame(
         {"mask": p["mask"], "if_true": p["if_true"], "if_false": p["if_false"]},
         schema={"mask": pl.Boolean, "if_true": value_dtype, "if_false": value_dtype},
     )
-    if p["agg"] == "first":
-        other = pl.col("if_false").first()
-    elif p["agg"] == "last":
-        other = pl.col("if_false").last()
+    if p["agg"] == "none":
+        th, oth = pl.col("if_true"), pl.col("if_false")
+    elif p["branch"] == "otherwise":
+        th = pl.col("if_true")
+        oth = pl.col("if_false").first() if p["agg"] == "first" else pl.col("if_false").last()
     else:
-        other = pl.col("if_false")
-    out = df.select(
-        pl.when(pl.col("mask")).then(pl.col("if_true")).otherwise(other)
-    )
-    values = out.to_series().to_list()
+        th = pl.col("if_true").first() if p["agg"] == "first" else pl.col("if_true").last()
+        oth = pl.col("if_false")
+    out = df.select(pl.when(pl.col("mask")).then(th).otherwise(oth).alias("out"))
+    values = out["out"].to_list()
     if is_struct:
         return [None if v is None else [v["foo"], v["bar"]] for v in values]
     return [None if v is None else int(v) for v in values]
 
 
 def expected(p):
-    # Polars documents then as "Values to return in case of the predicate being true"
-    # and otherwise as "Values to return in case of the predicate being false".
-    # A length-1 first()/last() result is broadcast, so it is the fallback on every row.
     n = len(p["mask"])
-    if p["agg"] == "first":
-        other = [p["if_false"][0]] * n
-    elif p["agg"] == "last":
-        other = [p["if_false"][-1]] * n
+    if p["agg"] == "none":
+        left, right = p["if_true"], p["if_false"]
+    elif p["branch"] == "otherwise":
+        left = p["if_true"]
+        scalar = p["if_false"][0] if p["agg"] == "first" else p["if_false"][-1]
+        right = [scalar] * n
     else:
-        other = p["if_false"]
+        scalar = p["if_true"][0] if p["agg"] == "first" else p["if_true"][-1]
+        left = [scalar] * n
+        right = p["if_false"]
     out = []
-    for mask, if_true, if_false in zip(p["mask"], p["if_true"], other):
+    for mask, if_true, if_false in zip(p["mask"], left, right):
         value = if_true if mask else if_false
         if value is None:
             out.append(None)

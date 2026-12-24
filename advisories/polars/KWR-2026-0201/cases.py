@@ -1,4 +1,4 @@
-"""Multi-column list.set_intersection operates on the wrong polars columns."""
+"""Multi-column list.set_* operations collapse selected columns into one expression."""
 
 
 def cases():
@@ -16,62 +16,80 @@ def cases():
         "a": [[1, 2, 3], [4]],
         "b": [[2, 3, 4], [4]],
     }
+    str_data = {
+        "a": [["x", "y"], ["z"]],
+        "b": [["y", "z"], ["z"]],
+        "c": [["x", "z"], ["w"]],
+    }
     return [
-        ("two columns, column other, select", True, dict(
-            column_data, cols=["a", "b"], other="c", mode="select")),
-        ("two columns, column other, with_columns", True, dict(
-            original_data, cols=["a", "b"], other="c", mode="with_columns")),
-        ("two columns, literal other", True, dict(
-            literal_data, cols=["a", "b"], other=[2, 4], mode="select")),
-        ("one column, column other, select", False, dict(
-            column_data, cols=["a"], other="c", mode="select")),
-        ("one column, column other, with_columns", False, dict(
-            original_data, cols=["b"], other="c", mode="with_columns")),
-        ("one column, literal other", False, dict(
-            literal_data, cols=["a"], other=[2, 4], mode="select")),
+        ("two columns, set_intersection, select", True, dict(
+            column_data, method="set_intersection", cols=["a", "b"], other="c", mode="select", dtype="int")),
+        ("two columns, set_intersection, with_columns", True, dict(
+            original_data, method="set_intersection", cols=["a", "b"], other="c", mode="with_columns", dtype="int")),
+        ("two columns, set_intersection, literal other", True, dict(
+            literal_data, method="set_intersection", cols=["a", "b"], other=[2, 4], mode="select", dtype="int")),
+        ("two columns, set_union, select", True, dict(
+            column_data, method="set_union", cols=["a", "b"], other="c", mode="select", dtype="int")),
+        ("two columns, set_difference, with_columns", True, dict(
+            column_data, method="set_difference", cols=["a", "b"], other="c", mode="with_columns", dtype="int")),
+        ("two columns, set_symmetric_difference, str", True, dict(
+            str_data, method="set_symmetric_difference", cols=["a", "b"], other="c", mode="select", dtype="str")),
+        ("one column, set_intersection, select", False, dict(
+            column_data, method="set_intersection", cols=["a"], other="c", mode="select", dtype="int")),
+        ("one column, set_union, with_columns", False, dict(
+            original_data, method="set_union", cols=["b"], other="c", mode="with_columns", dtype="int")),
+        ("one column, set_difference, literal other", False, dict(
+            literal_data, method="set_difference", cols=["a"], other=[2, 4], mode="select", dtype="int")),
     ]
 
 
 def observed(p):
     import polars as pl
-    data = {k: v for k, v in p.items() if k not in ("cols", "other", "mode")}
-    df = pl.DataFrame(data)
-    expr = pl.col(*p["cols"]).list.set_intersection(p["other"])
-    if p["mode"] == "select":
-        out = df.select(expr)
-    else:
-        out = df.with_columns(expr)
-    # Include every requested output that exists; a missing key is itself evidence.
+    data = {k: v for k, v in p.items() if k not in ("cols", "other", "mode", "method", "dtype")}
+    inner = pl.String if p.get("dtype") == "str" else pl.Int64
+    schema = {k: pl.List(inner) for k in data}
+    df = pl.DataFrame(data, schema=schema)
+    expr = getattr(pl.col(*p["cols"]).list, p["method"])(p["other"])
+    out = df.select(expr) if p["mode"] == "select" else df.with_columns(expr)
+    # Include every requested output column that exists; a missing key is evidence.
     return {name: out[name].to_list() for name in out.columns if name in p["cols"]}
 
 
 def expected(p):
-    # Documentation: "Compute the SET intersection between the elements in this
-    # list and the elements of `other`." A multi-column expression is evaluated
-    # independently for each selected column, preserving that column's name.
-    data = {k: v for k, v in p.items() if k not in ("cols", "other", "mode")}
+    data = {k: v for k, v in p.items() if k not in ("cols", "other", "mode", "method", "dtype")}
+    method = p["method"]
     out = {}
     for name in p["cols"]:
         rows = []
         for i, values in enumerate(data[name]):
-            if isinstance(p["other"], str):
-                other = data[p["other"]][i]
+            other = data[p["other"]][i] if isinstance(p["other"], str) else p["other"]
+            if values is None or other is None:
+                rows.append(None)
+                continue
+            a, b = set(values), set(other)
+            if method == "set_intersection":
+                r = a & b
+            elif method == "set_union":
+                r = a | b
+            elif method == "set_difference":
+                r = a - b
             else:
-                other = p["other"]
-            # SET intersection removes duplicates; sorting gives a canonical value.
-            rows.append(sorted(set(values).intersection(other)))
+                r = a ^ b
+            rows.append(sorted(r, key=lambda x: (x is None, x)))
         out[name] = rows
     return out
 
 
 def same(a, b):
-    # The order of values in a set intersection is not part of the contract.
+    # Set operation element order is not part of the contract.
     if set(a) != set(b):
         return False
     for name in a:
         if len(a[name]) != len(b[name]):
             return False
-        for actual_row, expected_row in zip(a[name], b[name]):
-            if sorted(actual_row) != sorted(expected_row):
+        for ar, er in zip(a[name], b[name]):
+            if (ar is None) != (er is None):
+                return False
+            if ar is not None and sorted(ar, key=lambda x: (x is None, x)) != sorted(er, key=lambda x: (x is None, x)):
                 return False
     return True

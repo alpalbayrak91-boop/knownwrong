@@ -1,10 +1,19 @@
 id = "KWR-2026-0121"
 package = "polars"
-title = "polars rolling_mean returns wrong leading weighted means when min_samples < window_size"
-symbols = ["polars.Expr.rolling_mean"]
-condition = "With the default center=False, a weights list, and min_samples < window_size, each leading partial window with at least min_samples values uses left-aligned weights and the full weight sum. It should use the rightmost weights corresponding to the available values and divide by their sum, so non-degenerate leading inputs return wrong means."
-consequence = "Leading results are silently misweighted—for example, the first mean is 0.333333 instead of 1.0—and can be mistaken for ordinary edge effects."
-workaround = "Set min_samples=window_size and calculate any desired leading partial-window means separately with right-aligned, renormalized weights."
+title = "Weighted rolling aggregations misalign weights in leading partial windows when min_samples < window_size"
+symbols = [
+    "polars.Expr.rolling_mean",
+    "polars.Expr.rolling_sum",
+    "polars.Expr.rolling_var",
+    "polars.Expr.rolling_std",
+    "polars.Expr.rolling_min",
+    "polars.Expr.rolling_max",
+]
+condition = "rolling_mean, rolling_sum, rolling_var, rolling_std, rolling_min, or rolling_max (Expr or Series) is called with explicit weights, center=False (the default), and min_samples < window_size, emitting at least one leading partial window (n_rows >= min_samples)."
+consequence = "Leading partial windows use left-aligned weights (and mean, var, std divide by the full weight sum) instead of right-aligned weights, producing plausible but misweighted floats with no error or warning."
+workaround = "Set min_samples=window_size and calculate leading partial windows separately with right-aligned weights (renormalized for mean, var, and std)."
+right_by_chance = "Rolling sum, min, and max can agree when weights are equal or pick the same extremum in the leading partial window."
+limits = "sample() avoids rolling_std with min_samples=1 and window_size>2 because Polars 1.33.0 can return NaN from float rounding on 1-element weighted windows."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/22868"

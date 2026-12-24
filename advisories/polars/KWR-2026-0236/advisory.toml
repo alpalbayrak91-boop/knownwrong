@@ -1,10 +1,10 @@
 id = "KWR-2026-0236"
 package = "polars"
-title = "list.set_intersection returns the left list for list[str] when the right operand is broadcast"
-symbols = ["polars.Expr.list.set_intersection"]
-condition = "Both operands are list[str] and the right operand is broadcast (a literal list, or a right side with a single row as produced by a filtered self cross join); any left value absent from the right makes the result equal the left list."
-consequence = "The intersection silently becomes the full left list, so an overlap coefficient reads 1.0 instead of 2/3 while still looking like a valid list-valued result."
-workaround = "Sort the filtered pairs before applying `set_intersection` (the upstream report uses `pairs.sort(\"filename\")`), or construct a fresh DataFrame from the pair values. Casting convertible string values to a non-string type such as integers also avoids the bug; do not rely on `pairs.clone()`, which does not materialize or rechunk the data."
+title = "list.set_intersection and set_symmetric_difference read filtered-out rows on broadcast string/binary lists"
+symbols = ["polars.Expr.list.set_intersection", "polars.Expr.list.set_symmetric_difference"]
+condition = "On List(String) or List(Binary) columns, list.set_intersection or list.set_symmetric_difference is called with a broadcast one-row right column whose backing buffer holds elements from other rows (such as after a filtered cross join or .head(1)). Literal lists are unaffected."
+consequence = "Elements from filtered-out rows leak into the right operand set, so set_intersection keeps values absent from the right row and set_symmetric_difference drops or injects them."
+workaround = "Rebuild the filtered DataFrame as a fresh DataFrame from its values (e.g. pl.DataFrame(pairs.to_dict(as_series=False), schema=pairs.schema)) before calling set_intersection or set_symmetric_difference. Do not rely on clone() or sort() alone, which may keep the shared backing buffer."
 kind = "wrong join or match"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/23551"

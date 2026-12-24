@@ -1,12 +1,13 @@
 id = "KWR-2026-0164"
 package = "polars"
-title = "Polars LazyFrame.collect returns wrong rows when a filter uses an overwritten window partition column"
-symbols = ["polars.LazyFrame.collect"]
-condition = "In one with_columns call, a window expression is partitioned by column C and another expression overwrites C; a later filter references C and predicate pushdown is enabled. The optimizer evaluates the filter against the input C instead of the overwritten output C."
-consequence = "collect() silently returns an empty frame or incorrectly selected rows with a valid schema and plausible window sums, while disabling optimizations produces a different result."
-workaround = "On affected releases, collect with optimizations=pl.QueryOptFlags.none() or disable predicate_pushdown, or write the replacement to a new column instead of overwriting the partition key."
+title = "LazyFrame.collect filters on the original window partition column instead of its overwritten value"
+symbols = ["polars.LazyFrame.collect", "polars.LazyFrame.with_columns", "polars.LazyFrame.select", "polars.LazyFrame.filter", "polars.Expr.over"]
+condition = "One with_columns or select call computes window expressions that share a bare partition column C and also overwrites C, and a later filter references C with predicate pushdown enabled."
+consequence = "collect() evaluates the filter against input C instead of overwritten C, silently returning empty or wrong rows (or raising a type error if the overwrite changes C's dtype)."
+workaround = "Collect with optimizations=pl.QueryOptFlags.none() or predicate_pushdown=False, or move the overwrite into a separate with_columns call after the window expression."
 kind = "wrong rows or labels"
 typical = "rare"
+right_by_chance = "Empty frames, no-op overwrites, or filters that select the same rows under both old and new values give the right result; aliasing a window output to C can raise a type error."
 issue = "https://github.com/pola-rs/polars/issues/28428"
 fixes = ["https://github.com/pola-rs/polars/pull/28429"]
 reported = 2026-07-20

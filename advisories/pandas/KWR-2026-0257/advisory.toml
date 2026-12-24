@@ -1,12 +1,13 @@
 id = "KWR-2026-0257"
 package = "pandas"
-title = "Non-nano DatetimeIndex plus CustomBusinessMonthBegin/End drops a sub-unit offset"
+title = "Non-nano DatetimeIndex or Series with CustomBusinessMonthBegin/End drops sub-unit offset"
 symbols = ["pandas.offsets.CustomBusinessMonthBegin", "pandas.offsets.CustomBusinessMonthEnd"]
-condition = "With the default n=1, a DatetimeIndex with unit 's' or 'ms' is added to a CustomBusinessMonthBegin or CustomBusinessMonthEnd whose offset parameter has a non-zero component finer than that unit, such as 1 nanosecond."
-consequence = "The month-boundary date looks right but the timestamp is rounded to the index's coarser unit, erasing the small time shift without changing the index length or raising an error."
-workaround = "Convert the index with dti.as_unit('ns') before adding the offset so its full precision is retained."
+condition = "A DatetimeIndex or datetime Series with unit 's', 'ms', or 'us' is added to or subtracted from a CustomBusinessMonthBegin or CustomBusinessMonthEnd whose offset parameter has a non-zero component finer than that unit."
+consequence = "The month-boundary date is computed, but the sub-unit part of the offset parameter is silently truncated to the input's coarser unit without raising an error."
+workaround = "Convert the index with dti.as_unit('ns') (or Series with s.dt.as_unit('ns')) before adding or subtracting the offset."
 kind = "wrong date or time"
 typical = "rare"
+limits = "CustomBusinessDay with a sub-unit offset raises AttributeError on affected releases rather than returning a wrong timestamp."
 issue = "https://github.com/pandas-dev/pandas/issues/56586"
 fixes = ["https://github.com/pandas-dev/pandas/pull/64809"]
 reported = 2023-12-21

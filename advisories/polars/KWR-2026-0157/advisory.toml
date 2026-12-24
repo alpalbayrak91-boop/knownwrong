@@ -1,10 +1,11 @@
 id = "KWR-2026-0157"
 package = "polars"
-title = "Expr.list.unique adds false and true to null-only rows in multi-row boolean list columns"
-symbols = ["polars.Expr.list.unique"]
-condition = "With the default list.unique() on a multi-row List(Boolean) column, a null-only list row is followed by rows that supply valid false and true values. The affected release reads beyond the row's bitmap slice and returns [false, true, null] for that row instead of [null]."
-consequence = "An analyst sees false and true among the distinct values of lists that contained only missing data, and the plausible list[bool] output gives no warning."
-workaround = "Cast the list column to List(Int8) before calling list.unique, then cast the result back to List(Boolean)."
+title = "list.unique and arr.unique misread trailing true bits in sliced nullable Boolean rows"
+symbols = ["polars.Expr.list.unique", "polars.Expr.arr.unique"]
+condition = "With default maintain_order=False on a List(Boolean) or Array(Boolean, k) column, a row contains at least one null, its length is not a multiple of 64, and a valid true appears in the remaining bits of the same 64-bit word after the row in the column's values buffer."
+consequence = "The extra true bits corrupt the distinct-value count for that row, silently adding false and true to null-only rows or flipping [null, false] to [null, true]."
+workaround = "Pass maintain_order=True to unique(), or cast the column to List(Int8) (or Array(Int8, k)) before unique() and cast back to Boolean."
+right_by_chance = "A row that already contains all three distinct values (null, false, true) matches by coincidence because every state bit is already set."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/22753"

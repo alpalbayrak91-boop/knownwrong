@@ -1,10 +1,10 @@
 id = "KWR-2026-0129"
 package = "polars"
-title = "Grouped min after sort_by(descending).head(n) on a sorted-flagged column returns the largest value instead of the n-th largest"
-symbols = ["polars.Expr.min", "polars.Expr.max"]
-condition = "On affected releases, a null-free column carrying the sorted flag (e.g. after df.sort('x')) is grouped, and an in-group sort_by(..., descending=True).head(n) leaves the group's indices out of row order before min()/max()."
-consequence = "The aggregate silently returns the first or last element of the reordered group (e.g. the largest value where the minimum of the top n was asked for), which looks like a plausible number and is easy to miss."
-workaround = "On the affected release, rebuild the column without sorted metadata before grouping, e.g. df = df.with_columns(pl.Series('x', df['x'].to_list(), dtype=df.schema['x']))."
+title = "Grouped or windowed min/max/arg_min/arg_max returns wrong value after in-group reorder on sorted column"
+symbols = ["polars.Expr.min", "polars.Expr.max", "polars.Expr.arg_min", "polars.Expr.arg_max", "polars.Expr.min_by", "polars.Expr.max_by"]
+condition = "A null-free column carries the sorted flag (ascending or descending) and an in-group reorder (such as reverse(), sort(), sort_by(), or over(..., order_by=...)) puts a group out of row order before min(), max(), arg_min(), arg_max(), min_by(), or max_by(). Float columns are exempt for max() and arg_max()."
+consequence = "The aggregate silently reads the first or last element of the reordered group instead of scanning for the true extreme, returning a plausible value from the wrong end of the group."
+workaround = "Rebuild the column without sorted metadata before grouping, e.g. df = df.with_columns(pl.Series('x', df['x'].to_list(), dtype=df.schema['x']))."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30550"

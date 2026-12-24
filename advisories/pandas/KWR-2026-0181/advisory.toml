@@ -1,10 +1,16 @@
 id = "KWR-2026-0181"
 package = "pandas"
-title = "rolling.skew() and rolling.kurt() return 0.0 and -3.0 instead of NaN for constant windows"
-symbols = ["pandas.core.window.rolling.Rolling.skew", "pandas.core.window.rolling.Rolling.kurt"]
-condition = "For a full rolling window with default min_periods and no missing values, all values are identical (zero variance), with at least 3 observations for skew or 4 for kurt; affected releases return 0.0 and -3.0 respectively instead of NaN."
+title = "Rolling and Expanding skew/kurt return 0.0 and -3.0 instead of NaN for constant windows"
+symbols = [
+    "pandas.core.window.rolling.Rolling.skew",
+    "pandas.core.window.rolling.Rolling.kurt",
+    "pandas.core.window.expanding.Expanding.skew",
+    "pandas.core.window.expanding.Expanding.kurt",
+]
+condition = "From pandas 1.5.0 through 3.0.6, for Series or DataFrame rolling or expanding skew or kurt with any min_periods, a window has at least 3 non-missing values (skew) or 4 (kurt) and all non-missing values are equal. Skew returns 0.0 and kurt returns -3.0 instead of NaN."
 consequence = "An analyst sees ordinary finite shape statistics for a constant stretch, with no NaN to flag that the standardized moments are undefined."
-workaround = "On affected releases, set results to NaN wherever each full rolling window has rolling max equal to rolling min."
+workaround = "Replace the result with NaN wherever a window has rolling or expanding min equal to max."
+limits = "Series.skew, Series.kurt, DataFrame.skew, and DataFrame.kurt also return 0.0 instead of NaN for constant inputs before pandas 3.1.0, which sample() does not cover."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/62864"

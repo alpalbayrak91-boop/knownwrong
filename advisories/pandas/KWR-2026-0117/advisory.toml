@@ -1,10 +1,10 @@
 id = "KWR-2026-0117"
 package = "pandas"
-title = "pivot_table leaves the All-row subtotal for an NA column group as NaN when dropna=False"
-symbols = ["pandas.pivot_table", "pandas.DataFrame.pivot_table"]
-condition = "pivot_table is called with margins=True and dropna=False while the columns grouper contains missing values; the affected release returns NaN for the NA column group's cell in the 'All' row instead of that group's aggregate."
-consequence = "The subtotal for a visible NA column group is missing, so the 'All' row cannot be used to reconcile that group's counts or sums; the grand total itself remains correct in the demonstrated cases."
-workaround = "Fill the NA labels in the columns variable with a sentinel (e.g. df[col].fillna('NA')) before calling pivot_table, or compute the NA group's subtotal with a separate groupby that keeps NA."
+title = "pivot_table and crosstab drop NA group subtotals in margins when dropna=False"
+symbols = ["pandas.pivot_table", "pandas.DataFrame.pivot_table", "pandas.crosstab"]
+condition = "pivot_table or crosstab is called with margins=True and dropna=False while either the index or columns grouper contains missing values."
+consequence = "The margin subtotal cell for any NA index or column group is silently left as NaN (or fill_value, such as 0 in crosstab) instead of aggregating that group's rows."
+workaround = "Replace missing values in the index and columns groupers with a temporary sentinel before calling pivot_table or crosstab, then rename the sentinel label back to NaN."
 keywords = { margins = true, dropna = false }
 kind = "wrong aggregate"
 typical = "rare"
