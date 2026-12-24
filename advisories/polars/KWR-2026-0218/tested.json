@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 169,
-     "wrong": 99
+     "right": 65,
+     "wrong": 42
     },
     "other": {
-     "right": 132
+     "right": 293
     }
    },
    "python": "3.13.18",
@@ -18,51 +18,51 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[10, 20, 30, 30], [None, None, 9, 8]]",
-     "observed": "[[10, 20, 30, 30], [None, None, 9, 8]]",
+     "expected": "[[None], [101]]",
+     "observed": "[[None], [101]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [0, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 1, 1], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 4, 'engine': None, 'opt_none': False}"
+     "payload": "{'left': {'a': [3, 3, 3], 'v': [10, 20, 30]}, 'right': {'a': [1, 0], 'jx': [100, 101]}, 'how': 'right', 'maintain_order': 'left_right', 'op': 'tail', 'n': 1, 'engine': 'in-memory', 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[10], [9]]",
-     "observed": "[[10], [9]]",
+     "expected": "[[20, 20, 20], [100, 101, 102]]",
+     "observed": "[[20, 20, 20], [100, 101, 102]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 0], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 1, 'engine': 'streaming', 'opt_none': False}"
+     "payload": "{'left': {'a': [2, 4, 5], 'v': [10, 20, 30]}, 'right': {'a': [4, 4, 4, 2], 'jx': [100, 101, 102, 103]}, 'how': 'left', 'maintain_order': 'right', 'op': 'head', 'n': 3, 'engine': 'in-memory', 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[10], [8]]",
-     "observed": "[[10], [8]]",
+     "expected": "[[30, None], [101, 100]]",
+     "observed": "[[30, None], [101, 100]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 1, 1], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'left', 'n': 1, 'engine': 'in-memory', 'opt_none': False}"
+     "payload": "{'left': {'a': [0, 0, 0], 'v': [10, 20, 30]}, 'right': {'a': [3, 0], 'jx': [100, 101]}, 'how': 'right', 'maintain_order': 'left_right', 'op': 'tail', 'n': 2, 'engine': 'streaming', 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[30, 40], [9, 9]]",
-     "observed": "[[30, 40], [9, 9]]",
+     "expected": "[[20, 20, None], [101, 102, 103]]",
+     "observed": "[[20, 20, None], [101, 102, 103]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [0, 0, 1, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 1, 5], 'jx': [9, 8, 7, 6]}, 'how': 'inner', 'maintain_order': 'right_left', 'n': 2, 'engine': 'streaming', 'opt_none': False}"
+     "payload": "{'left': {'a': [1, 2, 4], 'v': [10, 20, 30]}, 'right': {'a': [1, 2, 2, 3], 'jx': [100, 101, 102, 103]}, 'how': 'right', 'maintain_order': 'left_right', 'op': 'slice', 'n': 8, 'engine': None, 'opt_none': False, 'offset': 1}"
     },
     {
      "applies": true,
-     "expected": "[[10], [None]]",
-     "observed": "[[10], [None]]",
+     "expected": "[[10, 20], [101, None]]",
+     "observed": "[[10, 20], [101, None]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 1, 0, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 0, 0], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'left_right', 'n': 1, 'engine': None, 'opt_none': False}"
+     "payload": "{'left': {'a': [4, 5], 'v': [10, 20]}, 'right': {'a': [1, 4], 'jx': [100, 101]}, 'how': 'full', 'maintain_order': 'right', 'op': 'tail', 'n': 2, 'engine': None, 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[10, 20], [9, 8]]",
-     "observed": "[[10, 20], [9, 8]]",
+     "expected": "[[20, 30, 40], [101, 102, 103]]",
+     "observed": "[[20, 30, 40], [101, 102, 103]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 0, 5], 'jx': [9, 8, 7, 6]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 2, 'engine': 'in-memory', 'opt_none': False}"
+     "payload": "{'left': {'a': [4, 3, 0, 2], 'v': [10, 20, 30, 40]}, 'right': {'a': [4, 3, 0, 2], 'jx': [100, 101, 102, 103]}, 'how': 'inner', 'maintain_order': 'right', 'op': 'tail', 'n': 3, 'engine': 'in-memory', 'opt_none': False}"
     }
    ],
    "workaround": {
-    "right": 268
+    "right": 107
    },
-   "wrong_without_warning": 99
+   "wrong_without_warning": 42
   },
   "example": {
    "ok": true,
@@ -75,11 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 268
+     "right": 107
     },
     "other": {
-     "right": 131,
-     "wrong": 1
+     "right": 293
     }
    },
    "python": "3.13.18",
@@ -88,56 +87,56 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[10, 20, 30, 30], [None, None, 9, 8]]",
-     "observed": "[[10, 20, 30, 30], [None, None, 9, 8]]",
+     "expected": "[[None], [101]]",
+     "observed": "[[None], [101]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [0, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 1, 1], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 4, 'engine': None, 'opt_none': False}"
+     "payload": "{'left': {'a': [3, 3, 3], 'v': [10, 20, 30]}, 'right': {'a': [1, 0], 'jx': [100, 101]}, 'how': 'right', 'maintain_order': 'left_right', 'op': 'tail', 'n': 1, 'engine': 'in-memory', 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[10], [9]]",
-     "observed": "[[10], [9]]",
+     "expected": "[[30], [None]]",
+     "observed": "[[30], [None]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 0], 'jx': [9, 8, 7]}, 'how': 'full', 'maintain_order': 'left_right', 'n': 1, 'engine': 'streaming', 'opt_none': False}"
+     "payload": "{'left': {'a': [3, 0, 5, 4], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 0, 4, 0, 3], 'jx': [100, 101, 102, 103, 104]}, 'how': 'full', 'maintain_order': 'right', 'op': 'slice', 'n': 8, 'engine': 'in-memory', 'opt_none': False, 'offset': -1}"
     },
     {
      "applies": true,
-     "expected": "[[20, 40], [9, 9]]",
-     "observed": "[[20, 40], [9, 9]]",
+     "expected": "[[10], [None]]",
+     "observed": "[[10], [None]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 0, 1, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 1, 1], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'right_left', 'n': 2, 'engine': 'in-memory', 'opt_none': False}"
+     "payload": "{'left': {'a': [0, 2], 'v': [10, 20]}, 'right': {'a': [2, 3, 2], 'jx': [100, 101, 102]}, 'how': 'left', 'maintain_order': 'right', 'op': 'slice', 'n': 4, 'engine': 'streaming', 'opt_none': False, 'offset': -1}"
     },
     {
      "applies": true,
-     "expected": "[[20, 10, 30], [9, 8, 8]]",
-     "observed": "[[20, 10, 30], [9, 8, 8]]",
+     "expected": "[[20, 20, 20], [100, 101, 102]]",
+     "observed": "[[20, 20, 20], [100, 101, 102]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [0, 1, 0, 0], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 1], 'jx': [9, 8, 7]}, 'how': 'inner', 'maintain_order': 'right_left', 'n': 3, 'engine': 'in-memory', 'opt_none': False}"
+     "payload": "{'left': {'a': [2, 4, 5], 'v': [10, 20, 30]}, 'right': {'a': [4, 4, 4, 2], 'jx': [100, 101, 102, 103]}, 'how': 'left', 'maintain_order': 'right', 'op': 'head', 'n': 3, 'engine': 'in-memory', 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[10], [8]]",
-     "observed": "[[10], [8]]",
+     "expected": "[[30, None], [101, 100]]",
+     "observed": "[[30, None], [101, 100]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 1, 0, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [0, 1, 1], 'jx': [9, 8, 7]}, 'how': 'left', 'maintain_order': 'left', 'n': 1, 'engine': 'in-memory', 'opt_none': False}"
+     "payload": "{'left': {'a': [0, 0, 0], 'v': [10, 20, 30]}, 'right': {'a': [3, 0], 'jx': [100, 101]}, 'how': 'right', 'maintain_order': 'left_right', 'op': 'tail', 'n': 2, 'engine': 'streaming', 'opt_none': False}"
     },
     {
      "applies": true,
-     "expected": "[[30, 40], [9, 9]]",
-     "observed": "[[30, 40], [9, 9]]",
+     "expected": "[[20, 20, None], [101, 102, 103]]",
+     "observed": "[[20, 20, None], [101, 102, 103]]",
      "outcome": "right",
-     "payload": "{'left': {'a': [0, 0, 1, 1], 'v': [10, 20, 30, 40]}, 'right': {'a': [1, 0, 1, 5], 'jx': [9, 8, 7, 6]}, 'how': 'inner', 'maintain_order': 'right_left', 'n': 2, 'engine': 'streaming', 'opt_none': False}"
+     "payload": "{'left': {'a': [1, 2, 4], 'v': [10, 20, 30]}, 'right': {'a': [1, 2, 2, 3], 'jx': [100, 101, 102, 103]}, 'how': 'right', 'maintain_order': 'left_right', 'op': 'slice', 'n': 8, 'engine': None, 'opt_none': False, 'offset': 1}"
     }
    ],
    "workaround": {
-    "right": 268
+    "right": 107
    },
-   "wrong_without_warning": 1
+   "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
    "output": "[10, 20, 20] [8, 9, 7]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
 }

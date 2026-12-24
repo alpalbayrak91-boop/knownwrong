@@ -5,67 +5,67 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 197
+     "right": 72
     },
     "other": {
-     "right": 203
+     "right": 117
     }
    },
    "python": "3.14.11",
    "seed": 1,
-   "tested": 400,
+   "tested": 189,
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.06890436544386339",
-     "observed": "0.06890436544364559",
+     "expected": "32.859783629455706",
+     "observed": "32.859783619704025",
      "outcome": "right",
-     "payload": "{'dfn': 50000, 'dfd': 2, 'p': 5e-07, 'func': 'ppf'}"
+     "payload": "{'func': 'fdtri', 'dfn': 1, 'dfd': 30000, 'q': 1e-08}"
     },
     {
      "applies": true,
-     "expected": "0.018486655350225853",
-     "observed": "0.018486655350151614",
+     "expected": "37.348744607765184",
+     "observed": "37.34874466301883",
      "outcome": "right",
-     "payload": "{'dfn': 50000, 'dfd': 0.5, 'p': 5e-08, 'func': 'fdtri'}"
+     "payload": "{'func': 'f.ppf', 'dfn': 1, 'dfd': 30000, 'q': 1e-09}"
     },
     {
      "applies": true,
-     "expected": "15.429708029862013",
-     "observed": "15.429708029905033",
+     "expected": "25.277649332738292",
+     "observed": "25.27764933289156",
      "outcome": "right",
-     "payload": "{'dfn': 2, 'dfd': 50000, 'p': 0.9999998, 'func': 'isf'}"
+     "payload": "{'func': 'f.isf', 'dfn': 1, 'dfd': 24000, 'q': 5e-07}"
     },
     {
      "applies": true,
-     "expected": "0.03957709711377663",
-     "observed": "0.039577097113724806",
+     "expected": "28.37815506548941",
+     "observed": "28.378155066539154",
      "outcome": "right",
-     "payload": "{'dfn': 100000, 'dfd': 1, 'p': 5e-07, 'func': 'fdtri'}"
+     "payload": "{'func': 'f.isf', 'dfn': 1, 'dfd': 100000, 'q': 1e-07}"
     },
     {
      "applies": true,
-     "expected": "69.07575044197802",
-     "observed": "69.07575044200519",
+     "expected": "37.348744607765184",
+     "observed": "37.34874466301883",
      "outcome": "right",
-     "payload": "{'dfn': 0.5, 'dfd': 30000, 'p': 0.999999999, 'func': 'fdtri'}"
+     "payload": "{'func': 'f.isf', 'dfn': 1, 'dfd': 30000, 'q': 1e-09}"
     },
     {
      "applies": true,
-     "expected": "41.85131824479868",
-     "observed": "41.851318244824256",
+     "expected": "28.38232360535403",
+     "observed": "28.38232360642765",
      "outcome": "right",
-     "payload": "{'dfn': 1, 'dfd': 30000, 'p': 0.9999999999, 'func': 'ppf'}"
+     "payload": "{'func': 'f.ppf', 'dfn': 1, 'dfd': 50000, 'q': 1e-07}"
     }
    ],
    "workaround": {
-    "right": 197
+    "right": 72
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
-   "output": "29.725915\n"
+   "output": "29.7259\n"
   }
  },
  "affected": {
@@ -74,25 +74,25 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 197
+     "wrong": 72
     },
     "other": {
-     "right": 203
+     "right": 117
     }
    },
    "python": "3.14.11",
    "seed": 1,
-   "tested": 400,
+   "tested": 189,
    "unexpected": [],
    "workaround": {
-    "right": 197
+    "right": 72
    },
-   "wrong_without_warning": 197
+   "wrong_without_warning": 72
   },
   "example": {
    "ok": true,
-   "output": "3333.838580\n"
+   "output": "3333.8386\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
 }

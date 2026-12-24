@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 6,
-     "wrong": 50
+     "right": 42,
+     "wrong": 27
     },
     "other": {
-     "right": 344
+     "right": 331
     }
    },
    "python": "3.13.18",
@@ -18,51 +18,51 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[3, 2, 3, None]",
+     "observed": "[3, 2, 3, None]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'full', 'order': 'left', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [0, 2, 3, 2, 3], 's': ['k', 'k', 'k', 'k', 'k']}, 'right': {'a': [1, 2]}, 'how': 'full', 'order': 'left_right', 'offset': 2, 'length': 6, 'filter': False, 'engine': 'in-memory'}"
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[0, 4]",
+     "observed": "[0, 4]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'inner', 'order': 'left', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [0, 1, 4, 3, 1], 's': ['k', 'k', 'k', 'k', 'k']}, 'right': {'a': [2, 0, 0, 0, 4]}, 'how': 'inner', 'order': 'right_left', 'offset': 2, 'length': 2, 'filter': False, 'engine': 'in-memory'}"
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[None, 1, 1, 1, 4]",
+     "observed": "[None, 1, 1, 1, 4]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'inner', 'order': 'left_right', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [4, 1, 1, 1], 's': ['k', 'k', 'k', 'k']}, 'right': {'a': [3, 2, 2, 3, 1]}, 'how': 'full', 'order': 'right', 'offset': 3, 'length': 5, 'filter': False, 'engine': 'streaming'}"
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[2, 3, 3]",
+     "observed": "[2, 3, 3]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'full', 'order': 'left_right', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [2, 3, 3, 0], 's': ['k', 'k', 'k', 'k']}, 'right': {'a': [3, 2, 1, 3, 1]}, 'how': 'inner', 'order': 'left_right', 'offset': -5, 'length': 3, 'filter': True, 'engine': 'in-memory'}"
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[0]",
+     "observed": "[0]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'inner', 'order': 'left', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': True}"
+     "payload": "{'left': {'a': [0, 3, 4], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 4]}, 'how': 'inner', 'order': 'right_left', 'offset': -3, 'length': 2, 'filter': False, 'engine': 'in-memory'}"
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "[4, 4, 1, 1, 0, 4]",
+     "observed": "[4, 4, 1, 1, 0, 4]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'inner', 'order': 'left_right', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': True}"
+     "payload": "{'left': {'a': [4, 2, 4, 0, 1, 1], 's': ['k', 'k', 'k', 'k', 'k', 'k']}, 'right': {'a': [4, 1, 0, 4]}, 'how': 'full', 'order': 'right', 'offset': 0, 'length': 6, 'filter': False, 'engine': 'streaming'}"
     }
    ],
    "workaround": {
-    "right": 56
+    "right": 69
    },
-   "wrong_without_warning": 50
+   "wrong_without_warning": 27
   },
   "example": {
    "ok": true,
@@ -75,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 56
+     "right": 69
     },
     "other": {
-     "right": 344
+     "right": 331
     }
    },
    "python": "3.13.18",
@@ -87,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[0]",
-     "observed": "[0]",
+     "expected": "[0, 0]",
+     "observed": "[0, 0]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 0], 's': ['k', 'k']}, 'right': {'a': [0, 1]}, 'how': 'full', 'order': 'left', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [0, 4, 3, 0, 0, 0], 's': ['k', 'k', 'k', 'k', 'k', 'k']}, 'right': {'a': [0, 3, 0]}, 'how': 'full', 'order': 'right', 'offset': -5, 'length': 2, 'filter': False, 'engine': 'streaming'}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 2, 3, None]",
+     "observed": "[3, 2, 3, None]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 2, 3, 2, 3], 's': ['k', 'k', 'k', 'k', 'k']}, 'right': {'a': [1, 2]}, 'how': 'full', 'order': 'left_right', 'offset': 2, 'length': 6, 'filter': False, 'engine': 'in-memory'}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, None]",
+     "observed": "[4, None]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [3, 1, 0, 4], 's': ['k', 'k', 'k', 'k']}, 'right': {'a': [2, 0, 4, 1, 1]}, 'how': 'full', 'order': 'left', 'offset': -2, 'length': 3, 'filter': False, 'engine': 'in-memory'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 4]",
+     "observed": "[0, 4]",
+     "outcome": "right",
+     "payload": "{'left': {'a': [0, 1, 4, 3, 1], 's': ['k', 'k', 'k', 'k', 'k']}, 'right': {'a': [2, 0, 0, 0, 4]}, 'how': 'inner', 'order': 'right_left', 'offset': 2, 'length': 2, 'filter': False, 'engine': 'in-memory'}"
     },
     {
      "applies": true,
      "expected": "[2]",
      "observed": "[2]",
      "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'full', 'order': 'left', 'engine': 'in-memory', 'offset': 0, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [3, 1, 2, 0, 3, 1], 's': ['k', 'k', 'k', 'k', 'k', 'k']}, 'right': {'a': [3, 2]}, 'how': 'inner', 'order': 'right_left', 'offset': -1, 'length': 3, 'filter': False, 'engine': 'in-memory'}"
     },
     {
      "applies": true,
-     "expected": "[0, 1, 1]",
-     "observed": "[0, 1, 1]",
+     "expected": "[None, 1, 1, 1, 4]",
+     "observed": "[None, 1, 1, 1, 4]",
      "outcome": "right",
-     "payload": "{'left': {'a': [1, 0, 2, 0, 1], 's': ['k', 'k', 'k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'full', 'order': 'right_left', 'engine': 'in-memory', 'offset': 1, 'length': 3, 'filter': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
-     "outcome": "right",
-     "payload": "{'left': {'a': [1, 0], 's': ['k', 'k']}, 'right': {'a': [0, 1]}, 'how': 'inner', 'order': 'left', 'engine': 'in-memory', 'offset': 0, 'length': 1, 'filter': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[0, 1]",
-     "observed": "[0, 1]",
-     "outcome": "right",
-     "payload": "{'left': {'a': [1, 0, 2, 0, 1], 's': ['k', 'k', 'k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'full', 'order': 'right_left', 'engine': 'streaming', 'offset': 1, 'length': 2, 'filter': True}"
-    },
-    {
-     "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
-     "outcome": "right",
-     "payload": "{'left': {'a': [2, 1, 0], 's': ['k', 'k', 'k']}, 'right': {'a': [0, 1, 2]}, 'how': 'full', 'order': 'left', 'engine': 'in-memory', 'offset': 1, 'length': 1, 'filter': False}"
+     "payload": "{'left': {'a': [4, 1, 1, 1], 's': ['k', 'k', 'k', 'k']}, 'right': {'a': [3, 2, 2, 3, 1]}, 'how': 'full', 'order': 'right', 'offset': 3, 'length': 5, 'filter': False, 'engine': 'streaming'}"
     }
    ],
    "workaround": {
-    "right": 56
+    "right": 69
    },
    "wrong_without_warning": 0
   },
@@ -138,5 +138,5 @@
    "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 a   \u2506 s   \u2502\n\u2502 --- \u2506 --- \u2502\n\u2502 i64 \u2506 str \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0   \u2506 k   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51668712079"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672996766"
 }
