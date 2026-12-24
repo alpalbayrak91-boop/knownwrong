@@ -1,4 +1,4 @@
-"""pandas Series/DataFrame.to_json(date_format='iso') marks tz-naive datetimes as UTC with 'Z'."""
+"""pandas Series/DataFrame.to_json(date_format='iso' or orient='table') marks tz-naive datetimes as UTC with 'Z'."""
 import json
 
 
@@ -13,6 +13,9 @@ def cases():
         ("DataFrame DatetimeIndex naive, iso", True,
          {"api": "df_index", "timestamps": ["2021-01-01T00:00:00.500", "2021-01-01T00:00:01.250"],
           "values": [1, 2], "tz": None, "date_format": "iso"}),
+        ("DataFrame orient=table default date_format", True,
+         {"api": "df_table", "timestamps": ["2020-12-28T00:00:00", "2020-12-28T01:00:00"],
+          "values": [10, 20], "tz": None, "date_format": "iso"}),
         ("DataFrame datetime64 column naive, iso records", True,
          {"api": "df_column", "timestamps": ["2020-12-28T00:00:00", "2020-12-28T01:00:00"],
           "values": [10, 20], "tz": None, "date_format": "iso"}),
@@ -53,6 +56,10 @@ def observed(p):
         return pd.DataFrame({"a": p["values"]}, index=dt).to_json(date_format=p["date_format"], orient="index")
     if api == "df_column":
         return pd.DataFrame({"t": dt, "a": p["values"]}).to_json(date_format=p["date_format"], orient="records")
+    if api == "df_table":
+        # Omit date_format so orient='table' exercises its default ISO formatting.
+        raw = pd.DataFrame({"a": p["values"]}, index=dt).to_json(orient="table")
+        return json.dumps(json.loads(raw)["data"], separators=(",", ":"))
     raise ValueError(api)
 
 
@@ -76,19 +83,26 @@ def _fmt_ts(t, tz, date_format):
     return f"{date}T{hms}.{frac}{suffix}"
 
 
+def _json_key(k):
+    return "null" if k is None else str(k)
+
+
 def expected(p):
     api = p["api"]
     if api == "int_index":
         return json.dumps({str(k): v for k, v in zip(p["timestamps"], p["values"])}, separators=(",", ":"))
-    fmts = [_fmt_ts(t, p["tz"], p["date_format"]) for t in p["timestamps"]]
+    eff_fmt = "iso" if api == "df_table" else p["date_format"]
+    fmts = [_fmt_ts(t, p["tz"], eff_fmt) for t in p["timestamps"]]
     if api == "series_index":
-        return json.dumps({str(k): v for k, v in zip(fmts, p["values"])}, separators=(",", ":"))
+        return json.dumps({_json_key(k): v for k, v in zip(fmts, p["values"])}, separators=(",", ":"))
     if api == "series_values":
         return json.dumps(fmts, separators=(",", ":"))
     if api == "df_index":
-        return json.dumps({str(k): {"a": v} for k, v in zip(fmts, p["values"])}, separators=(",", ":"))
+        return json.dumps({_json_key(k): {"a": v} for k, v in zip(fmts, p["values"])}, separators=(",", ":"))
     if api == "df_column":
         return json.dumps([{"t": t, "a": v} for t, v in zip(fmts, p["values"])], separators=(",", ":"))
+    if api == "df_table":
+        return json.dumps([{"index": t, "a": v} for t, v in zip(fmts, p["values"])], separators=(",", ":"))
     raise ValueError(api)
 
 

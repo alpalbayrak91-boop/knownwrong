@@ -8,7 +8,7 @@ def _clean(vals, cleaner):
     if cleaner == "drop_nans":
         return [v for v in vals if v is None or not (isinstance(v, float) and math.isnan(v))]
     if cleaner == "filter":
-        return [v for v in vals if v is not None and v > 0]
+        return [v for v in vals if v is not None and ((isinstance(v, float) and math.isnan(v)) or v > 0)]
     return list(vals)
 
 
@@ -21,7 +21,7 @@ def sample(rng: random.Random):
     else:
         cleaner = rng.choice(["drop_nulls", "drop_nulls", "none"])
     op = rng.choice(["tail", "head", "slice", "last", "first"])
-    k = rng.choice([1, 2])
+    k = rng.choice([0, 1, 2])
     mode = rng.choice(["group_by", "lazy_group_by", "dynamic", "rolling"])
     pos = rng.choice(["first", "middle", "last", "none", "multiple"])
 
@@ -65,7 +65,7 @@ def sample(rng: random.Random):
 def applies(p):
     if p["cleaner"] not in ("drop_nulls", "drop_nans"):
         return False
-    if p["op"] not in ("head", "tail", "slice"):
+    if p["op"] not in ("head", "tail", "slice") or p["k"] <= 0:
         return False
     groups = {}
     for letter, value in zip(p["letters"], p["nrs"]):

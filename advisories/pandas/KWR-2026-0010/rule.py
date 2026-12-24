@@ -52,7 +52,8 @@ def sample(rng: random.Random):
             b = mode if mode != "clean" else rng.choice([1.0, 2.0])
             t = (a, b)
             ct = t if rng.random() < 0.7 else ("c" if rng.random() < 0.5 else a, b)
-            v = [t, ("z", 9.0)]
+            other_b = rng.choice([9.0, "other_str"])
+            v = [t, ("z", other_b)]
             c = [ct]
         else:
             length = rng.choice([1, 2, 3])
@@ -106,10 +107,12 @@ def _is_affected_pair(v, c, api, values):
     has_same = _has_tag(v, "same")
     if is_cplx:
         return has_nan or has_same
+    if api == "multiindex":
+        if has_nan or has_same:
+            return _mi_has_float_nan_level(values, v)
+        return False
     if has_nan:
         return True
-    if has_same and api == "multiindex":
-        return _mi_has_float_nan_level(values, v)
     return False
 
 

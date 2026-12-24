@@ -1,14 +1,14 @@
 id = "KWR-2026-0183"
 package = "polars"
-title = "grouped drop_nulls or drop_nans followed by head, tail, or slice shifts offsets after an empty group"
+title = "Grouped drop_nulls or drop_nans before head, tail, or slice shifts later groups"
 symbols = [
     "polars.DataFrame.group_by",
     "polars.LazyFrame.group_by",
     "polars.DataFrame.group_by_dynamic",
     "polars.DataFrame.rolling",
 ]
-condition = "In DataFrame/LazyFrame.group_by, eager DataFrame.group_by_dynamic, or DataFrame.rolling aggregations, drop_nulls() or drop_nans() is followed by head(), tail(), or slice(), and an emptied group precedes a non-empty group in the execution group order. Any dtype is affected."
-consequence = "Exploding the empty group inserts a null placeholder, shifting offsets so later groups silently return wrong elements or nulls from earlier groups while keeping valid list shapes."
+condition = "In group_by, eager group_by_dynamic, or rolling aggregations, drop_nulls() or drop_nans() is followed by head(k), tail(k), or slice(..., k) with k > 0, and a group emptied by the drop comes before a non-empty group. On polars 1.35.1 only drop_nans() is affected."
+consequence = "Later groups silently receive wrong elements or nulls taken from earlier groups while keeping plausible list shapes, with no error or warning."
 workaround = "Filter out nulls or NaNs before grouping and then apply head, tail, or slice, or use scalar reductions such as first() or last() when a list is not needed."
 kind = "wrong rows or labels"
 typical = "rare"

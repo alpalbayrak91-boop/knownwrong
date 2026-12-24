@@ -1,13 +1,13 @@
 id = "KWR-2026-0206"
 package = "polars"
-title = "group_by(maintain_order=True) min or max propagates a stale sort flag and breaks later sort()"
+title = "group_by(maintain_order=True) min or max breaks a later sort() on that column"
 symbols = [
     "polars.DataFrame.sort",
     "polars.Series.sort",
     "polars.DataFrame.group_by",
 ]
-condition = "An eager DataFrame column containing at least one null is sorted ascending or descending (any nulls_last), grouped with maintain_order=True, and aggregated with min() or max(). A subsequent DataFrame.sort() or Series.sort() (ascending or descending, any nulls_last) trusts the stale sort flag when the maintained order differs."
-consequence = "The subsequent sort silently skips sorting or reverses the maintained group order instead of sorting by the aggregated values, producing wrong rankings with no error."
+condition = "An eager DataFrame column containing at least one null is sorted, grouped with maintain_order=True, and aggregated with min() or max() (on polars 1.36.1 to 1.37.1, descending sort with min() only). A later DataFrame.sort() or Series.sort() on the result disagrees with the maintained group order."
+consequence = "The later sort silently skips sorting or reverses the maintained group order instead of sorting by the aggregated values, producing wrong rankings with no error or warning."
 workaround = "Rebuild the grouped DataFrame with pl.DataFrame(grouped.to_dict(as_series=False)) before sorting to clear the stale sortedness flag."
 kind = "wrong rows or labels"
 typical = "rare"

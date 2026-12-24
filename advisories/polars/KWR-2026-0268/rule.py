@@ -6,7 +6,7 @@ NONZERO_VAL = {"i64": 1, "i32": 1, "u32": 1, "f64": 1.0, "bool": True, "str": "a
 
 def _best_match(lk, strategy, allow_exact, candidates):
     best = None
-    for rk, ridx in candidates:
+    for pos, rk, ridx in candidates:
         if rk is None or lk is None:
             continue
         if strategy == "backward":
@@ -21,8 +21,8 @@ def _best_match(lk, strategy, allow_exact, candidates):
             if not allow_exact and rk == lk:
                 continue
             dist = abs(rk - lk)
-        if best is None or dist < best[0]:
-            best = (dist, ridx)
+        if best is None or ((dist < best[0]) if strategy == "forward" else (dist <= best[0])):
+            best = (dist, pos, ridx)
     return best
 
 
@@ -35,25 +35,14 @@ def sample(rng: random.Random):
     z, nz = ZERO_VAL[gtype], NONZERO_VAL[gtype]
 
     n_left = rng.randint(1, 3)
-    left_keys = sorted(rng.sample([0.0, 2.0, 4.0, 6.0, 8.0], n_left))
+    left_keys = sorted(rng.choices([0.0, 1.0, 2.0, 3.0, 4.0], k=n_left))
     left_groups = [rng.choice([z, z, nz, None]) for _ in range(n_left)]
 
     n_right = rng.randint(1, 4)
-    right_keys = sorted(rng.sample([1.0, 3.0, 5.0, 7.0], n_right))
+    right_keys = sorted(rng.choices([0.0, 1.0, 2.0, 3.0, 4.0], k=n_right))
     if rng.random() < 0.15:
         right_keys[-1] = None
     right_groups = [rng.choice([None, None, z, nz]) for _ in range(n_right)]
-    for lk in left_keys:
-        seen_d = set()
-        for rk in right_keys:
-            if rk is None:
-                continue
-            d = abs(rk - lk)
-            if d in seen_d:
-                right_keys = [rk_ + 0.25 * (i + 1) if rk_ is not None else None for i, rk_ in enumerate(right_keys)]
-                right_keys = sorted(k for k in right_keys if k is not None) + [None] * right_keys.count(None)
-                break
-            seen_d.add(d)
 
     return {
         "left": {"index": list(range(1, n_left + 1)), "key": left_keys, "group": left_groups},
@@ -75,28 +64,27 @@ def applies(p):
     allow_exact = p.get("allow_exact", True)
     left, right = p["left"], p["right"]
 
-    null_cands = [
-        (right["key"][j], right["index"][j])
-        for j in range(len(right["index"]))
-        if right["group"][j] is None
-    ]
-    if not null_cands:
+    if not any(g is None for g in right["group"]):
         return False
+
+    own_cands = [
+        (j, right["key"][j], right["index"][j])
+        for j in range(len(right["index"]))
+        if right["group"][j] is not None and type(right["group"][j]) is type(zero) and right["group"][j] == zero
+    ]
+    buggy_cands = [
+        (j, right["key"][j], right["index"][j])
+        for j in range(len(right["index"]))
+        if right["group"][j] is None or (type(right["group"][j]) is type(zero) and right["group"][j] == zero)
+    ]
 
     for i in range(len(left["index"])):
         lk, lg = left["key"][i], left["group"][i]
         if lg is None or type(lg) is not type(zero) or lg != zero or lk is None:
             continue
-        own_cands = [
-            (right["key"][j], right["index"][j])
-            for j in range(len(right["index"]))
-            if right["group"][j] is not None and right["group"][j] == zero
-        ]
-        best_null = _best_match(lk, strategy, allow_exact, null_cands)
-        if best_null is None:
-            continue
         best_own = _best_match(lk, strategy, allow_exact, own_cands)
-        if best_own is None or best_null[0] < best_own[0]:
+        best_buggy = _best_match(lk, strategy, allow_exact, buggy_cands)
+        if best_buggy is not None and (best_own is None or best_buggy[2] != best_own[2]):
             return True
     return False
 

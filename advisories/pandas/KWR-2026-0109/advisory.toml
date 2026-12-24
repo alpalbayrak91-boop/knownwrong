@@ -1,6 +1,6 @@
 id = "KWR-2026-0109"
 package = "pandas"
-title = "GroupBy mean, agg('mean'), and transform('mean') average NaT as data on datetime64 and timedelta64"
+title = "Grouped mean on date or duration columns treats missing timestamps as huge negative numbers"
 symbols = [
     "pandas.core.groupby.SeriesGroupBy.mean",
     "pandas.core.groupby.DataFrameGroupBy.mean",
@@ -9,9 +9,9 @@ symbols = [
     "pandas.core.groupby.SeriesGroupBy.transform",
     "pandas.core.groupby.DataFrameGroupBy.transform",
 ]
-condition = "Call GroupBy.mean, agg('mean'), or transform('mean') on a Series or DataFrame with a timedelta64[ns], datetime64[ns], or tz-aware datetime64 column when at least one group has both pd.NaT and a valid value. Groups with only NaT or no NaT are unaffected."
-consequence = "Mixed groups average the raw int64 NaT sentinel into the result, producing a huge negative timestamp or timedelta without raising an error or warning."
-workaround = "Pass the Python callable pd.Series.mean instead of the string 'mean' (e.g. groupby(...).agg(pd.Series.mean) or .transform(pd.Series.mean))."
+condition = "You call mean, agg('mean'), or transform('mean') on a grouped date, timezone-aware date, or duration column where at least one group contains both missing (NaT) and valid values. Groups with all missing or no missing values are not affected."
+consequence = "Groups that mix valid and missing values include the internal missing-timestamp code in the average, silently producing a wildly negative date or duration."
+workaround = "Pass pd.Series.mean as a function instead of the string 'mean' (for example, agg(pd.Series.mean) or transform(pd.Series.mean))."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/43132"

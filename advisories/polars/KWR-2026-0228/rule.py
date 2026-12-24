@@ -9,21 +9,27 @@ def sample(rng: random.Random):
         "filter_col", "arith_col", "direct_col",
         "top_k", "bottom_k", "sort", "sum",
     ])
+    years = rng.choice([[1970], [1970, 1971]])
     rows = []
     if agg in ("filter_col", "arith_col", "direct_col", "sum"):
-        for orig in ("EU", "JP"):
-            vals = rng.sample([10, 20, 30, 40, 50, 60], 6)
-            wts = rng.sample([1100, 1400, 1700, 2300, 2600, 2900], 6)
-            for v, w in zip(vals, wts):
-                rows.append([1970, orig, v, w])
+        threshold = rng.choice([25, 2000, 3000])
+        for yr in years:
+            for orig in ("EU", "JP"):
+                k = rng.choice([1, 2, 4, 6])
+                vals = rng.sample([10, 20, 30, 40, 50, 60], k)
+                wts = rng.sample([1100, 1400, 1700, 2300, 2600, 2900], k)
+                for v, w in zip(vals, wts):
+                    rows.append([yr, orig, v, w])
         by = "weight" if agg != "sum" else None
-        return {"rows": rows, "agg": agg, "by": by, "threshold": 2000}
+        return {"rows": rows, "agg": agg, "by": by, "threshold": threshold}
 
-    for orig in ("EU", "JP"):
-        ns = rng.sample(NAMES, 6)
-        wts = rng.sample([1100, 1400, 1700, 2300, 2600, 2900], 6)
-        for n, w in zip(ns, wts):
-            rows.append([1970, orig, n, w])
+    for yr in years:
+        for orig in ("EU", "JP"):
+            k = rng.choice([1, 2, 4, 6])
+            ns = rng.sample(NAMES, k)
+            wts = rng.sample([1100, 1400, 1700, 2300, 2600, 2900], k)
+            for n, w in zip(ns, wts):
+                rows.append([yr, orig, n, w])
     by = "weight" if agg in ("top_k_by", "bottom_k_by", "sort_by") else None
     return {"rows": rows, "agg": agg, "by": by}
 

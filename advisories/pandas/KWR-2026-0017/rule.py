@@ -5,7 +5,7 @@ def sample(rng: random.Random):
     op = rng.choice(["std", "sem", "var"])
     as_index = rng.choice([False, False, True])
     method = "direct" if op == "var" else rng.choice(["direct", "agg"])
-    select = False if method == "agg" else rng.choice([False, True])
+    select = rng.choice([False, True])
     ddof = 1 if method == "agg" else rng.choice([0, 1])
     key_kind = rng.choice(["general", "zero_one", "one_only", "float"])
     if key_kind == "zero_one":
@@ -13,15 +13,15 @@ def sample(rng: random.Random):
     elif key_kind == "one_only":
         kpool = [1]
     elif key_kind == "float":
-        kpool = [0.25, 1.0, 4.0]
+        kpool = [0.25, 1.0, 4.0, 9.0]
     else:
-        kpool = [0, 1, 2, 3, 4]
+        kpool = [0, 1, 2, 3, 4, 10]
     chosen_keys = rng.sample(kpool, k=rng.randint(1, min(3, len(kpool))))
     keys, vals = [], []
     for k in chosen_keys:
-        m = rng.randint(2, 3)
+        m = rng.randint(2, 4)
         keys.extend([k] * m)
-        vals.extend([rng.randint(1, 9) for _ in range(m)])
+        vals.extend([rng.randint(-10, 20) for _ in range(m)])
     return {
         "keys": keys,
         "vals": vals,
@@ -39,7 +39,6 @@ def applies(p):
     uniq = set(p["keys"])
     if p["op"] == "std":
         return any(k not in (0, 1, 0.0, 1.0) for k in uniq)
-    # sem replaces numeric key k with sqrt(k)/sqrt(k) = 1.0 (or NaN for k == 0)
     return any(k not in (1, 1.0) for k in uniq)
 
 

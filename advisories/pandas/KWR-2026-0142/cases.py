@@ -1,7 +1,7 @@
 """pandas isin() on uint64/UInt64 matches distinct integers that round to the same float64.
 
-Before the fix, a plain Python collection of integers passed to isin() was inferred as
-int64 and the comparison with uint64/UInt64 was upcast to float64. Distinct integers
+Before the fix, a plain Python collection of 64-bit integers passed to isin() was inferred
+as int64 or float64, upcasting the comparison with uint64/UInt64 to float64. Distinct integers
 that round to the same float64 (starting at 2**53) were treated as equal.
 """
 
@@ -15,6 +15,9 @@ def cases():
         ("Series UInt64, tuple, at 2**53", True,
          {"api": "series", "dtype": "UInt64", "container": "tuple",
           "values": [2 ** 53], "candidates": [2 ** 53 + 1]}),
+        ("Index UInt64, set, at 2**53", True,
+         {"api": "index", "dtype": "UInt64", "container": "set",
+          "values": [2 ** 53], "candidates": [2 ** 53 + 1]}),
         ("DataFrame uint64, set, differs by 80", True,
          {"api": "dataframe", "dtype": "uint64", "container": "set",
           "values": [big, 2 ** 63 + 1], "candidates": [1378774140726870522]}),
@@ -24,7 +27,7 @@ def cases():
         ("candidate equals the value exactly", False,
          {"api": "series", "dtype": "uint64", "container": "list",
           "values": [big], "candidates": [big]}),
-        ("uint64 ndarray avoids int64 inference", False,
+        ("uint64 ndarray avoids int64/float64 inference", False,
          {"api": "series", "dtype": "uint64", "container": "uint64_array",
           "values": [big], "candidates": [1378774140726870528]}),
         ("int64 Series is unaffected", False,
@@ -49,17 +52,28 @@ def _wrap_candidates(candidates, container):
     raise ValueError(container)
 
 
+def _make_values(values, dtype):
+    import numpy as np
+    import pandas as pd
+    if dtype in ("uint64", "UInt64"):
+        arr = np.array(values, dtype=np.uint64)
+        return pd.Series(arr, dtype=dtype)
+    return pd.Series(np.array(values, dtype=np.int64), dtype=dtype)
+
+
 def observed(p):
+    import numpy as np
     import pandas as pd
     cands = _wrap_candidates(p["candidates"], p["container"])
     api = p.get("api", "series")
     dtype = p.get("dtype", "uint64")
     if api == "series":
-        res = pd.Series(p["values"], dtype=dtype).isin(cands).tolist()
+        res = _make_values(p["values"], dtype).isin(cands).tolist()
     elif api == "dataframe":
-        res = pd.DataFrame({"a": pd.Series(p["values"], dtype=dtype)}).isin(cands)["a"].tolist()
+        res = pd.DataFrame({"a": _make_values(p["values"], dtype)}).isin(cands)["a"].tolist()
     elif api == "index":
-        res = pd.Index(p["values"], dtype=dtype).isin(cands).tolist()
+        raw = np.array(p["values"], dtype=np.uint64 if dtype in ("uint64", "UInt64") else np.int64)
+        res = pd.Index(raw, dtype=dtype).isin(cands).tolist()
     else:
         raise ValueError(api)
     return [bool(x) for x in res]

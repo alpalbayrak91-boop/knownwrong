@@ -7,13 +7,16 @@ def sample(rng: random.Random):
     method = rng.choice(["skew", "kurt"])
     container = rng.choice(["Series", "DataFrame"])
     dtype = rng.choice(["float64", "float32", "Float64"])
-    # Pick scales spanning well below, near, and well above pop_var = 1e-14 (std ~ 1e-7)
-    scale = rng.choice([1e-10, 1e-8, 3e-8, 5e-8, 1e-7, 1e-6, 1e-3, 1.0])
+    # Pick scales spanning far below (1e-16), near (1e-7), and well above pop_var = 1e-14.
+    scale = rng.choice([1e-16, 1e-12, 1e-10, 1e-8, 3e-8, 5e-8, 1e-7, 1e-6, 1e-3, 1.0])
+    offset = 0.0
+    if dtype != "float32" and scale >= 1e-8 and rng.random() < 0.25:
+        offset = rng.choice([1.0, -5.0])
     length = rng.randint(4, 9)
-    values = [round(rng.uniform(-4.0, 4.0), 3) * scale for _ in range(length)]
-    # Ensure distinct values so windows do not hit KWR-2026-0181 (constant windows).
+    values = [offset + round(rng.uniform(-4.0, 4.0), 3) * scale for _ in range(length)]
+    # Ensure distinct values so windows do not hit constant-window behavior.
     while len(set(values)) < length:
-        values = [round(rng.uniform(-4.0, 4.0), 3) * scale for _ in range(length)]
+        values = [offset + round(rng.uniform(-4.0, 4.0), 3) * scale for _ in range(length)]
     if rng.random() < 0.35:
         values[rng.randrange(length)] = None
     if kind == "expanding":
@@ -54,8 +57,17 @@ def applies(p):
 def workaround(p):
     import pandas as pd
 
-    scale = 1e8
-    scaled = [None if x is None else x * scale for x in p["values"]]
+    vals = p["values"]
+    clean = [x for x in vals if x is not None]
+    if len(clean) >= 2:
+        mean = math.fsum(clean) / len(clean)
+        max_dev = max(abs(x - mean) for x in clean)
+        if max_dev > 0.0:
+            scaled = [None if x is None else (x - mean) / max_dev for x in vals]
+        else:
+            scaled = vals
+    else:
+        scaled = vals
     obj = pd.DataFrame({"a": scaled}, dtype="float64") if p["container"] == "DataFrame" else pd.Series(scaled, dtype="float64")
     win = obj.expanding(min_periods=p["min_periods"]) if p["kind"] == "expanding" else obj.rolling(window=p["window"], min_periods=p["min_periods"])
     res = getattr(win, p["method"])()

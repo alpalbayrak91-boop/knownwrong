@@ -2,14 +2,14 @@ import random
 
 
 def sample(rng: random.Random):
-    other_cols = rng.randint(1, 3)
+    other_cols = rng.choice([1, 2, 3, 5])
     base_empty = rng.random() < 0.55
     if base_empty:
         base_cols, base_rows = 0, 0
     else:
         base_cols = other_cols
-        base_rows = rng.randint(0, 4)
-    other_rows = rng.choice([0, 1, 2, 3, 5])
+        base_rows = rng.choice([0, 1, 2, 4, 12])
+    other_rows = rng.choice([0, 1, 2, 3, 5, 12])
     return {
         "op": rng.choice(["vstack", "concat_vertical", "concat_diagonal"]),
         "in_place": rng.choice([False, True]),

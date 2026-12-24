@@ -3,13 +3,19 @@ import random
 
 def sample(rng: random.Random):
     api = rng.choice(["series", "dataframe"])
-    dtype = rng.choice(["string", "string", "object", "int64"])
+    dtype = rng.choice(["string", "string", "object", "int64", "float64", "bool", "Int64"])
     deep = rng.choice([True, True, False])
     n = rng.choice([0, 1, 2, 4, 6])
     if dtype == "int64":
         values = [rng.randint(-100, 100) for _ in range(n)]
+    elif dtype == "Int64":
+        values = [rng.choice([-10, 0, 1, 42, None]) for _ in range(n)]
+    elif dtype == "float64":
+        values = [round(rng.uniform(-10.0, 10.0), 2) for _ in range(n)]
+    elif dtype == "bool":
+        values = [rng.choice([True, False]) for _ in range(n)]
     else:
-        pool = ["", "a", "alpha", "hello world", None]
+        pool = ["", "a", "alpha", "hello world", "çğıöşü", "東京", None]
         values = [rng.choice(pool) for _ in range(n)]
     return {"api": api, "values": values, "dtype": dtype, "deep": deep}
 

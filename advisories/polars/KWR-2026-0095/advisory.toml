@@ -1,11 +1,11 @@
 id = "KWR-2026-0095"
 package = "polars"
-title = "strict=False keeps out-of-range ints as Int128 min or Float64 instead of null"
+title = "strict=False turns huge Python integers into wrong values instead of null"
 symbols = ["polars.Series", "polars.DataFrame", "polars.from_dicts"]
 keywords = { strict = false }
-condition = "Constructing Series, DataFrame, or from_dicts with strict=False and Python ints outside [-2**127, 2**128 - 1]. With dtype=Int128, ints in [-2**127 - 2**74, -2**127 - 1] silently become -2**127; without dtype, any such int widens the column to Float64 instead of null."
-consequence = "Out-of-range integers silently turn into the valid-looking Int128 minimum or imprecise Float64 values instead of null, with no error or warning."
-workaround = "Replace out-of-range Python integers with None before calling Series, DataFrame, or from_dicts with strict=False (keep [-2**127, 2**127 - 1] for Int128, or [-2**127, 2**128 - 1] when dtype is omitted)."
+condition = "Building a Series, DataFrame, or from_dicts with strict=False and Python integers outside [-2**127, 2**128 - 1] when dtype is omitted, String, Boolean (Series/DataFrame), Float64 (from_dicts), or Int128 (values in [-2**127 - 2**74, -2**127 - 1])."
+consequence = "Out-of-range integers silently become Float64 numbers, float-formatted strings, True, or the minimum Int128 value instead of null, with no error or warning."
+workaround = "Replace out-of-range Python integers with None before calling Series, DataFrame, or from_dicts with strict=False (keep [-2**127, 2**127 - 1] for Int128, or [-2**127, 2**128 - 1] for omitted dtype, String, Boolean, or from_dicts Float64)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/26659"

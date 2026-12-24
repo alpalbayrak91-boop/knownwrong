@@ -2,16 +2,18 @@ import random
 
 
 def sample(rng: random.Random):
-    n = rng.randint(3, 6)
-    groups = [rng.choice([1, 2]) for _ in range(n)]
+    n = rng.randint(1, 8)
+    ng = rng.choice([1, 2, 3])
+    gpool = rng.sample([-1, 1, 2, 3, 10], ng)
+    groups = [rng.choice(gpool) for _ in range(n)]
     dtype = rng.choice(["timedelta", "datetime", "datetime_utc"])
     method = rng.choice(["mean", "agg", "transform", "transform_callable"])
     target = rng.choice(["series", "frame"])
-    days = [rng.choice([0, 2, 4, 6, 8, 10]) for _ in range(n)]
+    days = [rng.randint(-50, 50) for _ in range(n)]
     mode = rng.choice(["mixed", "none", "all_nat_group"])
     if mode == "mixed":
         days[rng.randrange(n)] = None
-        if rng.random() < 0.35:
+        if n > 2 and rng.random() < 0.35:
             days[rng.randrange(n)] = None
     elif mode == "all_nat_group":
         g_nat = groups[0]

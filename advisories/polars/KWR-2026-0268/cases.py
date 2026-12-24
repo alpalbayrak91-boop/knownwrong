@@ -123,7 +123,7 @@ def expected(p):
                     if not allow_exact and rk == lk:
                         continue
                     dist = abs(rk - lk)
-                if best is None or dist < best[0]:
+                if best is None or ((dist < best[0]) if strategy == "forward" else (dist <= best[0])):
                     best = (dist, right["index"][j])
         result.append(None if best is None else best[1])
     return result

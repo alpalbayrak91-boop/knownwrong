@@ -1,4 +1,4 @@
-"""pandas isin() matches distinct 64-bit integers above 2**53 when promoted through float64."""
+"""pandas isin() matches distinct 64-bit integers beyond 2**53 in magnitude when promoted through float64."""
 
 
 def cases():
@@ -12,6 +12,12 @@ def cases():
         ("Index int64 vs float64 array, at 2**53", True,
          {"api": "index", "values": [9007199254740993], "dtype": "int64",
           "targets": [9007199254740992.0], "target_dtype": "float64"}),
+        ("Series Int64 negative vs float32 array, below -2**53", True,
+         {"api": "series", "values": [-9007199254740993], "dtype": "Int64",
+          "targets": [-9007199254740992.0], "target_dtype": "float32"}),
+        ("Series Float64 vs int64 array, at 2**53", True,
+         {"api": "series", "values": [9007199254740992.0], "dtype": "Float64",
+          "targets": [9007199254740993], "target_dtype": "int64"}),
         ("Series UInt64 vs int64 array, distinct above 2**53", True,
          {"api": "series", "values": [635554097106142143], "dtype": "UInt64",
           "targets": [635554097106142079], "target_dtype": "int64"}),
@@ -27,17 +33,34 @@ def cases():
     ]
 
 
-def observed(p):
+def _raw_array(vals, dtype):
     import numpy as np
+    low = dtype.lower()
+    if low == "uint64":
+        return np.array(vals, dtype=np.uint64)
+    if low == "int64":
+        return np.array(vals, dtype=np.int64)
+    if low == "uint32":
+        return np.array(vals, dtype=np.uint32)
+    if low == "int32":
+        return np.array(vals, dtype=np.int32)
+    if low == "float32":
+        return np.array(vals, dtype=np.float32)
+    return np.array(vals, dtype=np.float64)
+
+
+def observed(p):
     import pandas as pd
     api = p.get("api", "series")
-    targets = np.array(p["targets"], dtype=p["target_dtype"])
+    dtype = p["dtype"]
+    raw_v = _raw_array(p["values"], dtype)
+    targets = _raw_array(p["targets"], p["target_dtype"])
     if api == "series":
-        res = pd.Series(p["values"], dtype=p["dtype"]).isin(targets).tolist()
+        res = pd.Series(raw_v, dtype=dtype).isin(targets).tolist()
     elif api == "dataframe":
-        res = pd.DataFrame({"a": pd.Series(p["values"], dtype=p["dtype"])}).isin(targets)["a"].tolist()
+        res = pd.DataFrame({"a": pd.Series(raw_v, dtype=dtype)}).isin(targets)["a"].tolist()
     elif api == "index":
-        res = pd.Index(p["values"], dtype=p["dtype"]).isin(targets).tolist()
+        res = pd.Index(raw_v, dtype=dtype).isin(targets).tolist()
     else:
         raise ValueError(api)
     return [bool(x) for x in res]

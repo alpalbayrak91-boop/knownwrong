@@ -1,13 +1,14 @@
 id = "KWR-2026-0033"
 package = "pandas"
-title = "Series.truncate and DataFrame.truncate swap bounds when the axis has one unique value"
+title = "Series.truncate() and DataFrame.truncate() swap bounds when the axis has one unique label"
 symbols = [
     "pandas.Series.truncate",
     "pandas.DataFrame.truncate",
 ]
-condition = "From pandas 1.1.0 on, a Series or DataFrame axis has length > 1 with one unique value v, and truncate() is called with both bounds (before < after, before <= v <= after) or a single bound not equal to v."
-consequence = "Because a constant axis is both monotonic increasing and decreasing, truncate swaps before and after, silently dropping all rows inside the range or keeping all rows outside a single-sided bound."
-workaround = "Filter explicitly with boolean indexing on the axis, e.g. obj.loc[(obj.index >= before) & (obj.index <= after)], instead of calling truncate."
+condition = "The truncated Series or DataFrame axis has 2 or more entries that all share one label v (or length 1 in pandas 1.1.0), and truncate() receives two bounds with before < after and before <= v <= after, or a single bound different from v."
+consequence = "Because a constant axis satisfies monotonic-decreasing checks, truncate() swaps before and after, silently returning an empty result for an in-range slice or keeping all rows outside a one-sided bound."
+workaround = "Filter the target axis (obj.index for rows, obj.columns for axis=1) directly with boolean comparisons for whichever bounds are set, such as obj.loc[(ax >= before) & (ax <= after)] or obj.loc[ax >= before]."
+limits = "In pandas 1.1.0 specifically, single-element axes (length 1) also swap before and after; length 1 was fixed in 1.1.1 while multi-entry constant axes remained affected until 1.4.0."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/42365"

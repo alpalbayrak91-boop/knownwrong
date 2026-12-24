@@ -1,15 +1,15 @@
 id = "KWR-2026-0149"
 package = "pandas"
-title = "Rolling and Expanding skew/kurt return NaN for non-constant windows with population variance <= 1e-14"
+title = "rolling() and expanding() skew() and kurt() return NaN for very small values"
 symbols = [
     "pandas.core.window.rolling.Rolling.skew",
     "pandas.core.window.rolling.Rolling.kurt",
     "pandas.core.window.expanding.Expanding.skew",
     "pandas.core.window.expanding.Expanding.kurt",
 ]
-condition = "For Series or DataFrame rolling or expanding skew or kurt, a window has at least 3 non-missing values (skew) or 4 (kurt) that are not all equal, and their population variance is 1e-14 or less (for example, values varying at magnitude 1e-8 or smaller)."
-consequence = "An analyst sees NaN for every low-variance window and may silently drop those rows, although the scale-invariant skewness and kurtosis are well defined."
-workaround = "Multiply the series or frame by a positive constant such as 1e8 (or 1 / std) before calling skew() or kurt()."
+condition = "You call rolling() or expanding() skew() or kurt() on a Series or DataFrame, and a window has at least 3 non-missing distinct values for skew or 4 for kurt whose variance is 1e-14 or smaller."
+consequence = "Every low-variance window silently returns a missing value (NaN), even though skewness and kurtosis do not depend on the units or scale of the data. Downstream analysis may quietly drop those rows."
+workaround = "Center the data by subtracting its mean and divide by its standard deviation (or rescale the deviations to order 1) before calling skew() or kurt(). Both statistics are unchanged by shifting and positive rescaling."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/62946"

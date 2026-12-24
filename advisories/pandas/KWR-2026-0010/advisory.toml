@@ -11,9 +11,9 @@ symbols = [
     "pandas.Series.factorize",
     "pandas.Series.nunique",
 ]
-condition = "Object values contain matching tuples (including nested tuples) with distinct NaN objects, or complex numbers with NaN in real or imaginary parts. In MultiIndex.isin, a float level creates fresh NaN objects, so even a shared input NaN fails to match."
-consequence = "Membership tests silently return False for matching values, while unique, duplicated, factorize, and nunique treat identical NaN-bearing tuples as distinct."
-workaround = "Replace NaN values inside tuples (or complex components) with a shared sentinel before calling isin or deduplicating, or compare elementwise."
+condition = "Object-dtype values contain matching tuples (including nested tuples) with distinct NaN objects, or complex numbers with NaN. In MultiIndex.isin, this occurs when a matching NaN falls in a float level (object levels match correctly)."
+consequence = "Membership tests silently return False for matching values, unique and duplicated treat equal NaN tuples or complex numbers as distinct, and factorize and nunique do the same for NaN tuples."
+workaround = "Replace NaN values inside tuples or complex numbers with a shared placeholder value before calling isin or deduplicating, or compare elements separately."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/41836"

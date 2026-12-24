@@ -1,6 +1,6 @@
 id = "KWR-2026-0203"
 package = "polars"
-title = "top_k, bottom_k, and LazyFrame.sort().head() return smallest rows when selecting largest on a sorted column"
+title = "top_k, bottom_k, and LazyFrame.sort().head() return smallest rows on a sorted column"
 symbols = [
     "polars.DataFrame.top_k",
     "polars.DataFrame.bottom_k",
@@ -8,9 +8,9 @@ symbols = [
     "polars.LazyFrame.bottom_k",
     "polars.LazyFrame.sort",
 ]
-condition = "A single by column is marked sorted (from sort or set_sorted) with at least two distinct values, 0 < k < height, and the call asks for the largest rows: top_k(reverse=False), bottom_k(reverse=True), or LazyFrame.sort(descending=True).head(k)."
-consequence = "The call returns k valid rows from the opposite end of the column (the smallest rows instead of the largest), with no error or warning."
-workaround = "Sort eagerly without a pushed-down slice and then take head(k), or clear the sorted flag with set_sorted(False) before calling top_k or bottom_k."
+condition = "You select fewer rows than the table height using one sorted column with at least two distinct values, asking for the largest rows with top_k, bottom_k(reverse=True), or LazyFrame.sort(descending=True).head(k)."
+consequence = "The call silently returns valid rows from the opposite end of the column, giving the smallest rows instead of the largest."
+workaround = "Sort eagerly with DataFrame.sort(by, descending=True) and then call head(k) instead of top_k, bottom_k(reverse=True), or LazyFrame.sort().head(k)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/20719"

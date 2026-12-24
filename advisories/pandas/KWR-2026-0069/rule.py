@@ -7,6 +7,7 @@ def _split_top_level_alt(pat: str) -> list[str]:
     buf = []
     depth = 0
     in_class = False
+    class_first = -1
     i = 0
     while i < len(pat):
         ch = pat[i]
@@ -15,11 +16,12 @@ def _split_top_level_alt(pat: str) -> list[str]:
             i += 2
             continue
         if in_class:
-            if ch == "]":
+            if ch == "]" and i > class_first:
                 in_class = False
             buf.append(ch)
         elif ch == "[":
             in_class = True
+            class_first = i + 2 if (i + 1 < len(pat) and pat[i + 1] == "^") else i + 1
             buf.append(ch)
         elif ch == "(":
             depth += 1
@@ -39,33 +41,47 @@ def _split_top_level_alt(pat: str) -> list[str]:
 
 def sample(rng: random.Random):
     api = rng.choice(["series", "index"])
-    dtype = rng.choice(["string[pyarrow]", "arrow_string", "string[python]", "object"])
+    dtype = rng.choice(["string[pyarrow]", "arrow_string", "str", "string[python]", "object"])
     case = rng.choice([True, True, False])
     a = rng.choice(["foo", "cat", "ab", "red"])
     b = rng.choice(["bar", "dog", "cd", "blue"])
+    end_anchor = chr(36)
     pat_kind = rng.choice([
-        "bug_alt", "bug_alt_group1", "bug_alt_dollar",
-        "no_caret", "grouped", "both_caret", "single", "escaped_pipe",
+        "bug_alt",
+        "bug_alt_group1",
+        "bug_alt_end",
+        "bug_partial_3branch",
+        "bug_double_caret",
+        "no_caret",
+        "grouped",
+        "both_caret",
+        "char_class_leading_bracket",
+        "escaped_pipe",
     ])
     if pat_kind == "bug_alt":
         pat = f"^{a}|{b}"
     elif pat_kind == "bug_alt_group1":
         pat = f"^({a})|{b}"
-    elif pat_kind == "bug_alt_dollar":
-        pat = f"^{a}|{b}$"
+    elif pat_kind == "bug_alt_end":
+        pat = f"^{a}|{b}{end_anchor}"
+    elif pat_kind == "bug_partial_3branch":
+        pat = f"^{a}|^{b}|baz"
+    elif pat_kind == "bug_double_caret":
+        pat = f"^^{a}|{b}"
     elif pat_kind == "no_caret":
         pat = f"{a}|{b}"
     elif pat_kind == "grouped":
         pat = f"^(?:{a}|{b})"
     elif pat_kind == "both_caret":
         pat = f"^{a}|^{b}"
-    elif pat_kind == "single":
-        pat = f"^{a}"
+    elif pat_kind == "char_class_leading_bracket":
+        pat = rng.choice([r"^[]|a]b", r"^[^]|a]b", r"^[a|b]c"])
     else:
         pat = f"^{a}\\|{b}"
 
     pool = [
-        f"x{b}", f"z{b}y", b, a, f"x{a}", "zzz", f"{a}|{b}", f"x{a}|{b}",
+        f"x{b}", f"z{b}y", b, a, f"x{a}", "xbaz", "baz",
+        "xa]b", "]b", "ab", "xac", "zzz", f"{a}|{b}", f"x{a}|{b}",
     ]
     if not case:
         pool = [s.upper() if rng.random() < 0.5 else s for s in pool]
