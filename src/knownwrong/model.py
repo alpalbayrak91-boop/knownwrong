@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+import sys
 import tomllib
 from dataclasses import dataclass, field
 from datetime import date
@@ -22,9 +23,10 @@ KINDS = (
     "wrong conversion", "wrong join or match", "wrong numeric value", "wrong algebra", "wrong graph result",
 )
 TYPICAL = ("most", "some", "rare")                 # more than half, 5 to 50 percent, less than 5 percent of calls
-STDLIB = {
-    "bisect", "calendar", "cmath", "collections", "copy", "datetime", "decimal", "fractions", "functools", "heapq",
-    "itertools", "json", "math", "numbers", "operator", "re", "statistics", "string", "struct", "unicodedata",
+# Evidence must be independent of third-party code and must not reach out of its process.
+STDLIB = frozenset(sys.stdlib_module_names) - {
+    "asyncio", "ctypes", "ftplib", "http", "imaplib", "multiprocessing", "poplib", "smtplib", "socket", "socketserver",
+    "ssl", "subprocess", "telnetlib", "urllib", "webbrowser", "xmlrpc",
 }
 
 
