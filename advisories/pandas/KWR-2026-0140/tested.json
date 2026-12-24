@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 76
+     "wrong": 95
     },
     "other": {
-     "right": 324
+     "right": 305
     }
    },
    "python": "3.8.20",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 76
+    "right": 95
    },
-   "wrong_without_warning": 76
+   "wrong_without_warning": 95
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 76
+     "right": 95
     },
     "other": {
-     "right": 324
+     "right": 305
     }
    },
    "python": "3.8.20",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[0.0, 8.0], [0.0, 8.0], [0.0, 8.0]]",
-     "observed": "[[0.0, 8.0], [0.0, 8.0], [0.0, 8.0]]",
+     "expected": "[[99.0, 7.0], [99.0, 7.0], [99.0, 7.0]]",
+     "observed": "[[99.0, 7.0], [99.0, 7.0], [99.0, 7.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[8, 8, 8], [7, 4, 2]], 'dtypes': ['float64', 'int64'], 'unconsolidated': False, 'periods': 1, 'axis': 1, 'fill_value': 0}"
+     "payload": "{'cols': [[7, 7, 7], [6, 3, 1]], 'dtypes': ['uint8', 'int64'], 'unconsolidated': False, 'periods': 1, 'axis': 1, 'fill_value': 99}"
     },
     {
      "applies": true,
-     "expected": "[[0.0, 0.0, 2.0], [0.0, 0.0, 8.0], [0.0, 0.0, 9.0]]",
-     "observed": "[[0.0, 0.0, 2.0], [0.0, 0.0, 8.0], [0.0, 0.0, 9.0]]",
+     "expected": "[[99.0, 99.0, 9.0], [99.0, 99.0, 1.0], [99.0, 99.0, 5.0]]",
+     "observed": "[[99.0, 99.0, 9.0], [99.0, 99.0, 1.0], [99.0, 99.0, 5.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[2, 8, 9], [2, 3, 9], [7, 6, 8]], 'dtypes': ['float64', 'float64', 'float64'], 'unconsolidated': True, 'periods': 2, 'axis': 1, 'fill_value': 0}"
+     "payload": "{'cols': [[9, 1, 5], [0, 0, 0], [8, 0, 6]], 'dtypes': ['float64', 'uint8', 'int32'], 'unconsolidated': False, 'periods': 2, 'axis': 1, 'fill_value': 99}"
     },
     {
      "applies": true,
-     "expected": "[[2.0, 0.0, 0.0]]",
-     "observed": "[[2.0, 0.0, 0.0]]",
+     "expected": "[[0.0, 7.0, 7.0, 8.0]]",
+     "observed": "[[0.0, 7.0, 7.0, 8.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[6], [5], [2]], 'dtypes': ['int64', 'int64', 'int64'], 'unconsolidated': True, 'periods': -2, 'axis': 1, 'fill_value': 0}"
+     "payload": "{'cols': [[7], [7], [8], [3]], 'dtypes': ['int64', 'int64', 'int64', 'int64'], 'unconsolidated': True, 'periods': 1, 'axis': 1, 'fill_value': 0}"
     },
     {
      "applies": true,
-     "expected": "[[None, None, None, 5.0]]",
-     "observed": "[[None, None, None, 5.0]]",
+     "expected": "[[99.0, 99.0, 8.0], [99.0, 99.0, 6.0]]",
+     "observed": "[[99.0, 99.0, 8.0], [99.0, 99.0, 6.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[5], [8], [6], [8]], 'dtypes': ['float64', 'float64', 'float64', 'float64'], 'unconsolidated': True, 'periods': 3, 'axis': 1, 'fill_value': None}"
+     "payload": "{'cols': [[8, 6], [9, 0], [7, 3]], 'dtypes': ['uint8', 'uint8', 'uint8'], 'unconsolidated': True, 'periods': 2, 'axis': 'columns', 'fill_value': 99}"
     },
     {
      "applies": true,
-     "expected": "[[0.0, 4.0], [0.0, 8.0], [0.0, 2.0]]",
-     "observed": "[[0.0, 4.0], [0.0, 8.0], [0.0, 2.0]]",
+     "expected": "[[6.0, 99.0], [0.0, 99.0]]",
+     "observed": "[[6.0, 99.0], [0.0, 99.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[4, 8, 2], [7, 5, 9]], 'dtypes': ['float64', 'float64'], 'unconsolidated': True, 'periods': 1, 'axis': 1, 'fill_value': 0}"
+     "payload": "{'cols': [[3, 9], [6, 0]], 'dtypes': ['float64', 'float64'], 'unconsolidated': True, 'periods': -1, 'axis': 1, 'fill_value': 99}"
     },
     {
      "applies": true,
-     "expected": "[[0.0, 9.0], [0.0, 2.0]]",
-     "observed": "[[0.0, 9.0], [0.0, 2.0]]",
+     "expected": "[[99.0, 99.0, 99.0, 3.0], [99.0, 99.0, 99.0, 5.0]]",
+     "observed": "[[99.0, 99.0, 99.0, 3.0], [99.0, 99.0, 99.0, 5.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[9, 2], [6, 1]], 'dtypes': ['float64', 'int64'], 'unconsolidated': False, 'periods': 1, 'axis': 1, 'fill_value': 0}"
+     "payload": "{'cols': [[3, 5], [1, 3], [9, 6], [9, 3]], 'dtypes': ['float32', 'float32', 'int64', 'float64'], 'unconsolidated': False, 'periods': 3, 'axis': 1, 'fill_value': 99}"
     }
    ],
    "workaround": {
-    "right": 76
+    "right": 95
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "    a  b    c\n0 NaN  1  3.0\n1 NaN  2  4.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

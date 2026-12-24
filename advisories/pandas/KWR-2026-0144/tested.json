@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 107
+     "wrong": 91
     },
     "other": {
-     "right": 293
+     "right": 309
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 107
+    "right": 91
    },
-   "wrong_without_warning": 107
+   "wrong_without_warning": 91
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 107
+     "right": 91
     },
     "other": {
-     "right": 293
+     "right": 309
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, 1.0, None, 4.0, None]",
-     "observed": "[None, 1.0, None, 4.0, None]",
+     "expected": "[None, None, None]",
+     "observed": "[None, None, None]",
      "outcome": "right",
-     "payload": "{'unit': 'us', 'kind': 'timedelta', 'offsets': [0, 2, 5, 7, 10], 'values': [1, 8, 4, 7, 7], 'window': '2s', 'closed': 'left'}"
+     "payload": "{'unit': 'us', 'kind': 'timedelta', 'offsets': [0, 3, 6], 'values': [1, 7, 9], 'window': '2s', 'closed': 'neither'}"
     },
     {
      "applies": true,
-     "expected": "[9.0, 3.0, 2.0, 9.0, 5.0]",
-     "observed": "[9.0, 3.0, 2.0, 9.0, 5.0]",
+     "expected": "[None, 8.0, None]",
+     "observed": "[None, 8.0, None]",
      "outcome": "right",
-     "payload": "{'unit': 'us', 'kind': 'timedelta', 'offsets': [0, 1, 2, 5, 6], 'values': [9, 3, 2, 9, 5], 'window': '1s', 'closed': 'right'}"
+     "payload": "{'unit': 'us', 'kind': 'datetime', 'offsets': [0, 1, 4], 'values': [8, 3, 9], 'window': '1s', 'closed': 'left'}"
     },
     {
      "applies": true,
-     "expected": "[5.0, 7.0, 5.0, 9.0]",
-     "observed": "[5.0, 7.0, 5.0, 9.0]",
+     "expected": "[None, None, 4.0, 6.0, None]",
+     "observed": "[None, None, 4.0, 6.0, None]",
      "outcome": "right",
-     "payload": "{'unit': 's', 'kind': 'datetime', 'offsets': [0, 1, 3, 4], 'values': [5, 2, 3, 6], 'window': '3s', 'closed': 'right'}"
+     "payload": "{'unit': 'us', 'kind': 'datetime', 'offsets': [0, 3, 5, 5, 8], 'values': [9, 4, 2, 5, 6], 'window': '3s', 'closed': 'neither'}"
     },
     {
      "applies": true,
-     "expected": "[5.0, 10.0, 13.0]",
-     "observed": "[5.0, 10.0, 13.0]",
+     "expected": "[7.0, 3.0]",
+     "observed": "[7.0, 3.0]",
      "outcome": "right",
-     "payload": "{'unit': 'ms', 'kind': 'datetime', 'offsets': [0, 3, 4], 'values': [5, 5, 8], 'window': '3s', 'closed': 'both'}"
+     "payload": "{'unit': 's', 'kind': 'datetime', 'offsets': [0, 3], 'values': [7, 3], 'window': '1s', 'closed': 'both'}"
     },
     {
      "applies": true,
-     "expected": "[1.0, 4.0, 12.0, 11.0, 9.0]",
-     "observed": "[1.0, 4.0, 12.0, 11.0, 9.0]",
+     "expected": "[2.0, 4.0, 6.0]",
+     "observed": "[2.0, 4.0, 6.0]",
      "outcome": "right",
-     "payload": "{'unit': 'ms', 'kind': 'timedelta', 'offsets': [0, 2, 3, 4, 7], 'values': [1, 4, 8, 3, 9], 'window': '1s', 'closed': 'both'}"
+     "payload": "{'unit': 'us', 'kind': 'on_col', 'offsets': [0, 2, 3], 'values': [2, 4, 6], 'window': '1s', 'closed': 'right'}"
     },
     {
      "applies": true,
-     "expected": "[None, 7.0, None]",
-     "observed": "[None, 7.0, None]",
+     "expected": "[7.0, 2.0, 4.0, 8.0, 14.0, 10.0]",
+     "observed": "[7.0, 2.0, 4.0, 8.0, 14.0, 10.0]",
      "outcome": "right",
-     "payload": "{'unit': 'ms', 'kind': 'datetime', 'offsets': [0, 1, 4], 'values': [7, 2, 9], 'window': '2s', 'closed': 'neither'}"
+     "payload": "{'unit': 's', 'kind': 'timedelta', 'offsets': [0, 3, 4, 6, 8, 9], 'values': [7, 2, 2, 6, 8, 2], 'window': '3s', 'closed': 'right'}"
     }
    ],
    "workaround": {
-    "right": 107
+    "right": 91
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[1.0, 3.0, 5.0, 7.0, 9.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

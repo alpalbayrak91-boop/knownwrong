@@ -46,42 +46,42 @@
      "expected": "2",
      "observed": "2",
      "outcome": "right",
-     "payload": "{'fn': 'mi.join', 'how': 'inner', 'dtype': 'boolean', 'left': [[False, False], [True, True], [True, False]], 'right': [[True, False]]}"
+     "payload": "{'fn': 'mi.join', 'how': 'inner', 'dtype': 'Float32', 'left': [[1.0, 10.0], [2.0, 20.0], [2.0, 30.0]], 'right': [[2.0, 50.0]]}"
     },
     {
      "applies": true,
      "expected": "3",
      "observed": "3",
      "outcome": "right",
-     "payload": "{'fn': 'idx.join', 'how': 'inner', 'dtype': 'Int64', 'left': [1, 2], 'right': [1, 2, 2]}"
+     "payload": "{'fn': 'idx.join', 'how': 'inner', 'dtype': 'Int8', 'left': [1, 2], 'right': [1, 2, 2]}"
     },
     {
      "applies": true,
      "expected": "3",
      "observed": "3",
      "outcome": "right",
-     "payload": "{'fn': 'idx.join', 'how': 'left', 'dtype': 'Int64', 'left': [1, 2], 'right': [1, 1, 2, 3]}"
+     "payload": "{'fn': 'idx.join', 'how': 'left', 'dtype': 'Int8', 'left': [1, 2], 'right': [1, 1, 2, 3]}"
     },
     {
      "applies": true,
      "expected": "2",
      "observed": "2",
      "outcome": "right",
-     "payload": "{'fn': 'merge', 'how': 'inner', 'dtype': 'boolean', 'left': [[False, False], [False, True]], 'right': [[False, False], [True, True]]}"
-    },
-    {
-     "applies": true,
-     "expected": "3",
-     "observed": "3",
-     "outcome": "right",
-     "payload": "{'fn': 'mi.join', 'how': 'inner', 'dtype': 'boolean', 'left': [[False, False], [True, True]], 'right': [[False, False], [True, True], [True, False]]}"
+     "payload": "{'fn': 'idx.join', 'how': 'right', 'dtype': 'Float32', 'left': [2.0, 2.0, 3.0], 'right': [2.0]}"
     },
     {
      "applies": true,
      "expected": "4",
      "observed": "4",
      "outcome": "right",
-     "payload": "{'fn': 'idx.join', 'how': 'inner', 'dtype': 'Float64', 'left': [1.0, 2.0], 'right': [1.0, 1.0, 2.0, 2.0]}"
+     "payload": "{'fn': 'mi.join', 'how': 'left', 'dtype': 'Int64', 'left': [[1, 10], [2, 20], [3, 30]], 'right': [[1, 50], [1, 60], [2, 70]]}"
+    },
+    {
+     "applies": true,
+     "expected": "4",
+     "observed": "4",
+     "outcome": "right",
+     "payload": "{'fn': 'idx.join', 'how': 'inner', 'dtype': 'boolean', 'left': [False, False, True, True], 'right': [False, True]}"
     }
    ],
    "workaround": {
@@ -94,5 +94,5 @@
    "output": "2\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

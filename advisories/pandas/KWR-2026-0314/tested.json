@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 92
+     "wrong": 112
     },
     "other": {
-     "right": 308
+     "right": 288
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 92
+    "right": 112
    },
-   "wrong_without_warning": 92
+   "wrong_without_warning": 112
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 92
+     "right": 112
     },
     "other": {
-     "right": 308
+     "right": 288
     }
    },
    "python": "3.10.22",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[None, 12.0], [None, 14.0], [None, 13.0]]",
-     "observed": "[[None, 12.0], [None, 14.0], [None, 13.0]]",
+     "expected": "[[5.0, 10.0, 15.0], [5.0, 10.0, 15.0]]",
+     "observed": "[[5.0, 10.0, 15.0], [5.0, 10.0, 15.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[8, 8, 9], [4, 6, 4]], 'dtypes': ['float64', 'int64'], 'op': 'rolling', 'window': 2, 'axis': 'columns'}"
+     "payload": "{'cols': [[5, 5], [5, 5], [5, 5]], 'dtypes': ['int8', 'uint8', 'float64'], 'op': 'expanding', 'window': 2, 'axis': 1}"
     },
     {
      "applies": true,
-     "expected": "[[None, 6.0, 10.0, 18.0], [None, 16.0, 10.0, 12.0]]",
-     "observed": "[[None, 6.0, 10.0, 18.0], [None, 16.0, 10.0, 12.0]]",
+     "expected": "[[None, 7.0, 11.0, 13.0], [None, 13.0, 17.0, 17.0]]",
+     "observed": "[[None, 7.0, 11.0, 13.0], [None, 13.0, 17.0, 17.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[5, 9], [1, 7], [9, 3], [9, 9]], 'dtypes': ['int32', 'float64', 'int32', 'int32'], 'op': 'rolling', 'window': 2, 'axis': 1}"
+     "payload": "{'cols': [[3, 4], [4, 9], [7, 8], [6, 9]], 'dtypes': ['float64', 'uint8', 'int8', 'uint8'], 'op': 'rolling', 'window': 2, 'axis': 1}"
     },
     {
      "applies": true,
-     "expected": "[[1.0, 1.75], [2.0, 1.25]]",
-     "observed": "[[1.0, 1.75], [2.0, 1.25]]",
+     "expected": "[[5.0, 12.0, 13.0, 21.0], [1.0, 9.0, 11.0, 17.0]]",
+     "observed": "[[5.0, 12.0, 13.0, 21.0], [1.0, 9.0, 11.0, 17.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[1, 2], [2, 1]], 'dtypes': ['float64', 'int32'], 'op': 'ewm', 'window': 2, 'axis': 1}"
+     "payload": "{'cols': [[5, 1], [7, 8], [1, 2], [8, 6]], 'dtypes': ['int32', 'int16', 'uint8', 'float64'], 'op': 'expanding', 'window': 2, 'axis': 'columns'}"
     },
     {
      "applies": true,
-     "expected": "[[1.0, 9.0, 18.0, 25.0], [4.0, 7.0, 8.0, 12.0]]",
-     "observed": "[[1.0, 9.0, 18.0, 25.0], [4.0, 7.0, 8.0, 12.0]]",
+     "expected": "[[3.0, 9.0], [8.0, 15.0]]",
+     "observed": "[[3.0, 9.0], [8.0, 15.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[1, 4], [8, 3], [9, 1], [7, 4]], 'dtypes': ['int32', 'int64', 'int64', 'float64'], 'op': 'expanding', 'window': 2, 'axis': 1}"
+     "payload": "{'cols': [[3, 8], [6, 7]], 'dtypes': ['int8', 'int16'], 'op': 'expanding', 'window': 2, 'axis': 'columns'}"
     },
     {
      "applies": true,
-     "expected": "[[7.0, 7.75], [5.0, 2.0], [9.0, 6.75]]",
-     "observed": "[[7.0, 7.75], [5.0, 2.0], [9.0, 6.75]]",
+     "expected": "[[None, 7.0, 4.0]]",
+     "observed": "[[None, 7.0, 4.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[7, 5, 9], [8, 1, 6]], 'dtypes': ['int32', 'int64'], 'op': 'ewm', 'window': 2, 'axis': 'columns'}"
+     "payload": "{'cols': [[7], [0], [4]], 'dtypes': ['float64', 'int64', 'int64'], 'op': 'rolling', 'window': 2, 'axis': 1}"
     },
     {
      "applies": true,
-     "expected": "[[None, 5.0, 3.0], [None, 15.0, 13.0]]",
-     "observed": "[[None, 5.0, 3.0], [None, 15.0, 13.0]]",
+     "expected": "[[None, 1.0]]",
+     "observed": "[[None, 1.0]]",
      "outcome": "right",
-     "payload": "{'cols': [[3, 9], [2, 6], [1, 7]], 'dtypes': ['float64', 'float64', 'int32'], 'op': 'rolling', 'window': 2, 'axis': 1}"
+     "payload": "{'cols': [[1], [0]], 'dtypes': ['int16', 'uint8'], 'op': 'rolling', 'window': 2, 'axis': 'columns'}"
     }
    ],
    "workaround": {
-    "right": 92
+    "right": 112
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "    a    b     c\n0 NaN  4.0   8.0\n1 NaN  6.0  10.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

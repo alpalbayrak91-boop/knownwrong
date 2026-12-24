@@ -9,7 +9,8 @@
      "wrong": 99
     },
     "other": {
-     "right": 132
+     "right": 131,
+     "wrong": 1
     }
    },
    "python": "3.13.18",
@@ -62,7 +63,7 @@
    "workaround": {
     "right": 268
    },
-   "wrong_without_warning": 99
+   "wrong_without_warning": 100
   },
   "example": {
    "ok": true,
@@ -78,7 +79,8 @@
      "right": 268
     },
     "other": {
-     "right": 132
+     "right": 131,
+     "wrong": 1
     }
    },
    "python": "3.13.18",
@@ -131,12 +133,12 @@
    "workaround": {
     "right": 268
    },
-   "wrong_without_warning": 0
+   "wrong_without_warning": 1
   },
   "example": {
    "ok": true,
    "output": "[10, 20, 20] [8, 9, 7]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

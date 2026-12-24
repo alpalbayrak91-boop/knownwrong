@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 101
+     "wrong": 87
     },
     "other": {
-     "right": 299
+     "right": 313
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 101
+    "right": 87
    },
-   "wrong_without_warning": 101
+   "wrong_without_warning": 87
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 101
+     "right": 87
     },
     "other": {
-     "right": 299
+     "right": 313
     }
    },
    "python": "3.9.25",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[6, 4, 2]",
-     "observed": "[6, 4, 2]",
+     "expected": "[9, 3, 3]",
+     "observed": "[9, 3, 3]",
      "outcome": "right",
-     "payload": "{'kind': 'df', 'idx': [4, 2, 6], 'level': 0, 'asc': [False], 'axis': 1}"
+     "payload": "{'kind': 'df', 'idx': [3, 3, 9], 'level': [0], 'asc': [False], 'axis': 0}"
     },
     {
      "applies": true,
-     "expected": "[8, 4]",
-     "observed": "[8, 4]",
+     "expected": "[2.5, 1.5, -1.5, -1.5]",
+     "observed": "[2.5, 1.5, -1.5, -1.5]",
      "outcome": "right",
-     "payload": "{'kind': 'index', 'idx': [4, 8], 'level': [0], 'asc': [False], 'axis': 0}"
+     "payload": "{'kind': 'series', 'idx': [-1.5, 1.5, 2.5, -1.5], 'level': 0, 'asc': [False], 'axis': 0}"
     },
     {
      "applies": true,
-     "expected": "[8, 5, 1, 1]",
-     "observed": "[8, 5, 1, 1]",
+     "expected": "[9, 5, 1, -2, -2]",
+     "observed": "[9, 5, 1, -2, -2]",
      "outcome": "right",
-     "payload": "{'kind': 'index', 'idx': [1, 8, 1, 5], 'level': [0], 'asc': [False], 'axis': 0}"
+     "payload": "{'kind': 'index', 'idx': [5, 1, -2, 9, -2], 'level': 0, 'asc': [False], 'axis': 0}"
     },
     {
      "applies": true,
-     "expected": "[9, 9, 8, 6]",
-     "observed": "[9, 9, 8, 6]",
+     "expected": "[9, 5, 3, 1]",
+     "observed": "[9, 5, 3, 1]",
      "outcome": "right",
-     "payload": "{'kind': 'series', 'idx': [9, 9, 6, 8], 'level': 0, 'asc': [False], 'axis': 0}"
+     "payload": "{'kind': 'index', 'idx': [9, 3, 1, 5], 'level': [0], 'asc': [False], 'axis': 0}"
     },
     {
      "applies": true,
-     "expected": "[3, 2]",
-     "observed": "[3, 2]",
+     "expected": "[1, -2, -2]",
+     "observed": "[1, -2, -2]",
      "outcome": "right",
-     "payload": "{'kind': 'index', 'idx': [3, 2], 'level': [0], 'asc': [False], 'axis': 0}"
+     "payload": "{'kind': 'series', 'idx': [1, -2, -2], 'level': [0], 'asc': [False], 'axis': 0}"
     },
     {
      "applies": true,
-     "expected": "[6, 3]",
-     "observed": "[6, 3]",
+     "expected": "[2.5, 1.5, 1.5, -1.5, -1.5]",
+     "observed": "[2.5, 1.5, 1.5, -1.5, -1.5]",
      "outcome": "right",
-     "payload": "{'kind': 'series', 'idx': [3, 6], 'level': [0], 'asc': [False], 'axis': 0}"
+     "payload": "{'kind': 'df', 'idx': [1.5, 2.5, -1.5, -1.5, 1.5], 'level': [0], 'asc': [False], 'axis': 1}"
     }
    ],
    "workaround": {
-    "right": 101
+    "right": 87
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "     v\nid    \n3   30\n2   10\n1   20\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 128
+     "wrong": 87
     },
     "other": {
-     "right": 272
+     "right": 313
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 128
+    "right": 87
    },
-   "wrong_without_warning": 128
+   "wrong_without_warning": 87
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "raises": 128
+     "raises": 87
     },
     "other": {
-     "right": 272
+     "right": 313
     }
    },
    "python": "3.14.11",
@@ -45,48 +45,48 @@
      "applies": true,
      "observed": "ValueError: melt output columns cannot contain duplicate names: ['variable']",
      "outcome": "raises",
-     "payload": "{'func': 'df.melt', 'columns': ['id', 'variable', 'a'], 'rows': [[8, 7, 4], [2, 8, 1]], 'id_vars': ['variable', 'id'], 'value_vars': ['a'], 'var_name': 'variable', 'value_name': 'val', 'ignore_index': True, 'multiindex': False}"
-    },
-    {
-     "applies": true,
-     "observed": "ValueError: melt output columns cannot contain duplicate names: ['a']",
-     "outcome": "raises",
-     "payload": "{'func': 'pd.melt', 'columns': ['id', 'a', 'b'], 'rows': [[3, 5, 2], [6, 9, 7]], 'id_vars': ['a'], 'value_vars': None, 'var_name': 'a', 'value_name': 'val', 'ignore_index': False, 'multiindex': False}"
-    },
-    {
-     "applies": true,
-     "observed": "ValueError: melt output columns cannot contain duplicate names: ['id']",
-     "outcome": "raises",
-     "payload": "{'func': 'pd.melt', 'columns': ['id', 'a', 'b'], 'rows': [[5, 7, 3], [3, 9, 4]], 'id_vars': ['id'], 'value_vars': ['b'], 'var_name': 'id', 'value_name': 'x', 'ignore_index': False, 'multiindex': False}"
+     "payload": "{'func': 'df.melt', 'columns': ['id', 'variable', 'a'], 'rows': [[8, 7, 4], [2, 8, 1]], 'id_vars': ['variable'], 'value_vars': ['a', 'id'], 'var_name': 'variable', 'value_name': 'val', 'ignore_index': True, 'multiindex': False}"
     },
     {
      "applies": true,
      "observed": "ValueError: melt output columns cannot contain duplicate names: ['x']",
      "outcome": "raises",
-     "payload": "{'func': 'pd.melt', 'columns': ['k', 'a', 'b', 'c'], 'rows': [[8, 1, 4, 3], [9, 3, 2, 9], [5, 1, 2, 2]], 'id_vars': ['c'], 'value_vars': None, 'var_name': 'x', 'value_name': 'x', 'ignore_index': True, 'multiindex': False}"
+     "payload": "{'func': 'pd.melt', 'columns': [['id', ''], ['g1', 'a'], ['g2', 'b'], ['g3', 'c']], 'rows': [[7, 4, 7, 1], [9, 4, 8, 8], [9, 4, 6, 4]], 'id_vars': [['id', '']], 'value_vars': [['g1', 'a'], ['g2', 'b']], 'var_name': ['x', 'x'], 'value_name': 'value', 'ignore_index': True, 'multiindex': True}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['x']",
+     "outcome": "raises",
+     "payload": "{'func': 'pd.melt', 'columns': [['id', ''], ['g1', 'a'], ['g2', 'b'], ['g3', 'c']], 'rows': [[4, 1, 5, 2]], 'id_vars': [['id', '']], 'value_vars': [['g1', 'a'], ['g2', 'b']], 'var_name': ['x', 'x'], 'value_name': 'value', 'ignore_index': False, 'multiindex': True}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['value']",
+     "outcome": "raises",
+     "payload": "{'func': 'pd.melt', 'columns': [['id', ''], ['g1', 'a'], ['g2', 'b'], ['g3', 'c']], 'rows': [[1, 5, 6, 8]], 'id_vars': [['id', '']], 'value_vars': None, 'var_name': ['x', 'value'], 'value_name': 'value', 'ignore_index': False, 'multiindex': True}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['x']",
+     "outcome": "raises",
+     "payload": "{'func': 'df.melt', 'columns': [['id', ''], ['g1', 'a'], ['g2', 'b'], ['g3', 'c']], 'rows': [[6, 4, 7, 5], [1, 6, 3, 6]], 'id_vars': [['id', '']], 'value_vars': [['g1', 'a'], ['g2', 'b'], ['g3', 'c']], 'var_name': ['x', 'x'], 'value_name': 'value', 'ignore_index': False, 'multiindex': True}"
     },
     {
      "applies": true,
      "observed": "ValueError: melt output columns cannot contain duplicate names: ['b']",
      "outcome": "raises",
-     "payload": "{'func': 'pd.melt', 'columns': ['k', 'a', 'b', 'c'], 'rows': [[5, 2, 3, 3]], 'id_vars': ['a', 'b'], 'value_vars': None, 'var_name': 'b', 'value_name': 'x', 'ignore_index': True, 'multiindex': False}"
-    },
-    {
-     "applies": true,
-     "observed": "ValueError: melt output columns cannot contain duplicate names: ['variable']",
-     "outcome": "raises",
-     "payload": "{'func': 'df.melt', 'columns': ['id', 'variable', 'a', 'b'], 'rows': [[8, 3, 9, 1]], 'id_vars': ['variable', 'b'], 'value_vars': None, 'var_name': 'variable', 'value_name': 'val', 'ignore_index': True, 'multiindex': False}"
+     "payload": "{'func': 'pd.melt', 'columns': ['id', 'a', 'b'], 'rows': [[4, 4, 1], [4, 7, 2], [5, 9, 2]], 'id_vars': ['id', 'b'], 'value_vars': None, 'var_name': 'b', 'value_name': 'x', 'ignore_index': True, 'multiindex': False}"
     }
    ],
    "workaround": {
-    "right": 128
+    "right": 87
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": false,
-   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0259/example.py\", line 8, in <module>\n    long_orders = orders.melt(id_vars=\"order_id\", var_name=\"order_id\")\n  File \"/tmp/kw-kbbrqer1/env/lib/python3.14/site-packages/pandas/core/frame.py\", line 14732, in melt\n    return melt(\n           ~~~~^\n        self,\n        ^^^^^\n    ...<5 lines>...\n        ignore_index=ignore_index,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).__finalize__(self, method=\"melt\")\n    ^\n  File \"/tmp/kw-kbbrqer1/env/lib/python3.14/site-packages/pandas/core/reshape/melt.py\", line 249, in melt\n    raise ValueError(f\"melt output columns cannot contain duplicate names: {dups}\")\nValueError: melt output columns cannot contain duplicate names: ['order_id']\n"
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0259/example.py\", line 8, in <module>\n    long_orders = orders.melt(id_vars=\"order_id\", var_name=\"order_id\")\n  File \"/tmp/kw-mqi5d059/env/lib/python3.14/site-packages/pandas/core/frame.py\", line 14732, in melt\n    return melt(\n           ~~~~^\n        self,\n        ^^^^^\n    ...<5 lines>...\n        ignore_index=ignore_index,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).__finalize__(self, method=\"melt\")\n    ^\n  File \"/tmp/kw-mqi5d059/env/lib/python3.14/site-packages/pandas/core/reshape/melt.py\", line 249, in melt\n    raise ValueError(f\"melt output columns cannot contain duplicate names: {dups}\")\nValueError: melt output columns cannot contain duplicate names: ['order_id']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

@@ -1,12 +1,12 @@
 {
  "affected": {
   "version": "1.0.2",
-  "verdict": "partial",
+  "verdict": "affected",
   "rule": {
    "condition": {
     "applies": {
-     "right": 168,
-     "wrong": 55
+     "right": 115,
+     "wrong": 108
     },
     "other": {
      "right": 177
@@ -28,14 +28,7 @@
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'n': 499, 'ones_at': [11], 'average_method': 'geometric', 'x_const': True, 'swap': False}"
-    },
-    {
-     "applies": true,
-     "expected": "0.0",
-     "observed": "0.0",
-     "outcome": "right",
-     "payload": "{'n': 501, 'ones_at': [110, 216, 496], 'average_method': 'min', 'x_const': True, 'swap': False}"
+     "payload": "{'n': 300, 'ones_at': [12], 'average_method': 'arithmetic', 'x_const': True, 'swap': True}"
     },
     {
      "applies": true,
@@ -49,20 +42,27 @@
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'n': 469, 'ones_at': [19, 435, 449], 'average_method': 'geometric', 'x_const': True, 'swap': True}"
+     "payload": "{'n': 301, 'ones_at': [137], 'average_method': 'min', 'x_const': True, 'swap': True}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'n': 501, 'ones_at': [176, 451, 468], 'average_method': 'geometric', 'x_const': True, 'swap': True}"
+     "payload": "{'n': 501, 'ones_at': [32, 204], 'average_method': 'arithmetic', 'x_const': True, 'swap': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'n': 301, 'ones_at': [16, 161, 283], 'average_method': 'arithmetic', 'x_const': True, 'swap': True}"
     }
    ],
    "workaround": {
     "right": 223
    },
-   "wrong_without_warning": 55
+   "wrong_without_warning": 101
   },
   "example": {
    "ok": true,
@@ -138,5 +138,5 @@
    "output": "0.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

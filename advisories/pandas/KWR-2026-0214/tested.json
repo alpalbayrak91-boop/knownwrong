@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 106
+     "wrong": 118
     },
     "other": {
-     "right": 294
+     "right": 282
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 106
+    "right": 118
    },
-   "wrong_without_warning": 106
+   "wrong_without_warning": 118
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 106
+     "right": 118
     },
     "other": {
-     "right": 294
+     "right": 282
     }
    },
    "python": "3.12.16",
@@ -43,24 +43,17 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[('2020-02-05', 4), ('2020-02-06', 6), ('2020-02-07', 5)]",
-     "observed": "[('2020-02-05', 4), ('2020-02-06', 6), ('2020-02-07', 5)]",
+     "expected": "[('2020-02-03', 3), ('2020-02-04', 1), ('2020-02-05', 1), ('2020-02-06', 1)]",
+     "observed": "[('2020-02-03', 3), ('2020-02-04', 1), ('2020-02-05', 1), ('2020-02-06', 1)]",
      "outcome": "right",
-     "payload": "{'start': '2020-02-04 09:00:00', 'periods': 15, 'freq_hours': 4, 'rule': 'B', 'closed': 'right', 'origin': 'end_day', 'label': None}"
+     "payload": "{'start': '2020-01-31 09:00:00', 'periods': 6, 'freq_hours': 24, 'rule': 'B', 'closed': 'right', 'origin': 'end', 'label': 'right'}"
     },
     {
      "applies": true,
-     "expected": "[('2020-02-10', 3), ('2020-02-11', 1), ('2020-02-12', 1)]",
-     "observed": "[('2020-02-10', 3), ('2020-02-11', 1), ('2020-02-12', 1)]",
+     "expected": "[('2020-02-05', 3), ('2020-02-06', 6), ('2020-02-07', 4)]",
+     "observed": "[('2020-02-05', 3), ('2020-02-06', 6), ('2020-02-07', 4)]",
      "outcome": "right",
-     "payload": "{'start': '2020-02-07 06:00:00', 'periods': 5, 'freq_hours': 24, 'rule': 'B', 'closed': None, 'origin': 'end_day', 'label': 'right'}"
-    },
-    {
-     "applies": true,
-     "expected": "[('2020-02-03', 9), ('2020-02-04', 6), ('2020-02-05', 2)]",
-     "observed": "[('2020-02-03', 9), ('2020-02-04', 6), ('2020-02-05', 2)]",
-     "outcome": "right",
-     "payload": "{'start': '2020-02-01 15:00:00', 'periods': 17, 'freq_hours': 4, 'rule': 'B', 'closed': None, 'origin': 'end_day', 'label': None}"
+     "payload": "{'start': '2020-02-04 15:00:00', 'periods': 13, 'freq_hours': 4, 'rule': 'C', 'closed': None, 'origin': 'end_day', 'label': None}"
     },
     {
      "applies": true,
@@ -71,21 +64,28 @@
     },
     {
      "applies": true,
-     "expected": "[('2020-02-05', 4)]",
-     "observed": "[('2020-02-05', 4)]",
+     "expected": "[('2020-02-10', 16), ('2020-02-11', 6), ('2020-02-12', 2)]",
+     "observed": "[('2020-02-10', 16), ('2020-02-11', 6), ('2020-02-12', 2)]",
      "outcome": "right",
-     "payload": "{'start': '2020-02-04 09:00:00', 'periods': 4, 'freq_hours': 1, 'rule': 'C', 'closed': None, 'origin': 'end_day', 'label': 'right'}"
+     "payload": "{'start': '2020-02-07 09:00:00', 'periods': 24, 'freq_hours': 4, 'rule': 'B', 'closed': 'right', 'origin': 'end_day', 'label': 'right'}"
     },
     {
      "applies": true,
-     "expected": "[('2020-01-31', 5)]",
-     "observed": "[('2020-01-31', 5)]",
+     "expected": "[('2020-02-03', 2), ('2020-02-04', 1), ('2020-02-05', 1)]",
+     "observed": "[('2020-02-03', 2), ('2020-02-04', 1), ('2020-02-05', 1)]",
      "outcome": "right",
-     "payload": "{'start': '2020-01-31 09:00:00', 'periods': 5, 'freq_hours': 4, 'rule': 'B', 'closed': 'right', 'origin': 'end_day', 'label': 'left'}"
+     "payload": "{'start': '2020-02-01 15:00:00', 'periods': 4, 'freq_hours': 24, 'rule': 'B', 'closed': 'right', 'origin': 'end', 'label': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[('2020-02-04', 1), ('2020-02-05', 1), ('2020-02-06', 1)]",
+     "observed": "[('2020-02-04', 1), ('2020-02-05', 1), ('2020-02-06', 1)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-04 06:00:00', 'periods': 3, 'freq_hours': 24, 'rule': 'B', 'closed': 'right', 'origin': 'epoch', 'label': None}"
     }
    ],
    "workaround": {
-    "right": 106
+    "right": 118
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2020-01-30     1\n2020-01-31    71\nFreq: B, dtype: int64\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

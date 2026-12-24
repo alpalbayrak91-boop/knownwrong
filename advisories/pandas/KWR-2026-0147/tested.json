@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 72
+     "wrong": 105
     },
     "other": {
-     "right": 328
+     "right": 295
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 72
+    "right": 105
    },
-   "wrong_without_warning": 72
+   "wrong_without_warning": 105
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 72
+     "right": 105
     },
     "other": {
-     "right": 328
+     "right": 295
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[864021901000000000, None, -863978098876543211, 864021901000000000]",
-     "observed": "[864021901000000000, None, -863978098876543211, 864021901000000000]",
+     "expected": "[864021901000001, None, -10000000000000001, 864021901000001]",
+     "observed": "[864021901000001, None, -10000000000000001, 864021901000001]",
      "outcome": "right",
-     "payload": "{'op': 'min', 'axis': 1, 'skipna': True, 'dtype': 'timedelta64[ns]', 'rows': [['10000 days 06:05:01'], ['NaT'], ['-10000 days 06:05:01.123456789'], ['10000 days 06:05:01']]}"
+     "payload": "{'op': 'min', 'axis': 1, 'skipna': True, 'dtype': 'timedelta64[us]', 'rows': [['10000 days 06:05:01.000001'], ['NaT'], [-10000000000000001], ['10000 days 06:05:01.000001']]}"
     },
     {
      "applies": true,
-     "expected": "[None, -863978098876543211]",
-     "observed": "[None, -863978098876543211]",
+     "expected": "[None, 10000000000000001]",
+     "observed": "[None, 10000000000000001]",
      "outcome": "right",
-     "payload": "{'op': 'min', 'axis': 1, 'skipna': True, 'dtype': 'timedelta64[ns]', 'rows': [['NaT'], ['-10000 days 06:05:01.123456789']]}"
+     "payload": "{'op': 'max', 'axis': 1, 'skipna': True, 'dtype': 'timedelta64[us]', 'rows': [['NaT', 'NaT', 'NaT'], [10000000000000001, 10000000000000001, '0 days 00:00:01.000001']]}"
     },
     {
      "applies": true,
-     "expected": "[1735689600000000001, 1000000000, None]",
-     "observed": "[1735689600000000001, 1000000000, None]",
+     "expected": "[None, 1000001, 10000000000000001, -10000000000000001]",
+     "observed": "[None, 1000001, 10000000000000001, -10000000000000001]",
      "outcome": "right",
-     "payload": "{'op': 'max', 'axis': 0, 'skipna': False, 'dtype': 'datetime64[ns]', 'rows': [['2025-01-01 00:00:00.000000001', '1969-12-31 23:59:59.999999999', 'NaT'], ['2025-01-01 00:00:00.000000001', '1970-01-01 00:00:01', 'NaT']]}"
+     "payload": "{'op': 'min', 'axis': 1, 'skipna': False, 'dtype': 'timedelta64[us]', 'rows': [['NaT'], ['0 days 00:00:01.000001'], [10000000000000001], [-10000000000000001]]}"
     },
     {
      "applies": true,
-     "expected": "[1000000000, 1713259200123456789, 1713259200123456789, None]",
-     "observed": "[1000000000, 1713259200123456789, 1713259200123456789, None]",
+     "expected": "[None, -10000000000000001]",
+     "observed": "[None, -10000000000000001]",
      "outcome": "right",
-     "payload": "{'op': 'max', 'axis': 1, 'skipna': True, 'dtype': 'datetime64[ns]', 'rows': [['1970-01-01 00:00:01', '1970-01-01 00:00:01'], ['1970-01-01 00:00:01', '2024-04-16 09:20:00.123456789'], ['1969-12-31 23:59:59.999999999', '2024-04-16 09:20:00.123456789'], ['NaT', 'NaT']]}"
+     "payload": "{'op': 'min', 'axis': 1, 'skipna': True, 'dtype': 'timedelta64[us]', 'rows': [['NaT'], [-10000000000000001]]}"
     },
     {
      "applies": true,
-     "expected": "[None, 1735689600000000001, 1713259200000000000]",
-     "observed": "[None, 1735689600000000001, 1713259200000000000]",
+     "expected": "[None, 864021901123456789, 864021901123456789]",
+     "observed": "[None, 864021901123456789, 864021901123456789]",
      "outcome": "right",
-     "payload": "{'op': 'max', 'axis': 0, 'skipna': True, 'dtype': 'datetime64[ns]', 'rows': [['NaT', '2024-04-16 09:20:00.123456789', '1969-12-31 23:59:59.999999999'], ['NaT', '2024-04-16 09:20:00', '2024-04-16 09:20:00'], ['NaT', '2025-01-01 00:00:00.000000001', '1969-12-31 23:59:59.999999999'], ['NaT', '1970-01-01 00:00:01', '2024-04-16 09:20:00']]}"
+     "payload": "{'op': 'min', 'axis': 0, 'skipna': True, 'dtype': 'timedelta64[ns]', 'rows': [['NaT', '10000 days 06:05:01.123456789', '10000 days 06:05:01.123456789'], ['NaT', '10000 days 06:05:01.123456789', '10000 days 06:05:01.123456789']]}"
     },
     {
      "applies": true,
-     "expected": "[1713259200123456789, None]",
-     "observed": "[1713259200123456789, None]",
+     "expected": "[None, -11676095999999999, 1713259200123456]",
+     "observed": "[None, -11676095999999999, 1713259200123456]",
      "outcome": "right",
-     "payload": "{'op': 'max', 'axis': 1, 'skipna': True, 'dtype': 'datetime64[ns]', 'rows': [['2024-04-16 09:20:00.123456789', '2024-04-16 09:20:00', '1969-12-31 23:59:59.999999999'], ['NaT', 'NaT', 'NaT']]}"
+     "payload": "{'op': 'min', 'axis': 0, 'skipna': False, 'dtype': 'datetime64[us]', 'rows': [['NaT', '1600-01-01 00:00:00.000001', '2300-01-01 00:00:00.000001'], ['NaT', '2024-04-16 09:20:00.123456', '2300-01-01 00:00:00.000001'], ['NaT', '2024-04-16 09:20:00.123456', '2024-04-16 09:20:00.123456']]}"
     }
    ],
    "workaround": {
-    "right": 72
+    "right": 105
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2024-04-16 09:20:00.123456789\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 108
+     "wrong": 91
     },
     "other": {
-     "right": 292
+     "right": 309
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 108
+    "right": 91
    },
-   "wrong_without_warning": 108
+   "wrong_without_warning": 91
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 108
+     "right": 91
     },
     "other": {
-     "right": 292
+     "right": 309
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[[9.0, 0.0], [-1.0, 0.0]], [[6.0, 0.0], [-1.0, 0.0]]]",
-     "observed": "[[[9.0, 0.0], [-1.0, 0.0]], [[6.0, 0.0], [-1.0, 0.0]]]",
+     "expected": "[[1.0, 0.0], [0.0, 0.0], [7.0, 0.0], [0.0, 0.0]]",
+     "observed": "[[1.0, 0.0], [0.0, 0.0], [7.0, 0.0], [0.0, 0.0]]",
      "outcome": "right",
-     "payload": "{'op': 'reindex', 'data': [[6], [9]], 'index': ['r0', 'r1'], 'columns': ['c0'], 'new_index': ['r1', 'r0'], 'new_columns': ['c0', 'c_new'], 'fill': -1, 'dtype': 'complex128'}"
+     "payload": "{'op': 'reindex', 'data': [[1], [0], [7]], 'index': ['r0', 'r1', 'r2'], 'columns': ['c0'], 'new_index': ['r0', 'r1', 'r2', 'r_new'], 'new_columns': ['c0', 'c_new'], 'fill': 0, 'dtype': 'uint8'}"
     },
     {
      "applies": true,
-     "expected": "[[[9.0, 0.0], [4.0, 0.0]], [[7.0, 0.0], [8.0, 0.0]], [[-1.0, 0.0], [-1.0, 0.0]]]",
-     "observed": "[[[9.0, 0.0], [4.0, 0.0]], [[7.0, 0.0], [8.0, 0.0]], [[-1.0, 0.0], [-1.0, 0.0]]]",
+     "expected": "[[4.0, 1.0], [5.0, 1.0], [1.0, 1.0]]",
+     "observed": "[[4.0, 1.0], [5.0, 1.0], [1.0, 1.0]]",
      "outcome": "right",
-     "payload": "{'op': 'reindex', 'data': [[9, 4, 9], [7, 8, 6]], 'index': ['r0', 'r1'], 'columns': ['c0', 'c1', 'c2'], 'new_index': ['r0', 'r1', 'r_new'], 'new_columns': ['c0', 'c1'], 'fill': -1, 'dtype': 'complex128'}"
+     "payload": "{'op': 'reindex', 'data': [[5], [4], [1]], 'index': ['r0', 'r1', 'r2'], 'columns': ['c0'], 'new_index': ['r1', 'r0', 'r2'], 'new_columns': ['c0', 'c_new'], 'fill': 1, 'dtype': 'uint32'}"
     },
     {
      "applies": true,
-     "expected": "[[1.0], [15.0]]",
-     "observed": "[[1.0], [15.0]]",
+     "expected": "[[4.0, 2.0, 3.0, 25.0], [25.0, 25.0, 25.0, 25.0]]",
+     "observed": "[[4.0, 2.0, 3.0, 25.0], [25.0, 25.0, 25.0, 25.0]]",
      "outcome": "right",
-     "payload": "{'op': 'reindex', 'data': [[1, 5]], 'index': ['r0'], 'columns': ['c0', 'c1'], 'new_index': ['r0', 'r_new'], 'new_columns': ['c0'], 'fill': 15, 'dtype': 'uint64'}"
+     "payload": "{'op': 'reindex', 'data': [[4, 2, 3]], 'index': ['r0'], 'columns': ['c0', 'c1', 'c2'], 'new_index': ['r0', 'r_new'], 'new_columns': ['c0', 'c1', 'c2', 'c_new'], 'fill': 25, 'dtype': 'uint8'}"
     },
     {
      "applies": true,
-     "expected": "[[[9.0, 0.0], [7.0, 0.0], [4.0, 0.0]], [[8.0, 0.0], [9.0, 0.0], [4.0, 0.0]], [[1.0, 0.0], [9.0, 0.0], [7.0, 0.0]], [[None, 0.0], [None, 0.0], [None, 0.0]]]",
-     "observed": "[[[9.0, 0.0], [7.0, 0.0], [4.0, 0.0]], [[8.0, 0.0], [9.0, 0.0], [4.0, 0.0]], [[1.0, 0.0], [9.0, 0.0], [7.0, 0.0]], [[None, 0.0], [None, 0.0], [None, 0.0]]]",
+     "expected": "[[[9.0, 0.0], [8.0, 0.0], [0.0, 0.0], [15.0, 0.0]], [[15.0, 0.0], [15.0, 0.0], [15.0, 0.0], [15.0, 0.0]]]",
+     "observed": "[[[9.0, 0.0], [8.0, 0.0], [0.0, 0.0], [15.0, 0.0]], [[15.0, 0.0], [15.0, 0.0], [15.0, 0.0], [15.0, 0.0]]]",
      "outcome": "right",
-     "payload": "{'op': 'reindex_like', 'data': [[7, 9, 4], [9, 8, 4], [9, 1, 7]], 'index': ['r0', 'r1', 'r2'], 'columns': ['c0', 'c1', 'c2'], 'new_index': ['r0', 'r1', 'r2', 'r_new'], 'new_columns': ['c1', 'c0', 'c2'], 'fill': None, 'dtype': 'complex64'}"
+     "payload": "{'op': 'reindex', 'data': [[9, 8, 0]], 'index': ['r0'], 'columns': ['c0', 'c1', 'c2'], 'new_index': ['r0', 'r_new'], 'new_columns': ['c0', 'c1', 'c2', 'c_new'], 'fill': 15, 'dtype': 'complex128'}"
     },
     {
      "applies": true,
-     "expected": "[[1.0, 25.0], [25.0, 25.0]]",
-     "observed": "[[1.0, 25.0], [25.0, 25.0]]",
+     "expected": "[[2.0, 25.0], [25.0, 25.0]]",
+     "observed": "[[2.0, 25.0], [25.0, 25.0]]",
      "outcome": "right",
-     "payload": "{'op': 'reindex', 'data': [[1]], 'index': ['r0'], 'columns': ['c0'], 'new_index': ['r0', 'r_new'], 'new_columns': ['c0', 'c_new'], 'fill': 25, 'dtype': 'float16'}"
+     "payload": "{'op': 'reindex', 'data': [[2]], 'index': ['r0'], 'columns': ['c0'], 'new_index': ['r0', 'r_new'], 'new_columns': ['c0', 'c_new'], 'fill': 25, 'dtype': 'uint32'}"
     },
     {
      "applies": true,
-     "expected": "[[[1.0, 0.0], [15.0, 0.0]], [[9.0, 0.0], [15.0, 0.0]]]",
-     "observed": "[[[1.0, 0.0], [15.0, 0.0]], [[9.0, 0.0], [15.0, 0.0]]]",
+     "expected": "[[[9.0, 0.0], [15.0, 0.0]]]",
+     "observed": "[[[9.0, 0.0], [15.0, 0.0]]]",
      "outcome": "right",
-     "payload": "{'op': 'reindex', 'data': [[9], [1]], 'index': ['r0', 'r1'], 'columns': ['c0'], 'new_index': ['r1', 'r0'], 'new_columns': ['c0', 'c_new'], 'fill': 15, 'dtype': 'complex128'}"
+     "payload": "{'op': 'reindex', 'data': [[9], [9]], 'index': ['r0', 'r1'], 'columns': ['c0'], 'new_index': ['r0'], 'new_columns': ['c0', 'c_new'], 'fill': 15, 'dtype': 'complex128'}"
     }
    ],
    "workaround": {
-    "right": 108
+    "right": 91
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "   q  w  e\na  1  2  0\nb  3  4  0\nc  0  0  0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }

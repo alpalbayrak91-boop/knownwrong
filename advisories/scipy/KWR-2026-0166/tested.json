@@ -88,7 +88,7 @@
     {
      "applies": true,
      "expected": "0.9991228331289748",
-     "observed": "0.9991228331289703",
+     "observed": "0.9991228331289702",
      "outcome": "right",
      "payload": "{'fn': 'sf', 'a': -10.45, 'b': -8.96, 'x': 90.29423957288762, 'loc': 100.0, 'scale': 1.0}"
     },
@@ -131,5 +131,5 @@
    "output": "truncnorm CDF at midpoint = 0.999975\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51641492006"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51646035525"
 }
