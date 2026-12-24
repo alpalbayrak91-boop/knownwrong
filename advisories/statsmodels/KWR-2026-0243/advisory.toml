@@ -1,6 +1,6 @@
 id = "KWR-2026-0243"
 package = "statsmodels"
-title = "eval_measures functions wrap integer differences or squares and return wrong results"
+title = "Error measures in eval_measures wrap around on narrow integer arrays"
 symbols = [
     "statsmodels.tools.eval_measures.mse",
     "statsmodels.tools.eval_measures.rmse",
@@ -14,10 +14,10 @@ symbols = [
     "statsmodels.tools.eval_measures.stde",
     "statsmodels.tools.eval_measures.iqr",
 ]
-condition = "Both inputs are integer arrays whose NumPy common dtype is too narrow to hold x1 - x2, abs(x1 - x2) for abs-based measures, or (x1 - x2)**2 for mse and rmse, so the intermediate result wraps around. For unsigned dtypes, any negative difference wraps."
-consequence = "The reported error measure is a plausible-looking but incorrect number that silently disagrees with the result for the same data converted to float64."
-workaround = "Convert both inputs to float64 before calling the function, for example mse(a.astype(float), b.astype(float))."
-right_by_chance = "Order-statistic measures (medianabs, medianbias, iqr, maxabs) can still match the true value when wrapped elements do not alter the selected quantile or maximum."
+condition = "Both inputs are integer arrays whose common integer type is too narrow to hold the elementwise differences, their absolute values (for abs-based measures), or their squares (for mse and rmse), causing silent wrap-around. For unsigned integer types, any negative difference wraps."
+consequence = "The returned error metric is a plausible-looking wrong number that silently disagrees with the result for the same data cast to 64-bit floats."
+workaround = "Convert both input arrays to float64 before calling the function, for example mse(a.astype(float), b.astype(float))."
+right_by_chance = "Order-statistic measures (medianabs, medianbias, iqr, maxabs) can still match if wrapped entries do not change the selected quantile or maximum; shift-invariant measures (vare, stde, iqr) also match if every element wraps by the exact same modulus (for example all differences negative in uint8)."
 limits = "On 0.15.0, rmspe also truncates integer percentage errors and emits a RuntimeWarning; rmse emits a RuntimeWarning and returns NaN if wrapped squared differences have a negative mean; boolean inputs raise TypeError."
 kind = "wrong aggregate"
 typical = "rare"

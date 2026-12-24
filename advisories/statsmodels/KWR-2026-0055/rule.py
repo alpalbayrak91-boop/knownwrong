@@ -3,13 +3,17 @@
 
 def sample(rng):
     n = rng.randint(18, 28)
-    level = rng.choice((-15.0, -5.0, 2.0, 10.0, 50.0))
-    y = [round(level + rng.uniform(-3.0, 3.0), 2) for _ in range(n)]
-    x = [round(rng.uniform(-5.0, 10.0), 2) for _ in range(n)]
     lags = rng.randint(1, 3)
     xlags = rng.randint(1, 3)
-    trend = rng.choice(("n", "c", "ct"))
+    trend = rng.choice(("n", "c", "t", "ct"))
     mode = rng.choice(("ardl", "ardl", "from_ardl", "direct_uecm"))
+    if rng.random() < 0.08:
+        y = [0.0] * n
+    else:
+        scale = rng.choice((1e-6, 1.0, 10.0, 50.0))
+        level = rng.choice((-1.5, -0.5, 0.2, 1.0)) * scale
+        y = [round(level + rng.uniform(-0.3, 0.3) * scale, 10) for _ in range(n)]
+    x = [round(rng.uniform(-5.0, 10.0), 2) for _ in range(n)]
     return {"y": y, "x": x, "lags": lags, "xlags": xlags, "mode": mode, "trend": trend}
 
 

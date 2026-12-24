@@ -1,16 +1,17 @@
 id = "KWR-2026-0101"
 package = "statsmodels"
-title = "Two-proportion score test, TOST, and score CI use wrong null MLE for nonzero risk differences"
+title = "Two-proportion score test, equivalence test, and score CI are wrong for nonzero risk differences"
 symbols = [
     "statsmodels.stats.proportion.score_test_proportions_2indep",
     "statsmodels.stats.proportion.test_proportions_2indep",
     "statsmodels.stats.proportion.tost_proportions_2indep",
     "statsmodels.stats.proportion.confint_proportions_2indep",
 ]
-condition = "Use compare='diff' with method='score' (or score_test_proportions_2indep) when value != 0, count2 < nobs2, and the constrained MLE is interior (for example 0 < count2 < nobs2). Also affects tost_proportions_2indep and confint_proportions_2indep with compare='diff' and method='score'."
-consequence = "The null proportions, score statistic, p-value, and score confidence interval look plausible but are wrong, which can flip borderline decisions at alpha=0.05."
-workaround = "Solve x1/(p0+d) - (n1-x1)/(1-p0-d) + x0/p0 - (n0-x0)/(1-p0) = 0 for p0 on (max(0, -d), min(1, 1-d)) with scipy.optimize.brentq and compute the Miettinen-Nurminen score statistic from p0 and p1 = p0 + d."
-limits = "Random tests cover score_test_proportions_2indep and test_proportions_2indep on moderate counts and |value| <= 0.2 (extreme near-boundary counts can emit RuntimeWarning/NaN in the buggy cubic); tost_proportions_2indep and confint_proportions_2indep call score_test_proportions_2indep directly."
+condition = "Comparing two proportions by difference (compare='diff') with the score method when the hypothesized difference is nonzero and the second group has fewer than 100% successes (count2 < nobs2)."
+consequence = "The estimated null proportions, score statistic, p-value, and score confidence interval look plausible but are wrong, which can flip borderline decisions at standard significance levels."
+workaround = "Solve the restricted score equation on (max(0, -value), min(1, 1 - value)) with root-finding, clamping to the boundary when the score does not change sign, then compute the score statistic from those null proportions."
+right_by_chance = "In test_proportions_2indep, when the observed difference equals the hypothesized difference, the score statistic is 0 regardless of the wrong variance. Extreme boundary counts (count1 = 0 or count1 = nobs1) can also emit a RuntimeWarning."
+limits = "Random tests cover score_test_proportions_2indep and test_proportions_2indep; tost_proportions_2indep and confint_proportions_2indep call score_test_proportions_2indep directly."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/statsmodels/statsmodels/issues/10269"

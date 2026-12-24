@@ -76,8 +76,32 @@ def _inv2(a):
             [-a[1][0] / det, a[0][0] / det]]
 
 
+def _solve(mat, rhs):
+    # Gaussian elimination with partial pivoting for k x k linear system.
+    k = len(mat)
+    m = len(rhs[0])
+    a = [row[:] for row in mat]
+    b = [row[:] for row in rhs]
+    for i in range(k):
+        pivot = max(range(i, k), key=lambda r: abs(a[r][i]))
+        a[i], a[pivot] = a[pivot], a[i]
+        b[i], b[pivot] = b[pivot], b[i]
+        diag = a[i][i]
+        for r in range(i + 1, k):
+            factor = a[r][i] / diag
+            for c in range(i, k):
+                a[r][c] -= factor * a[i][c]
+            for j in range(m):
+                b[r][j] -= factor * b[i][j]
+    sol = [[0.0] * m for _ in range(k)]
+    for i in range(k - 1, -1, -1):
+        for j in range(m):
+            sol[i][j] = (b[i][j] - sum(a[i][c] * sol[c][j] for c in range(i + 1, k))) / a[i][i]
+    return sol
+
+
 def _residualize(y, z):
-    beta = _mm(_inv2(_cross(z, z)), _cross(z, y))
+    beta = _solve(_cross(z, z), _cross(z, y))
     fitted = _mm(z, beta)
     return [[y[r][j] - fitted[r][j] for j in range(len(y[0]))]
             for r in range(len(y))]
@@ -98,7 +122,7 @@ def _detrend(y, order):
 
 def _trace(data, k_ar_diff, det_order):
     # Matches statsmodels coint_johansen's documented detrending and lag structure
-    # with the corrected lagged levels lx = endog[k_ar_diff:-1].
+    # with the corrected lagged levels lx = endog[k_ar_diff:-1] and all k_ar_diff lags.
     f = 0 if det_order >= 0 else -1
     endog = _detrend(data, det_order)
     dx_full = [[endog[t][j] - endog[t - 1][j] for j in range(2)]
@@ -109,7 +133,13 @@ def _trace(data, k_ar_diff, det_order):
     if k_ar_diff == 0:
         r0, r1 = dx, lx
     else:
-        z = _detrend(dx_full[k_ar_diff - 1 : len(dx_full) - 1], f)
+        t_len = len(dx)
+        z_cols = []
+        for lag in range(1, k_ar_diff + 1):
+            start = k_ar_diff - lag
+            lag_block = _detrend(dx_full[start : start + t_len], f)
+            z_cols.append(lag_block)
+        z = [[val for block in z_cols for val in block[r]] for r in range(t_len)]
         r0 = _residualize(dx, z)
         r1 = _residualize(lx, z)
 

@@ -3,23 +3,43 @@ import math
 
 
 def sample(rng):
-    n = rng.randint(36, 55)
-    a1 = rng.uniform(0.15, 0.55)
-    a2 = rng.uniform(-0.45, 0.35)
-    c12 = rng.uniform(-0.5, 0.5)
-    f1 = rng.uniform(0.6, 1.5)
-    f2 = rng.uniform(0.5, 1.3)
-    p1 = rng.uniform(0.0, 2.0)
-    p2 = rng.uniform(0.0, 2.0)
+    n = rng.randint(30, 65)
+    regime = rng.choice(("osc", "coint", "rw", "offset", "small"))
+    scale = 1e-4 if regime == "small" else 1.0
+    offset = rng.uniform(100.0, 400.0) if regime == "offset" else 0.0
     rows = []
-    x = 0.0
-    y = 0.0
-    for t in range(n):
-        x = a1 * x + math.sin(f1 * t + p1) + 0.3 * math.cos(0.41 * t + p2) + rng.gauss(0.0, 0.25)
-        y = a2 * y + c12 * x + math.cos(f2 * t + p2) - 0.25 * math.sin(0.37 * t + p1) + rng.gauss(0.0, 0.25)
-        rows.append([round(x, 6), round(y, 6)])
+    x = offset
+    y = offset
+    if regime == "osc":
+        a1 = rng.uniform(0.15, 0.55)
+        a2 = rng.uniform(-0.45, 0.35)
+        c12 = rng.uniform(-0.5, 0.5)
+        f1 = rng.uniform(0.6, 1.5)
+        f2 = rng.uniform(0.5, 1.3)
+        p1 = rng.uniform(0.0, 2.0)
+        p2 = rng.uniform(0.0, 2.0)
+        for t in range(n):
+            x = a1 * x + math.sin(f1 * t + p1) + 0.3 * math.cos(0.41 * t + p2) + rng.gauss(0.0, 0.25)
+            y = a2 * y + c12 * x + math.cos(f2 * t + p2) - 0.25 * math.sin(0.37 * t + p1) + rng.gauss(0.0, 0.25)
+            rows.append([round(x, 6), round(y, 6)])
+    else:
+        beta = rng.uniform(0.5, 2.0)
+        drift = rng.uniform(-0.15, 0.15) * scale
+        for _ in range(n):
+            ex = rng.gauss(0.0, 1.0) * scale
+            ey = rng.gauss(0.0, 1.0) * scale
+            if regime == "coint":
+                x = x + drift + ex
+                y = beta * x + 0.3 * (y - beta * x) + ey
+            elif regime == "rw":
+                x = x + drift + ex
+                y = y - drift + ey
+            else:
+                x = x + ex
+                y = 0.5 * y + 0.4 * x + ey
+            rows.append([x, y])
     det_order = rng.choice((-1, 0, 1))
-    k_ar_diff = rng.choice((0, 1))
+    k_ar_diff = rng.choice((0, 0, 1, 2, 3))
     return {"data": rows, "k_ar_diff": k_ar_diff, "det_order": det_order}
 
 

@@ -1,13 +1,14 @@
 id = "KWR-2026-0173"
 package = "statsmodels"
-title = "FrankCopula.tau and theta_from_tau return wrong values for small positive or negative parameters"
+title = "FrankCopula.tau and theta_from_tau lose accuracy or flip sign for small parameter values"
 symbols = [
     "statsmodels.distributions.copula.archimedean.FrankCopula.tau",
     "statsmodels.distributions.copula.archimedean.FrankCopula.theta_from_tau",
 ]
-condition = "FrankCopula.tau is called with nonzero theta where abs(theta) <= 0.25, either as an argument or via the constructor, or FrankCopula.theta_from_tau is called with nonzero abs(tau) <= 0.025. The float32 Debye cutoff shifts tau by about -4.8e-7 / theta**2."
-consequence = "An analyst modeling near-independent data silently gets negative or wildly wrong Kendall's tau (such as -47.68 instead of 1.11e-5 at theta=0.0001) and inverted theta values (0.0166 instead of 0.0009 at tau=0.0001)."
-workaround = "For abs(theta) <= 1, compute tau with the Taylor series theta/9 - theta**3/900 + theta**5/52920 - theta**7/2721600, and invert it for theta_from_tau."
+condition = "FrankCopula.tau is called with a nonzero theta between -0.31 and 0.31 (as an argument or in the constructor), or FrankCopula.theta_from_tau is called with a nonzero tau between -0.105 and 0.105."
+consequence = "When modeling weak dependence near independence, Kendall's tau can have the wrong sign or huge magnitude (such as -47.68 instead of 1.11e-5 at theta=0.0001), and theta_from_tau returns distorted dependence parameters."
+workaround = "For theta between -1 and 1, compute tau directly with the polynomial theta/9 - theta**3/900 + theta**5/52920 - theta**7/2721600, and invert that polynomial numerically for theta_from_tau when tau is between -0.11 and 0.11."
+limits = "Negative parameters below -1 for theta (or below -0.11 for tau) are excluded from the random test because statsmodels 0.14.0 has a separate bug there where the small-parameter formula is applied to all negative values."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/statsmodels/statsmodels/issues/8657"

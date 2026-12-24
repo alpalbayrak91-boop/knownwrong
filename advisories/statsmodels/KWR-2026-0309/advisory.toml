@@ -1,11 +1,11 @@
 id = "KWR-2026-0309"
 package = "statsmodels"
-title = "coint_johansen returns wrong eigenvalues and trace statistics for k_ar_diff=0"
+title = "Johansen cointegration test returns wrong eigenvalues and trace statistics when k_ar_diff is 0"
 symbols = ["statsmodels.tsa.vector_ar.vecm.coint_johansen", "statsmodels.tsa.vector_ar.vecm.select_coint_rank"]
-condition = "With k_ar_diff=0, for any det_order (-1, 0, 1), the levels regressor uses unlagged y_t instead of lagged y_{t-1}; k_ar_diff >= 1 is unaffected."
-consequence = "An analyst sees plausible but incorrect eigenvalues, trace and max-eigenvalue statistics, and select_coint_rank can choose the wrong cointegration rank while critical values still look normal."
-workaround = "For det_order -1 or 0, compute the likelihood-ratio statistics from VECM(..., k_ar_diff=0); for det_order=1 (not a VECM model), compute the Johansen residual moment matrices with lagged y_{t-1} directly."
-limits = "On statsmodels 0.15.0 with NumPy 2, vecm.py emits an unrelated ComplexWarning on every coint_johansen call regardless of k_ar_diff, which causes the silent-wrong gate to reject this entry even though the bug itself is silent."
+condition = "Calling coint_johansen or select_coint_rank with k_ar_diff=0 (no lagged differences), for any deterministic trend order (-1, 0, or 1). Calls with k_ar_diff >= 1 are unaffected."
+consequence = "Eigenvalues, trace statistics, and maximum-eigenvalue statistics are computed from unlagged instead of lagged levels, so select_coint_rank can pick the wrong cointegration rank while critical values look normal."
+workaround = "For det_order -1 or 0, compute the likelihood-ratio statistics from VECM(..., k_ar_diff=0); for det_order=1, compute the Johansen residual moment matrices using lagged levels directly."
+limits = "On statsmodels 0.15.0 with NumPy 2, vecm.py emits an unrelated ComplexWarning on every coint_johansen call regardless of k_ar_diff; the k_ar_diff=0 error itself produces no warning."
 keywords = { k_ar_diff = 0 }
 kind = "wrong statistic"
 typical = "rare"
