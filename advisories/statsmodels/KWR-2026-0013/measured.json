@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -99,18 +99,25 @@
    "expected": "143.29485685254963"
   },
   {
-   "name": "samplesize, ratio 0.5",
+   "name": "samplesize, ratio 0.5, one-sided",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "232.1774485310344",
-   "expected": "308.3172885856389"
+   "observed": "184.32387000884663",
+   "expected": "241.02368231503814"
   },
   {
-   "name": "samplesize, ratio 3",
+   "name": "power, ratio 2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "117.44087953899496",
-   "expected": "88.2474184038342"
+   "observed": "0.6808354949822752",
+   "expected": "0.8166794667439309"
+  },
+  {
+   "name": "power, ratio 0.5, one-sided",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.784730314695285",
+   "expected": "0.6555116369894464"
   },
   {
    "name": "samplesize, ratio 1",
@@ -120,18 +127,18 @@
    "expected": "198.96341328433098"
   },
   {
-   "name": "samplesize, ratio 1 other diff",
+   "name": "power, ratio 1",
    "trigger": false,
    "outcome": "right",
-   "observed": "137.91475313555492",
-   "expected": "137.91475313555478"
+   "observed": "0.6808354949822752",
+   "expected": "0.6808354949822755"
   },
   {
-   "name": "samplesize, ratio 1 power 0.9",
+   "name": "power, ratio 1, one-sided",
    "trigger": false,
    "outcome": "right",
-   "observed": "265.8559859362435",
-   "expected": "265.85598593624337"
+   "observed": "0.6101738736291482",
+   "expected": "0.6101738736291491"
   }
  ]
 }

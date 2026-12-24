@@ -3,10 +3,10 @@
  "last_affected": "1.9.0",
  "first_fixed": "1.10.0",
  "oldest_measured": "0.20.31",
- "newest_measured": "2.2.0",
+ "newest_measured": "1.44.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1297,61 +1297,68 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   }
  },
  "example_release": "1.9.0",
  "example": [
   {
-   "name": "parallel chunks meet 2 KB quoted first lines",
+   "name": "2003 rows, comma separator, default ignore_errors=False, n_threads=2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'height': 2004, 'digest': '031ee9f9afaa952a3e6fe5c07eb461eecbc4ee75a520697236c94587e098fd90'}",
-   "expected": "{'height': 2003, 'digest': 'cab33e2584a20d92a2f7667cd731c0786236566eb358d2159a7426351d9552e8'}"
+   "observed": "2004",
+   "expected": "2003"
   },
   {
-   "name": "parallel chunks meet 4 KB quoted first lines",
+   "name": "2003 rows, semicolon separator, ignore_errors=True, low_memory=True, n_threads=4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'height': 2004, 'digest': '927d266e5e2a75d77339a515c71e91395fff9b766dfa6a4163be63e9309e1631'}",
-   "expected": "{'height': 2003, 'digest': '7f6ee0af6255b57c096a83a263f9f193f89c182ed8dbd0b684df1952efeee7d3'}"
+   "observed": "2006",
+   "expected": "2003"
   },
   {
-   "name": "parallel chunks meet 8 KB quoted first lines",
+   "name": "2003 rows, larger 2 KB quoted first lines, n_threads=2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'height': 2004, 'digest': '3dbe2987962f96ca04101f6435d8ae9c1b7e4d19d2de641c837db4168d25ecce'}",
-   "expected": "{'height': 2003, 'digest': 'f50a36a5285abe2eee70bbf4303e551619858b8cd1cfbe6dc5a156bd051018db'}"
+   "observed": "2004",
+   "expected": "2003"
+  },
+  {
+   "name": "same multi-chunk CSV with n_threads=1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "2003",
+   "expected": "2003"
   },
   {
    "name": "quoted newline precedes the long padding",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'height': 2003, 'digest': 'f8be2259b811c56be8198bc3ae3910cac44745c27e62180df0905b4bc9b9c522'}",
-   "expected": "{'height': 2003, 'digest': 'f8be2259b811c56be8198bc3ae3910cac44745c27e62180df0905b4bc9b9c522'}"
+   "observed": "2003",
+   "expected": "2003"
   },
   {
-   "name": "same large fixed-width file without embedded newlines",
+   "name": "same large file without embedded newlines",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'height': 2003, 'digest': 'aca25b29cf1316d0a9fdede81144e96739b772ec93348a8301cd4ece4a4de69a'}",
-   "expected": "{'height': 2003, 'digest': 'aca25b29cf1316d0a9fdede81144e96739b772ec93348a8301cd4ece4a4de69a'}"
+   "observed": "2003",
+   "expected": "2003"
   },
   {
-   "name": "quoted newlines in an input too small to chunk",
+   "name": "quoted newlines in a small file (50 rows)",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'height': 3, 'digest': 'b083a59a5162e8ed1614260544a3516366167932cb31624de8253cdc93aefb18'}",
-   "expected": "{'height': 3, 'digest': 'b083a59a5162e8ed1614260544a3516366167932cb31624de8253cdc93aefb18'}"
+   "observed": "50",
+   "expected": "50"
   }
  ]
 }

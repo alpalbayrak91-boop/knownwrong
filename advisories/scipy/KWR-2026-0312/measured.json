@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51594037539",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
  "releases": {
   "1.3.2": {
    "verdict": "fixed",
@@ -196,53 +196,46 @@
  "example_release": "1.8.1",
  "example": [
   {
-   "name": "issue example: drop from 5 to 0",
+   "name": "issue example: CDF>0.5 at index 1 precedes CDF<=0.5 at index 2",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[-3.8328369418453034, -0.6473027147450692, -0.6473027147450686, -0.6473027147450692]",
-   "expected": "[-3.8328369418453034, -0.6473027147450667, -3.8328369418453034, -0.6473027147450667]"
+   "expected": "[-3.8328369418453034, -0.6473027147450691, -3.8328369418453034, -0.6473027147450691]"
   },
   {
-   "name": "single drop from 5 to 0",
+   "name": "increasing x with array p crossing 0.5 downward",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-0.6473027147450692, -0.6473027147450686]",
-   "expected": "[-0.6473027147450667, -3.8328369418453034]"
+   "observed": "[-0.11368838738154251, -0.11368838738154247]",
+   "expected": "[-0.11368838738154248, -8.243294949449265]"
   },
   {
-   "name": "drops among positive quantiles",
+   "name": "non-integer x with CDF>0.5",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-0.6473027147450692, -0.6473027147450686, -1.2602045591695046]",
-   "expected": "[-0.6473027147450667, -1.2602045591695041, -2.5408532601966543]"
+   "observed": "[-0.5476842687808977, -0.2169570548478677]",
+   "expected": "[-0.6473027147450691, -0.23276775007544923]"
   },
   {
-   "name": "integer n is affected too",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[-3.1940307848710865, -0.4484528895020867, -0.44845288950208717, -0.4484528895020867]",
-   "expected": "[-3.1940307848710865, -0.4484528895020865, -3.1940307848710865, -0.4484528895020865]"
-  },
-  {
-   "name": "sorted issue example has no drop",
+   "name": "sorted issue example: all CDF<=0.5 precede CDF>0.5",
    "trigger": false,
    "outcome": "right",
    "observed": "[-3.8328369418453034, -3.8328369418453034, -0.6473027147450692, -0.6473027147450692]",
-   "expected": "[-3.8328369418453034, -3.8328369418453034, -0.6473027147450667, -0.6473027147450667]"
+   "expected": "[-3.8328369418453034, -3.8328369418453034, -0.6473027147450691, -0.6473027147450691]"
   },
   {
-   "name": "sorted pair has no drop",
+   "name": "decreasing x where all entries have CDF<=0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-3.8328369418453034, -0.6473027147450692]",
-   "expected": "[-3.8328369418453034, -0.6473027147450667]"
+   "observed": "[-1.7722215044155172, -2.5408532601966547, -3.8328369418453034]",
+   "expected": "[-1.7722215044155165, -2.5408532601966543, -3.8328369418453034]"
   },
   {
-   "name": "increasing positive quantiles",
+   "name": "decreasing x where all entries have CDF>0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-2.5408532601966547, -1.2602045591695046, -0.6473027147450692]",
-   "expected": "[-2.5408532601966543, -1.2602045591695041, -0.6473027147450667]"
+   "observed": "[-0.00019013092408400864, -0.0018861182942004552, -0.01614598845633877]",
+   "expected": "[-0.00019013092408400837, -0.001886118294200455, -0.01614598845633876]"
   }
  ]
 }
