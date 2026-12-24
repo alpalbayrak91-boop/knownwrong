@@ -25,7 +25,7 @@ from packaging.specifiers import SpecifierSet
 from packaging.utils import parse_wheel_filename
 from packaging.version import InvalidVersion, Version
 
-from .model import Advisory
+from .model import RIGHT, WRONG, Advisory
 
 HARNESS = Path(__file__).with_name("harness.py")
 PYTHONS = [f"3.{m}" for m in range(8, 15)]
@@ -112,14 +112,17 @@ def environment(package: str, rel: Release, extra: Iterable[str], where: Path) -
     return error
 
 
-def _run(python: Path, file: Path, timeout: int) -> dict:
+ENV = {"PATH": "/usr/bin:/bin", "HOME": tempfile.gettempdir(), "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
+       "POLARS_MAX_THREADS": "2", "PYTHONHASHSEED": "0"}
+
+
+def _run(python: Path, file: Path, timeout: int, *rule: str, flag: str = "--rule") -> dict:
     """One evidence file in one fresh interpreter. Packages keep global state (caches, options, registered categories),
     so evidence that shares a process with other evidence can change its verdict."""
-    env = {"PATH": "/usr/bin:/bin", "HOME": tempfile.gettempdir(), "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
-           "POLARS_MAX_THREADS": "2", "PYTHONHASHSEED": "0"}
     try:
-        r = subprocess.run([str(python), "-B", str(HARNESS), str(file)], capture_output=True, text=True,
-                           timeout=timeout, env=env, cwd=tempfile.gettempdir())
+        args = [flag, str(file), *rule] if rule or flag != "--rule" else [str(file)]
+        r = subprocess.run([str(python), "-B", str(HARNESS), *args], capture_output=True, text=True,
+                           timeout=timeout, env=ENV, cwd=tempfile.gettempdir())
         out, note = r.stdout, r.stderr.strip()[-300:] or f"exit code {r.returncode}"
     except subprocess.TimeoutExpired:
         out, note = "", "timeout"
@@ -128,7 +131,70 @@ def _run(python: Path, file: Path, timeout: int) -> dict:
             d = json.loads(line[len("KNOWNWRONG "):])
             d.pop("file", None)
             return d
-    return {"verdict": "broken", "error": note, "cases": []}
+    return {"tested": 0, "error": note} if rule else {"verdict": "broken", "error": note, "cases": []}
+
+
+def _example(python: Path, file: Path, timeout: int = 120) -> dict:
+    """What the example prints, warnings included."""
+    try:
+        r = subprocess.run([str(python), "-B", str(file)], capture_output=True, text=True, timeout=timeout, env=ENV,
+                           cwd=tempfile.gettempdir())
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "output": "timeout"}
+    return {"ok": r.returncode == 0, "output": (r.stdout if r.returncode == 0 else r.stdout + r.stderr)[-1500:]}
+
+
+def probe(a: Advisory, variants: Path) -> list[tuple[str, dict]]:
+    """Run variants() on the last affected and the first fixed release: which neighbouring calls does the fix change?"""
+    known, out = {r.version: r for r in releases(a.package)}, []
+    for v in rule_releases(a):
+        box = Path(tempfile.mkdtemp(prefix="kw-"))
+        try:
+            error = environment(a.package, known[v], a.extra_packages, box / "env") if v in known else "not on PyPI any more"
+            out.append((v, {"variants": [], "error": error} if error else
+                        _run(box / "env" / "bin" / "python", variants.resolve(), 600, flag="--variants")))
+        finally:
+            shutil.rmtree(box, ignore_errors=True)
+    return out
+
+
+def rule_releases(a: Advisory) -> list[str]:
+    """The release that rule.py and example.py are tested on, and the first one after it that is no longer wrong."""
+    m = a.measured
+    return [v for v in (m["example_release"], m["first_fixed"]) if v] if m else []
+
+
+def test_rules(package: str, advisories: list[Advisory], n: int = 400, seed: int = 1) -> dict:
+    """{advisory id: {"affected": {...}, "fixed": {...}}} for advisories that have a rule.py."""
+    todo = [a for a in advisories if (a.path / "rule.py").exists() and rule_releases(a)]
+    known = {r.version: r for r in releases(package)} if todo else {}
+    jobs: dict[tuple[str, tuple[str, ...]], list[tuple[Advisory, str]]] = {}
+    for a in todo:
+        for v, role in zip(rule_releases(a), ("affected", "fixed"), strict=False):
+            jobs.setdefault((v, a.extra_packages), []).append((a, role))
+    out: dict[str, dict] = {a.id: {} for a in todo}
+
+    def one(python: Path, a: Advisory, role: str, version: str) -> None:
+        d = a.path.resolve()
+        out[a.id][role] = {"version": version, "verdict": _run(python, d / "cases.py", 180)["verdict"],
+                           "rule": _run(python, d / "cases.py", 600, str(d / "rule.py"), str(n), str(seed))}
+        if (d / "example.py").exists():
+            out[a.id][role]["example"] = _example(python, d / "example.py")
+
+    for (version, extra), group in jobs.items():
+        box = Path(tempfile.mkdtemp(prefix="kw-"))
+        try:
+            error = environment(package, known[version], extra, box / "env") if version in known else "not on PyPI any more"
+            if error:
+                for a, role in group:
+                    out[a.id][role] = {"version": version, "rule": {"tested": 0, "error": error}}
+                continue
+            with ThreadPoolExecutor(os.cpu_count() or 1) as pool:
+                list(pool.map(lambda x: one(box / "env" / "bin" / "python", *x, version), group))  # noqa: B023
+        finally:
+            shutil.rmtree(box, ignore_errors=True)
+        print(f"{package} {version}: rules of {len(group)} advisories", file=sys.stderr, flush=True)
+    return out
 
 
 def measure(package: str, advisories: list[Advisory], rels: list[Release], keep_cases: bool = True) -> dict:
@@ -156,7 +222,7 @@ def measure(package: str, advisories: list[Advisory], rels: list[Release], keep_
             finally:
                 shutil.rmtree(box, ignore_errors=True)
         done = {v: sum(1 for a in advisories if out[a.id].get(rel.version, {}).get("verdict") == v)
-                for v in ("affected", "partial", "fixed", "imprecise", "missing", "broken", "noenv")}
+                for v in (*WRONG, *RIGHT, "imprecise", "missing", "broken", "noenv")}
         print(f"{package} {rel.version} (Python {rel.python}): "
               + ", ".join(f"{n} {v}" for v, n in done.items() if n), file=sys.stderr, flush=True)
     return out
@@ -174,9 +240,9 @@ def merge(parts: Iterable[dict], advisories: list[Advisory], run_url: str = "") 
         if not rel:
             continue
         rel = dict(sorted(rel.items(), key=lambda kv: Version(kv[0])))
-        tested = {v: r for v, r in rel.items() if r["verdict"] in ("affected", "partial", "fixed")}
+        tested = {v: r for v, r in rel.items() if r["verdict"] in WRONG + RIGHT}
         bad = [v for v, r in rel.items() if r["verdict"] == "imprecise"]
-        hit = [v for v, r in tested.items() if r["verdict"] != "fixed"]
+        hit = [v for v, r in tested.items() if r["verdict"] in WRONG]
         if bad:
             problems.append(f"{a.id}: near misses are wrong on {', '.join(bad)}")
         if not hit:

@@ -18,11 +18,19 @@ Outcome of a case: "right", "wrong", "raises" (the call raised) or "missing" (th
 Outcome of a release:
 
     affected     every trigger case is wrong, every near miss is right
-    fixed        every case is right, or trigger cases raise instead of returning a wrong value
+    fixed        every case is right
+    raises       no case is wrong, but trigger cases raise an error instead of returning a value
     partial      only some trigger cases are wrong, near misses are right
     imprecise    a near miss is wrong: the documented condition is too narrow
     missing      the API does not exist in this release
     broken       the evidence itself failed
+
+A rule file (``rule.py``, next to ``cases.py``) states the documented condition and the workaround as code, so that
+they can be tested too, on many random inputs instead of a few chosen ones:
+
+    sample(rng)          -> a random payload for observed() and expected(); rng is a random.Random
+    applies(payload)     -> True if the documented condition holds, computed without the package
+    workaround(payload)  -> optional; what the documented workaround returns, in the same form as observed()
 """
 from __future__ import print_function
 
@@ -30,6 +38,7 @@ import importlib.util
 import json
 import math
 import os
+import random
 import sys
 import traceback
 import warnings
@@ -90,21 +99,23 @@ def load(path):
     return mod
 
 
-def run_case(mod, payload):
+def run_case(mod, payload, call=None):
+    """Compare one call with the correct value. ``call`` defaults to observed()."""
     same = getattr(mod, "same", default_same)
     want = mod.expected(payload)
     if not is_plain(want):
         raise TypeError("expected() must return plain Python data, got " + type(want).__name__)
+    call = call or mod.observed
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:
-            got = mod.observed(payload)
+            got = call(payload)
         except MISSING as e:
             return {"outcome": "missing", "observed": type(e).__name__ + ": " + str(e)[:200]}
         except Exception as e:  # noqa: BLE001 - any error raised by the package is a loud failure, not a silent one
             return {"outcome": "raises", "observed": type(e).__name__ + ": " + str(e)[:200]}
     if not is_plain(got):
-        raise TypeError("observed() must return plain Python data, got " + type(got).__name__)
+        raise TypeError(call.__name__ + "() must return plain Python data, got " + type(got).__name__)
     out = {"outcome": "right" if same(got, want) else "wrong", "observed": show(got), "expected": show(want)}
     notes = sorted({w.category.__name__ + ": " + str(w.message).strip().splitlines()[0][:160]
                     for w in caught if str(w.message).strip() and not issubclass(w.category, IGNORED)})
@@ -128,7 +139,70 @@ def verdict(results):
         return "affected"
     if any(o == "wrong" for o in trig):
         return "partial"
-    return "fixed"
+    return "raises" if any(o == "raises" for o in trig) else "fixed"
+
+
+def run_rule(cases_path, rule_path, n=400, seed=1):
+    """Test the documented condition and workaround on ``n`` different random payloads.
+
+    ``condition`` counts the outcomes of the package separately for payloads that meet the condition and for the rest.
+    On an affected release a perfect condition gives only "wrong" for the first and only "right" for the second; on a
+    fixed release everything is right. ``workaround`` counts the outcomes of the workaround on payloads that meet it.
+    """
+    try:
+        mod, rule = load(cases_path), load(rule_path)
+        rng, seen = random.Random(seed), set()
+        count = {"applies": {}, "other": {}}
+        around, silent, odd = {}, 0, []
+        for _ in range(20 * n):
+            if len(seen) >= n:
+                break
+            payload = rule.sample(rng)
+            if not is_plain(payload):
+                raise TypeError("sample() must return plain Python data")
+            key = repr(payload)
+            if key in seen:
+                continue
+            seen.add(key)
+            group = "applies" if rule.applies(payload) else "other"
+            r = run_case(mod, payload)
+            count[group][r["outcome"]] = count[group].get(r["outcome"], 0) + 1
+            if r["outcome"] == "wrong" and "warnings" not in r:
+                silent += 1
+            if r["outcome"] != ("wrong" if group == "applies" else "right") and len(odd) < 6:
+                odd.append(dict(r, payload=show(payload), applies=group == "applies"))
+            if group == "applies" and hasattr(rule, "workaround"):
+                w = run_case(mod, payload, rule.workaround)
+                around[w["outcome"]] = around.get(w["outcome"], 0) + 1
+                if w["outcome"] != "right" and sum("workaround" in o for o in odd) < 3:
+                    odd.append(dict(w, payload=show(payload), workaround=True))
+        return {"tested": len(seen), "seed": seed, "condition": count, "workaround": around, "wrong_without_warning": silent,
+                "unexpected": odd}
+    except BaseException as e:  # noqa: BLE001 - report, never hide
+        if isinstance(e, KeyboardInterrupt):
+            raise
+        return {"tested": 0, "error": "".join(traceback.format_exception(type(e), e, e.__traceback__)).strip()[-900:]}
+
+
+def run_variants(path):
+    """Results of variants() -> [(label, call)], to compare two releases. No statement about which one is right."""
+    out = []
+    try:
+        for label, call in load(path).variants():
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                try:
+                    got = call()
+                    got = got if is_plain(got) else "NOT PLAIN DATA: " + type(got).__name__
+                except Exception as e:  # noqa: BLE001
+                    got = "raises " + type(e).__name__ + ": " + str(e)[:160]
+            loud = sorted({w.category.__name__ for w in caught if not issubclass(w.category, IGNORED)})
+            out.append({"label": label, "result": show(got, 3000), "warnings": loud})
+    except BaseException as e:  # noqa: BLE001
+        if isinstance(e, KeyboardInterrupt):
+            raise
+        return {"variants": out, "error": "".join(traceback.format_exception(type(e), e, e.__traceback__)).strip()[-900:]}
+    return {"variants": out}
 
 
 def run(path):
@@ -150,7 +224,17 @@ def run(path):
 
 
 def main(argv):
-    """python harness.py cases.py [cases.py ...]  -> one JSON line per file"""
+    """python harness.py cases.py [cases.py ...]         -> one JSON line per file
+    python harness.py --rule cases.py rule.py N SEED  -> one JSON line
+    python harness.py --variants variants.py          -> one JSON line"""
+    if argv[:1] == ["--variants"]:
+        sys.stdout.write("KNOWNWRONG " + json.dumps(run_variants(argv[1])) + "\n")
+        return 0
+    if argv[:1] == ["--rule"]:
+        res = run_rule(argv[1], argv[2], int(argv[3]), int(argv[4]))
+        res["python"] = "%d.%d.%d" % sys.version_info[:3]
+        sys.stdout.write("KNOWNWRONG " + json.dumps(res, sort_keys=True) + "\n")
+        return 0
     for path in argv:
         res = run(path)
         res["file"] = path

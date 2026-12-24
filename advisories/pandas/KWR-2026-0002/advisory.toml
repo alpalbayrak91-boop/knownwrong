@@ -1,7 +1,7 @@
 id = "KWR-2026-0002"
 package = "pandas"
 title = "DataFrame() treats a non-dict Mapping (MappingProxyType, frozendict) as a list of keys, giving one column"
-symbols = []
+symbols = ["pandas.DataFrame"]
 condition = "The first argument is a Mapping that is not a dict subclass (e.g. types.MappingProxyType or Python 3.15's builtin frozendict) whose values are column-like sequences; pandas iterates the keys instead of using the mapping's items."
 consequence = "You get a valid-looking one-column frame numbered 0 holding the key names, so the wrong shape surfaces far from the constructor call."
 workaround = "Wrap the mapping in dict() before passing it: pd.DataFrame(dict(m))."

@@ -11,23 +11,23 @@ from datetime import date
 
 from packaging.version import Version
 
-from .model import Advisory
+from .model import RIGHT, WRONG, Advisory
 
 NOTE = "Not a security issue: a released version returned a wrong value without an error. "
 
 
 def _ranges(a: Advisory) -> list[dict]:
     """Turn per-release measurements into introduced/fixed events. Gaps in the measurement are not papered over:
-    an interval ends at the first release measured as fixed."""
+    an interval ends at the first release that no longer returned a wrong value."""
     m = a.measured
     rel = sorted(((Version(v), v, r["verdict"]) for v, r in m["releases"].items()
-                  if r["verdict"] in ("affected", "partial", "fixed")))
+                  if r["verdict"] in WRONG + RIGHT))
     events, inside, first = [], False, True
     for _, v, verdict in rel:
-        if verdict != "fixed" and not inside:
+        if verdict in WRONG and not inside:
             events.append({"introduced": "0" if first and m.get("oldest_is_affected") else v})
             inside = True
-        elif verdict == "fixed" and inside:
+        elif verdict in RIGHT and inside:
             events.append({"fixed": v})
             inside = False
         first = False
@@ -59,5 +59,6 @@ def to_osv(a: Advisory, base_url: str, modified: date | None = None) -> dict:
         "database_specific": {"informational": "wrong-result", "kind": a.kind, "typical": a.typical},
     }
     if a.withdrawn:
-        out["withdrawn"] = a.withdrawn
+        out["withdrawn"] = out["modified"] = a.withdrawn
+        out["details"] = f"Withdrawn: {a.withdrawn_reason}\n\n" + out["details"]
     return out

@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from knownwrong import harness
+from knownwrong import harness, model
 
 GOOD = '''
 def cases():
@@ -27,7 +27,7 @@ def run(tmp_path, observed):
     ("p * 10 if p == 2 else 11", "affected"),
     ("11", "imprecise"),
     ("p.missing", "missing"),
-    ("1 // 0 if p == 1 else 20", "fixed"),            # raising instead of answering wrongly is a fix
+    ("1 // 0 if p == 1 else 20", "raises"),           # no wrong value any more, but not the right one either
     ("object()", "broken"),                           # evidence must return plain data
 ])
 def test_verdicts(tmp_path, observed, verdict):
@@ -68,3 +68,53 @@ def test_runs_as_a_plain_script(tmp_path):
     f.write_text(GOOD.replace("{observed}", "p * 10"))
     out = subprocess.run([sys.executable, "-I", harness.__file__, str(f)], capture_output=True, text=True, check=True).stdout
     assert json.loads(out.removeprefix("KNOWNWRONG "))["verdict"] == "fixed"
+
+
+RULE = """
+def sample(rng):
+    return rng.randrange(1000)
+def applies(p):
+    return {applies}
+def workaround(p):
+    return {workaround}
+"""
+
+
+@pytest.mark.parametrize("applies, workaround, problems", [
+    ("p % 2 == 1", "p * 10", []),
+    ("p % 4 == 1", "p * 10", ["too narrow"]),
+    ("p % 2 == 1 or p > 500", "p * 10", ["too broad"]),
+    ("p % 2 == 1", "p * 10 if p < 900 else 0", ["workaround fails"]),
+    ("p == 1", "p * 10", ["too few", "too narrow"]),
+])
+def test_rule(tmp_path, applies, workaround, problems):
+    (tmp_path / "cases.py").write_text(GOOD.replace("{observed}", "p * 10 if p % 2 == 0 else 11"))
+    (tmp_path / "rule.py").write_text(RULE.replace("{applies}", applies).replace("{workaround}", workaround))
+    assert not model.check_rule((tmp_path / "rule.py").read_text())
+    r = harness.run_rule(str(tmp_path / "cases.py"), str(tmp_path / "rule.py"), 300)
+    found = model.rule_problems({"affected": {"version": "1", "rule": r}})
+    assert r["tested"] == 300 and len(found) == len(problems) and all(p in f for p, f in zip(problems, found, strict=True)), found
+
+
+def test_rule_checks_the_fixed_release_too(tmp_path):
+    (tmp_path / "cases.py").write_text(GOOD.replace("{observed}", "p * 10 if p % 2 == 0 else 11"))
+    (tmp_path / "rule.py").write_text(RULE.replace("{applies}", "p % 2 == 1").replace("{workaround}", "p * 10"))
+    r = harness.run_rule(str(tmp_path / "cases.py"), str(tmp_path / "rule.py"), 300)
+    found = model.rule_problems({"affected": {"version": "1", "rule": r}, "fixed": {"version": "2", "rule": r}})
+    assert len(found) == 1 and "still wrong on 2" in found[0]
+
+
+def test_a_failing_rule_is_reported(tmp_path):
+    (tmp_path / "cases.py").write_text(GOOD.replace("{observed}", "p * 10"))
+    (tmp_path / "rule.py").write_text("def sample(rng):\n    return object()\ndef applies(p):\n    return True\n")
+    assert "plain Python data" in harness.run_rule(str(tmp_path / "cases.py"), str(tmp_path / "rule.py"))["error"]
+
+
+@pytest.mark.parametrize("source, problem", [
+    ("def sample(rng): ...\n", "applies() is missing"),
+    ("def sample(rng): ...\ndef applies(p):\n    import numpy\n", "independent"),
+    ("def sample(rng): ...\ndef applies(p): ...\ndef workaround(p): return p._x\n", "private"),
+    ("def sample(rng): ...\ndef applies(p): ...\ndef workaround(p): return 1 if applies(p) else 2\n", "must not compute"),
+])
+def test_rule_source(source, problem):
+    assert any(problem in b for b in model.check_rule(source))

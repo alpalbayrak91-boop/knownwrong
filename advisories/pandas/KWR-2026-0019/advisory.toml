@@ -1,7 +1,7 @@
 id = "KWR-2026-0019"
 package = "pandas"
 title = "DataFrame.loc assignment with a MultiIndex row key ignores the order of the indexer list"
-symbols = []
+symbols = ["pandas.DataFrame.loc.__setitem__"]
 condition = "Assigning with df.loc[(level0, indexer), :] = values where the indexer is a list/Index of second-level labels given in an order different from their order in the frame's MultiIndex."
 consequence = "The right-hand-side rows are written to the sorted positions instead of the requested ones, so values land on the wrong rows with no error and the frame looks plausible."
 workaround = "Reindex the right-hand-side values to the frame's own order before assigning, or assign row by row with df.loc[(level0, label), :] = row."

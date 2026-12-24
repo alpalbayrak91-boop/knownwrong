@@ -31,7 +31,7 @@ packages = ["src/knownwrong"]
 force-include = { "advisories" = "knownwrong/advisories", "audits" = "knownwrong/audits" }
 
 [tool.ruff]
-line-length = 125
+line-length = 135
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]

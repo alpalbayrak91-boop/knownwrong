@@ -11,3 +11,5 @@ issue = "https://github.com/scipy/scipy/issues/14777"
 fixes = ["https://github.com/scipy/scipy/pull/14781", "https://github.com/scipy/scipy/pull/15253"]
 reported = 2021-09-27
 fixed = 2021-12-28
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Not silent: the call returns NaN together with a RuntimeWarning."
