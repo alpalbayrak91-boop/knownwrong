@@ -1,4 +1,4 @@
-"""polars.concat over Exprs returns values out of order instead of stacking them when the new streaming engine is on."""
+"""polars.concat over Exprs returns values out of order when the new streaming engine is on."""
 
 
 def cases():
@@ -14,18 +14,15 @@ def cases():
 
 
 def observed(p):
-    import os
-    os.environ["POLARS_AUTO_NEW_STREAMING"] = "1" if p["streaming"] else "0"
     import polars as pl
-    df = pl.DataFrame(p["cols"])
+    lf = pl.LazyFrame(p["cols"])
     exprs = [pl.col(c) for c in p["exprs"]]
-    out = df.select(pl.concat(exprs))
+    engine = "streaming" if p["streaming"] else "in-memory"
+    out = lf.select(pl.concat(exprs)).collect(engine=engine)
     return out.to_series().to_list()
 
 
 def expected(p):
-    # pl.concat of expressions stacks the columns one after another (vertical concatenation),
-    # as documented and as produced by the in-memory engine: all of column a, then all of b, ...
     result = []
     for c in p["exprs"]:
         result.extend(p["cols"][c])

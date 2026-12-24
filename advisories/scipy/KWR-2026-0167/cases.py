@@ -1,44 +1,82 @@
-"""scipy.ndimage.zoom with zoom=1 should be the identity but adds numerical noise."""
+"""scipy.ndimage.zoom with zoom=1 and prefilter=True should be the identity for
+spline orders 2 to 5, but adds round-off noise on affected releases."""
+import struct
 
 
 def cases():
-    cubic = {"zoom": 1, "order": 3, "dtype": "float64"}
+    cubic = {"zoom": 1, "order": 3, "dtype": "float64", "prefilter": True, "mode": "constant"}
     return [
-        ("2d float64, non-dyadic values", True,
+        ("2d float64, order=3, non-dyadic", True,
          dict(cubic, data=[[0.1, 0.2, 0.3], [0.7, 0.9, 1.1]])),
-        ("1d float64, thirds", True,
-         dict(cubic, data=[1.0 / 3.0, 2.0 / 3.0, 1.0, 4.0 / 3.0])),
+        ("1d float64, order=2, integers", True,
+         dict(cubic, data=[1.0, 2.0, 3.0, 4.0], order=2)),
+        ("1d float64, order=5, thirds", True,
+         dict(cubic, data=[1.0 / 3.0, 2.0 / 3.0, 1.0, 4.0 / 3.0], order=5)),
+        ("2d float64, constant 0.1, order=3", True,
+         dict(cubic, data=[[0.1, 0.1, 0.1], [0.1, 0.1, 0.1]])),
         ("3d float64, sequence of ones", True,
          dict(cubic, data=[[[0.1, 0.3], [0.5, 0.7]],
                            [[0.2, 0.4], [0.6, 0.8]]], zoom=[1, 1, 1])),
-        ("1d float64, integer-valued data", True,
-         dict(cubic, data=[1.0, 2.0, 3.0, 4.0])),
+        ("2d complex128, order=3", True,
+         dict(cubic, data=[[[0.1, 0.3], [0.2, 0.1]], [[0.7, 0.2], [0.9, 0.4]]], dtype="complex128")),
+        ("2d float32, order=3, reflect", True,
+         dict(cubic, data=[[4.0, 0.3, 2.0], [0.9, 0.6, 0.9]], dtype="float32", mode="reflect")),
+        ("1d float64, length 1, nearest", True,
+         dict(cubic, data=[1.0 / 3.0], order=3, mode="nearest")),
         ("same 2d data but order 0", False,
          dict(cubic, data=[[0.1, 0.2, 0.3], [0.7, 0.9, 1.1]], order=0)),
         ("same 1d data but order 1", False,
          dict(cubic, data=[1.0 / 3.0, 2.0 / 3.0, 1.0, 4.0 / 3.0], order=1)),
-        ("same integer-valued data but float32 output", False,
-         dict(cubic, data=[1.0, 2.0, 3.0, 4.0], dtype="float32")),
+        ("same 2d data but order 1, reflect", False,
+         dict(cubic, data=[[4.0, 0.3, 2.0], [0.9, 0.6, 0.9]], dtype="float32", order=1, mode="reflect")),
     ]
+
+
+def _to_array(p):
+    import numpy as np
+
+    if p["dtype"] == "complex128":
+        raw = np.asarray(p["data"], dtype=np.float64)
+        return raw[..., 0] + 1j * raw[..., 1]
+    return np.asarray(p["data"], dtype=getattr(np, p["dtype"]))
+
+
+def _to_plain(arr, dtype):
+    if dtype == "complex128":
+        import numpy as np
+        return np.stack([arr.real, arr.imag], axis=-1).tolist()
+    return arr.tolist()
+
+
+def _round_f32(x):
+    if isinstance(x, list):
+        return [_round_f32(v) for v in x]
+    return struct.unpack("f", struct.pack("f", float(x)))[0]
 
 
 def observed(p):
     import numpy as np
     from scipy.ndimage import zoom
-    data = np.asarray(p["data"], dtype=getattr(np, p["dtype"]))
-    return zoom(data, p["zoom"], order=p["order"], prefilter=True).tolist()
+
+    data = _to_array(p)
+    mode = p.get("mode", "constant")
+    prefilter = p.get("prefilter", True)
+    if p.get("use_output", False):
+        out = np.empty_like(data)
+        zoom(data, p["zoom"], output=out, order=p["order"], mode=mode, prefilter=prefilter)
+        return _to_plain(out, p["dtype"])
+    res = zoom(data, p["zoom"], order=p["order"], mode=mode, prefilter=prefilter)
+    return _to_plain(res, p["dtype"])
 
 
 def expected(p):
-    # The documentation says: "The array is zoomed using spline interpolation
-    # of the requested order." A factor of one gives output coordinates
-    # 0, 1, ..., n-1, exactly the input sample locations, so interpolation
-    # returns the original samples. Orders 0 and 1 also select those samples
-    # exactly; the float32 near miss stores these integer-valued samples exactly.
+    # For prefilter=True and zoom=1 (all ones), output coordinates match the input
+    # sample grid exactly, so zoom must return the input bit-for-bit in its dtype.
+    if p["dtype"] == "float32":
+        return _round_f32(p["data"])
     return p["data"]
 
 
 def same(a, b):
-    # Exact identity is the property under test, so do not hide ulp-sized
-    # changes with the default relative tolerance.
+    # Exact identity is the property under test, so do not hide ulp-sized changes.
     return a == b

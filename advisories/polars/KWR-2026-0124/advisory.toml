@@ -1,10 +1,14 @@
 id = "KWR-2026-0124"
 package = "polars"
-title = "Lazy pl.concat of two large distinct is_in filters on one source duplicates the second branch"
-symbols = ["polars.concat"]
-condition = "Two LazyFrames from the same source use distinct is_in filters on one column selecting different rows, with equal-length literal lists differing only in the first element and otherwise identical padding, then pl.concat and collect with the default optimizer; failures use 1001- and 1002-element lists."
-consequence = "The collected frame silently replaces the first branch's rows with a duplicate of the second branch's rows, so unique rows are lost and others repeated while the row count can still look right."
-workaround = "Collect with optimizations=pl.QueryOptFlags(comm_subplan_elim=False), or collect each branch eagerly before concatenating."
+title = "polars CSE merges distinct is_in filters with >=1000-element literals on a shared LazyFrame"
+symbols = [
+    "polars.Expr.is_in",
+    "polars.concat",
+    "polars.collect_all",
+]
+condition = "Two branches from the same LazyFrame filter the same column with is_in using distinct same-dtype literal lists or Series that each have length >= 1000 (even with different lengths or disjoint elements), and are collected together with comm_subplan_elim enabled (the default), selecting different rows."
+consequence = "Common subplan elimination merges the two branches into one, silently duplicating one branch's rows and dropping the other's without warning."
+workaround = "Disable common subplan elimination with collect(optimizations=pl.QueryOptFlags(comm_subplan_elim=False)) or collect_all(..., optimizations=pl.QueryOptFlags(comm_subplan_elim=False))."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/27556"

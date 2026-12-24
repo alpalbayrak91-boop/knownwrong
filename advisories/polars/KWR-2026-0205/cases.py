@@ -1,44 +1,67 @@
-"""polars.Series.clip ignores the scalar lower bound on rows where the Series upper bound is null."""
+"""polars.Series.clip and Expr.clip skip a scalar bound where the opposite Series bound is null."""
 
 
 def cases():
     return [
-        ("scalar lower, Series upper with null", True,
-         {"values": [0, 5, 8], "lower": 2, "upper": [None, 6, 7]}),
-        ("scalar lower, Series upper null on low value", True,
-         {"values": [1, 5], "lower": 3, "upper": [None, 6]}),
-        ("scalar lower, Series upper null on several low values", True,
-         {"values": [0, 1, 9], "lower": 4, "upper": [None, None, 8]}),
+        ("scalar lower, Series upper null, val < lower", True,
+         {"values": [0, 5, 8], "lower": 2, "upper": [None, 6, 7], "api": "Series", "dtype": "i64"}),
+        ("scalar upper, Series lower null, val > upper", True,
+         {"values": [8, 5, 2], "lower": [None, 1, 3], "upper": 6, "api": "Series", "dtype": "i64"}),
+        ("Expr scalar lower, Series upper null", True,
+         {"values": [1, 5], "lower": 3, "upper": [None, 6], "api": "Expr", "dtype": "i64"}),
+        ("Expr scalar upper, Series lower null, float64", True,
+         {"values": [9.5, 4.0], "lower": [None, 1.0], "upper": 6.0, "api": "Expr", "dtype": "f64"}),
         ("scalar lower, Series upper without nulls", False,
-         {"values": [0, 5, 8], "lower": 2, "upper": [4, 6, 7]}),
-        ("scalar lower, Series upper null but value already above lower", False,
-         {"values": [3, 5], "lower": 2, "upper": [None, 6]}),
-        ("scalar upper, Series lower null but value already below upper", False,
-         {"values": [0, 5, 8], "lower": [None, 1, 3], "upper": 4}),
+         {"values": [0, 5, 8], "lower": 2, "upper": [4, 6, 7], "api": "Series", "dtype": "i64"}),
+        ("scalar lower, Series upper null but val >= lower", False,
+         {"values": [3, 5], "lower": 2, "upper": [None, 6], "api": "Series", "dtype": "i64"}),
+        ("both bounds Series with nulls", False,
+         {"values": [0, 8, 5], "lower": [2, None, 1], "upper": [None, 6, 7], "api": "Series", "dtype": "i64"}),
     ]
 
 
 def observed(p):
     import polars as pl
-    s = pl.Series(p["values"])
-    lower = p["lower"] if isinstance(p["lower"], int) else pl.Series(p["lower"])
-    upper = p["upper"] if isinstance(p["upper"], int) else pl.Series(p["upper"])
-    return s.clip(lower_bound=lower, upper_bound=upper).to_list()
+
+    dt = pl.Float64 if p["dtype"] == "f64" else pl.Int64
+    s = pl.Series("a", p["values"], dtype=dt)
+    lo = p["lower"]
+    hi = p["upper"]
+    if p["api"] == "Series":
+        lo_arg = lo if not isinstance(lo, list) else pl.Series("lo", lo, dtype=dt)
+        hi_arg = hi if not isinstance(hi, list) else pl.Series("hi", hi, dtype=dt)
+        return s.clip(lower_bound=lo_arg, upper_bound=hi_arg).to_list()
+    cols = {"a": s}
+    if isinstance(lo, list):
+        cols["lo"] = pl.Series("lo", lo, dtype=dt)
+        lo_expr = pl.col("lo")
+    else:
+        lo_expr = lo
+    if isinstance(hi, list):
+        cols["hi"] = pl.Series("hi", hi, dtype=dt)
+        hi_expr = pl.col("hi")
+    else:
+        hi_expr = hi
+    return pl.DataFrame(cols).select(pl.col("a").clip(lower_bound=lo_expr, upper_bound=hi_expr))["a"].to_list()
 
 
 def expected(p):
-    # Documented rule (accepted issue #27086): "Null in one bound should disable
-    # clipping only on that side for that row, while the other non-null bound
-    # should continue to apply." Thus each non-null bound clamps independently.
     def at(bound, i):
-        return bound if isinstance(bound, int) else bound[i]
+        if bound is None:
+            return None
+        if isinstance(bound, list):
+            return bound[i]
+        return bound
 
     out = []
     for i, v in enumerate(p["values"]):
+        if v is None:
+            out.append(None)
+            continue
         lo, hi = at(p["lower"], i), at(p["upper"], i)
         if lo is not None and v < lo:
             v = lo
         if hi is not None and v > hi:
             v = hi
-        out.append(v)
+        out.append(float(v) if p["dtype"] == "f64" else v)
     return out

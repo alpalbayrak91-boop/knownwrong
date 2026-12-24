@@ -1,10 +1,11 @@
 id = "KWR-2026-0126"
 package = "polars"
-title = "polars.Series returns garbled nested strings for Arrow list<large_string> input"
-symbols = ["polars.Series"]
-condition = "An Arrow variable-size list array with a large_string child is passed directly to polars.Series(name, array), as happens with pl.Series(\"c\", s.to_arrow()) when s has dtype list[str]. The nested LargeUtf8 child is reinterpreted using the wrong string layout; flat strings, list<i64>, and struct children do not take this faulty path."
-consequence = "A round-tripped list[str] Series retains its expected dtype and outer length while its values become empty or NUL-filled garbage, making the corruption easy to overlook."
-workaround = "Use pl.DataFrame(s.to_frame().to_arrow()).to_series(0) for the round trip instead of passing s.to_arrow() directly to pl.Series."
+title = "polars.Series and pl.from_arrow corrupt nested string or binary values in Arrow large_list arrays"
+symbols = ["polars.Series", "polars.from_arrow"]
+condition = "A non-empty Arrow large_list array whose child (at any nesting depth) is string, large_string, binary, or large_binary is passed directly to pl.Series(...) or pl.from_arrow(...), as with s.to_arrow() on a list[str] Series. Regular 32-bit list, string_view, and numeric children are unaffected."
+consequence = "The imported Series keeps the expected dtype and outer length, but inner string or binary elements become empty or NUL-filled garbage without raising an error, and larger total byte lengths can panic or segfault."
+workaround = "Wrap the Arrow array in a single-column pyarrow Table and import via pl.from_arrow(pa.table({'c': arr})).to_series(0) instead of passing the array directly."
+limits = "The test sampler keeps cumulative string/binary byte lengths small (<= 10 bytes) because larger offsets are misinterpreted as out-of-line Utf8View/BinaryView pointers and crash the process with a panic or SIGSEGV on affected releases."
 kind = "wrong conversion"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28626"

@@ -1,10 +1,10 @@
 id = "KWR-2026-0184"
 package = "polars"
-title = "list.agg(pl.element().explode()) splits a two-value row across rows when the other row is empty"
-symbols = ["polars.Series.list.agg"]
-condition = "On a two-row Series with dtype List(List(Int64)), where each row contains one inner list, one inner list is empty and the other contains exactly two values, s.list.agg(pl.element().explode()) returns two one-value rows instead of preserving the empty and two-value rows."
-consequence = "The flattened values and their total count look correct, but one value is attached to the empty row and the other row is truncated, silently associating results with the wrong record."
-workaround = "Use `[[v for inner in row for v in inner] for row in s.to_list()]` instead of the affected aggregation."
+title = "list.agg(pl.element().explode()) misaligns rows when total exploded length equals total inner-list count"
+symbols = ["polars.Series.list.agg", "polars.Expr.list.agg"]
+condition = "On a List(List(T)) Series or Expr, list.agg(pl.element().explode(...)) is called when the total number of exploded elements across all rows equals the total number of inner lists, while at least one row changes length after exploding."
+consequence = "Polars reuses the original outer list offsets instead of recomputing per-row boundaries, silently shifting exploded values across neighboring rows while keeping the total element count unchanged."
+workaround = "Use list.eval(pl.element().explode(...)) instead of list.agg(pl.element().explode(...)), which preserves per-row boundaries."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30023"

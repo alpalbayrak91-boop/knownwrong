@@ -1,75 +1,113 @@
-"""Misordered multi-page Parquet string statistics can prune away empty strings."""
+"""Misordered multi-page Parquet string/binary statistics prune matching row groups."""
 
 
-def _uris(p):
-    # Unique, equally long values avoid prefix comparisons among the non-empty
-    # values. The two large non-empty sections guarantee data pages on both
-    # sides of the empty strings.
-    values = [
-        ("%05d:" % i) + p["fill"] * p["width"]
-        for i in range(p["n"])
-    ]
-    cut = len(values) // 2
-    return values[:cut] + [""] * p["empty"] + values[cut:]
-
-
-def _write_parquet(uris, page_size):
-    import os
-    import tempfile
-
-    import polars as pl
-
-    path = os.path.join(tempfile.mkdtemp(), "data.parquet")
-    pl.DataFrame(
-        {"URI": uris, "REMARK": ["NO URI"] * len(uris)}
-    ).write_parquet(
-        path,
-        compression="uncompressed",
-        statistics=True,
-        row_group_size=len(uris),
-        data_page_size=page_size,
-    )
-    return path
+def _build_data(p):
+    n = p.get("n", 200)
+    layout = p["layout"]
+    if layout == "min_empty":
+        vals = [f"m{i:04d}:" + "x" * 58 for i in range(n)] + [""] * p.get("count", 5)
+        target = ""
+    elif layout == "min_prefix":
+        vals = [f"ab{i:04d}:" + "z" * 57 for i in range(n)] + ["ab"] * p.get("count", 5)
+        target = "ab"
+    elif layout == "max_ext":
+        p1 = [f"a{i:04d}:" + "x" * 58 for i in range(n - 1)] + ["z0199"]
+        p2 = [f"b{i:04d}:" + "x" * 58 for i in range(80)] + ["z0199_ext"] * p.get("count", 3)
+        vals = p1 + p2
+        target = "z0199_ext"
+    elif layout == "min_first":
+        vals = [""] * p.get("count", 5) + [f"m{i:04d}:" + "x" * 58 for i in range(n)]
+        target = ""
+    elif layout == "max_first":
+        p2 = [f"b{i:04d}:" + "x" * 58 for i in range(80)] + ["z0199_ext"] * p.get("count", 3)
+        p1 = [f"a{i:04d}:" + "x" * 58 for i in range(n - 1)] + ["z0199"]
+        vals = p2 + p1
+        target = "z0199_ext"
+    else:  # no_prefix
+        vals = [f"b{i:04d}:" + "x" * 58 for i in range(120)] + [
+            f"a{i:04d}:" + "x" * 58 for i in range(120)
+        ]
+        target = vals[-1]
+    return vals, target
 
 
 def cases():
     return [
-        ("empty strings between non-empty data pages", True,
-         {"n": 10000, "width": 384, "empty": 1000, "fill": "x",
-          "page_size": 65536, "use_statistics": True, "query_last": False}),
-        ("larger pages and another non-empty value layout", True,
-         {"n": 9000, "width": 512, "empty": 777, "fill": "A",
-          "page_size": 131072, "use_statistics": True, "query_last": False}),
-        ("a single empty string in an interior page", True,
-         {"n": 12000, "width": 320, "empty": 1, "fill": "0",
-          "page_size": 32768, "use_statistics": True, "query_last": False}),
-        ("same values but only one data page", False,
-         {"n": 10000, "width": 384, "empty": 1000, "fill": "x",
-          "page_size": 16777216, "use_statistics": True, "query_last": False}),
-        ("same pages but statistics-based pruning disabled", False,
-         {"n": 10000, "width": 384, "empty": 1000, "fill": "x",
-          "page_size": 65536, "use_statistics": False, "query_last": False}),
-        ("multiple pages with no empty or prefix-related values", False,
-         {"n": 10000, "width": 384, "empty": 0, "fill": "x",
-          "page_size": 65536, "use_statistics": True, "query_last": True}),
+        ("empty string in later page, String, ==", True,
+         {"layout": "min_empty", "op": "==", "binary": False, "page_size": 4096,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 5}),
+        ("non-empty prefix 'ab' in later page, String, ==", True,
+         {"layout": "min_prefix", "op": "==", "binary": False, "page_size": 4096,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 5}),
+        ("extended max string in later page, String, >=", True,
+         {"layout": "max_ext", "op": ">=", "binary": False, "page_size": 4096,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 3}),
+        ("empty bytes in later page, Binary, ==", True,
+         {"layout": "min_empty", "op": "==", "binary": True, "page_size": 4096,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 5}),
+        ("same empty-string layout in single data page", False,
+         {"layout": "min_empty", "op": "==", "binary": False, "page_size": 1048576,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 5}),
+        ("same multi-page file with use_statistics=False", False,
+         {"layout": "min_empty", "op": "==", "binary": False, "page_size": 4096,
+          "write_stats": True, "use_stats": False, "pushdown": True, "count": 5}),
+        ("empty string in first page", False,
+         {"layout": "min_first", "op": "==", "binary": False, "page_size": 4096,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 5}),
+        ("multiple pages with no prefix-related min/max", False,
+         {"layout": "no_prefix", "op": "==", "binary": False, "page_size": 4096,
+          "write_stats": True, "use_stats": True, "pushdown": True, "count": 5}),
     ]
 
 
 def observed(p):
+    import os
+    import tempfile
     import polars as pl
 
-    uris = _uris(p)
-    target = uris[-1] if p["query_last"] else ""
-    path = _write_parquet(uris, p["page_size"])
-    lf = pl.scan_parquet(path, use_statistics=p["use_statistics"])
-    out = lf.filter(pl.col("URI") == target).collect()
-    return int(out.height)
+    vals, target = _build_data(p)
+    if p["binary"]:
+        vals = [v.encode() for v in vals]
+        target = target.encode()
+
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "data.parquet")
+        pl.DataFrame({"s": vals}).write_parquet(
+            path,
+            compression="uncompressed",
+            statistics=p["write_stats"],
+            row_group_size=len(vals),
+            data_page_size=p["page_size"],
+        )
+        lf = pl.scan_parquet(path, use_statistics=p["use_stats"])
+        op = p["op"]
+        if op == "==":
+            lf = lf.filter(pl.col("s") == target)
+        elif op == "<=":
+            lf = lf.filter(pl.col("s") <= target)
+        elif op == ">=":
+            lf = lf.filter(pl.col("s") >= target)
+        elif op == "<":
+            lf = lf.filter(pl.col("s") < (target + (b"0" if p["binary"] else "0")))
+        elif op == ">":
+            # Strictly between 'z0199' and 'z0199_ext'
+            bound = b"z0199" if p["binary"] else "z0199"
+            lf = lf.filter(pl.col("s") > bound)
+        out = lf.collect(predicate_pushdown=p["pushdown"])
+        return int(out.height)
 
 
 def expected(p):
-    uris = _uris(p)
-    target = uris[-1] if p["query_last"] else ""
-    # Documented filter rule: "Rows where the predicate evaluates to True are
-    # kept; rows where it evaluates to False or null are dropped." Equality
-    # with "" is ordinary string equality, not a missing-value test.
-    return sum(1 for uri in uris if uri == target)
+    vals, target = _build_data(p)
+    op = p["op"]
+    if op == "==":
+        return sum(1 for v in vals if v == target)
+    if op == "<=":
+        return sum(1 for v in vals if v <= target)
+    if op == ">=":
+        return sum(1 for v in vals if v >= target)
+    if op == "<":
+        return sum(1 for v in vals if v < target + "0")
+    if op == ">":
+        return sum(1 for v in vals if v > "z0199")
+    raise ValueError(op)

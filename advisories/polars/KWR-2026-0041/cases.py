@@ -1,47 +1,93 @@
-"""polars: Date -> Datetime('ns') silently wraps around for dates outside the ns range."""
-from datetime import date, datetime, timedelta
+"""polars: temporal cast to a finer unit silently wraps around on i64 overflow."""
+from datetime import date, datetime
 
-# Nanosecond timestamps are signed 64-bit integers counting from 1970-01-01.
-# The representable range is 1677-09-21 00:12:43.145224192 .. 2262-04-11 23:47:16.854775807,
-# so whole dates 1677-09-22 .. 2262-04-11 fit, and anything outside overflows.
-EPOCH = date(1970, 1, 1)
-NS_MIN = -(2 ** 63)
-NS_MAX = 2 ** 63 - 1
+EPOCH_DATE = date(1970, 1, 1)
+EPOCH_DT = datetime(1970, 1, 1)
+I64_MIN = -(2 ** 63)
+I64_MAX = 2 ** 63 - 1
+UNIT_SCALE = {"ms": 10 ** 3, "us": 10 ** 6, "ns": 10 ** 9}
 
 
 def cases():
     return [
-        ("below ns range", True, {"d": (1677, 9, 21), "unit": "ns"}),
-        ("above ns range", True, {"d": (2262, 4, 12), "unit": "ns"}),
-        ("far above ns range", True, {"d": (3000, 1, 1), "unit": "ns"}),
-        ("lower ns limit", False, {"d": (1677, 9, 22), "unit": "ns"}),
-        ("upper ns limit", False, {"d": (2262, 4, 11), "unit": "ns"}),
-        ("below ns range but microsecond unit fits", False, {"d": (1677, 9, 21), "unit": "us"}),
+        ("date below ns", True,
+         {"kind": "date", "vals": [[1677, 9, 21]], "from_unit": None, "to_unit": "ns", "api": "Series"}),
+        ("date above ns via Expr", True,
+         {"kind": "date", "vals": [[2262, 4, 12]], "from_unit": None, "to_unit": "ns", "api": "Expr"}),
+        ("datetime us->ns overflow", True,
+         {"kind": "datetime", "vals": [[9999, 1, 1, 0, 0, 0]], "from_unit": "us", "to_unit": "ns", "api": "Series"}),
+        ("duration ms->us overflow", True,
+         {"kind": "duration", "vals": [10 ** 16], "from_unit": "ms", "to_unit": "us", "api": "Expr"}),
+        ("date lower ns limit", False,
+         {"kind": "date", "vals": [[1677, 9, 22]], "from_unit": None, "to_unit": "ns", "api": "Series"}),
+        ("date to us fits", False,
+         {"kind": "date", "vals": [[1677, 9, 21]], "from_unit": None, "to_unit": "us", "api": "Series"}),
+        ("duration downscale ns->us", False,
+         {"kind": "duration", "vals": [10 ** 18], "from_unit": "ns", "to_unit": "us", "api": "Series"}),
     ]
+
+
+def _make_series(p):
+    import polars as pl
+
+    kind = p["kind"]
+    if kind == "date":
+        vals = [None if v is None else date(*v) for v in p["vals"]]
+        return pl.Series("x", vals, dtype=pl.Date), pl.Datetime(p["to_unit"])
+    if kind == "datetime":
+        vals = [None if v is None else datetime(*v) for v in p["vals"]]
+        return pl.Series("x", vals, dtype=pl.Datetime(p["from_unit"])), pl.Datetime(p["to_unit"])
+    return pl.Series("x", p["vals"], dtype=pl.Int64).cast(pl.Duration(p["from_unit"])), pl.Duration(p["to_unit"])
 
 
 def observed(p):
     import polars as pl
-    d = date(*p["d"])
-    s = pl.Series([d]).cast(pl.Datetime(p["unit"]))
-    return s[0].isoformat()
+
+    s, to_dt = _make_series(p)
+    if p["api"] == "Expr":
+        out = pl.DataFrame({"x": s}).select(pl.col("x").cast(to_dt, strict=False))["x"]
+    else:
+        out = s.cast(to_dt, strict=False)
+    if p["kind"] == "duration":
+        return out.cast(pl.Int64).to_list()
+    return [None if v is None else v.isoformat() for v in out.to_list()]
+
+
+def _to_ticks(kind, v, from_unit, to_unit):
+    if kind == "date":
+        d = date(*v)
+        ticks = (d - EPOCH_DATE).days * 86400 * UNIT_SCALE[to_unit]
+        return ticks, datetime(d.year, d.month, d.day).isoformat()
+    if kind == "datetime":
+        dt = datetime(*v)
+        delta = dt - EPOCH_DT
+        from_scale = UNIT_SCALE[from_unit]
+        to_scale = UNIT_SCALE[to_unit]
+        src_ticks = (delta.days * 86400 + delta.seconds) * from_scale + (delta.microseconds * from_scale // 10 ** 6)
+        if to_scale >= from_scale:
+            ticks = src_ticks * (to_scale // from_scale)
+        else:
+            ticks = int(src_ticks / (from_scale // to_scale))
+        return ticks, dt.isoformat()
+    from_scale = UNIT_SCALE[from_unit]
+    to_scale = UNIT_SCALE[to_unit]
+    if to_scale >= from_scale:
+        ticks = v * (to_scale // from_scale)
+    else:
+        ratio = from_scale // to_scale
+        ticks = int(v / ratio) if v >= 0 else -((-v) // ratio)
+    return ticks, ticks
 
 
 def expected(p):
-    # A Date is midnight of that day; casting to Datetime keeps the same calendar day
-    # and time 00:00:00. The only question is whether the value is representable in the
-    # target unit's signed 64-bit count since 1970-01-01.
-    d = date(*p["d"])
-    per_second = {"ns": 10 ** 9, "us": 10 ** 6, "ms": 10 ** 3}[p["unit"]]
-    ticks = (d - EPOCH).days * 86400 * per_second
-    if not (NS_MIN <= ticks <= NS_MAX):
-        # Out of range: the correct behaviour is to refuse the cast, not to return a date.
-        return "overflow"
-    return datetime(d.year, d.month, d.day).isoformat()
-
-
-def same(a, b):
-    # On the fixed release an out-of-range cast raises, so observed() cannot return a
-    # value there; the harness only compares values, so treat any non-ISO result as
-    # "not the expected date" and let the trigger cases fail on the old release.
-    return a == b
+    out = []
+    for v in p["vals"]:
+        if v is None:
+            out.append(None)
+            continue
+        ticks, rendered = _to_ticks(p["kind"], v, p["from_unit"], p["to_unit"])
+        if not (I64_MIN <= ticks <= I64_MAX):
+            out.append(None)
+        else:
+            out.append(rendered)
+    return out

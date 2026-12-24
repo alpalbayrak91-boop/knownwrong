@@ -1,12 +1,17 @@
 id = "KWR-2026-0269"
 package = "polars"
-title = "Grouped arg_min/arg_max on Binary columns return null for groups with non-null values"
-symbols = ["polars.expr.Expr.arg_min", "polars.expr.Expr.arg_max"]
-condition = "Inside group_by().agg(), arg_min/arg_max on a Binary column returns null for each group containing a non-null value, instead of the 0-based position of the extreme value within that group; null remains correct for an all-null group."
-consequence = "Groups with non-null Binary values yield null indices, so downstream positional lookups silently return nothing instead of the rows holding extreme values."
-workaround = "Aggregate each group's Binary values into a list, compute the grouped arg_min/arg_max in Python while ignoring nulls, and join the resulting in-group indices back by key."
+title = "Grouped arg_min and arg_max return wrong indices on Binary columns and single-element String groups"
+symbols = [
+    "polars.expr.Expr.arg_min",
+    "polars.expr.Expr.arg_max",
+    "polars.expr.Expr.min_by",
+    "polars.expr.Expr.max_by",
+]
+condition = "On a multi-row frame inside group_by().agg() or over(), arg_min and arg_max return null for Binary groups with a non-null value; on single-element non-null String groups, arg_max returns the global row index when not at row 0, and arg_min returns null if the column contains any null."
+consequence = "Grouped positional lookups silently return null or out-of-group row indices, and min_by or max_by on affected columns can return wrong values or panic with an index-out-of-bounds error."
+workaround = "Compute the first matching in-group offset against the group extreme instead, e.g. pl.int_range(pl.len()).filter(pl.col('val') == pl.col('val').max()).first()."
 kind = "wrong rows or labels"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/pola-rs/polars/issues/27171"
 fixes = ["https://github.com/pola-rs/polars/pull/27172"]
 reported = 2026-04-03
