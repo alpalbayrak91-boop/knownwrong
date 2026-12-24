@@ -1,0 +1,1357 @@
+{
+ "first_affected": "0.20.31",
+ "last_affected": "1.9.0",
+ "first_fixed": "1.10.0",
+ "oldest_measured": "0.20.31",
+ "newest_measured": "2.2.0",
+ "oldest_is_affected": true,
+ "platform": "linux-x86_64",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51547922587",
+ "releases": {
+  "0.0.1": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.3": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.4": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.5": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.6": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.7": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.8": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.9": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.11": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.12": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.13": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.14": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.15": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.16": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.17": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.18": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.7.19": {
+   "verdict": "broken",
+   "python": "3.8.20"
+  },
+  "0.8.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.2": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.3": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.4": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.5": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.6": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.8": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.9": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.10": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.11": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.12": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.14": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.15": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.16": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.17": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.18": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.19": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.20": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.21": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.22": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.23": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.24": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.25": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.26": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.27": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.28": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.8.29": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.2": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.3": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.4": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.5": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.6": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.7": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.8": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.9": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.10": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.11": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.9.12": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.2": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.3": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.4": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.5": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.6": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.7": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.8": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.9": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.10": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.11": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.12": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.13": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.14": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.15": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.16": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.17": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.18": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.19": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.20": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.21": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.22": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.23": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.24": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.25": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.26": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.10.27": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.11.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.11.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.2": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.3": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.4": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.5": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.6": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.7": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.8": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.9": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.10": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.11": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.12": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.13": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.14": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.15": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.16": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.17": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.18": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.19": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.20": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.21": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.22": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.23": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.12.24": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.2": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.3": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.4": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.5": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.6": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.7": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.8": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.10": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.11": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.12": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.13": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.14": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.15": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.16": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.17": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.18": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.19": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.21": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.22": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.23": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.24": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.25": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.29": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.31": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.34": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.36": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.37": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.38": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.39": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.40": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.44": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.46": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.49": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.50": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.51": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.52": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.55": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.58": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.59": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.61": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.13.62": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.0": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.1": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.2": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.5": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.6": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.8": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.9": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.10": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.11": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.14": {
+   "verdict": "noenv",
+   "python": "3.10"
+  },
+  "0.14.17": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.18": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.19": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.21": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.23": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.24": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.25": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.26": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.27": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.28": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.14.29": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.1": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.2": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.6": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.7": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.8": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.9": {
+   "verdict": "broken",
+   "python": "3.10.22"
+  },
+  "0.15.11": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.15.13": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.15.14": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.15.15": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.15.16": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.15.17": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.15.18": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.1": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.2": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.3": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.4": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.5": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.6": {
+   "verdict": "missing",
+   "python": "3.11.18"
+  },
+  "0.16.7": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.8": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.9": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.10": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.11": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.12": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.13": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.14": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.15": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.16": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.16.18": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.3": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.5": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.9": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.10": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.11": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.12": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.13": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.14": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.17.15": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.0": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.2": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.3": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.4": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.6": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.7": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.8": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.11": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.12": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.13": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.18.15": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.0": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.1": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.2": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.3": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.5": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.6": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.7": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.11": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.12": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.13": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.14": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.15": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.17": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.18": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.19.19": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.0": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.1": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.2": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.3": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.4": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.5": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.6": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.7": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.8": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.9": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.10": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.13": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.14": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.15": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.16": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.17": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.18": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.19": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.21": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.22": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.23": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.25": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.26": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.30": {
+   "verdict": "broken",
+   "python": "3.11.18"
+  },
+  "0.20.31": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.0.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.1.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.2.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.3.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.4.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.5.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.6.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.7.1": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.8.2": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.9.0": {
+   "verdict": "affected",
+   "python": "3.12.16"
+  },
+  "1.10.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.11.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.12.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.14.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.15.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.16.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.17.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.17.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.18.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.19.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.20.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.21.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.22.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.23.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.24.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.25.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.26.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.27.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.28.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.29.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.30.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.31.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.32.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.32.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.32.3": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.33.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.33.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.34.0": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.35.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.35.2": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.36.1": {
+   "verdict": "fixed",
+   "python": "3.12.16"
+  },
+  "1.37.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.37.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.38.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.39.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.39.3": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.40.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.40.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.41.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.41.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.42.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.42.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.43.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.44.1": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "1.44.2": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.0.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.1.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  },
+  "2.2.0": {
+   "verdict": "fixed",
+   "python": "3.13.18"
+  }
+ },
+ "example_release": "1.9.0",
+ "example": [
+  {
+   "name": "parallel chunks meet 2 KB quoted first lines",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'height': 2004, 'digest': '031ee9f9afaa952a3e6fe5c07eb461eecbc4ee75a520697236c94587e098fd90'}",
+   "expected": "{'height': 2003, 'digest': 'cab33e2584a20d92a2f7667cd731c0786236566eb358d2159a7426351d9552e8'}"
+  },
+  {
+   "name": "parallel chunks meet 4 KB quoted first lines",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'height': 2004, 'digest': '927d266e5e2a75d77339a515c71e91395fff9b766dfa6a4163be63e9309e1631'}",
+   "expected": "{'height': 2003, 'digest': '7f6ee0af6255b57c096a83a263f9f193f89c182ed8dbd0b684df1952efeee7d3'}"
+  },
+  {
+   "name": "parallel chunks meet 8 KB quoted first lines",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'height': 2004, 'digest': '3dbe2987962f96ca04101f6435d8ae9c1b7e4d19d2de641c837db4168d25ecce'}",
+   "expected": "{'height': 2003, 'digest': 'f50a36a5285abe2eee70bbf4303e551619858b8cd1cfbe6dc5a156bd051018db'}"
+  },
+  {
+   "name": "quoted newline precedes the long padding",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'height': 2003, 'digest': 'f8be2259b811c56be8198bc3ae3910cac44745c27e62180df0905b4bc9b9c522'}",
+   "expected": "{'height': 2003, 'digest': 'f8be2259b811c56be8198bc3ae3910cac44745c27e62180df0905b4bc9b9c522'}"
+  },
+  {
+   "name": "same large fixed-width file without embedded newlines",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'height': 2003, 'digest': 'aca25b29cf1316d0a9fdede81144e96739b772ec93348a8301cd4ece4a4de69a'}",
+   "expected": "{'height': 2003, 'digest': 'aca25b29cf1316d0a9fdede81144e96739b772ec93348a8301cd4ece4a4de69a'}"
+  },
+  {
+   "name": "quoted newlines in an input too small to chunk",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'height': 3, 'digest': 'b083a59a5162e8ed1614260544a3516366167932cb31624de8253cdc93aefb18'}",
+   "expected": "{'height': 3, 'digest': 'b083a59a5162e8ed1614260544a3516366167932cb31624de8253cdc93aefb18'}"
+  }
+ ]
+}
