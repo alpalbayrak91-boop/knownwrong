@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.35.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 119
+    },
+    "other": {
+     "right": 281
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 119
+   },
+   "wrong_without_warning": 119
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (3, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 items     \u2502\n\u2502 ---       \u2502\n\u2502 list[i64] \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 [10]      \u2502\n\u2502 [20]      \u2502\n\u2502 [10]      \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.36.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 119
+    },
+    "other": {
+     "right": 281
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[54, 54, 72, 83]",
+     "observed": "[54, 54, 72, 83]",
+     "outcome": "right",
+     "payload": "{'rows': [[54], [72], [83]], 'slice_offset': 0, 'slice_length': 1, 'position': 'before', 'rechunk': False, 'single': False, 'seq': False, 'method': 'agg', 'expr': 'first'}"
+    },
+    {
+     "applies": true,
+     "expected": "[101, 205, 118, 180, 180]",
+     "observed": "[101, 205, 118, 180, 180]",
+     "outcome": "right",
+     "payload": "{'rows': [[25, 39, 37], [76, 64, 65], [51, 5, 62], [32, 96, 52]], 'slice_offset': 3, 'slice_length': 1, 'position': 'after', 'rechunk': False, 'single': False, 'seq': True, 'method': 'agg', 'expr': 'sum'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[83], [59], [22], [83], [59]]",
+     "observed": "[[83], [59], [22], [83], [59]]",
+     "outcome": "right",
+     "payload": "{'rows': [[22, 85, 35], [83, 92, 38], [59, 90, 42]], 'slice_offset': 1, 'slice_length': 2, 'position': 'before', 'rechunk': False, 'single': False, 'seq': True, 'method': 'eval', 'expr': 'first'}"
+    },
+    {
+     "applies": true,
+     "expected": "[173, 93, 93]",
+     "observed": "[173, 93, 93]",
+     "outcome": "right",
+     "payload": "{'rows': [[71, 29, 73], [11, 35, 47]], 'slice_offset': 1, 'slice_length': 1, 'position': 'after', 'rechunk': False, 'single': False, 'seq': True, 'method': 'agg', 'expr': 'sum'}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 82, 2, 38, 2, 38]",
+     "observed": "[3, 82, 2, 38, 2, 38]",
+     "outcome": "right",
+     "payload": "{'rows': [[3], [82], [2], [38]], 'slice_offset': 2, 'slice_length': 2, 'position': 'after', 'rechunk': False, 'single': False, 'seq': True, 'method': 'agg', 'expr': 'last'}"
+    },
+    {
+     "applies": true,
+     "expected": "[19, 14, 78, 27, 14]",
+     "observed": "[19, 14, 78, 27, 14]",
+     "outcome": "right",
+     "payload": "{'rows': [[23, 20, 19], [41, 40, 14], [91, 66, 78], [38, 17, 27]], 'slice_offset': 1, 'slice_length': 1, 'position': 'after', 'rechunk': False, 'single': False, 'seq': True, 'method': 'agg', 'expr': 'last'}"
+    }
+   ],
+   "workaround": {
+    "right": 119
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (3, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 items     \u2502\n\u2502 ---       \u2502\n\u2502 list[i64] \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 [10]      \u2502\n\u2502 [20]      \u2502\n\u2502 [20]      \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

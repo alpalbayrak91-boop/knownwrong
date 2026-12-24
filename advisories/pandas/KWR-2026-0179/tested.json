@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 139
+    },
+    "other": {
+     "right": 261
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 139
+   },
+   "wrong_without_warning": 139
+  },
+  "example": {
+   "ok": true,
+   "output": "[slice(None, None, None), slice(None, None, None)]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 139
+    },
+    "other": {
+     "right": 261
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[\"('', 'b')\", \"('C', 'b')\"]",
+     "observed": "[\"('', 'b')\", \"('C', 'b')\"]",
+     "outcome": "right",
+     "payload": "{'fn': 'df[:]', 'left': [['', 'b'], ['C', 'b']], 'index': ['x', 'y', 'z']}"
+    },
+    {
+     "applies": true,
+     "expected": "[\"('A', '')\", \"('', 'a')\"]",
+     "observed": "[\"('A', '')\", \"('', 'a')\"]",
+     "outcome": "right",
+     "payload": "{'fn': 'df[:]', 'left': [['A', ''], ['', 'a']], 'index': ['x', 'y', 'z']}"
+    },
+    {
+     "applies": true,
+     "expected": "[\"('', '')\", \"('', 'b')\", \"('C', '')\"]",
+     "observed": "[\"('', '')\", \"('', 'b')\", \"('C', '')\"]",
+     "outcome": "right",
+     "payload": "{'fn': 'df.join', 'how': 'left', 'left': [['', ''], ['', 'b']], 'right': [['C', '']], 'index': ['x', 'y']}"
+    },
+    {
+     "applies": true,
+     "expected": "[\"('A', '')\", \"('A', 'c')\"]",
+     "observed": "[\"('A', '')\", \"('A', 'c')\"]",
+     "outcome": "right",
+     "payload": "{'fn': 'df[:]', 'left': [['A', ''], ['A', 'c']], 'index': ['x', 'y', 'z']}"
+    },
+    {
+     "applies": true,
+     "expected": "[\"('B', 'b', 'x')\"]",
+     "observed": "[\"('B', 'b', 'x')\"]",
+     "outcome": "right",
+     "payload": "{'fn': 'df[:]', 'left': [['B', 'b', 'x']], 'index': ['x', 'y', 'z']}"
+    },
+    {
+     "applies": true,
+     "expected": "[\"('D', 'c')\", \"('D', '')\"]",
+     "observed": "[\"('D', 'c')\", \"('D', '')\"]",
+     "outcome": "right",
+     "payload": "{'fn': 'df[:]', 'left': [['D', 'c'], ['D', '']], 'index': ['x', 'y', 'z']}"
+    }
+   ],
+   "workaround": {
+    "right": 139
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[('sales', ''), ('cost', '')]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

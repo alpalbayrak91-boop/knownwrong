@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 269
+    },
+    "other": {
+     "right": 131
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'expr': 'shift', 'sign': 1, 'shift': -2, 'assump': 'imag'}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'expr': 'lin1', 'a': 4, 'b': 4, 'assump': 'int_x_nz_x'}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'expr': 'lin1', 'a': -1, 'b': -3, 'assump': 'int_x_nz_x'}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'expr': 'lin1', 'a': -4, 'b': 3, 'assump': 'int_x_nz_x'}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'expr': 'lin1', 'a': -4, 'b': 4, 'assump': 'int_x_nz_x'}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'expr': 'lin2', 'a': -1, 'b': -3, 'assump': 'int_x_int_y_nz_y'}"
+    }
+   ],
+   "workaround": {
+    "right": 269
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "None None\n"
+  }
+ },
+ "affected": {
+  "version": "1.13.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 269
+    },
+    "other": {
+     "right": 131
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 269
+   },
+   "wrong_without_warning": 269
+  },
+  "example": {
+   "ok": true,
+   "output": "False False\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

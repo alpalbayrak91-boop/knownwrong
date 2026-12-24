@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.5.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 276
+    },
+    "other": {
+     "right": 124
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 276
+   },
+   "wrong_without_warning": 276
+  },
+  "example": {
+   "ok": true,
+   "output": "4.256511\n"
+  }
+ },
+ "fixed": {
+  "version": "1.5.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 276
+    },
+    "other": {
+     "right": 124
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "8.881784197001252e-16",
+     "outcome": "right",
+     "payload": "{'fn': 'eigh', 'a': [[3.45, -0.65], [-0.65, -1.59]], 'b': [[2.0, -0.03], [-0.03, 3.08]], 'type': 2, 'driver': None, 'lower': False, 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "8.15360111840521e-07",
+     "outcome": "right",
+     "payload": "{'fn': 'eigh', 'a': [[-4.32, (0.3+0.56j)], [(0.3-0.56j), 3.68]], 'b': [[2.83, (-0.08+0.07j)], [(-0.08-0.07j), 3.14]], 'type': 2, 'driver': None, 'lower': True, 'dtype': 'complex64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "6.661338147750939e-15",
+     "outcome": "right",
+     "payload": "{'fn': 'eigh', 'a': [[-1.86, 0.63, 0.76], [0.63, -3.0, 0.01], [0.76, 0.01, 4.23]], 'b': [[3.32, 0.17, 0.0], [0.17, 2.88, -0.23], [0.0, -0.23, 2.36]], 'type': 3, 'driver': None, 'lower': True, 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "6.358337405032444e-06",
+     "outcome": "right",
+     "payload": "{'fn': 'eigvalsh', 'a': [[-3.84, (-0.21+0.28j), (-0.05-0.23j)], [(-0.21-0.28j), -4.04, (0.24-0.4j)], [(-0.05+0.23j), (0.24+0.4j), 2.18]], 'b': [[3.29, (-0.13+0.01j), (0.23+0.03j)], [(-0.13-0.01j), 2.69, (-0.12+0.02j)], [(0.23-0.03j), (-0.12-0.02j), 3.44]], 'type': 2, 'driver': 'gvd', 'lower': False, 'dtype': 'complex64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "8.186340334503939e-07",
+     "outcome": "right",
+     "payload": "{'fn': 'eigvalsh', 'a': [[-2.94, 0.11], [0.11, -2.1]], 'b': [[2.52, 0.02], [0.02, 2.94]], 'type': 3, 'driver': 'gv', 'lower': True, 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.7763568394002505e-15",
+     "outcome": "right",
+     "payload": "{'fn': 'eigvalsh', 'a': [[-2.86, -0.01], [-0.01, -1.84]], 'b': [[2.28, -0.2], [-0.2, 3.35]], 'type': 3, 'driver': 'gv', 'lower': False, 'dtype': 'float64'}"
+    }
+   ],
+   "workaround": {
+    "right": 276
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

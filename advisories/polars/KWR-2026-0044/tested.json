@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.39.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 204
+    },
+    "other": {
+     "right": 196
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 204
+   },
+   "wrong_without_warning": 204
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 store \u2506 n   \u2502\n\u2502 ---   \u2506 --- \u2502\n\u2502 str   \u2506 u32 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 A     \u2506 3   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.40.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 204
+    },
+    "other": {
+     "right": 196
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'ctx': 'over', 'transform': 'diff', 'g': [1], 'x': [3]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3, 3, 3, 3, 3, 3, 3, 1, 1]",
+     "observed": "[3, 3, 3, 3, 3, 3, 3, 3, 1, 1]",
+     "outcome": "right",
+     "payload": "{'ctx': 'over', 'transform': 'diff', 'g': [1, 1, 1, 1, 2, 2, 2, 2, 3, 3], 'x': [1, 8, -5, 2, 10, 2, 6, 2, 9, 4]}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 1, 1]",
+     "observed": "[0, 1, 1]",
+     "outcome": "right",
+     "payload": "{'ctx': 'over', 'transform': 'shift', 'g': [1, 2, 2], 'x': [10, 7, 8]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 3]",
+     "observed": "[2, 3]",
+     "outcome": "right",
+     "payload": "{'ctx': 'group_by', 'transform': 'shift', 'g': [1, 1, 1, 2, 2, 2, 2], 'x': [9, 3, -5, -1, 1, 8, -4]}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 0]",
+     "observed": "[0, 0]",
+     "outcome": "right",
+     "payload": "{'ctx': 'over', 'transform': 'shift', 'g': [1, 2], 'x': [None, 3]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1]",
+     "observed": "[1]",
+     "outcome": "right",
+     "payload": "{'ctx': 'group_by', 'transform': 'diff', 'g': [1, 1], 'x': [4, 5]}"
+    }
+   ],
+   "workaround": {
+    "right": 204
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (1, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 store \u2506 n   \u2502\n\u2502 ---   \u2506 --- \u2502\n\u2502 str   \u2506 u32 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 A     \u2506 2   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

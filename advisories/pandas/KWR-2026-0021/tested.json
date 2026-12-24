@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.5.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 53
+    },
+    "other": {
+     "right": 347
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 53
+   },
+   "wrong_without_warning": 53
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "fixed": {
+  "version": "1.5.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 53
+    },
+    "other": {
+     "right": 347
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'fn': 'mi.join', 'how': 'inner', 'dtype': 'boolean', 'left': [[False, False], [True, True], [True, False]], 'right': [[True, False]]}"
+    },
+    {
+     "applies": true,
+     "expected": "3",
+     "observed": "3",
+     "outcome": "right",
+     "payload": "{'fn': 'idx.join', 'how': 'inner', 'dtype': 'Int64', 'left': [1, 2], 'right': [1, 2, 2]}"
+    },
+    {
+     "applies": true,
+     "expected": "3",
+     "observed": "3",
+     "outcome": "right",
+     "payload": "{'fn': 'idx.join', 'how': 'left', 'dtype': 'Int64', 'left': [1, 2], 'right': [1, 1, 2, 3]}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'fn': 'merge', 'how': 'inner', 'dtype': 'boolean', 'left': [[False, False], [False, True]], 'right': [[False, False], [True, True]]}"
+    },
+    {
+     "applies": true,
+     "expected": "3",
+     "observed": "3",
+     "outcome": "right",
+     "payload": "{'fn': 'mi.join', 'how': 'inner', 'dtype': 'boolean', 'left': [[False, False], [True, True]], 'right': [[False, False], [True, True], [True, False]]}"
+    },
+    {
+     "applies": true,
+     "expected": "4",
+     "observed": "4",
+     "outcome": "right",
+     "payload": "{'fn': 'idx.join', 'how': 'inner', 'dtype': 'Float64', 'left': [1.0, 2.0], 'right': [1.0, 1.0, 2.0, 2.0]}"
+    }
+   ],
+   "workaround": {
+    "right": 53
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

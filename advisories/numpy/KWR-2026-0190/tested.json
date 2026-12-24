@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.24.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 75
+    },
+    "other": {
+     "right": 325
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 75
+   },
+   "wrong_without_warning": 75
+  },
+  "example": {
+   "ok": true,
+   "output": "0\n"
+  }
+ },
+ "fixed": {
+  "version": "1.25.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 75
+    },
+    "other": {
+     "right": 325
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "-40",
+     "observed": "-40",
+     "outcome": "right",
+     "payload": "{'begin': '2023-03-02', 'end': '2023-01-07', 'weekmask': '1111001', 'holidays': ['2023-02-11']}"
+    },
+    {
+     "applies": true,
+     "expected": "-6",
+     "observed": "-6",
+     "outcome": "right",
+     "payload": "{'begin': '2023-01-23', 'end': '2023-01-15', 'weekmask': '1111100', 'holidays': []}"
+    },
+    {
+     "applies": true,
+     "expected": "-17",
+     "observed": "-17",
+     "outcome": "right",
+     "payload": "{'begin': '2023-02-28', 'end': '2023-02-05', 'weekmask': '1111100', 'holidays': ['2023-02-25', '2023-01-19', '2023-01-08']}"
+    },
+    {
+     "applies": true,
+     "expected": "-12",
+     "observed": "-12",
+     "outcome": "right",
+     "payload": "{'begin': '2023-02-17', 'end': '2023-01-22', 'weekmask': '1010100', 'holidays': []}"
+    },
+    {
+     "applies": true,
+     "expected": "-14",
+     "observed": "-14",
+     "outcome": "right",
+     "payload": "{'begin': '2023-02-02', 'end': '2023-01-15', 'weekmask': '1111100', 'holidays': []}"
+    },
+    {
+     "applies": true,
+     "expected": "-10",
+     "observed": "-10",
+     "outcome": "right",
+     "payload": "{'begin': '2023-02-10', 'end': '2023-01-28', 'weekmask': '1111100', 'holidays': []}"
+    }
+   ],
+   "workaround": {
+    "right": 75
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "-1\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

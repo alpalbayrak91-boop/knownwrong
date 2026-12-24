@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.39.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 106
+    },
+    "other": {
+     "right": 294
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 106
+   },
+   "wrong_without_warning": 106
+  },
+  "example": {
+   "ok": true,
+   "output": "[100]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.40.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 106
+    },
+    "other": {
+     "right": 294
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[13, None, None]",
+     "observed": "[13, None, None]",
+     "outcome": "right",
+     "payload": "{'left': {'index': [1, 2, 3], 'key': [4.0, 6.0, 8.0], 'group': [0, 1, 1]}, 'right': {'index': [10, 11, 12, 13], 'key': [1.25, 3.5, 5.75, 8.0], 'group': [1, 1, None, 0]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'u32', 'multi_by': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 10]",
+     "observed": "[None, 10]",
+     "outcome": "right",
+     "payload": "{'left': {'index': [1, 2], 'key': [0.0, 8.0], 'group': [None, 0.0]}, 'right': {'index': [10, 11], 'key': [1.0, 7.0], 'group': [0.0, None]}, 'strategy': 'backward', 'allow_exact': False, 'lazy': False, 'group_dtype': 'f64', 'multi_by': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 11, None]",
+     "observed": "[None, 11, None]",
+     "outcome": "right",
+     "payload": "{'left': {'index': [1, 2, 3], 'key': [0.0, 2.0, 8.0], 'group': [0.0, 1.0, 0.0]}, 'right': {'index': [10, 11], 'key': [5.0, 7.0], 'group': [None, 1.0]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'f64', 'multi_by': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 11]",
+     "observed": "[None, 11]",
+     "outcome": "right",
+     "payload": "{'left': {'index': [1, 2], 'key': [0.0, 2.0], 'group': [False, True]}, 'right': {'index': [10, 11], 'key': [3.0, 5.0], 'group': [None, True]}, 'strategy': 'nearest', 'allow_exact': False, 'lazy': False, 'group_dtype': 'bool', 'multi_by': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[11]",
+     "observed": "[11]",
+     "outcome": "right",
+     "payload": "{'left': {'index': [1], 'key': [0.0], 'group': [0]}, 'right': {'index': [10, 11], 'key': [1.0, 3.0], 'group': [None, 0]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'date', 'multi_by': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[11]",
+     "observed": "[11]",
+     "outcome": "right",
+     "payload": "{'left': {'index': [1], 'key': [0.0], 'group': [0.0]}, 'right': {'index': [10, 11, 12, 13], 'key': [1.0, 3.0, 5.0, None], 'group': [None, 0.0, 0.0, 1.0]}, 'strategy': 'forward', 'allow_exact': True, 'lazy': True, 'group_dtype': 'f64', 'multi_by': False}"
+    }
+   ],
+   "workaround": {
+    "right": 106
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[None]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.40.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 66
+    },
+    "other": {
+     "right": 334
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 66
+   },
+   "wrong_without_warning": 66
+  },
+  "example": {
+   "ok": true,
+   "output": "{'region': ['north', 'south'], 'max_score': [1, 2]}\n"
+  }
+ },
+ "fixed": {
+  "version": "1.41.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 66
+    },
+    "other": {
+     "right": 334
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[False, True]",
+     "observed": "[False, True]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'b', 'b', 'a', 'a'], 'z': [True, False, False, False, True, None], 'pre_sort': 'asc', 'pre_nulls_last': False, 'agg': 'max', 'post_desc': False, 'post_nulls_last': False, 'mo': True, 'target': 'df', 'dtype': 'Boolean'}"
+    },
+    {
+     "applies": true,
+     "expected": "[25.0, 27.0, 39.0]",
+     "observed": "[25.0, 27.0, 39.0]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'c', 'a', 'a'], 'z': [27.0, 25.0, 39.0, -4.0, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'max', 'post_desc': False, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[40, 8]",
+     "observed": "[40, 8]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'b', 'a'], 'z': [40, 8, 36, None], 'pre_sort': 'asc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': True, 'post_nulls_last': False, 'mo': True, 'target': 'series', 'dtype': 'Int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[11.0, 5.0, -4.0]",
+     "observed": "[11.0, 5.0, -4.0]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'c', 'a', 'a', 'a'], 'z': [5.0, 11.0, -4.0, 24.0, 29.0, None], 'pre_sort': 'desc', 'pre_nulls_last': True, 'agg': 'min', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-10.0, 1.0]",
+     "observed": "[-10.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'a', 'a', 'b'], 'z': [21.0, -10.0, 1.0, 23.0, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': False, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[30, 21]",
+     "observed": "[30, 21]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'b', 'b'], 'z': [21, 30, -2, None], 'pre_sort': 'asc', 'pre_nulls_last': True, 'agg': 'max', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'series', 'dtype': 'Int64'}"
+    }
+   ],
+   "workaround": {
+    "right": 66
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{'region': ['south', 'north'], 'max_score': [2, 1]}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.16.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 80
+    },
+    "other": {
+     "right": 320
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 80
+   },
+   "wrong_without_warning": 80
+  },
+  "example": {
+   "ok": true,
+   "output": "[datetime.datetime(1970, 1, 1, 0, 0), datetime.datetime(1970, 1, 1, 0, 0)]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.17.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 80
+    },
+    "other": {
+     "right": 320
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[None, None, 0, -1001]",
+     "observed": "[None, None, 0, -1001]",
+     "outcome": "right",
+     "payload": "{'api': 'expr_cast_tu', 'src': 'ns', 'dst': 'us', 'tz': 'UTC', 'values': [None, None, 1, -1000001]}"
+    },
+    {
+     "applies": true,
+     "expected": "[-2, -1]",
+     "observed": "[-2, -1]",
+     "outcome": "right",
+     "payload": "{'api': 'series_cast_tu', 'src': 'us', 'dst': 'ms', 'tz': None, 'values': [-1001, -1]}"
+    },
+    {
+     "applies": true,
+     "expected": "[-50023755000, 82859001, 959903999000]",
+     "observed": "[-50023755000, 82859001, 959903999000]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'src': 'us', 'dst': 'ms', 'tz': 'America/New_York', 'values': [[1968, 6, 1, 0, 30, 45, 999], [1970, 1, 1, 23, 0, 59, 1000], [2000, 6, 1, 23, 59, 59, 0]]}"
+    },
+    {
+     "applies": true,
+     "expected": "[-16154940999, 962150459000, None]",
+     "observed": "[-16154940999, 962150459000, None]",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'src': 'us', 'dst': 'ms', 'tz': None, 'values': [[1969, 6, 28, 0, 30, 59, 1500], [2000, 6, 28, 0, 0, 59, 0], None]}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1, 0, None, 0]",
+     "observed": "[-1, 0, None, 0]",
+     "outcome": "right",
+     "payload": "{'api': 'series_cast_tu', 'src': 'ns', 'dst': 'ms', 'tz': None, 'values': [-1001, 0, None, 1]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 0, 0, -1]",
+     "observed": "[1, 0, 0, -1]",
+     "outcome": "right",
+     "payload": "{'api': 'series_cast_tu', 'src': 'ns', 'dst': 'ms', 'tz': 'America/New_York', 'values': [1000001, 1001, 1000, -1]}"
+    }
+   ],
+   "workaround": {
+    "right": 80
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[datetime.datetime(1969, 12, 31, 23, 59, 59, 999000), datetime.datetime(1970, 1, 1, 0, 0)]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

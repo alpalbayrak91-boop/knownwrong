@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.1.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 106
+    },
+    "other": {
+     "right": 294
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 106
+   },
+   "wrong_without_warning": 106
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-01-30    24\n2020-01-31    48\nFreq: B, dtype: int64\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 106
+    },
+    "other": {
+     "right": 294
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[('2020-02-05', 4), ('2020-02-06', 6), ('2020-02-07', 5)]",
+     "observed": "[('2020-02-05', 4), ('2020-02-06', 6), ('2020-02-07', 5)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-04 09:00:00', 'periods': 15, 'freq_hours': 4, 'rule': 'B', 'closed': 'right', 'origin': 'end_day', 'label': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[('2020-02-10', 3), ('2020-02-11', 1), ('2020-02-12', 1)]",
+     "observed": "[('2020-02-10', 3), ('2020-02-11', 1), ('2020-02-12', 1)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-07 06:00:00', 'periods': 5, 'freq_hours': 24, 'rule': 'B', 'closed': None, 'origin': 'end_day', 'label': 'right'}"
+    },
+    {
+     "applies": true,
+     "expected": "[('2020-02-03', 9), ('2020-02-04', 6), ('2020-02-05', 2)]",
+     "observed": "[('2020-02-03', 9), ('2020-02-04', 6), ('2020-02-05', 2)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-01 15:00:00', 'periods': 17, 'freq_hours': 4, 'rule': 'B', 'closed': None, 'origin': 'end_day', 'label': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[('2020-02-07', 1), ('2020-02-10', 6), ('2020-02-11', 2), ('2020-02-12', 2), ('2020-02-13', 2), ('2020-02-14', 2), ('2020-02-17', 6), ('2020-02-18', 2), ('2020-02-19', 1)]",
+     "observed": "[('2020-02-07', 1), ('2020-02-10', 6), ('2020-02-11', 2), ('2020-02-12', 2), ('2020-02-13', 2), ('2020-02-14', 2), ('2020-02-17', 6), ('2020-02-18', 2), ('2020-02-19', 1)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-07 00:00:00', 'periods': 24, 'freq_hours': 12, 'rule': 'B', 'closed': 'right', 'origin': 'start_day', 'label': 'right'}"
+    },
+    {
+     "applies": true,
+     "expected": "[('2020-02-05', 4)]",
+     "observed": "[('2020-02-05', 4)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-04 09:00:00', 'periods': 4, 'freq_hours': 1, 'rule': 'C', 'closed': None, 'origin': 'end_day', 'label': 'right'}"
+    },
+    {
+     "applies": true,
+     "expected": "[('2020-01-31', 5)]",
+     "observed": "[('2020-01-31', 5)]",
+     "outcome": "right",
+     "payload": "{'start': '2020-01-31 09:00:00', 'periods': 5, 'freq_hours': 4, 'rule': 'B', 'closed': 'right', 'origin': 'end_day', 'label': 'left'}"
+    }
+   ],
+   "workaround": {
+    "right": 106
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-01-30     1\n2020-01-31    71\nFreq: B, dtype: int64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

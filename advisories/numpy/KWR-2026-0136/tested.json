@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.5.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 121
+    },
+    "other": {
+     "right": 279
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 121
+   },
+   "wrong_without_warning": 121
+  },
+  "example": {
+   "ok": true,
+   "output": "8 192\n"
+  }
+ },
+ "fixed": {
+  "version": "2.5.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 121
+    },
+    "other": {
+     "right": 279
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[8193]",
+     "observed": "[8193]",
+     "outcome": "right",
+     "payload": "{'shape': [50000], 'n': 8194, 'pos': 8193, 'layout': '2d1_F', 'order': 'C', 'dtype': 'intp'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 63, 16]",
+     "observed": "[1, 63, 16]",
+     "outcome": "right",
+     "payload": "{'shape': [10, 100, 100], 'n': 16388, 'pos': 16316, 'layout': '3d21', 'order': 'C', 'dtype': 'intp'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 29, 40]",
+     "observed": "[1, 29, 40]",
+     "outcome": "right",
+     "payload": "{'shape': [10, 100, 100], 'n': 16388, 'pos': 12940, 'layout': '3d21', 'order': 'C', 'dtype': 'intp'}"
+    },
+    {
+     "applies": true,
+     "expected": "[8194]",
+     "observed": "[8194]",
+     "outcome": "right",
+     "payload": "{'shape': [50000], 'n': 8202, 'pos': 8194, 'layout': '2d1', 'order': 'C', 'dtype': 'intp'}"
+    },
+    {
+     "applies": true,
+     "expected": "[8193]",
+     "observed": "[8193]",
+     "outcome": "right",
+     "payload": "{'shape': [50000], 'n': 8194, 'pos': 8193, 'layout': '3d11', 'order': 'F', 'dtype': 'intp'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 20, 8]",
+     "observed": "[1, 20, 8]",
+     "outcome": "right",
+     "payload": "{'shape': [10, 100, 100], 'n': 8202, 'pos': 8201, 'layout': '3d21', 'order': 'F', 'dtype': 'intp'}"
+    }
+   ],
+   "workaround": {
+    "right": 121
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "8 194\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

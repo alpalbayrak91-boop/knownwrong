@@ -1,0 +1,136 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 53
+    },
+    "other": {
+     "raises": 9,
+     "right": 338
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": false,
+     "observed": "KeyError: ('mid', 1)",
+     "outcome": "raises",
+     "payload": "{'rows': [[0, 'mid'], [1, 'mid'], [1, 'mid']], 'cats': ['low', 'mid'], 'keys': ['g', 'x'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'dataframe', 'how': 'get_group', 'key': ['mid', 1]}"
+    },
+    {
+     "applies": false,
+     "observed": "KeyError: (1, 'mid', 'b')",
+     "outcome": "raises",
+     "payload": "{'rows': [[1, 'mid', 'b'], [0, 'mid', 'b']], 'cats': ['low', 'mid'], 'keys': ['x', 'g', 'h'], 'sort': False, 'observed': False, 'ordered': False, 'is_cat': True, 'container': 'series', 'how': 'get_group', 'key': [1, 'mid', 'b']}"
+    },
+    {
+     "applies": false,
+     "observed": "KeyError: ('mid', 0)",
+     "outcome": "raises",
+     "payload": "{'rows': [[1, 'mid', 'b'], [0, 'mid', 'a'], [1, 'low', 'b']], 'cats': ['low', 'mid'], 'keys': ['g', 'x'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'dataframe', 'how': 'get_group', 'key': ['mid', 0]}"
+    },
+    {
+     "applies": false,
+     "observed": "KeyError: (1, 'mid')",
+     "outcome": "raises",
+     "payload": "{'rows': [[0, 'mid'], [1, 'mid'], [0, 'high'], [1, 'mid']], 'cats': ['low', 'mid', 'high'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': False, 'is_cat': True, 'container': 'dataframe', 'how': 'get_group', 'key': [1, 'mid']}"
+    },
+    {
+     "applies": false,
+     "observed": "KeyError: (0, 'low')",
+     "outcome": "raises",
+     "payload": "{'rows': [[1, 'high', 'b'], [1, 'high', 'b'], [0, 'low', 'a'], [0, 'low', 'b'], [1, 'high', 'a']], 'cats': ['low', 'mid', 'high'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'dataframe', 'how': 'get_group', 'key': [0, 'low']}"
+    },
+    {
+     "applies": false,
+     "observed": "KeyError: ('high', 0)",
+     "outcome": "raises",
+     "payload": "{'rows': [[1, 'low', 'b'], [1, 'high', 'b'], [0, 'high', 'a'], [0, 'high', 'a']], 'cats': ['low', 'mid', 'high'], 'keys': ['g', 'x'], 'sort': False, 'observed': False, 'ordered': False, 'is_cat': True, 'container': 'dataframe', 'how': 'get_group', 'key': ['high', 0]}"
+    }
+   ],
+   "workaround": {
+    "right": 53
+   },
+   "wrong_without_warning": 53
+  },
+  "example": {
+   "ok": true,
+   "output": "[12]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 53
+    },
+    "other": {
+     "right": 347
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['0/mid', [0]], ['1/mid', [1]]]",
+     "observed": "[['0/mid', [0]], ['1/mid', [1]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 'mid', 'b'], [1, 'mid', 'a']], 'cats': ['low', 'mid'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': False, 'is_cat': True, 'container': 'series', 'how': 'indices', 'key': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[['mid/0', [1]], ['mid/1', [0]]]",
+     "observed": "[['mid/0', [1]], ['mid/1', [0]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[1, 'mid', 'b'], [0, 'mid', 'a']], 'cats': ['low', 'mid'], 'keys': ['g', 'x'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'series', 'how': 'indices', 'key': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[['0/low', [3]], ['0/mid', [0, 1]], ['1/low', [2]]]",
+     "observed": "[['0/low', [3]], ['0/mid', [0, 1]], ['1/low', [2]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 'mid', 'b'], [0, 'mid', 'a'], [1, 'low', 'b'], [0, 'low', 'a']], 'cats': ['low', 'mid'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'series', 'how': 'indices', 'key': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[['0/mid', [1]], ['1/low', [2]], ['1/mid', [0, 3]]]",
+     "observed": "[['0/mid', [1]], ['1/low', [2]], ['1/mid', [0, 3]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[1, 'mid', 'a'], [0, 'mid', 'a'], [1, 'low', 'a'], [1, 'mid', 'b']], 'cats': ['low', 'mid'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'series', 'how': 'indices', 'key': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[['0/high', [2]], ['0/low', [0]], ['1/high', [1]]]",
+     "observed": "[['0/high', [2]], ['0/low', [0]], ['1/high', [1]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 'low'], [1, 'high'], [0, 'high']], 'cats': ['low', 'mid', 'high'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': True, 'is_cat': True, 'container': 'dataframe', 'how': 'indices', 'key': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[['0/high', [1, 2]], ['0/low', [4]], ['0/mid', [0]], ['1/low', [3]]]",
+     "observed": "[['0/high', [1, 2]], ['0/low', [4]], ['0/mid', [0]], ['1/low', [3]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 'mid'], [0, 'high'], [0, 'high'], [1, 'low'], [0, 'low']], 'cats': ['low', 'mid', 'high'], 'keys': ['x', 'g'], 'sort': False, 'observed': False, 'ordered': False, 'is_cat': True, 'container': 'dataframe', 'how': 'indices', 'key': None}"
+    }
+   ],
+   "workaround": {
+    "right": 53
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[4]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

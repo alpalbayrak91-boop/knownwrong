@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.32.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 93
+    },
+    "other": {
+     "right": 307
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 93
+   },
+   "wrong_without_warning": 93
+  },
+  "example": {
+   "ok": true,
+   "output": "{'letters': ['a', 'b', 'c', 'd'], 'nrs': [[3], [5], [2], []]}\n"
+  }
+ },
+ "fixed": {
+  "version": "1.35.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 93
+    },
+    "other": {
+     "right": 307
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['a', 'b', 'c', 'd'], [['s1'], ['s8'], ['s4'], []]]",
+     "observed": "[['a', 'b', 'c', 'd'], [['s1'], ['s8'], ['s4'], []]]",
+     "outcome": "right",
+     "payload": "{'letters': ['d', 'a', 'a', 'a', 'c', 'c', 'c', 'c', 'b', 'b', 'b'], 'nrs': [None, 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'], 'cleaner': 'drop_nulls', 'op': 'head', 'k': 1, 'dtype': 'String', 'mode': 'lazy_group_by'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'b', 'c', 'd'], [[4.0], [], [7.0], [1.0]]]",
+     "observed": "[['a', 'b', 'c', 'd'], [[4.0], [], [7.0], [1.0]]]",
+     "outcome": "right",
+     "payload": "{'letters': ['b', 'd', 'd', 'd', 'a', 'a', 'a', 'c', 'c', 'c', 'c'], 'nrs': [None, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0], 'cleaner': 'drop_nulls', 'op': 'slice', 'k': 1, 'dtype': 'Float64', 'mode': 'lazy_group_by'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'b', 'c', 'd'], [[11.0], [4.0], [], [8.0]]]",
+     "observed": "[['a', 'b', 'c', 'd'], [[11.0], [4.0], [], [8.0]]]",
+     "outcome": "right",
+     "payload": "{'letters': ['c', 'b', 'b', 'b', 'b', 'd', 'd', 'd', 'd', 'a', 'a', 'a'], 'nrs': [nan, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], 'cleaner': 'drop_nans', 'op': 'tail', 'k': 1, 'dtype': 'Float64', 'mode': 'dynamic'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'b', 'c', 'd'], [[], [1.0, 2.0], [6.0, 7.0], [3.0, 4.0]]]",
+     "observed": "[['a', 'b', 'c', 'd'], [[], [1.0, 2.0], [6.0, 7.0], [3.0, 4.0]]]",
+     "outcome": "right",
+     "payload": "{'letters': ['a', 'b', 'b', 'd', 'd', 'd', 'c', 'c'], 'nrs': [nan, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], 'cleaner': 'drop_nans', 'op': 'slice', 'k': 2, 'dtype': 'Float64', 'mode': 'group_by'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'b', 'c', 'd'], [['s3', 's4'], [], ['s1', 's2'], []]]",
+     "observed": "[['a', 'b', 'c', 'd'], [['s3', 's4'], [], ['s1', 's2'], []]]",
+     "outcome": "right",
+     "payload": "{'letters': ['b', 'c', 'c', 'd', 'a', 'a'], 'nrs': [None, 's1', 's2', None, 's3', 's4'], 'cleaner': 'drop_nulls', 'op': 'head', 'k': 2, 'dtype': 'String', 'mode': 'group_by'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'b', 'c', 'd'], [[7.0], [4.0], [1.0], []]]",
+     "observed": "[['a', 'b', 'c', 'd'], [[7.0], [4.0], [1.0], []]]",
+     "outcome": "right",
+     "payload": "{'letters': ['d', 'c', 'c', 'c', 'b', 'b', 'b', 'a', 'a'], 'nrs': [None, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0], 'cleaner': 'drop_nulls', 'op': 'slice', 'k': 1, 'dtype': 'Float64', 'mode': 'group_by'}"
+    }
+   ],
+   "workaround": {
+    "right": 93
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{'letters': ['a', 'b', 'c', 'd'], 'nrs': [[5], [6], [4], []]}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

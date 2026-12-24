@@ -1,0 +1,115 @@
+{
+ "fixed": {
+  "version": "1.31.0",
+  "verdict": "raises",
+  "rule": {
+   "condition": {
+    "applies": {
+     "raises": 243
+    },
+    "other": {
+     "right": 157
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "InvalidOperationError: explicit column references are not allowed in aggregate_function",
+     "outcome": "raises",
+     "payload": "{'rows': [[1970, 'EU', 'bravo', 2900], [1970, 'EU', 'charlie', 2300], [1970, 'EU', 'alpha', 1400], [1970, 'EU', 'delta', 1100], [1970, 'EU', 'echo', 2600], [1970, 'EU', 'hotel', 1700], [1970, 'JP', 'golf', 2900], [1970, 'JP', 'delta', 1400], [1970, 'JP', 'echo', 1100], [1970, 'JP', 'alpha', 2600], [1970, 'JP', 'hotel', 2300], [1970, 'JP', 'bravo', 1700]], 'agg': 'sort_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "observed": "InvalidOperationError: explicit column references are not allowed in aggregate_function",
+     "outcome": "raises",
+     "payload": "{'rows': [[1970, 'EU', 'alpha', 1100], [1970, 'EU', 'delta', 2600], [1970, 'EU', 'foxtrot', 1400], [1970, 'EU', 'bravo', 2300], [1970, 'EU', 'golf', 1700], [1970, 'EU', 'charlie', 2900], [1970, 'JP', 'foxtrot', 1100], [1970, 'JP', 'bravo', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'golf', 2600], [1970, 'JP', 'delta', 1400], [1970, 'JP', 'echo', 1700]], 'agg': 'top_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "observed": "InvalidOperationError: explicit column references are not allowed in aggregate_function",
+     "outcome": "raises",
+     "payload": "{'rows': [[1970, 'EU', 60, 1700], [1970, 'EU', 50, 2600], [1970, 'EU', 40, 2300], [1970, 'EU', 30, 2900], [1970, 'EU', 10, 1400], [1970, 'EU', 20, 1100], [1970, 'JP', 40, 2600], [1970, 'JP', 20, 1700], [1970, 'JP', 60, 1100], [1970, 'JP', 50, 1400], [1970, 'JP', 10, 2300], [1970, 'JP', 30, 2900]], 'agg': 'direct_col', 'by': 'weight', 'threshold': 2000}"
+    },
+    {
+     "applies": true,
+     "observed": "InvalidOperationError: explicit column references are not allowed in aggregate_function",
+     "outcome": "raises",
+     "payload": "{'rows': [[1970, 'EU', 'echo', 2300], [1970, 'EU', 'alpha', 1100], [1970, 'EU', 'foxtrot', 1700], [1970, 'EU', 'golf', 2600], [1970, 'EU', 'hotel', 1400], [1970, 'EU', 'delta', 2900], [1970, 'JP', 'charlie', 1700], [1970, 'JP', 'hotel', 2600], [1970, 'JP', 'golf', 1400], [1970, 'JP', 'alpha', 2900], [1970, 'JP', 'bravo', 2300], [1970, 'JP', 'echo', 1100]], 'agg': 'bottom_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "observed": "InvalidOperationError: explicit column references are not allowed in aggregate_function",
+     "outcome": "raises",
+     "payload": "{'rows': [[1970, 'EU', 'bravo', 1700], [1970, 'EU', 'hotel', 2600], [1970, 'EU', 'golf', 2900], [1970, 'EU', 'foxtrot', 1400], [1970, 'EU', 'echo', 2300], [1970, 'EU', 'delta', 1100], [1970, 'JP', 'bravo', 2600], [1970, 'JP', 'charlie', 2900], [1970, 'JP', 'hotel', 1100], [1970, 'JP', 'echo', 1400], [1970, 'JP', 'delta', 2300], [1970, 'JP', 'alpha', 1700]], 'agg': 'top_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "observed": "InvalidOperationError: explicit column references are not allowed in aggregate_function",
+     "outcome": "raises",
+     "payload": "{'rows': [[1970, 'EU', 'golf', 2600], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'bravo', 2300], [1970, 'EU', 'foxtrot', 1100], [1970, 'EU', 'charlie', 1700], [1970, 'EU', 'alpha', 1400], [1970, 'JP', 'echo', 1700], [1970, 'JP', 'charlie', 1100], [1970, 'JP', 'golf', 2600], [1970, 'JP', 'hotel', 1400], [1970, 'JP', 'alpha', 2300], [1970, 'JP', 'bravo', 2900]], 'agg': 'bottom_k_by', 'by': 'weight'}"
+    }
+   ],
+   "workaround": {
+    "right": 243
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": false,
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/polars/KWR-2026-0228/example.py\", line 9, in <module>\n    heaviest = cars.pivot(on=\"origin\", index=\"year\", values=\"model\", aggregate_function=pl.element().top_k_by(by=\"weight\", k=1).first())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-8xx2rcf9/env/lib/python3.12/site-packages/polars/_utils/deprecation.py\", line 128, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-8xx2rcf9/env/lib/python3.12/site-packages/polars/dataframe/frame.py\", line 9143, in pivot\n    self._df.pivot_expr(\npolars.exceptions.InvalidOperationError: explicit column references are not allowed in aggregate_function\n"
+  }
+ },
+ "affected": {
+  "version": "1.30.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 3,
+     "wrong": 240
+    },
+    "other": {
+     "right": 157
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['hotel'], ['golf']]",
+     "observed": "[['hotel'], ['golf']]",
+     "outcome": "right",
+     "payload": "{'rows': [[1970, 'EU', 'golf', 2300], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'charlie', 2600], [1970, 'EU', 'bravo', 1700], [1970, 'EU', 'foxtrot', 1400], [1970, 'EU', 'delta', 1100], [1970, 'JP', 'echo', 2600], [1970, 'JP', 'alpha', 2300], [1970, 'JP', 'charlie', 1700], [1970, 'JP', 'foxtrot', 1400], [1970, 'JP', 'golf', 2900], [1970, 'JP', 'bravo', 1100]], 'agg': 'top_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['hotel'], ['hotel']]",
+     "observed": "[['hotel'], ['hotel']]",
+     "outcome": "right",
+     "payload": "{'rows': [[1970, 'EU', 'alpha', 2300], [1970, 'EU', 'delta', 1400], [1970, 'EU', 'golf', 1100], [1970, 'EU', 'hotel', 2900], [1970, 'EU', 'foxtrot', 2600], [1970, 'EU', 'echo', 1700], [1970, 'JP', 'delta', 1700], [1970, 'JP', 'bravo', 1400], [1970, 'JP', 'foxtrot', 2600], [1970, 'JP', 'golf', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'charlie', 1100]], 'agg': 'top_k_by', 'by': 'weight'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['hotel'], ['hotel']]",
+     "observed": "[['hotel'], ['hotel']]",
+     "outcome": "right",
+     "payload": "{'rows': [[1970, 'EU', 'charlie', 1100], [1970, 'EU', 'delta', 1700], [1970, 'EU', 'bravo', 2300], [1970, 'EU', 'echo', 2600], [1970, 'EU', 'golf', 1400], [1970, 'EU', 'hotel', 2900], [1970, 'JP', 'delta', 2300], [1970, 'JP', 'hotel', 2900], [1970, 'JP', 'alpha', 1700], [1970, 'JP', 'foxtrot', 1100], [1970, 'JP', 'charlie', 1400], [1970, 'JP', 'bravo', 2600]], 'agg': 'sort_by', 'by': 'weight'}"
+    }
+   ],
+   "workaround": {
+    "right": 243
+   },
+   "wrong_without_warning": 240
+  },
+  "example": {
+   "ok": true,
+   "output": "{'year': [1970], 'EU': ['vw'], 'JP': ['toyota']}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

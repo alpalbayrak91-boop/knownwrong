@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.39.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 209
+    },
+    "other": {
+     "right": 191
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 209
+   },
+   "wrong_without_warning": 209
+  },
+  "example": {
+   "ok": true,
+   "output": "{'store': ['north', 'south'], 'web': [100, 0], 'null': [0, 0]}\n"
+  }
+ },
+ "fixed": {
+  "version": "1.40.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 209
+    },
+    "other": {
+     "right": 191
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "7",
+     "observed": "7",
+     "outcome": "right",
+     "payload": "{'id': ['b', 'b'], 'cat': [None, None], 'val': [7, 4], 'agg': 'first', 'index_key': 'b', 'on_key': None, 'on_dtype': 'str', 'multi_on': True, 'lazy': False}"
+    },
+    {
+     "applies": true,
+     "expected": "8",
+     "observed": "8",
+     "outcome": "right",
+     "payload": "{'id': ['b', 'a', 'a', 'b', 'a'], 'cat': ['X', 'X', 'X', None, 'Y'], 'val': [14, 1, 17, 8, 15], 'agg': 'sum', 'index_key': 'b', 'on_key': None, 'on_dtype': 'str', 'multi_on': False, 'lazy': True}"
+    },
+    {
+     "applies": true,
+     "expected": "8",
+     "observed": "8",
+     "outcome": "right",
+     "payload": "{'id': ['b', 'b'], 'cat': [None, True], 'val': [8, 13], 'agg': None, 'index_key': 'b', 'on_key': None, 'on_dtype': 'bool', 'multi_on': True, 'lazy': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'id': ['a', 'a', 'b', 'b', 'b'], 'cat': [1, None, 1, None, None], 'val': [6, 6, 17, 8, 1], 'agg': 'len', 'index_key': 'a', 'on_key': None, 'on_dtype': 'i64', 'multi_on': True, 'lazy': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'id': ['b', 'b', 'a'], 'cat': [2, 2, None], 'val': [17, 6, 9], 'agg': 'len', 'index_key': 'a', 'on_key': None, 'on_dtype': 'i64', 'multi_on': False, 'lazy': True}"
+    },
+    {
+     "applies": true,
+     "expected": "20",
+     "observed": "20",
+     "outcome": "right",
+     "payload": "{'id': ['b', 'a', 'a', 'b', 'b'], 'cat': [None, None, False, None, True], 'val': [9, 17, 7, 20, 14], 'agg': 'last', 'index_key': 'b', 'on_key': None, 'on_dtype': 'bool', 'multi_on': False, 'lazy': True}"
+    }
+   ],
+   "workaround": {
+    "right": 209
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{'store': ['north', 'south'], 'web': [100, 0], 'null': [250, 400]}\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

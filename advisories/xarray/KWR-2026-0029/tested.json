@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.16.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 162
+    },
+    "other": {
+     "right": 238
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 162
+   },
+   "wrong_without_warning": 162
+  },
+  "example": {
+   "ok": true,
+   "output": "0715-01-22 00:25:26.290448\n"
+  }
+ },
+ "fixed": {
+  "version": "0.16.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 162
+    },
+    "other": {
+     "right": 238
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "'1473-05-13 19:12:00'",
+     "observed": "'1473-05-13 19:12:00'",
+     "outcome": "right",
+     "payload": "{'calendar': 'DatetimeProlepticGregorian', 'year': 1067, 'day_offsets': [222186, 144604, 247888, 0, 127431]}"
+    },
+    {
+     "applies": true,
+     "expected": "'1902-08-05 08:00:00'",
+     "observed": "'1902-08-05 08:00:00'",
+     "outcome": "right",
+     "payload": "{'calendar': 'DatetimeAllLeap', 'year': 1577, 'day_offsets': [171699, 185803, 0]}"
+    },
+    {
+     "applies": true,
+     "expected": "'1211-02-13 00:00:00'",
+     "observed": "'1211-02-13 00:00:00'",
+     "outcome": "right",
+     "payload": "{'calendar': 'Datetime360Day', 'year': 807, 'day_offsets': [195964, 240482, 0]}"
+    },
+    {
+     "applies": true,
+     "expected": "'2041-01-30 16:00:00'",
+     "observed": "'2041-01-30 16:00:00'",
+     "outcome": "right",
+     "payload": "{'calendar': 'DatetimeNoLeap', 'year': 1694, 'day_offsets': [189282, 0, 190772]}"
+    },
+    {
+     "applies": true,
+     "expected": "'0598-01-06 18:00:00'",
+     "observed": "'0598-01-06 18:00:00'",
+     "outcome": "right",
+     "payload": "{'calendar': 'DatetimeProlepticGregorian', 'year': 189, 'day_offsets': [190794, 202891, 0, 203874]}"
+    },
+    {
+     "applies": true,
+     "expected": "'2026-01-31 00:00:00'",
+     "observed": "'2026-01-31 00:00:00'",
+     "outcome": "right",
+     "payload": "{'calendar': 'DatetimeNoLeap', 'year': 1678, 'day_offsets': [0, 180215, 200935]}"
+    }
+   ],
+   "workaround": {
+    "right": 162
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1300-01-01 00:00:00\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

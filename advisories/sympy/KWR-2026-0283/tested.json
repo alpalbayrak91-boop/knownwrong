@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.12.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 57
+    },
+    "other": {
+     "right": 343
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 57
+   },
+   "wrong_without_warning": 57
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "fixed": {
+  "version": "1.13.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 57
+    },
+    "other": {
+     "right": 343
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-85420, 5]",
+     "observed": "[-85420, 5]",
+     "outcome": "right",
+     "payload": "{'a': [-85420, 5], 'b': [-85420, -427095, 25], 'c': 5, 'r': 17084, 'fa': 5, 'fb': 1, 'shared': True, 'meth': 'gcd'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1305592625, 32425]",
+     "observed": "[-1305592625, 32425]",
+     "outcome": "right",
+     "payload": "{'a': [1305592625, -32425], 'b': [1305592625, 5222338075, -129700], 'c': -32425, 'r': 40265, 'fa': 4, 'fb': 1, 'shared': True, 'meth': 'gcd'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-10904, 1]",
+     "observed": "[-10904, 1]",
+     "outcome": "right",
+     "payload": "{'a': [-10904, 1], 'b': [-10904, -43615, 4], 'c': 1, 'r': 10904, 'fa': 4, 'fb': 1, 'shared': True, 'meth': 'poly_gcd'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-24400, 5]",
+     "observed": "[-24400, 5]",
+     "outcome": "right",
+     "payload": "{'a': [-24400, 5], 'b': [-48800, -121990, 25], 'c': 5, 'r': 4880, 'fa': 5, 'fb': 2, 'shared': True, 'meth': 'gcd'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-879463275, 32425]",
+     "observed": "[-879463275, 32425]",
+     "outcome": "right",
+     "payload": "{'a': [-879463275, 32425], 'b': [-879463275, -2638357400, 97275], 'c': 32425, 'r': 27123, 'fa': 3, 'fb': 1, 'shared': True, 'meth': 'gcd'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-22381, 1]",
+     "observed": "[-22381, 1]",
+     "outcome": "right",
+     "payload": "{'a': [-22381, 1], 'b': [-22381, -44761, 2], 'c': 1, 'r': 22381, 'fa': 2, 'fb': 1, 'shared': True, 'meth': 'gcd'}"
+    }
+   ],
+   "workaround": {
+    "right": 57
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "x - 4851\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

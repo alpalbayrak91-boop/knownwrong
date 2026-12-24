@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.4.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 145
+    },
+    "other": {
+     "right": 255
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 145
+   },
+   "wrong_without_warning": 145
+  },
+  "example": {
+   "ok": true,
+   "output": "      revenue  goal\neast      100   220\nwest      200    90\n"
+  }
+ },
+ "fixed": {
+  "version": "1.5.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 145
+    },
+    "other": {
+     "right": 255
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['1', '1', '1'], ['2', '2', '2']]",
+     "observed": "[['1', '1', '1'], ['2', '2', '2']]",
+     "outcome": "right",
+     "payload": "{'fn': 'df.join', 'how': 'left', 'sort': True, 'ordered': False, 'left': [1, 2], 'right': [2, 1], 'left_cats': [1, 2], 'right_cats': [2, 1]}"
+    },
+    {
+     "applies": true,
+     "expected": "[['x', 'x', 'x'], ['y', 'y', 'y'], ['z', 'z', 'z']]",
+     "observed": "[['x', 'x', 'x'], ['y', 'y', 'y'], ['z', 'z', 'z']]",
+     "outcome": "right",
+     "payload": "{'fn': 'df.join', 'how': 'outer', 'sort': True, 'ordered': False, 'left': ['y', 'z', 'x'], 'right': ['x', 'y', 'z'], 'left_cats': ['y', 'z', 'x'], 'right_cats': ['x', 'y', 'z']}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'a', 'a'], ['b', 'b', 'b'], ['c', 'c', 'c'], ['d', 'd', 'd']]",
+     "observed": "[['a', 'a', 'a'], ['b', 'b', 'b'], ['c', 'c', 'c'], ['d', 'd', 'd']]",
+     "outcome": "right",
+     "payload": "{'fn': 'idx.join', 'how': 'outer', 'sort': True, 'ordered': False, 'left': ['a', 'b', 'c', 'd'], 'right': ['c', 'b', 'd', 'a'], 'left_cats': ['a', 'b', 'c', 'd'], 'right_cats': ['c', 'b', 'd', 'a']}"
+    },
+    {
+     "applies": true,
+     "expected": "[['1', '1', '1'], ['2', '2', '2'], ['3', '3', '3']]",
+     "observed": "[['1', '1', '1'], ['2', '2', '2'], ['3', '3', '3']]",
+     "outcome": "right",
+     "payload": "{'fn': 'idx.join', 'how': 'outer', 'sort': True, 'ordered': False, 'left': [1, 2, 3], 'right': [3, 1, 2], 'left_cats': [1, 2, 3], 'right_cats': [3, 1, 2]}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]",
+     "observed": "[['a', 'a', 'a'], ['b', 'b', 'b']]",
+     "outcome": "right",
+     "payload": "{'fn': 'df.join', 'how': 'left', 'sort': True, 'ordered': False, 'left': ['a', 'b'], 'right': ['b', 'a'], 'left_cats': ['a', 'b'], 'right_cats': ['b', 'a']}"
+    },
+    {
+     "applies": true,
+     "expected": "[['a', 'a', 'a'], ['b', 'b', 'b'], ['c', 'c', 'c']]",
+     "observed": "[['a', 'a', 'a'], ['b', 'b', 'b'], ['c', 'c', 'c']]",
+     "outcome": "right",
+     "payload": "{'fn': 'merge', 'how': 'inner', 'sort': False, 'ordered': False, 'left': ['a', 'b', 'c'], 'right': ['a', 'c', 'b'], 'left_cats': ['a', 'b', 'c'], 'right_cats': ['a', 'c', 'b']}"
+    }
+   ],
+   "workaround": {
+    "right": 145
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "      revenue  goal\neast      100    90\nwest      200   220\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

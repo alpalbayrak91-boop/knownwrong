@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 143
+    },
+    "other": {
+     "right": 257
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'kind': 'quot', 'num': '3', 'den': 'x', 'den_pow': 2, 'assump': ['int_x', 'int_y', 'pos_y'], 'old_assump': False}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'kind': 'pow', 'base': 'x', 'exp': 'y', 'assump': ['int_x', 'int_y'], 'old_assump': False}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'kind': 'pow', 'base': '3', 'exp': 'y', 'assump': ['int_x', 'int_y', 'nz_x'], 'old_assump': True}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'kind': 'quot', 'num': 'x', 'den': 'y', 'den_pow': 1, 'assump': ['int_x', 'int_y', 'nz_y'], 'old_assump': True}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'kind': 'pow', 'base': 'x', 'exp': '-1', 'assump': ['int_x', 'int_y'], 'old_assump': True}"
+    },
+    {
+     "applies": true,
+     "expected": "None",
+     "observed": "None",
+     "outcome": "right",
+     "payload": "{'kind': 'quot', 'num': '1', 'den': 'x', 'den_pow': 2, 'assump': ['int_x', 'int_y', 'neg_x'], 'old_assump': False}"
+    }
+   ],
+   "workaround": {
+    "right": 143
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "None None\n"
+  }
+ },
+ "affected": {
+  "version": "1.13.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 143
+    },
+    "other": {
+     "right": 257
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 143
+   },
+   "wrong_without_warning": 143
+  },
+  "example": {
+   "ok": true,
+   "output": "True True\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

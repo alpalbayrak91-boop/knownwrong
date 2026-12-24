@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.9.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 146
+    },
+    "other": {
+     "right": 254
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 146
+   },
+   "wrong_without_warning": 146
+  },
+  "example": {
+   "ok": true,
+   "output": "['C0', 'C1', 'C0', 'C2']\n"
+  }
+ },
+ "fixed": {
+  "version": "1.10.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 146
+    },
+    "other": {
+     "right": 254
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['C1', 'C1', 'k']",
+     "observed": "['C1', 'C1', 'k']",
+     "outcome": "right",
+     "payload": "{'x': [[0.0, 0.0], [0.0, 0.0], [12.175, 0.0]], 'method': 'single', 'color_threshold': 3.0, 'above_threshold_color': 'k', 'orientation': 'right'}"
+    },
+    {
+     "applies": true,
+     "expected": "['C1', 'C1', 'grey']",
+     "observed": "['C1', 'C1', 'grey']",
+     "outcome": "right",
+     "payload": "{'x': [[0.0, 0.0], [0.0, 0.0], [13.409, 0.0]], 'method': 'average', 'color_threshold': 3.0, 'above_threshold_color': 'grey', 'orientation': 'bottom'}"
+    },
+    {
+     "applies": true,
+     "expected": "['C1', 'C1', 'C2', 'C2']",
+     "observed": "['C1', 'C1', 'C2', 'C2']",
+     "outcome": "right",
+     "payload": "{'x': [[0.0, 0.0], [0.0, 0.0], [12.582, 0.0], [12.582, 0.0]], 'method': 'complete', 'color_threshold': 3.0, 'above_threshold_color': 'k', 'orientation': 'top'}"
+    },
+    {
+     "applies": true,
+     "expected": "['C1', 'C1', 'C1', 'k']",
+     "observed": "['C1', 'C1', 'C1', 'k']",
+     "outcome": "right",
+     "payload": "{'x': [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [14.077, 0.0]], 'method': 'complete', 'color_threshold': 3.0, 'above_threshold_color': 'k', 'orientation': 'left'}"
+    },
+    {
+     "applies": true,
+     "expected": "['C1', 'C1', 'C2', 'C2']",
+     "observed": "['C1', 'C1', 'C2', 'C2']",
+     "outcome": "right",
+     "payload": "{'x': [[0.0, 0.0], [0.0, 0.0], [12.462, 0.0], [12.462, 0.0]], 'method': 'ward', 'color_threshold': 0.5, 'above_threshold_color': 'grey', 'orientation': 'top'}"
+    },
+    {
+     "applies": true,
+     "expected": "['C1', 'C1', 'k']",
+     "observed": "['C1', 'C1', 'k']",
+     "outcome": "right",
+     "payload": "{'x': [[0.0, 0.0], [0.0, 0.0], [10.816, 0.0]], 'method': 'ward', 'color_threshold': 8.0, 'above_threshold_color': 'k', 'orientation': 'right'}"
+    }
+   ],
+   "workaround": {
+    "right": 146
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['C1', 'C1', 'C2', 'C2']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.15.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 145
+    },
+    "other": {
+     "right": 255
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 145
+   },
+   "wrong_without_warning": 145
+  },
+  "example": {
+   "ok": true,
+   "output": "[30.0, 0.0]\n"
+  }
+ },
+ "fixed": {
+  "version": "0.16.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 145
+    },
+    "other": {
+     "right": 255
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[192.0, 48.0, 12.0, 3.0]",
+     "observed": "[192.0, 48.0, 12.0, 3.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds', 'sparse': True, 'pairs': [[9, 8], [9, 2], [7, 8], [7, 2], [5, 8], [5, 2], [1, 8], [1, 2]], 'values': [1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[9.0, 34.0, 20.0]",
+     "observed": "[9.0, 34.0, 20.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds', 'sparse': True, 'pairs': [[0, 8, 6], [6, 9, 6], [8, 9, 6], [0, 9, 6], [8, 8, 6], [6, 8, 6]], 'values': [1.0, 2.0, 4.0, 8.0, 16.0, 32.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[4.0, 3.0]",
+     "observed": "[4.0, 3.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds', 'sparse': True, 'pairs': [['c', 'r'], ['c', 'q'], ['b', 'q']], 'values': [1.0, 2.0, 4.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[12.0, 2.0, 1.0]",
+     "observed": "[12.0, 2.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds', 'sparse': True, 'pairs': [['e', 'q', 'z'], ['c', 'r', 'z'], ['a', 'r', 'z'], ['a', 'q', 'z']], 'values': [1.0, 2.0, 4.0, 8.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[10.0, 5.0]",
+     "observed": "[10.0, 5.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds', 'sparse': True, 'pairs': [[8, 3, 2], [0, 3, 2], [8, 3, 8], [0, 3, 8]], 'values': [1.0, 2.0, 4.0, 8.0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[8.0, 6.0, 1.0]",
+     "observed": "[8.0, 6.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds', 'sparse': True, 'pairs': [['e', 'q', 'x'], ['d', 'q', 'x'], ['d', 'p', 'x'], ['b', 'p', 'z']], 'values': [1.0, 2.0, 4.0, 8.0]}"
+    }
+   ],
+   "workaround": {
+    "right": 145
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[3.0, 12.0]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

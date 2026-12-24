@@ -1,0 +1,92 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 128
+    },
+    "other": {
+     "right": 272
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 128
+   },
+   "wrong_without_warning": 128
+  },
+  "example": {
+   "ok": true,
+   "output": "  order_id order_id  value\n0       q1       q1     50\n1       q1       q1     80\n2       q2       q2     60\n3       q2       q2     90\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "raises",
+  "rule": {
+   "condition": {
+    "applies": {
+     "raises": 128
+    },
+    "other": {
+     "right": 272
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['variable']",
+     "outcome": "raises",
+     "payload": "{'func': 'df.melt', 'columns': ['id', 'variable', 'a'], 'rows': [[8, 7, 4], [2, 8, 1]], 'id_vars': ['variable', 'id'], 'value_vars': ['a'], 'var_name': 'variable', 'value_name': 'val', 'ignore_index': True, 'multiindex': False}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['a']",
+     "outcome": "raises",
+     "payload": "{'func': 'pd.melt', 'columns': ['id', 'a', 'b'], 'rows': [[3, 5, 2], [6, 9, 7]], 'id_vars': ['a'], 'value_vars': None, 'var_name': 'a', 'value_name': 'val', 'ignore_index': False, 'multiindex': False}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['id']",
+     "outcome": "raises",
+     "payload": "{'func': 'pd.melt', 'columns': ['id', 'a', 'b'], 'rows': [[5, 7, 3], [3, 9, 4]], 'id_vars': ['id'], 'value_vars': ['b'], 'var_name': 'id', 'value_name': 'x', 'ignore_index': False, 'multiindex': False}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['x']",
+     "outcome": "raises",
+     "payload": "{'func': 'pd.melt', 'columns': ['k', 'a', 'b', 'c'], 'rows': [[8, 1, 4, 3], [9, 3, 2, 9], [5, 1, 2, 2]], 'id_vars': ['c'], 'value_vars': None, 'var_name': 'x', 'value_name': 'x', 'ignore_index': True, 'multiindex': False}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['b']",
+     "outcome": "raises",
+     "payload": "{'func': 'pd.melt', 'columns': ['k', 'a', 'b', 'c'], 'rows': [[5, 2, 3, 3]], 'id_vars': ['a', 'b'], 'value_vars': None, 'var_name': 'b', 'value_name': 'x', 'ignore_index': True, 'multiindex': False}"
+    },
+    {
+     "applies": true,
+     "observed": "ValueError: melt output columns cannot contain duplicate names: ['variable']",
+     "outcome": "raises",
+     "payload": "{'func': 'df.melt', 'columns': ['id', 'variable', 'a', 'b'], 'rows': [[8, 3, 9, 1]], 'id_vars': ['variable', 'b'], 'value_vars': None, 'var_name': 'variable', 'value_name': 'val', 'ignore_index': True, 'multiindex': False}"
+    }
+   ],
+   "workaround": {
+    "right": 128
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": false,
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0259/example.py\", line 8, in <module>\n    long_orders = orders.melt(id_vars=\"order_id\", var_name=\"order_id\")\n  File \"/tmp/kw-th73zx70/env/lib/python3.14/site-packages/pandas/core/frame.py\", line 14732, in melt\n    return melt(\n           ~~~~^\n        self,\n        ^^^^^\n    ...<5 lines>...\n        ignore_index=ignore_index,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).__finalize__(self, method=\"melt\")\n    ^\n  File \"/tmp/kw-th73zx70/env/lib/python3.14/site-packages/pandas/core/reshape/melt.py\", line 249, in melt\n    raise ValueError(f\"melt output columns cannot contain duplicate names: {dups}\")\nValueError: melt output columns cannot contain duplicate names: ['order_id']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

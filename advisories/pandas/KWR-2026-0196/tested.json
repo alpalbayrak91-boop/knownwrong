@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.0.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 69
+    },
+    "other": {
+     "right": 331
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 69
+   },
+   "wrong_without_warning": 69
+  },
+  "example": {
+   "ok": true,
+   "output": "date        code\n2019-02-01  A       75.0\nName: value, dtype: float64\n"
+  }
+ },
+ "fixed": {
+  "version": "2.0.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 69
+    },
+    "other": {
+     "right": 331
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']], 'sliced': [100.75]}",
+     "observed": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']], 'sliced': [100.75]}",
+     "outcome": "right",
+     "payload": "{'first': '2019-01-31', 'common': '2019-02-01', 'cutoff': '2019-02-01', 'base': 100.0, 'weight': 0.75, 'op': 'add', 'deep_first': True, 'codes': ['A', 'B'], 'sort': False, 'container': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'levels': [['ref'], ['2021-06-30', '2021-07-01']]}",
+     "observed": "{'levels': [['ref'], ['2021-06-30', '2021-07-01']]}",
+     "outcome": "right",
+     "payload": "{'first': '2021-06-30', 'common': '2021-07-01', 'cutoff': '2021-06-30', 'base': 8.0, 'weight': 0.5, 'op': 'mi_join', 'deep_first': True, 'codes': ['A', 'B'], 'sort': False, 'container': 'DataFrame'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B', 'C']], 'sliced': []}",
+     "observed": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B', 'C']], 'sliced': []}",
+     "outcome": "right",
+     "payload": "{'first': '2020-03-31', 'common': '2020-04-01', 'cutoff': '2020-03-31', 'base': 8.0, 'weight': 0.75, 'op': 'mul', 'deep_first': True, 'codes': ['A', 'B', 'C'], 'sort': False, 'container': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B']], 'sliced': []}",
+     "observed": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B']], 'sliced': []}",
+     "outcome": "right",
+     "payload": "{'first': '2020-03-31', 'common': '2020-04-01', 'cutoff': '2020-03-31', 'base': 100.0, 'weight': 0.5, 'op': 'truediv', 'deep_first': True, 'codes': ['A', 'B'], 'sort': False, 'container': 'DataFrame'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B']], 'sliced': []}",
+     "observed": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B']], 'sliced': []}",
+     "outcome": "right",
+     "payload": "{'first': '2020-03-31', 'common': '2020-04-01', 'cutoff': '2020-03-31', 'base': 50.0, 'weight': 0.75, 'op': 'div', 'deep_first': True, 'codes': ['A', 'B'], 'sort': False, 'container': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'levels': [['ref'], ['2021-06-30', '2021-07-01'], ['A', 'B']], 'sliced': [0.0]}",
+     "observed": "{'levels': [['ref'], ['2021-06-30', '2021-07-01'], ['A', 'B']], 'sliced': [0.0]}",
+     "outcome": "right",
+     "payload": "{'first': '2021-06-30', 'common': '2021-07-01', 'cutoff': '2021-07-01', 'base': 8.0, 'weight': 0.25, 'op': 'floordiv', 'deep_first': True, 'codes': ['A', 'B'], 'sort': False, 'container': 'Series'}"
+    }
+   ],
+   "workaround": {
+    "right": 69
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "Series([], Name: value, dtype: float64)\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

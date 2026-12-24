@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.3.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 179
+    },
+    "other": {
+     "right": 221
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 179
+   },
+   "wrong_without_warning": 179
+  },
+  "example": {
+   "ok": true,
+   "output": "Empty DataFrame\nColumns: [temp]\nIndex: []\n"
+  }
+ },
+ "fixed": {
+  "version": "1.4.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 179
+    },
+    "other": {
+     "right": 221
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[4]",
+     "observed": "[4]",
+     "outcome": "right",
+     "payload": "{'op': 'df_cols', 'levels': [['a', 'b'], [[2, 3], [3, 4]], [0, 1]], 'key': ['b', [2, 3], 0]}"
+    },
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'op': 'get_locs', 'levels': [[[2, 3], [3, 4]], ['x', 'y']], 'key': [[2, 3], 'x']}"
+    },
+    {
+     "applies": true,
+     "expected": "[12]",
+     "observed": "[12]",
+     "outcome": "right",
+     "payload": "{'op': 'get_locs', 'levels': [['a', 'b'], ['x', 'y'], [0, 1], [[2, 3], [3, 4]]], 'key': ['b', 'y', 0, [2, 3]]}"
+    },
+    {
+     "applies": true,
+     "expected": "[8, 9, 12, 13]",
+     "observed": "[8, 9, 12, 13]",
+     "outcome": "right",
+     "payload": "{'op': 'get_locs', 'levels': [[['u', 'v'], ['v', 'w']], ['x', 'y'], [0, 1], [0, 1]], 'key': [['v', 'w'], ':', 0, ':']}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 1]",
+     "observed": "[0, 1]",
+     "outcome": "right",
+     "payload": "{'op': 'df_cols', 'levels': [['a', 'b'], [[0, 1], [1, 0]], [0, 1]], 'key': ['a', [0, 1], ':']}"
+    },
+    {
+     "applies": true,
+     "expected": "[2]",
+     "observed": "[2]",
+     "outcome": "right",
+     "payload": "{'op': 'df_cols', 'levels': [[[0, 1], [1, 0]], ['x', 'y']], 'key': [[1, 0], 'x']}"
+    }
+   ],
+   "workaround": {
+    "right": 179
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "                 temp\nsensor   grid        \nsensor_a (0, 1)  21.5\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

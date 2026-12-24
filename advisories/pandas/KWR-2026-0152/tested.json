@@ -1,0 +1,92 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 141
+    },
+    "other": {
+     "right": 259
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 141
+   },
+   "wrong_without_warning": 141
+  },
+  "example": {
+   "ok": true,
+   "output": "interval[int64, right] int64 object\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "raises",
+  "rule": {
+   "condition": {
+    "applies": {
+     "raises": 141
+    },
+    "other": {
+     "right": 259
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalArray",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ia_tuples', 'closed': 'right', 'pairs': [[1, 50], [1, 18446744073709551623]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii_arrays', 'closed': 'neither', 'pairs': [[1, 18446744073709551616]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'neither', 'pairs': [[1, 19], [-5, 33], [-100, 18446744073709551623]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii', 'closed': 'right', 'pairs': [[10, 18446744073709551616], None]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalIndex",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ii_arrays', 'closed': 'right', 'pairs': [[1, 18446744073709551616]]}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: category, object, and string subtypes are not supported for IntervalArray",
+     "outcome": "raises",
+     "payload": "{'ctor': 'ia_arrays', 'closed': 'left', 'pairs': [[1099511627776, 1099511627788], [0, 18446744073709551623]]}"
+    }
+   ],
+   "workaround": {
+    "right": 141
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": false,
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0152/example.py\", line 3, in <module>\n    bins = pd.IntervalIndex.from_tuples([(0, 2**32), (2**32, 2**64)])\n  File \"/tmp/kw-th73zx70/env/lib/python3.14/site-packages/pandas/core/indexes/interval.py\", line 788, in from_tuples\n    arr = IntervalArray.from_tuples(data, closed=closed, copy=copy, dtype=dtype)\n  File \"/tmp/kw-th73zx70/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 594, in from_tuples\n    return cls.from_arrays(left, right, closed, copy=False, dtype=dtype)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-th73zx70/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 515, in from_arrays\n    left, right, dtype = cls._ensure_simple_new_inputs(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        left,\n        ^^^^^\n    ...<3 lines>...\n        dtype=dtype,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/kw-th73zx70/env/lib/python3.14/site-packages/pandas/core/arrays/interval.py\", line 335, in _ensure_simple_new_inputs\n    raise TypeError(msg)\nTypeError: category, object, and string subtypes are not supported for IntervalIndex\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

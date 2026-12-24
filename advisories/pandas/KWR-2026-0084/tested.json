@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 61
+    },
+    "other": {
+     "right": 339
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 61
+   },
+   "wrong_without_warning": 61
+  },
+  "example": {
+   "ok": true,
+   "output": "['alpha']\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 61
+    },
+    "other": {
+     "right": 339
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'values': [['a', 'b', 'c'], [1.0, 2.0, 3.0]]}",
+     "observed": "{'shape': [3, 2], 'lengths': [3, 3], 'values': [['a', 'b', 'c'], [1.0, 2.0, 3.0]]}",
+     "outcome": "right",
+     "payload": "{'data': [['a', 1], ['b', 2], ['c', 3]], 'columns': ['c0', 'c1'], 'rows': [0, 1, 2], 'explicit_object': True, 'kwargs': {'infer_objects': True, 'convert_string': False, 'convert_integer': True, 'convert_boolean': True, 'convert_floating': True}}"
+    },
+    {
+     "applies": true,
+     "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [['a', 'b'], [1.0, 2.0]]}",
+     "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [['a', 'b'], [1.0, 2.0]]}",
+     "outcome": "right",
+     "payload": "{'data': [['a', 1], ['b', 2], [99, 'z']], 'columns': ['c0', 'c1'], 'rows': [0, 1], 'explicit_object': False, 'kwargs': {'infer_objects': True, 'convert_string': True, 'convert_integer': False, 'convert_boolean': True, 'convert_floating': True}}"
+    },
+    {
+     "applies": true,
+     "expected": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], [1.0, 0.0, 1.0], ['a', 'b', 'c']]}",
+     "observed": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], [1.0, 0.0, 1.0], ['a', 'b', 'c']]}",
+     "outcome": "right",
+     "payload": "{'data': [['a', True, 'a'], ['b', False, 'b'], ['c', True, 'c'], [99, 'z', 99]], 'columns': ['c0', 'c1', 'c2'], 'rows': [0, 1, 2], 'explicit_object': False, 'kwargs': {'infer_objects': True, 'convert_string': True, 'convert_integer': True, 'convert_boolean': True, 'convert_floating': True}}"
+    },
+    {
+     "applies": true,
+     "expected": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], ['a', 'b', 'c'], [1.0, 0.0, 1.0]]}",
+     "observed": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], ['a', 'b', 'c'], [1.0, 0.0, 1.0]]}",
+     "outcome": "right",
+     "payload": "{'data': [['a', 'a', True], ['b', 'b', False], ['c', 'c', True], [99, 99, 'z']], 'columns': ['c0', 'c1', 'c2'], 'rows': [0, 1, 2], 'explicit_object': False, 'kwargs': {'infer_objects': True, 'convert_string': True, 'convert_integer': False, 'convert_boolean': True, 'convert_floating': True}}"
+    },
+    {
+     "applies": true,
+     "expected": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], [0.5, 1.5, 2.5], [1.0, 2.0, 3.0]]}",
+     "observed": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], [0.5, 1.5, 2.5], [1.0, 2.0, 3.0]]}",
+     "outcome": "right",
+     "payload": "{'data': [['a', 0.5, 1], ['b', 1.5, 2], ['c', 2.5, 3]], 'columns': ['c0', 'c1', 'c2'], 'rows': [0, 1, 2], 'explicit_object': True, 'kwargs': {'infer_objects': True, 'convert_string': False, 'convert_integer': False, 'convert_boolean': True, 'convert_floating': True}}"
+    },
+    {
+     "applies": true,
+     "expected": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], [1.0, 'x', 2.0], [0.5, 1.5, 2.5]]}",
+     "observed": "{'shape': [3, 3], 'lengths': [3, 3, 3], 'values': [['a', 'b', 'c'], [1.0, 'x', 2.0], [0.5, 1.5, 2.5]]}",
+     "outcome": "right",
+     "payload": "{'data': [['a', 1, 0.5], ['b', 'x', 1.5], ['c', 2, 2.5], [99, 99, 'z']], 'columns': ['c0', 'c1', 'c2'], 'rows': [0, 1, 2], 'explicit_object': False, 'kwargs': {'infer_objects': True, 'convert_string': True, 'convert_integer': False, 'convert_boolean': True, 'convert_floating': True}}"
+    }
+   ],
+   "workaround": {
+    "right": 61
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['alpha', 'beta']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

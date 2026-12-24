@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2026.9.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 153
+    },
+    "other": {
+     "right": 247
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 153
+   },
+   "wrong_without_warning": 153
+  },
+  "example": {
+   "ok": true,
+   "output": "[nan, nan]\n"
+  }
+ },
+ "fixed": {
+  "version": "2026.12.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 153
+    },
+    "other": {
+     "right": 247
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[8.25]",
+     "observed": "[8.25]",
+     "outcome": "right",
+     "payload": "{'api': 'da.interp', 'kind': 'td', 'src_unit': 's', 'tgt_unit': 'us', 'method': 'quadratic', 'src_step_h': 4, 'tgt_offsets_h': [33]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3.0]",
+     "observed": "[3.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.interp_like', 'kind': 'td', 'src_unit': 'ms', 'tgt_unit': 'ns', 'method': 'zero', 'src_step_h': 6, 'tgt_offsets_h': [18]}"
+    },
+    {
+     "applies": true,
+     "expected": "[8.0]",
+     "observed": "[8.0]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.interp', 'kind': 'dt', 'src_unit': 'ms', 'tgt_unit': 'ns', 'method': 'linear', 'src_step_h': 2, 'tgt_offsets_h': [16]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0]",
+     "observed": "[2.0]",
+     "outcome": "right",
+     "payload": "{'api': 'da.interp', 'kind': 'td', 'src_unit': 'ms', 'tgt_unit': 'ns', 'method': 'slinear', 'src_step_h': 4, 'tgt_offsets_h': [8]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3.75]",
+     "observed": "[3.75]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.interp', 'kind': 'td', 'src_unit': 's', 'tgt_unit': 'us', 'method': 'quadratic', 'src_step_h': 8, 'tgt_offsets_h': [30]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 3.25, 8.0]",
+     "observed": "[1.0, 3.25, 8.0]",
+     "outcome": "right",
+     "payload": "{'api': 'da.interp_like', 'kind': 'td', 'src_unit': 'ms', 'tgt_unit': 'us', 'method': 'linear', 'src_step_h': 4, 'tgt_offsets_h': [4, 13, 32]}"
+    }
+   ],
+   "workaround": {
+    "right": 153
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[0.5, 1.5]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

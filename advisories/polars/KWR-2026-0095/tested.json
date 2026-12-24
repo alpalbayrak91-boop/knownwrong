@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.38.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 184
+    },
+    "other": {
+     "right": 216
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 184
+   },
+   "wrong_without_warning": 184
+  },
+  "example": {
+   "ok": true,
+   "output": "[-170141183460469231731687303715884105728, -170141183460469231731687303715884105728, -170141183460469231731687303715884105728, None]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.39.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 184
+    },
+    "other": {
+     "right": 216
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'dtype': 'Null', 'values': [None, None, None, None]}",
+     "observed": "{'dtype': 'Null', 'values': [None, None, None, None]}",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'dtype': None, 'values': [-340282366920938463463374607431768211456, None, -170141183460469250621153235194464960513, -170141183460469250621153235194464960513]}"
+    },
+    {
+     "applies": true,
+     "expected": "{'dtype': 'Int128', 'values': [None, None, 5, None]}",
+     "observed": "{'dtype': 'Int128', 'values': [None, None, 5, None]}",
+     "outcome": "right",
+     "payload": "{'api': 'from_dicts', 'dtype': 'Int128', 'values': [-170141183460469231740910675752738881536, -170141183460469231731687303715884105730, 5, -170141183460469250621153235194464960512]}"
+    },
+    {
+     "applies": true,
+     "expected": "{'dtype': 'Int128', 'values': [None, None, None, None]}",
+     "observed": "{'dtype': 'Int128', 'values': [None, None, None, None]}",
+     "outcome": "right",
+     "payload": "{'api': 'from_dicts', 'dtype': 'Int128', 'values': [170141183460469231731687303715884105728, -170141183460469231731687303715884105730, -170141183460469250621153235194464960513, -170141183460469231731687303715884105730]}"
+    },
+    {
+     "applies": true,
+     "expected": "{'dtype': 'Int128', 'values': [None, None, None, 5]}",
+     "observed": "{'dtype': 'Int128', 'values': [None, None, None, 5]}",
+     "outcome": "right",
+     "payload": "{'api': 'from_dicts', 'dtype': 'Int128', 'values': [-170141183460469250621153235194464960511, None, -340282366920938463463374607431768211456, 5]}"
+    },
+    {
+     "applies": true,
+     "expected": "{'dtype': 'Int64', 'values': [None, 1, None, None]}",
+     "observed": "{'dtype': 'Int64', 'values': [None, 1, None, None]}",
+     "outcome": "right",
+     "payload": "{'api': 'from_dicts', 'dtype': None, 'values': [-170141183460469250621153235194464960513, 1, -170141183460469231731687303715884105729, 340282366920938463463374607431768211456]}"
+    },
+    {
+     "applies": true,
+     "expected": "{'dtype': 'Null', 'values': [None]}",
+     "observed": "{'dtype': 'Null', 'values': [None]}",
+     "outcome": "right",
+     "payload": "{'api': 'from_dicts', 'dtype': None, 'values': [340282366920938463463374607431768211456]}"
+    }
+   ],
+   "workaround": {
+    "right": 184
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[-170141183460469231731687303715884105728, None, None, None]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

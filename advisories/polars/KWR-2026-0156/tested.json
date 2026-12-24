@@ -1,0 +1,121 @@
+{
+ "affected": {
+  "version": "1.26.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 3,
+     "wrong": 112
+    },
+    "other": {
+     "right": 285
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['b', 'c'], None, ['e']]",
+     "observed": "[['b', 'c'], None, ['e']]",
+     "outcome": "right",
+     "payload": "{'op': 'write_json', 'rows': [['b', 'c'], ['e'], ['e']], 'mask': [False, True, False], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, ['e', 'h'], None]",
+     "observed": "[None, ['e', 'h'], None]",
+     "outcome": "right",
+     "payload": "{'op': 'write_ndjson', 'rows': [['e', 'h'], ['e', 'h'], ['h']], 'mask': [True, False, True], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[['e', 'h', 'c'], ['g'], [], None, ['c']]",
+     "observed": "[['e', 'h', 'c'], ['g'], [], None, ['c']]",
+     "outcome": "right",
+     "payload": "{'op': 'write_ndjson', 'rows': [['e', 'h', 'c'], ['g'], [], ['c', 'h'], ['c']], 'mask': [False, False, False, True, False], 'direct': False}"
+    }
+   ],
+   "workaround": {
+    "right": 115
+   },
+   "wrong_without_warning": 112
+  },
+  "example": {
+   "ok": true,
+   "output": "{\"id\":0,\"tags\":[1,2]}\n{\"id\":1,\"tags\":null}\n{\"id\":2,\"tags\":[3,4]}\n\n"
+  }
+ },
+ "fixed": {
+  "version": "1.27.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 115
+    },
+    "other": {
+     "right": 285
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[None, None, ['e', 'a', 'g'], [], ['e']]",
+     "observed": "[None, None, ['e', 'a', 'g'], [], ['e']]",
+     "outcome": "right",
+     "payload": "{'op': 'write_json', 'rows': [['f'], ['d'], ['e', 'a', 'g'], [], ['e']], 'mask': [True, True, False, False, False], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, None, ['a', 'b']]",
+     "observed": "[None, None, None, ['a', 'b']]",
+     "outcome": "right",
+     "payload": "{'op': 'write_ndjson', 'rows': [['a', 'f'], ['a', 'd', 'c'], ['b'], ['a', 'b']], 'mask': [True, True, True, False], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[['b', 'c'], None, ['e']]",
+     "observed": "[['b', 'c'], None, ['e']]",
+     "outcome": "right",
+     "payload": "{'op': 'write_json', 'rows': [['b', 'c'], ['e'], ['e']], 'mask': [False, True, False], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[5, 5], None, [27]]",
+     "observed": "[[5, 5], None, [27]]",
+     "outcome": "right",
+     "payload": "{'op': 'write_ndjson', 'rows': [[5, 5], [20, 48], [27]], 'mask': [False, True, False], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, None, [21], [22], [14, 18, 44]]",
+     "observed": "[None, None, [21], [22], [14, 18, 44]]",
+     "outcome": "right",
+     "payload": "{'op': 'write_json', 'rows': [[40, 26], [2, 11], [21], [22], [14, 18, 44]], 'mask': [True, True, False, False, False], 'direct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, [], [], ['h', 'b']]",
+     "observed": "[None, [], [], ['h', 'b']]",
+     "outcome": "right",
+     "payload": "{'op': 'write_json', 'rows': [['g', 'f', 'g'], [], [], ['h', 'b']], 'mask': [True, False, False, False], 'direct': False}"
+    }
+   ],
+   "workaround": {
+    "right": 115
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "{\"id\":0,\"tags\":[1,2]}\n{\"id\":1,\"tags\":null}\n{\"id\":2,\"tags\":[5,6]}\n\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

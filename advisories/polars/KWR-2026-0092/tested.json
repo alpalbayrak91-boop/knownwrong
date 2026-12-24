@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.31.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 60
+    },
+    "other": {
+     "right": 340
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 60
+   },
+   "wrong_without_warning": 60
+  },
+  "example": {
+   "ok": true,
+   "output": "[0]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.32.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 60
+    },
+    "other": {
+     "right": 340
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'api': 'lf_sort', 'method': 'filter', 'values': ['gamma', 'zeta', 'zeta', 'eps'], 'offset': 3, 'sort': True, 'by': 'x', 'ordering': 'lexical', 'descending': True, 'nulls_last': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'api': 'expr_sort_by', 'method': 'tail', 'values': ['alpha', 'eps', 'eps'], 'offset': 2, 'sort': True, 'by': 'y', 'ordering': 'physical', 'descending': True, 'nulls_last': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'api': 'df_sort', 'method': 'slice', 'values': ['alpha', 'zeta', 'delta'], 'offset': 2, 'sort': True, 'by': 'x', 'ordering': 'physical', 'descending': True, 'nulls_last': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'api': 'df_sort', 'method': 'slice', 'values': ['alpha', 'gamma', 'eps'], 'offset': 2, 'sort': True, 'by': 'x', 'ordering': 'physical', 'descending': False, 'nulls_last': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'api': 'lf_sort', 'method': 'slice', 'values': ['zeta', 'alpha', 'gamma', 'eps'], 'offset': 3, 'sort': True, 'by': 'y_x', 'ordering': 'physical', 'descending': False, 'nulls_last': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'api': 'df_sort', 'method': 'slice', 'values': ['zeta', 'gamma', 'eps'], 'offset': 2, 'sort': True, 'by': 'y_x', 'ordering': 'lexical', 'descending': False, 'nulls_last': True}"
+    }
+   ],
+   "workaround": {
+    "right": 60
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[1]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

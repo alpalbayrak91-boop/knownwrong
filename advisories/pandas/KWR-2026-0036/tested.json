@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.1.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 84
+    },
+    "other": {
+     "right": 316
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 84
+   },
+   "wrong_without_warning": 84
+  },
+  "example": {
+   "ok": true,
+   "output": "region    \nNaN     Q1    120\n        Q2    130\n        Q1     85\n        Q2     95\nNorth   Q1     90\n        Q2    100\ndtype: int64\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 84
+    },
+    "other": {
+     "right": 316
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'labels': ['a', 'a', 'missing', 'missing', 'b', 'b', 'missing', 'missing'], 'values': [0, 0, 8, 0, 6, 3, 6, 0]}",
+     "observed": "{'labels': ['a', 'a', 'missing', 'missing', 'b', 'b', 'missing', 'missing'], 'values': [0, 0, 8, 0, 6, 3, 6, 0]}",
+     "outcome": "right",
+     "payload": "{'index': ['a', None, 'b', None], 'dtype': 'category', 'multi_index': False, 'cols': ['c0', 'c1'], 'values': [[0, 0], [8, 0], [6, 3], [6, 0]], 'future_stack': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'labels': ['c', 'missing', 'a'], 'values': [8, 6, 5]}",
+     "observed": "{'labels': ['c', 'missing', 'a'], 'values': [8, 6, 5]}",
+     "outcome": "right",
+     "payload": "{'index': ['c', None, 'a'], 'dtype': 'category', 'multi_index': False, 'cols': ['c0'], 'values': [[8], [6], [5]], 'future_stack': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'labels': ['missing', 'missing', '3', '3', '1', '1', '1', '1'], 'values': [6, 0, 7, 5, 9, 8, 3, 8]}",
+     "observed": "{'labels': ['missing', 'missing', '3', '3', '1', '1', '1', '1'], 'values': [6, 0, 7, 5, 9, 8, 3, 8]}",
+     "outcome": "right",
+     "payload": "{'index': [None, 3, 1, 1], 'dtype': 'Int64', 'multi_index': False, 'cols': ['c0', 'c1'], 'values': [[6, 0], [7, 5], [9, 8], [3, 8]], 'future_stack': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'labels': ['missing', 'missing', 'missing', 'missing', 'missing', 'missing', 'missing', 'missing', 'c', 'c'], 'values': [0, 4, 3, 4, 1, 9, 2, 5, 4, 1]}",
+     "observed": "{'labels': ['missing', 'missing', 'missing', 'missing', 'missing', 'missing', 'missing', 'missing', 'c', 'c'], 'values': [0, 4, 3, 4, 1, 9, 2, 5, 4, 1]}",
+     "outcome": "right",
+     "payload": "{'index': [None, None, None, None, 'c'], 'dtype': 'category', 'multi_index': False, 'cols': ['c0', 'c1'], 'values': [[0, 4], [3, 4], [1, 9], [2, 5], [4, 1]], 'future_stack': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'labels': ['missing', 'missing', '2', '2'], 'values': [8, 3, 9, 6]}",
+     "observed": "{'labels': ['missing', 'missing', '2', '2'], 'values': [8, 3, 9, 6]}",
+     "outcome": "right",
+     "payload": "{'index': [None, 2], 'dtype': 'Int64', 'multi_index': False, 'cols': ['c0', 'c1'], 'values': [[8, 3], [9, 6]], 'future_stack': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'labels': ['missing', '2023-01-02 00:00:00'], 'values': [9, 7]}",
+     "observed": "{'labels': ['missing', '2023-01-02 00:00:00'], 'values': [9, 7]}",
+     "outcome": "right",
+     "payload": "{'index': [None, 1], 'dtype': 'datetime64', 'multi_index': False, 'cols': ['c0'], 'values': [[9], [7]], 'future_stack': True}"
+    }
+   ],
+   "workaround": {
+    "right": 84
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "region    \nNaN     Q1    120\n        Q2    130\nNorth   Q1     85\n        Q2     95\nSouth   Q1     90\n        Q2    100\ndtype: int64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

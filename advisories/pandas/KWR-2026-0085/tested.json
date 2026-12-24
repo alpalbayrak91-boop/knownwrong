@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "3.0.6",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 183
+    },
+    "other": {
+     "right": 217
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['10', '10', '2', '1', '10']]",
+     "observed": "[['10', '10', '2', '1', '10']]",
+     "outcome": "right",
+     "payload": "{'dtype': 'UInt8', 'op': 'loc', 'rows': 'slice', 'mask_box': 'ea', 'values': [10, 10, 2, 1, 10], 'mask': [False], 'value': 'NA'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['1', '2', '10', '10', '2']]",
+     "observed": "[['1', '2', '10', '10', '2']]",
+     "outcome": "right",
+     "payload": "{'dtype': 'Int64', 'op': 'loc', 'rows': 'all', 'mask_box': 'ndarray', 'values': [1, 2, 10, 10, 2], 'mask': [False], 'value': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[['4.0', '4.0', '1.0', '1.0', '4.0']]",
+     "observed": "[['4.0', '4.0', '1.0', '1.0', '4.0']]",
+     "outcome": "right",
+     "payload": "{'dtype': 'Float64', 'op': 'loc', 'rows': 'slice', 'mask_box': 'list', 'values': [4.0, 4.0, 1.0, 1.0, 4.0], 'mask': [False], 'value': 9.5}"
+    },
+    {
+     "applies": true,
+     "expected": "[['b', 'c']]",
+     "observed": "[['b', 'c']]",
+     "outcome": "right",
+     "payload": "{'dtype': 'string', 'op': 'iloc', 'rows': 'all', 'mask_box': 'index', 'values': ['b', 'c'], 'mask': [False], 'value': 'b'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['10', '1']]",
+     "observed": "[['10', '1']]",
+     "outcome": "right",
+     "payload": "{'dtype': 'Int32', 'op': 'loc', 'rows': 'slice', 'mask_box': 'ea', 'values': [10, 1], 'mask': [False], 'value': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[['5', '1', '2']]",
+     "observed": "[['5', '1', '2']]",
+     "outcome": "right",
+     "payload": "{'dtype': 'Int32', 'op': 'loc', 'rows': 'slice', 'mask_box': 'index', 'values': [5, 1, 2], 'mask': [False], 'value': 0}"
+    }
+   ],
+   "workaround": {
+    "right": 183
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "   score\n0     85\n1     92\n2     78\n"
+  }
+ },
+ "affected": {
+  "version": "3.0.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 183
+    },
+    "other": {
+     "right": 217
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 183
+   },
+   "wrong_without_warning": 183
+  },
+  "example": {
+   "ok": true,
+   "output": "   score\n0   <NA>\n1   <NA>\n2   <NA>\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

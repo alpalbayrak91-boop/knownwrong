@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 66
+    },
+    "other": {
+     "right": 334
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 66
+   },
+   "wrong_without_warning": 66
+  },
+  "example": {
+   "ok": true,
+   "output": "day  sector\nMon  Tech      10.0\n     Energy    13.0\nTue  Tech      12.0\n     Energy    20.0\nName: amount, dtype: float64\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 66
+    },
+    "other": {
+     "right": 334
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[\"('1', 'd1')\", 1.0], [\"('1', 'd2')\", 1.0], [\"('2', 'd1')\", 1.0], [\"('2', 'd2')\", 1.0], [\"('3', 'd1')\", 0.0], [\"('3', 'd2')\", 0.0]]",
+     "observed": "[[\"('1', 'd1')\", 1.0], [\"('1', 'd2')\", 1.0], [\"('2', 'd1')\", 1.0], [\"('2', 'd2')\", 1.0], [\"('3', 'd1')\", 0.0], [\"('3', 'd2')\", 0.0]]",
+     "outcome": "right",
+     "payload": "{'dates': ['d1', 'd1', 'd2', 'd2', 'd2'], 'sector': [1, 2, 1, 2, None], 'metric': [10.0, 5.0, 25.0, 20.0, 28.0], 'categories': [1, 2, 3], 'observed': False, 'sort': False, 'dropna': True, 'op': 'size', 'api': 'series', 'ordered': True, 'nan_first': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[[\"('d1', '1', 'x')\", 10.0], [\"('d1', '2', 'x')\", 5.0], [\"('d1', '3', 'x')\", 0.0], [\"('d2', '1', 'x')\", 25.0], [\"('d2', '2', 'x')\", 20.0], [\"('d2', '3', 'x')\", 0.0]]",
+     "observed": "[[\"('d1', '1', 'x')\", 10.0], [\"('d1', '2', 'x')\", 5.0], [\"('d1', '3', 'x')\", 0.0], [\"('d2', '1', 'x')\", 25.0], [\"('d2', '2', 'x')\", 20.0], [\"('d2', '3', 'x')\", 0.0]]",
+     "outcome": "right",
+     "payload": "{'dates': ['d1', 'd1', 'd2', 'd2', 'd2'], 'sector': [1, 2, 1, 2, None], 'metric': [10.0, 5.0, 25.0, 20.0, 28.0], 'categories': [1, 2, 3], 'observed': False, 'sort': True, 'dropna': True, 'op': 'sum', 'api': 'series', 'ordered': False, 'extra': ['x', 'x', 'x', 'x', 'x']}"
+    },
+    {
+     "applies": true,
+     "expected": "[[\"('d1', '1', 'x')\", 1.0], [\"('d1', '2', 'x')\", 1.0], [\"('d2', '1', 'x')\", 1.0], [\"('d2', '2', 'x')\", 1.0]]",
+     "observed": "[[\"('d1', '1', 'x')\", 1.0], [\"('d1', '2', 'x')\", 1.0], [\"('d2', '1', 'x')\", 1.0], [\"('d2', '2', 'x')\", 1.0]]",
+     "outcome": "right",
+     "payload": "{'dates': ['d1', 'd1', 'd1', 'd2', 'd2'], 'sector': [1, 2, None, 2, 1], 'metric': [10.0, 5.0, 25.0, 20.0, 28.0], 'categories': [1, 2], 'observed': False, 'sort': True, 'dropna': True, 'op': 'count', 'api': 'df', 'ordered': False, 'extra': ['x', 'x', 'x', 'x', 'x']}"
+    },
+    {
+     "applies": true,
+     "expected": "[[\"('d1', '1', 'x')\", 1.0], [\"('d1', '2', 'x')\", 1.0], [\"('d1', '3', 'x')\", 0.0], [\"('d2', '1', 'x')\", 1.0], [\"('d2', '2', 'x')\", 1.0], [\"('d2', '3', 'x')\", 0.0]]",
+     "observed": "[[\"('d1', '1', 'x')\", 1.0], [\"('d1', '2', 'x')\", 1.0], [\"('d1', '3', 'x')\", 0.0], [\"('d2', '1', 'x')\", 1.0], [\"('d2', '2', 'x')\", 1.0], [\"('d2', '3', 'x')\", 0.0]]",
+     "outcome": "right",
+     "payload": "{'dates': ['d1', 'd1', 'd2', 'd2', 'd2'], 'sector': [1, 2, 1, 2, None], 'metric': [10.0, 5.0, 25.0, 20.0, 28.0], 'categories': [1, 2, 3], 'observed': False, 'sort': True, 'dropna': True, 'op': 'count', 'api': 'df', 'ordered': True, 'extra': ['x', 'x', 'x', 'x', 'x']}"
+    },
+    {
+     "applies": true,
+     "expected": "[[\"('d1', '1', 'x')\", 10.0], [\"('d1', '2', 'x')\", 5.0], [\"('d2', '1', 'x')\", 28.0], [\"('d2', '2', 'x')\", 20.0]]",
+     "observed": "[[\"('d1', '1', 'x')\", 10.0], [\"('d1', '2', 'x')\", 5.0], [\"('d2', '1', 'x')\", 28.0], [\"('d2', '2', 'x')\", 20.0]]",
+     "outcome": "right",
+     "payload": "{'dates': ['d1', 'd1', 'd1', 'd2', 'd2'], 'sector': [1, 2, None, 2, 1], 'metric': [10.0, 5.0, 25.0, 20.0, 28.0], 'categories': [1, 2], 'observed': False, 'sort': True, 'dropna': True, 'op': 'mean', 'api': 'df', 'ordered': False, 'extra': ['x', 'x', 'x', 'x', 'x']}"
+    },
+    {
+     "applies": true,
+     "expected": "[[\"('1', 'd1')\", 1.0], [\"('1', 'd2')\", 1.0], [\"('2', 'd1')\", 1.0], [\"('2', 'd2')\", 1.0], [\"('3', 'd1')\", 0.0], [\"('3', 'd2')\", 0.0]]",
+     "observed": "[[\"('1', 'd1')\", 1.0], [\"('1', 'd2')\", 1.0], [\"('2', 'd1')\", 1.0], [\"('2', 'd2')\", 1.0], [\"('3', 'd1')\", 0.0], [\"('3', 'd2')\", 0.0]]",
+     "outcome": "right",
+     "payload": "{'dates': ['d1', 'd1', 'd1', 'd2', 'd2'], 'sector': [1, 2, None, 2, 1], 'metric': [10.0, 5.0, 25.0, 20.0, 28.0], 'categories': [1, 2, 3], 'observed': False, 'sort': True, 'dropna': True, 'op': 'count', 'api': 'df', 'ordered': False, 'nan_first': True}"
+    }
+   ],
+   "workaround": {
+    "right": 66
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "day  sector\nMon  Tech      10.0\n     Energy     5.0\nTue  Tech      12.0\n     Energy    20.0\nName: amount, dtype: float64\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

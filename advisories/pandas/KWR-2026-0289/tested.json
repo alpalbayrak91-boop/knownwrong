@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.2.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 63
+    },
+    "other": {
+     "right": 337
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 63
+   },
+   "wrong_without_warning": 63
+  },
+  "example": {
+   "ok": true,
+   "output": "   growth  margin\n0     2.0     2.0\n1     NaN     3.0\n2     1.0     1.0\n3     3.0     4.0\n"
+  }
+ },
+ "fixed": {
+  "version": "1.3.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 63
+    },
+    "other": {
+     "right": 337
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'c0': [2.0, 1.0, 1.0, 2.0], 'c1': [2.0, 3.0, 1.0, 2.0]}",
+     "observed": "{'c0': [2.0, 1.0, 1.0, 2.0], 'c1': [2.0, 3.0, 1.0, 2.0]}",
+     "outcome": "right",
+     "payload": "{'cols': {'c0': [inf, -5.0, -5.0, inf], 'c1': [1.0, inf, -5.0, 1.0]}, 'dtype': 'float32', 'method': 'dense', 'ascending': True, 'na_option': 'keep', 'axis': 0, 'pct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'c0': [0.5, 0.5, 0.5, 1.0, 0.5], 'c1': [1.0, 1.0, 1.0, 0.5, 1.0]}",
+     "observed": "{'c0': [0.5, 0.5, 0.5, 1.0, 0.5], 'c1': [1.0, 1.0, 1.0, 0.5, 1.0]}",
+     "outcome": "right",
+     "payload": "{'cols': {'c0': [-1.0, inf, 0.0, 5.0, 1.0], 'c1': [0.0, inf, 2.0, 2.0, 5.0]}, 'dtype': 'float32', 'method': 'first', 'ascending': True, 'na_option': 'keep', 'axis': 1, 'pct': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'c0': [1.0, 0.4, 0.2, 0.8, 0.6], 'c1': [0.75, 0.5, 1.0, 0.25, 0.25]}",
+     "observed": "{'c0': [1.0, 0.4, 0.2, 0.8, 0.6], 'c1': [0.75, 0.5, 1.0, 0.25, 0.25]}",
+     "outcome": "right",
+     "payload": "{'cols': {'c0': [inf, 0.0, -inf, 5.0, 2.0], 'c1': [5.0, 1.0, inf, -inf, -inf]}, 'dtype': 'float32', 'method': 'dense', 'ascending': True, 'na_option': 'keep', 'axis': 0, 'pct': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'c0': [1.0, 1.0, 1.0]}",
+     "observed": "{'c0': [1.0, 1.0, 1.0]}",
+     "outcome": "right",
+     "payload": "{'cols': {'c0': [-inf, inf, 5.0]}, 'dtype': 'float64', 'method': 'dense', 'ascending': False, 'na_option': 'keep', 'axis': 1, 'pct': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'c0': [0.5, 0.25, 1.0, 0.75]}",
+     "observed": "{'c0': [0.5, 0.25, 1.0, 0.75]}",
+     "outcome": "right",
+     "payload": "{'cols': {'c0': [1.0, inf, -inf, -1.0]}, 'dtype': 'float32', 'method': 'max', 'ascending': False, 'na_option': 'keep', 'axis': 0, 'pct': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'c0': [2.0, 2.0, 2.0, 1.0], 'c1': [1.0, 1.0, 1.0, 2.0]}",
+     "observed": "{'c0': [2.0, 2.0, 2.0, 1.0], 'c1': [1.0, 1.0, 1.0, 2.0]}",
+     "outcome": "right",
+     "payload": "{'cols': {'c0': [-inf, -inf, -5.0, inf], 'c1': [inf, 0.0, 1.0, 2.0]}, 'dtype': 'float64', 'method': 'first', 'ascending': False, 'na_option': 'keep', 'axis': 1, 'pct': False}"
+    }
+   ],
+   "workaround": {
+    "right": 63
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "   growth  margin\n0     2.0     2.0\n1     4.0     3.0\n2     1.0     1.0\n3     3.0     4.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

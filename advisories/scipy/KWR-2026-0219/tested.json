@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.11.4",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 64
+    },
+    "other": {
+     "right": 336
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 64
+   },
+   "wrong_without_warning": 64
+  },
+  "example": {
+   "ok": true,
+   "output": "0.000531\n"
+  }
+ },
+ "fixed": {
+  "version": "1.12.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 64
+    },
+    "other": {
+     "right": 336
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.1102230246251565e-16",
+     "outcome": "right",
+     "payload": "{'api': 'direct_left', 'ode': 'exp', 'rate': 0.71, 't0': 0.0, 'tf': 2.45, 'method': 'LSODA', 'rtol': 1e-06, 'atol': 1e-09, 'single_step': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "1.1102230246251565e-16",
+     "outcome": "right",
+     "payload": "{'api': 'solve_ivp_sol', 'ode': 'exp', 'rate': 1.18, 't0': 0.0, 'tf': 2.45, 'method': 'LSODA', 'rtol': 0.001, 'atol': 1e-06, 'single_step': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "7.771561172376096e-16",
+     "outcome": "right",
+     "payload": "{'api': 'solve_ivp_sol', 'ode': 'damped_trig', 'rate': 1.27, 't0': 0.0, 'tf': 3.78, 'method': 'LSODA', 'rtol': 1e-06, 'atol': 1e-09, 'single_step': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "2.220446049250313e-16",
+     "outcome": "right",
+     "payload": "{'api': 'solve_ivp_sol', 'ode': 'damped_trig', 'rate': 1.32, 't0': 0.0, 'tf': 1.67, 'method': 'LSODA', 'rtol': 0.0001, 'atol': 1.0000000000000001e-07, 'single_step': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "8.881784197001252e-16",
+     "outcome": "right",
+     "payload": "{'api': 'direct_left', 'ode': 'exp', 'rate': 0.95, 't0': 2.15, 'tf': 0.0, 'method': 'LSODA', 'rtol': 1e-06, 'atol': 1e-09, 'single_step': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "4.996003610813204e-16",
+     "outcome": "right",
+     "payload": "{'api': 'solve_ivp_sol', 'ode': 'osc', 'rate': 0.88, 't0': 0.0, 'tf': 3.85, 'method': 'LSODA', 'rtol': 0.001, 'atol': 1e-06, 'single_step': False}"
+    }
+   ],
+   "workaround": {
+    "right": 64
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}

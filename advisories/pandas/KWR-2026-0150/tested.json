@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "3.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 111
+    },
+    "other": {
+     "right": 289
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 111
+   },
+   "wrong_without_warning": 111
+  },
+  "example": {
+   "ok": true,
+   "output": "  account region  NaN\n0    AC-1   East  NaN\n1    AC-2   West  NaN\n"
+  }
+ },
+ "fixed": {
+  "version": "3.0.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 111
+    },
+    "other": {
+     "right": 289
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[1, 2, 20]",
+     "observed": "[1, 2, 20]",
+     "outcome": "right",
+     "payload": "{'api': 'from_dict_columns', 'data': {'col': {1: 1, 2: 2, None: 20}}}"
+    },
+    {
+     "applies": true,
+     "expected": "[['100']]",
+     "observed": "[['100']]",
+     "outcome": "right",
+     "payload": "{'api': 'from_records', 'records': [{1.5: 1, None: ['100']}]}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 10]",
+     "observed": "[None, 10]",
+     "outcome": "right",
+     "payload": "{'api': 'DataFrame_records', 'records': [{}, {nan: 10}]}"
+    },
+    {
+     "applies": true,
+     "expected": "[10]",
+     "observed": "[10]",
+     "outcome": "right",
+     "payload": "{'api': 'from_dict_columns', 'data': {'col': {nan: 10}}}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 20]",
+     "observed": "[None, 20]",
+     "outcome": "right",
+     "payload": "{'api': 'DataFrame_records', 'records': [{'a': 3}, {'a': 3, nan: 20}]}"
+    },
+    {
+     "applies": true,
+     "expected": "[10]",
+     "observed": "[10]",
+     "outcome": "right",
+     "payload": "{'api': 'from_records', 'records': [{1: 3, nan: 10}]}"
+    }
+   ],
+   "workaround": {
+    "right": 111
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "  account region       NaN\n0    AC-1   East  legacy-a\n1    AC-2   West  legacy-b\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51569879522"
+}
