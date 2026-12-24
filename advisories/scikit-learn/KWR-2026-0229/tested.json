@@ -1,0 +1,73 @@
+{
+ "affected": {
+  "version": "1.10.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 77,
+     "wrong": 124
+    },
+    "other": {
+     "right": 199
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'y': [6.0, 9.0, 4.0, 2.0, 0.0, 8.0, 0.0, 9.0, 3.0], 'scoring': 'neg_mean_squared_error', 'cv': 3, 'n_permutations': 79, 'seed': 29}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'y': [0.5, 0.6, 1.5, 0.5, 1.0, 0.9, 1.5, 0.2, 0.8, 1.5], 'scoring': 'neg_mean_absolute_error', 'cv': 5, 'n_permutations': 49, 'seed': 6}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'y': [0.1, 1.3, 1.5, 0.5, 1.2, 1.0], 'scoring': 'neg_mean_absolute_error', 'cv': 3, 'n_permutations': 49, 'seed': 28}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'y': [0.5, 0.2, 1.2, 0.9, 1.4, 1.5, 1.0, 0.5, 0.3], 'scoring': 'neg_mean_squared_error', 'cv': 3, 'n_permutations': 29, 'seed': 9}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'y': [1.1, 0.7, 1.2, 1.1, 0.6, 0.7, 0.9, 1.4, 0.3], 'scoring': 'neg_mean_absolute_error', 'cv': 3, 'n_permutations': 79, 'seed': 46}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'y': [7.0, 8.0, 8.0, 0.0, 2.0, 4.0, 8.0, 4.0, 5.0, 9.0, 3.0, 6.0], 'scoring': 'neg_mean_squared_error', 'cv': 4, 'n_permutations': 79, 'seed': 25}"
+    }
+   ],
+   "workaround": {
+    "right": 201
+   },
+   "wrong_without_warning": 124
+  },
+  "example": {
+   "ok": true,
+   "output": "0.015\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51616111586"
+}
