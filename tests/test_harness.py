@@ -128,3 +128,10 @@ def test_a_reviewer_can_bring_other_inputs(tmp_path):
     assert not model.rule_problems({"affected": {"version": "1", "rule": harness.run_rule(*paths[:2])}})
     attacked = harness.run_rule(*paths[:2], 400, 1, paths[2])
     assert "too broad" in model.rule_problems({"affected": {"version": "1", "rule": attacked}})[0]
+
+
+def test_an_entry_may_explain_lucky_results(tmp_path):
+    (tmp_path / "cases.py").write_text(GOOD.replace("{observed}", "p * 10 if p % 2 == 0 else 11"))
+    (tmp_path / "rule.py").write_text(RULE.replace("{applies}", "p % 2 == 1 or p > 500").replace("{workaround}", "p * 10"))
+    t = {"affected": {"version": "1", "rule": harness.run_rule(str(tmp_path / "cases.py"), str(tmp_path / "rule.py"))}}
+    assert "too broad" in model.rule_problems(t)[0] and not model.rule_problems(t, right_by_chance=True)

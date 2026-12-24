@@ -92,6 +92,14 @@ FUNCTIONS: dict[str, str | None] = {
     "xarray.open_dataarray": "xarray.DataArray", "xarray.cftime_range": "xarray.CFTimeIndex",
     "xarray.date_range": "xarray.CFTimeIndex|pandas.DatetimeIndex", "sympy.symbols": "sympy.Expr",
 }
+RESULTS = {                                          # statsmodels: model -> classes that fit() returns or inherits from
+    "OLS": ("RegressionResults",), "WLS": ("RegressionResults",), "GLS": ("RegressionResults",), "GLSAR": ("RegressionResults",),
+    "MNLogit": ("MultinomialResults", "DiscreteResults"), "Logit": ("BinaryResults", "DiscreteResults"),
+    "Probit": ("BinaryResults", "DiscreteResults"), "Poisson": ("CountResults", "DiscreteResults"),
+    "NegativeBinomial": ("CountResults", "DiscreteResults"), "ExponentialSmoothing": ("HoltWintersResults",),
+    "Holt": ("HoltWintersResults",), "SimpleExpSmoothing": ("HoltWintersResults",), "ETSModel": ("ETSResults",),
+    "SARIMAX": ("MLEResults",), "ARIMA": ("SARIMAXResults", "MLEResults"), "AutoReg": ("AutoRegResults",), "PHReg": ("PHRegResults",),
+}
 Types = frozenset[str]
 NONE: Types = frozenset()
 
@@ -281,7 +289,8 @@ class Inference:
             if cls.startswith("sklearn."):
                 return frozenset({cls}) if name in ("fit", "set_params", "partial_fit") else NONE
             if cls.startswith("statsmodels.") and name.startswith("fit"):
-                return frozenset({cls + "Results"})
+                model = cls.split(".")[1]
+                return frozenset(f"statsmodels.{r}" for r in (model + "Results", model + "ResultsWrapper", *RESULTS.get(model, ())))
             return frozenset({cls}) if cls.startswith("sympy.") else NONE
         r = table.get(name, table.get("*"))
         return NONE if r is None else frozenset({cls}) if r == "=" else frozenset({r})

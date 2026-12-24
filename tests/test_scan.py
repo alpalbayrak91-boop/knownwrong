@@ -130,6 +130,7 @@ def test_shipped_advisories_are_valid():
     ("polars.LazyFrame.head", "pl.DataFrame(d).lazy().filter(c).head(3)", "likely"),
     ("polars.LazyFrame.head", "pl.DataFrame(d).head(3)", "installed"),
     ("pandas.DataFrame", "pd.DataFrame(m)", "likely"),
+    ("statsmodels.discrete.discrete_model.MultinomialResults.wald_test", "sm.MNLogit(y, x).fit(disp=0).wald_test(r)", "likely"),
     ("pandas.DataFrame.loc.__setitem__", "df = pd.read_csv(f)\ndf.loc[m, 'a'] = 1", "likely"),
     ("pandas.DataFrame.loc.__setitem__", "df = pd.read_csv(f)\ndf['a'] = df.loc[m, 'b']", "installed"),
     ("pandas.DataFrame.__setitem__", "df = pd.read_csv(f)\ndf.loc[m, 'a'] = 1", "installed"),
@@ -138,7 +139,7 @@ def test_shipped_advisories_are_valid():
 ])
 def test_receiver_types(advisory, symbol, code, level):
     from dataclasses import replace
-    head = "import pandas as pd, polars as pl\nfrom sklearn.model_selection import StratifiedGroupKFold\n"
+    head = "import pandas as pd, polars as pl, statsmodels.api as sm\nfrom sklearn.model_selection import StratifiedGroupKFold\n"
     packages, calls = scan.calls_in(head + code.replace("{0}", symbol.split(".")[-2]), "x.py")
     assert scan.match(replace(advisory, symbols=(symbol,)), packages, calls)[0] == level
 

@@ -86,8 +86,8 @@ def cmd_show(args: argparse.Namespace) -> int:
     print(f"{a.id}  {a.package}\n{a.title}\n")
     if a.withdrawn:
         print(_wrap("WITHDRAWN", a.withdrawn_reason) + "\n")
-    for k, v in (("when", a.condition), ("effect", a.consequence), ("until", a.workaround),
-                 ("affected", f"{m.get('first_affected')} to {m.get('last_affected')}, "
+    for k, v in (("when", a.condition), ("but", a.right_by_chance), ("untested", a.limits), ("effect", a.consequence),
+                 ("until", a.workaround), ("affected", f"{m.get('first_affected')} to {m.get('last_affected')}, "
                               f"measured on {len(m.get('releases', {}))} releases"),
                  ("fixed", fixed_in(a)), ("report", a.issue)):
         if v:
@@ -186,7 +186,7 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
             a = next(x for x in group if x.id == aid)
             if not args.sampler:
                 (a.path / "tested.json").write_text(json.dumps({**res, "run": args.run_url}, indent=1) + "\n")
-            problems = model.validate(a) + scan.example_problems(a) + model.rule_problems(res)
+            problems = model.validate(a) + scan.example_problems(a) + model.rule_problems(res, bool(a.right_by_chance))
             for p in problems:
                 bad += 1
                 print(f"{aid}: {p}")

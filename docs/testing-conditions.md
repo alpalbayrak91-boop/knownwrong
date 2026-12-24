@@ -39,7 +39,14 @@ one thing at a time from a failing call: every option that the condition names o
 containers, missing values, sizes 0, 1 and 2, the sibling functions, both sides of every threshold, and the plainest calls
 people make.
 
-What `sample()` never varies is not tested. If the condition says "for any method", `sample()` has to draw the method.
+What `sample()` never varies is not tested. If the condition says "for any method", `sample()` has to draw the method. If there
+is a part of the condition that it does not cover, say so in `limits`, one sentence that is shown on the page of the entry.
+
+Some results are right by coincidence so often that rule 1 cannot hold, for example when a wrong weight moves a median only half
+of the time. Do not shrink `sample()` to get rid of them. Explain it in `right_by_chance`; then 10 percent wrong is enough. The same field says when some of those
+calls raise an error instead.
+
+If `cases.py` compares with its own `same()`, keep the tolerance as tight as the correct releases allow and say why in a comment.
 
 ## An example
 
