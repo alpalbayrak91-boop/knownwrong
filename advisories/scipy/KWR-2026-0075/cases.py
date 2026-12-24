@@ -6,57 +6,60 @@ def cases():
     return [
         ("issue example, masks on different indices", True,
          {"x": [1.0, 2.0, 3.0, 4.0, 5.0], "y": [9.0, 8.0, 7.0, 6.0, 5.0],
-          "mx": [0, 1, 0, 0, 0], "my": [0, 0, 1, 0, 0]}),
-        ("one element masked only in y", True,
+          "mx": [0, 1, 0, 0, 0], "my": [0, 0, 1, 0, 0], "dtype": "float64", "shape": [5]}),
+        ("one element masked only in y, plain x", True,
          {"x": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0], "y": [2.0, 1.0, 4.0, 3.0, 6.0, 5.0],
-          "mx": [0, 0, 0, 0, 0, 0], "my": [0, 0, 0, 1, 0, 0]}),
-        ("two misaligned masks", True,
-         {"x": [3.0, 1.0, 4.0, 1.0, 5.0, 9.0], "y": [2.0, 7.0, 1.0, 8.0, 2.0, 8.0],
-          "mx": [0, 1, 0, 0, 0, 0], "my": [0, 0, 0, 0, 1, 0]}),
+          "mx": None, "my": [0, 0, 0, 1, 0, 0], "dtype": "float64", "shape": [6]}),
+        ("2D arrays with misaligned masks", True,
+         {"x": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0], "y": [9.0, 8.0, 7.0, 6.0, 5.0, 4.0],
+          "mx": [0, 1, 0, 0, 0, 0], "my": [0, 0, 1, 0, 0, 0], "dtype": "float64", "shape": [3, 2]}),
         ("identical masks", False,
          {"x": [1.0, 2.0, 3.0, 4.0, 5.0], "y": [9.0, 8.0, 7.0, 6.0, 5.0],
-          "mx": [0, 1, 0, 0, 0], "my": [0, 1, 0, 0, 0]}),
+          "mx": [0, 1, 0, 0, 0], "my": [0, 1, 0, 0, 0], "dtype": "float64", "shape": [5]}),
         ("no masks at all", False,
          {"x": [1.0, 2.0, 3.0, 4.0, 5.0], "y": [2.0, 1.0, 4.0, 3.0, 6.0],
-          "mx": [0, 0, 0, 0, 0], "my": [0, 0, 0, 0, 0]}),
-        ("masked in both at the same index plus one shared", False,
+          "mx": None, "my": None, "dtype": "float64", "shape": [5]}),
+        ("masked in both at the same indices", False,
          {"x": [3.0, 1.0, 4.0, 1.0, 5.0, 9.0], "y": [2.0, 7.0, 1.0, 8.0, 2.0, 8.0],
-          "mx": [0, 1, 0, 0, 1, 0], "my": [0, 1, 0, 0, 1, 0]}),
+          "mx": [0, 1, 0, 0, 1, 0], "my": [0, 1, 0, 0, 1, 0], "dtype": "float64", "shape": [6]}),
     ]
 
 
 def observed(p):
     import numpy as np
     from scipy.stats import mstats
-    x = np.ma.masked_array(p["x"], mask=p["mx"])
-    y = np.ma.masked_array(p["y"], mask=p["my"])
+
+    shape = tuple(p.get("shape", [len(p["x"])]))
+    dtype = p.get("dtype", "float64")
+    x_arr = np.asarray(p["x"], dtype=dtype).reshape(shape)
+    y_arr = np.asarray(p["y"], dtype=dtype).reshape(shape)
+    x = np.ma.masked_array(x_arr, mask=np.asarray(p["mx"], dtype=bool).reshape(shape)) if p["mx"] is not None else x_arr
+    y = np.ma.masked_array(y_arr, mask=np.asarray(p["my"], dtype=bool).reshape(shape)) if p["my"] is not None else y_arr
     r, pv = mstats.pearsonr(x, y)
     return [float(r), float(pv)]
 
 
 def expected(p):
-    # The intended behaviour (stated in gh-3645 and the mstats docs) is that
-    # mstats.pearsonr(x, y) equals stats.pearsonr on the pairwise-complete data:
-    # drop every index masked in x OR in y, then compute Pearson's r and the
-    # two-sided p-value from the t statistic t = r * sqrt((n-2)/(1-r^2)).
+    # Pairwise-complete Pearson's r and two-sided Student-t p-value on entries
+    # unmasked in both x and y.
+    mx_list = p["mx"] if p["mx"] is not None else [0] * len(p["x"])
+    my_list = p["my"] if p["my"] is not None else [0] * len(p["y"])
     xs, ys = [], []
-    for xi, yi, mxi, myi in zip(p["x"], p["y"], p["mx"], p["my"]):
+    for xi, yi, mxi, myi in zip(p["x"], p["y"], mx_list, my_list):
         if not mxi and not myi:
-            xs.append(xi)
-            ys.append(yi)
+            xs.append(float(xi))
+            ys.append(float(yi))
     n = len(xs)
     mx = sum(xs) / n
     my = sum(ys) / n
     sxy = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
     sxx = sum((a - mx) ** 2 for a in xs)
     syy = sum((b - my) ** 2 for b in ys)
-    r = sxy / math.sqrt(sxx * syy)
+    r = max(-1.0, min(1.0, sxy / math.sqrt(sxx * syy)))
     if abs(r) >= 1.0:
         pv = 0.0
     else:
-        t = r * math.sqrt((n - 2) / (1 - r * r))
-        # two-sided p-value of Student's t with n-2 degrees of freedom, via the
-        # regularized incomplete beta function I_{df/(df+t^2)}(df/2, 1/2)
+        t = r * math.sqrt((n - 2) / (1.0 - r * r))
         df = n - 2
         z = df / (df + t * t)
         pv = _betainc(df / 2.0, 0.5, z)
@@ -64,8 +67,6 @@ def expected(p):
 
 
 def _betainc(a, b, x):
-    # Continued fraction for the regularized incomplete beta function
-    # (Lentz's method), standard in numerical analysis texts.
     if x <= 0.0:
         return 0.0
     if x >= 1.0:
@@ -100,3 +101,12 @@ def _cf(a, b, x):
         if abs(delta - 1.0) < 1e-15:
             break
     return h
+
+
+def same(a, b):
+    # Allow float32 single-precision rounding in pearsonr's mean and dot products
+    # when inputs have dtype='float32'.
+    return len(a) == len(b) and all(
+        abs(got - want) <= 1e-5 + 1e-5 * abs(want)
+        for got, want in zip(a, b)
+    )

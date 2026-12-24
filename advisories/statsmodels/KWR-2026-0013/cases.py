@@ -1,49 +1,71 @@
-"""statsmodels samplesize for two proportions ignores the sample size ratio in the null std."""
+"""_std_2prop_power omitted ratio when computing std_null, and power_proportions_2indep hardcoded ratio=1."""
 import math
 
 
 def cases():
     return [
-        ("samplesize, ratio 2", True, {"p1": 0.2, "p2": 0.1, "ratio": 2.0, "power": 0.8, "alpha": 0.05}),
-        ("samplesize, ratio 0.5", True, {"p1": 0.2, "p2": 0.1, "ratio": 0.5, "power": 0.8, "alpha": 0.05}),
-        ("samplesize, ratio 3", True, {"p1": 0.35, "p2": 0.2, "ratio": 3.0, "power": 0.8, "alpha": 0.05}),
-        ("samplesize, ratio 1", False, {"p1": 0.2, "p2": 0.1, "ratio": 1.0, "power": 0.8, "alpha": 0.05}),
-        ("samplesize, ratio 1 other diff", False, {"p1": 0.35, "p2": 0.2, "ratio": 1.0, "power": 0.8, "alpha": 0.05}),
-        ("samplesize, ratio 1 power 0.9", False, {"p1": 0.2, "p2": 0.1, "ratio": 1.0, "power": 0.9, "alpha": 0.05}),
+        ("samplesize, ratio 2", True,
+         {"fn": "samplesize", "p1": 0.2, "p2": 0.1, "ratio": 2.0, "power": 0.8, "alpha": 0.05, "alternative": "two-sided"}),
+        ("samplesize, ratio 0.5, one-sided", True,
+         {"fn": "samplesize", "p1": 0.2, "p2": 0.1, "ratio": 0.5, "power": 0.8, "alpha": 0.05, "alternative": "larger"}),
+        ("power, ratio 2", True,
+         {"fn": "power", "p1": 0.2, "p2": 0.1, "ratio": 2.0, "nobs1": 150, "alpha": 0.05, "alternative": "two-sided"}),
+        ("power, ratio 0.5, one-sided", True,
+         {"fn": "power", "p1": 0.1, "p2": 0.2, "ratio": 0.5, "nobs1": 150, "alpha": 0.05, "alternative": "smaller"}),
+        ("samplesize, ratio 1", False,
+         {"fn": "samplesize", "p1": 0.2, "p2": 0.1, "ratio": 1.0, "power": 0.8, "alpha": 0.05, "alternative": "two-sided"}),
+        ("power, ratio 1", False,
+         {"fn": "power", "p1": 0.2, "p2": 0.1, "ratio": 1.0, "nobs1": 150, "alpha": 0.05, "alternative": "two-sided"}),
+        ("power, ratio 1, one-sided", False,
+         {"fn": "power", "p1": 0.35, "p2": 0.2, "ratio": 1.0, "nobs1": 120, "alpha": 0.01, "alternative": "larger"}),
     ]
 
 
+def _phi(x):
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
 def _z(p):
-    # inverse normal CDF by bisection on math.erf (standard library only)
     lo, hi = -10.0, 10.0
     for _ in range(200):
         mid = 0.5 * (lo + hi)
-        if 0.5 * (1 + math.erf(mid / math.sqrt(2))) < p:
+        if _phi(mid) < p:
             lo = mid
         else:
             hi = mid
     return 0.5 * (lo + hi)
 
 
-def _nobs1(p1, p2, ratio, power, alpha):
-    # Fleiss, Tytun & Ury (1980) normal approximation, as documented in statsmodels:
-    #   p_pooled = (p1 + ratio*p2) / (1 + ratio)
-    #   std_null = sqrt(p_pooled*(1-p_pooled)*(1 + 1/ratio))   <- uses the ratio
-    #   std_alt  = sqrt(p1*(1-p1) + p2*(1-p2)/ratio)
-    #   nobs1 = ((z_{1-alpha/2}*std_null + z_power*std_alt) / |p1-p2|)**2
-    p_pooled = (p1 + ratio * p2) / (1.0 + ratio)
-    std_null = math.sqrt(p_pooled * (1 - p_pooled) * (1 + 1.0 / ratio))
-    std_alt = math.sqrt(p1 * (1 - p1) + p2 * (1 - p2) / ratio)
-    z_alpha = _z(1 - alpha / 2.0)
-    z_beta = _z(power)
-    return ((z_alpha * std_null + z_beta * std_alt) / abs(p1 - p2)) ** 2
-
-
 def observed(p):
-    from statsmodels.stats.proportion import samplesize_proportions_2indep_onetail
-    return float(samplesize_proportions_2indep_onetail(
-        p["p1"] - p["p2"], p["p2"], power=p["power"], ratio=p["ratio"], alpha=p["alpha"]))
+    from statsmodels.stats.proportion import (
+        power_proportions_2indep,
+        samplesize_proportions_2indep_onetail,
+    )
+    diff = p["p1"] - p["p2"]
+    if p["fn"] == "samplesize":
+        return float(samplesize_proportions_2indep_onetail(
+            diff, p["p2"], power=p["power"], ratio=p["ratio"], alpha=p["alpha"], alternative=p["alternative"]))
+    return float(power_proportions_2indep(
+        diff, p["p2"], nobs1=p["nobs1"], ratio=p["ratio"], alpha=p["alpha"], alternative=p["alternative"]).power)
 
 
 def expected(p):
-    return _nobs1(p["p1"], p["p2"], p["ratio"], p["power"], p["alpha"])
+    p1, p2, ratio, alpha, alt = p["p1"], p["p2"], p["ratio"], p["alpha"], p["alternative"]
+    diff = p1 - p2
+    p_pooled = (p1 + ratio * p2) / (1.0 + ratio)
+    std_null = math.sqrt(p_pooled * (1.0 - p_pooled) * (1.0 + 1.0 / ratio))
+    std_alt = math.sqrt(p1 * (1.0 - p1) + p2 * (1.0 - p2) / ratio)
+    if p["fn"] == "samplesize":
+        z_alpha = _z(1.0 - alpha / 2.0) if alt == "two-sided" else _z(1.0 - alpha)
+        z_beta = _z(p["power"])
+        return ((z_alpha * std_null + z_beta * std_alt) / abs(diff)) ** 2
+    s_null = std_null / math.sqrt(p["nobs1"])
+    s_alt = std_alt / math.sqrt(p["nobs1"])
+    if alt == "two-sided":
+        crit = _z(1.0 - alpha / 2.0) * s_null
+        return _phi((-crit - diff) / s_alt) + (1.0 - _phi((crit - diff) / s_alt))
+    if alt == "larger":
+        crit = _z(1.0 - alpha) * s_null
+        return 1.0 - _phi((crit - diff) / s_alt)
+    crit = _z(alpha) * s_null
+    return _phi((crit - diff) / s_alt)
