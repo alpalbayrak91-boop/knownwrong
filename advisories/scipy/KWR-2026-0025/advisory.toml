@@ -1,10 +1,20 @@
 id = "KWR-2026-0025"
 package = "scipy"
-title = "scipy.signal.lsim truncates fractional state values when the state matrix A has an integer dtype"
-symbols = ["scipy.signal.lsim"]
-condition = "lsim is passed a state-space tuple (A, B, C, D) or StateSpace object whose A matrix has an integer dtype, regardless of the dtypes of B, C, D, or X0, and the exact state trajectory contains any non-integer value."
-consequence = "The state-output array is allocated with A's integer dtype and every fractional state value is silently truncated toward zero, turning decay, oscillation, or fractional initial conditions into zeros or wrong integers without warning."
-workaround = "Convert A to float before calling lsim, for example lsim((A.astype(float), B, C, D), ...)."
+title = "scipy.signal.lsim, impulse, and step truncate states and outputs when the state matrix uses integers"
+symbols = [
+    "scipy.signal.lsim",
+    "scipy.signal.impulse",
+    "scipy.signal.step",
+    "scipy.signal.StateSpace.impulse",
+    "scipy.signal.StateSpace.step",
+    "scipy.signal.lti.output",
+    "scipy.signal.lti.impulse",
+    "scipy.signal.lti.step",
+]
+condition = "A continuous-time state-space model (passed as a four-matrix tuple, StateSpace, or lti object) uses an integer array for its state transition matrix, and the simulated state trajectory takes fractional values at one or more requested time points."
+consequence = "Simulated states are stored using the integer data type of the state matrix, silently truncating fractional values toward zero at every step. Errors accumulate across time points and corrupt both the returned time response and state history."
+workaround = "Convert the state transition matrix (and other state-space matrices) to floating point before simulating, either in the four-matrix tuple or when building the StateSpace or lti model."
+limits = "Models given in transfer-function or zero-pole-gain form convert to floating point automatically and are not affected. With an unsigned integer state matrix, negative simulated states raise an OverflowError on newer NumPy versions instead of truncating silently."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/18982"
