@@ -1,12 +1,12 @@
 {
- "first_affected": "1.25.2",
+ "first_affected": "0.19.3",
  "last_affected": "1.37.1",
  "first_fixed": "1.38.1",
  "oldest_measured": "0.19.3",
  "newest_measured": "2.2.0",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -929,19 +929,19 @@
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "0.19.11": {
@@ -1338,6 +1338,13 @@
    "outcome": "wrong",
    "observed": "[]",
    "expected": "[1, 2, 3, 4, 5]"
+  },
+  {
+   "name": "unique().slice(-10, 8) on 5 distinct",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[1, 2, 3]"
   },
   {
    "name": "unique().tail(5) equals 5 distinct",

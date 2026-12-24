@@ -2,11 +2,11 @@
  "first_affected": "1.40.0",
  "last_affected": "1.41.2",
  "first_fixed": "1.42.0",
- "oldest_measured": "0.20.25",
+ "oldest_measured": "1.30.0",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -997,203 +997,203 @@
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.21": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.22": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.23": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.26": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.30": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.3.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.4.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.6.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.7.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.8.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.9.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.10.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.11.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.12.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.14.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.15.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.16.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.17.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.17.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.19.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.24.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.30.0": {
@@ -1312,81 +1312,95 @@
  "example_release": "1.41.2",
  "example": [
   {
-   "name": "first + len, 3 rows",
+   "name": "first() with pl.len()",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'s': 1, 'n': 1}",
-   "expected": "{'s': 1, 'n': 3}"
+   "expected": "{'s': 1, 'n': 4}"
   },
   {
-   "name": "last + len, 4 rows",
+   "name": "last() with pl.len()",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'s': 4, 'n': 1}",
    "expected": "{'s': 4, 'n': 4}"
   },
   {
-   "name": "head(2) + len, 5 rows",
+   "name": "head(2) with pl.len()",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'s': 1, 'n': 2}",
-   "expected": "{'s': 1, 'n': 5}"
+   "observed": "{'s': 10, 'n': 2}",
+   "expected": "{'s': 10, 'n': 5}"
   },
   {
-   "name": "tail(2) + len, 4 rows",
+   "name": "tail(2) with pl.len()",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'s': 3, 'n': 2}",
-   "expected": "{'s': 3, 'n': 4}"
+   "observed": "{'s': 40, 'n': 2}",
+   "expected": "{'s': 40, 'n': 5}"
   },
   {
-   "name": "slice(1,2) + len, 6 rows",
+   "name": "slice(1, 2) with pl.len()",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'s': 2, 'n': 2}",
-   "expected": "{'s': 2, 'n': 6}"
+   "observed": "{'s': 20, 'n': 2}",
+   "expected": "{'s': 20, 'n': 5}"
   },
   {
-   "name": "first + len, streaming",
+   "name": "first() with pl.len() and scalar literal",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'s': 1, 'n': 1}",
-   "expected": "{'s': 1, 'n': 3}"
+   "expected": "{'s': 1, 'n': 4}"
   },
   {
-   "name": "max + len, 3 rows (no slice)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "{'s': 3, 'n': 3}",
-   "expected": "{'s': 3, 'n': 3}"
+   "name": "first() with pl.len() on streaming engine",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'s': 1, 'n': 1}",
+   "expected": "{'s': 1, 'n': 4}"
   },
   {
-   "name": "first + max + len, 3 rows",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "{'s': 1, 'n': 3}",
-   "expected": "{'s': 1, 'n': 3}"
+   "name": "first() with cast pl.len()",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'s': 1, 'n': 1}",
+   "expected": "{'s': 1, 'n': 4}"
   },
   {
-   "name": "first + len, 1 row (slice covers frame)",
+   "name": "eager DataFrame.select is unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'s': 7, 'n': 1}",
-   "expected": "{'s': 7, 'n': 1}"
+   "observed": "{'s': 1, 'n': 4}",
+   "expected": "{'s': 1, 'n': 4}"
   },
   {
-   "name": "head(3) + len, 3 rows (slice covers frame)",
+   "name": "non-slice aggregation max() with pl.len()",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'s': 1, 'n': 3}",
-   "expected": "{'s': 1, 'n': 3}"
+   "observed": "{'s': 4, 'n': 4}",
+   "expected": "{'s': 4, 'n': 4}"
   },
   {
-   "name": "eager DataFrame.select, first + len",
+   "name": "extra max() blocks slice pushdown",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'s': 1, 'n': 3}",
-   "expected": "{'s': 1, 'n': 3}"
+   "observed": "{'s': 1, 'n': 4}",
+   "expected": "{'s': 1, 'n': 4}"
+  },
+  {
+   "name": "head(k) covering all rows matches full len",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'s': 1, 'n': 4}",
+   "expected": "{'s': 1, 'n': 4}"
+  },
+  {
+   "name": "slice_pushdown=False is unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'s': 1, 'n': 4}",
+   "expected": "{'s': 1, 'n': 4}"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "1.44.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1333,14 +1333,14 @@
    "expected": "2003"
   },
   {
-   "name": "same multi-chunk CSV with n_threads=1",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "2003",
-   "expected": "2003"
+   "name": "1500 rows, quoted newline precedes long padding, n_threads=2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1501",
+   "expected": "1500"
   },
   {
-   "name": "quoted newline precedes the long padding",
+   "name": "same multi-chunk CSV with n_threads=1",
    "trigger": false,
    "outcome": "right",
    "observed": "2003",
@@ -1352,6 +1352,13 @@
    "outcome": "right",
    "observed": "2003",
    "expected": "2003"
+  },
+  {
+   "name": "quoted newlines in a 1024-row file (single chunk)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1024",
+   "expected": "1024"
   },
   {
    "name": "quoted newlines in a small file (50 rows)",

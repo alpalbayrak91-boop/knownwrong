@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
  "releases": {
   "1.4": {
    "verdict": "fixed",
@@ -96,46 +96,60 @@
  "example_release": "1.8",
  "example": [
   {
-   "name": "expanded denominator, lower root",
+   "name": "original issue denominator x**2 - 3*x + 3 (a=1, odd b)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0j",
-   "expected": "(-0.5723680562176027+1.8225375291485537e-18j)"
+   "observed": "[0.0, 0.0]",
+   "expected": "[0.0, 0.57735027]"
   },
   {
-   "name": "expanded denominator, upper root",
+   "name": "real irrational pole, x**2 - 3*x - 3",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0j",
-   "expected": "(-0.5723680562176027-1.8225375291485537e-18j)"
+   "observed": "[0.0, 0.0]",
+   "expected": "[-0.21821789, 0.0]"
   },
   {
-   "name": "expanded denominator, doubled numerator",
+   "name": "a != 1 with even b, 2*x**2 + 4*x - 2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0j",
-   "expected": "(-1.1447361124352053+3.645075058297107e-18j)"
+   "observed": "[0.0, 0.0]",
+   "expected": "[0.1767767, 0.0]"
   },
   {
-   "name": "same pole, denominator left unexpanded",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "(-0.5723680562176027+0j)",
-   "expected": "(-0.5723680562176027+1.8225375291485537e-18j)"
+   "name": "a == 1, even b, non-squarefree disc/4, x**2 - 4*x - 4",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 0.0]",
+   "expected": "[-0.1767767, 0.0]"
   },
   {
-   "name": "complex pole of x**2 + 1",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "(-0.5018709365986607+0j)",
-   "expected": "(-0.5018709365986606-0j)"
+   "name": "complex pole with a=2, 2*x**2 + 4*x + 4",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 0.0]",
+   "expected": "[0.0, 0.25]"
   },
   {
-   "name": "Gaussian integer pole of x**2 + 2*x + 5",
+   "name": "rational pole, 3*x**2 - 2*x - 1",
    "trigger": false,
    "outcome": "right",
-   "observed": "(-0.2500017436772589-1.442629921595504e-45j)",
-   "expected": "(-0.2500017436772589-4.270792441523553e-22j)"
+   "observed": "[-0.25, 0.0]",
+   "expected": "[-0.25, 0.0]"
+  },
+  {
+   "name": "pure imaginary pole (b == 0), 2*x**2 + 4",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.0, 0.1767767]",
+   "expected": "[0.0, 0.1767767]"
+  },
+  {
+   "name": "a == 1, even b, squarefree disc/4, x**2 - 4*x + 2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-0.35355339, 0.0]",
+   "expected": "[-0.35355339, 0.0]"
   }
  ]
 }

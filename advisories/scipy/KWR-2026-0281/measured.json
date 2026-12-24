@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -199,28 +199,28 @@
    "name": "CARE with non-commuting descriptor and balancing",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.3930411561677156",
+   "observed": "1.3930411561677107",
    "expected": "0.0"
   },
   {
    "name": "DARE with non-commuting descriptor and balancing",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.0060539108694235",
+   "observed": "1.0060539108694355",
    "expected": "0.0"
   },
   {
    "name": "CARE float32 with non-commuting descriptor and balancing",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.3930411561677156",
+   "observed": "1.3930411561677107",
    "expected": "0.0"
   },
   {
    "name": "CARE complex128 with cross-term s and non-commuting e",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.7906088234979554",
+   "observed": "1.7906088234979203",
    "expected": "0.0"
   },
   {
@@ -234,28 +234,28 @@
    "name": "CARE near miss: lower-triangular e=[[100,0],[-2,1]] yields identity state balancing",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.3015215751082791e-14",
+   "observed": "6.635208029963781e-15",
    "expected": "0.0"
   },
   {
    "name": "CARE near miss: balancing disabled",
    "trigger": false,
    "outcome": "right",
-   "observed": "7.933634945827558e-15",
+   "observed": "4.147127358046226e-15",
    "expected": "0.0"
   },
   {
    "name": "DARE near miss: balancing disabled",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.438748764193105e-14",
+   "observed": "7.193743820965444e-15",
    "expected": "0.0"
   },
   {
    "name": "CARE near miss: no descriptor matrix",
    "trigger": false,
    "outcome": "right",
-   "observed": "3.3299211457977025e-15",
+   "observed": "2.9136810025729896e-15",
    "expected": "0.0"
   }
  ]
