@@ -1,9 +1,10 @@
 id = "KWR-2026-0226"
 package = "polars"
-title = "polars.when(...).then(None).otherwise(struct column) returns nulls for an all-false predicate"
+title = "pl.when(cond).then(None).otherwise(struct_col) inverts struct validity on null-free multi-row columns"
 symbols = ["polars.when"]
-condition = "On a multi-row input, `.then()` receives the literal `None`, `.otherwise()` receives a Struct column, and the predicate evaluates to false on every row. The affected broadcast gives the result null validity instead of copying the otherwise structs."
-consequence = "A conditional intended to leave struct rows untouched silently turns every row into null, so valid real/imag data looks like missing data and can be skipped downstream."
+condition = "On a DataFrame with at least two rows, pl.when(cond).then(None).otherwise(struct_col) (or a null Struct literal in .then()) uses a Struct column with no nulls in .otherwise(). The output validity bitmap is inverted: false/null rows become null, and true rows become non-null structs with null fields."
+consequence = "Every false or null row silently turns into a null struct while every true row becomes a non-null struct with null fields, corrupting downstream null checks and struct field values with no error."
+workaround = "Invert the condition with fill_null(False) and swap branches: pl.when(~cond.fill_null(False)).then(struct_col).otherwise(None)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/19122"

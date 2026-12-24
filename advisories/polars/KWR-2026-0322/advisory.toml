@@ -1,10 +1,10 @@
 id = "KWR-2026-0322"
 package = "polars"
-title = "scan_parquet filter(col == \"\") drops empty strings after multi-page string statistics reduction"
-symbols = ["polars.scan_parquet", "polars.LazyFrame.filter"]
-condition = "With statistics-based predicate pushdown enabled, a Parquet string column has multiple data pages in one row group, empty strings occur in interior pages with non-empty pages before and after them, and the pushed predicate is col == \"\"."
-consequence = "The filter can return zero rows even though empty strings are present, making metadata pruning look like a legitimate absence of matches."
-workaround = "Pass use_statistics=False to scan_parquet, or disable predicate pushdown, so the filter is evaluated on the decoded values."
+title = "write_parquet misorders prefix-related multi-page string and binary statistics, pruning matching rows"
+symbols = ["polars.DataFrame.write_parquet", "polars.scan_parquet", "polars.LazyFrame.filter"]
+condition = "write_parquet writes a String or Binary column with statistics across multiple data pages in one row group where a later page's min is a strict prefix of an earlier page's min (including empty string) or a later page's max extends an earlier page's max, and scan_parquet filters that value with use_statistics=True."
+consequence = "Row-group statistics omit the true min or max, so equality, range, or is_in filters silently prune the row group and return zero rows instead of the matches."
+workaround = "Pass use_statistics=False to scan_parquet, or write the file with statistics=False."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/25817"

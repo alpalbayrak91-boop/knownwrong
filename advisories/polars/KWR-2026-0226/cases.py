@@ -1,53 +1,60 @@
-"""polars: then(None) with a struct otherwise branch nulls an all-false result."""
+"""pl.when(cond).then(None).otherwise(struct_col) inverts validity on null-free multi-row structs."""
 
 
 def cases():
+    s2 = [{"x": 1, "y": 2}, {"x": 3, "y": 4}]
+    s3 = [{"x": 1, "y": 2}, {"x": 3, "y": 4}, {"x": 5, "y": 6}]
     return [
-        ("three rows, all-false predicate, null then, struct otherwise", True,
-         {"cond": [False, False, False], "then": None,
-          "otherwise": [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]}),
-        ("two rows, all-false predicate, null then, struct otherwise", True,
-         {"cond": [False, False], "then": None,
-          "otherwise": [[0.5, -1.5], [2.5, 3.5]]}),
-        ("four rows, all-false predicate, null then, struct otherwise", True,
-         {"cond": [False, False, False, False], "then": None,
-          "otherwise": [[-1.0, 0.0], [2.0, -3.0], [4.0, 5.0], [-6.0, 7.0]]}),
-        ("non-null then literal avoids the struct bug", False,
-         {"cond": [False, False, False], "then": 1,
-          "otherwise": [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]}),
-        ("all-false predicate, non-struct otherwise", False,
-         {"cond": [False, False, False], "then": None, "otherwise": [1, 2, 3]}),
-        ("mixed predicate, non-struct otherwise", False,
-         {"cond": [True, False, False], "then": None, "otherwise": [10, 20, 30]}),
+        ("two rows, all-false predicate, then(None).otherwise(struct)", True,
+         {"cond": [False, False], "s": s2, "then_null": True, "swap": False, "struct": True}),
+        ("two rows, mixed predicate, then(None).otherwise(struct)", True,
+         {"cond": [True, False], "s": s2, "then_null": True, "swap": False, "struct": True}),
+        ("three rows, predicate with null, then(None).otherwise(struct)", True,
+         {"cond": [True, False, None], "s": s3, "then_null": True, "swap": False, "struct": True}),
+        ("two rows, all-true predicate, then(None).otherwise(struct)", True,
+         {"cond": [True, True], "s": s2, "then_null": True, "swap": False, "struct": True}),
+        ("single row, then(None).otherwise(struct)", False,
+         {"cond": [False], "s": [{"x": 1, "y": 2}], "then_null": True, "swap": False, "struct": True}),
+        ("two rows, struct column already has a null", False,
+         {"cond": [True, False], "s": [{"x": 1, "y": 2}, None], "then_null": True, "swap": False, "struct": True}),
+        ("two rows, swapped then(struct).otherwise(None)", False,
+         {"cond": [True, False], "s": s2, "then_null": True, "swap": True, "struct": True}),
+        ("two rows, non-struct integer column", False,
+         {"cond": [False, False], "s": [10, 20], "then_null": True, "swap": False, "struct": False}),
     ]
-
-
-def expected(p):
-    # Polars documents when/then/otherwise as: if the predicate is true, apply
-    # then; otherwise apply otherwise. Thus every false predicate must copy the
-    # corresponding otherwise value, regardless of the unused then literal.
-    return [p["then"] if c else b for c, b in zip(p["cond"], p["otherwise"])]
 
 
 def observed(p):
     import polars as pl
 
-    is_struct = isinstance(p["otherwise"][0], list)
-    if is_struct:
-        # Build a real/imag struct column through the public DataFrame API.
-        otherwise = pl.DataFrame(
-            {"real": [r[0] for r in p["otherwise"]],
-             "imag": [r[1] for r in p["otherwise"]]}
-        ).to_struct("v")
+    df = pl.DataFrame({
+        "cond": pl.Series("cond", p["cond"], dtype=pl.Boolean),
+        "s": p["s"],
+    })
+    if p["swap"]:
+        expr = pl.when(pl.col("cond")).then(pl.col("s")).otherwise(None)
     else:
-        otherwise = pl.Series("v", p["otherwise"])
-    df = pl.DataFrame({"cond": p["cond"], "v": otherwise})
-    result = df.select(
-        pl.when(pl.col("cond")).then(p["then"]).otherwise(pl.col("v")).alias("out")
-    )["out"]
-    if is_struct:
-        return [
-            None if row is None else [row["real"], row["imag"]]
-            for row in result.to_list()
-        ]
-    return result.to_list()
+        then_val = None if p["then_null"] else pl.col("s")
+        expr = pl.when(pl.col("cond")).then(then_val).otherwise(pl.col("s"))
+    out = df.select(expr.alias("out"))["out"]
+    return {
+        "is_null": out.is_null().to_list(),
+        "values": out.to_list(),
+    }
+
+
+def expected(p):
+    values = []
+    for c, v in zip(p["cond"], p["s"]):
+        cond_true = c is True
+        if p["swap"]:
+            values.append(v if cond_true else None)
+        else:
+            if cond_true:
+                values.append(None if p["then_null"] else v)
+            else:
+                values.append(v)
+    return {
+        "is_null": [v is None for v in values],
+        "values": values,
+    }

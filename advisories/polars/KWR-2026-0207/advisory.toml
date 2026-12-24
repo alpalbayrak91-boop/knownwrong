@@ -1,10 +1,16 @@
 id = "KWR-2026-0207"
 package = "polars"
-title = "min_horizontal/max_horizontal return a later column's value or NaN instead of the row extremum when a float column holds NaN"
-symbols = ["polars.min_horizontal", "polars.max_horizontal", "polars.DataFrame.min_horizontal", "polars.DataFrame.max_horizontal"]
-condition = "On a multi-row frame, when a float column contains NaN and the NaN column is not the first argument, min_horizontal/max_horizontal can return a later column's value or NaN instead of the non-NaN extremum of the row."
-consequence = "An analyst gets a plausible number from a later column, or NaN, with no error, so the row-wise summary silently disagrees with the row's actual extremum."
-workaround = "Apply `fill_nan(None)` to every column input before reducing horizontally."
+title = "min_horizontal and max_horizontal mishandle NaN, returning NaN or a wrong column value"
+symbols = [
+    "polars.min_horizontal",
+    "polars.max_horizontal",
+    "polars.DataFrame.min_horizontal",
+    "polars.DataFrame.max_horizontal",
+]
+condition = "At least one row passed to min_horizontal or max_horizontal contains both NaN and a non-NaN numeric value across the input columns."
+consequence = "An analyst gets NaN or a plausible number from another column with no error, so the row-wise extremum silently disagrees with the actual non-NaN minimum or maximum."
+workaround = "Replace NaN with null using fill_nan(None) on every float input before calling min_horizontal or max_horizontal."
+right_by_chance = "Whether NaN corrupts a row depends on min versus max, column order, nulls, and frame height, so some rows with NaN still return the right extremum by coincidence."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28682"

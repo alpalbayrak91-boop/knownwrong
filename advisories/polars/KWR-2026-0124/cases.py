@@ -1,49 +1,44 @@
-"""polars: lazy pl.concat of two large distinct is_in filters on one source duplicates the second branch."""
+"""polars CSE merges distinct is_in filters with >=1000-element literals on a shared LazyFrame."""
 
 
 def cases():
-    # Equal-length lists differing only in the first element, sharing identical padding.
-    # 1001 and 1002 elements are the sizes that actually trigger the bug.
-    pad1000 = ["pad_%d" % i for i in range(1000)]
-    pad1001 = ["pad_%d" % i for i in range(1001)]
-    big_a = ["a"] + pad1000          # 1001 elements
-    big_b = ["b"] + pad1000          # 1001 elements
-    big_a2 = ["a"] + pad1001         # 1002 elements
-    big_b2 = ["b"] + pad1001         # 1002 elements
-    small_a = ["a", "pad_0"]
-    small_b = ["b", "pad_0"]
     return [
-        ("1001-element lists, concat a+b", True, {"a": big_a, "b": big_b}),
-        ("1001-element lists, concat b+a", True, {"a": big_b, "b": big_a}),
-        ("1002-element lists, concat a+b", True, {"a": big_a2, "b": big_b2}),
-        ("1002-element lists, concat b+a", True, {"a": big_b2, "b": big_a2}),
-        ("small lists, concat a+b", False, {"a": small_a, "b": small_b}),
-        ("small lists, concat b+a", False, {"a": small_b, "b": small_a}),
-        ("large lists, single branch only", False, {"a": big_a, "b": None}),
-        ("large lists, identical filters", False, {"a": big_a, "b": big_a}),
+        ("disjoint 1000-element lists, concat", True,
+         {"rows": ["a", "b", "c"], "hit_a": ["a"], "hit_b": ["b"], "len_a": 1000, "len_b": 1000, "cse": True, "same_src": True}),
+        ("different lengths 1000 vs 1005, concat", True,
+         {"rows": ["a", "b", "c"], "hit_a": ["a"], "hit_b": ["b"], "len_a": 1000, "len_b": 1005, "cse": True, "same_src": True}),
+        ("1001-element lists, reversed order", True,
+         {"rows": ["a", "b", "c"], "hit_a": ["b"], "hit_b": ["a"], "len_a": 1001, "len_b": 1001, "cse": True, "same_src": True}),
+        ("999-element lists (below threshold)", False,
+         {"rows": ["a", "b", "c"], "hit_a": ["a"], "hit_b": ["b"], "len_a": 999, "len_b": 999, "cse": True, "same_src": True}),
+        ("999 vs 1000 mixed threshold", False,
+         {"rows": ["a", "b", "c"], "hit_a": ["a"], "hit_b": ["b"], "len_a": 999, "len_b": 1000, "cse": True, "same_src": True}),
+        ("1000-element lists, cse disabled", False,
+         {"rows": ["a", "b", "c"], "hit_a": ["a"], "hit_b": ["b"], "len_a": 1000, "len_b": 1000, "cse": False, "same_src": True}),
+        ("1000-element lists, distinct sources", False,
+         {"rows": ["a", "b", "c"], "hit_a": ["a"], "hit_b": ["b"], "len_a": 1000, "len_b": 1000, "cse": True, "same_src": False}),
     ]
+
+
+def _make_list(hits, total_len, prefix):
+    pad_n = max(0, total_len - len(hits))
+    return list(hits) + [f"{prefix}_{i}" for i in range(pad_n)]
 
 
 def observed(p):
     import polars as pl
 
-    df = pl.DataFrame({"x": ["a", "b", "c"], "v": [1, 2, 3]})
-    lf = df.lazy()
-    lf1 = lf.filter(pl.col("x").is_in(p["a"]))
-    if p["b"] is None:
-        out = lf1.collect()
-    else:
-        lf2 = lf.filter(pl.col("x").is_in(p["b"]))
-        out = pl.concat([lf1, lf2]).collect()
-    return out["x"].to_list()
+    a = _make_list(p["hit_a"], p["len_a"], "pa")
+    b = _make_list(p["hit_b"], p["len_b"], "pb")
+    s1 = pl.LazyFrame({"x": pl.Series("x", p["rows"], dtype=pl.String)})
+    s2 = s1 if p["same_src"] else pl.LazyFrame({"x": pl.Series("x", p["rows"], dtype=pl.String)})
+    lf1 = s1.filter(pl.col("x").is_in(a))
+    lf2 = s2.filter(pl.col("x").is_in(b))
+    opts = pl.QueryOptFlags(comm_subplan_elim=p["cse"])
+    return pl.concat([lf1, lf2]).collect(optimizations=opts)["x"].to_list()
 
 
 def expected(p):
-    # A union of two filters over the same frame is the concatenation of the rows
-    # selected by each filter, in branch order (pl.concat stacks frames vertically).
-    rows = ["a", "b", "c"]
-    first = [x for x in rows if x in p["a"]]
-    if p["b"] is None:
-        return first
-    second = [x for x in rows if x in p["b"]]
-    return first + second
+    rows = p["rows"]
+    sa, sb = set(p["hit_a"]), set(p["hit_b"])
+    return [x for x in rows if x in sa] + [x for x in rows if x in sb]

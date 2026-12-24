@@ -1,10 +1,10 @@
 id = "KWR-2026-0278"
 package = "polars"
-title = "polars min/max, n_unique and group_by are wrong after temporal operations insert nulls into sorted data"
-symbols = ["polars.Series.max", "polars.Series.min", "polars.Series.n_unique", "polars.DataFrame.group_by"]
-condition = "Starting from a sorted series, dt.replace_time_zone(..., non_existent='null') across a DST gap, or cast(pl.Datetime('ns'), strict=False) with dates outside the nanosecond range, inserts nulls while retaining SORTED_ASC. Subsequent min/max, n_unique or group_by operations use invalid sorted fast paths."
-consequence = "An analyst sees plausible but incorrect extrema, distinct counts, or groups, including merged or duplicated groups, with no warning; rebuilding the same values gives different answers."
-workaround = "Rebuild the result as pl.Series(s.to_list(), dtype=s.dtype) to clear the stale flag before aggregating or grouping."
+title = "Temporal ops that insert interior or two-sided nulls keep a stale sorted flag, breaking aggregates and group_by"
+symbols = ["polars.Series.max", "polars.Series.min", "polars.Series.n_unique", "polars.DataFrame.group_by", "polars.Series.dt.replace_time_zone", "polars.Series.cast"]
+condition = "On a sorted Series, dt.replace_time_zone(..., non_existent='null') across a DST gap or non-strict cast (Date or Datetime('us'/'ms') to Datetime('ns'), or Datetime('ms') to Date) introduces nulls that are not all at one end of the Series."
+consequence = "The output retains SORTED_ASC or SORTED_DESC metadata despite interior or two-sided nulls, so downstream min(), max(), n_unique(), and group_by() silently return wrong extrema, distinct counts, or merged/duplicated groups."
+workaround = "Clear the stale sorted flag before aggregating or grouping, for example via s = s.gather(pl.int_range(0, len(s), eager=True)) or pl.Series(s.to_list(), dtype=s.dtype)."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30077"

@@ -1,10 +1,10 @@
 id = "KWR-2026-0155"
 package = "polars"
-title = "assert_series_equal accepts finite values as equal to infinity when check_exact=False"
-symbols = ["polars.testing.assert_series_equal"]
-condition = "With check_exact=False (the default), same-dtype float series are identical except at positions where the left value is finite and the right value is infinite. Both difference and tolerance are then inf, so difference > tolerance is false and the assertion silently passes."
-consequence = "A validation test passes even though a series contains infinity instead of the expected finite values, allowing corrupted results to flow downstream unnoticed."
-workaround = "Pass check_exact=True, or compare both series' is_infinite() masks separately before calling assert_series_equal."
+title = "assert_series_equal and assert_frame_equal accept finite or opposite-sign values as equal to infinity"
+symbols = ["polars.testing.assert_series_equal", "polars.testing.assert_frame_equal"]
+condition = "With check_exact=False (default), assert_series_equal or assert_frame_equal compares float columns (including List of float) where right has +inf or -inf against a finite value or opposite infinity in left, while all other positions match within tolerance. Because difference > tolerance evaluates false for inf/NaN, the assertion silently passes."
+consequence = "A validation test silently passes even though a float column contains infinity instead of a finite value, or +inf instead of -inf, letting corrupted outputs go undetected."
+workaround = "Pass check_exact=True when exact equality is intended, or verify that infinite positions match in both presence and sign before calling assert_series_equal or assert_frame_equal."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/16859"

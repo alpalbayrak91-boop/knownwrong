@@ -3,78 +3,64 @@
 
 def cases():
     return [
-        ("distinct functions, horizontal concat",
-         True,
-         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "concat"}),
-        ("distinct functions, two rows",
-         True,
-         {"a": [10, 20], "b": [30, 40], "mode": "concat"}),
-        ("distinct functions, single row",
-         True,
-         {"a": [7], "b": [9], "mode": "concat"}),
-        ("same function object, horizontal concat",
-         False,
-         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "same_fn"}),
-        ("distinct functions, separate collects",
-         False,
-         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "separate"}),
-        ("distinct functions, single branch only",
-         False,
-         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "first_only"}),
+        ("distinct functions, horizontal concat", True,
+         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "horizontal", "same_src": True, "same_fn": False, "cse": True}),
+        ("distinct functions, vertical concat", True,
+         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "vertical", "same_src": True, "same_fn": False, "cse": True}),
+        ("distinct functions, collect_all", True,
+         {"a": [10, 20], "b": [30, 40], "mode": "collect_all", "same_src": True, "same_fn": False, "cse": True}),
+        ("distinct functions, empty horizontal", True,
+         {"a": [], "b": [], "mode": "horizontal", "same_src": True, "same_fn": False, "cse": True}),
+        ("same function object, vertical concat", False,
+         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "vertical", "same_src": True, "same_fn": True, "cse": True}),
+        ("distinct sources, vertical concat", False,
+         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "vertical", "same_src": False, "same_fn": False, "cse": True}),
+        ("distinct functions, cse disabled", False,
+         {"a": [1, 2, 3], "b": [4, 5, 6], "mode": "horizontal", "same_src": True, "same_fn": False, "cse": False}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    src = pl.LazyFrame({"a": p["a"], "b": p["b"]})
-    if p["mode"] == "same_fn":
-        # One callable object used for both branches: legitimate CSE sharing.
+    s1 = pl.LazyFrame({"a": pl.Series("a", p["a"], dtype=pl.Int64), "b": pl.Series("b", p["b"], dtype=pl.Int64)})
+    s2 = s1 if p["same_src"] else pl.LazyFrame({"a": pl.Series("a", p["a"], dtype=pl.Int64), "b": pl.Series("b", p["b"], dtype=pl.Int64)})
+    opts = pl.QueryOptFlags(comm_subplan_elim=p["cse"])
+    mode = p["mode"]
+
+    if p["same_fn"]:
         def fn(df):
             return df.select(pl.col("a").alias("x"))
+        lf1 = s1.map_batches(fn, schema=pl.Schema({"x": pl.Int64}))
+        lf2 = s2.map_batches(fn, schema=pl.Schema({"x": pl.Int64}))
+        if mode == "vertical":
+            return pl.concat([lf1, lf2], how="vertical").collect(optimizations=opts)["x"].to_list()
+        r1, r2 = pl.collect_all([lf1, lf2], optimizations=opts)
+        return (r1["x"].to_list(), r2["x"].to_list())
 
-        lf1 = src.map_batches(fn, schema=pl.Schema({"x": pl.Int64}))
-        lf2 = src.map_batches(fn, schema=pl.Schema({"x": pl.Int64}))
-        r1 = lf1.collect()
-        r2 = lf2.collect()
-        return {"x1": r1["x"].to_list(), "x2": r2["x"].to_list()}
+    if mode == "vertical":
+        lf1 = s1.map_batches(lambda df: df.select(pl.col("a").alias("x")), schema=pl.Schema({"x": pl.Int64}))
+        lf2 = s2.map_batches(lambda df: df.select(pl.col("b").alias("x")), schema=pl.Schema({"x": pl.Int64}))
+        return pl.concat([lf1, lf2], how="vertical").collect(optimizations=opts)["x"].to_list()
 
-    lf1 = src.map_batches(
-        lambda df: df.select(pl.col("a").alias("x")),
-        schema=pl.Schema({"x": pl.Int64}),
-    )
-    lf2 = src.map_batches(
-        lambda df: df.select(pl.col("b").alias("y")),
-        schema=pl.Schema({"y": pl.Int64}),
-    )
-
-    if p["mode"] == "separate":
-        r1 = lf1.collect()
-        r2 = lf2.collect()
-        return {"x": r1["x"].to_list(), "y": r2["y"].to_list()}
-
-    if p["mode"] == "first_only":
-        r1 = lf1.collect()
-        return {"x": r1["x"].to_list()}
-
-    # mode == "concat": two distinct callables on the same source, combined horizontally.
-    lf = pl.concat([lf1, lf2], how="horizontal")
-    result = lf.collect()
-    return {"columns": list(result.columns),
-            "data": {c: result[c].to_list() for c in result.columns}}
+    lf1 = s1.map_batches(lambda df: df.select(pl.col("a").alias("x")), schema=pl.Schema({"x": pl.Int64}))
+    lf2 = s2.map_batches(lambda df: df.select(pl.col("b").alias("y")), schema=pl.Schema({"y": pl.Int64}))
+    if mode == "collect_all":
+        r1, r2 = pl.collect_all([lf1, lf2], optimizations=opts)
+        return (list(r1.columns), r1.to_series().to_list(), list(r2.columns), r2.to_series().to_list())
+    r = pl.concat([lf1, lf2], how="horizontal").collect(optimizations=opts)
+    return (list(r.columns), {c: r[c].to_list() for c in r.columns})
 
 
 def expected(p):
-    # Each map_batches must run its own function independently (issue #26808):
-    # branch 1 selects column "a" renamed to "x", branch 2 selects "b" renamed to "y".
-    x = list(p["a"])
-    y = list(p["b"])
-    if p["mode"] == "same_fn":
-        # Same callable on both branches: both produce column "x" from "a".
-        return {"x1": x, "x2": x}
-    if p["mode"] == "separate":
-        return {"x": x, "y": y}
-    if p["mode"] == "first_only":
-        return {"x": x}
-    # Horizontal concat places the two single-column frames side by side.
-    return {"columns": ["x", "y"], "data": {"x": x, "y": y}}
+    a, b = list(p["a"]), list(p["b"])
+    mode = p["mode"]
+    if p["same_fn"]:
+        if mode == "vertical":
+            return a + a
+        return (a, a)
+    if mode == "vertical":
+        return a + b
+    if mode == "collect_all":
+        return (["x"], a, ["y"], b)
+    return (["x", "y"], {"x": a, "y": b})

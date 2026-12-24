@@ -1,10 +1,10 @@
 id = "KWR-2026-0307"
 package = "polars"
-title = "polars dt.date() keeps a stale sorted flag across Casey's 2010 offset change, breaking min() and sort()"
-symbols = ["polars.Series.dt.date", "polars.Series.sort", "polars.Series.min"]
-condition = "On a sorted timezone-aware Datetime series converted to Antarctica/Casey, call dt.date() on values spanning 2010-03-04 15:00 UTC, when the offset changes from +11 to +08 and local dates step from 2010-03-05 back to 2010-03-04. The output incorrectly retains SORTED_ASC, so min() can return the first date instead of the minimum and sort() can leave the dates unsorted."
-consequence = "min() can report 2010-03-05 while 2010-03-04 is present and sort() can return the original unsorted order, all without a warning."
-workaround = "Compute min(out.to_list()) and sorted(out.to_list()) in Python instead of relying on the flagged Series, or upgrade."
+title = "dt.date() and dt.truncate() keep a stale sorted flag when local dates or per-row intervals step backward"
+symbols = ["polars.Series.dt.date", "polars.Expr.dt.date", "polars.Series.dt.truncate", "polars.Expr.dt.truncate"]
+condition = "A sorted Datetime or Date Series/Expr has dt.date() or dt.truncate() applied and the output order is no longer monotonic, either because a timezone offset moves backward across a date boundary or because dt.truncate() uses a per-row Series of intervals."
+consequence = "The output retains the input SORTED_ASC or SORTED_DESC flag even though values are out of order, so downstream min(), max(), and sort() silently return wrong values or unsorted rows."
+workaround = "Clear the stale sorted flag before calling min(), max(), or sort() by gathering in place: out = out.gather(pl.int_range(0, len(out), eager=True)) (or pl.Series(out.to_list()))."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28560"

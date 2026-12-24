@@ -1,10 +1,21 @@
 id = "KWR-2026-0096"
 package = "polars"
-title = "pl.lit(1).cum_sum().over(group) returns arbitrary integers instead of the broadcast literal"
-symbols = ["polars.lit", "polars.Expr.cum_sum", "polars.Expr.over"]
-condition = "cum_sum() is applied directly to an integer scalar pl.lit(...) expression and then evaluated with over(...) in with_columns. Materializing the value as a column first, or omitting over(), avoids the affected literal-window path."
-consequence = "The output contains arbitrary integers (uninitialized memory) that can differ between machines and may resemble plausible running counts, making the corruption easy to overlook."
-workaround = "Omit over() to obtain the broadcast scalar result, or materialize the literal as a column first and use pl.col('v').cum_sum().over('group') if per-group running sums are intended."
+title = "Windowed cumulative, rank, or EWM ops on a scalar literal or aggregation read uninitialized memory"
+symbols = [
+    "polars.Expr.over",
+    "polars.Expr.cum_sum",
+    "polars.Expr.cum_prod",
+    "polars.Expr.cum_min",
+    "polars.Expr.cum_max",
+    "polars.Expr.cum_count",
+    "polars.Expr.rank",
+    "polars.Expr.ewm_mean",
+    "polars.lit",
+]
+condition = "A scalar expression (pl.lit(...) or a group aggregation like first() or sum()) is followed by cum_sum, cum_prod, cum_min, cum_max, cum_count, rank, or ewm_mean inside over() on a frame with at least two rows and numeric output."
+consequence = "The output contains uninitialized memory (arbitrary integers or floats) or misordered group values with no error, so corrupted numbers can look like plausible running totals."
+workaround = "Compute the scalar expression in group_by(group).agg(...) and join it back (or omit over() for a plain literal); if you wanted per-group running values, materialize the literal as a column first."
+right_by_chance = "On two-row frames with two distinct groups, a swapped or uninitialized slot can occasionally match the expected scalar by coincidence."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/26800"

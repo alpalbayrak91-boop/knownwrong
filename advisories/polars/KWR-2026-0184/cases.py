@@ -1,31 +1,52 @@
-"""polars list.agg(pl.element().explode()) shifts values between nested-list rows."""
+"""polars list.agg(pl.element().explode()) reuses outer offsets when total exploded length matches inner-list count."""
 
 
 def cases():
     return [
         ("empty first row, then two values", True,
-         {"rows": [[[]], [[1, 2]]]}),
-        ("two values, then an empty last row", True,
-         {"rows": [[[1, 2]], [[]]]}),
-        ("empty first row, negative and positive values", True,
-         {"rows": [[[]], [[-7, 9]]]}),
-        ("single non-empty row", False,
-         {"rows": [[[1, 2]]]}),
-        ("two non-empty rows", False,
-         {"rows": [[[1, 2]], [[3, 4]]]}),
-        ("empty row followed by only one value", False,
-         {"rows": [[[]], [[5]]]}),
+         {"rows": [[[]], [[1, 2]]], "api": "Series", "dtype": "i64", "empty_as_null": False, "keep_nulls": True}),
+        ("three rows with total exploded == total inner lists", True,
+         {"rows": [[[]], [[1, 2]], [[3]]], "api": "Expr", "dtype": "i64", "empty_as_null": False, "keep_nulls": True}),
+        ("multi-inner-list rows shifting boundary", True,
+         {"rows": [[[1], []], [[2, 3]]], "api": "Series", "dtype": "i64", "empty_as_null": False, "keep_nulls": True}),
+        ("keep_nulls=False drops null inner list to match count", True,
+         {"rows": [[None], [[1, 2]]], "api": "Series", "dtype": "i64", "empty_as_null": False, "keep_nulls": False}),
+        ("string inner lists", True,
+         {"rows": [[[]], [["a", "b"]]], "api": "Expr", "dtype": "str", "empty_as_null": False, "keep_nulls": True}),
+        ("total exploded differs from inner-list count", False,
+         {"rows": [[[]], [[1, 2, 3]]], "api": "Series", "dtype": "i64", "empty_as_null": False, "keep_nulls": True}),
+        ("every row keeps its length", False,
+         {"rows": [[[1]], [[2]]], "api": "Series", "dtype": "i64", "empty_as_null": False, "keep_nulls": True}),
     ]
 
 
 def observed(p):
     import polars as pl
-    s = pl.Series(p["rows"], dtype=pl.List(pl.List(pl.Int64)))
-    return s.list.agg(pl.element().explode()).to_list()
+
+    inner = pl.String if p["dtype"] == "str" else pl.Int64
+    s = pl.Series("a", p["rows"], dtype=pl.List(pl.List(inner)))
+    expr = pl.element().explode(empty_as_null=p["empty_as_null"], keep_nulls=p["keep_nulls"])
+    if p["api"] == "Expr":
+        return pl.DataFrame({"a": s}).select(pl.col("a").list.agg(expr))["a"].to_list()
+    return s.list.agg(expr).to_list()
+
+
+def _explode_row(row, empty_as_null, keep_nulls):
+    out = []
+    for inner in row:
+        if inner is None:
+            if keep_nulls:
+                out.append(None)
+        elif len(inner) == 0:
+            if empty_as_null:
+                out.append(None)
+        else:
+            out.extend(inner)
+    return out
 
 
 def expected(p):
-    # list.agg applies the expression independently to each outer row. Exploding
-    # [[]] yields [], while exploding [[1, 2]] yields [1, 2]; thus each output
-    # row is the concatenation of that input row's inner lists, in order.
-    return [[value for inner in row for value in inner] for row in p["rows"]]
+    return [
+        _explode_row(row, p["empty_as_null"], p["keep_nulls"])
+        for row in p["rows"]
+    ]

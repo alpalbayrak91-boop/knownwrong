@@ -1,10 +1,11 @@
 id = "KWR-2026-0237"
 package = "polars"
-title = "scan_parquet is_in string filtering returns only value100 instead of five matches above 128 rows"
-symbols = ["polars.scan_parquet"]
-condition = "For a Parquet file written with ids value0 through value(n-1), a constant misc string column, and targets ['value3', 'value32', 'value64', 'value33', 'value100'] in that order, scan_parquet followed by is_in filtering is wrong for every n > 128. Affected releases return only value100 instead of the five matching rows."
-consequence = "A lazy filtered read silently loses four rows and disagrees with the eager read while still returning one plausible match and no error."
-workaround = "Read eagerly with pl.read_parquet(path).filter(...) or collect the scan before applying the filter."
+title = "scan_parquet is_in filter drops leading short targets on PLAIN-encoded String or Binary columns"
+symbols = ["polars.scan_parquet", "polars.Expr.is_in", "polars.LazyFrame.filter"]
+condition = "scan_parquet with predicate pushdown filters a non-null PLAIN-encoded String or Binary column using is_in(targets), where targets starts with 1 to 4 values of at most 12 bytes followed by either a fifth value or a value over 12 bytes. Those leading short targets are dropped."
+consequence = "A lazy filtered Parquet read silently drops all rows matching the first 1 to 4 short targets while still returning rows matching later targets, with no error."
+workaround = "Collect with predicate_pushdown=False, or read eagerly with pl.read_parquet(path).filter(...)."
+right_by_chance = "When none of the dropped leading short targets occur in the column, or when the Parquet page is dictionary-encoded instead of PLAIN-encoded, the output matches by chance."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/24167"

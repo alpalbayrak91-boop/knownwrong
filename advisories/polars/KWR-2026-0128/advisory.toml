@@ -1,10 +1,11 @@
 id = "KWR-2026-0128"
 package = "polars"
-title = "polars Series.max returns None and n_unique overcounts after literal aggregation leaves interleaved nulls"
-symbols = ["polars.Series.max", "polars.Series.n_unique"]
-condition = "A pl.lit column is aggregated with filter(...).first() per group in maintained order, and empty groups put nulls both before and after non-null values (interleaved or at both ends). The aggregated Series retains the literal's sorted flag, so max and n_unique use invalid sortedness metadata."
-consequence = "An analyst sees None for the maximum and an inflated distinct count even though the displayed values are just 5s and nulls, with no error to reveal the stale metadata."
-workaround = "Rebuild the aggregated Series with pl.Series(v.to_list()) before calling max or n_unique so the stale sorted flag is not carried over."
+title = "Literal group_by aggregation with interleaved nulls keeps a stale sorted flag, breaking max, min, and unique"
+symbols = ["polars.Series.max", "polars.Series.min", "polars.Series.n_unique", "polars.Series.unique", "polars.DataFrame.group_by"]
+condition = "A constant pl.lit(...) column is aggregated per group (with first, last, min, max, mean, median, bitwise_and, or bitwise_or) and empty groups leave nulls neither all at the start nor all at the end of the resulting Series."
+consequence = "The aggregated Series retains SORTED_ASC metadata despite interleaved or two-sided nulls, so downstream max() and min() can return None while n_unique() and unique() overcount distinct values without warning."
+workaround = "Clear the stale sorted flag before calling max, min, n_unique, or unique, for example via v = v.gather(pl.int_range(0, len(v), eager=True)) or pl.Series(v.to_list())."
+right_by_chance = "On some interleaved null patterns, max() or min() indexes a slot that happens to hold the non-null constant, so only n_unique() and unique() fail on those patterns."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30326"
