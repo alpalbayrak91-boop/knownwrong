@@ -1,12 +1,17 @@
 id = "KWR-2026-0172"
 package = "statsmodels"
-title = "ETSModel reverses known initial_seasonal states during seasonal initialization"
-symbols = ["statsmodels.tsa.exponential_smoothing.ets.ETSModel.fit"]
-condition = "An additive seasonal ETS model (seasonal='add', seasonal_periods > 1) is fitted with initialization_method='known' and a non-palindromic initial_seasonal array; the seasonal states are then applied in reverse order."
-consequence = "The seasonal states are assigned to the wrong periods, which can distort the fitted seasonal component and forecasts; fit() still returns normally, and plausible smoothing parameters do not reveal the ordering error."
-workaround = "Pass initial_seasonal reversed (initial_seasonal[::-1]) so the reversed internal ordering restores the intended pattern."
+title = "ETSModel reverses initial_seasonal states for additive and multiplicative seasonal models"
+symbols = [
+    "statsmodels.tsa.exponential_smoothing.ets.ETSModel",
+    "statsmodels.tsa.exponential_smoothing.ets.ETSModel.fit",
+    "statsmodels.tsa.exponential_smoothing.ets.ETSModel.smooth",
+]
+condition = "A seasonal ETSModel (seasonal='add' or 'mul', seasonal_periods > 1) uses initialization_method='known' or 'heuristic' and the initial seasonal pattern is not a palindrome; the seasonal states are then applied in reverse order. With initialization_method='estimated', res.initial_seasonal is also reported reversed."
+consequence = "The first-cycle fitted values and seasonal states are assigned to the wrong periods, distorting forecasts and seasonal decompositions while fit() and smooth() return normally."
+workaround = "For initialization_method='known', pass initial_seasonal[::-1]. For initialization_method='heuristic', read the model's initial_level and initial_seasonal and refit with initialization_method='known' and initial_seasonal=model.initial_seasonal[::-1]."
+limits = "With initialization_method='estimated', fittedvalues are unaffected while res.initial_seasonal is reversed; the rule tests fittedvalues across known and heuristic initialization."
 kind = "wrong rows or labels"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/statsmodels/statsmodels/issues/7893"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/7906"]
 reported = 2021-11-19

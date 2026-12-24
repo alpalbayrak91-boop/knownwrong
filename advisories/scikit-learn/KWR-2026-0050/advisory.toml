@@ -1,10 +1,20 @@
 id = "KWR-2026-0050"
 package = "scikit-learn"
-title = "DecisionTreeRegressor can miss the optimal NaN split when earlier same-row NaNs hide a later feature's NaNs"
-symbols = ["sklearn.tree.DecisionTreeRegressor"]
-condition = "The per-row NaN scan stops at the first NaN. A later column is treated as NaN-free if every NaN in that column is preceded by another NaN in the same row; if an optimal split on that column requires missing values to go left, that split can be skipped and a higher-impurity tree returned."
-consequence = "fit() returns without an error but can produce a suboptimal tree with higher training impurity; in the reported cases a pure depth-1 split exists, yet the returned stump has nonzero weighted child impurity."
-workaround = "Impute missing values before fitting, accepting that this changes missing-value semantics. To preserve NaN splitting for a known optimal split feature, reorder columns so at least one of its NaNs is the first NaN in its row (putting that feature first is sufficient); simply moving a NaN-bearing feature last is not reliable."
+title = "Decision trees and forests miss NaNs in later columns shadowed by earlier same-row NaNs"
+symbols = [
+    "sklearn.tree.DecisionTreeRegressor",
+    "sklearn.tree.DecisionTreeClassifier",
+    "sklearn.tree.ExtraTreeRegressor",
+    "sklearn.tree.ExtraTreeClassifier",
+    "sklearn.ensemble.RandomForestRegressor",
+    "sklearn.ensemble.RandomForestClassifier",
+    "sklearn.ensemble.ExtraTreesRegressor",
+    "sklearn.ensemble.ExtraTreesClassifier",
+]
+condition = "Dense input has a column j > 0 whose every NaN shares its row with a NaN in an earlier column, and the optimal split uses column j (routing missing values either left or right)."
+consequence = "fit() treats column j as NaN-free and misses optimal NaN splits on it, silently returning a tree with higher training impurity."
+workaround = "Reorder columns so the shadowed NaN-bearing feature appears first (or compare fits with each shadowed column moved to index 0), or impute missing values before fitting."
+right_by_chance = "When the splitter sorts a column treated as NaN-free, NaN values can happen to stay on the optimal side of the threshold."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/33113"

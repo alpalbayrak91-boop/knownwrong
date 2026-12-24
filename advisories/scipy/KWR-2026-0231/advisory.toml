@@ -1,10 +1,11 @@
 id = "KWR-2026-0231"
 package = "scipy"
-title = "scipy.stats.zipf.pmf returns wrong probabilities when integer k**a overflows int32"
-symbols = ["scipy.stats.zipf.pmf"]
-condition = "Both a and k have integer dtypes that make NumPy evaluate k**a in int32 (for example, int32 a and an int32 k array), and k**a exceeds 2**31-1. For a=9 this begins at k=11; the pmf is then computed from the wrapped integer power and can collapse to zero or another badly wrong value."
-consequence = "A tail probability can silently become zero or be several times too large while neighboring probabilities still look plausible, making the error easy to overlook."
-workaround = "Cast k or a to float64 before calling pmf, for example zipf.pmf(k.astype(float), float(a))."
+title = "scipy.stats.zipf.pmf and zipfian.pmf return wrong probabilities when integer k**a overflows"
+symbols = ["scipy.stats.zipf.pmf", "scipy.stats.zipfian.pmf"]
+condition = "Both k and a have signed integer dtypes (int32, int64, or Python ints) and k**a exceeds 2**(bits-1) - 1 for their promoted integer width (without wrapping to zero modulo 2**bits)."
+consequence = "A tail probability silently collapses to zero or becomes orders of magnitude too large while neighboring values still look plausible."
+workaround = "Cast k or a to float64 before calling pmf, for example zipf.pmf(np.asarray(k, dtype=float), float(a))."
+limits = "Randomized testing uses int32, int64, and Python int excluding exact multiples of 2**bits (which emit RuntimeWarning on divide-by-zero); int8/int16 lose precision in zeta/harmonic in both releases, and unsigned integer a regresses in 1.13.1 from -a."
 kind = "wrong probability"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/20692"

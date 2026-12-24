@@ -1,12 +1,17 @@
 id = "KWR-2026-0304"
 package = "statsmodels"
-title = "Holt predict() returns a two-step-ahead forecast for unindexed endog when start is omitted"
-symbols = ["statsmodels.tsa.holtwinters.results.HoltWintersResults.predict"]
-condition = "Holt is fitted from an unindexed array-like input such as a plain list, and predict() is called without start or end. The default start is one observation too late, so the single returned value is the two-step-ahead forecast rather than the next-observation forecast."
-consequence = "A user requesting the next prediction silently receives a plausible value one horizon too far ahead, such as approximately 70 instead of 60 for the series 10, 20, 30, 40, 50."
-workaround = "Call predict(start=len(endog)) explicitly, or supply the data as a pandas Series with a DatetimeIndex."
+title = "Holt and ExponentialSmoothing predict() skip a step for integer-indexed endog when start is None"
+symbols = [
+    "statsmodels.tsa.holtwinters.results.HoltWintersResults.predict",
+    "statsmodels.tsa.holtwinters.ExponentialSmoothing.predict",
+    "statsmodels.tsa.holtwinters.Holt.predict",
+]
+condition = "Holt or ExponentialSmoothing (with trend or seasonality) is fitted on an input without a dated frequency index (list, ndarray, or default-indexed pandas Series) and predict() is called with start=None. Default start is set to len(endog) + 1, returning the two-step-ahead forecast instead of one-step-ahead."
+consequence = "Requesting the next forecast silently returns a plausible value one horizon too far ahead, such as 70 instead of 60 for 10, 20, 30, 40, 50."
+workaround = "Pass start=len(endog) explicitly to predict(), or use forecast(1), or supply a pandas Series with a DatetimeIndex."
+right_by_chance = "Models whose h=1 and h=2 forecasts coincide (such as SimpleExpSmoothing or zero-slope series) return the same number despite the shifted horizon."
 kind = "wrong numeric value"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/statsmodels/statsmodels/issues/7790"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/7791"]
 reported = 2021-10-11

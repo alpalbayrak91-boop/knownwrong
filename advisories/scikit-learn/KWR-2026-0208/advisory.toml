@@ -1,10 +1,19 @@
 id = "KWR-2026-0208"
 package = "scikit-learn"
-title = "DecisionTreeClassifier.decision_path returns the right-child path for NaN samples that should go left"
-symbols = ["sklearn.tree.DecisionTreeClassifier.decision_path"]
-condition = "With dense input, a sample has NaN in the feature used by a split node whose learned missing-value child is the left child. The affected implementation evaluates the NaN comparison as false and records the right child instead of following the learned missing-value direction."
-consequence = "The indicator matrix can end at a different leaf from apply(X), silently corrupting path-based explanations and node-sample counts while predictions remain correct."
-workaround = "On affected releases, reconstruct the path by walking tree.tree_ using its split arrays and missing_go_to_left flags, checking the terminal leaf against apply(X)."
+title = "Tree and forest decision_path routes NaN samples right even when missing_go_to_left is True"
+symbols = [
+    "sklearn.tree.DecisionTreeClassifier.decision_path",
+    "sklearn.tree.DecisionTreeRegressor.decision_path",
+    "sklearn.tree.ExtraTreeClassifier.decision_path",
+    "sklearn.tree.ExtraTreeRegressor.decision_path",
+    "sklearn.ensemble.RandomForestClassifier.decision_path",
+    "sklearn.ensemble.RandomForestRegressor.decision_path",
+    "sklearn.ensemble.ExtraTreesClassifier.decision_path",
+    "sklearn.ensemble.ExtraTreesRegressor.decision_path",
+]
+condition = "Dense input passed to decision_path contains NaN in the feature of a split node whose learned missing_go_to_left flag is True."
+consequence = "decision_path records the right child instead of the left child, contradicting apply(X) and predict(X) and corrupting path-based explanations and node counts."
+workaround = "Walk estimator.tree_ using its feature, threshold, children_left, children_right and missing_go_to_left arrays (or each tree in estimators_ for forests) to build the path matrix."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/32284"

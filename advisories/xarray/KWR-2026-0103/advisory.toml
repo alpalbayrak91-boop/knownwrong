@@ -1,10 +1,15 @@
 id = "KWR-2026-0103"
 package = "xarray"
-title = "xarray.merge(compat='minimal') reports dropped conflicting scalar coordinates as present in result.coords"
-symbols = ["xarray.merge"]
-condition = "Two Datasets with identical dimension coordinates contain the same non-dimension scalar coordinate with unequal values and are merged using xarray.merge(..., compat='minimal', join='outer'). The conflicting variable is dropped, but on affected releases `name in result.coords` incorrectly returns True."
-consequence = "An analyst gets True from a coordinate-membership test for a variable that was discarded, while coordinate iteration omits it, making the stale label hard to detect."
-workaround = "When the conflicting scalar coordinate is meant to be discarded, drop it from both inputs before merging; use compat='override' only if keeping the first input's value is intended."
+title = "merge and combine with compat='minimal' keep dropped coordinates in result.coords"
+symbols = [
+    "xarray.merge",
+    "xarray.Dataset.merge",
+    "xarray.combine_by_coords",
+    "xarray.combine_nested",
+]
+condition = "compat='minimal' is used to merge or combine objects that share a non-dimension coordinate (scalar or array) with unequal values, under any join mode."
+consequence = "The conflicting coordinate is dropped from the data, but `name in result.coords` still returns True and `len(result.data_vars)` is reduced by the number of dropped coordinates."
+workaround = "Drop conflicting non-dimension coordinates from the input objects with drop_vars before calling merge or combine with compat='minimal'."
 keywords = { compat = "minimal" }
 kind = "wrong rows or labels"
 typical = "rare"

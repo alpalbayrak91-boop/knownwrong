@@ -1,11 +1,15 @@
 id = "KWR-2026-0048"
 package = "scikit-learn"
-title = "f1_score with zero_division=1 returns 1.0 instead of 0.0 for a class that is present and predicted but has no true positives"
-symbols = ["sklearn.metrics.f1_score"]
-condition = "zero_division=1 and a class whose F1 is returned or averaged has TP=0, FP>0 and FN>0: the class is both present and predicted, but never correctly."
-consequence = "That class scores F1 1.0 instead of 0.0, inflating binary, macro or weighted scores and hiding a class that was present and predicted but never classified correctly."
-workaround = "Compute F1 from the confusion matrix counts directly, or use zero_division=0 and handle the all-zero case separately."
-keywords = { zero_division = 1 }
+title = "F-score metrics with zero_division=1 or nan miscompute classes with no true positives"
+symbols = [
+    "sklearn.metrics.f1_score",
+    "sklearn.metrics.fbeta_score",
+    "sklearn.metrics.precision_recall_fscore_support",
+    "sklearn.metrics.classification_report",
+]
+condition = "zero_division is 1 or np.nan, 0 < beta < inf, and a scored class (or micro total) has TP=0 with FP>0 and FN>0 (or either FP>0 or FN>0 when zero_division is np.nan)."
+consequence = "That class scores 1.0 or NaN instead of 0.0, inflating binary, macro, weighted or micro F-scores and hiding classes that were never predicted correctly."
+workaround = "Compute per-class TP, FP and FN via multilabel_confusion_matrix and apply zero_division only when 2*TP + FP + FN == 0, or call the metric with zero_division=0 when no class is absent from both y_true and y_pred."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/26965"
