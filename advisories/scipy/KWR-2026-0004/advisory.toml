@@ -12,3 +12,5 @@ issue = "https://github.com/scipy/scipy/issues/13642"
 fixes = ["https://github.com/scipy/scipy/pull/13581"]
 reported = 2021-03-04
 fixed = 2021-08-27
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0326, which describes the same defect and the older releases as well."

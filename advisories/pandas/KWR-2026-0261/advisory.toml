@@ -11,3 +11,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/45126"
 fixes = ["https://github.com/pandas-dev/pandas/pull/69131"]
 reported = 2021-12-30
 fixed = 2026-09-20
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0233: a comparison is one of several ways to get such a mask."
