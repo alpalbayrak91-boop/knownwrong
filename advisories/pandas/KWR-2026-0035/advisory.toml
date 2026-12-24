@@ -24,3 +24,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/55026"
 fixes = ["https://github.com/pandas-dev/pandas/pull/55173"]
 reported = 2023-09-06
 fixed = 2023-10-26
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0144, which names the rolling() call itself."

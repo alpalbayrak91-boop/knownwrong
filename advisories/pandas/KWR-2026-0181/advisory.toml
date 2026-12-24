@@ -17,3 +17,5 @@ issue = "https://github.com/pandas-dev/pandas/issues/62864"
 fixes = ["https://github.com/pandas-dev/pandas/pull/64366"]
 reported = 2025-10-26
 fixed = 2026-03-13
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Duplicate of KWR-2026-0066, which covers constant data for rolling and expanding windows too."

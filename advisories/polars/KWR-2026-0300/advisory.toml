@@ -11,3 +11,5 @@ issue = "https://github.com/pola-rs/polars/issues/5548"
 fixes = ["https://github.com/pola-rs/polars/pull/5587"]
 reported = 2022-11-18
 fixed = 2022-11-22
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "The measured change was a deliberate change of what the method does. The original defect had been fixed before."
