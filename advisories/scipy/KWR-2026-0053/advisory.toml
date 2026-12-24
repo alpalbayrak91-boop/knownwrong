@@ -1,10 +1,10 @@
 id = "KWR-2026-0053"
 package = "scipy"
-title = "scipy.stats.hypergeom.mean can return a wrong mean when n*N overflows a 32-bit unsigned integer"
-symbols = ["scipy.stats.hypergeom.mean"]
-condition = "On affected releases, n*N is evaluated in 32-bit unsigned arithmetic. Products above 2**32 - 1 wrap modulo 2**32, giving (n*N mod 2**32)/M instead of n*N/M; products that fit, including large M with small n, are unaffected."
-consequence = "The mean is silently underestimated, sometimes drastically—for example, 371.8787 instead of 11384.6154—while still looking like a plausible positive statistic, which can mislead downstream analyses."
-workaround = "Compute the mean directly as n / M * N using floating-point division instead of calling hypergeom.mean."
+title = "scipy.stats.hypergeom mean, var, std, and stats wrap modulo 2**32 when n*N or M >= 2**32"
+symbols = ["scipy.stats.hypergeom.mean", "scipy.stats.hypergeom.stats", "scipy.stats.hypergeom.var", "scipy.stats.hypergeom.std"]
+condition = "With positive n and N, either n*N >= 2**32 (affects mean and stats with 'm' in moments) or M >= 2**32 (affects mean, var, std, and stats). Affected releases store parameters and multiply n*N in 32-bit unsigned arithmetic, wrapping modulo 2**32."
+consequence = "Moments are silently wrong with no warning, often drastically off (e.g. mean 371.88 instead of 11384.62), because parameters and the n*N product wrap modulo 2**32."
+workaround = "Compute mean directly as n / M * N and variance as (n / M) * (N / (M - 1)) * ((M - n) / M) * (M - N) in floating point."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/18511"

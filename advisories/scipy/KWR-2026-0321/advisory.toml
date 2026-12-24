@@ -1,12 +1,13 @@
 id = "KWR-2026-0321"
 package = "scipy"
-title = "fdtri returns inaccurate F quantiles for dfn=1, dfd=50000, and probabilities extremely close to 1"
-symbols = ["scipy.special.fdtri"]
-condition = "For fdtri(dfn, dfd, p), use dfn=1, dfd=50000 and an extreme upper tail with 1e-9 <= 1-p <= 5e-8 (p<1). In that regime the legacy inverse incomplete-beta computation returns a quantile inconsistent with the F CDF."
-consequence = "A user receives a finite quantile whose F CDF does not equal p, and scipy.stats.f.ppf inherits the discrepancy without warning, so extreme-tail calculations can be silently wrong."
-workaround = "On affected releases, solve scipy.stats.f.sf(x, dfn, dfd) == 1-p with a public root finder such as scipy.optimize.brentq."
+title = "fdtri, stats.f.ppf, and stats.f.isf return grossly wrong F quantiles for large df and extreme tails"
+symbols = ["scipy.special.fdtri", "scipy.stats.f.ppf", "scipy.stats.f.isf"]
+condition = "With dfn <= 2, dfd >= 30000, and upper-tail probability 1-p <= 5e-7 (p < 1), or in the lower tail with dfd <= 2, dfn >= 1000, and p <= 5e-7, Cephes incbi returns a quantile off by orders of magnitude."
+consequence = "fdtri, scipy.stats.f.ppf, and scipy.stats.f.isf silently return values off by orders of magnitude (for example 3333.84 instead of 29.73 for dfn=1, dfd=50000, p=1-5e-8). Some larger dfn values (such as 10 to 20 at dfd=50000) can also fail."
+workaround = "On affected releases, invert scipy.stats.f.sf(x, dfn, dfd) == 1-p (for upper tail) or scipy.stats.f.cdf(x, dfn, dfd) == p (for lower tail) with a root finder such as scipy.optimize.brentq."
 kind = "wrong numeric value"
 typical = "rare"
+limits = "sample() tests small df in {0.5, 1, 2} paired with large df in {10000, 20000, 30000, 50000, 100000} and tails from 1e-4 down to 1e-10; lower-tail dfn below 10000, intermediate failures (e.g. dfn=10..20 at dfd=50000), and float32 inputs are not sampled."
 issue = "https://github.com/scipy/scipy/issues/20835"
 fixes = ["https://github.com/scipy/scipy/pull/22699"]
 reported = 2024-05-30
