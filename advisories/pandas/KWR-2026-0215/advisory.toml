@@ -1,6 +1,6 @@
 id = "KWR-2026-0215"
 package = "pandas"
-title = "Adding or subtracting a DateOffset with milliseconds truncates the shift to whole seconds"
+title = "Adding or subtracting a DateOffset with milliseconds or microseconds truncates sub-unit shifts"
 symbols = [
     "pandas.Series.__add__",
     "pandas.Series.__radd__",
@@ -16,8 +16,8 @@ symbols = [
     "pandas.DataFrame.add",
     "pandas.DataFrame.sub",
 ]
-condition = "Adding or subtracting a non-empty, non-all-NaT datetime64[ns] Series, DatetimeIndex, or DataFrame (tz-naive or aware) with a DateOffset having milliseconds with (n * milliseconds) % 1000 != 0 and only optional hours, minutes, or seconds components. The shift is floored to whole seconds (also shifting normalize=True across midnight)."
-consequence = "The output stays a plausible datetime64[ns] object with sub-second digits silently discarded or floored down by a full second on subtraction and negative offsets."
+condition = "Adding or subtracting a non-missing datetime64 Series, DatetimeIndex, or DataFrame and a DateOffset when milliseconds (without microseconds or days) is not whole seconds, or when days is combined with finer units than a datetime64[s] or datetime64[ms] input. Pandas 0.25 to 1.4 are only partially affected."
+consequence = "Sub-second or sub-millisecond shifts are silently floored to the coarser unit, dropping fractional parts on addition or shifting an extra unit backward on subtraction."
 workaround = "Use an equivalent pandas.Timedelta instead of DateOffset, for example s + pd.Timedelta(milliseconds=4)."
 kind = "wrong date or time"
 typical = "rare"

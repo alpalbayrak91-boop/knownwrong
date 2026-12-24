@@ -24,7 +24,6 @@ def sample(rng: random.Random):
         elif mode < 0.20:
             cats = list(first_cats)
         elif mode < 0.30:
-            # subset (not equal set)
             cats = first_cats[:-1] if len(first_cats) > 1 else list(first_cats)
         elif mode < 0.40:
             cats = None
@@ -51,8 +50,6 @@ def applies(p):
     cats1 = p["cats1"]
     pos1 = {c: idx for idx, c in enumerate(cats1)}
     set1 = set(cats1)
-    # _is_dtype_compat succeeds for all items only if all categorical indexes
-    # are unordered with the exact same category set.
     items = []
     for i in (2, 3):
         if f"idx{i}" not in p:

@@ -2,26 +2,37 @@ import random
 
 
 def sample(rng: random.Random):
-    nrows = rng.randint(3, 7)
-    a = [rng.choice([1, 2, 3]) for _ in range(nrows)]
+    nrows = rng.randint(1, 8)
+    a = [rng.choice([-5, 0, 1, 2, 3, 7]) for _ in range(nrows)]
     dropna = rng.choice(["any", "all", None])
     sel = rng.choice([["b"], ["c"], ["b", "c"], ["a", "b"], ["c", "b", "a"], ["a", "b", "c"], "b", None])
-    # Avoid rows that cause full-frame dropna to drop rows under dropna='any' (which raises ValueError on 2.0.x).
-    allow_na = dropna in ("all", None) or isinstance(sel, str)
-    b = [None if (allow_na and rng.random() < 0.25) else float(rng.randint(1, 20)) for _ in range(nrows)]
-    c = [None if (allow_na and rng.random() < 0.25) else float(rng.randint(1, 20)) for _ in range(nrows)]
-    n = rng.choice([0, 1, -1])
+    # Under dropna='any' with a list selection, pandas 2.0.x raises ValueError if full-frame dropna drops any row.
+    allow_na = dropna in ("all", None) or not isinstance(sel, list)
+    na_prob = rng.choice([0.0, 0.3, 0.7]) if allow_na else 0.0
+    b = [None if rng.random() < na_prob else float(rng.randint(-10, 20)) for _ in range(nrows)]
+    c = [None if rng.random() < na_prob else float(rng.randint(-10, 20)) for _ in range(nrows)]
+    n = rng.choice([-3, -1, 0, 1, 2, 5])
     sort = rng.choice([True, False])
     return {"a": a, "b": b, "c": c, "sel": sel, "n": n, "dropna": dropna, "sort": sort}
+
+
+def _full_frame_drops_rows(p):
+    dropna = p["dropna"]
+    rows = zip(p["a"], p["b"], p["c"])
+    if dropna == "any":
+        return any(any(v is None for v in row) for row in rows)
+    if dropna == "all":
+        return any(all(v is None for v in row) for row in rows)
+    return False
 
 
 def applies(p):
     if p["dropna"] not in ("any", "all"):
         return False
     sel = p["sel"]
-    if not isinstance(sel, list):
+    if not isinstance(sel, list) or sel == ["a", "b", "c"]:
         return False
-    return sel != ["a", "b", "c"]
+    return not _full_frame_drops_rows(p)
 
 
 def workaround(p):

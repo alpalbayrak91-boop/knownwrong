@@ -1,4 +1,4 @@
-"""DataFrameGroupBy.describe drops or describes in-axis grouping columns when as_index=False."""
+"""DataFrameGroupBy.describe and SeriesGroupBy.describe drop or describe in-axis grouping columns when as_index=False."""
 
 
 def cases():
@@ -11,6 +11,8 @@ def cases():
          {"rows": [["x", 10, 2.0], ["x", 10, 4.0], ["y", 20, 6.0]], "keys": ["A", "C"], "vals": ["B"], "as_index": False, "select": None, "external": False}),
         ("as_index=False, selected value column list", True,
          {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": False, "select": ["B"], "external": False}),
+        ("as_index=False, SeriesGroupBy single column", True,
+         {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": False, "select": "B", "external": False}),
         ("as_index=True, single numeric key", False,
          {"rows": [[1, 2.0], [1, 4.0], [3, 6.0]], "keys": ["A"], "vals": ["B"], "as_index": True, "select": None, "external": False}),
         ("as_index=True, single string key", False,
@@ -30,10 +32,16 @@ def observed(p):
     else:
         by = keys[0] if len(keys) == 1 else keys
         gb = df.groupby(by, as_index=p["as_index"])
-    if p.get("select"):
-        gb = gb[p["select"]]
+    sel = p.get("select")
+    if sel is not None:
+        gb = gb[sel]
     out = gb.describe()
-    columns = [str(col[0]) if isinstance(col, tuple) else str(col) for col in out.columns]
+    if isinstance(out, pd.Series):
+        return {"columns": ["__series__"], "values": [[v] for v in out.to_numpy().tolist()]}
+    if isinstance(sel, str):
+        columns = [str(col) for col in out.columns]
+    else:
+        columns = [str(col[0]) if isinstance(col, tuple) else str(col) for col in out.columns]
     return {"columns": columns, "values": out.to_numpy().tolist()}
 
 
@@ -55,7 +63,13 @@ def _stats(values):
 def expected(p):
     keys, vals = p["keys"], p["vals"]
     nk = len(keys)
-    active_vals = p["select"] if p.get("select") else vals
+    sel = p.get("select")
+    if isinstance(sel, str):
+        active_vals = [sel]
+    elif sel:
+        active_vals = sel
+    else:
+        active_vals = vals
     val_idxs = [vals.index(v) for v in active_vals]
     groups = {}
     for row in p["rows"]:
@@ -65,7 +79,11 @@ def expected(p):
             groups[gkey][j].append(row[nk + vi])
 
     sorted_keys = sorted(groups)
-    described_columns = [c for c in active_vals for _ in range(8)]
+    if isinstance(sel, str):
+        stat_names = ["count", "mean", "std", "min", "25%", "50%", "75%", "max"]
+        described_columns = stat_names
+    else:
+        described_columns = [c for c in active_vals for _ in range(8)]
     include_keys = (not p["as_index"]) and (not p.get("external"))
     if not include_keys:
         return {

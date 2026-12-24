@@ -74,9 +74,10 @@ def expected(p):
 
 
 def same(a, b):
+    # Distinguish None from empty string "" so mislabeled nulls are never hidden.
     def norm(rows):
         return sorted([
-            tuple("" if v is None else v for v in row[:-1]) + (row[-1],)
+            tuple((0, "") if v is None else (1, str(v)) for v in row[:-1]) + (row[-1],)
             for row in rows
         ])
     return norm(a) == norm(b)

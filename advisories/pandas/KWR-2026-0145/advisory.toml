@@ -1,10 +1,12 @@
 id = "KWR-2026-0145"
 package = "pandas"
-title = "Series.unstack and DataFrame.unstack with sort=False misplace values and missing cells"
+title = "Series.unstack and DataFrame.unstack with sort=False put values in the wrong cells"
 symbols = ["pandas.Series.unstack", "pandas.DataFrame.unstack"]
-condition = "sort=False is used on a two-level MultiIndex with at least two distinct labels in both the row and unstacked levels, unless the (row, column) keys are already sorted lexicographically and each level's first-appearance order matches sorted order."
-consequence = "The unstacked DataFrame has plausible row and column labels but places values or missing cells under the wrong keys, with no error or warning."
-workaround = "Use unstack(level=..., sort=True) and then reindex rows and columns to their first-appearance order if needed."
+condition = "You call unstack(sort=False) on a MultiIndex with at least two row labels and two column labels, unless the rows and columns are already sorted or form a complete grid already grouped in first-appearance order."
+right_by_chance = "If all values in a complete grid are identical, misplacing them still produces the same numbers."
+limits = "Random tests cover two-level MultiIndexes. Three-level MultiIndexes (for example unstacking level 0 or multiple levels) and custom fill_value are also affected."
+consequence = "The resulting table looks normal, with valid row and column labels, but values and missing cells are placed under the wrong labels with no error or warning."
+workaround = "Call unstack(sort=True) and then reindex the rows and columns to their first-appearance order."
 keywords = { sort = false }
 kind = "wrong rows or labels"
 typical = "rare"

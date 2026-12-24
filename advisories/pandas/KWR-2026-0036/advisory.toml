@@ -1,10 +1,11 @@
 id = "KWR-2026-0036"
 package = "pandas"
-title = "DataFrame.stack(future_stack=True) shifts row labels that first appear after a missing index label"
+title = "DataFrame.stack(future_stack=True) shifts row labels that first appear after a missing label"
 symbols = ["pandas.DataFrame.stack"]
-condition = "future_stack=True on a DataFrame with a single-level index (any dtype) where a missing label (NaN, pd.NA, None, or NaT) appears before the first occurrence of some non-missing label."
-consequence = "Values keep their row order while every label whose first appearance follows the missing entry is replaced by an earlier label or NA, silently misaligning keys."
-workaround = "Use df.stack(future_stack=False, dropna=False) on affected releases, or temporarily reset the index, stack, and restore the original labels."
+condition = "future_stack=True is used on a DataFrame with a single-level index where a missing label (NaN, pd.NA, None, or NaT) appears before the first occurrence of some non-missing label."
+consequence = "Row values stay in order, but every label whose first appearance follows the missing entry is replaced by an earlier label or NA, silently misaligning keys."
+workaround = "Use df.stack(future_stack=False, dropna=False) on affected releases, or reset the index before stacking and restore the original labels afterward."
+limits = "Only applies from pandas 2.1.0, when future_stack was added; MultiIndex rows are not affected."
 keywords = { future_stack = true }
 kind = "wrong rows or labels"
 typical = "rare"

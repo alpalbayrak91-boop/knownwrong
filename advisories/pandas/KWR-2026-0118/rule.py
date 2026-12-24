@@ -17,19 +17,13 @@ def sample(rng: random.Random):
         value = rng.randint(1, 1000)
     if rng.random() < 0.4:
         value = -value
-    other = rng.choice([1.0, 2.0, 3.0, -1.0, -2.0, 0.0, 1.5, 1, 2, -1])
+    other = rng.choice([1.0, 2.0, 3.0, -1.0, -2.0, 0.0, 1.5, 1, 2, 3, -1])
     if unit == "us":
-        # Keep nanosecond conversion inside int64 bounds even when multiplied by 2.
         value = rng.choice([2 ** 53 + 1, 2 ** 53 + 3, -(2 ** 53 + 1), 2 ** 53, 100])
         if other not in (1.0, -1.0, 1, -1, 0.0):
-            other = 1.0
-    if op == "truediv" and other == 0.0:
+            other = rng.choice([1.0, -1.0, 1, -1])
+    if op in ("truediv", "floordiv") and other == 0.0:
         other = 1.0
-    if op == "floordiv" and other == 0.0:
-        other = 1.0
-    if op == "truediv" and container == "Timedelta" and isinstance(other, int):
-        # Timedelta / int also rounded through float64 on 3.0.6 (sibling GH#66551 fix).
-        op = "floordiv"
     if abs(value * other) > 2 ** 62 and op in ("mul", "rmul"):
         other = rng.choice([1.0, -1.0, 1, -1])
     if unit == "us" and abs(value * 1000) > I8_MAX:
@@ -40,7 +34,6 @@ def sample(rng: random.Random):
         other = 2.0
     if op == "rmul" and other == 1.5:
         value = rng.choice([2, 4, 8, 10, 100])
-    # Avoid cases where float(value) / 2.0 rounds onto a different integer for non-integral floats
     if isinstance(other, float) and not other.is_integer() and abs(value) > 2 ** 52:
         value = rng.choice([2, 4, 8, 10, 100])
     return {"container": container, "value": value, "unit": unit, "op": op, "other": other}
@@ -48,28 +41,42 @@ def sample(rng: random.Random):
 
 def applies(p):
     other = p["other"]
-    if not isinstance(other, float) or other == 0.0 or not math.isfinite(other) or not other.is_integer():
+    op = p["op"]
+    container = p.get("container", "Timedelta")
+    is_td_int_truediv = (
+        container == "Timedelta"
+        and op == "truediv"
+        and isinstance(other, int)
+        and not isinstance(other, bool)
+        and other != 0
+    )
+    is_whole_float = (
+        isinstance(other, float)
+        and other != 0.0
+        and math.isfinite(other)
+        and other.is_integer()
+    )
+    if not (is_whole_float or is_td_int_truediv):
         return False
     v = p["value"]
     oi = int(other)
-    op = p["op"]
-    container = p.get("container", "Timedelta")
+    fother = float(other)
     if op in ("mul", "rmul"):
         exact = v * oi
-        flt = float(v) * other
+        flt = float(v) * fother
         if not math.isfinite(flt):
             return False
         fval = int(flt)
     elif op == "truediv" or container != "Timedelta":
         q = abs(v) // abs(oi)
         exact = q if (v >= 0) == (oi > 0) else -q
-        flt = float(v) / other
+        flt = float(v) / fother
         if not math.isfinite(flt):
             return False
         fval = int(flt)
     else:
         exact = v // oi
-        flt = float(v) / other
+        flt = float(v) / fother
         if not math.isfinite(flt):
             return False
         fval = math.floor(flt)
@@ -101,7 +108,6 @@ def workaround(p):
         res = other * obj
     elif op == "truediv":
         if container == "Timedelta":
-            # Avoid Timedelta / int float64 rounding on pandas 3.0.6.
             sign = 1 if (p["value"] >= 0) == (other > 0) else -1
             res = sign * (abs(obj) // abs(other))
         else:

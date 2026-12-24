@@ -9,9 +9,12 @@ def sample(rng: random.Random):
         op = rng.choice(["max", "min", "median"])
     unit = rng.choice(["s", "ms", "us", "ns"])
     skipna = rng.random() < 0.8
-    order = rng.choice(["unsorted", "inc", "dec", "single"])
+    order = rng.choice(["unsorted", "inc", "dec", "single", "empty", "all_na"])
     pool = [
+        "1969-12-31 23:59:58",
+        "1969-12-31 23:59:59",
         "1970-01-01 00:00:00",
+        "1970-01-01 00:00:01",
         "2015-09-19 09:02:00",
         "2015-09-19 14:14:00",
         "2015-09-22 08:31:00",
@@ -19,7 +22,11 @@ def sample(rng: random.Random):
         "2020-01-01 00:00:00",
         "2021-06-15 12:30:00",
     ]
-    if order == "single":
+    if order == "empty":
+        vals = []
+    elif order == "all_na":
+        vals = [None] * rng.choice([1, 2, 3])
+    elif order == "single":
         vals = [rng.choice(pool)]
     else:
         k = 3 if op == "median" else rng.choice([2, 3, 4])
@@ -29,12 +36,10 @@ def sample(rng: random.Random):
         elif order == "dec":
             vals = sorted(vals, reverse=True)
         else:
-            # ensure not sorted ascending
             vals = sorted(vals)
             vals[0], vals[-1] = vals[-1], vals[0]
-    if rng.random() < 0.25 and (op != "median" or len(vals) == 3):
+    if vals and order != "all_na" and rng.random() < 0.25 and (op != "median" or len(vals) == 3):
         if op == "median":
-            # keep odd number of non-nulls by inserting None without removing
             vals = list(vals) + [None]
         else:
             pos = rng.randrange(len(vals))
@@ -65,9 +70,10 @@ def applies(p):
         ans = s[len(s) // 2]
     if ans == "1970-01-01 00:00:00":
         return False
+    if ans == "1969-12-31 23:59:59" and p["unit"] == "s":
+        return False
     if p["container"] == "series":
         return True
-    # DatetimeIndex: monotonic increasing without NaT uses fast path
     if not has_na and vals == sorted(vals):
         return False
     return True

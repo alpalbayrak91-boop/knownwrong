@@ -1,13 +1,14 @@
 id = "KWR-2026-0007"
 package = "scipy"
-title = "scipy.signal.zpk2tf truncates non-integer real gains to integers when z is 2-D"
-symbols = ["scipy.signal.zpk2tf"]
-condition = "z is a 2-D array (one row per filter) and k is a real-valued gain that is not integer-valued; on the affected release k is cast to int64 before scaling each numerator polynomial. Complex gains are excluded because their imaginary-part loss produces a ComplexWarning."
-consequence = "The returned numerator b is scaled by the integer truncation of k rather than by k: k=2.5 uses 2, while k=0.5 makes b all zero. The denominator a is unaffected, so the filter has the wrong gain."
-workaround = "Call zpk2tf separately for each row of z with a 1-D z array and the same p and k, then stack the returned b rows if needed; this 1-D path preserves the gain on the affected release."
+title = "zpk2tf and zpk2ss truncate non-integer gains to int64 when z is 2-D"
+symbols = ["scipy.signal.zpk2tf", "scipy.signal.zpk2ss"]
+condition = "z is a nonempty 2-D float or complex array and k is a real gain (scalar or 1-D array matching z.shape[0]) with a non-integer finite value. For zpk2ss, gains with |k| < 1 truncate b to zero and emit a BadCoefficients warning. Integer z still truncates on 1.17.1."
+consequence = "The numerator b (and matrices C and D in zpk2ss) is scaled by int64(k) instead of k: k=2.5 uses 2 and k=0.5 zeroes b. The denominator a is unaffected. Gains >= 2**63 overflow int64 with a RuntimeWarning."
+workaround = "Call zpk2tf separately for each row of z as a 1-D array with the corresponding gain element, then stack the returned b rows (and pass b, a to tf2ss for zpk2ss)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/24382"
 fixes = ["https://github.com/scipy/scipy/pull/24385"]
 reported = 2026-01-15
 fixed = 2026-01-16
+limits = "Tests finite real gains with normal magnitude (excluding all-|k|<1 for zpk2ss, which warns with BadCoefficients); complex gains (ComplexWarning) and gains overflowing int64 (RuntimeWarning) are not sampled."

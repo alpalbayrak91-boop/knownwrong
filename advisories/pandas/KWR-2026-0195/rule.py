@@ -13,9 +13,9 @@ def sample(rng: random.Random):
     ns = rng.choice([0, 0, 1, 7, 999, 1000, 1001])
     spec = rng.choice(["nanoseconds", "nanoseconds", "nanoseconds", "auto", "microseconds", "milliseconds", "seconds"])
     sep = rng.choice(["T", " ", "_"])
-    tz = rng.choice([None, None, "UTC"])
-    if ns or "." in ts:
-        unit = "ns" if (ns or ts.endswith(("000001",))) else rng.choice(["ns", "us"])
+    tz = rng.choice([None, None, "UTC", "America/New_York", "Asia/Tokyo"])
+    if ns:
+        unit = "ns"
     else:
         unit = rng.choice(["ns", "us", "ms", "s"])
     return {"ts": ts, "ns": ns, "spec": spec, "sep": sep, "tz": tz, "unit": unit}
@@ -28,7 +28,15 @@ def applies(p):
     _, _, ss = time_part.split(":")
     _, _, fraction = ss.partition(".")
     microsecond = int(fraction.ljust(6, "0")[:6]) if fraction else 0
-    total_ns = microsecond * 1000 + p["ns"]
+    unit = p.get("unit", "ns")
+    if p["ns"]:
+        total_ns = microsecond * 1000 + p["ns"]
+    else:
+        if unit == "s":
+            microsecond = 0
+        elif unit == "ms":
+            microsecond = (microsecond // 1000) * 1000
+        total_ns = microsecond * 1000
     eff_us = (total_ns % 1_000_000_000) // 1000
     return eff_us == 0
 

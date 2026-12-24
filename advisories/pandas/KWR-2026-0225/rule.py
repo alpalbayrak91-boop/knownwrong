@@ -3,14 +3,18 @@ import random
 
 
 def sample(rng: random.Random):
-    freq = rng.choice(["MS", "MS", "2MS", "3MS", "BMS", "2BMS", "QS", "YS"])
+    freq = rng.choice([
+        "MS", "MS", "2MS", "3MS", "4MS", "6MS", "10MS", "12MS",
+        "BMS", "2BMS", "3BMS", "4BMS", "6BMS", "12BMS",
+        "QS", "YS",
+    ])
     attr = rng.choice(["is_year_start", "is_quarter_start"])
-    year = rng.choice([2020, 2021, 2022, 2023])
+    year = rng.choice([2020, 2021, 2022, 2023, 2024])
     start_month = rng.randint(1, 12)
     start = f"{year}-{start_month:02d}-01"
-    periods = rng.randint(1, 8)
+    periods = rng.choice([0, 1, 2, 3, 4, 6, 8, 12])
     clear_freq = rng.random() < 0.2
-    tz = rng.choice([None, None, "UTC"])
+    tz = rng.choice([None, None, "UTC", "US/Eastern"])
     return {
         "start": start,
         "freq": freq,
@@ -57,18 +61,23 @@ def _dates(p):
 
 
 def applies(p):
-    if p.get("clear_freq"):
+    if p.get("clear_freq") or p["periods"] == 0:
         return False
     freq = p["freq"]
     dates = _dates(p)
     boundary = {1} if p["attr"] == "is_year_start" else {1, 4, 7, 10}
-    if freq in ("MS", "2MS", "3MS", "BMS"):
-        months = {d.month for d in dates}
-        if p["attr"] == "is_year_start":
-            return bool(months & {1, 12})
-        return bool(months & {1, 3, 4, 6, 7, 9, 10, 12})
-    if freq == "2BMS":
+    months = {d.month for d in dates}
+    shift_months = {1, 12} if p["attr"] == "is_year_start" else {1, 3, 4, 6, 7, 9, 10, 12}
+    if freq.endswith("BMS"):
+        step = int(freq[:-3]) if freq[:-3] else 1
+        if step == 1:
+            return bool(months & shift_months)
         return any(d.month in boundary and d.day != 1 for d in dates)
+    if freq.endswith("MS"):
+        step = int(freq[:-2]) if freq[:-2] else 1
+        if 1 <= step <= 9:
+            return bool(months & shift_months)
+        return False
     return False
 
 

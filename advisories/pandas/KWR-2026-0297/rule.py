@@ -3,14 +3,16 @@ import random
 
 def sample(rng: random.Random):
     freq = rng.choice(["month_end", "month_begin", "quarter", "year", "bday", "week", "day"])
-    n_left = rng.choice([1, 2, 2, 3])
-    n_right = n_left if rng.random() < 0.8 else rng.choice([1, 2, 3])
-    drop_freq = rng.random() < 0.15
-    start_left = rng.randint(0, 4)
-    start_right = rng.randint(0, 8)
-    len_left = rng.randint(2, 5)
-    len_right = rng.randint(2, 5)
-    tz = rng.choice([None, None, "UTC"])
+    n_left = rng.choice([1, 2, 2, 2, 3, 4])
+    n_right = n_left if rng.random() < 0.85 else rng.choice([1, 2, 3, 4])
+    drop_freq = rng.random() < 0.1
+    len_left = rng.choice([0, 1, 2, 3, 4, 5, 5])
+    len_right = rng.choice([0, 1, 2, 3, 4, 5, 5])
+    max_start_l = max(0, 24 - len_left * n_left)
+    max_start_r = max(0, 24 - len_right * n_right)
+    start_left = rng.randint(0, max_start_l)
+    start_right = rng.randint(0, max_start_r)
+    tz = rng.choice([None, "UTC", "US/Eastern", "Europe/Berlin"])
     sort = rng.choice([None, False])
     return {
         "freq": freq,
@@ -30,6 +32,8 @@ def applies(p):
     if p.get("drop_freq"):
         return False
     if p["freq"] == "day":
+        return False
+    if p["len_left"] < 2 or p["len_right"] < 2:
         return False
     if p["n_left"] != p["n_right"] or p["n_left"] < 2:
         return False
