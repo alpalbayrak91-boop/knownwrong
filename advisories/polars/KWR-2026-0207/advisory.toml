@@ -1,16 +1,17 @@
 id = "KWR-2026-0207"
 package = "polars"
-title = "min_horizontal and max_horizontal mishandle NaN, returning NaN or a wrong column value"
+title = "min_horizontal and max_horizontal return NaN or the wrong column value when a row contains NaN"
 symbols = [
     "polars.min_horizontal",
     "polars.max_horizontal",
     "polars.DataFrame.min_horizontal",
     "polars.DataFrame.max_horizontal",
 ]
-condition = "At least one row passed to min_horizontal or max_horizontal contains both NaN and a non-NaN numeric value across the input columns."
-consequence = "An analyst gets NaN or a plausible number from another column with no error, so the row-wise extremum silently disagrees with the actual non-NaN minimum or maximum."
-workaround = "Replace NaN with null using fill_nan(None) on every float input before calling min_horizontal or max_horizontal."
-right_by_chance = "Whether NaN corrupts a row depends on min versus max, column order, nulls, and frame height, so some rows with NaN still return the right extremum by coincidence."
+condition = "At least one row passed to min_horizontal or max_horizontal contains both NaN and a regular floating-point number across the input columns."
+consequence = "The row result silently becomes NaN or a number from the wrong column with no error, so row-wise minimums and maximums are wrong."
+workaround = "Replace NaN values with null using fill_nan(None) on every float column before calling min_horizontal or max_horizontal."
+right_by_chance = "Whether a row is corrupted depends on min versus max, column order, nulls, and table height, so some rows with NaN still return the expected value."
+limits = "Versions 0.19.14 through 1.8.2 fail only on a subset of affected inputs (such as multi-row tables or min_horizontal), while single-row max_horizontal returns the expected value until version 1.9.0."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28682"

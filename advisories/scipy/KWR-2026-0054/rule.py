@@ -1,3 +1,4 @@
+import math
 from fractions import Fraction
 import random
 
@@ -49,6 +50,18 @@ def _make_operator(rng: random.Random, m: int, dtype: str, discrete: bool):
             w = rng.choice([1.0, 1.5, 2.0])
             b[0][0], b[1][1] = d, d
             b[0][1], b[1][0] = w, -w
+    elif not is_int and m == 2 and rng.random() < 0.25:
+        lam = -0.3 if discrete else -2.0
+        delta = rng.choice([0.0, 1e-10, 1e-4 if dtype == "float32" else 1e-9])
+        k = rng.choice([1.0, 4.0])
+        theta = rng.uniform(0.25, 1.25)
+        c, sn = math.cos(theta), math.sin(theta)
+        jmat = [[lam, k], [0.0, lam + delta]]
+        t00 = c * jmat[0][0] + sn * jmat[1][0]
+        t01 = c * jmat[0][1] + sn * jmat[1][1]
+        t10 = -sn * jmat[0][0] + c * jmat[1][0]
+        t11 = -sn * jmat[0][1] + c * jmat[1][1]
+        return [[t00 * c + t01 * sn, -t00 * sn + t01 * c], [t10 * c + t11 * sn, -t10 * sn + t11 * c]], dtype
     else:
         for i in range(m):
             for j in range(i + 1, m):
@@ -119,12 +132,19 @@ def sample(rng: random.Random):
     return {"fn": fn, "a": a, "dt_a": dt_a, "b": b, "dt_b": dt_b, "q": q, "dt_q": dt_q}
 
 
-def _has_nonreal_eigenvalue(a):
+def _has_2x2_schur_risk(a, dt_a="float64"):
     n = len(a)
     if n < 2:
         return False
     if n == 2:
-        return (a[0][0] - a[1][1]) ** 2 + 4.0 * a[0][1] * a[1][0] < -1e-12
+        disc = (a[0][0] - a[1][1]) ** 2 + 4.0 * a[0][1] * a[1][0]
+        if disc < -1e-12:
+            return True
+        norm2 = a[0][0] ** 2 + a[0][1] ** 2 + a[1][0] ** 2 + a[1][1] ** 2
+        # Repeated or nearly-equal real eigenvalues of non-normal matrices can form a 2x2 real Schur block
+        # when |lambda_1 - lambda_2| <= O(sqrt(k * eps * ||A||)), i.e. disc <= O(eps * ||A||^2).
+        tol = 1e-4 if dt_a == "float32" else 1e-12
+        return disc <= tol * max(1.0, norm2)
     af = [[Fraction(x) for x in row] for row in a]
     coeffs = [Fraction(1)]
     b = [[Fraction(0)] * n for _ in range(n)]
@@ -171,7 +191,10 @@ def _has_nonreal_eigenvalue(a):
             u, v = v, rem
         return [c / u[0] for c in u]
 
-    f0, _ = poly_divmod(coeffs, poly_gcd(coeffs, poly_deriv(coeffs)))
+    g = poly_gcd(coeffs, poly_deriv(coeffs))
+    if len(g) - 1 >= 1:
+        return True
+    f0, _ = poly_divmod(coeffs, g)
     deg_sf = len(f0) - 1
     if deg_sf <= 1:
         return False
@@ -194,7 +217,13 @@ def _has_nonreal_eigenvalue(a):
     return (sign_changes(False) - sign_changes(True)) < deg_sf
 
 
+def _is_all_zero(mat):
+    return all(abs(x) == 0.0 for row in mat for x in row)
+
+
 def applies(p):
+    if _is_all_zero(p["q"]):
+        return False
     fn = p["fn"]
     is_cplx_a = p["dt_a"].startswith("complex")
     is_cplx_q = p["dt_q"].startswith("complex")
@@ -205,16 +234,16 @@ def applies(p):
             eff_method = "bilinear" if len(p["a"]) >= 10 else "direct"
         if eff_method != "bilinear":
             return False
-        return (not is_cplx_a) and is_cplx_q and _has_nonreal_eigenvalue(p["a"])
+        return (not is_cplx_a) and is_cplx_q and _has_2x2_schur_risk(p["a"], p["dt_a"])
 
     if fn in ("continuous", "lyapunov_alias"):
-        return (not is_cplx_a) and is_cplx_q and _has_nonreal_eigenvalue(p["a"])
+        return (not is_cplx_a) and is_cplx_q and _has_2x2_schur_risk(p["a"], p["dt_a"])
 
     is_cplx_b = p["dt_b"].startswith("complex")
     if not (is_cplx_a or is_cplx_b or is_cplx_q):
         return False
-    bad_a = (not is_cplx_a) and _has_nonreal_eigenvalue(p["a"])
-    bad_b = (not is_cplx_b) and _has_nonreal_eigenvalue(p["b"])
+    bad_a = (not is_cplx_a) and _has_2x2_schur_risk(p["a"], p["dt_a"])
+    bad_b = (not is_cplx_b) and _has_2x2_schur_risk(p["b"], p["dt_b"])
     return bad_a or bad_b
 
 

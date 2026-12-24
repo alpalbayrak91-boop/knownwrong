@@ -1,10 +1,11 @@
 id = "KWR-2026-0244"
 package = "sympy"
-title = "rsolve returns a non-solution for f(n+1) - 2*f(n) = a*(1 - n) when a is nonzero"
-symbols = ["sympy.rsolve"]
-condition = "On affected releases, sympy.rsolve is called without initial conditions on f(n+1) - 2*f(n) = a*(1 - n), where a is a nonzero constant; the returned general expression does not satisfy the recurrence."
-consequence = "The expression looks like a legitimate closed form containing C0, but back-substitution leaves a nonzero residual that is easy to overlook before using it in later algebra."
-workaround = "For this family, use f(n) = a*n + C*2**n directly on affected releases and verify other returned solutions by back-substitution."
+title = "sympy.rsolve and rsolve_hyper return non-solutions for non-constant polynomial forcing"
+symbols = ["sympy.rsolve", "sympy.solvers.recurr.rsolve_hyper"]
+condition = "A constant-coefficient linear recurrence where 1 is not a characteristic root has a non-constant polynomial inhomogeneous forcing term P(n) (degree >= 1). Occurs with or without initial conditions."
+consequence = "rsolve returns a plausible-looking closed form containing arbitrary constants C0, C1, ... that does not satisfy the recurrence and fails back-substitution silently without raising an error."
+workaround = "Solve the homogeneous part with rsolve_hyper(coeffs, 0, n) and add the polynomial particular solution from rsolve_poly(coeffs, rhs, n), then solve for any initial conditions."
+limits = "sample() tests 1st- and 2nd-order constant-coefficient recurrences where 1 is not a characteristic root with polynomial forcing across rsolve (with and without init) and rsolve_hyper. Recurrences where 1 is a characteristic root and deg(P) > multiplicity remain broken in SymPy 1.11 (for example rsolve(Eq(f(n+1) - f(n), 2 - n - n**2), f(n))), exponential forcing r != 1 can raise an AttributeError in SymPy 1.10.1, and non-constant coefficients are not sampled."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/7055"

@@ -10,10 +10,17 @@ def sample(rng: random.Random):
         a = [rng.randint(-10, 50) for _ in range(n)]
         sl = rng.choice(["first", "last", "head", "tail", "slice", "max"])
     k = rng.randint(1, n + 1)
-    offset = rng.randint(0, max(0, n - 1)) if sl == "slice" else 0
-    if sl == "slice" and offset + k > n:
-        k = n - offset
-    extra_choices = [None, None, None, "max", "col"] if sl in ("first", "last", "max") else [None, None, None, "max"]
+    if sl == "slice":
+        if rng.random() < 0.3:
+            offset = -rng.randint(1, n)
+            k = rng.randint(1, n)
+        else:
+            offset = rng.randint(0, max(0, n - 1))
+            if offset + k > n:
+                k = n - offset
+    else:
+        offset = 0
+    extra_choices = [None, None, "lit", "max", "col"] if sl in ("first", "last", "max") else [None, None, "lit", "max"]
     return {
         "a": a,
         "slice": sl,
@@ -30,7 +37,7 @@ def sample(rng: random.Random):
 def applies(p):
     if p.get("container") == "dataframe" or p.get("slice_pushdown") is False:
         return False
-    if p.get("extra") is not None:
+    if p.get("extra") not in (None, "lit"):
         return False
     sl = p["slice"]
     if sl == "max":
@@ -42,7 +49,12 @@ def applies(p):
         eff = min(p["k"], n)
     else:
         off = p.get("offset", 0)
-        eff = max(0, min(n, off + p["k"]) - off)
+        if off < 0:
+            start = max(0, n + off)
+            end = min(n, n + off + p["k"])
+            eff = max(0, end - start)
+        else:
+            eff = max(0, min(n, off + p["k"]) - off)
     return 0 < eff < n
 
 
@@ -65,10 +77,13 @@ def workaround(p):
     else:
         s = col.max()
     exprs = {"s": s}
-    if p.get("extra") == "max":
+    extra = p.get("extra")
+    if extra == "max":
         exprs["m"] = col.max()
-    if p.get("extra") == "col":
+    elif extra == "col":
         exprs["c"] = col
+    elif extra == "lit":
+        exprs["lit"] = pl.lit(99)
     len_op = p.get("len_op", "len")
     if len_op == "cast":
         exprs["n"] = pl.len().cast(pl.Int64)

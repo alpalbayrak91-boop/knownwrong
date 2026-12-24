@@ -1,4 +1,5 @@
 """polars: windowed cum_*/rank/ewm_mean on a scalar literal or aggregation reads uninitialized memory."""
+import math
 
 
 def cases():
@@ -147,3 +148,34 @@ def expected(p):
         for i, v in zip(pos, res):
             out[i] = v
     return out
+
+
+def same(a, b):
+    if not isinstance(a, list) or not isinstance(b, list) or len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if x is None or y is None:
+            if x is not y:
+                return False
+            continue
+        if isinstance(x, bool) or isinstance(y, bool):
+            if x != y:
+                return False
+            continue
+        if isinstance(x, int) and isinstance(y, int):
+            if x != y:
+                return False
+            continue
+        fx, fy = float(x), float(y)
+        if math.isnan(fx) or math.isnan(fy):
+            if not (math.isnan(fx) and math.isnan(fy)):
+                return False
+            continue
+        if fy == 0.0:
+            # Require exact zero so uninitialized subnormal memory garbage fails.
+            if fx != 0.0:
+                return False
+            continue
+        if not math.isclose(fx, fy, rel_tol=1e-5, abs_tol=1e-6):
+            return False
+    return True

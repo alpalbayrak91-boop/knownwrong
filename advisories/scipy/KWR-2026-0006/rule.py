@@ -5,9 +5,9 @@ def sample(rng: random.Random):
     n = rng.randint(3, 7)
     m = rng.choice([n, n, max(3, n - 1), min(8, n + 1)])
     rows = [[0] * m for _ in range(n)]
-    dtype = rng.choice(["float32", "float64", "complex64", "complex128", "int32", "int64", "bool"])
+    dtype = rng.choice(["int8", "uint8", "int32", "int64", "float32", "float64", "complex64", "complex128", "bool"])
     order = rng.choice(["C", "F", "NC"])
-    val = 1 if dtype == "bool" else rng.choice([1, -1, 2])
+    val = True if dtype == "bool" else (rng.randint(1, 5) if dtype.startswith("uint") else rng.choice([1, -1, 2]))
     for i in range(min(n, m)):
         if rng.random() < 0.7:
             rows[i][i] = val

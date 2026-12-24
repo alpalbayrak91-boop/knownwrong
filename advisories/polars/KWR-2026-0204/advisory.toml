@@ -2,14 +2,14 @@ id = "KWR-2026-0204"
 package = "polars"
 title = "LazyFrame.unique(keep='last', maintain_order=True) followed by head, tail, or slice returns wrong rows"
 symbols = ["polars.LazyFrame.unique"]
-condition = "On a LazyFrame, unique(keep='last', maintain_order=True) is followed by head(), tail(), or slice() that keeps a non-empty strict subset of the deduplicated rows before collect(). The slice is pushed into unordered group_by state, so wrong rows are returned even when there are no duplicates."
-consequence = "The collected frame has the requested row count and schema but contains rows from the wrong positions of the deduplicated sequence, so downstream aggregates silently use the wrong records."
-workaround = "Call collect() immediately after unique() and apply head(), tail(), or slice() to the resulting DataFrame, or call collect(no_optimization=True)."
+condition = "On a LazyFrame, unique(keep='last', maintain_order=True) is followed by head(), tail(), or slice() that keeps a non-empty strict subset of the deduplicated rows before collect(). This happens even when the input has no duplicate values."
+consequence = "The result has the expected shape and schema but contains rows from the wrong positions of the deduplicated frame, silently corrupting downstream analysis."
+workaround = "Call collect() after unique() and apply head(), tail(), or slice() to the DataFrame, or pass no_optimization=True to collect()."
 keywords = { keep = "last", maintain_order = true }
 kind = "wrong rows or labels"
 typical = "rare"
-right_by_chance = "Because the affected release uses randomized hash-map order in group_by, a small slice can match the expected rows by coincidence, especially when only 2 or 3 unique rows remain."
-limits = "The same fix also stopped slice pushdown on unique(keep='none') from slicing the filter mask before filtering, which raised ShapeError for head/slice or returned wrong rows for tail; sample() covers keep='last' and keep='first' only."
+right_by_chance = "Because affected releases hash rows in randomized order, a small slice can match the expected rows by coincidence, especially on small frames or older releases (0.16.14 through 1.26.0)."
+limits = "The same fix also stopped slice pushdown on unique(keep='none'), which could raise a shape error for head/slice or return wrong rows for tail."
 issue = "https://github.com/pola-rs/polars/issues/22470"
 fixes = ["https://github.com/pola-rs/polars/pull/22471"]
 reported = 2025-04-28

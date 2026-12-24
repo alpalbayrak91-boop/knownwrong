@@ -48,7 +48,7 @@ def _apply_outer(values, outer):
         return float(min(values))
     if outer == "mean":
         return float(sum(values) / len(values))
-    if outer == "median":
+    if outer in ("median", "quantile"):
         return float(statistics.median(values))
     if outer == "std":
         return float(statistics.stdev(values)) if len(values) > 1 else None
@@ -95,7 +95,7 @@ def sample(rng: random.Random):
     return {
         "rows": rows,
         "inner": rng.choice(["cum_sum", "cum_prod", "cum_min", "cum_max", "diff", "shift", "head", "tail", "none"]),
-        "outer": rng.choice(["sum", "min", "mean", "median", "std", "var"]),
+        "outer": rng.choice(["sum", "min", "mean", "median", "quantile", "std", "var"]),
         "eager_sort": rng.random() < 0.25,
         "maintain_order": rng.random() < 0.2,
         "descending": rng.random() < 0.3,
@@ -144,7 +144,11 @@ def workaround(p):
     elif inner == "tail":
         expr = expr.tail(1)
 
-    expr = getattr(expr, p.get("outer", "sum"))()
+    outer = p.get("outer", "sum")
+    if outer == "quantile":
+        expr = expr.quantile(0.5, interpolation="linear")
+    else:
+        expr = getattr(expr, outer)()
     out = (
         lf.group_by("grp", maintain_order=p.get("maintain_order", False))
         .agg(expr)

@@ -7,13 +7,16 @@ def sample(rng: random.Random):
     method = rng.choice(["pl", "df"])
     dtype = rng.choice(["Float64", "Float32"])
     n_rows = rng.choice([1, 2, 3, 4])
-    n_cols = rng.choice([2, 3, 4])
+    n_cols = rng.choice([1, 2, 3, 4])
     names = ["a", "b", "c", "d"][:n_cols]
     include_nan = rng.random() < 0.55
     cols = {}
     for name in names:
         has_null = rng.random() < 0.2
-        vals = [float(rng.choice([-5.0, 0.0, 1.0, 2.0, 4.0, 7.0, 10.0])) for _ in range(n_rows)]
+        vals = [
+            float(rng.choice([-float("inf"), -5.0, 0.0, 1.0, 2.0, 4.0, 7.0, 10.0, float("inf")]))
+            for _ in range(n_rows)
+        ]
         if include_nan and rng.random() < 0.45:
             vals[rng.randrange(n_rows)] = float("nan")
         if has_null:

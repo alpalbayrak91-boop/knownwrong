@@ -15,8 +15,9 @@ def sample(rng):
     offset = rng.choice([0, 0, 1, 5, 10]) if row_index is not None else 0
     include_file_paths = rng.choice([None, None, "fpath"])
 
-    # Keep at least one CSV column in original order when selecting (reordering
-    # alongside a dropped include_file_paths column triggers a Rust panic in 1.10.0).
+    # Keep at least one CSV column in original order when selecting:
+    # reordering alongside include_file_paths panics in 1.10.0, and selecting
+    # zero CSV columns remains unfixed in 1.11.0.
     select = None
     if rng.random() < 0.45:
         chosen = set(rng.sample(cols, k=rng.randint(1, ncols)))
@@ -33,7 +34,7 @@ def sample(rng):
         )
 
     streaming = rng.choice([True, True, False])
-    no_opt = rng.choice([False, False, False, True]) if select is None else False
+    no_opt = rng.choice([False, False, False, True])
     return {
         "csv": csv_text,
         "row_index": row_index,
@@ -50,14 +51,17 @@ def applies(p):
     has_rows = len(p["csv"].splitlines()) > 1
     sel = p.get("select")
     fpath = p.get("include_file_paths")
+    no_opt = bool(p.get("no_opt"))
     if p["streaming"]:
         if not has_rows:
             return False
+        if no_opt:
+            return p.get("row_index") is not None
         has_kept_index = p.get("row_index") is not None and (sel is None or p["row_index"] in sel)
         has_selected_path = fpath is not None and sel is not None and fpath in sel
         return has_kept_index or has_selected_path
-    # In-memory scan_csv with include_file_paths fails to drop the path column
-    # when select() omits it (non-empty or empty).
+    if no_opt:
+        return False
     return fpath is not None and sel is not None and fpath not in sel
 
 

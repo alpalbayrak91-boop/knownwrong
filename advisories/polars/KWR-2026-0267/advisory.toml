@@ -1,6 +1,6 @@
 id = "KWR-2026-0267"
 package = "polars"
-title = "LazyFrame sort before group_by is dropped when an order-dependent expr sits inside sum/min/mean/etc."
+title = "LazyFrame sort before group_by is dropped for nested order-dependent expressions"
 symbols = [
     "polars.LazyFrame.sort",
     "polars.LazyFrame.group_by",
@@ -15,12 +15,13 @@ symbols = [
     "polars.Expr.head",
     "polars.Expr.tail",
 ]
-condition = "With default optimization, a LazyFrame calls .sort() before .group_by(...).agg(...) where every expression has an order-independent outer aggregate (sum, min, mean, median, std, var, quantile) wrapping an order-dependent inner expression (cum_sum, cum_prod, cum_min, cum_max, diff, shift, head, tail), and sorting changes the result."
-consequence = "The optimizer drops the sort and evaluates the inner expression in the original row order, producing a plausible but wrong aggregate for each group."
-workaround = "Pass no_optimization=True to .collect(), or collect after .sort() before calling .lazy().group_by()."
+condition = "With default optimization, a LazyFrame calls sort() before group_by().agg() where every expression wraps an order-dependent operation (cum_sum, cum_prod, cum_min, cum_max, diff, shift, head, or tail) inside an order-independent aggregate (sum, min, mean, median, std, var, or quantile), and sorting changes the result."
+consequence = "Polars drops the sort and evaluates the inner expression in the unsorted row order, silently returning wrong group aggregates."
+workaround = "Collect with no_optimization=True, or call collect() after sort() before calling lazy().group_by()."
 kind = "wrong aggregate"
 typical = "rare"
-right_by_chance = "Order-insensitive outer aggregates such as max, count, or n_unique can occasionally match by coincidence depending on input values."
+right_by_chance = "Order-insensitive outer aggregates such as max, count, or n_unique can still match by coincidence on some inputs."
+limits = "On Polars 1.25.2 through 1.29.0, group_by(..., maintain_order=True) preserves the sort and only maintain_order=False is affected; Polars 1.30.0 breaks both."
 issue = "https://github.com/pola-rs/polars/issues/22918"
 fixes = ["https://github.com/pola-rs/polars/pull/23001"]
 reported = 2025-05-23

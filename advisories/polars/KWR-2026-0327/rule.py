@@ -19,12 +19,12 @@ def _csv_bytes(p):
 
 
 def sample(rng):
-    rows = rng.choice([50, 250, 2003, 2011])
-    pad = rng.choice([512, 1024])
+    rows = rng.choice([50, 250, 1024, 1025, 1500, 2003, 2500])
+    pad = rng.choice([64, 256, 512, 1024, 2048])
     return {
         "rows": rows,
         "pad": pad,
-        "sep": rng.choice([",", ";"]),
+        "sep": rng.choice([",", ";", "\t", "|"]),
         "multiline": rng.choice([True, True, False]),
         "newline_first": rng.choice([False, False, True]),
         "ignore_errors": rng.choice([False, True]),
@@ -38,7 +38,6 @@ def applies(p):
         p["rows"] > 1024
         and p["n_threads"] > 1
         and p["multiline"]
-        and not p["newline_first"]
     )
 
 

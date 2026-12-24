@@ -5,7 +5,7 @@ def sample(rng: random.Random):
     api = rng.choice(["Series", "Expr"])
     dtype = rng.choice(["i64", "f64"])
     mode = rng.choice(["scalar_lo", "scalar_hi", "both_series", "both_scalar"])
-    n = rng.randint(2, 5)
+    n = rng.randint(1, 5)
 
     def val():
         if rng.random() < 0.15:
@@ -44,6 +44,8 @@ def sample(rng: random.Random):
 
 
 def applies(p):
+    if len(p["values"]) < 2:
+        return False
     lo, hi = p["lower"], p["upper"]
     if not isinstance(lo, list) and isinstance(hi, list) and lo is not None:
         return any(

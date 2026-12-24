@@ -1,11 +1,12 @@
 import random
 
+_COL_IDX = {"key": 0, "ts": 1, "active": 2}
+
 
 def _matches(row, col, val, op):
-    idx = {"key": 0, "ts": 1, "active": 2}
     if op == "binary":
         return row[2] is True and row[1] < 3
-    v = row[idx[col]]
+    v = row[_COL_IDX[col]]
     if op == "eq":
         return v == val
     if op == "lt":
@@ -13,6 +14,10 @@ def _matches(row, col, val, op):
     if op == "gt":
         return v > val
     raise ValueError(op)
+
+
+def _group_key(row, subset):
+    return tuple(row[_COL_IDX[c]] for c in subset)
 
 
 def sample(rng: random.Random):
@@ -23,7 +28,10 @@ def sample(rng: random.Random):
         for _ in range(rng.randint(2, 4)):
             rows.append((k, ts, rng.choice([True, False])))
             ts += 1
+    if rng.random() < 0.3:
+        rng.shuffle(rows)
     keep = rng.choice(["first", "last"])
+    subset = rng.choice([["key"], ["key"], ["active"], ["key", "active"]])
     op = rng.choice(["eq", "eq", "lt", "gt", "binary"])
     if op == "eq":
         col = rng.choice(["active", "active", "key"])
@@ -40,7 +48,8 @@ def sample(rng: random.Random):
         "column": col,
         "value": val,
         "op": op,
-        "subset": ["key"],
+        "subset": subset,
+        "pre_sort": rng.choice([True, True, False]),
         "maintain_order": rng.choice([True, False]),
         "streaming": rng.random() < 0.25,
     }
@@ -54,9 +63,10 @@ def applies(p):
     subset = p.get("subset", ["key"])
     if keep not in ("first", "last") or op == "binary" or col in subset:
         return False
+    rows = sorted(p["rows"], key=lambda x: x[1]) if p.get("pre_sort", True) else list(p["rows"])
     groups = {}
-    for r in sorted(p["rows"], key=lambda x: x[1]):
-        groups.setdefault(r[0], []).append(r)
+    for r in rows:
+        groups.setdefault(_group_key(r, subset), []).append(r)
     for g in groups.values():
         selected = g[0] if keep == "first" else g[-1]
         if not _matches(selected, col, val, op):
@@ -73,6 +83,9 @@ def workaround(p):
         "ts": [r[1] for r in p["rows"]],
         "active": [r[2] for r in p["rows"]],
     })
+    lf = frame.lazy()
+    if p.get("pre_sort", True):
+        lf = lf.sort("ts")
     subset = p.get("subset", ["key"])
     col, val, op = p["column"], p["value"], p.get("op", "eq")
     if op == "binary":
@@ -84,11 +97,9 @@ def workaround(p):
     else:
         expr = pl.col(col) > val
     result = (
-        frame.lazy()
-        .sort("ts")
-        .unique(subset=subset, keep=p["keep"], maintain_order=p.get("maintain_order", True))
+        lf.unique(subset=subset, keep=p["keep"], maintain_order=p.get("maintain_order", True))
         .filter(expr)
         .collect(predicate_pushdown=False)
-        .sort("key")
+        .sort(["key", "ts"])
     )
     return [[k, t] for k, t in zip(result["key"].to_list(), result["ts"].to_list())]

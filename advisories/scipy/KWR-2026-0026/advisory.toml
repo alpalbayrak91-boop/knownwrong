@@ -2,8 +2,8 @@ id = "KWR-2026-0026"
 package = "scipy"
 title = "scipy.linalg.inv and solve return wrong results for complex symmetric matrices in 1.17.0"
 symbols = ["scipy.linalg.inv", "scipy.linalg.solve"]
-condition = "With default assume_a=None, a non-diagonal complex64 or complex128 matrix A (or batch slice) is symmetric (A == A.T) and not Hermitian, and the Hermitian matrix formed from Re(diag(A)) and A's upper triangle is positive definite (with nonzero b for solve)."
-consequence = "Auto-detection takes a Hermitian Cholesky fast path that ignores Im(diag(A)) and conjugates off-diagonals, returning an inverse or solution with large residuals and no error."
+condition = "With default assume_a=None, a non-diagonal complex64 or complex128 matrix A is symmetric (equal to its transpose) but not Hermitian, and the Hermitian matrix formed from the real part of its diagonal and its upper triangle is positive definite (with nonzero b for solve)."
+consequence = "Auto-detection takes a Hermitian solver path that drops imaginary parts on the diagonal and conjugates off-diagonal entries, silently returning an inverse or solution with large errors."
 workaround = "Pass assume_a='sym' to scipy.linalg.inv or scipy.linalg.solve, or use numpy.linalg.inv and numpy.linalg.solve."
 kind = "wrong numeric value"
 typical = "rare"
@@ -11,3 +11,4 @@ issue = "https://github.com/scipy/scipy/issues/24359"
 fixes = ["https://github.com/scipy/scipy/pull/24367"]
 reported = 2026-01-13
 fixed = 2026-01-21
+right_by_chance = "For solve, if b is zero on every non-Hermitian block of a block-diagonal matrix A, the result still matches the true solution."

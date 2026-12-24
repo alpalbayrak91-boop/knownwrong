@@ -12,8 +12,13 @@ def sample(rng: random.Random):
     expr = rng.choice(["lit_series", "lit_series", "int_range", "arange", "row_index", "lit_explode", "lit_scalar"])
     if expr == "lit_scalar":
         values = [rng.choice([1, 7, 42])] * size
-    elif expr in ("int_range", "arange", "row_index", "lit_explode"):
+    elif expr in ("int_range", "arange", "row_index"):
         values = list(range(size))
+    elif expr == "lit_explode":
+        if rng.random() < 0.2:
+            values = [rng.choice([5, 9])] * size
+        else:
+            values = list(range(size))
     else:
         if rng.random() < 0.15:
             values = [rng.choice([10, 20])] * size
@@ -40,7 +45,7 @@ def applies(p):
     expr = p.get("expr", "lit_series")
     if expr == "lit_scalar":
         return False
-    if expr == "lit_series" and len(set(p["values"])) <= 1:
+    if expr in ("lit_series", "lit_explode") and len(set(p["values"])) <= 1:
         return False
     return True
 

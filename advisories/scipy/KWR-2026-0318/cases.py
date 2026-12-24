@@ -70,7 +70,6 @@ def _matrix(func, t, N, norm, orth):
                 else:
                     v = 2 * math.sin(pi * (2 * k + 1) * (2 * n + 1) / (4 * N))
             M[k][n] = v
-    # endpoint weights of the orthogonalized variants (they exist for DCT 1-3 and DST 2-3 only)
     pre, post = [1.0] * N, [1.0] * N
     if orth:
         if func == "dct" and t == 1:
@@ -108,9 +107,8 @@ def _solve(M, b):
 
 def _apply_1d(p, vec):
     """One transform of a list of complex numbers."""
-    base = p["func"].lstrip("i").rstrip("n")                   # dct or dst
+    base = p["func"].lstrip("i").rstrip("n")
     inverse = p["func"].startswith("i")
-    # explicit orthogonalize wins; the default is orthogonalize = (norm == 'ortho')
     orth = (p["norm"] == "ortho") if p["orthogonalize"] is None else p["orthogonalize"]
     M = _matrix(base, p["type"], len(vec), p["norm"], orth)
     if not inverse:
@@ -141,7 +139,7 @@ def expected(p):
     nd = p["func"].endswith("n")
     if not nd:
         axis = p.get("axis", -1)
-        if isinstance(x[0], list):                      # 2-D input, transformed along one axis
+        if isinstance(x[0], list):
             if axis in (-1, 1):
                 out = [_apply_1d(p, list(row)) for row in x]
             else:
@@ -150,7 +148,7 @@ def expected(p):
         else:
             out = _apply_1d(p, list(x))
     else:
-        rows = [_apply_1d(p, list(row)) for row in x]                      # along axis 1
+        rows = [_apply_1d(p, list(row)) for row in x]
         cols = [_apply_1d(p, [rows[i][j] for i in range(len(rows))]) for j in range(len(rows[0]))]
         out = [[cols[j][i] for j in range(len(cols))] for i in range(len(rows))]
     return _shape(out, p)

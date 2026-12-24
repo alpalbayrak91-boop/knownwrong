@@ -1,6 +1,6 @@
 id = "KWR-2026-0325"
 package = "polars"
-title = "Collecting an aliased row count on an unfiltered file scan drops the alias and names the column 'len'"
+title = "Counting rows of an unfiltered file scan drops the alias and names the column 'len'"
 symbols = [
     "polars.LazyFrame.collect",
     "polars.scan_csv",
@@ -9,10 +9,11 @@ symbols = [
     "polars.scan_ndjson",
     "polars.SQLContext.execute",
     "polars.LazyFrame.sql",
+    "polars.sql",
 ]
-condition = "An unfiltered file scan (scan_csv, scan_parquet, scan_ipc, or scan_ndjson) is collected with only an aliased row count (select(pl.len().alias(name)) or SQL SELECT COUNT(*) AS name), where name is not 'len'. collect_schema() reports name, but collect() returns column 'len'."
-consequence = "The row count is right, but the column is silently mislabeled as 'len', breaking downstream column lookups or exports."
-workaround = "Rename the collected column explicitly (.rename({'len': name})), or collect/read eagerly before counting."
+condition = "An unfiltered, unsliced file scan (CSV, Parquet, IPC, or NDJSON) is collected with only an aliased row count, via select(pl.len().alias(name)) or SQL SELECT COUNT(*) AS name, where name is not 'len'."
+consequence = "The row count itself is right, and collect_schema() reports the requested alias, but collect() silently returns a column named 'len', breaking later column lookups or exports."
+workaround = "Rename the column after collecting (.rename({'len': name})), or read the file eagerly before counting rows."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18581"

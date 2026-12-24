@@ -23,8 +23,16 @@ def cases():
     ]
 
 
-def _key_fn(r):
-    return (r[0] is None, r[0] if r[0] is not None else 0)
+def _sort_polars(rows, descending=False, tie_by_id=False):
+    # Polars default nulls_last=False puts None first regardless of descending.
+    nulls = [r for r in rows if r[0] is None]
+    non_nulls = [r for r in rows if r[0] is not None]
+    if tie_by_id:
+        nulls = sorted(nulls, key=lambda r: r[1])
+        non_nulls = sorted(non_nulls, key=lambda r: (-r[0] if descending else r[0], r[1]))
+    else:
+        non_nulls = sorted(non_nulls, key=lambda r: r[0], reverse=descending)
+    return nulls + non_nulls
 
 
 def observed(p):
@@ -39,14 +47,14 @@ def observed(p):
            .sort(p["key"], descending=desc1)
            .unique([p["col"]], keep=p.get("keep", "last"), maintain_order=mo))
     if tail == "sort":
-        q = q.sort(p["key"], descending=desc2)
+        q = q.sort([p["key"], "id"], descending=[desc2, False])
     elif tail == "unique_unordered":
         q = q.unique([p["col"]], maintain_order=False)
     elif tail == "group_sum":
         return q.group_by("id").agg(pl.col("order").sum()).sort("id").collect().to_dict(as_series=False)
     out = q.collect()
     if tail in ("unique_unordered", "none"):
-        out = out.sort(p["key"])
+        out = out.sort([p["key"], "id"])
     return [out["order"].to_list(), out["id"].to_list()]
 
 
@@ -54,7 +62,7 @@ def expected(p):
     rows = list(zip(p["order"], p["id"]))
     desc1 = p.get("desc1", False)
     desc2 = p.get("desc2", False)
-    rows = sorted(rows, key=_key_fn, reverse=desc1)
+    rows = _sort_polars(rows, descending=desc1, tie_by_id=False)
     groups = [r[0] if p["col"] == "order" else r[1] for r in rows]
     keep = p.get("keep", "last")
 
@@ -85,5 +93,5 @@ def expected(p):
         return {"id": ids_sorted, "order": [sums[i] for i in ids_sorted]}
 
     if tail in ("sort", "unique_unordered", "none"):
-        kept = sorted(kept, key=_key_fn, reverse=(desc2 if tail == "sort" else False))
+        kept = _sort_polars(kept, descending=(desc2 if tail == "sort" else False), tie_by_id=True)
     return [[r[0] for r in kept], [r[1] for r in kept]]

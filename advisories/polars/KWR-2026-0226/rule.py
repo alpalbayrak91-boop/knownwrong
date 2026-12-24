@@ -2,20 +2,26 @@
 
 
 def sample(rng):
-    n = rng.choice([1, 2, 3, 4])
+    n = rng.choice([0, 1, 2, 3, 4, 5])
     cond = [rng.choice([True, False, False, None]) for _ in range(n)]
     is_struct = rng.choice([True, True, True, False])
     has_null = rng.choice([False, False, True])
     if is_struct:
-        s = [{"x": rng.randint(-5, 5), "y": rng.randint(-5, 5)} for _ in range(n)]
-        if has_null:
+        s = [
+            {
+                "x": rng.choice([None, -5, 0, 1, 5]),
+                "y": rng.randint(-5, 5),
+            }
+            for _ in range(n)
+        ]
+        if has_null and n > 0:
             idx = rng.randrange(n)
             s[idx] = None
             if all(v is None for v in s):
                 s[0] = {"x": 1, "y": 2}
     else:
         s = [rng.randint(-5, 5) for _ in range(n)]
-        if has_null:
+        if has_null and n > 0:
             s[rng.randrange(n)] = None
     return {
         "cond": cond,
