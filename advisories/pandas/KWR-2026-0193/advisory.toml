@@ -1,10 +1,10 @@
 id = "KWR-2026-0193"
 package = "pandas"
-title = "DataFrame shows the old cell after .at assignment following a masked take on a non-consolidated frame"
-symbols = ["pandas.DataFrame.to_numpy"]
-condition = "On a non-consolidated DataFrame with separately inserted same-dtype blocks, the target column is accessed with df[col] (populating the column cache), then a boolean-mask row selection is evaluated. A later df.at[row, col] assignment writes through the stale cached Series."
-consequence = "Reading the cell with .at returns the new value while print(df), to_numpy and computations using the frame's materialized values still see the old one, so a spot check can miss the lost write."
-workaround = "Run df = df.copy() after the column access and mask selection and immediately before the .at assignment to discard the stale column cache."
+title = "DataFrame.at assignment writes to a stale cache after take on an unconsolidated frame"
+symbols = ["pandas.DataFrame.at", "pandas.DataFrame.to_numpy", "pandas.DataFrame.iloc"]
+condition = "A DataFrame has separately added columns of the same dtype, the target column is accessed (df[col]), a take-based row selection (df[mask], df.take, df.iloc[list], or df.loc[mask]) runs, and then df.at[row, col] sets a new value."
+consequence = "df.at returns the new value, while to_numpy(), iloc, and print(df) silently keep showing the old value, hiding the lost write."
+workaround = "Assign with df.loc[row, col] = val or df.iat[i, j] = val, or call df = df.copy() before assigning with df.at."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/35521"

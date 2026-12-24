@@ -1,12 +1,12 @@
 id = "KWR-2026-0014"
 package = "statsmodels"
-title = "describe() reports std_err as std/n instead of std/sqrt(n) for non-constant samples"
-symbols = ["statsmodels.stats.descriptivestats.describe"]
-condition = "When 'std_err' is requested for a non-constant numeric column with at least two non-missing observations, describe divides the sample standard deviation by n instead of by sqrt(n)."
-consequence = "An analyst sees a plausible positive standard error that is too small by a factor of sqrt(n), understating uncertainty without any warning."
-workaround = "Multiply the reported std_err by the square root of the number of non-missing observations, or compute it with DescrStatsW(data).std_mean."
+title = "describe() and Description compute std_err as std/n instead of std/sqrt(n), skewing ci"
+symbols = ["statsmodels.stats.descriptivestats.describe", "statsmodels.stats.descriptivestats.Description"]
+condition = "A numeric column has at least two non-missing values that are not all equal, and 'std_err' or 'ci' is included (both are in the default stats). describe and Description divide std by the non-missing count n instead of sqrt(n), narrowing lower_ci and upper_ci for any alpha or use_t."
+consequence = "An analyst sees a plausible positive standard error that is too small by a factor of sqrt(n), and confidence intervals that are too narrow by the same factor, without any warning."
+workaround = "Compute std_err = std / sqrt(nobs - missing) from the unaffected std, nobs, and missing rows of the returned table, and recompute lower_ci and upper_ci from mean and std_err."
 kind = "wrong statistic"
-typical = "rare"
+typical = "most"
 issue = "https://github.com/statsmodels/statsmodels/issues/8227"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/8260"]
 reported = 2022-04-15

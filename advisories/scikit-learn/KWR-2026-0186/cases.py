@@ -1,69 +1,85 @@
-"""Predictive std must increase with distance from the training feature mean.
-
-With an intercept, fitting centers X by its training mean. The predictive
-variance is 1/alpha + (x - mean)^T Sigma (x - mean). In one dimension this
-means std(test) > std(reference) exactly when test is farther from the mean.
-Affected releases instead use raw x, reversing these trigger comparisons.
-"""
+"""Predictive std must be symmetric around the training feature center (or origin when fit_intercept=False)."""
 
 
 def cases():
-    x_train = [98.0, 99.0, 100.0, 101.0, 102.0]  # mean 100
-    y_train = [197.0, 198.5, 202.0, 202.5, 205.0]
-    centered_x = [-2.0, -1.0, 0.0, 1.0, 2.0]     # mean 0
-    centered_y = [-3.0, -1.5, 1.0, 3.5, 5.0]
+    x1 = [[98.0], [99.0], [100.0], [101.0], [102.0]]
+    y1 = [197.0, 198.5, 202.0, 202.5, 205.0]
+    x1_c = [[-2.0], [-1.0], [0.0], [1.0], [2.0]]
+    y1_c = [-3.0, -1.5, 1.0, 3.5, 5.0]
+    x2 = [[100.0, 50.0], [101.0, 52.0], [102.0, 49.0], [103.0, 51.0], [104.0, 48.0], [105.0, 50.0]]
+    y2 = [10.0, 13.0, 11.5, 14.2, 12.1, 15.0]
     return [
-        ("BayesianRidge, origin versus training mean", True,
-         {"model": "bayes", "x_train": x_train, "y_train": y_train,
-          "fit_intercept": True, "x_test": 0.0, "x_reference": 100.0}),
-        ("BayesianRidge, negative test point versus training mean", True,
-         {"model": "bayes", "x_train": x_train, "y_train": y_train,
-          "fit_intercept": True, "x_test": -50.0, "x_reference": 100.0}),
-        ("ARDRegression, origin versus training mean", True,
-         {"model": "ard", "x_train": x_train, "y_train": y_train,
-          "fit_intercept": True, "x_test": 0.0, "x_reference": 100.0}),
-
-        # No centering error when the training feature mean is already zero.
-        ("BayesianRidge, centered training features", False,
-         {"model": "bayes", "x_train": centered_x, "y_train": centered_y,
-          "fit_intercept": True, "x_test": 2.0, "x_reference": 0.0}),
-        ("ARDRegression, centered training features", False,
-         {"model": "ard", "x_train": centered_x, "y_train": centered_y,
-          "fit_intercept": True, "x_test": -2.0, "x_reference": 0.0}),
-
-        # Without an intercept the correct variance uses distances from zero.
-        ("BayesianRidge, no intercept", False,
-         {"model": "bayes", "x_train": x_train, "y_train": y_train,
-          "fit_intercept": False, "x_test": 0.0, "x_reference": 100.0}),
+        ("BayesianRidge 1D uncentered, symmetric offsets around mean", True, {
+            "model": "bayes", "X": x1, "y": y1, "fit_intercept": True,
+            "weights": None, "dtype": "float64", "delta": [25.0],
+        }),
+        ("ARDRegression 2D uncentered, symmetric offsets around mean", True, {
+            "model": "ard", "X": x2, "y": y2, "fit_intercept": True,
+            "weights": None, "dtype": "float64", "delta": [10.0, 5.0],
+        }),
+        ("BayesianRidge zero unweighted mean made nonzero by sample_weight", True, {
+            "model": "bayes", "X": [[-2.0], [-1.0], [1.0], [2.0]], "y": [-3.0, -1.2, 1.4, 3.1],
+            "fit_intercept": True, "weights": [1.0, 1.0, 5.0, 5.0], "dtype": "float32", "delta": [3.0],
+        }),
+        ("BayesianRidge centered training features", False, {
+            "model": "bayes", "X": x1_c, "y": y1_c, "fit_intercept": True,
+            "weights": None, "dtype": "float64", "delta": [2.0],
+        }),
+        ("ARDRegression centered training features", False, {
+            "model": "ard", "X": x1_c, "y": y1_c, "fit_intercept": True,
+            "weights": None, "dtype": "float32", "delta": [2.0],
+        }),
+        ("BayesianRidge uncentered training features without intercept", False, {
+            "model": "bayes", "X": x1, "y": y1, "fit_intercept": False,
+            "weights": None, "dtype": "float64", "delta": [25.0],
+        }),
     ]
+
+
+def _center(X, fi, weights):
+    d = len(X[0])
+    if not fi:
+        return [0.0] * d
+    n = len(X)
+    if weights is not None:
+        wsum = sum(weights)
+        return [sum(X[i][j] * weights[i] for i in range(n)) / wsum for j in range(d)]
+    return [sum(X[i][j] for i in range(n)) / n for j in range(d)]
 
 
 def observed(p):
     import numpy as np
     from sklearn.linear_model import ARDRegression, BayesianRidge
 
-    cls = BayesianRidge if p["model"] == "bayes" else ARDRegression
-    model = cls(fit_intercept=p["fit_intercept"])
-    x_train = np.asarray(p["x_train"], dtype=float).reshape(-1, 1)
-    y_train = np.asarray(p["y_train"], dtype=float)
-    model.fit(x_train, y_train)
+    dt_name = p.get("dtype", "float64")
+    dt = np.float32 if dt_name == "float32" else (np.int64 if dt_name == "int64" else np.float64)
+    out_dt = np.float32 if dt_name == "float32" else np.float64
+
+    Xa = np.asarray(p["X"], dtype=dt)
+    ya = np.asarray(p["y"], dtype=out_dt)
+    if p["model"] == "bayes":
+        sw = None if p.get("weights") is None else np.asarray(p["weights"], dtype=out_dt)
+        reg = BayesianRidge(fit_intercept=p["fit_intercept"]).fit(Xa, ya, sample_weight=sw)
+    else:
+        reg = ARDRegression(fit_intercept=p["fit_intercept"]).fit(Xa, ya)
+
+    c = _center(p["X"], p["fit_intercept"], p.get("weights") if p["model"] == "bayes" else None)
+    delta = p["delta"]
     x_test = np.asarray(
-        [[p["x_test"]], [p["x_reference"]]], dtype=float
+        [[c[j] + delta[j] for j in range(len(c))], [c[j] - delta[j] for j in range(len(c))]],
+        dtype=out_dt,
     )
-    _, std = model.predict(x_test, return_std=True)
-    return bool(std[0] > std[1])
+    _, std = reg.predict(x_test, return_std=True)
+    return float(std[0]) - float(std[1])
 
 
 def expected(p):
-    # The predictive variance rule is
-    # "1 / alpha + (x - center)^T Sigma (x - center)". Here Sigma is a
-    # positive 1-by-1 posterior covariance for the retained coefficient, and
-    # the noise term is identical at both points. Thus comparing squared
-    # distances gives the exact std ordering without fitting the model.
-    if p["fit_intercept"]:
-        center = sum(p["x_train"]) / len(p["x_train"])
-    else:
-        center = 0.0
-    test_distance = (p["x_test"] - center) ** 2
-    reference_distance = (p["x_reference"] - center) ** 2
-    return test_distance > reference_distance
+    # Predictive variance is 1/alpha + (x - c)^T Sigma (x - c) where c is the
+    # (possibly weighted) training feature mean when fit_intercept=True and 0
+    # when fit_intercept=False. Evaluating at c + delta and c - delta gives
+    # identical quadratic forms (+delta)^T Sigma (+delta) == (-delta)^T Sigma (-delta).
+    return 0.0
+
+
+def same(a, b):
+    return abs(a - b) <= 1e-4

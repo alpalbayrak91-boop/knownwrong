@@ -1,8 +1,8 @@
 id = "KWR-2026-0242"
 package = "statsmodels"
-title = "effectsize_2proportions returns wrong effect sizes for studies with no zero cell under zero_correction"
+title = "effectsize_2proportions alters studies with no zero cell when zero_correction is a scalar or 'tac'"
 symbols = ["statsmodels.stats.meta_analysis.effectsize_2proportions"]
-condition = "zero_correction is a positive scalar such as 0.5 and at least one study has all four cells nonzero. That study's event counts are increased without the matching adjustment to its totals, although the correction should apply only to studies with a zero cell."
+condition = "zero_correction is a nonzero scalar or 'tac' and at least one study has all four cells nonzero. Numerator counts are adjusted without adjusting totals across all four statistics (for 'diff' with equal arm sizes only variance shifts; for 'arcsin' only effect shifts)."
 consequence = "Studies without zero cells silently receive altered effect sizes and variances, shifting pooled results merely because a continuity correction was requested."
 workaround = "Call the function with zero_correction=None for studies without zero cells, and compute zero-cell studies separately with the desired correction."
 kind = "wrong statistic"

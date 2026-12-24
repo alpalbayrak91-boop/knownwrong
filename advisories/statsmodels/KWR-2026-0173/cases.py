@@ -1,54 +1,75 @@
-"""FrankCopula.tau loses accuracy and can change sign for small positive theta."""
+"""FrankCopula.tau and theta_from_tau lose accuracy and can change sign for small |theta| or |tau|."""
 import math
 
 
 def cases():
     return [
-        ("theta=0.05", True, {"theta": 0.05}),
-        ("theta=0.01", True, {"theta": 0.01}),
-        ("theta=0.001", True, {"theta": 0.001}),
-        ("theta=0.0001", True, {"theta": 0.0001}),
-        ("theta=0.5", False, {"theta": 0.5}),
-        ("theta=1.0", False, {"theta": 1.0}),
-        ("theta=2.0", False, {"theta": 2.0}),
+        ("tau(0.05)", True, {"fn": "tau", "via": "arg", "theta": 0.05}),
+        ("tau(0.01)", True, {"fn": "tau", "via": "arg", "theta": 0.01}),
+        ("tau(0.0001)", True, {"fn": "tau", "via": "arg", "theta": 0.0001}),
+        ("tau(-0.01) negative", True, {"fn": "tau", "via": "arg", "theta": -0.01}),
+        ("tau(-0.0001) negative", True, {"fn": "tau", "via": "arg", "theta": -0.0001}),
+        ("FrankCopula(theta=0.01).tau()", True, {"fn": "tau", "via": "init", "theta": 0.01}),
+        ("theta_from_tau(0.0001)", True, {"fn": "theta_from_tau", "tau": 0.0001}),
+        ("theta_from_tau(-0.01)", True, {"fn": "theta_from_tau", "tau": -0.01}),
+        ("tau(0.5)", False, {"fn": "tau", "via": "arg", "theta": 0.5}),
+        ("tau(1.0)", False, {"fn": "tau", "via": "arg", "theta": 1.0}),
+        ("tau(2.0)", False, {"fn": "tau", "via": "arg", "theta": 2.0}),
+        ("tau(-0.5)", False, {"fn": "tau", "via": "arg", "theta": -0.5}),
+        ("FrankCopula(theta=1.0).tau()", False, {"fn": "tau", "via": "init", "theta": 1.0}),
+        ("theta_from_tau(0.2)", False, {"fn": "theta_from_tau", "tau": 0.2}),
     ]
 
 
 def observed(p):
     from statsmodels.distributions.copula.archimedean import FrankCopula
+    if p["fn"] == "theta_from_tau":
+        return float(FrankCopula().theta_from_tau(p["tau"]))
+    if p.get("via") == "init":
+        return float(FrankCopula(theta=p["theta"]).tau())
     return float(FrankCopula().tau(p["theta"]))
 
 
 def same(a, b):
-    # At the moderate-theta near misses, the old implementation differs from
-    # the correct value only by float32-quadrature rounding (under 2e-6 here).
-    # The smallest triggered error is about 1.9e-4, much larger than this
-    # tolerance, so ordinary rounding is not mistaken for the small-theta bug.
-    return math.isclose(a, b, rel_tol=1e-9, abs_tol=5e-6)
+    # At moderate parameters (|theta| >= 0.4, |tau| >= 0.15), the old float32
+    # Debye cutoff shifts tau by less than 3e-6. Inside the condition the error
+    # exceeds 7.6e-6 for tau and 8e-5 for theta_from_tau.
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=5e-6)
 
 
-def expected(p):
-    # The documented Frank-copula identity (Nelsen, An Introduction to Copulas) is
-    #   tau = 1 - 4/theta * (1 - D1(theta)),
-    #   D1(theta) = (1/theta) * integral_0^theta t/(exp(t) - 1) dt.
-    # Expanding t/(exp(t)-1) = 1 - t/2 + t^2/12 - t^4/720 + ... and
-    # integrating term by term gives the rapidly convergent small-theta series
-    #   tau = theta/9 - theta^3/900 + theta^5/52920 - theta^7/2721600 + ...
-    theta = p["theta"]
-    if theta <= 0.5:
-        return (theta / 9.0 - theta ** 3 / 900.0
-                + theta ** 5 / 52920.0 - theta ** 7 / 2721600.0)
-
-    # For larger theta, evaluate the defining integral directly with Simpson's
-    # rule. The removable value of the integrand at zero is one.
+def _tau_exact(theta):
+    if abs(theta) <= 0.8:
+        return (
+            theta / 9.0
+            - theta ** 3 / 900.0
+            + theta ** 5 / 52920.0
+            - theta ** 7 / 2721600.0
+            + theta ** 9 / 131725440.0
+        )
+    # Defining integral: tau = 1 - 4/theta * (1 - D1(theta)), even/odd symmetry tau(-theta) = -tau(theta)
+    sign = -1.0 if theta < 0 else 1.0
+    th = abs(theta)
     n = 2000
-    h = theta / n
+    h = th / n
     total = 0.0
     for i in range(n + 1):
         t = i * h
         f = 1.0 if t == 0.0 else t / math.expm1(t)
         weight = 1 if i in (0, n) else (4 if i % 2 else 2)
         total += weight * f
-    integral = total * h / 3.0
-    debye = integral / theta
-    return 1.0 - 4.0 / theta * (1.0 - debye)
+    debye = (total * h / 3.0) / th
+    return sign * (1.0 - 4.0 / th * (1.0 - debye))
+
+
+def expected(p):
+    if p["fn"] == "theta_from_tau":
+        target = p["tau"]
+        lo, hi = -20.0, 20.0
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if _tau_exact(mid) < target:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+    return _tau_exact(p["theta"])

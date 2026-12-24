@@ -1,54 +1,46 @@
-"""A cached non-unique flag leaks into unique slices of a pandas Index (GH#57911)."""
+"""Cached uniqueness and monotonicity flags leak into slices of a pandas Index (GH#57911)."""
 
 
 def cases():
     return [
-        (
-            "primed non-unique base, original example",
-            True,
-            {"values": [1, 1, 2, 3, 4], "start": 2, "prime": True},
-        ),
-        (
-            "primed non-unique base, longer unique tail",
-            True,
-            {"values": [5, 5, 6, 7, 8, 9], "start": 3, "prime": True},
-        ),
-        (
-            "primed non-unique base, slice starts at second duplicate",
-            True,
-            {"values": [1, 2, 2, 3, 4], "start": 2, "prime": True},
-        ),
-        (
-            "primed non-unique base, tail still has duplicates",
-            False,
-            {"values": [1, 1, 2, 2, 3], "start": 2, "prime": True},
-        ),
-        (
-            "primed unique base, unique tail",
-            False,
-            {"values": [1, 2, 3, 4], "start": 2, "prime": True},
-        ),
-        (
-            "unprimed non-unique base, unique tail",
-            False,
-            {"values": [1, 1, 2, 3, 4], "start": 2, "prime": False},
-        ),
+        ("is_unique, primed non-unique int slice", True,
+         {"values": [1, 1, 2, 3, 4], "dtype": "int64", "start": 2, "stop": None, "step": 1,
+          "prime": "is_unique", "check": "is_unique", "do_copy": False}),
+        ("is_monotonic_decreasing, constant slice of increasing index", True,
+         {"values": [1, 2, 3, 3], "dtype": "int64", "start": 2, "stop": None, "step": 1,
+          "prime": "is_monotonic_increasing", "check": "is_monotonic_decreasing", "do_copy": False}),
+        ("is_unique, primed nullable Int64 slice with copy", True,
+         {"values": [1, 1, 2, 3], "dtype": "Int64", "start": 2, "stop": None, "step": 1,
+          "prime": "is_unique", "check": "is_unique", "do_copy": True}),
+        ("is_unique, unprimed parent is unaffected", False,
+         {"values": [1, 1, 2, 3, 4], "dtype": "int64", "start": 2, "stop": None, "step": 1,
+          "prime": None, "check": "is_unique", "do_copy": False}),
+        ("is_unique, slice still has duplicates", False,
+         {"values": [1, 1, 2, 2, 3], "dtype": "int64", "start": 2, "stop": None, "step": 1,
+          "prime": "is_unique", "check": "is_unique", "do_copy": False}),
+        ("is_monotonic_decreasing, non-constant increasing slice", False,
+         {"values": [1, 2, 3, 3], "dtype": "int64", "start": 1, "stop": None, "step": 1,
+          "prime": "is_monotonic_decreasing", "check": "is_monotonic_decreasing", "do_copy": False}),
     ]
 
 
 def observed(p):
     import pandas as pd
 
-    index = pd.Index(p["values"])
+    idx = pd.Index(p["values"], dtype=p["dtype"])
     if p["prime"]:
-        # Populate the base Index's public uniqueness cache before slicing.
-        bool(index.is_unique)
-    sliced = index[p["start"]:].copy()
-    return bool(sliced.is_unique)
+        bool(getattr(idx, p["prime"]))
+    sub = idx[slice(p["start"], p["stop"], p["step"])]
+    if p["do_copy"]:
+        sub = sub.copy()
+    return bool(getattr(sub, p["check"]))
 
 
 def expected(p):
-    # pandas documents is_unique as "True if the index has no duplicate values".
-    # Slicing, copying, and any cache on the base Index do not change that rule.
-    sliced = p["values"][p["start"]:]
-    return len(sliced) == len(set(sliced))
+    sub = p["values"][slice(p["start"], p["stop"], p["step"])]
+    check = p["check"]
+    if check == "is_unique":
+        return len(sub) == len(set(sub))
+    if check == "is_monotonic_increasing":
+        return all(sub[i] <= sub[i + 1] for i in range(len(sub) - 1))
+    return all(sub[i] >= sub[i + 1] for i in range(len(sub) - 1))

@@ -1,53 +1,91 @@
-"""xarray groupby().sum() with flox returns NaN for all-NaN groups when min_count is None."""
+"""xarray groupby/resample sum and prod with flox return NaN for all-NaN groups."""
 
 
 def cases():
     return [
-        ("all-NaN group, default min_count", True,
-         {"data": [None, 1.0, 1.0, None, 1.0, 1.0], "labels": [1, 2, 3, 1, 2, 3],
-          "min_count": None, "skipna": None}),
-        ("all-NaN group, single label", True,
-         {"data": [None, None, 2.0], "labels": [1, 1, 2],
-          "min_count": None, "skipna": None}),
-        ("all-NaN group, skipna=True", True,
-         {"data": [None, 5.0, None, 5.0, 3.0, None], "labels": [1, 2, 3, 1, 2, 3],
-          "min_count": None, "skipna": True}),
-        ("explicit min_count=0", False,
-         {"data": [None, 1.0, 1.0, None, 1.0, 1.0], "labels": [1, 2, 3, 1, 2, 3],
-          "min_count": 0, "skipna": None}),
-        ("no all-NaN group", False,
-         {"data": [1.0, 1.0, 1.0, None, 1.0, 1.0], "labels": [1, 2, 3, 1, 2, 3],
-          "min_count": None, "skipna": None}),
-        ("skipna=False keeps NaN", False,
-         {"data": [None, 1.0, 1.0, None, 1.0, 1.0], "labels": [1, 2, 3, 1, 2, 3],
-          "min_count": None, "skipna": False}),
+        ("da groupby sum, all-NaN group", True, {
+            "api": "da_groupby", "op": "sum", "dtype": "float64",
+            "data": [None, 1.0, 1.0, None, 1.0, 1.0], "labels": [0, 1, 2, 0, 1, 2],
+            "min_count": None, "skipna": None, "use_flox": True,
+        }),
+        ("ds groupby prod, all-NaN group", True, {
+            "api": "ds_groupby", "op": "prod", "dtype": "float64",
+            "data": [None, 2.0, None, 3.0], "labels": [0, 1, 0, 1],
+            "min_count": None, "skipna": True, "use_flox": True,
+        }),
+        ("da groupby_bins sum, all-NaN bin", True, {
+            "api": "da_groupby_bins", "op": "sum", "dtype": "float32",
+            "data": [None, None, 2.0, 3.0], "labels": [0, 0, 1, 1],
+            "min_count": None, "skipna": None, "use_flox": True,
+        }),
+        ("da resample prod, all-NaN window", True, {
+            "api": "da_resample", "op": "prod", "dtype": "float64",
+            "data": [None, None, 2.0, 3.0], "labels": [0, 0, 1, 1],
+            "min_count": None, "skipna": None, "use_flox": True,
+        }),
+        ("explicit min_count=0", False, {
+            "api": "da_groupby", "op": "sum", "dtype": "float64",
+            "data": [None, 1.0, 1.0, None, 1.0, 1.0], "labels": [0, 1, 2, 0, 1, 2],
+            "min_count": 0, "skipna": None, "use_flox": True,
+        }),
+        ("no all-NaN group", False, {
+            "api": "ds_groupby", "op": "prod", "dtype": "float64",
+            "data": [1.0, 2.0, None, 3.0], "labels": [0, 1, 0, 1],
+            "min_count": None, "skipna": None, "use_flox": True,
+        }),
+        ("skipna=False keeps NaN", False, {
+            "api": "da_groupby", "op": "sum", "dtype": "float64",
+            "data": [None, 1.0, None, 2.0], "labels": [0, 1, 0, 1],
+            "min_count": None, "skipna": False, "use_flox": True,
+        }),
+        ("use_flox=False", False, {
+            "api": "da_groupby", "op": "sum", "dtype": "float64",
+            "data": [None, 1.0, None, 2.0], "labels": [0, 1, 0, 1],
+            "min_count": None, "skipna": None, "use_flox": False,
+        }),
     ]
 
 
 def observed(p):
     import numpy as np
+    import pandas as pd
     import xarray as xr
 
-    data = np.array([np.nan if v is None else v for v in p["data"]], dtype=float)
-    da = xr.DataArray(data, dims="x", coords={"labels": ("x", np.array(p["labels"]))})
-    gb = da.groupby("labels")
+    dtype = getattr(np, p.get("dtype", "float64"))
+    data = np.array([np.nan if v is None else v for v in p["data"]], dtype=dtype)
+    api = p.get("api", "da_groupby")
+    op = p.get("op", "sum")
+    use_flox = p.get("use_flox", True)
+
     kwargs = {}
     if p["min_count"] is not None:
         kwargs["min_count"] = p["min_count"]
     if p["skipna"] is not None:
         kwargs["skipna"] = p["skipna"]
-    res = gb.sum(**kwargs)
+
+    with xr.set_options(use_flox=use_flox):
+        if api == "da_groupby_bins":
+            x = np.array([lab + 0.5 for lab in p["labels"]], dtype=float)
+            da = xr.DataArray(data, dims="x", coords={"x": x})
+            bins = list(range(min(p["labels"]), max(p["labels"]) + 2))
+            res = getattr(da.groupby_bins("x", bins), op)(**kwargs)
+        elif api == "da_resample":
+            times = pd.date_range("2020-01-01", periods=len(data), freq="D")
+            da = xr.DataArray(data, dims="t", coords={"t": times})
+            res = getattr(da.resample(t="2D"), op)(**kwargs)
+        elif api == "ds_groupby":
+            da = xr.DataArray(data, dims="x", coords={"labels": ("x", np.array(p["labels"]))})
+            res = getattr(xr.Dataset({"a": da}).groupby("labels"), op)(**kwargs)["a"]
+        else:
+            da = xr.DataArray(data, dims="x", coords={"labels": ("x", np.array(p["labels"]))})
+            res = getattr(da.groupby("labels"), op)(**kwargs)
     return [float(v) for v in res.values]
 
 
 def expected(p):
-    # xarray's documented default for sum is min_count=0: "The required number of valid
-    # values in order to perform an aggregation. ... Default is 0 for sum." With min_count=0
-    # an all-NaN group sums to 0.0 (the identity element), not NaN. With min_count=k>0 a
-    # group with fewer than k valid values is NaN. With skipna=False any NaN in the group
-    # makes the sum NaN.
     min_count = 0 if p["min_count"] is None else p["min_count"]
     skipna = True if p["skipna"] is None else p["skipna"]
+    op = p.get("op", "sum")
     groups = {}
     for v, lab in zip(p["data"], p["labels"]):
         groups.setdefault(lab, []).append(v)
@@ -60,6 +98,11 @@ def expected(p):
         vals = [v for v in raw if v is not None]
         if len(vals) < min_count:
             out.append(float("nan"))
+        elif op == "prod":
+            acc = 1.0
+            for v in vals:
+                acc *= v
+            out.append(float(acc))
         else:
             out.append(float(sum(vals)))
     return out

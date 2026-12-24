@@ -2,12 +2,12 @@ id = "KWR-2026-0186"
 package = "scikit-learn"
 title = "BayesianRidge and ARDRegression predict(return_std=True) return wrong std for uncentered training data"
 symbols = ["sklearn.linear_model.BayesianRidge.predict", "sklearn.linear_model.ARDRegression.predict"]
-condition = "With fit_intercept=True (the default), a nonzero training feature mean, and return_std=True, affected releases evaluate the posterior covariance quadratic form at raw X instead of X - X_offset_. The returned std is wrong whenever those two quadratic forms differ; in particular, its minimum is shifted toward the origin rather than the training feature mean."
-consequence = "The mean predictions remain correct and the std stays positive and smooth, but intervals are too narrow near the origin and too wide around distant training data, making the error easy to miss."
-workaround = "Use predict(X) for the mean and, on affected releases, obtain the std from predict(X - model.X_offset_, return_std=True) while discarding that call's mean."
+condition = "Calling predict(X_test, return_std=True) on BayesianRidge or ARDRegression fitted with fit_intercept=True (the default) when the training features have a nonzero mean (weighted by sample_weight when passed to BayesianRidge.fit), except at test points where raw X_test and X_test - X_offset_ happen to give equal posterior variance."
+consequence = "Mean predictions remain right and the returned std stays positive and smooth, but uncertainty intervals are centered around the origin instead of the training feature mean, making them too narrow near zero and too wide near the data."
+workaround = "Center X_train and X_test by the training feature mean before fit and predict so X_offset_ is zero on all releases, or compute std from Xc = np.asarray(X_test) - model.X_offset_ (sliced to model.lambda_ < model.threshold_lambda for ARDRegression) via np.sqrt(((Xc @ model.sigma_) * Xc).sum(axis=1) + 1.0 / model.alpha_)."
 keywords = { return_std = true }
 kind = "wrong statistic"
-typical = "rare"
+typical = "most"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/33757"
 fixes = ["https://github.com/scikit-learn/scikit-learn/pull/33918"]
 reported = 2026-04-15

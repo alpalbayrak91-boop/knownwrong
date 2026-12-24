@@ -1,10 +1,10 @@
 id = "KWR-2026-0142"
 package = "pandas"
-title = "Series.isin() on a uint64 column returns True for values that differ only in the low bits"
-symbols = ["pandas.Series.isin"]
-condition = "A uint64 Series is tested against a Python list of ints inferred as int64, and the comparison is promoted to float64. A false positive occurs when a Series value and a distinct candidate round to the same float64, including at 2**53."
-consequence = "Rows whose uint64 value is merely close to a listed value (within float64 rounding) are reported as matches, silently inflating filtered results."
-workaround = "Pass the values as a numpy uint64 array (np.array([...], dtype='uint64')) or as a pandas Series of dtype uint64 instead of a Python list."
+title = "isin() on uint64 data (and UInt64 Series) matches distinct integers that round to the same float64"
+symbols = ["pandas.Series.isin", "pandas.DataFrame.isin", "pandas.Index.isin"]
+condition = "A uint64 Series, DataFrame column, or Index, or a nullable UInt64 Series, is tested with isin() against a plain Python collection (list, tuple, or set) of int64-range integers, and a value and distinct target share the same float64 representation (from 2**53 up)."
+consequence = "Rows whose unsigned 64-bit integer only shares a float64 rounding bucket with a listed target are reported as matches, silently inflating filtered results."
+workaround = "Pass targets as an object array (np.array(targets, dtype=object)), or as a uint64 NumPy array when all targets are non-negative."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/46485"

@@ -1,10 +1,10 @@
 id = "KWR-2026-0171"
 package = "scipy"
-title = "scipy.stats.levene(center='trimmed') returns the wrong W and p-value by testing trimmed samples"
-symbols = ["scipy.stats.levene"]
-condition = "center='trimmed' is used and proportiontocut actually removes observations from a sample (for example, 0.2 with 10 observations). Affected releases run the entire test on the trimmed samples instead of using trimming only to compute each sample's center."
-consequence = "The W statistic and p-value can differ substantially from the trimmed-mean Levene test and from R or statsmodels, but the call returns plausible values without warning."
-workaround = "Form absolute deviations from each full sample's scipy.stats.trim_mean center using the same proportiontocut, then pass those deviation groups to scipy.stats.f_oneway."
+title = "scipy.stats.levene and fligner with center='trimmed' run the whole test on the trimmed samples"
+symbols = ["scipy.stats.levene", "scipy.stats.fligner"]
+condition = "center='trimmed' and at least one sample has int(proportiontocut * n) of 1 or more, so that observations are cut. The default proportiontocut=0.05 cuts nothing below 20 observations. Affected releases drop the cut observations from the whole test, not just from each center."
+consequence = "The statistic, the degrees of freedom and the p-value belong to the trimmed samples. The p-value can land on the other side of 0.05, with no warning. With extreme cuts levene also warns of a division by zero."
+workaround = "For levene, pass the absolute deviations of each full sample from its scipy.stats.trim_mean (same proportiontocut) to scipy.stats.f_oneway. For fligner, rank all such deviations together and use normal scores of the ranks, as in the Fligner-Killeen formula."
 keywords = { center = "trimmed" }
 kind = "wrong statistic"
 typical = "rare"

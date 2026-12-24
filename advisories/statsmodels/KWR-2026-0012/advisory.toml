@@ -1,10 +1,14 @@
 id = "KWR-2026-0012"
 package = "statsmodels"
-title = "GLMResults.llnull ignores the model's exposure, returning the null log-likelihood with constant exposure"
-symbols = ["statsmodels.genmod.generalized_linear_model.GLMResults.llnull"]
-condition = "The GLM is fit with a non-constant exposure array and the null model is computed; llnull then uses exposure=1 instead of the supplied exposure."
-consequence = "llnull is computed for the wrong null model, so pseudo-R-squared values and likelihood-ratio comparisons that use it are incorrect. Depending on the data, this can make the fitted model look either better or worse relative to the intended null model."
-workaround = "Fit the null model explicitly with the same exposure (sm.GLM(y, ones, exposure=exposure, family=...).fit().llf) and use its llf instead of llnull."
+title = "GLMResults null, llnull, and null_deviance ignore non-constant exposure and offset arrays"
+symbols = [
+    "statsmodels.genmod.generalized_linear_model.GLMResults.null",
+    "statsmodels.genmod.generalized_linear_model.GLMResults.llnull",
+    "statsmodels.genmod.generalized_linear_model.GLMResults.null_deviance",
+]
+condition = "A GLM is fit with an exposure or offset array whose combined offset plus log(exposure) varies across observations. GLMResults.null always drops both and fits an intercept-only WLS, making null, llnull, and null_deviance wrong."
+consequence = "The null model ignores exposure and offset because GLMResults.null checks hasattr(self, '_offset_exposure') instead of self.model. Null fitted values, null log-likelihood, and null deviance are silently wrong with no warning."
+workaround = "Fit the intercept-only GLM explicitly with the same family, exposure, offset, and weights (sm.GLM(y, ones, family=..., exposure=..., offset=...).fit()) and read its fittedvalues, llf, or deviance."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/statsmodels/statsmodels/issues/6953"

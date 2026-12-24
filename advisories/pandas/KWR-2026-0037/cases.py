@@ -1,45 +1,74 @@
-"""pandas Series.kurt returns 0.0 for low-variance data because of a fixed 1e-14 tolerance on (n-2)*(n-3)*m2**2."""
+"""pandas kurt()/kurtosis()/skew() return 0.0 for low-variance data due to a fixed 1e-14 cutoff."""
 
 
 def cases():
-    # The old code zeroes the result when (n - 2) * (n - 3) * m2**2 < 1e-14,
-    # where m2 = sum((x - mean)**2).  For 28 zeros plus -a and +a: m2 = 2*a**2.
-    #   a = 1e-7  -> 28*27*(2e-14)**2 = 3.0e-26  < 1e-14  -> buggy
-    #   a = 1e-3  -> 28*27*(2e-6)**2  = 3.0e-9   > 1e-14  -> fine
-    low = [0.0] * 28 + [-1e-7, 1e-7]
-    low2 = [0.0] * 18 + [-2e-7, 2e-7]              # 18*17*(8e-14)**2 = 2.0e-25 -> buggy
-    low3 = [1.0] * 28 + [1.0 - 1e-7, 1.0 + 1e-7]   # same m2, shifted mean -> buggy
-    ok = [0.0] * 28 + [-1e-3, 1e-3]
-    ok2 = [0.0] * 18 + [-1e-4, 1e-4]               # 18*17*(2e-8)**2 = 1.2e-13 -> fine
-    ok3 = [1.0] * 28 + [1.0 - 1e-3, 1.0 + 1e-3]    # shifted mean, normal scale -> fine
+    low_k = [0.0] * 28 + [-1e-7, 1e-7]
+    ok_k = [0.0] * 28 + [-1e-3, 1e-3]
+    low_s = [0.0] * 10 + [-1e-5, 2e-5]
+    ok_s = [0.0] * 10 + [-1e-2, 2e-2]
     return [
-        ("tiny m2, 30 points", True, {"values": low}),
-        ("tiny m2, 20 points", True, {"values": low2}),
-        ("tiny m2, shifted mean", True, {"values": low3}),
-        ("m2 above tolerance, 30 points", False, {"values": ok}),
-        ("m2 above tolerance, 20 points", False, {"values": ok2}),
-        ("m2 above tolerance, shifted mean", False, {"values": ok3}),
+        ("Series.kurt tiny m2, 30 points", True,
+         {"api": "series", "method": "kurt", "dtype": "float64", "values": low_k}),
+        ("DataFrame.kurtosis shifted mean", True,
+         {"api": "dataframe", "method": "kurtosis", "dtype": "float64",
+          "values": [1.0] * 28 + [1.0 - 1e-7, 1.0 + 1e-7]}),
+        ("Series.skew tiny m3 with m2 above 1e-14", True,
+         {"api": "series", "method": "skew", "dtype": "float64", "values": low_s}),
+        ("DataFrame.skew Float64 tiny m3", True,
+         {"api": "dataframe", "method": "skew", "dtype": "Float64", "values": low_s}),
+        ("Series.kurt above 1e-14 cutoff", False,
+         {"api": "series", "method": "kurt", "dtype": "float64", "values": ok_k}),
+        ("Series.skew above 1e-14 cutoff", False,
+         {"api": "series", "method": "skew", "dtype": "float64", "values": ok_s}),
+        ("Series.kurt shifted mean, normal scale", False,
+         {"api": "series", "method": "kurt", "dtype": "float64",
+          "values": [1.0] * 28 + [1.0 - 1e-3, 1.0 + 1e-3]}),
     ]
 
 
 def observed(p):
     import pandas as pd
-    return float(pd.Series(p["values"]).kurt())
+    api = p.get("api", "series")
+    method = p.get("method", "kurt")
+    dtype = p.get("dtype", "float64")
+    if api == "series":
+        v = getattr(pd.Series(p["values"], dtype=dtype), method)()
+    elif api == "dataframe":
+        v = getattr(pd.DataFrame({"a": pd.Series(p["values"], dtype=dtype)}), method)().iloc[0]
+    else:
+        raise ValueError(api)
+    return float(v)
 
 
 def expected(p):
-    # pandas' Series.kurt is the standard unbiased (Fisher) kurtosis estimator:
-    #   G2 = ((n+1)*n / ((n-1)*(n-2)*(n-3))) * sum((x - mean)^4) / s^4
-    #         - 3*(n-1)^2 / ((n-2)*(n-3))
-    # where s^2 = sum((x - mean)^2) / (n-1) is the unbiased sample variance.
-    # (pandas docs: "Return unbiased kurtosis over requested axis ... normalized by N-1".)
-    # Kurtosis is scale invariant, so the tiny magnitudes do not matter here.
-    x = p["values"]
+    x = [float(v) for v in p["values"] if v is not None]
     n = len(x)
+    method = p.get("method", "kurt")
+    if method == "skew":
+        if n < 3:
+            return float("nan")
+        mean = sum(x) / n
+        m2 = sum((v - mean) ** 2 for v in x)
+        m3 = sum((v - mean) ** 3 for v in x)
+        if m2 == 0.0:
+            return 0.0
+        return (n * (n - 1) ** 0.5 / (n - 2)) * (m3 / (m2 ** 1.5))
+    if n < 4:
+        return float("nan")
     mean = sum(x) / n
     m2 = sum((v - mean) ** 2 for v in x)
+    if m2 == 0.0:
+        return 0.0
     m4 = sum((v - mean) ** 4 for v in x)
     s2 = m2 / (n - 1)
     g2 = (n * (n + 1) / ((n - 1) * (n - 2) * (n - 3))) * (m4 / (s2 * s2))
     g2 -= 3 * (n - 1) ** 2 / ((n - 2) * (n - 3))
     return g2
+
+
+def same(a, b):
+    if a != a and b != b:
+        return True
+    if a != a or b != b:
+        return False
+    return abs(a - b) <= 1e-5 * max(1.0, abs(a), abs(b))

@@ -1,11 +1,15 @@
 id = "KWR-2026-0054"
 package = "scipy"
-title = "solve_discrete_lyapunov(method='bilinear') returns a wrong matrix for real a and complex q"
-symbols = ["scipy.linalg.solve_discrete_lyapunov"]
-condition = "Call with method=\"bilinear\", a real-dtype a that has non-real eigenvalues, and a complex-dtype q, even when every imaginary part of q is zero. The mixed dtypes make the affected release combine a non-triangular real Schur form with the complex Sylvester kernel."
-consequence = "The returned matrix has the expected shape and plausible entries, but A X A^H - X + Q is far from zero and no exception or warning reveals the failure."
-workaround = "Use method=\"direct\" or cast a to a complex dtype before calling the bilinear solver."
-keywords = { method = "bilinear" }
+title = "Lyapunov and Sylvester solvers return wrong matrices when real and complex dtypes are mixed"
+symbols = [
+    "scipy.linalg.solve_discrete_lyapunov",
+    "scipy.linalg.solve_continuous_lyapunov",
+    "scipy.linalg.solve_lyapunov",
+    "scipy.linalg.solve_sylvester",
+]
+condition = "At least one argument has a complex dtype while a real or integer operator matrix has non-real eigenvalues: a in solve_continuous_lyapunov, solve_lyapunov, or solve_discrete_lyapunov (with method='bilinear', or default method=None when size >= 10), or either a or b in solve_sylvester."
+consequence = "The real Schur 2x2 subdiagonal blocks are ignored by LAPACK complex TRSYL, silently returning a matrix with large Lyapunov or Sylvester equation residuals and no warning or exception."
+workaround = "Cast all input arrays to their common dtype via common = np.result_type(*arrays) before calling the solver."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/26177"

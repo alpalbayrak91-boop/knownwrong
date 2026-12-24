@@ -1,98 +1,141 @@
-"""SelectFromModel used the mean importance threshold for pure-L1 ElasticNet."""
+"""SelectFromModel used the mean importance threshold for pure-L1 ElasticNet* estimators."""
+import math
 
 
-def case_data(coefficients):
-    # Orthogonal columns make the fitted coefficients easy to compute exactly.
-    X = [
-        [1.0, 0.0, 0.0],
-        [-1.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0],
-        [0.0, -1.0, 0.0],
-        [0.0, 0.0, 1.0],
-        [0.0, 0.0, -1.0],
+def _orth_data(coeffs, multi=False, repeat=1):
+    base_X = [
+        [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0], [0.0, -1.0, 0.0],
+        [0.0, 0.0, 1.0], [0.0, 0.0, -1.0],
     ]
-    y = []
-    for coefficient in coefficients:
-        y.extend([coefficient, -coefficient])
-    return X, y
-
-
-def make_payload(model, data, threshold=None, l1_ratio=None):
-    return {
-        "model": model,
-        "X": data[0],
-        "y": data[1],
-        "threshold": threshold,
-        "l1_ratio": l1_ratio,
-    }
+    base_y = []
+    for c in coeffs:
+        if multi:
+            base_y.extend([[float(c), 0.0], [-float(c), 0.0]])
+        else:
+            base_y.extend([float(c), -float(c)])
+    return base_X * repeat, base_y * repeat
 
 
 def cases():
-    first = case_data([12.0, 4.0, 1.0])
-    second = case_data([9.0, 6.0, 3.0])
-    third = case_data([20.0, 2.0, 1.0])
+    X1, y1 = _orth_data([12.0, 5.0, 1.0])
+    X2, y2 = _orth_data([16.0, 5.0, 1.0], multi=True)
+    X3, y3 = _orth_data([20.0, 4.5, 1.0], repeat=2)
     return [
-        ("ElasticNet pure L1, unequal coefficients", True,
-         make_payload("elastic_net", first, l1_ratio=1.0)),
-        ("ElasticNet pure L1, another coefficient scale", True,
-         make_payload("elastic_net", second, l1_ratio=1.0)),
-        ("ElasticNet pure L1, one large coefficient", True,
-         make_payload("elastic_net", third, l1_ratio=1.0)),
-        ("ElasticNet mixed L1/L2 keeps the mean default", False,
-         make_payload("elastic_net", first, l1_ratio=0.5)),
-        ("LinearRegression default is mean importance", False,
-         make_payload("linear_regression", second)),
-        ("ElasticNet explicit numeric threshold is respected", False,
-         make_payload("elastic_net", third, threshold=0.25, l1_ratio=1.0)),
+        ("ElasticNet l1_ratio=1.0, fit threshold_", True,
+         {"model": "elastic_net", "X": X1, "y": y1, "l1_ratio": 1.0, "alpha": 1.0,
+          "threshold": None, "prefit": False, "fn": "fit"}),
+        ("MultiTaskElasticNet l1_ratio=1 (int), prefit=True, get_support", True,
+         {"model": "multitask_elastic_net", "X": X2, "y": y2, "l1_ratio": 1, "alpha": 1.0,
+          "threshold": None, "prefit": True, "fn": "get_support"}),
+        ("ElasticNetCV l1_ratio=0.99999 (within np.isclose), fit_transform", True,
+         {"model": "elastic_net_cv", "X": X3, "y": y3, "l1_ratio": 0.99999, "alpha": 0.5,
+          "threshold": None, "prefit": False, "fn": "fit_transform"}),
+        ("ElasticNet l1_ratio=0.9999 (outside np.isclose) keeps mean", False,
+         {"model": "elastic_net", "X": X1, "y": y1, "l1_ratio": 0.9999, "alpha": 1.0,
+          "threshold": None, "prefit": False, "fn": "fit"}),
+        ("ElasticNetCV mixed L1/L2 keeps mean", False,
+         {"model": "elastic_net_cv", "X": X3, "y": y3, "l1_ratio": 0.5, "alpha": 1.0,
+          "threshold": None, "prefit": False, "fn": "fit"}),
+        ("LinearRegression default is mean", False,
+         {"model": "linear_regression", "X": X1, "y": y1, "l1_ratio": None, "alpha": 1.0,
+          "threshold": None, "prefit": False, "fn": "fit"}),
+        ("ElasticNet explicit threshold=0.25", False,
+         {"model": "elastic_net", "X": X1, "y": y1, "l1_ratio": 1.0, "alpha": 1.0,
+          "threshold": 0.25, "prefit": False, "fn": "fit"}),
     ]
+
+
+def _make_est(p):
+    from sklearn.linear_model import (
+        ElasticNet, ElasticNetCV, Lasso, LassoCV,
+        LinearRegression, MultiTaskElasticNet, MultiTaskElasticNetCV,
+    )
+    m = p["model"]
+    a = p["alpha"]
+    r = p["l1_ratio"]
+    if m == "elastic_net":
+        return ElasticNet(alpha=a, fit_intercept=False, l1_ratio=r, max_iter=10000, tol=1e-12)
+    if m == "elastic_net_cv":
+        return ElasticNetCV(alphas=[a], fit_intercept=False, l1_ratio=r, cv=2, max_iter=10000, tol=1e-12)
+    if m == "multitask_elastic_net":
+        return MultiTaskElasticNet(alpha=a, fit_intercept=False, l1_ratio=r, max_iter=10000, tol=1e-12)
+    if m == "multitask_elastic_net_cv":
+        return MultiTaskElasticNetCV(alphas=[a], fit_intercept=False, l1_ratio=r, cv=2, max_iter=10000, tol=1e-12)
+    if m == "lasso":
+        return Lasso(alpha=a, fit_intercept=False, max_iter=10000, tol=1e-12)
+    if m == "lasso_cv":
+        return LassoCV(alphas=[a], fit_intercept=False, cv=2, max_iter=10000, tol=1e-12)
+    return LinearRegression(fit_intercept=False)
 
 
 def observed(p):
     from sklearn.feature_selection import SelectFromModel
-    from sklearn.linear_model import ElasticNet, LinearRegression
 
-    if p["model"] == "elastic_net":
-        estimator = ElasticNet(
-            fit_intercept=False,
-            l1_ratio=p["l1_ratio"],
-            max_iter=10000,
-            tol=1e-12,
-        )
+    est = _make_est(p)
+    fn = p["fn"]
+    if p["prefit"]:
+        est.fit(p["X"], p["y"])
+        sel = SelectFromModel(est, threshold=p["threshold"], prefit=True)
     else:
-        estimator = LinearRegression(fit_intercept=False)
-    selector = SelectFromModel(estimator, threshold=p["threshold"])
-    selector.fit(p["X"], p["y"])
-    return float(selector.threshold_)
+        sel = SelectFromModel(est, threshold=p["threshold"], prefit=False)
+        if fn == "fit_transform":
+            return int(sel.fit_transform(p["X"], p["y"]).shape[1])
+        sel.fit(p["X"], p["y"])
+
+    if fn == "get_support":
+        return [bool(v) for v in sel.get_support().tolist()]
+    if fn in ("transform", "fit_transform"):
+        return int(sel.transform(p["X"]).shape[1])
+    return float(sel.threshold_)
 
 
 def expected(p):
-    # SelectFromModel documents: "If None and if the estimator has a parameter
-    # penalty set to l1, either explicitly or implicitly (e.g, Lasso), the value
-    # 1e-5 is used. Otherwise, 'mean' is used by default." ElasticNet with
-    # l1_ratio=1 has exactly an L1 penalty.
-    if p["threshold"] is not None:
-        return float(p["threshold"])
-    if p["model"] == "elastic_net" and p["l1_ratio"] == 1.0:
-        return 1e-5
-
-    # Each OLS coefficient is c_j = dot(X_j, y) / dot(X_j, X_j), because the
-    # columns are orthogonal.
     X, y = p["X"], p["y"]
-    coefficients = []
-    for column in range(len(X[0])):
-        denominator = sum(row[column] ** 2 for row in X)
-        numerator = sum(row[column] * value for row, value in zip(X, y))
-        coefficients.append(numerator / denominator)
+    m = p["model"]
+    alpha = p["alpha"]
+    multi = m in ("multitask_elastic_net", "multitask_elastic_net_cv")
+    ols = []
+    for col in range(len(X[0])):
+        den = sum(r[col] ** 2 for r in X)
+        num = sum(r[col] * (val[0] if multi else val) for r, val in zip(X, y))
+        ols.append(num / den)
 
-    if p["model"] == "linear_regression":
-        importances = [abs(c) for c in coefficients]
+    if m == "linear_regression":
+        imps = [abs(c) for c in ols]
+    elif m in ("lasso", "lasso_cv"):
+        imps = [max(0.0, abs(c) - 3.0 * alpha) for c in ols]
     else:
-        # For mixed ElasticNet with default alpha=1, coordinatewise stationarity
-        # on this design gives |w_j| = max(|c_j|-3*r, 0) / (1+3*(1-r)),
-        # where r is l1_ratio. The mean threshold is the mean of these values.
-        ratio = p["l1_ratio"]
-        importances = [
-            max(0.0, abs(c) - 3.0 * ratio) / (1.0 + 3.0 * (1.0 - ratio))
-            for c in coefficients
-        ]
-    return sum(importances) / len(importances)
+        r = float(p["l1_ratio"])
+        imps = [max(0.0, abs(c) - 3.0 * alpha * r) / (1.0 + 3.0 * alpha * (1.0 - r)) for c in ols]
+
+    enet_models = ("elastic_net", "elastic_net_cv", "multitask_elastic_net", "multitask_elastic_net_cv")
+    thr = p["threshold"]
+    if thr is None:
+        if m in ("lasso", "lasso_cv") or (
+            m in enet_models and math.isclose(float(p["l1_ratio"]), 1.0, rel_tol=1e-5, abs_tol=1e-8)
+        ):
+            t_val = 1e-5
+        else:
+            t_val = sum(imps) / len(imps)
+    elif thr == "mean":
+        t_val = sum(imps) / len(imps)
+    elif thr == "median":
+        s = sorted(imps)
+        t_val = s[1]
+    else:
+        t_val = float(thr)
+
+    mask = [imp >= t_val for imp in imps]
+    fn = p["fn"]
+    if fn == "get_support":
+        return mask
+    if fn in ("transform", "fit_transform"):
+        return sum(mask)
+    return t_val
+
+
+def same(a, b):
+    if isinstance(a, float) and isinstance(b, float):
+        return abs(a - b) <= 1e-5 * max(1.0, abs(a), abs(b))
+    return a == b

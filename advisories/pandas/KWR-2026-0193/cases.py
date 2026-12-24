@@ -1,70 +1,75 @@
-"""A masked take can leave .at writing to a stale cached column in pandas 1.1.1."""
+"""NDFrame.take consolidates without clearing _item_cache, leaving .at writing to a stale Series."""
 
 
 def cases():
     return [
-        (
-            "separate object blocks, cached column, then mask",
-            True,
-            {"split": True, "code": ["a"], "key": [0], "new": "A",
-             "cache": True, "mask": True},
-        ),
-        (
-            "same trigger with different values",
-            True,
-            {"split": True, "code": ["x"], "key": [5], "new": "B",
-             "cache": True, "mask": True},
-        ),
-        (
-            "same trigger with two selected rows",
-            True,
-            {"split": True, "code": ["a", "b"], "key": [0, 0], "new": "A",
-             "cache": True, "mask": True},
-        ),
-        (
-            "no take when the mask selection is omitted",
-            False,
-            {"split": True, "code": ["a"], "key": [0], "new": "A",
-             "cache": True, "mask": False},
-        ),
-        (
-            "no stale target-column cache",
-            False,
-            {"split": True, "code": ["a"], "key": [0], "new": "A",
-             "cache": False, "mask": True},
-        ),
-        (
-            "ordinary consolidated frame",
-            False,
-            {"split": False, "code": ["a"], "key": [0], "new": "A",
-             "cache": True, "mask": True},
-        ),
+        ("object split blocks, cached column, mask, .at", True,
+         {"dtype": "object", "split": True, "diff_dtype": False, "cache": True,
+          "trigger": "mask", "write": "at", "read": "to_numpy", "old": "a", "new": "A"}),
+        ("int64 split blocks, cached column, take, .at", True,
+         {"dtype": "int64", "split": True, "diff_dtype": False, "cache": True,
+          "trigger": "take", "write": "at", "read": "iloc", "old": 1, "new": 99}),
+        ("float64 split blocks, cached column, iloc list, .at", True,
+         {"dtype": "float64", "split": True, "diff_dtype": False, "cache": True,
+          "trigger": "iloc_list", "write": "at", "read": "to_numpy", "old": 1.5, "new": 9.5}),
+        ("different dtypes cannot consolidate together", False,
+         {"dtype": "object", "split": True, "diff_dtype": True, "cache": True,
+          "trigger": "mask", "write": "at", "read": "to_numpy", "old": "a", "new": "A"}),
+        ("no take-based selection before .at", False,
+         {"dtype": "int64", "split": True, "diff_dtype": False, "cache": True,
+          "trigger": "none", "write": "at", "read": "to_numpy", "old": 1, "new": 99}),
+        ("assigning with .loc instead of .at", False,
+         {"dtype": "object", "split": True, "diff_dtype": False, "cache": True,
+          "trigger": "mask", "write": "loc", "read": "to_numpy", "old": "a", "new": "A"}),
     ]
 
 
-def observed(p):
+def _make_df(p):
     import pandas as pd
 
+    dtype = p["dtype"]
+    c1 = [p["old"], p["old"]]
+    c2 = ["k", "k"] if dtype == "object" else ([10, 10] if dtype == "int64" else [10.0, 10.0])
     if p["split"]:
-        # Inserting another object column leaves two separate object blocks.
-        df = pd.DataFrame({"code": p["code"]})
-        df["startdate"] = pd.Series(p["key"], dtype=object)
+        df = pd.DataFrame({"c1": pd.Series(c1, dtype=dtype)})
+        if p.get("diff_dtype", False):
+            other_dtype = "int64" if dtype != "int64" else "float64"
+            df["c2"] = pd.Series([10, 10], dtype=other_dtype)
+        else:
+            df["c2"] = pd.Series(c2, dtype=dtype)
     else:
-        df = pd.DataFrame({"code": p["code"], "startdate": p["key"]})
+        df = pd.DataFrame({"c1": pd.Series(c1, dtype=dtype), "c2": pd.Series(c2, dtype=dtype)})
+    return df
 
+
+def observed(p):
+    df = _make_df(p)
     if p["cache"]:
-        # Public column access populates DataFrame's cached Series for "code".
-        df["code"] == p["new"]
-    if p["mask"]:
-        # This row selection performs the take that exposes the stale cache.
-        df[df["startdate"] == p["key"][0]]
+        _ = df["c1"]
+    trig = p["trigger"]
+    if trig == "mask":
+        _ = df[df["c2"] == df["c2"].iloc[0]]
+    elif trig == "take":
+        _ = df.take([0])
+    elif trig == "iloc_list":
+        _ = df.iloc[[0]]
+    elif trig == "loc_mask":
+        _ = df.loc[df["c2"] == df["c2"].iloc[0]]
+    elif trig == "head":
+        _ = df.head(1)
 
-    df.at[0, "code"] = p["new"]
-    return str(df.to_numpy()[0, 0])
+    w = p["write"]
+    if w == "at":
+        df.at[0, "c1"] = p["new"]
+    elif w == "iat":
+        df.iat[0, 0] = p["new"]
+    elif w == "loc":
+        df.loc[0, "c1"] = p["new"]
+
+    r = p.get("read", "to_numpy")
+    val = df.iloc[0, 0] if r == "iloc" else df.to_numpy()[0, 0]
+    return str(val) if p["dtype"] == "object" else float(val)
 
 
 def expected(p):
-    # The .at documentation says it can "get or set a single value in a
-    # DataFrame or Series". The unconditional write immediately above must
-    # therefore be visible in the materialized frame, regardless of caching.
-    return p["new"]
+    return str(p["new"]) if p["dtype"] == "object" else float(p["new"])

@@ -1,10 +1,10 @@
 id = "KWR-2026-0068"
 package = "pandas"
-title = "DataFrame.value_counts(dropna=False) reports a real category instead of null for a PyArrow dictionary column"
-symbols = ["pandas.DataFrame.value_counts"]
-condition = "value_counts is called with dropna=False on at least two grouping columns (the default when subset is omitted on a multi-column frame), including a PyArrow dictionary column that contains a null."
-consequence = "The returned MultiIndex labels a null in the dictionary column as a real category (e.g. 'd1'), misrepresenting that row combination; it can also be merged with a genuine row for that category when all the other grouping values match."
-workaround = "Convert the PyArrow dictionary column to object or a NumPy-backed string dtype before calling value_counts; if a pandas Categorical is wanted, convert to object/string first and then to Categorical."
+title = "DataFrame.value_counts and groupby with dropna=False mislabel nulls in PyArrow dictionary columns"
+symbols = ["pandas.DataFrame.value_counts", "pandas.DataFrame.groupby"]
+condition = "value_counts(dropna=False) or groupby(..., dropna=False) groups by at least two columns, including a PyArrow string dictionary column (ordered or unordered) that contains at least one null."
+consequence = "Nulls in the dictionary column are silently labeled as a real category (or dropped entirely when all values are null), merging distinct groups and corrupting counts or aggregates."
+workaround = "Cast the PyArrow dictionary column to string[pyarrow] or object before calling value_counts or groupby."
 keywords = { dropna = false }
 kind = "wrong rows or labels"
 typical = "rare"

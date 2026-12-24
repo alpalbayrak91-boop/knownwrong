@@ -1,10 +1,10 @@
 id = "KWR-2026-0060"
 package = "xarray"
-title = "xarray.corr omits the complex conjugate in the covariance, so nontrivially complex correlations can be wrong"
-symbols = ["xarray.corr"]
-condition = "The affected release forms the covariance as sum(u*v) without conjugating either centered input. Self-correlation fails whenever u = x - x.mean() has a nonzero imaginary part; distinct complex inputs can also be affected."
-consequence = "The coefficient can have the wrong magnitude and phase and may itself be complex: self-correlation need not be 1, and proportional purely imaginary arrays can return -1 instead of 1, with no warning."
-workaround = "Set u = x - x.mean(dim) and v = y - y.mean(dim), then compute (u.conj() * v).sum(dim) / np.sqrt((abs(u)**2).sum(dim) * (abs(v)**2).sum(dim))."
+title = "xarray.corr and xarray.cov omit the complex conjugate, giving wrong results for complex DataArrays"
+symbols = ["xarray.corr", "xarray.cov"]
+condition = "xarray.corr or xarray.cov is called on complex DataArrays whose centered inputs u = x - mean(x) and v = y - mean(y) (over jointly valid entries) both have non-zero imaginary parts such that sum(Im(u) * Im(v)) != 0 or both cross-terms sum(Re(u) * Im(v)) and sum(Im(u) * Re(v)) are non-zero."
+consequence = "The covariance and correlation silently return the wrong real part and magnitude under either conjugation convention; self-correlation need not equal 1, and proportional purely imaginary arrays return -1 instead of 1, with no warning."
+workaround = "Mask jointly valid entries, center u = x - x.mean(dim) and v = y - y.mean(dim), and compute (u.conj() * v).sum(dim) / (n - ddof) for cov or divide by np.sqrt((abs(u)**2).sum(dim) * (abs(v)**2).sum(dim)) for corr."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/7340"

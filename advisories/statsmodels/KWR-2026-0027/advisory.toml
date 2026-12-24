@@ -1,11 +1,10 @@
 id = "KWR-2026-0027"
 package = "statsmodels"
-title = "combine_effects with method_re='pm' returns tau2=0 when tau2_start is above the positive root"
+title = "combine_effects returns tau2=0 for method_re 'iterated' or 'pm' when tau2_start exceeds root"
 symbols = ["statsmodels.stats.meta_analysis.combine_effects"]
-condition = "method_re='pm' and tau2_start is strictly greater than the positive solution of the Paule-Mandel equation Q(tau2) = k - 1 (which exists when Q(0) > k - 1); the iteration then sees a negative estimating error at a positive tau2 and resets tau2 to 0."
+condition = "method_re is 'iterated' (the default) or 'pm', Q(0) > k - 1 so a positive Paule-Mandel root exists, and tau2_start is above that root (or an iterate overshoots/rounds past it under tight atol). Because ee < 0 is checked before tolerance, tau2 resets to 0."
 consequence = "The between-study variance collapses to 0, so the random-effects standard error and confidence interval are far too narrow and the heterogeneity is silently reported as absent."
-workaround = "Pass tau2_start=0 (or any value at or below the root) so the iteration approaches the root from below."
-keywords = { method_re = "pm" }
+workaround = "Solve Q(tau2) = k - 1 directly with scipy.optimize.brentq (passing tau2_start=0 avoids starting above the root, but iterates can still overshoot or round past it)."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/statsmodels/statsmodels/issues/12144"
