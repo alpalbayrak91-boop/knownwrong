@@ -1,40 +1,95 @@
-"""pandas rolling max on a non-nanosecond DatetimeIndex can ignore the window."""
+"""pandas time-based rolling() treats window size as nanoseconds on non-ns datetime index or 'on' column."""
+import math
 
 
 def cases():
     return [
-        ("max, unit s, 4D window", True, {"unit": "s", "window": "4D"}),
-        ("max, unit ms, 2D window", True, {"unit": "ms", "window": "2D"}),
-        ("max, unit us, 3D window", True, {"unit": "us", "window": "3D"}),
-        ("max, unit ns, 4D window", False, {"unit": "ns", "window": "4D"}),
-        ("max, unit ns, 2D window", False, {"unit": "ns", "window": "2D"}),
-        ("max, unit s, 20D window covers everything", False, {"unit": "s", "window": "20D"}),
+        ("max, unit s, 4D window", True,
+         {"unit": "s", "window_days": 4, "days": 10, "op": "max", "container": "series", "win_type": "timedelta", "tz": None}),
+        ("sum, unit ms, 2D window, df on=", True,
+         {"unit": "ms", "window_days": 2, "days": 8, "op": "sum", "container": "df_on", "win_type": "str", "tz": None}),
+        ("mean, unit us, 3D window, tz UTC", True,
+         {"unit": "us", "window_days": 3, "days": 10, "op": "mean", "container": "df_index", "win_type": "str", "tz": "UTC"}),
+        ("max, unit ns, 4D window", False,
+         {"unit": "ns", "window_days": 4, "days": 10, "op": "max", "container": "series", "win_type": "timedelta", "tz": None}),
+        ("sum, unit ns, 2D window", False,
+         {"unit": "ns", "window_days": 2, "days": 8, "op": "sum", "container": "df_on", "win_type": "str", "tz": None}),
+        ("max, unit s, 20D window covers everything", False,
+         {"unit": "s", "window_days": 20, "days": 10, "op": "max", "container": "series", "win_type": "timedelta", "tz": None}),
     ]
 
 
+def _values_for(op, days):
+    if days == 0:
+        return []
+    if op == "min":
+        return [0.0] + [1.0] * (days - 1)
+    if op == "median":
+        k = min(3, days)
+        return [10.0] * k + [0.0] * (days - k)
+    return [1.0] + [0.0] * (days - 1)
+
+
 def expected(p):
-    # The series is 0 on every day of 2023-01-01..2023-01-10 except 1 on the first day.
-    # A time-based rolling window of W days at day d covers the days in (d - W, d]
-    # (left-open, right-closed, as documented for time-based windows), so the max is 1
-    # while the first day is still inside the window and 0 afterwards.
-    days = 10
-    window_days = int(p["window"].rstrip("D"))
-    values = [1] + [0] * (days - 1)
+    # Daily timestamps from 2023-01-01; left-open, right-closed window of W days covers (d - W, d],
+    # i.e. indices [max(0, i - W + 1), i + 1).
+    days = p["days"]
+    w = p["window_days"]
+    op = p["op"]
+    values = _values_for(op, days)
     out = []
     for i in range(days):
-        lo = max(0, i - window_days + 1)
-        out.append(max(values[lo:i + 1]))
+        lo = max(0, i - w + 1)
+        chunk = values[lo:i + 1]
+        n = len(chunk)
+        if op == "max":
+            out.append(max(chunk))
+        elif op == "min":
+            out.append(min(chunk))
+        elif op == "sum":
+            out.append(float(sum(chunk)))
+        elif op == "mean":
+            out.append(sum(chunk) / n)
+        elif op == "count":
+            out.append(float(n))
+        elif op == "std":
+            if n < 2:
+                out.append(None)
+            else:
+                m = sum(chunk) / n
+                out.append(math.sqrt(sum((x - m) ** 2 for x in chunk) / (n - 1)))
+        elif op == "var":
+            if n < 2:
+                out.append(None)
+            else:
+                m = sum(chunk) / n
+                out.append(sum((x - m) ** 2 for x in chunk) / (n - 1))
+        elif op == "median":
+            s = sorted(chunk)
+            mid = n // 2
+            out.append(s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2.0)
     return out
+
+
+def _apply_rolling(r, op):
+    return getattr(r, op)()
 
 
 def observed(p):
     import pandas as pd
-    dates = pd.date_range("2023-01-01", "2023-01-10")
+    dates = pd.date_range("2023-01-01", periods=p["days"], freq="1D", tz=p.get("tz"))
     if p["unit"] != "ns":
-        # as_unit is the public way to build a non-nanosecond index on releases
-        # that predate the date_range(unit=...) keyword.
         dates = dates.as_unit(p["unit"])
-    series = pd.Series(0, index=dates)
-    series.iloc[0] = 1
-    result = series.rolling(pd.Timedelta(p["window"])).max()
-    return [int(v) for v in result.tolist()]
+    vals = _values_for(p["op"], p["days"])
+    win = pd.Timedelta(days=p["window_days"]) if p.get("win_type", "timedelta") == "timedelta" else f"{p['window_days']}D"
+    container = p.get("container", "series")
+    if container == "series":
+        obj = pd.Series(vals, index=dates, dtype="float64")
+        res = _apply_rolling(obj.rolling(win), p["op"])
+    elif container == "df_index":
+        obj = pd.DataFrame({"x": vals}, index=dates, dtype="float64")
+        res = _apply_rolling(obj.rolling(win), p["op"])["x"]
+    else:
+        obj = pd.DataFrame({"ts": dates, "x": pd.Series(vals, dtype="float64")})
+        res = _apply_rolling(obj.rolling(win, on="ts"), p["op"])["x"]
+    return [None if (v != v) else float(v) for v in res.tolist()]

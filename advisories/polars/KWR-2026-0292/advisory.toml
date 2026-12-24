@@ -1,10 +1,11 @@
 id = "KWR-2026-0292"
 package = "polars"
-title = "Polars head(n) after group_by().map_groups() returns all rows instead of n when slice_pushdown is on"
-symbols = ["polars.LazyFrame.head"]
-condition = "A LazyFrame group_by(..., maintain_order=True).map_groups(...) result is followed by head(n), where n is an integer with 0 < n below the output row count, and collect() uses the default slice_pushdown optimization."
-consequence = "The result silently contains every output row instead of the requested prefix, and the valid-looking extra rows can inflate downstream counts and aggregates."
-workaround = "On an affected release, collect the query with collect(slice_pushdown=False)."
+title = "Slice ops after LazyFrame.group_by().map_groups() are ignored when slice_pushdown is enabled"
+symbols = ["polars.LazyFrame.head", "polars.LazyFrame.tail", "polars.LazyFrame.slice", "polars.LazyFrame.limit", "polars.LazyFrame.first", "polars.LazyFrame.last", "polars.lazyframe.group_by.LazyGroupBy.map_groups"]
+condition = "A LazyFrame calls head(n), limit(n), tail(n), slice(offset, length), first(), or last() after group_by(...).map_groups(...) with default slice_pushdown=True, and the requested slice selects a strict non-empty subset of the groups."
+consequence = "The pushed slice is ignored and every group is returned instead of the requested subset, silently inflating downstream row counts and aggregates."
+workaround = "Collect the query with collect(slice_pushdown=False)."
+limits = "On Polars 1.17.0 (the fix), the pushed slice cuts groups rather than output rows, so multi-row groups can return extra rows, and empty slices such as head(0) or slice(0, 0) panic; random tests cover one-row groups and non-empty slices."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/20002"

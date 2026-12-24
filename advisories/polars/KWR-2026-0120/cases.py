@@ -1,41 +1,71 @@
-"""polars: lazy select(pl.len()) after a select mixing first() and a plain column returns 1."""
+"""polars: lazy select(pl.len()) after a select mixing a scalar named like the input's last column and a full-height column returns 1."""
 
 
 def cases():
+    # Before Polars 1.16.0, only placing the scalar expression last triggered
+    # this bug (see measured.json); keep trigger=True cases in col-first order
+    # so they hold on every affected release from 0.20.5 through 1.17.0.
     return [
-        ("first + col, len, 3 rows", True, {"n": 3, "exprs": ["first", "col"]}),
-        ("first + col, len, 5 rows", True, {"n": 5, "exprs": ["first", "col"]}),
-        ("col + first, len, 4 rows", True, {"n": 4, "exprs": ["col", "first"]}),
-        ("first + col, len, 2 rows", True, {"n": 2, "exprs": ["first", "col"]}),
-        ("first + col, len, 1 row is already 1", False, {"n": 1, "exprs": ["first", "col"]}),
-        ("only col, len", False, {"n": 3, "exprs": ["col"]}),
-        ("col + col, len", False, {"n": 4, "exprs": ["col", "col"]}),
-        ("first + col, len on original frame", False, {"n": 3, "exprs": ["first", "col"], "direct": True}),
+        ("col + first, len, 4 rows", True,
+         {"n": 4, "exprs": ["col", "first"], "scalar": "first"}),
+        ("col + sum, len, 5 rows", True,
+         {"n": 5, "exprs": ["col", "scalar"], "scalar": "sum"}),
+        ("col + max, len, 3 rows", True,
+         {"n": 3, "exprs": ["col", "scalar"], "scalar": "max"}),
+        ("col + first, len, 2 rows", True,
+         {"n": 2, "exprs": ["col", "first"], "scalar": "first"}),
+        ("col + first, streaming, 3 rows", True,
+         {"n": 3, "exprs": ["col", "first"], "scalar": "first", "streaming": True}),
+        ("first + col, len, 1 row is already 1", False,
+         {"n": 1, "exprs": ["first", "col"], "scalar": "first"}),
+        ("scalar aliased away from last column", False,
+         {"n": 4, "exprs": ["col", "first"], "scalar": "first", "alias_scalar": True}),
+        ("2-col input where scalar is not last col", False,
+         {"n": 4, "exprs": ["col", "first"], "scalar": "first", "two_cols": True}),
+        ("only col, len", False,
+         {"n": 3, "exprs": ["col"]}),
+        ("first + col, len on original frame", False,
+         {"n": 3, "exprs": ["first", "col"], "direct": True}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    lf = pl.LazyFrame({"a": list(range(p["n"]))})
+    data = {"a": list(range(p["n"]))}
+    if p.get("two_cols"):
+        data["c"] = list(range(10, 10 + p["n"]))
+    lf = pl.LazyFrame(data)
     if p.get("direct"):
         return int(lf.select(pl.len()).collect().item())
 
+    scalar_kind = p.get("scalar", "first")
     exprs = []
     for i, e in enumerate(p["exprs"]):
-        if e == "first":
-            exprs.append(pl.first("a"))
+        if e in ("first", "scalar"):
+            if scalar_kind == "first":
+                ex = pl.first("a")
+            elif scalar_kind == "last":
+                ex = pl.last("a")
+            elif scalar_kind == "sum":
+                ex = pl.sum("a")
+            elif scalar_kind == "max":
+                ex = pl.max("a")
+            else:
+                ex = pl.lit(1).alias("a")
+            if p.get("alias_scalar"):
+                ex = ex.alias("s_out")
+            exprs.append(ex)
         else:
-            # distinct output names so the projection is valid on every release
-            exprs.append(pl.col("a").alias("b" if i == 0 else "b%d" % i))
+            exprs.append(pl.col("a").alias("b" if i == 0 else f"b{i}"))
     q = lf.select(*exprs)
-    return int(q.select(pl.len()).collect().item())
+    kw = {}
+    if p.get("streaming"):
+        kw["streaming"] = True
+    if p.get("no_opt"):
+        kw["no_optimization"] = True
+    return int(q.select(pl.len()).collect(**kw).item())
 
 
 def expected(p):
-    # pl.len() is the number of rows of the frame it is called on. The intermediate
-    # select mixes an aggregation (first) with a plain column expression, so it is
-    # not a pure aggregation: it keeps one row per input row (the first value is
-    # broadcast), hence the frame still has n rows and len() must be n.
-    # A select containing only plain columns also has n rows.
     return p["n"]

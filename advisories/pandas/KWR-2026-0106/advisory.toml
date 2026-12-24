@@ -1,11 +1,11 @@
 id = "KWR-2026-0106"
 package = "pandas"
-title = "pandas.read_csv leaves decimal-comma numbers as strings with python engine, usecols and parse_dates"
-symbols = ["pandas.read_csv"]
-condition = "With engine='python', names, header=None and decimal=',', usecols drops the first column while retaining the quoted decimal-comma field and a later column listed in parse_dates. The parser uses post-usecols positions on the unfiltered row, skipping decimal conversion and returning the numeric field as text."
-consequence = "The selected numeric column contains plausible-looking strings such as '-9,1' instead of floats, so a quick print can look fine while later sums concatenate values instead of adding them."
-workaround = "Use engine='c' with the same options, or replace ',' with '.' in the affected column and cast it to float after reading."
-keywords = { engine = "python", decimal = "," }
+title = "read_csv/read_table with engine='python', usecols and parse_dates skips decimal/thousands conversion"
+symbols = ["pandas.read_csv", "pandas.read_table"]
+condition = "With engine='python', usecols selects a subset of columns, parse_dates includes at least one column, and a selected numeric column formatted with a non-default decimal or thousands separator has its original 0-based file index equal to the post-usecols 0-based position of a parse_dates column."
+consequence = "The parser registers the post-usecols date index against unfiltered column positions, skipping decimal and thousands conversion on the colliding column; decimal-comma values stay strings, while thousands='.' values like '1.234' silently parse as floats off by 1000x."
+workaround = "Use engine='c', or read without parse_dates and convert the date column afterward with pd.to_datetime()."
+keywords = { engine = "python" }
 kind = "wrong conversion"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/35873"

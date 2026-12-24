@@ -1,10 +1,11 @@
 id = "KWR-2026-0266"
 package = "polars"
-title = "LazyFrame.filter wrongly returns no rows for nulls after value_counts().unnest() when names collide"
-symbols = ["polars.LazyFrame.filter"]
-condition = "A LazyFrame uses .select(pl.col(c).value_counts()).unnest(c), so the struct column and its unnested value field are both named c, the source contains nulls, and .filter(pl.col(c).is_null()) is applied before .collect(). The optimizer pushes the null test above the unnest, where it tests the non-null struct rather than its value field."
-consequence = "An analyst sees an empty DataFrame instead of the null value-count row, with no error to distinguish the optimizer bug from data that genuinely contains no nulls."
-workaround = "Collect before filtering, or alias the value_counts struct to a different name before unnesting so the struct and value-field names no longer collide."
+title = "LazyFrame.filter after unnest returns wrong rows when a filter uses a colliding struct column name"
+symbols = ["polars.LazyFrame.filter", "polars.LazyFrame.unnest", "polars.Expr.value_counts"]
+condition = "A LazyFrame calls unnest(c) on a struct column containing a field also named c, then calls filter() on c with ==, !=, is_null, or is_not_null before collect() with default predicate_pushdown=True, and at least one row matches the value or is null."
+consequence = "The optimizer pushes the filter above unnest and evaluates it on the struct column instead of the unnested field, silently returning empty or wrong rows."
+workaround = "Collect with collect(predicate_pushdown=False), or alias/rename the struct column before calling unnest() so its name does not match any field inside it."
+limits = "Ordering comparisons (<=, >=), is_in, and boolean equality on the colliding column raise an error instead of returning wrong rows. Random tests cover value_counts(), pl.struct(), and struct columns."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/19632"

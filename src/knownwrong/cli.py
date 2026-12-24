@@ -180,6 +180,10 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
         print("--sampler needs exactly one --ids", file=sys.stderr)
         return 2
     bad = 0
+    for a in todo if args.ids else ():
+        if not (a.path / "rule.py").exists() or not a.measured:
+            print(f"{a.id}: nothing tested, {'measured.json' if (a.path / 'rule.py').exists() else 'rule.py'} is missing")
+            bad += 1
     for package in sorted({a.package for a in todo}):
         group = [a for a in todo if a.package == package]
         for aid, res in measure.test_rules(package, group, args.n, args.seed, args.sampler and Path(args.sampler)).items():

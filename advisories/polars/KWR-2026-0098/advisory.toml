@@ -1,11 +1,11 @@
 id = "KWR-2026-0098"
 package = "polars"
-title = "Polars optimized in-memory engine returns the wrong row after slice on a maintain_order join"
+title = "Optimized join slices before sorting when maintain_order is set"
 symbols = ["polars.LazyFrame.join"]
-condition = "With the default optimized in-memory engine, slice pushdown through a join with maintain_order=\"left_right\" can slice the right join input instead of the left-ordered join result, so the wrong rows are returned when the two differ."
-consequence = "The query silently returns a different row than the unoptimized or streaming engine, so a slice after an ordered join can hand back the wrong record with no error."
-workaround = "Collect with optimizations=pl.QueryOptFlags.none(), or use engine=\"streaming\", or materialize the join before slicing."
-keywords = { maintain_order = "left_right" }
+condition = "With the default optimizer (in-memory, or streaming for full right_left joins), a lazy inner or full join with maintain_order set (left, right, left_right, or right_left) takes a partial slice, head, or tail when requested order differs from internal join order."
+consequence = "The query silently slices the join tuples before sorting them to maintain order, returning different rows than the unoptimized engine with no error."
+workaround = "Collect with optimizations=pl.QueryOptFlags.none(), or materialize the join before slicing."
+right_by_chance = "A slice can return the right rows by coincidence when overlapping positions match in both the internal and requested orders (for example, slicing the middle element of a reversed 3-row join)."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28419"

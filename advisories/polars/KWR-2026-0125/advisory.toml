@@ -1,10 +1,27 @@
 id = "KWR-2026-0125"
 package = "polars"
-title = "polars str.slice(offset != 0) and str.tail() make min()/max()/sort() return wrong values on sorted input"
-symbols = ["polars.Series.min", "polars.Series.max", "polars.Series.sort"]
-condition = "On an ascending-sorted string Series, a scalar str.slice(offset, length) with offset != 0 or scalar str.tail(n) retains the input's SORTED_ASC flag even though the substring values need not be sorted. The stale flag makes min()/max() use an endpoint fast path and sort() skip sorting."
-consequence = "An analyst gets a plausible but incorrect extremum, or a column that remains unsorted after sort(), without an error or warning."
-workaround = "Rebuild the transformed values as pl.Series(s.to_list()) before min()/max()/sort() so the stale sorted flag is not inherited."
+title = "polars str.slice(offset != 0) and str.tail() leave a stale sorted flag on sorted strings"
+symbols = [
+    "polars.Series.min",
+    "polars.Series.max",
+    "polars.Series.sort",
+    "polars.Series.arg_min",
+    "polars.Series.arg_max",
+    "polars.Series.is_sorted",
+    "polars.Series.top_k",
+    "polars.Series.bottom_k",
+    "polars.Expr.min",
+    "polars.Expr.max",
+    "polars.Expr.sort",
+    "polars.Expr.arg_min",
+    "polars.Expr.arg_max",
+    "polars.Expr.top_k",
+    "polars.Expr.bottom_k",
+    "polars.DataFrame.sort",
+]
+condition = "A sorted string Series or column (ascending or descending) is sliced with a scalar non-zero offset in str.slice or scalar str.tail, breaking the original order, then passed to min, max, sort, arg_min, arg_max, is_sorted, top_k, or bottom_k."
+consequence = "The stale sortedness flag makes min, max, arg_min, arg_max, top_k, and bottom_k return wrong values, is_sorted report True on unsorted data, and sort skip sorting without warning."
+workaround = "Rebuild the sliced Series with pl.Series(s.name, s.to_list(), dtype=pl.String) before calling order-dependent methods so the stale sortedness flag is dropped."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28559"

@@ -2,12 +2,14 @@ id = "KWR-2026-0169"
 package = "scipy"
 title = "scipy.stats.spearmanr returns scalar NaN instead of a matrix when one of the first two columns is constant"
 symbols = ["scipy.stats.spearmanr"]
-condition = "With b=None and axis=0, pass a finite 2-D input with at least two rows and more than two columns, where column 0 or column 1 is constant. The affected constant-input check inspects only those two columns and collapses the statistic to scalar NaN instead of returning the full correlation matrix."
-consequence = "The bare NaN looks like the expected undefined result for a constant input, so valid correlations among the other columns vanish without an obvious sign that the output shape is wrong."
-workaround = "Call spearmanr on pairs of nonconstant columns and assemble the matrix, filling correlations involving constant columns with NaN."
+condition = "With a 2-D input having more than two variables (with b=None or b supplied, and axis=0 or axis=1), if variable 0 or variable 1 is constant, affected releases emit ConstantInputWarning and return scalar NaN instead of the full correlation matrix."
+consequence = "The scalar NaN replaces the full correlation matrix so valid correlations among other variables are lost, though ConstantInputWarning is always emitted on the call."
+workaround = "Call spearmanr on pairs of nonconstant variables and assemble the matrix, filling correlations involving constant variables with NaN."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/22816"
 fixes = ["https://github.com/scipy/scipy/pull/24162"]
 reported = 2025-04-08
 fixed = 2025-12-26
+withdrawn = "2026-12-24T00:00:00Z"
+withdrawn_reason = "Not silent: every affected call unconditionally emits ConstantInputWarning before returning scalar NaN."

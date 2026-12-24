@@ -1,43 +1,81 @@
-"""polars.LazyFrame.join_where evaluates non-elementwise predicates per batch in the in-memory engine."""
+"""polars join_where / cross+filter evaluates non-elementwise predicates per batch in the in-memory engine."""
 
 
 def cases():
     return [
-        ("a == len, 4 rows", True, {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len"}),
-        ("a == len, 5 rows", True, {"a": [0, 1, 2, 3, 9], "b": [0, 1, 2, 3, 9], "pred": "len"}),
-        ("a == len, 6 rows", True, {"a": [0, 1, 2, 3, 4, 36], "b": [0, 1, 2, 3, 4, 36], "pred": "len"}),
-        ("a == b, elementwise", False, {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "eq"}),
-        ("a < b, elementwise", False, {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "lt"}),
-        ("a == len, single row", False, {"a": [1], "b": [1], "pred": "len"}),
+        ("join_where a == len, 4x4", True,
+         {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len"}),
+        ("join_where a < len, 4x4", True,
+         {"a": [1, 5, 10, 20], "b": [1, 2, 3, 4], "pred": "lt_len"}),
+        ("cross+filter a == len, 2x3", True,
+         {"a": [2, 6], "b": [1, 2, 6], "pred": "len", "mode": "cross_filter"}),
+        ("eager DataFrame.join_where a == len", True,
+         {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len", "mode": "eager"}),
+        ("join_where a == a.n_unique(), 4x4", True,
+         {"a": [1, 2, 3, 4], "b": [1, 2, 3, 4], "pred": "nunique"}),
+        ("a == b, elementwise", False,
+         {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "eq"}),
+        ("a < b, elementwise", False,
+         {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "lt"}),
+        ("a == len, single row 1x1", False,
+         {"a": [1], "b": [1], "pred": "len"}),
+        ("streaming engine", False,
+         {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len", "engine": "streaming"}),
+        ("cross+filter with maintain_order=left", False,
+         {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len", "mode": "cross_filter", "maintain_order": "left"}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    left = pl.LazyFrame({"a": p["a"]})
-    right = pl.LazyFrame({"b": p["b"]})
-    if p["pred"] == "len":
+    pred = p["pred"]
+    if pred == "len":
         cond = pl.col("a") == pl.len()
-    elif p["pred"] == "eq":
+    elif pred == "lt_len":
+        cond = pl.col("a") < pl.len()
+    elif pred == "nunique":
+        cond = pl.col("a") == pl.col("a").n_unique()
+    elif pred == "eq":
         cond = pl.col("a") == pl.col("b")
     else:
         cond = pl.col("a") < pl.col("b")
-    out = left.join_where(right, cond).collect(engine="in-memory")
+
+    mode = p.get("mode", "join_where")
+    if mode == "eager":
+        out = pl.DataFrame({"a": p["a"]}).join_where(pl.DataFrame({"b": p["b"]}), cond)
+    else:
+        left = pl.LazyFrame({"a": p["a"]})
+        right = pl.LazyFrame({"b": p["b"]})
+        if mode == "cross_filter":
+            kw_j = {"how": "cross"}
+            if p.get("maintain_order") is not None:
+                kw_j["maintain_order"] = p["maintain_order"]
+            q = left.join(right, **kw_j).filter(cond)
+        else:
+            q = left.join_where(right, cond)
+        engine = p.get("engine", "in-memory")
+        out = q.collect(engine=engine)
     return sorted([int(a), int(b)] for a, b in zip(out["a"].to_list(), out["b"].to_list()))
 
 
 def expected(p):
-    # join_where is documented as a cross join followed by a filter, so the predicate is
-    # evaluated over the full cross product: pl.len() is the total number of rows in the
-    # joined frame, i.e. len(a) * len(b).
-    n = len(p["a"]) * len(p["b"])
+    # join_where / cross+filter is defined as a cross join followed by a filter over
+    # the full cross product of length len(a) * len(b).
+    a_vals, b_vals = p["a"], p["b"]
+    n = len(a_vals) * len(b_vals)
+    nuniq = len(set(a_vals)) if b_vals else 0
     rows = []
-    for a in p["a"]:
-        for b in p["b"]:
-            if p["pred"] == "len":
+    for a in a_vals:
+        for b in b_vals:
+            pred = p["pred"]
+            if pred == "len":
                 keep = a == n
-            elif p["pred"] == "eq":
+            elif pred == "lt_len":
+                keep = a < n
+            elif pred == "nunique":
+                keep = a == nuniq
+            elif pred == "eq":
                 keep = a == b
             else:
                 keep = a < b

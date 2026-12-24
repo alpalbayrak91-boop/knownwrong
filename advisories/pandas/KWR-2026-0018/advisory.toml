@@ -1,11 +1,12 @@
 id = "KWR-2026-0018"
 package = "pandas"
-title = "resample(...).interpolate(method='time') ignores off-grid source observations when upsampling"
+title = "Resampler.interpolate drops off-grid observations for DatetimeIndex and TimedeltaIndex"
 symbols = ["pandas.core.resample.Resampler.interpolate"]
-condition = "Regular upsampling where some source timestamps fall off the resample grid: affected versions reindex onto the grid, discarding those observations, then interpolate from the remaining on-grid points. Grids containing every source timestamp are unaffected."
-consequence = "Off-grid observations are ignored, so interpolation uses only source values that land on grid timestamps, giving flat or piecewise-linear results between the wrong points."
-workaround = "Reindex the original series onto the union of its own index and the resample grid, interpolate with method='time', then select the grid timestamps."
-keywords = { method = "time" }
+condition = "Series.resample(freq).interpolate(...) or DataFrame.resample(freq).interpolate(...) is called on a DatetimeIndex or TimedeltaIndex where at least one source timestamp is off the target grid and at least one target grid timestamp is not in the source index."
+consequence = "Off-grid observations are discarded before interpolation, so missing grid timestamps are flat or interpolated only between surviving on-grid points, silently producing wrong values or all NaNs."
+workaround = "Reindex onto the union of the original index and target resample grid, interpolate with method='time' (or the chosen method), then select the grid timestamps."
+right_by_chance = "Outputs can match by coincidence when values are constant or collinear across surviving on-grid points, or when off-grid points do not bracket any missing grid timestamp."
+limits = "The random test covers methods 'time', 'linear', 'index', and 'values' without scipy; scipy-based 1d methods are also affected when installed, while PeriodIndex is skipped by the fix."
 kind = "wrong numeric value"
 typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/21351"

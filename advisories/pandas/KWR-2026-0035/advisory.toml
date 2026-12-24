@@ -1,10 +1,23 @@
 id = "KWR-2026-0035"
 package = "pandas"
-title = "Rolling max on a non-nanosecond DatetimeIndex can ignore the window and return the expanding result"
-symbols = ["pandas.core.window.rolling.Rolling.max"]
-condition = "On a Series with a monotonic DatetimeIndex in unit 's', 'ms' or 'us', a time-based rolling().max() can keep values older than the window, acting as an expanding max. Visible when an earlier larger value should have left the window."
-consequence = "An earlier maximum can remain after it should have left the window, so the rolling maximum fails to drop and matches the running maximum; shape and index are unchanged, so it is easy to miss."
-workaround = "For dates representable at nanosecond resolution, convert the index first on the affected release, e.g. series.index = series.index.as_unit('ns'), then call rolling()."
+title = "Time-based rolling() on a non-nanosecond DatetimeIndex or on column ignores the window"
+symbols = [
+    "pandas.core.window.rolling.Rolling.max",
+    "pandas.core.window.rolling.Rolling.min",
+    "pandas.core.window.rolling.Rolling.sum",
+    "pandas.core.window.rolling.Rolling.mean",
+    "pandas.core.window.rolling.Rolling.count",
+    "pandas.core.window.rolling.Rolling.median",
+    "pandas.core.window.rolling.Rolling.std",
+    "pandas.core.window.rolling.Rolling.var",
+    "pandas.core.window.rolling.Rolling.sem",
+    "pandas.core.window.rolling.Rolling.skew",
+    "pandas.core.window.rolling.Rolling.kurt",
+    "pandas.core.window.rolling.Rolling.quantile",
+]
+condition = "A time-based rolling() window (Timedelta or fixed offset string) on a Series or DataFrame with a datetime index or 'on' column in unit 's', 'ms' or 'us' treats the window as nanoseconds, keeping rows outside it whenever the span exceeds the window."
+consequence = "Earlier rows remain in the window after they should have left, so rolling aggregates silently behave like expanding aggregates while shape and index stay unchanged."
+workaround = "For dates representable at nanosecond resolution, convert the index or 'on' column with .as_unit('ns') before calling rolling()."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/55026"

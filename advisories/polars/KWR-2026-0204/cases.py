@@ -21,32 +21,37 @@ def cases():
     ]
 
 
-def expected(p):
-    # Polars documents keep="last" as "Keep the last row" and maintain_order=True
-    # as "Keep the same order as the original DataFrame". Thus last-kept rows are
-    # ordered by their last occurrences; keep="first" analogously uses first
-    # occurrences. The requested slice is then taken from that complete sequence.
-    data = p["data"]
-    if p["keep"] == "last":
+def _dedup(data, keep):
+    if keep == "last":
         last_pos = {}
         for i, value in enumerate(data):
             last_pos[value] = i
-        dedup = [data[i] for i in sorted(last_pos.values())]
-    else:
-        seen = set()
-        dedup = []
-        for value in data:
-            if value not in seen:
-                seen.add(value)
-                dedup.append(value)
+        return [data[i] for i in sorted(last_pos.values())]
+    seen = set()
+    dedup = []
+    for value in data:
+        if value not in seen:
+            seen.add(value)
+            dedup.append(value)
+    return dedup
 
+
+def expected(p):
+    # Polars documents keep="last" as "Keep the last row" and maintain_order=True
+    # as "Keep the same order as the original DataFrame". Thus last-kept rows are
+    # ordered by their last occurrences; keep="first" uses first occurrences.
+    dedup = _dedup(p["data"], p["keep"])
     op = p["op"]
     if op == "tail":
-        return dedup[-p["n"]:]
+        n = p["n"]
+        return [] if n == 0 else dedup[-n:]
     if op == "head":
         return dedup[:p["n"]]
     if op == "slice":
-        return dedup[p["offset"]:p["offset"] + p["n"]]
+        offset, n = p["offset"], p["n"]
+        if offset < 0:
+            offset = max(0, len(dedup) + offset)
+        return dedup[offset:offset + n]
     return dedup
 
 

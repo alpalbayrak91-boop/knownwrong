@@ -1,13 +1,14 @@
 id = "KWR-2026-0165"
 package = "polars"
-title = "Coalescing full join on Int32 vs Int64 keys followed by unique() returns all-zero keys and empty strings"
+title = "Coalescing full join with upcast left key and unique() returns corrupted rows on streaming engine"
 symbols = ["polars.LazyFrame.join"]
-condition = "A coalescing full join (how=\"full\", coalesce=True) with an Int32 left key and Int64 right key, then unique(), collected on the default streaming engine. With three String value columns the rows come back as all-zero keys and empty strings; with fewer String columns the query panics."
-consequence = "Every key comes back as 0 and every string as \"\", so the joined rows look like duplicated empty records and the real key values and payloads are silently lost."
-workaround = "Collect with engine=\"in-memory\" (or cast both key columns to the same integer dtype before joining)."
+condition = "A LazyFrame.join with how=\"full\" and coalesce=True where the left key is narrower than the common numeric supertype (e.g. Int32 vs Int64, Int16 vs Int64, Float32 vs Float64), followed by unique(), collected on the streaming (default) engine."
+consequence = "The join schema keeps the narrower left dtype while the data is upcast. With unique() and three String columns, rows come back corrupted (all-zero keys and empty strings, wrong numbers, or stray bytes); with fewer String columns, the query panics."
+workaround = "Collect with engine=\"in-memory\" (or cast both key columns to the same dtype before joining)."
 keywords = { how = "full", coalesce = true }
 kind = "wrong rows or labels"
 typical = "rare"
+limits = "Tests focus on numeric key pairs with three String payload columns; fewer String columns panic on polars 2.0.0 instead of returning wrong rows."
 issue = "https://github.com/pola-rs/polars/issues/29903"
 fixes = ["https://github.com/pola-rs/polars/pull/29931"]
 reported = 2026-10-12

@@ -1,57 +1,89 @@
-"""polars: sort(k).unique(c, keep="last").sort(k) can drop the first sort."""
+"""polars: sort(k).unique(c, keep='first' or 'last') before an unordered op drops the first sort."""
 
 
 def cases():
     return [
-        ("issue example", True,
-         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "id"}),
-        ("two groups, keep last", True,
-         {"order": [5, 1, 4, 2], "id": ["A", "B", "A", "B"], "key": "order", "col": "id"}),
-        ("three groups", True,
-         {"order": [9, 3, 7, 1, 5], "id": ["X", "Y", "X", "Z", "Y"],
-          "key": "order", "col": "id"}),
+        ("issue example, keep=last", True,
+         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "id", "keep": "last"}),
+        ("issue example, keep=first", True,
+         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "id", "keep": "first"}),
+        ("two groups, keep=last", True,
+         {"order": [5, 1, 4, 2], "id": ["A", "B", "A", "B"], "key": "order", "col": "id", "keep": "last"}),
+        ("trailing unique(maintain_order=False)", True,
+         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "id", "keep": "last",
+          "tail": "unique_unordered"}),
         ("keep none is independent of input order", False,
-         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "id",
-          "keep": "none"}),
+         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "id", "keep": "none"}),
         ("no duplicate group keys", False,
-         {"order": [3, 2, 1], "id": ["A", "B", "C"], "key": "order", "col": "id"}),
+         {"order": [3, 2, 1], "id": ["A", "B", "C"], "key": "order", "col": "id", "keep": "last"}),
         ("input is already sorted", False,
-         {"order": [1, 2, 3], "id": ["B", "A", "A"], "key": "order", "col": "id"}),
+         {"order": [1, 2, 3], "id": ["B", "A", "A"], "key": "order", "col": "id", "keep": "last"}),
         ("unique on the sort key itself", False,
-         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "order"}),
+         {"order": [3, 2, 1], "id": ["A", "A", "B"], "key": "order", "col": "order", "keep": "last"}),
     ]
+
+
+def _key_fn(r):
+    return (r[0] is None, r[0] if r[0] is not None else 0)
 
 
 def observed(p):
     import polars as pl
 
-    # Build the frame from a dict of lists via the public DataFrame constructor
-    # (LazyFrame(dict) is not accepted by very old releases).
     df = pl.DataFrame({"order": p["order"], "id": p["id"]})
-    out = (df.lazy()
-             .sort(p["key"])
-             .unique([p["col"]], keep=p.get("keep", "last"))
-             .sort(p["key"])
-             .collect())
+    desc1 = p.get("desc1", False)
+    desc2 = p.get("desc2", False)
+    mo = p.get("mo", False)
+    tail = p.get("tail", "sort")
+    q = (df.lazy()
+           .sort(p["key"], descending=desc1)
+           .unique([p["col"]], keep=p.get("keep", "last"), maintain_order=mo))
+    if tail == "sort":
+        q = q.sort(p["key"], descending=desc2)
+    elif tail == "unique_unordered":
+        q = q.unique([p["col"]], maintain_order=False)
+    elif tail == "group_sum":
+        return q.group_by("id").agg(pl.col("order").sum()).sort("id").collect().to_dict(as_series=False)
+    out = q.collect()
+    if tail in ("unique_unordered", "none"):
+        out = out.sort(p["key"])
     return [out["order"].to_list(), out["id"].to_list()]
 
 
 def expected(p):
-    # Polars documents keep="last" as "Keep the last row"; keep="none" drops
-    # every row belonging to a duplicated group. After the initial ascending
-    # sort, the last row of an id group is the one with the largest order.
-    # The final sort only rearranges the surviving rows.
-    rows = sorted(zip(p["order"], p["id"]), key=lambda r: r[0])
+    rows = list(zip(p["order"], p["id"]))
+    desc1 = p.get("desc1", False)
+    desc2 = p.get("desc2", False)
+    rows = sorted(rows, key=_key_fn, reverse=desc1)
     groups = [r[0] if p["col"] == "order" else r[1] for r in rows]
+    keep = p.get("keep", "last")
 
-    if p.get("keep", "last") == "none":
-        counts = {g: groups.count(g) for g in groups}
+    if keep == "none":
+        counts = {}
+        for g in groups:
+            counts[g] = counts.get(g, 0) + 1
         kept = [r for r, g in zip(rows, groups) if counts[g] == 1]
+    elif keep == "first":
+        seen = set()
+        kept = []
+        for r, g in zip(rows, groups):
+            if g not in seen:
+                seen.add(g)
+                kept.append(r)
     else:
         survivor = {}
         for r, g in zip(rows, groups):
             survivor[g] = r
         kept = list(survivor.values())
 
-    kept = sorted(kept, key=lambda r: r[0])
+    tail = p.get("tail", "sort")
+    if tail == "group_sum":
+        sums = {}
+        for o, i in kept:
+            sums[i] = sums.get(i, 0) + (o or 0)
+        ids_sorted = sorted(sums.keys())
+        return {"id": ids_sorted, "order": [sums[i] for i in ids_sorted]}
+
+    if tail in ("sort", "unique_unordered", "none"):
+        kept = sorted(kept, key=_key_fn, reverse=(desc2 if tail == "sort" else False))
     return [[r[0] for r in kept], [r[1] for r in kept]]

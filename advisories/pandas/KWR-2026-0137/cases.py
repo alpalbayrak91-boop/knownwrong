@@ -1,33 +1,88 @@
 """pandas.read_json rounds large integer strings through float64 during dtype inference."""
 
 
+def _build_json(p):
+    vals = p["values"]
+    quoted = p.get("quoted", True)
+    fmt = (lambda v: '"%s"' % v) if quoted else (lambda v: str(v))
+    typ = p.get("typ", "frame")
+    orient = p.get("orient", "columns")
+    lines = p.get("lines", False)
+    if lines:
+        return "\n".join('{"tid": %s}' % fmt(v) for v in vals)
+    if typ == "series":
+        if orient == "values":
+            return "[%s]" % ", ".join(fmt(v) for v in vals)
+        return "{%s}" % ", ".join('"%d": %s' % (i, fmt(v)) for i, v in enumerate(vals))
+    if orient == "records":
+        return "[%s]" % ", ".join('{"tid": %s}' % fmt(v) for v in vals)
+    if orient == "values":
+        return "[%s]" % ", ".join("[%s]" % fmt(v) for v in vals)
+    if orient == "split":
+        data = ", ".join("[%s]" % fmt(v) for v in vals)
+        idx = ", ".join(str(i) for i in range(len(vals)))
+        return '{"columns": ["tid"], "index": [%s], "data": [%s]}' % (idx, data)
+    return '{"tid": [%s]}' % ", ".join(fmt(v) for v in vals)
+
+
 def cases():
     return [
-        ("9999999999999999, not float64-representable", True, {"values": ["9999999999999999"]}),
-        ("10000000000000001, not float64-representable", True, {"values": ["10000000000000001"]}),
-        ("2**53 + 1, 16 digits but not representable", True, {"values": ["9007199254740993"]}),
-        ("mixed 16/17-digit strings", True, {"values": ["9999999999999998", "9999999999999999",
-                                                         "10000000000000001", "10000000000000002"]}),
-        ("10000000000000000, 17 digits but exactly representable", False, {"values": ["10000000000000000"]}),
-        ("9999999999999998, 16 digits, exactly representable", False, {"values": ["9999999999999998"]}),
-        ("2**53, exactly representable", False, {"values": ["9007199254740992"]}),
-        ("small integers", False, {"values": ["1", "42", "1000000"]}),
+        ("frame columns, positive 16-digit string", True, {
+            "typ": "frame", "orient": "columns", "lines": False, "quoted": True, "dtype": True,
+            "values": ["9999999999999999"],
+        }),
+        ("frame records, negative int above 2**53", True, {
+            "typ": "frame", "orient": "records", "lines": False, "quoted": True, "dtype": True,
+            "values": ["-9007199254740993", "42"],
+        }),
+        ("series values, convert_dates=False, mixed strings", True, {
+            "typ": "series", "orient": "values", "lines": False, "quoted": True, "dtype": True,
+            "values": ["9999999999999998", "9999999999999999", "10000000000000001"],
+        }),
+        ("frame lines=True, 2**63 - 1 string", True, {
+            "typ": "frame", "orient": "records", "lines": True, "quoted": True, "dtype": True,
+            "values": ["9223372036854775807", "1"],
+        }),
+        ("float64-exact 17-digit string", False, {
+            "typ": "frame", "orient": "columns", "lines": False, "quoted": True, "dtype": True,
+            "values": ["10000000000000000"],
+        }),
+        ("unquoted JSON integer above 2**53", False, {
+            "typ": "frame", "orient": "columns", "lines": False, "quoted": False, "dtype": True,
+            "values": ["9999999999999999"],
+        }),
+        ("explicit dtype='int64'", False, {
+            "typ": "frame", "orient": "columns", "lines": False, "quoted": True, "dtype": "int64",
+            "values": ["9999999999999999"],
+        }),
+        ("small integer strings", False, {
+            "typ": "frame", "orient": "columns", "lines": False, "quoted": True, "dtype": True,
+            "values": ["1", "-42", "9007199254740992"],
+        }),
     ]
 
 
 def observed(p):
     import io
     import pandas as pd
-    # Build a JSON document whose single column holds the given strings.
-    body = ", ".join('"%s"' % v for v in p["values"])
-    text = '{"tid": [%s]}' % body
-    # Wrap in StringIO so the literal is accepted on both old and new pandas.
-    df = pd.read_json(io.StringIO(text))
-    return [int(v) for v in df["tid"].tolist()]
+
+    text = _build_json(p)
+    typ = p.get("typ", "frame")
+    orient = p.get("orient", "columns")
+    lines = p.get("lines", False)
+    dtype = p.get("dtype", True)
+    kw = {"typ": typ, "lines": lines, "dtype": dtype}
+    if not lines:
+        kw["orient"] = orient
+    if typ == "series":
+        kw["convert_dates"] = False
+    res = pd.read_json(io.StringIO(text), **kw)
+    if isinstance(res, pd.DataFrame):
+        col = res.iloc[:, 0]
+        return [int(v) for v in col.tolist()]
+    return [int(v) for v in res.tolist()]
 
 
 def expected(p):
-    # The JSON document contains decimal integer strings; read_json's documented job is to
-    # return the values they denote. int() of the string is the exact value, with no
-    # floating point involved.
+    # JSON decimal integer strings denote exact integers; parsing them must preserve int(v).
     return [int(v) for v in p["values"]]

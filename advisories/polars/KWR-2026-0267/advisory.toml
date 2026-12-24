@@ -1,12 +1,26 @@
 id = "KWR-2026-0267"
 package = "polars"
-title = "LazyFrame sort + group_by + cum_sum.sum() ignores the sort and returns the wrong total"
-symbols = ["polars.LazyFrame.sort", "polars.LazyFrame.group_by", "polars.LazyFrame.collect", "polars.cum_sum"]
-condition = "With default query optimization, a LazyFrame plan calls .sort(key) before .group_by(group).agg(pl.cum_sum(value).sum()), and sorting moves values so that the sorted-order and input-order sums of running totals differ. The optimizer incorrectly treats the cumulative sum as order-independent and evaluates it using the original row order."
-consequence = "The reported group total is a plausible-looking number computed from the original row order, so only recomputing the running totals after sorting reveals the error."
-workaround = "Use .collect(no_optimization=True), or sort and collect eagerly before calling .lazy() and grouping."
+title = "LazyFrame sort before group_by is dropped when an order-dependent expr sits inside sum/min/mean/etc."
+symbols = [
+    "polars.LazyFrame.sort",
+    "polars.LazyFrame.group_by",
+    "polars.LazyFrame.collect",
+    "polars.cum_sum",
+    "polars.Expr.cum_sum",
+    "polars.Expr.cum_prod",
+    "polars.Expr.cum_min",
+    "polars.Expr.cum_max",
+    "polars.Expr.diff",
+    "polars.Expr.shift",
+    "polars.Expr.head",
+    "polars.Expr.tail",
+]
+condition = "With default optimization, a LazyFrame calls .sort() before .group_by(...).agg(...) where every expression has an order-independent outer aggregate (sum, min, mean, median, std, var, quantile) wrapping an order-dependent inner expression (cum_sum, cum_prod, cum_min, cum_max, diff, shift, head, tail), and sorting changes the result."
+consequence = "The optimizer drops the sort and evaluates the inner expression in the original row order, producing a plausible but wrong aggregate for each group."
+workaround = "Pass no_optimization=True to .collect(), or collect after .sort() before calling .lazy().group_by()."
 kind = "wrong aggregate"
 typical = "rare"
+right_by_chance = "Order-insensitive outer aggregates such as max, count, or n_unique can occasionally match by coincidence depending on input values."
 issue = "https://github.com/pola-rs/polars/issues/22918"
 fixes = ["https://github.com/pola-rs/polars/pull/23001"]
 reported = 2025-05-23

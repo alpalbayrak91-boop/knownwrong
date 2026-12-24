@@ -1,10 +1,16 @@
 id = "KWR-2026-0011"
 package = "pandas"
-title = "Rolling std can return 0 and rolling var can return negative values after a huge outlier leaves the window"
-symbols = ["pandas.core.window.rolling.Rolling.std", "pandas.core.window.rolling.Rolling.var"]
-condition = "A fixed-size rolling window contains a value many orders of magnitude larger than the rest, and the window later slides so that the outlier has left but the running sum of squares still carries its rounding error; the variance of the remaining near-constant values is then reported as 0 or badly wrong."
-consequence = "A rolling volatility column silently collapses to 0.0 for stretches of data that are actually varying, which looks like a calm period rather than a numerical failure."
-workaround = "On the affected release, calculate each window independently with a numerically stable method: `s.rolling(w).apply(lambda x: x.std(ddof=1), raw=True)` for std, or `s.rolling(w).apply(lambda x: x.var(ddof=1), raw=True)` for var. Subtracting the global series mean is not a reliable workaround for this outlier case."
+title = "Rolling std, var, and sem return wrong or zero/negative values after a large outlier leaves"
+symbols = [
+    "pandas.core.window.rolling.Rolling.std",
+    "pandas.core.window.rolling.Rolling.var",
+    "pandas.core.window.rolling.Rolling.sem",
+]
+condition = "For Series or DataFrame rolling std, var, or sem (any ddof or min_periods), a window slides incrementally so a value orders of magnitude larger than the remaining values leaves the window (roughly |outlier - mean| >= 1e7 * std in float64) while at least two distinct non-missing values remain."
+consequence = "The running variance carries roundoff from the departed outlier, so rolling var can become negative or badly wrong and rolling std or sem silently collapse to 0.0 or a wrong value."
+workaround = "Compute each window independently with a two-pass formula via rolling(w, min_periods=mp).apply(lambda x: x.std(ddof=ddof), raw=True) (or var / sem), so no value leaves a running sum."
+right_by_chance = "For borderline outlier ratios around 1e6 to 1e8, cancellation error can be small enough to match the true value within tolerance, and constant remaining windows return 0.0 correctly."
+limits = "Rolling.sem also passes through roll_var and is affected by outlier cancellation, but sample() only draws std and var because pandas 2.3.3 has a separate bug in Rolling.sem even without outliers."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/54518"

@@ -220,7 +220,7 @@ def rule_problems(t: dict | None, right_by_chance: bool = False) -> list[str]:
     if not t:
         return ["rule.py has not been run"]
     bad = []
-    for role, right in (("affected", WRONG[:1]), ("fixed", RIGHT)):
+    for role, right in (("affected", WRONG if right_by_chance else WRONG[:1]), ("fixed", RIGHT)):
         if role in t and t[role].get("verdict", right[0]) not in right:
             bad.append(f"cases.py gives {t[role]['verdict']!r} on {t[role]['version']}, expected {right[0]!r}")
     on = t["affected"]["rule"]

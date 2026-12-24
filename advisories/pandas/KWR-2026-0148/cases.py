@@ -1,42 +1,70 @@
-"""pandas.to_datetime(format="ISO8601", utc=True) leaks the previous element's offset onto naive timestamps."""
+"""pandas.to_datetime(format='ISO8601', utc=True) leaks a prior nonzero UTC offset onto naive datetimes."""
 from datetime import datetime, timezone
 
 
 def cases():
     return [
-        ("naive after -12:00", True,
-         {"values": ["2023-10-15T10:30:00-12:00", "2023-10-15T14:30:00"]}),
-        ("naive after +05:30", True,
-         {"values": ["2023-10-15T10:30:00+05:30", "2023-10-15T14:30:00"]}),
-        ("two naive after -08:00", True,
-         {"values": ["2023-10-15T10:30:00-08:00", "2023-10-15T14:30:00", "2023-10-15T16:00:00"]}),
-        ("naive after Z (zero offset)", False,
-         {"values": ["2023-10-15T10:30:00Z", "2023-10-15T14:30:00"]}),
-        ("naive after +00:00 (zero offset)", False,
-         {"values": ["2023-10-15T10:30:00+00:00", "2023-10-15T14:30:00"]}),
-        ("all naive", False,
-         {"values": ["2023-10-15T14:30:00", "2023-10-15T16:00:00"]}),
-        ("all aware", False,
-         {"values": ["2023-10-15T10:30:00-12:00", "2023-10-15T14:30:00+05:30"]}),
-        ("naive first, aware second", False,
-         {"values": ["2023-10-15T14:30:00", "2023-10-15T10:30:00-12:00"]}),
+        ("naive datetime after -12:00", True, {
+            "container": "series", "format": "ISO8601",
+            "values": ["2023-10-15T10:30:00-12:00", "2023-10-15T14:30:00"],
+        }),
+        ("naive datetime after None following +05:30", True, {
+            "container": "list", "format": "ISO8601",
+            "values": ["2023-10-15T10:30:00+05:30", None, "2023-10-15 14:30:00"],
+        }),
+        ("two naive datetimes after -08:00", True, {
+            "container": "index", "format": "ISO8601",
+            "values": ["2023-10-15T10:30:00-08:00", "2023-10-15T14:30:00", "2023-10-15T16:00:00.250000"],
+        }),
+        ("naive after Z (zero offset resets)", False, {
+            "container": "series", "format": "ISO8601",
+            "values": ["2023-10-15T10:30:00-05:00", "2023-10-15T10:30:00Z", "2023-10-15T14:30:00"],
+        }),
+        ("date-only naive after -12:00", False, {
+            "container": "list", "format": "ISO8601",
+            "values": ["2023-10-15T10:30:00-12:00", "2023-10-15"],
+        }),
+        ("format='mixed' with naive after -12:00", False, {
+            "container": "series", "format": "mixed",
+            "values": ["2023-10-15T10:30:00-12:00", "2023-10-15T14:30:00"],
+        }),
+        ("all naive", False, {
+            "container": "list", "format": "ISO8601",
+            "values": ["2023-10-15T14:30:00", "2023-10-15T16:00:00"],
+        }),
+        ("naive first, aware second", False, {
+            "container": "series", "format": "ISO8601",
+            "values": ["2023-10-15T14:30:00", "2023-10-15T10:30:00-12:00"],
+        }),
     ]
 
 
+def _parse_iso(s):
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    dt = datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat()
+
+
 def expected(p):
-    # Documented rule: with utc=True, timestamps without an offset are localized to UTC
-    # (they are not shifted by any neighbouring element's offset). Each element is
-    # therefore converted independently: aware -> its own offset, naive -> UTC.
+    # With utc=True, each element is converted independently: aware uses its own offset,
+    # naive is localized to UTC, and None/empty becomes missing.
     out = []
     for s in p["values"]:
-        dt = datetime.fromisoformat(s)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        out.append(dt.astimezone(timezone.utc).isoformat())
+        if s is None or s == "":
+            out.append(None)
+        else:
+            out.append(_parse_iso(s))
     return out
 
 
 def observed(p):
     import pandas as pd
-    res = pd.to_datetime(pd.Series(p["values"]), format="ISO8601", utc=True)
-    return [ts.isoformat() for ts in res]
+
+    vals = p["values"]
+    c = p.get("container", "series")
+    arg = pd.Series(vals) if c == "series" else (pd.Index(vals) if c == "index" else vals)
+    res = pd.to_datetime(arg, format=p.get("format", "ISO8601"), utc=True)
+    return [None if pd.isna(ts) else ts.isoformat() for ts in res]
