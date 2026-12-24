@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,42 +256,56 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "10:00 minus 1 BH",
+   "name": "10:00 minus 1 BusinessHour",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'2000-01-07T17:00:00'",
    "expected": "'2000-01-10T09:00:00'"
   },
   {
-   "name": "11:00 minus 2 BH",
+   "name": "multi-day Tue 10:00 plus BusinessHour(-9)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'2000-01-07T17:00:00'",
    "expected": "'2000-01-10T09:00:00'"
   },
   {
-   "name": "09:00 minus 1 BH, custom 08:00-16:00",
+   "name": "sub-hour CustomBusinessHour with holiday",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2000-01-06T17:30:00'",
+   "expected": "'2000-01-07T09:30:00'"
+  },
+  {
+   "name": "reflected BusinessHour(-2) + Mon 10:00 on 08:00-16:00",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'2000-01-07T16:00:00'",
    "expected": "'2000-01-10T08:00:00'"
   },
   {
-   "name": "10:30 minus 1 BH (not on the boundary)",
+   "name": "10:30 minus 1 BusinessHour (not on opening boundary)",
    "trigger": false,
    "outcome": "right",
    "observed": "'2000-01-10T09:30:00'",
    "expected": "'2000-01-10T09:30:00'"
   },
   {
-   "name": "10:00 minus 1 BH, custom 08:00-16:00 (not on the boundary)",
+   "name": "10:00:01 minus 1 BusinessHour (non-zero seconds)",
    "trigger": false,
    "outcome": "right",
-   "observed": "'2000-01-10T09:00:00'",
-   "expected": "'2000-01-10T09:00:00'"
+   "observed": "'2000-01-10T09:00:01'",
+   "expected": "'2000-01-10T09:00:01'"
   },
   {
-   "name": "10:00 plus 1 BH (addition is unaffected)",
+   "name": "starting at opening time 09:00 minus 8 BH",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'2000-01-07T17:00:00'",
+   "expected": "'2000-01-07T17:00:00'"
+  },
+  {
+   "name": "forward addition 10:00 plus 1 BusinessHour",
    "trigger": false,
    "outcome": "right",
    "observed": "'2000-01-10T11:00:00'",

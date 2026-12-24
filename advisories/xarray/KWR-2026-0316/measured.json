@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -424,46 +424,53 @@
  "example_release": "0.15.1",
  "example": [
   {
-   "name": "reversed sparse grid, 3x4",
+   "name": "da: reversed 3x3 sparse grid",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 12285.0, 0.0]",
-   "expected": "[15.0, 240.0, 3840.0]"
+   "observed": "[0.0, 1533.0, 0.0]",
+   "expected": "[7.0, 56.0, 448.0]"
   },
   {
-   "name": "reversed sparse grid, 4x4",
+   "name": "ds: incomplete non-lexsorted sparse grid",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 262140.0, 0.0, 0.0]",
-   "expected": "[15.0, 240.0, 3840.0, 61440.0]"
+   "observed": "[30.0, 0.0, 120.0]",
+   "expected": "[100.0, 10.0, 40.0]"
   },
   {
-   "name": "reversed sparse grid, 5x3",
+   "name": "da: 3-level MultiIndex with level 0 unsorted",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 0.0, 163835.0, 0.0, 0.0]",
-   "expected": "[7.0, 56.0, 448.0, 3584.0, 28672.0]"
+   "observed": "[10.0, 8.0]",
+   "expected": "[6.0, 9.0]"
   },
   {
-   "name": "ordered sparse grid, 3x4",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[15.0, 240.0, 3840.0]",
-   "expected": "[15.0, 240.0, 3840.0]"
+   "name": "da: string levels with level 0 unsorted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[12.0, 8.0]",
+   "expected": "[6.0, 9.0]"
   },
   {
-   "name": "ordered sparse grid, 4x4",
+   "name": "da: sorted sparse grid",
    "trigger": false,
    "outcome": "right",
-   "observed": "[15.0, 240.0, 3840.0, 61440.0]",
-   "expected": "[15.0, 240.0, 3840.0, 61440.0]"
+   "observed": "[3.0, 12.0]",
+   "expected": "[3.0, 12.0]"
   },
   {
-   "name": "dense conversion of reversed grid, 5x3",
+   "name": "da: swap within level 0 only (level 0 still non-decreasing)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[7.0, 56.0, 448.0, 3584.0, 28672.0]",
-   "expected": "[7.0, 56.0, 448.0, 3584.0, 28672.0]"
+   "observed": "[3.0, 12.0]",
+   "expected": "[3.0, 12.0]"
+  },
+  {
+   "name": "ds: reversed grid with sparse=False",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[3.0, 12.0]",
+   "expected": "[3.0, 12.0]"
   }
  ]
 }

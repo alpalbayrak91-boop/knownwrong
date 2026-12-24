@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -103,18 +103,32 @@
    "expected": "[3, 3]"
   },
   {
-   "name": "4x4, 6::-1 both axes",
+   "name": "4x4, 4:0:-1 start==n",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2, 2]",
+   "observed": "[4, 4]",
+   "expected": "[3, 4]"
+  },
+  {
+   "name": "4x4, 3:-6:-1 stop<-n-1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[5, 4]",
    "expected": "[4, 4]"
   },
   {
-   "name": "3x3, 4:0:-1 rows only",
+   "name": "4x4, 1:4:2 non-unit stride",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4, 3]",
-   "expected": "[2, 3]"
+   "observed": "[1, 4]",
+   "expected": "[2, 4]"
+  },
+  {
+   "name": "4x4, 3:0:-2 reverse non-unit stride",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1, 4]",
+   "expected": "[2, 4]"
   },
   {
    "name": "4x4, in-range 3:0:-1",
@@ -124,14 +138,14 @@
    "expected": "[3, 3]"
   },
   {
-   "name": "4x4, positive step 0:2",
+   "name": "4x4, positive step 0:4:2 divisible",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 2]",
-   "expected": "[2, 2]"
+   "observed": "[2, 4]",
+   "expected": "[2, 4]"
   },
   {
-   "name": "4x4, positive step 1:4",
+   "name": "4x4, positive step 1:4:1",
    "trigger": false,
    "outcome": "right",
    "observed": "[3, 3]",

@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "raises",
@@ -340,46 +340,74 @@
  "example_release": "2.5.5",
  "example": [
   {
-   "name": "float 2.3 cannot round-trip through bool",
+   "name": "float64 2.3 cannot round-trip through bool",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.0]",
    "expected": "'ValueError'"
   },
   {
-   "name": "negative integer cannot round-trip through bool",
+   "name": "int64 -1 cannot round-trip through bool",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.0]",
    "expected": "'ValueError'"
   },
   {
-   "name": "fractional float cannot round-trip through bool",
+   "name": "float32 0.5 cannot round-trip through bool",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.0]",
    "expected": "'ValueError'"
   },
   {
-   "name": "float zero round-trips",
+   "name": "complex128 nonzero imag 1+1j cannot round-trip",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[(1+0j)]",
+   "expected": "'ValueError'"
+  },
+  {
+   "name": "float64 NaN cannot round-trip through bool",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0]",
+   "expected": "'ValueError'"
+  },
+  {
+   "name": "float64 unaligned 2.3 cannot round-trip",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0]",
+   "expected": "'ValueError'"
+  },
+  {
+   "name": "float64 zero round-trips",
    "trigger": false,
    "outcome": "right",
    "observed": "[0.0]",
    "expected": "[0.0]"
   },
   {
-   "name": "float one round-trips",
+   "name": "float64 one round-trips",
    "trigger": false,
    "outcome": "right",
    "observed": "[1.0]",
    "expected": "[1.0]"
   },
   {
-   "name": "integer zero and one round-trip",
+   "name": "int64 zero and one round-trip",
    "trigger": false,
    "outcome": "right",
    "observed": "[0.0, 1.0]",
    "expected": "[0.0, 1.0]"
+  },
+  {
+   "name": "complex128 0+0j and 1+0j round-trip",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0j, (1+0j)]",
+   "expected": "[0j, (1+0j)]"
   }
  ]
 }

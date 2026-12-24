@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -424,46 +424,60 @@
  "example_release": "2023.4.1",
  "example": [
   {
-   "name": "labels out of alphabetical order",
+   "name": "da.groups: unsorted string labels",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.5]",
-   "expected": "[3.5]"
+   "observed": "{'five': [10.0], 'four': [20.0], 'one': [30.0], 'three': [40.0], 'two': [50.0]}",
+   "expected": "{'one': [10.0], 'two': [20.0], 'three': [30.0], 'four': [40.0], 'five': [50.0]}"
   },
   {
-   "name": "labels reversed alphabetically",
+   "name": "da.mean: unsorted int labels",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.5]",
-   "expected": "[4.5]"
+   "observed": "{'50': 50.0, '40': 40.0, '30': 30.0, '20': 20.0, '10': 10.0}",
+   "expected": "{'50': 10.0, '40': 20.0, '30': 30.0, '20': 40.0, '10': 50.0}"
   },
   {
-   "name": "labels sorted differently from bins",
+   "name": "ds.mean: unsorted float labels with right=False",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[30.0]",
-   "expected": "[40.0]"
+   "observed": "{'3.5': 30.0, '1.5': 10.0, '2.5': 20.0}",
+   "expected": "{'3.5': 10.0, '1.5': 20.0, '2.5': 30.0}"
   },
   {
-   "name": "labels already in alphabetical order",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[3.5]",
-   "expected": "[3.5]"
+   "name": "da.mean: non-empty bins unsorted with empty bin",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'c': 40.0, 'a': 10.0, 'b': 20.0}",
+   "expected": "{'c': 10.0, 'a': 20.0, 'b': 40.0}"
   },
   {
-   "name": "numeric labels are not string-sorted",
+   "name": "da.mean: sorted string labels",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3.5]",
-   "expected": "[3.5]"
+   "observed": "{'a': 10.0, 'b': 20.0, 'c': 30.0, 'd': 40.0, 'e': 50.0}",
+   "expected": "{'a': 10.0, 'b': 20.0, 'c': 30.0, 'd': 40.0, 'e': 50.0}"
   },
   {
-   "name": "default interval labels",
+   "name": "da.mean: empty bin unsorted but non-empty bins sorted",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3.5]",
-   "expected": "[3.5]"
+   "observed": "{'a': 10.0, 'b': 20.0, 'c': 40.0}",
+   "expected": "{'a': 10.0, 'b': 20.0, 'c': 40.0}"
+  },
+  {
+   "name": "ds.mean: sorted numeric labels",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'10': 10.0, '20': 20.0, '30': 30.0}",
+   "expected": "{'10': 10.0, '20': 20.0, '30': 30.0}"
+  },
+  {
+   "name": "da.groups: default interval labels (labels=None)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'(0, 1]': [10.0], '(1, 2]': [20.0], '(2, 3]': [30.0]}",
+   "expected": "{'(0, 1]': [10.0], '(1, 2]': [20.0], '(2, 3]': [30.0]}"
   }
  ]
 }

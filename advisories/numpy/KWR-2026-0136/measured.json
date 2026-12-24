@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "fixed",
@@ -340,49 +340,70 @@
  "example_release": "2.5.1",
  "example": [
   {
-   "name": "(N,1), first entry after the buffer-start entry",
+   "name": "(N,1) intp, C order, first bad entry",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[8, 192]",
    "expected": "[8, 193]"
   },
   {
-   "name": "(N,1), later entry in the second buffer",
+   "name": "(N,1) intp, F order, later entry",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[192, 8]",
+   "expected": "[196, 8]"
+  },
+  {
+   "name": "(N,1,1) intp, 3D target shape",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0, 81, 92]",
+   "expected": "[0, 81, 95]"
+  },
+  {
+   "name": "(N/2,2,1) intp, non-trivial leading dims",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[8, 192]",
-   "expected": "[8, 196]"
+   "expected": "[8, 195]"
   },
   {
-   "name": "(N,1), later entry in the third buffer",
+   "name": "(N,1) intp, non-contiguous strided",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[16, 384]",
-   "expected": "[16, 386]"
+   "expected": "[16, 390]"
   },
   {
-   "name": "(N,1), last entry entirely inside the first buffer",
+   "name": "(N,1) intp, inside first buffer",
    "trigger": false,
    "outcome": "right",
    "observed": "[8, 191]",
    "expected": "[8, 191]"
   },
   {
-   "name": "(N,1), first entry of the second buffer",
+   "name": "(N,1) intp, buffer start entry 8192",
    "trigger": false,
    "outcome": "right",
    "observed": "[8, 192]",
    "expected": "[8, 192]"
   },
   {
-   "name": "1-D input crossing the boundary",
+   "name": "1-D intp crossing boundary",
    "trigger": false,
    "outcome": "right",
    "observed": "[8, 196]",
    "expected": "[8, 196]"
   },
   {
-   "name": "(N,2) input crossing the boundary",
+   "name": "(N,2) intp crossing boundary",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[8, 195]",
+   "expected": "[8, 195]"
+  },
+  {
+   "name": "(N,1) int32 crossing boundary (casts in iter)",
    "trigger": false,
    "outcome": "right",
    "observed": "[8, 196]",

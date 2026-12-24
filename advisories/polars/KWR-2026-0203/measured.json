@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1312,46 +1312,53 @@
  "example_release": "1.19.0",
  "example": [
   {
-   "name": "descending presort, default reverse",
+   "name": "DataFrame.top_k after descending sort",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1, 5]",
    "expected": "[9, 10]"
   },
   {
-   "name": "ascending presort, default reverse",
+   "name": "DataFrame.bottom_k reverse=True after ascending sort",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1, 5]",
    "expected": "[9, 10]"
   },
   {
-   "name": "descending presort with duplicate keys",
+   "name": "LazyFrame.sort(descending=True).head(k) after set_sorted",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1, 2]",
-   "expected": "[2, 2]"
+   "expected": "[2, 5]"
   },
   {
-   "name": "descending presort, reverse=True asks for smallest",
+   "name": "DataFrame.top_k reverse=True asks for smallest",
    "trigger": false,
    "outcome": "right",
    "observed": "[1, 5]",
    "expected": "[1, 5]"
   },
   {
-   "name": "no presort, default reverse",
+   "name": "no prior sort or sorted flag",
    "trigger": false,
    "outcome": "right",
    "observed": "[9, 10]",
    "expected": "[9, 10]"
   },
   {
-   "name": "descending presort, k equals frame height",
+   "name": "k equals frame height",
    "trigger": false,
    "outcome": "right",
    "observed": "[1, 5, 9, 10]",
    "expected": "[1, 5, 9, 10]"
+  },
+  {
+   "name": "two by columns",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[2, 2]",
+   "expected": "[2, 2]"
   }
  ]
 }

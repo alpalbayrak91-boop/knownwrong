@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,46 +96,67 @@
  "example_release": "1.14.0",
  "example": [
   {
-   "name": "real symbol, I*x",
+   "name": "Q.real(I*x), real x",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'False'",
    "expected": "'None'"
   },
   {
-   "name": "real symbol, 2*I*x",
+   "name": "Q.imaginary(I*x), real x via ask",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'True'",
+   "expected": "'None'"
+  },
+  {
+   "name": "Q.real(x*y), nonnegative x, imaginary y",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'False'",
    "expected": "'None'"
   },
   {
-   "name": "real symbol, x*I",
+   "name": "Q.real(I*x), zero x",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'False'",
+   "expected": "'True'"
+  },
+  {
+   "name": "Q.imaginary(I*x), integer x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'True'",
    "expected": "'None'"
   },
   {
-   "name": "nonzero real symbol, I*x",
+   "name": "Q.real(I*x), nonzero real x",
    "trigger": false,
    "outcome": "right",
    "observed": "'False'",
    "expected": "'False'"
   },
   {
-   "name": "positive real symbol, I*x",
+   "name": "Q.imaginary(I*x), positive x",
    "trigger": false,
    "outcome": "right",
-   "observed": "'False'",
-   "expected": "'False'"
+   "observed": "'True'",
+   "expected": "'True'"
   },
   {
-   "name": "plain symbol, I*x",
+   "name": "Q.real(I*x), unconstrained x",
    "trigger": false,
    "outcome": "right",
    "observed": "'None'",
    "expected": "'None'"
+  },
+  {
+   "name": "Q.real(2*x), real x (no imaginary factor)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'True'",
+   "expected": "'True'"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,53 +256,60 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "one column, NaT + ns timestamp",
+   "name": "dt64[ns] max axis=1, one column, NaT + ns timestamp",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[None, 1713259200123456768]",
    "expected": "[None, 1713259200123456789]"
   },
   {
-   "name": "one column, two NaT rows + ns timestamp",
+   "name": "dt64[ns] min axis=1, two columns, all-NaT row + ns timestamp",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[None, 1713259200123456768, None]",
-   "expected": "[None, 1713259200123456789, None]"
+   "observed": "[None, 1713259200123456768]",
+   "expected": "[None, 1713259200123456789]"
   },
   {
-   "name": "one column, NaT + ns timestamp, later date",
+   "name": "dt64[ns] max axis=0, two columns, all-NaT col + ns timestamp",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[None, 1735689600000000000]",
    "expected": "[None, 1735689600000000001]"
   },
   {
-   "name": "two columns, NaT + ns timestamp",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[1713259200123456789, 1713259200123456789]",
-   "expected": "[1713259200123456789, 1713259200123456789]"
+   "name": "td64[ns] max axis=1, one column, NaT + large timedelta",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[None, 864021901123456768]",
+   "expected": "[None, 864021901123456789]"
   },
   {
-   "name": "one column, no NaT, ns timestamp",
+   "name": "dt64[ns] max axis=1, partial NaT row (no all-NaT row)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1713259200123456789, 1713259200000000001]",
-   "expected": "[1713259200123456789, 1713259200000000001]"
+   "observed": "[1713259200123456789, 1735689600000000001]",
+   "expected": "[1713259200123456789, 1735689600000000001]"
   },
   {
-   "name": "one column, NaT + whole-second timestamp",
+   "name": "dt64[ns] max axis=1, one column, no NaT",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1713259200123456789, 1735689600000000001]",
+   "expected": "[1713259200123456789, 1735689600000000001]"
+  },
+  {
+   "name": "dt64[ns] max axis=1, NaT + whole-second timestamp",
    "trigger": false,
    "outcome": "right",
    "observed": "[None, 1713259200000000000]",
    "expected": "[None, 1713259200000000000]"
   },
   {
-   "name": "one column, NaT + small whole-second timestamp",
+   "name": "td64[ns] min axis=1, NaT + small timedelta",
    "trigger": false,
    "outcome": "right",
-   "observed": "[None, 1000000000]",
-   "expected": "[None, 1000000000]"
+   "observed": "[None, 1000000001]",
+   "expected": "[None, 1000000001]"
   }
  ]
 }

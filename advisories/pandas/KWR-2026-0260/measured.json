@@ -1,12 +1,12 @@
 {
  "first_affected": "1.3.0",
- "last_affected": "1.4.4",
- "first_fixed": "1.5.0",
+ "last_affected": "3.1.2",
+ "first_fixed": null,
  "oldest_measured": "1.3.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -149,160 +149,195 @@
    "python": "3.11.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "2.0.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "2.0.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "2.0.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "2.1.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.1.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.1.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.1.4": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.5": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.6": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.1.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.1.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.1.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.14.11"
   }
  },
  "example_release": "1.4.4",
  "example": [
   {
-   "name": "float64 self, Int64 other, keep_shape",
+   "name": "compare float64 self, Int64 other, keep_shape=True",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'a|self': [None, None, None], 'a|other': [1.0, 2.0, 3.0]}",
    "expected": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 2.0, 3.0]}"
   },
   {
-   "name": "float64 self, Int64 other, default shape",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "{'a|self': [None, None, None], 'a|other': [1.0, 2.0, 3.0]}",
-   "expected": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 2.0, 3.0]}"
-  },
-  {
-   "name": "Int64 self, float64 other, keep_shape",
+   "name": "compare Int64 self, float64 other, keep_shape=False",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'a|self': [1.0, 2.0, 3.0], 'a|other': [None, None, None]}",
    "expected": "{'a|self': [1.0, 2.0, 3.0], 'a|other': [4.0, 4.0, 4.0]}"
   },
   {
-   "name": "int64 self, Int64 other, keep_shape",
+   "name": "compare int64 vs Int64, with NA",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'a|self': [None, None, None], 'a|other': [1.0, 2.0, 3.0]}",
-   "expected": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 2.0, 3.0]}"
+   "observed": "{'a|self': [None, None, None], 'a|other': [1.0, None, 3.0]}",
+   "expected": "{'a|self': [4.0, None, 4.0], 'a|other': [1.0, None, 3.0]}"
   },
   {
-   "name": "both float64",
+   "name": "compare bool vs boolean",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a|self': [None, None], 'a|other': [False, None]}",
+   "expected": "{'a|self': [True, None], 'a|other': [False, None]}"
+  },
+  {
+   "name": "where float64 with nullable boolean cond",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': [None, None, None]}",
+   "expected": "{'a': [1.0, None, 3.0]}"
+  },
+  {
+   "name": "mask int64 with nullable boolean cond",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': [-1.0, -1.0, -1.0]}",
+   "expected": "{'a': [-1.0, -1.0, 3.0]}"
+  },
+  {
+   "name": "compare both float64",
    "trigger": false,
    "outcome": "right",
    "observed": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 2.0, 3.0]}",
    "expected": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 2.0, 3.0]}"
   },
   {
-   "name": "both Int64, with one equal row",
+   "name": "compare both Int64",
    "trigger": false,
    "outcome": "right",
    "observed": "{'a|self': [4.0, None, 4.0], 'a|other': [1.0, None, 3.0]}",
    "expected": "{'a|self': [4.0, None, 4.0], 'a|other': [1.0, None, 3.0]}"
   },
   {
-   "name": "mixed dtypes but all values equal",
+   "name": "compare keep_equal=True",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 4.0, 3.0]}",
+   "expected": "{'a|self': [4.0, 4.0, 4.0], 'a|other': [1.0, 4.0, 3.0]}"
+  },
+  {
+   "name": "compare mixed dtypes all equal",
    "trigger": false,
    "outcome": "right",
    "observed": "{'a|self': [None, None, None], 'a|other': [None, None, None]}",
    "expected": "{'a|self': [None, None, None], 'a|other': [None, None, None]}"
+  },
+  {
+   "name": "where float64 with numpy bool cond",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'a': [1.0, None, 3.0]}",
+   "expected": "{'a': [1.0, None, 3.0]}"
+  },
+  {
+   "name": "mask Int64 with nullable boolean cond",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'a': [-1.0, 2.0, -1.0]}",
+   "expected": "{'a': [-1.0, 2.0, -1.0]}"
   }
  ]
 }

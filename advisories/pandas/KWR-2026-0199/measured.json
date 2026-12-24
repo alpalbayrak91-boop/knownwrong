@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,46 +256,53 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "period, reindex s2",
+   "name": "unstack period, reindex s2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[2021, 2022]]",
-   "expected": "[[2022]]"
+   "observed": "{'s2': [2021]}",
+   "expected": "{'s2': [2022]}"
   },
   {
-   "name": "period, three source columns, reindex s3",
+   "name": "pivot period, __getitem__ [s2, s3]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[2021, 2022, 2023]]",
-   "expected": "[[2023]]"
+   "observed": "{'s2': [2021], 's3': [2021]}",
+   "expected": "{'s2': [2022], 's3': [2023]}"
   },
   {
-   "name": "period, two rows, reindex s2",
+   "name": "transpose period, iloc [2, 1]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[2021, 2022], [2020, 2023]]",
-   "expected": "[[2022], [2023]]"
+   "observed": "{'s3': [2021], 's2': [2021]}",
+   "expected": "{'s3': [2023], 's2': [2022]}"
   },
   {
-   "name": "period, only one existing column",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[[2022], [2023]]",
-   "expected": "[[2022], [2023]]"
+   "name": "unstack period, drop s1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'s2': [2021], 's3': [2021]}",
+   "expected": "{'s2': [2022], 's3': [2023]}"
   },
   {
-   "name": "period, reindex absent s3",
+   "name": "dict-constructed period df, reindex s2",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[None]]",
-   "expected": "[[None]]"
+   "observed": "{'s2': [2022]}",
+   "expected": "{'s2': [2022]}"
   },
   {
-   "name": "string values, reindex s2",
+   "name": "unstack period, only column 0 selected",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['2022']]",
-   "expected": "[['2022']]"
+   "observed": "{'s1': [2021]}",
+   "expected": "{'s1': [2021]}"
+  },
+  {
+   "name": "unstack string values, reindex s2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'s2': ['2022']}",
+   "expected": "{'s2': ['2022']}"
   }
  ]
 }

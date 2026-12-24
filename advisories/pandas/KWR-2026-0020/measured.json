@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,46 +256,53 @@
  "example_release": "1.4.1",
  "example": [
   {
-   "name": "issue example",
+   "name": "int64 dict chain to NaN",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[None, None], [None, None], [2, 2]]",
-   "expected": "[[1, None], [None, 1], [2, 2]]"
+   "observed": "[[None, None], [None, None], [2.0, 2.0]]",
+   "expected": "[[1.0, None], [None, 1.0], [2.0, 2.0]]"
   },
   {
-   "name": "two columns, chain 3->4",
+   "name": "int64 list form chain to float",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1.5, 1.5], [1.5, 1.5]]",
+   "expected": "[[4.0, 1.5], [1.5, 4.0]]"
+  },
+  {
+   "name": "float64 dict chain to str",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['x', 'x'], ['x', 'x']]",
+   "expected": "[[1.0, 'x'], ['x', 1.0]]"
+  },
+  {
+   "name": "bool dict chain to NaN",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[None, None], [None, None]]",
-   "expected": "[[4, None], [None, 4]]"
+   "expected": "[[True, None], [None, True]]"
   },
   {
-   "name": "two columns, chain 5->6",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[[None, None], [None, None], [7, 7]]",
-   "expected": "[[6, None], [None, 6], [7, 7]]"
-  },
-  {
-   "name": "no nan target",
+   "name": "int64 no upcast (int target)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 10], [10, 1], [2, 2]]",
-   "expected": "[[1, 10], [10, 1], [2, 2]]"
+   "observed": "[[1.0, 10.0], [10.0, 1.0], [2.0, 2.0]]",
+   "expected": "[[1.0, 10.0], [10.0, 1.0], [2.0, 2.0]]"
   },
   {
-   "name": "nan target not produced",
+   "name": "single column DataFrame",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[7, None], [None, 7], [2, 2]]",
-   "expected": "[[7, None], [None, 7], [2, 2]]"
+   "observed": "[[1.0], [None], [2.0]]",
+   "expected": "[[1.0], [None], [2.0]]"
   },
   {
-   "name": "disjoint keys",
+   "name": "reversed order (upcast first)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[9, None], [2, 3]]",
-   "expected": "[[9, None], [2, 3]]"
+   "observed": "[[1.0, None], [None, 1.0], [2.0, 2.0]]",
+   "expected": "[[1.0, None], [None, 1.0], [2.0, 2.0]]"
   }
  ]
 }

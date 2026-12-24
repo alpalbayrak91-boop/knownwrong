@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -168,60 +168,42 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "-37.896103896103895",
-   "expected": "-107.71428571428574",
-   "warnings": [
-    "FutureWarning: The default of 'normalize' will be set to False in version 1.2 and deprecated in version 1.4."
-   ]
+   "expected": "-107.71428571428574"
   },
   {
    "name": "BIC, shifted response, no intercept",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-38.10434442687584",
-   "expected": "-107.92252624505768",
-   "warnings": [
-    "FutureWarning: The default of 'normalize' will be set to False in version 1.2 and deprecated in version 1.4."
-   ]
+   "expected": "-107.92252624505768"
   },
   {
    "name": "AIC, noisy response, intercept fitted",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-3.8513931888544892",
-   "expected": "-155.5",
-   "warnings": [
-    "FutureWarning: The default of 'normalize' will be set to False in version 1.2 and deprecated in version 1.4."
-   ]
+   "expected": "-155.5"
   },
   {
    "name": "near miss: AIC, equal variance estimates, no intercept",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
-   "expected": "1.0",
-   "warnings": [
-    "FutureWarning: The default of 'normalize' will be set to False in version 1.2 and deprecated in version 1.4."
-   ]
+   "expected": "1.0"
   },
   {
    "name": "near miss: BIC, equal variance estimates, no intercept",
    "trigger": false,
    "outcome": "right",
    "observed": "0.3862943611198908",
-   "expected": "0.3862943611198906",
-   "warnings": [
-    "FutureWarning: The default of 'normalize' will be set to False in version 1.2 and deprecated in version 1.4."
-   ]
+   "expected": "0.3862943611198906"
   },
   {
    "name": "near miss: BIC, equal variance estimates, intercept fitted",
    "trigger": false,
    "outcome": "right",
    "observed": "-0.6137056388801092",
-   "expected": "-0.6137056388801094",
-   "warnings": [
-    "FutureWarning: The default of 'normalize' will be set to False in version 1.2 and deprecated in version 1.4."
-   ]
+   "expected": "-0.6137056388801094"
   }
  ]
 }

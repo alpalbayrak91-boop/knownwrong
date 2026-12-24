@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,53 +256,60 @@
  "example_release": "1.5.3",
  "example": [
   {
-   "name": "UTC, skipna=False, row with leading NaT",
+   "name": "UTC min, leading NaT",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['1900-01-02T00:00:00+00:00', '1900-01-01T00:00:00+00:00']",
    "expected": "['NaT', '1900-01-01T00:00:00+00:00']"
   },
   {
-   "name": "UTC, skipna=False, leading NaT, three columns",
+   "name": "UTC max, leading NaT",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['1900-01-02T00:00:00+00:00', '1900-01-01T00:00:00+00:00']",
+   "observed": "['1900-01-02T00:00:00+00:00', '1900-01-03T00:00:00+00:00']",
+   "expected": "['NaT', '1900-01-03T00:00:00+00:00']"
+  },
+  {
+   "name": "UTC min, middle NaT, three columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['1900-01-05T00:00:00+00:00', '1900-01-01T00:00:00+00:00']",
    "expected": "['NaT', '1900-01-01T00:00:00+00:00']"
   },
   {
-   "name": "UTC, skipna=False, leading NaT, later row",
+   "name": "US/Eastern min, leading NaT",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['1900-01-01T00:00:00+00:00', '1900-01-02T00:00:00+00:00']",
-   "expected": "['1900-01-01T00:00:00+00:00', 'NaT']"
+   "observed": "['2020-01-02T00:00:00-05:00', '2020-01-01T00:00:00-05:00']",
+   "expected": "['NaT', '2020-01-01T00:00:00-05:00']"
   },
   {
-   "name": "UTC, skipna=False, NaT in second column",
+   "name": "UTC min, NaT in last column only",
    "trigger": false,
    "outcome": "right",
    "observed": "['NaT', '1900-01-01T00:00:00+00:00']",
    "expected": "['NaT', '1900-01-01T00:00:00+00:00']"
   },
   {
-   "name": "naive datetimes, skipna=False, leading NaT",
+   "name": "naive datetimes, min, leading NaT",
    "trigger": false,
    "outcome": "right",
    "observed": "['NaT', '1900-01-01T00:00:00']",
    "expected": "['NaT', '1900-01-01T00:00:00']"
   },
   {
-   "name": "UTC, skipna=False, no NaT at all",
+   "name": "UTC min, no NaT at all",
    "trigger": false,
    "outcome": "right",
    "observed": "['1900-01-02T00:00:00+00:00', '1900-01-01T00:00:00+00:00']",
    "expected": "['1900-01-02T00:00:00+00:00', '1900-01-01T00:00:00+00:00']"
   },
   {
-   "name": "UTC, skipna=False, NaT in last column",
+   "name": "UTC max, all-NaT row",
    "trigger": false,
    "outcome": "right",
-   "observed": "['NaT', '1900-01-01T00:00:00+00:00']",
-   "expected": "['NaT', '1900-01-01T00:00:00+00:00']"
+   "observed": "['NaT', '1900-01-03T00:00:00+00:00']",
+   "expected": "['NaT', '1900-01-03T00:00:00+00:00']"
   }
  ]
 }

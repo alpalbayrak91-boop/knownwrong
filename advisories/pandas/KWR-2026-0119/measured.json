@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -263,11 +263,18 @@
    "expected": "[1]"
   },
   {
-   "name": "indices, two keys, sort=False",
+   "name": "indices, two keys, unordered categorical, sort=False",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['0/low', [0]], ['0/mid', [1]], ['1/low', [2]], ['1/mid', [3]]]",
    "expected": "[['0/low', [1]], ['0/mid', [0]], ['1/low', [3]], ['1/mid', [2]]]"
+  },
+  {
+   "name": "indices, single row with non-first category",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['0/low', [0]]]",
+   "expected": "[['0/mid', [0]]]"
   },
   {
    "name": "get_group, three keys, sort=False",
@@ -277,11 +284,25 @@
    "expected": "[3]"
   },
   {
+   "name": "Series.groupby indices, two keys, sort=False",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['0/low', [0]], ['0/mid', [1]], ['1/low', [2]], ['1/mid', [3]]]",
+   "expected": "[['0/low', [1]], ['0/mid', [0]], ['1/low', [3]], ['1/mid', [2]]]"
+  },
+  {
    "name": "get_group, sort=True",
    "trigger": false,
    "outcome": "right",
    "observed": "[1]",
    "expected": "[1]"
+  },
+  {
+   "name": "indices, observed=True",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['0/low', [1]], ['0/mid', [0]], ['1/low', [3]], ['1/mid', [2]]]",
+   "expected": "[['0/low', [1]], ['0/mid', [0]], ['1/low', [3]], ['1/mid', [2]]]"
   },
   {
    "name": "indices, single categorical key",

@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -164,46 +164,46 @@
  "example_release": "1.9.0",
  "example": [
   {
-   "name": "empty nonzero subsample",
+   "name": "CSC, fit, positive two-level column",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2.0, 0.0]",
-   "expected": "[2.0, 7.0]"
+   "observed": "[[2.0, 4.0], [0.0, 0.0]]",
+   "expected": "[[2.0, 4.0], [5.0, 9.0]]"
   },
   {
-   "name": "empty nonzero subsample, larger matrix",
+   "name": "CSR, fit_transform, negative column",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3.0, 0.0]",
-   "expected": "[3.0, 9.0]"
+   "observed": "[[0.0, 1.0], [0.0, 0.0]]",
+   "expected": "[[0.0, 1.0], [0.0, 1.0]]"
   },
   {
-   "name": "empty nonzero subsample, three columns",
+   "name": "COO, quantile_transform, three columns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.0, 0.0, 8.0]",
-   "expected": "[1.0, 5.0, 8.0]"
+   "observed": "[[0.0, 1.0], [1.0, 1.0], [0.0, 1.0]]",
+   "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]"
   },
   {
    "name": "nnz equals subsample",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2.0, 7.0]",
-   "expected": "[2.0, 7.0]"
+   "observed": "[[2.0, 4.0], [5.0, 9.0]]",
+   "expected": "[[2.0, 4.0], [5.0, 9.0]]"
   },
   {
-   "name": "one-element subsample at boundary",
+   "name": "n_rows equals subsample * nnz (nonempty subsample)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2.0, 7.0]",
-   "expected": "[2.0, 7.0]"
+   "observed": "[[2.0, 2.0], [7.0, 7.0]]",
+   "expected": "[[2.0, 2.0], [7.0, 7.0]]"
   },
   {
    "name": "implicit zeros retained",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2.0, 7.0]",
-   "expected": "[2.0, 7.0]"
+   "observed": "[[1.0, 1.0], [1.0, 1.0]]",
+   "expected": "[[1.0, 1.0], [1.0, 1.0]]"
   }
  ]
 }

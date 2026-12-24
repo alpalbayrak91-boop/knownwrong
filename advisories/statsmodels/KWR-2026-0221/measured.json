@@ -1,59 +1,59 @@
 {
- "first_affected": "0.10.2",
+ "first_affected": "0.14.0",
  "last_affected": "0.15.0",
  "first_fixed": null,
- "oldest_measured": "0.10.2",
+ "oldest_measured": "0.14.0",
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.10.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.11.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.11.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.12.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.12.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "0.12.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "0.13.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "0.13.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.13.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.13.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.13.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.13.5": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.14.0": {
@@ -92,46 +92,74 @@
  "example_release": "0.15.0",
  "example": [
   {
-   "name": "explicit nonrobust, use_t=True",
+   "name": "NegativeBinomial default nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.9599639845400536",
    "expected": "2.001717484145238"
   },
   {
-   "name": "default nonrobust, use_t=True",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "1.9599639845400536",
-   "expected": "2.001717484145238"
-  },
-  {
-   "name": "explicit nonrobust, use_t=True, smaller sample",
+   "name": "NegativeBinomial nb1 explicit nonrobust, use_t=True",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.9599639845400538",
-   "expected": "2.0322445093177173"
+   "expected": "2.012895598919431"
   },
   {
-   "name": "robust HC0 honors use_t=True",
+   "name": "GeneralizedPoisson default nonrobust, use_t=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.9599639845400538",
+   "expected": "2.001717484145238"
+  },
+  {
+   "name": "ZeroInflatedPoisson nonrobust, use_t=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.9599639845400543",
+   "expected": "2.001717484145238"
+  },
+  {
+   "name": "ZeroInflatedNegativeBinomialP default nonrobust, use_t=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.959963984540054",
+   "expected": "2.001717484145238"
+  },
+  {
+   "name": "TruncatedLFPoisson default nonrobust, use_t=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.9599639845400538",
+   "expected": "2.001717484145238"
+  },
+  {
+   "name": "near miss: NegativeBinomial HC0 honors use_t=True",
    "trigger": false,
    "outcome": "right",
    "observed": "2.0017174841452356",
    "expected": "2.001717484145238"
   },
   {
-   "name": "nonrobust with use_t=False",
+   "name": "near miss: NegativeBinomial nonrobust use_t=False",
    "trigger": false,
    "outcome": "right",
    "observed": "1.9599639845400536",
    "expected": "1.9599639845400536"
   },
   {
-   "name": "nonrobust with use_t omitted",
+   "name": "near miss: Poisson honors use_t=True",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.9599639845400538",
-   "expected": "1.9599639845400536"
+   "observed": "2.0017174841452356",
+   "expected": "2.001717484145238"
+  },
+  {
+   "name": "near miss: Logit honors use_t=True",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "2.0017174841452356",
+   "expected": "2.001717484145238"
   }
  ]
 }

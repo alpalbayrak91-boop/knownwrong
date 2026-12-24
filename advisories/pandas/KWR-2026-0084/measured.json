@@ -2,11 +2,11 @@
  "first_affected": "3.0.0",
  "last_affected": "3.0.1",
  "first_fixed": "3.0.2",
- "oldest_measured": "1.0.0",
+ "oldest_measured": "2.0.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -17,135 +17,135 @@
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.2.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.9.25"
   },
   "1.3.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.3.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.3.5": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.4.4": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.5.1": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.5.2": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "1.5.3": {
-   "verdict": "fixed",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "2.0.0": {
@@ -256,46 +256,60 @@
  "example_release": "3.0.1",
  "example": [
   {
-   "name": "issue repro: 2 rows, int+str columns",
+   "name": "issue repro: sliced 2 rows, int+str columns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'col2': ['a']}",
-   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['a', 'b']}"
+   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'values': [[1.0, 2.0], ['a']]}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 2.0], ['a', 'b']]}"
   },
   {
-   "name": "3 rows kept, int+str columns",
+   "name": "no slice: explicit dtype=object, int+str columns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'shape': [3, 2], 'lengths': [3, 1], 'col2': ['a']}",
-   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}"
+   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'values': [[1.0, 2.0], ['a']]}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 2.0], ['a', 'b']]}"
   },
   {
-   "name": "2 rows kept, different int+str values",
+   "name": "3 rows kept, int+str columns, convert_string=False",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'col2': ['x']}",
-   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['x', 'y']}"
+   "observed": "{'shape': [3, 2], 'lengths': [3, 1], 'values': [[1.0, 2.0, 3.0], ['a']]}",
+   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'values': [[1.0, 2.0, 3.0], ['a', 'b', 'c']]}"
   },
   {
-   "name": "no slice: full frame with homogeneous columns",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}",
-   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'col2': ['a', 'b', 'c']}"
+   "name": "bool+str columns, explicit dtype=object",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'shape': [2, 2], 'lengths': [2, 1], 'values': [[1.0, 0.0], ['x']]}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 0.0], ['x', 'y']]}"
   },
   {
-   "name": "slice of a single-dtype frame",
+   "name": "no slice: default dtypes with homogeneous columns",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['2', '4']}",
-   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['2', '4']}"
+   "observed": "{'shape': [3, 2], 'lengths': [3, 3], 'values': [[1.0, 2.0, 3.0], ['a', 'b', 'c']]}",
+   "expected": "{'shape': [3, 2], 'lengths': [3, 3], 'values': [[1.0, 2.0, 3.0], ['a', 'b', 'c']]}"
   },
   {
-   "name": "slice of a frame with one object column",
+   "name": "infer_objects=False on sliced mixed-dtype frame",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['a', 'b']}",
-   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'col2': ['a', 'b']}"
+   "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 2.0], ['a', 'b']]}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 2.0], ['a', 'b']]}"
+  },
+  {
+   "name": "single row kept after slice",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'shape': [1, 2], 'lengths': [1, 1], 'values': [[1.0], ['a']]}",
+   "expected": "{'shape': [1, 2], 'lengths': [1, 1], 'values': [[1.0], ['a']]}"
+  },
+  {
+   "name": "slice of a frame with only one object column",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 2.0], ['a', 'b']]}",
+   "expected": "{'shape': [2, 2], 'lengths': [2, 2], 'values': [[1.0, 2.0], ['a', 'b']]}"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1312,35 +1312,35 @@
  "example_release": "1.8.2",
  "example": [
   {
-   "name": "sorted g, cum_sum over g order_by t",
+   "name": "sorted g, cum_sum over(g, order_by=t)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[40, 70, 90, 100]",
    "expected": "[100, 90, 70, 40]"
   },
   {
-   "name": "sorted g, two groups, cum_sum order_by t",
+   "name": "sorted g, shift over(g, order_by=t)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[7, 12, 13, 24]",
-   "expected": "[12, 7, 24, 13]"
+   "observed": "[None, 7, None, 13]",
+   "expected": "[7, None, 13, None]"
   },
   {
-   "name": "sorted g, cum_sum order_by t ascending",
+   "name": "sorted g, rank over(g, order_by=t)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2, 6, 7]",
-   "expected": "[7, 2, 6]"
+   "observed": "[3.0, 2.0, 1.0]",
+   "expected": "[1.0, 3.0, 2.0]"
   },
   {
-   "name": "unsorted g, cum_sum over g order_by t",
+   "name": "unsorted g, cum_sum over(g, order_by=t)",
    "trigger": false,
    "outcome": "right",
    "observed": "[100, 90, 70, 40]",
    "expected": "[100, 90, 70, 40]"
   },
   {
-   "name": "sorted g, order_by equals row order",
+   "name": "sorted g, order_by already matches row order",
    "trigger": false,
    "outcome": "right",
    "observed": "[5, 12, 11, 24]",
@@ -1352,6 +1352,13 @@
    "outcome": "right",
    "observed": "[1, 2, 4]",
    "expected": "[1, 2, 4]"
+  },
+  {
+   "name": "sorted g, scalar aggregation sum over(g, order_by=t)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[7, 7, 7]",
+   "expected": "[7, 7, 7]"
   }
  ]
 }

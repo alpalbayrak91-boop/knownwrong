@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,42 +256,70 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "join, both level-1 labels empty",
+   "name": "df.join, both level-1 labels empty",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['slice(None, None, None)', 'slice(None, None, None)']",
    "expected": "[\"('A', '')\", \"('B', '')\"]"
   },
   {
-   "name": "join, two left columns, empty labels",
+   "name": "df.join, empty level-1 label on left only",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[\"('A', '')\", \"('C', '')\", 'slice(None, None, None)']",
-   "expected": "[\"('A', '')\", \"('C', '')\", \"('B', '')\"]"
+   "observed": "['slice(None, None, None)', \"('B', 'b')\"]",
+   "expected": "[\"('A', '')\", \"('B', 'b')\"]"
   },
   {
-   "name": "join, empty level-1 label on right only",
+   "name": "df.join, empty level-1 label on right only",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[\"('A', 'a')\", 'slice(None, None, None)']",
    "expected": "[\"('A', 'a')\", \"('B', '')\"]"
   },
   {
-   "name": "join, non-empty level-1 labels",
+   "name": "merge, empty level-1 label on right",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[\"('A', 'a')\", 'slice(None, None, None)']",
+   "expected": "[\"('A', 'a')\", \"('B', '')\"]"
+  },
+  {
+   "name": "df[:], 2-level MultiIndex columns",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['a', 'b']",
+   "expected": "[\"('A', 'a')\", \"('B', 'b')\"]"
+  },
+  {
+   "name": "df.join, non-empty level-1 labels",
    "trigger": false,
    "outcome": "right",
    "observed": "[\"('A', 'a')\", \"('B', 'b')\"]",
    "expected": "[\"('A', 'a')\", \"('B', 'b')\"]"
   },
   {
-   "name": "join, non-empty level-0 labels",
+   "name": "df.join, empty level-0 label only",
    "trigger": false,
    "outcome": "right",
-   "observed": "[\"('A', 'a')\", \"('B', 'a')\"]",
-   "expected": "[\"('A', 'a')\", \"('B', 'a')\"]"
+   "observed": "[\"('', 'a')\", \"('', 'b')\"]",
+   "expected": "[\"('', 'a')\", \"('', 'b')\"]"
   },
   {
-   "name": "join, plain string columns",
+   "name": "df.join, 3-level MultiIndex with empty level-2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[\"('A', 'a', '')\", \"('B', 'b', '')\"]",
+   "expected": "[\"('A', 'a', '')\", \"('B', 'b', '')\"]"
+  },
+  {
+   "name": "df.join, plain string columns",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['A', 'B']",
+   "expected": "['A', 'B']"
+  },
+  {
+   "name": "df[:], plain string columns",
    "trigger": false,
    "outcome": "right",
    "observed": "['A', 'B']",

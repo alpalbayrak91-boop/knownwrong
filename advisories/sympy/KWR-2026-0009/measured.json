@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,60 +96,88 @@
  "example_release": "1.13.3",
  "example": [
   {
-   "name": "x/y with only integer assumptions",
+   "name": "x/y with integer x, y",
    "trigger": true,
    "outcome": "wrong",
    "observed": "True",
    "expected": "None"
   },
   {
-   "name": "1/x with only integer assumptions",
+   "name": "1/x with integer x",
    "trigger": true,
    "outcome": "wrong",
    "observed": "True",
    "expected": "None"
   },
   {
-   "name": "2/x with only integer assumptions",
+   "name": "2/x with integer x",
    "trigger": true,
    "outcome": "wrong",
    "observed": "True",
    "expected": "None"
   },
   {
-   "name": "x/y with denominator fixed to 1",
+   "name": "x**y with integer x, y",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "2**y with integer y",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "x**y with integer x, nonnegative y",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "None"
+  },
+  {
+   "name": "x**y with integer x, positive y",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "1/x with x fixed to -1",
+   "name": "x**y with nonzero integer x, nonnegative y",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "product rather than quotient",
+   "name": "(-1)**y with integer y",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "sum rather than quotient",
+   "name": "x**2 with integer x",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
   },
   {
-   "name": "square rather than reciprocal",
+   "name": "x*y with integer x, y",
    "trigger": false,
    "outcome": "right",
    "observed": "True",
    "expected": "True"
+  },
+  {
+   "name": "x/y with real x, y",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "None",
+   "expected": "None"
   }
  ]
 }

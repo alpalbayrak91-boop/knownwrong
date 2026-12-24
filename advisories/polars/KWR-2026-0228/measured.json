@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1333,6 +1333,27 @@
    "expected": "[['opel'], ['toyota']]"
   },
   {
+   "name": "filter referencing pl.col('weight')",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[0], [0]]",
+   "expected": "[[20], [70]]"
+  },
+  {
+   "name": "weighted sum (pl.element() * pl.col('weight')).sum()",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[500], [2500]]",
+   "expected": "[[71790], [156360]]"
+  },
+  {
+   "name": "direct pl.col('weight').sum() inside pivot",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[30], [70]]",
+   "expected": "[[4507], [4502]]"
+  },
+  {
    "name": "top_k orders the values themselves",
    "trigger": false,
    "outcome": "right",
@@ -1352,6 +1373,13 @@
    "outcome": "right",
    "observed": "[['peugeot'], ['toyota']]",
    "expected": "[['peugeot'], ['toyota']]"
+  },
+  {
+   "name": "sum of pl.element() without external column",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[30], [70]]",
+   "expected": "[[30], [70]]"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -95,7 +95,7 @@
    "name": "theta=0.05",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.00536468181489802",
+   "observed": "0.005364681814915784",
    "expected": "0.00555541667257152"
   },
   {
@@ -123,7 +123,7 @@
    "name": "theta=0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.05541534697626993",
+   "observed": "0.055415346976267266",
    "expected": "0.05541725431009595"
   },
   {
@@ -137,7 +137,7 @@
    "name": "theta=2.0",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.21389445001033436",
+   "observed": "0.21389445001033391",
    "expected": "0.2138945692196177"
   }
  ]

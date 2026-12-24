@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.3.2": {
    "verdict": "fixed",
@@ -196,46 +196,46 @@
  "example_release": "1.9.3",
  "example": [
   {
-   "name": "two duplicate pairs",
+   "name": "single linkage, two duplicate pairs",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['C0', 'C1', 'C0', 'C2']",
-   "expected": "['1', '1', '3', '3']"
+   "expected": "['C1', 'C1', 'C2', 'C2']"
   },
   {
-   "name": "one duplicate and one positive-distance pair",
+   "name": "ward linkage, custom threshold and orientation",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['k', 'C1', 'k', 'C2']",
+   "expected": "['C1', 'C1', 'C2', 'C2']"
+  },
+  {
+   "name": "direct Z, zero-height pair joined at color_threshold",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['C0', 'C1', 'C2', 'C2']",
-   "expected": "['1', '1', '3', '3']"
+   "expected": "['C1', 'C1', 'C2', 'C2']"
   },
   {
-   "name": "three duplicate pairs",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "['C0', 'C2', 'C0', 'C3', 'C0', 'C1']",
-   "expected": "['1', '1', '3', '3', '5', '5']"
+   "name": "zero-height pair first joined below color_threshold",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['C1', 'C1', 'C1', 'C0']",
+   "expected": "['C1', 'C1', 'C1', 'C0']"
   },
   {
-   "name": "two positive-distance pairs",
+   "name": "positive within-pair distances",
    "trigger": false,
    "outcome": "right",
    "observed": "['C1', 'C1', 'C2', 'C2']",
-   "expected": "['1', '1', '3', '3']"
+   "expected": "['C1', 'C1', 'C2', 'C2']"
   },
   {
-   "name": "both pair distances positive",
+   "name": "color_threshold=0 colors all leaves uniformly",
    "trigger": false,
    "outcome": "right",
-   "observed": "['C2', 'C2', 'C1', 'C1']",
-   "expected": "['1', '1', '3', '3']"
-  },
-  {
-   "name": "three positive-distance pairs",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['C2', 'C2', 'C3', 'C3', 'C1', 'C1']",
-   "expected": "['1', '1', '3', '3', '5', '5']"
+   "observed": "['C0', 'C0', 'C0', 'C0']",
+   "expected": "['C0', 'C0', 'C0', 'C0']"
   }
  ]
 }

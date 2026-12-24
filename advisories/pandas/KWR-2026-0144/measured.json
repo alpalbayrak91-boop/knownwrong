@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -256,46 +256,53 @@
  "example_release": "2.1.1",
  "example": [
   {
-   "name": "us index, 1s window",
+   "name": "us DatetimeIndex, 2s window",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 1.0, 3.0, 7.0, 12.0, 18.0]",
-   "expected": "[0.0, 1.0, 2.0, 4.0, 5.0, 6.0]"
+   "observed": "[1.0, 3.0, 6.0, 10.0, 15.0]",
+   "expected": "[1.0, 2.0, 5.0, 4.0, 9.0]"
   },
   {
-   "name": "ms index, 1s window",
+   "name": "ms DatetimeIndex, 1s window",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 1.0, 3.0, 7.0, 12.0, 18.0]",
-   "expected": "[0.0, 1.0, 2.0, 4.0, 5.0, 6.0]"
+   "observed": "[2.0, 5.0, 9.0, 14.0]",
+   "expected": "[2.0, 3.0, 4.0, 5.0]"
   },
   {
-   "name": "s index, 2s window",
+   "name": "s TimedeltaIndex, 2s window",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 1.0, 3.0, 7.0, 12.0, 18.0]",
-   "expected": "[0.0, 1.0, 3.0, 4.0, 9.0, 11.0]"
+   "observed": "[1.0, 2.0, 4.0, 7.0, 11.0]",
+   "expected": "[1.0, 2.0, 3.0, 3.0, 7.0]"
   },
   {
-   "name": "ns index, 1s window",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[0.0, 1.0, 2.0, 4.0, 5.0, 6.0]",
-   "expected": "[0.0, 1.0, 2.0, 4.0, 5.0, 6.0]"
+   "name": "s on= column, 2s window",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0, 3.0, 6.0, 10.0]",
+   "expected": "[1.0, 3.0, 5.0, 7.0]"
   },
   {
-   "name": "ns index, 2s window",
+   "name": "ns DatetimeIndex, 2s window",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.0, 1.0, 3.0, 4.0, 9.0, 11.0]",
-   "expected": "[0.0, 1.0, 3.0, 4.0, 9.0, 11.0]"
+   "observed": "[1.0, 2.0, 5.0, 4.0, 9.0]",
+   "expected": "[1.0, 2.0, 5.0, 4.0, 9.0]"
   },
   {
-   "name": "ns index, 3s window",
+   "name": "s unit with integer window",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.0, 1.0, 3.0, 4.0, 9.0, 15.0]",
-   "expected": "[0.0, 1.0, 3.0, 4.0, 9.0, 15.0]"
+   "observed": "[None, 3.0, 5.0, 7.0, 9.0]",
+   "expected": "[None, 3.0, 5.0, 7.0, 9.0]"
+  },
+  {
+   "name": "s unit with window wider than data span",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1.0, 3.0, 6.0]",
+   "expected": "[1.0, 3.0, 6.0]"
   }
  ]
 }

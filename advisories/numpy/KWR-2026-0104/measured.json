@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "affected",
@@ -347,25 +347,32 @@
    "expected": "[[100.0, 1.0, 2.0, 3.0, 4.0], [200.0, 5.0, 6.0, 7.0, 8.0]]"
   },
   {
-   "name": "nested struct sub-array, three rows",
+   "name": "nested struct sub-array, length 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1.0, 10.0, 10.0, 20.0, 20.0], [2.0, 50.0, 50.0, 60.0, 60.0], [3.0, 90.0, 90.0, 100.0, 100.0]]",
-   "expected": "[[1.0, 10.0, 20.0, 30.0, 40.0], [2.0, 50.0, 60.0, 70.0, 80.0], [3.0, 90.0, 100.0, 110.0, 120.0]]"
+   "observed": "[[100.0, 1.0, 1.0], [200.0, 5.0, 5.0]]",
+   "expected": "[[100.0, 1.0, 2.0], [200.0, 5.0, 6.0]]"
   },
   {
-   "name": "nested struct sub-array, length 3",
+   "name": "nested struct sub-array, length 3, comma delimiter",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1.0, 1.0, 1.0, 2.0, 2.0, 3.0, 3.0], [2.0, 7.0, 7.0, 8.0, 8.0, 9.0, 9.0]]",
    "expected": "[[1.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0], [2.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]]"
   },
   {
-   "name": "nested struct sub-array, length 1",
+   "name": "1-field nested struct containing a 2-element sub-array",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[100.0, 1.0, 1.0], [200.0, 5.0, 5.0]]",
-   "expected": "[[100.0, 1.0, 2.0], [200.0, 5.0, 6.0]]"
+   "observed": "[[100.0, 1.0, 1.0, 2.0, 2.0], [200.0, 5.0, 5.0, 6.0, 6.0]]",
+   "expected": "[[100.0, 1.0, 2.0, 3.0, 4.0], [200.0, 5.0, 6.0, 7.0, 8.0]]"
+  },
+  {
+   "name": "single-row nested struct sub-array, ndmin=1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[100.0, 1.0, 1.0, 2.0, 2.0]]",
+   "expected": "[[100.0, 1.0, 2.0, 3.0, 4.0]]"
   },
   {
    "name": "flat struct, no sub-array",
@@ -382,11 +389,18 @@
    "expected": "[[100.0, 1.0, 2.0, 3.0, 4.0], [200.0, 5.0, 6.0, 7.0, 8.0]]"
   },
   {
-   "name": "plain float sub-array, length 2",
+   "name": "1-field nested struct sub-array (1 scalar leaf)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1.0, -1.5, 2.5], [2.0, 3.5, -4.5], [3.0, 5.5, 6.5]]",
-   "expected": "[[1.0, -1.5, 2.5], [2.0, 3.5, -4.5], [3.0, 5.5, 6.5]]"
+   "observed": "[[100.0, 1.0, 2.0], [200.0, 3.0, 4.0]]",
+   "expected": "[[100.0, 1.0, 2.0], [200.0, 3.0, 4.0]]"
+  },
+  {
+   "name": "nested struct without sub-array",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[100.0, 1.0, 2.0], [200.0, 3.0, 4.0]]",
+   "expected": "[[100.0, 1.0, 2.0], [200.0, 3.0, 4.0]]"
   }
  ]
 }

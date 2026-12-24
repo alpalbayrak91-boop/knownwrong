@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -103,35 +103,56 @@
    "expected": "[-1152416925, 32425]"
   },
   {
-   "name": "same primitive polynomials",
+   "name": "primitive polynomials at threshold r=4851",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1]",
-   "expected": "[-35541, 1]"
+   "expected": "[-4851, 1]"
   },
   {
-   "name": "same polynomials with content +32425",
+   "name": "Poly.gcd with a=3, b=2, r=10000",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[32425]",
-   "expected": "[-1152416925, 32425]"
+   "observed": "[1]",
+   "expected": "[-10000, 1]"
   },
   {
-   "name": "same construction with a small root",
+   "name": "a=4, b=3, r=5000",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[7]",
+   "expected": "[-35000, 7]"
+  },
+  {
+   "name": "below threshold r=4850",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-7, 1]",
-   "expected": "[-7, 1]"
+   "observed": "[-4850, 1]",
+   "expected": "[-4850, 1]"
   },
   {
-   "name": "small root but large content",
+   "name": "island r=4900 where 99*isqrt(2*r+29) > 2*r",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-226975, 32425]",
-   "expected": "[-226975, 32425]"
+   "observed": "[-4900, 1]",
+   "expected": "[-4900, 1]"
   },
   {
-   "name": "large coefficients but no shared factor",
+   "name": "negative root r=-35541",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[35541, 1]",
+   "expected": "[35541, 1]"
+  },
+  {
+   "name": "b >= a (b=3, a=2)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-10000, 1]",
+   "expected": "[-10000, 1]"
+  },
+  {
+   "name": "coprime large polynomials",
    "trigger": false,
    "outcome": "right",
    "observed": "[1]",

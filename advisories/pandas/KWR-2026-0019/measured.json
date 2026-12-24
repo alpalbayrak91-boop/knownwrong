@@ -1,43 +1,43 @@
 {
- "first_affected": "0.25.2",
+ "first_affected": "1.1.0",
  "last_affected": "1.1.5",
  "first_fixed": "1.2.0",
- "oldest_measured": "0.25.2",
+ "oldest_measured": "1.1.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.8.20"
   },
   "1.1.0": {
@@ -256,46 +256,60 @@
  "example_release": "1.1.5",
  "example": [
   {
-   "name": "reversed indexer, 2 rows",
+   "name": "df set, reversed level-1 list",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[9, 10], [11, 12], [0, 0], [0, 0]]",
-   "expected": "[[11, 12], [9, 10], [0, 0], [0, 0]]"
+   "observed": "[[9, 10], [11, 12], [21, 22], [31, 32]]",
+   "expected": "[[11, 12], [9, 10], [21, 22], [31, 32]]"
   },
   {
-   "name": "reversed indexer, 3 rows",
+   "name": "series get, rotated level-1 Index",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1, 1], [2, 2], [3, 3], [0, 0]]",
-   "expected": "[[2, 2], [3, 3], [1, 1], [0, 0]]"
+   "observed": "[1, 11, 21]",
+   "expected": "[21, 1, 11]"
   },
   {
-   "name": "rotated indexer, 3 rows",
+   "name": "3-level df set, reversed middle level",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[4, 5], [6, 7], [8, 9], [0, 0]]",
-   "expected": "[[8, 9], [4, 5], [6, 7], [0, 0]]"
+   "observed": "[[91, 2], [11, 12], [81, 22], [31, 32]]",
+   "expected": "[[81, 2], [11, 12], [91, 22], [31, 32]]"
   },
   {
-   "name": "indexer already in frame order",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[[9, 10], [11, 12], [0, 0], [0, 0]]",
-   "expected": "[[9, 10], [11, 12], [0, 0], [0, 0]]"
+   "name": "df columns MultiIndex get, reversed level-1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 11], [2, 12]]",
+   "expected": "[[11, 1], [12, 2]]"
   },
   {
-   "name": "single label indexer",
+   "name": "indexer already in MultiIndex order",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[0, 0], [9, 10], [0, 0], [0, 0]]",
-   "expected": "[[0, 0], [9, 10], [0, 0], [0, 0]]"
+   "observed": "[[9, 10], [11, 12], [21, 22], [31, 32]]",
+   "expected": "[[9, 10], [11, 12], [21, 22], [31, 32]]"
   },
   {
-   "name": "plain (non-Multi) index, reversed indexer",
+   "name": "list indexer on level 0",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[0, 0], [11, 12], [0, 0], [9, 10]]",
-   "expected": "[[0, 0], [11, 12], [0, 0], [9, 10]]"
+   "observed": "[[11, 12], [11, 12], [21, 22], [9, 10]]",
+   "expected": "[[11, 12], [11, 12], [21, 22], [9, 10]]"
+  },
+  {
+   "name": "scalar assignment value",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[99, 99, 21, 31]",
+   "expected": "[99, 99, 21, 31]"
+  },
+  {
+   "name": "plain non-MultiIndex, reversed list",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1, 2], [11, 12], [21, 22], [9, 10]]",
+   "expected": "[[1, 2], [11, 12], [21, 22], [9, 10]]"
   }
  ]
 }

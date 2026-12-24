@@ -1,12 +1,12 @@
 {
  "first_affected": "1.32.2",
- "last_affected": "1.32.3",
- "first_fixed": "1.33.0",
- "oldest_measured": "0.19.0",
+ "last_affected": "1.35.1",
+ "first_fixed": "1.35.2",
+ "oldest_measured": "0.20.3",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -917,75 +917,75 @@
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.3": {
@@ -1229,7 +1229,7 @@
    "python": "3.12.16"
   },
   "1.35.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.35.2": {
@@ -1312,46 +1312,60 @@
  "example_release": "1.32.3",
  "example": [
   {
-   "name": "empty group first, issue values",
+   "name": "drop_nulls().tail(1), empty group first",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['a', 'b', 'c', 'd'], [[3], [5], [2], []]]",
    "expected": "[['a', 'b', 'c', 'd'], [[5], [6], [4], []]]"
   },
   {
-   "name": "empty group first, scaled values",
+   "name": "drop_nulls().head(1), LazyFrame, empty group middle",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a', 'b', 'c', 'd'], [[30], [50], [20], []]]",
-   "expected": "[['a', 'b', 'c', 'd'], [[50], [60], [40], []]]"
+   "observed": "[['a', 'b', 'c', 'd'], [[None], [5], [1], []]]",
+   "expected": "[['a', 'b', 'c', 'd'], [[3], [6], [1], []]]"
   },
   {
-   "name": "empty group first, negative and zero values",
+   "name": "drop_nulls().slice(0, 1), group_by_dynamic, String dtype",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a', 'b', 'c', 'd'], [[11], [17], [0], []]]",
-   "expected": "[['a', 'b', 'c', 'd'], [[17], [19], [13], []]]"
+   "observed": "[['a', 'b', 'c'], [[], [None], ['s2']]]",
+   "expected": "[['a', 'b', 'c'], [[], ['s1'], ['s3']]]"
   },
   {
-   "name": "same all-null group, but last in group order",
+   "name": "drop_nans().tail(1), rolling, Float64 dtype",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['a', 'b', 'c'], [[], [1.0], [3.0]]]",
+   "expected": "[['a', 'b', 'c'], [[], [2.0], [4.0]]]"
+  },
+  {
+   "name": "all-null group last in maintained order",
    "trigger": false,
    "outcome": "right",
    "observed": "[['a', 'b', 'c', 'd'], [[5], [6], [4], []]]",
    "expected": "[['a', 'b', 'c', 'd'], [[5], [6], [4], []]]"
   },
   {
-   "name": "plain tail keeps nulls and is unaffected",
+   "name": "plain tail keeps nulls",
    "trigger": false,
    "outcome": "right",
    "observed": "[['a', 'b', 'c', 'd'], [[5], [6], [4], [None]]]",
    "expected": "[['a', 'b', 'c', 'd'], [[5], [6], [4], [None]]]"
   },
   {
-   "name": "drop_nulls().last() is unaffected",
+   "name": "drop_nulls().last() scalar reduction",
    "trigger": false,
    "outcome": "right",
    "observed": "[['a', 'b', 'c', 'd'], [5, 6, 4, None]]",
    "expected": "[['a', 'b', 'c', 'd'], [5, 6, 4, None]]"
+  },
+  {
+   "name": "filter(>0).tail(1) unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['a', 'b', 'c', 'd'], [[5], [6], [4], []]]",
+   "expected": "[['a', 'b', 'c', 'd'], [[5], [6], [4], []]]"
   }
  ]
 }

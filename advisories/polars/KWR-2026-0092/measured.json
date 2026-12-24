@@ -1,12 +1,12 @@
 {
- "first_affected": "1.14.0",
+ "first_affected": "1.17.0",
  "last_affected": "1.31.0",
  "first_fixed": "1.32.0",
- "oldest_measured": "0.14.17",
+ "oldest_measured": "0.20.6",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -41,39 +41,39 @@
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -673,119 +673,119 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.17": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.18": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.4": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.5": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.6": {
@@ -793,259 +793,259 @@
    "python": "3.11.18"
   },
   "0.16.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.8": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.9": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.10": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.16": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.18": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.5": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.9": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.10": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.17.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.4": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.8": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.3": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.4": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.17": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.18": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.19": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.21": {
@@ -1129,15 +1129,15 @@
    "python": "3.12.16"
   },
   "1.14.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.15.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.16.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.17.0": {
@@ -1312,53 +1312,88 @@
  "example_release": "1.31.0",
  "example": [
   {
-   "name": "slice(1) then sort, 2 categories",
+   "name": "DF.slice(1).sort('x') 1 row nonzero",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0]",
-   "expected": "[1]"
+   "observed": "[-1]",
+   "expected": "[0]"
   },
   {
-   "name": "slice(2) then sort, 3 categories",
+   "name": "DF.tail(1).sort('x') 3 cats physical",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0]",
-   "expected": "[2]"
+   "observed": "[-2]",
+   "expected": "[0]"
   },
   {
-   "name": "slice(1) then sort, 3 categories, keep last",
+   "name": "DF.filter.sort('x') 1 row nonzero",
    "trigger": true,
    "outcome": "wrong",
+   "observed": "[-1]",
+   "expected": "[0]"
+  },
+  {
+   "name": "LazyFrame.slice(1).sort('x').collect()",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-1]",
+   "expected": "[0]"
+  },
+  {
+   "name": "Expr.sort_by on 1-row slice",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-1]",
+   "expected": "[0]"
+  },
+  {
+   "name": "DF.slice(1).sort('y', descending=True)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-1]",
+   "expected": "[0]"
+  },
+  {
+   "name": "DF.slice(1) no sort",
+   "trigger": false,
+   "outcome": "right",
    "observed": "[0]",
-   "expected": "[2]"
+   "expected": "[0]"
   },
   {
-   "name": "no slice, sort",
+   "name": "DF.slice(1).sort('x') 2 remaining rows",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 1]",
-   "expected": "[0, 1]"
+   "observed": "[0, 0]",
+   "expected": "[0, 0]"
   },
   {
-   "name": "slice(1), no sort",
+   "name": "DF.head(1).sort('x') surviving code 0",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1]",
-   "expected": "[1]"
+   "observed": "[0]",
+   "expected": "[0]"
   },
   {
-   "name": "slice(1) then sort, two remaining categories",
+   "name": "Series.slice(1).sort() unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 2]",
-   "expected": "[1, 2]"
+   "observed": "[0]",
+   "expected": "[0]"
   },
   {
-   "name": "slice(0) then sort, surviving code is zero",
+   "name": "DF.slice(1).sort('y') ascending unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0, 1]",
-   "expected": "[0, 1]"
+   "observed": "[0]",
+   "expected": "[0]"
+  },
+  {
+   "name": "Enum DF.slice(1).sort('x') unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0]",
+   "expected": "[0]"
   }
  ]
 }

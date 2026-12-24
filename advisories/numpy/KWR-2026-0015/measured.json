@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "fixed",
@@ -340,53 +340,74 @@
  "example_release": "1.25.1",
  "example": [
   {
-   "name": "add.at, index array [-1]",
+   "name": "add.at float64 1-D, idx=[-1]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.0]",
-   "expected": "[2.0]"
+   "observed": "[1.0, 2.0]",
+   "expected": "[1.0, 3.0]"
   },
   {
-   "name": "add.at, index array [-1, 0]",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[2.0, 0.0, 0.0]",
-   "expected": "[2.0, 0.0, 2.0]"
-  },
-  {
-   "name": "multiply.at, index array [-2]",
+   "name": "multiply.at float64 1-D, idx=[-2]",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.0, 3.0, 5.0]",
-   "expected": "[1.0, 0.0, 5.0]"
+   "expected": "[1.0, 6.0, 5.0]"
   },
   {
-   "name": "subtract.at, index array [-1, -1]",
+   "name": "divide.at float64 1-D, idx=[-1]",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[10.0, 20.0]",
-   "expected": "[10.0, 17.0]"
+   "observed": "[2.0, 4.0, 6.0]",
+   "expected": "[2.0, 4.0, 3.0]"
   },
   {
-   "name": "add.at, scalar negative index",
+   "name": "maximum.at int64 1-D, idx=[-1, 0]",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[10, 2, 3]",
+   "expected": "[10, 2, 10]"
+  },
+  {
+   "name": "add.at float32 matching b_dtype, idx=[-1]",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0, 2.0, 3.0]",
+   "expected": "[1.0, 2.0, 4.0]"
+  },
+  {
+   "name": "add.at scalar negative index",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2.0]",
-   "expected": "[2.0]"
+   "observed": "[1.0, 3.0]",
+   "expected": "[1.0, 3.0]"
   },
   {
-   "name": "add.at, non-negative index array",
+   "name": "add.at non-negative index array",
    "trigger": false,
    "outcome": "right",
    "observed": "[2.0, 0.0, 2.0]",
    "expected": "[2.0, 0.0, 2.0]"
   },
   {
-   "name": "multiply.at, non-negative index array",
+   "name": "add.at float32 with float64 b (cast avoids trivial loop)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.0, 0.0, 5.0]",
-   "expected": "[1.0, 0.0, 5.0]"
+   "observed": "[1.0, 2.0, 4.0]",
+   "expected": "[1.0, 2.0, 4.0]"
+  },
+  {
+   "name": "add.at 2-D target array",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1.0, 2.0], [4.0, 5.0]]",
+   "expected": "[[1.0, 2.0], [4.0, 5.0]]"
+  },
+  {
+   "name": "bitwise_or.at int64 (no contiguous_indexed_loop)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1, 2, 7]",
+   "expected": "[1, 2, 7]"
   }
  ]
 }

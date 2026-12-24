@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -424,46 +424,60 @@
  "example_release": "0.16.0",
  "example": [
   {
-   "name": "586-year span, mean offset 293 years",
+   "name": "noleap: 2 pts, mean offset 106752 days (just over limit)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0708-01-22 00:25:26.290448']",
-   "expected": "['1293-01-01 00:00:00']"
+   "observed": "'0707-07-13 00:25:26.290448'",
+   "expected": "'1292-06-22 00:00:00'"
   },
   {
-   "name": "600-year span, mean offset 300 years",
+   "name": "noleap: 3 skewed pts, span < 213504d but mean = 120000d",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0115-01-22 00:25:26.290448']",
-   "expected": "['0700-01-01 00:00:00']"
+   "observed": "'0743-10-29 00:25:26.290448'",
+   "expected": "'1328-10-08 00:00:00'"
   },
   {
-   "name": "800-year span, mean offset 400 years",
+   "name": "360day: 2 pts, span 220000d",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['0815-01-22 00:25:26.290448']",
-   "expected": "['1400-01-01 00:00:00']"
+   "observed": "'0212-06-27 00:25:26.290448'",
+   "expected": "'0805-07-21 00:00:00'"
   },
   {
-   "name": "584-year span, just below the overflow",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['1292-01-01 00:00:00']",
-   "expected": "['1292-01-01 00:00:00']"
+   "name": "proleptic_gregorian: 4 pts, mean = 112500d",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'0723-06-19 00:25:26.290448'",
+   "expected": "'1308-01-07 00:00:00'"
   },
   {
-   "name": "500-year span, mean offset 250 years",
+   "name": "noleap: 2 pts, mean offset 106751.5 days (just below limit)",
    "trigger": false,
    "outcome": "right",
-   "observed": "['0650-01-01 00:00:00']",
-   "expected": "['0650-01-01 00:00:00']"
+   "observed": "'1292-06-21 12:00:00'",
+   "expected": "'1292-06-21 12:00:00'"
   },
   {
-   "name": "120-year span, mean offset 60 years",
+   "name": "noleap: 3 skewed pts, span 250000d but mean = 83333.3d",
    "trigger": false,
    "outcome": "right",
-   "observed": "['0460-01-01 00:00:00']",
-   "expected": "['0460-01-01 00:00:00']"
+   "observed": "'1228-04-24 08:00:00'",
+   "expected": "'1228-04-24 08:00:00'"
+  },
+  {
+   "name": "all_leap: 2 pts, span 200000d",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'1073-03-23 00:00:00'",
+   "expected": "'1073-03-23 00:00:00'"
+  },
+  {
+   "name": "360day: 2 pts, span 100000d",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'0638-11-21 00:00:00'",
+   "expected": "'0638-11-21 00:00:00'"
   }
  ]
 }

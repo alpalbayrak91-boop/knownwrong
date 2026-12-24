@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "broken",
@@ -340,42 +340,42 @@
  "example_release": "2.3.5",
  "example": [
   {
-   "name": "axis=(0,1), median dominated by bottom row",
+   "name": "quantile axis=(0,1), median dominated by bottom row",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "1.0"
   },
   {
-   "name": "axis=(1,0), median dominated by bottom row",
+   "name": "percentile axis=(0,1), median dominated by bottom row",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "1.0"
   },
   {
-   "name": "axis=(0,1), q=0.4 dominated by bottom row",
+   "name": "quantile axis=(1,0), median dominated by bottom row",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "1.0"
   },
   {
-   "name": "axis=None reduces values and weights consistently",
+   "name": "quantile axis=None reduces values and weights consistently",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
   },
   {
-   "name": "single integer axis does not merge axes",
+   "name": "quantile single integer axis=0 does not merge axes",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
   },
   {
-   "name": "multiple axes with equal weights",
+   "name": "quantile multiple axes with equal weights",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",

@@ -1,75 +1,75 @@
 {
- "first_affected": "1.4",
+ "first_affected": "1.13.0",
  "last_affected": "1.13.3",
  "first_fixed": "1.14.0",
- "oldest_measured": "1.4",
+ "oldest_measured": "1.13.0",
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.6": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.6.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.6.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.7": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.7.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.8": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.9": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.10": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.10.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.11": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.11.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "1.12": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "1.12.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "1.13.0": {
@@ -96,46 +96,88 @@
  "example_release": "1.13.3",
  "example": [
   {
-   "name": "Abs of non-integer x",
+   "name": "Abs(x) with ~Q.integer(x)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'False'",
-   "expected": "'None'"
+   "observed": "False",
+   "expected": "None"
   },
   {
-   "name": "Abs of non-integer negative x",
+   "name": "Abs(x) with Q.imaginary(x)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'False'",
-   "expected": "'None'"
+   "observed": "False",
+   "expected": "None"
   },
   {
-   "name": "Abs of non-integer positive x",
+   "name": "Abs(x) with ~Q.real(x)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'False'",
-   "expected": "'None'"
+   "observed": "False",
+   "expected": "None"
   },
   {
-   "name": "Abs of integer x",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'True'",
-   "expected": "'True'"
+   "name": "Abs(x) with Q.complex(x) & ~Q.integer(x)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "False",
+   "expected": "None"
   },
   {
-   "name": "Abs of positive x",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'None'",
-   "expected": "'None'"
+   "name": "Abs(x + I*y) with integer x, nonzero integer y",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "False",
+   "expected": "None"
   },
   {
-   "name": "Abs of real x",
+   "name": "Abs(3*x + 4*I*x) with nonzero integer x",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "False",
+   "expected": "None"
+  },
+  {
+   "name": "Abs(x) with Q.integer(x)",
    "trigger": false,
    "outcome": "right",
-   "observed": "'None'",
-   "expected": "'None'"
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "Abs(x) with Q.real(x)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "None",
+   "expected": "None"
+  },
+  {
+   "name": "Abs(x) with Q.complex(x)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "None",
+   "expected": "None"
+  },
+  {
+   "name": "Abs(x) with Q.positive(x)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "None",
+   "expected": "None"
+  },
+  {
+   "name": "Abs(I*x) with Q.integer(x)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "True",
+   "expected": "True"
+  },
+  {
+   "name": "Abs(x/2) with Q.odd(x)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "False",
+   "expected": "False"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -263,18 +263,18 @@
    "expected": "[[0.0, 0.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 0.0]]"
   },
   {
-   "name": "explicit leading zero in csr, distinct values",
+   "name": "explicit zero in non-first column in csr",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[0.0, 0.0, 0.0], [0.0, 2.0, 3.0], [0.0, 0.0, 5.0], [4.0, 7.0, 0.0]]",
-   "expected": "[[0.0, 0.0, 0.0], [0.0, 2.0, 3.0], [4.0, 0.0, 5.0], [6.0, 7.0, 0.0]]"
+   "observed": "[[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]",
+   "expected": "[[0.0, 0.0], [0.0, 0.0], [0.0, 5.0]]"
   },
   {
-   "name": "explicit leading zero in csc, signed values",
+   "name": "explicit zero in middle of column in csc",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[0.0, 0.0, 0.0], [0.0, -1.5, 2.5], [0.0, 0.0, 4.5], [-3.5, 6.5, 0.0]]",
-   "expected": "[[0.0, 0.0, 0.0], [0.0, -1.5, 2.5], [-3.5, 0.0, 4.5], [-5.5, 6.5, 0.0]]"
+   "observed": "[[5.0, 0.0], [0.0, 0.0], [0.0, 0.0]]",
+   "expected": "[[5.0, 0.0], [0.0, 0.0], [-7.5, 0.0]]"
   },
   {
    "name": "same issue matrix with zero left implicit",
@@ -284,18 +284,18 @@
    "expected": "[[0.0, 0.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 0.0]]"
   },
   {
-   "name": "same stored pattern with nonzero first value",
+   "name": "trailing explicit zero after nonzero in same column",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[2.0, 0.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 0.0]]",
-   "expected": "[[2.0, 0.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 0.0]]"
+   "observed": "[[5.0, 0.0], [0.0, 0.0], [0.0, 0.0]]",
+   "expected": "[[5.0, 0.0], [0.0, 0.0], [0.0, 0.0]]"
   },
   {
-   "name": "csr with zero left implicit",
+   "name": "explicit zero in one column, nonzero only in another",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[0.0, 0.0, 0.0], [0.0, 2.0, 3.0], [4.0, 0.0, 5.0], [6.0, 7.0, 0.0]]",
-   "expected": "[[0.0, 0.0, 0.0], [0.0, 2.0, 3.0], [4.0, 0.0, 5.0], [6.0, 7.0, 0.0]]"
+   "observed": "[[0.0, 0.0], [0.0, 5.0], [0.0, 0.0]]",
+   "expected": "[[0.0, 0.0], [0.0, 5.0], [0.0, 0.0]]"
   }
  ]
 }

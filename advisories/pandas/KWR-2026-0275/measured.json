@@ -1,43 +1,43 @@
 {
- "first_affected": "1.4.0",
+ "first_affected": "0.25.2",
  "last_affected": "3.1.2",
  "first_fixed": null,
  "oldest_measured": "0.25.2",
  "newest_measured": "3.1.2",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.0": {
@@ -256,46 +256,67 @@
  "example_release": "3.1.2",
  "example": [
   {
-   "name": "unused category, list key b",
+   "name": "Series.loc get, unused earlier category",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3]",
-   "expected": "[2]"
+   "observed": "[30, 40]",
+   "expected": "[20, 30]"
   },
   {
-   "name": "unused category, list key c",
+   "name": "DataFrame.loc get, all categories present in permuted order",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4]",
-   "expected": "[3]"
+   "observed": "[30, 20]",
+   "expected": "[20, 10]"
   },
   {
-   "name": "unused category, two list labels",
+   "name": "Series.loc set, integer categories with unused earlier category",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3, 4]",
-   "expected": "[2, 3]"
+   "observed": "[200, 999, 400]",
+   "expected": "[999, 300, 400]"
   },
   {
-   "name": "same categorical index, scalar key",
+   "name": "DataFrame.loc columns MultiIndex get",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[30]",
+   "expected": "[20]"
+  },
+  {
+   "name": "Series[key] get with permuted categories",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[30]",
+   "expected": "[10]"
+  },
+  {
+   "name": "scalar .loc lookup on same CategoricalIndex",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4]",
-   "expected": "[4]"
+   "observed": "[20]",
+   "expected": "[20]"
   },
   {
-   "name": "level values equal all categories",
+   "name": "unused category is at the end (positions still align)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4]",
-   "expected": "[4]"
+   "observed": "[10, 20]",
+   "expected": "[10, 20]"
+  },
+  {
+   "name": "queried label sits before the dropped middle category",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[10]",
+   "expected": "[10]"
   },
   {
    "name": "plain Index instead of CategoricalIndex",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3]",
-   "expected": "[3]"
+   "observed": "[99, 30, 40]",
+   "expected": "[99, 30, 40]"
   }
  ]
 }

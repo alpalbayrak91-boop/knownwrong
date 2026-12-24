@@ -1,43 +1,43 @@
 {
- "first_affected": "0.25.2",
+ "first_affected": "1.1.0",
  "last_affected": "3.0.6",
  "first_fixed": "3.1.0",
- "oldest_measured": "0.25.2",
+ "oldest_measured": "1.1.0",
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.1.0": {
@@ -185,35 +185,35 @@
    "python": "3.12.16"
   },
   "2.2.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "2.2.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "2.2.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "2.2.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.3.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.3.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.3.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.3.3": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.14.11"
   },
   "3.0.0": {
@@ -256,46 +256,60 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "var_name equals id_var 'id'",
+   "name": "df.melt var_name equals id_var 'id'",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a', 'a', 'b', 'b']]",
-   "expected": "[['1', '2', '1', '2']]"
+   "observed": "{'columns': ['id', 'id', 'value'], 'rows': [['a', 'a', '10'], ['a', 'a', '20'], ['b', 'b', '100'], ['b', 'b', '200']], 'index': ['0', '1', '2', '3']}",
+   "expected": "{'columns': ['id', 'id', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20'], ['1', 'b', '100'], ['2', 'b', '200']], 'index': ['0', '1', '2', '3']}"
   },
   {
-   "name": "var_name equals id_var 'key'",
+   "name": "pd.melt var_name equals value_name",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['a', 'a', 'b', 'b']]",
-   "expected": "[['x', 'y', 'x', 'y']]"
+   "observed": "{'columns': ['id', 'x', 'x'], 'rows': [['1', 'a', 'a'], ['2', 'a', 'a'], ['1', 'b', 'b'], ['2', 'b', 'b']], 'index': ['0', '1', '2', '3']}",
+   "expected": "{'columns': ['id', 'x', 'x'], 'rows': [['1', 'a', '10'], ['2', 'a', '20'], ['1', 'b', '100'], ['2', 'b', '200']], 'index': ['0', '1', '2', '3']}"
   },
   {
-   "name": "var_name equals second id_var",
+   "name": "df.melt default var_name collides with id_var 'variable'",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['1', '1'], ['a', 'a']]",
-   "expected": "[['1', '1'], ['5', '6']]"
+   "observed": "{'columns': ['id', 'variable', 'variable', 'value'], 'rows': [['1', 'a', 'a', '10'], ['2', 'a', 'a', '20']], 'index': ['0', '1']}",
+   "expected": "{'columns': ['id', 'variable', 'variable', 'value'], 'rows': [['1', '9', 'a', '10'], ['2', '8', 'a', '20']], 'index': ['0', '1']}"
   },
   {
-   "name": "same input with noncolliding var_name",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[['1', '2', '1', '2']]",
-   "expected": "[['1', '2', '1', '2']]"
+   "name": "df.melt MultiIndex duplicate var_name",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': [\"('id', '')\", 'x', 'x', 'value'], 'rows': [['1', 'a', 'a', '10'], ['2', 'a', 'a', '20'], ['1', 'b', 'b', '100'], ['2', 'b', 'b', '200']], 'index': ['0', '1', '2', '3']}",
+   "expected": "{'columns': [\"('id', '')\", 'x', 'x', 'value'], 'rows': [['1', 'g1', 'a', '10'], ['2', 'g1', 'a', '20'], ['1', 'g2', 'b', '100'], ['2', 'g2', 'b', '200']], 'index': ['0', '1', '2', '3']}"
   },
   {
-   "name": "var_name equals a consumed value column, not an id_var",
+   "name": "df.melt noncolliding var_name",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['1', '2', '1', '2']]",
-   "expected": "[['1', '2', '1', '2']]"
+   "observed": "{'columns': ['id', 'variable', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20'], ['1', 'b', '100'], ['2', 'b', '200']], 'index': ['0', '1', '2', '3']}",
+   "expected": "{'columns': ['id', 'variable', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20'], ['1', 'b', '100'], ['2', 'b', '200']], 'index': ['0', '1', '2', '3']}"
   },
   {
-   "name": "multiple id_vars with noncolliding var_name",
+   "name": "df.melt var_name equals consumed value_var",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['1', '1'], ['5', '6']]",
-   "expected": "[['1', '1'], ['5', '6']]"
+   "observed": "{'columns': ['id', 'a', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20'], ['1', 'b', '100'], ['2', 'b', '200']], 'index': ['0', '1', '2', '3']}",
+   "expected": "{'columns': ['id', 'a', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20'], ['1', 'b', '100'], ['2', 'b', '200']], 'index': ['0', '1', '2', '3']}"
+  },
+  {
+   "name": "pd.melt var_name equals unused column",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': ['id', 'b', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20']], 'index': ['0', '1']}",
+   "expected": "{'columns': ['id', 'b', 'value'], 'rows': [['1', 'a', '10'], ['2', 'a', '20']], 'index': ['0', '1']}"
+  },
+  {
+   "name": "df.melt MultiIndex distinct var_name",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': [\"('id', '')\", 'v0', 'v1', 'value'], 'rows': [['1', 'g1', 'a', '10'], ['2', 'g1', 'a', '20'], ['1', 'g2', 'b', '100'], ['2', 'g2', 'b', '200']], 'index': ['0', '1', '2', '3']}",
+   "expected": "{'columns': [\"('id', '')\", 'v0', 'v1', 'value'], 'rows': [['1', 'g1', 'a', '10'], ['2', 'g1', 'a', '20'], ['1', 'g2', 'b', '100'], ['2', 'g2', 'b', '200']], 'index': ['0', '1', '2', '3']}"
   }
  ]
 }

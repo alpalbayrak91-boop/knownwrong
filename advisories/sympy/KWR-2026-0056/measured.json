@@ -1,43 +1,43 @@
 {
- "first_affected": "1.4",
+ "first_affected": "1.8",
  "last_affected": "1.9",
  "first_fixed": "1.10",
- "oldest_measured": "1.4",
+ "oldest_measured": "1.8",
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.5": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.6": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.6.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.6.2": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.7": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.7.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "1.8": {
@@ -96,46 +96,74 @@
  "example_release": "1.9",
  "example": [
   {
-   "name": "1/x at x=0",
+   "name": "1/x",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'0'",
-   "expected": "'zoo'"
+   "observed": "0j",
+   "expected": "'no finite value'"
   },
   {
-   "name": "x**-2 at x=0",
+   "name": "1 + 1/x",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'0'",
-   "expected": "'zoo'"
+   "observed": "(1+0j)",
+   "expected": "'no finite value'"
   },
   {
-   "name": "1/x**3 at x=0",
+   "name": "y/(x**2 + y**2)**(3/2) at the origin",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'0'",
-   "expected": "'zoo'"
+   "observed": "0j",
+   "expected": "'no finite value'"
   },
   {
-   "name": "1/x at x=2",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'0.500000000000000'",
-   "expected": "0.5"
+   "name": "cos(x)/sin(x)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0j",
+   "expected": "'no finite value'"
   },
   {
-   "name": "x**-2 at x=3",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'0.111111111111111'",
-   "expected": "0.1111111111111111"
+   "name": "exp(-1/x)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "(1+0j)",
+   "expected": "'no finite value'"
   },
   {
-   "name": "1/x**3 at x=-2",
+   "name": "N(2/x**2, 30, subs={x: 0})",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0j",
+   "expected": "'no finite value'"
+  },
+  {
+   "name": "1/x at 2",
    "trigger": false,
    "outcome": "right",
-   "observed": "'-0.125000000000000'",
-   "expected": "-0.125"
+   "observed": "(0.5+0j)",
+   "expected": "(0.5+0j)"
+  },
+  {
+   "name": "1 + 1/x at 1/2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "(3+0j)",
+   "expected": "(3+0j)"
+  },
+  {
+   "name": "sin(x)/(x + 2) at 0: the denominator is not 0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0j",
+   "expected": "0j"
+  },
+  {
+   "name": "y/x at x = 0, y left as a symbol",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'no finite value'",
+   "expected": "'no finite value'"
   }
  ]
 }

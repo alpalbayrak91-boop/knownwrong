@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -424,46 +424,53 @@
  "example_release": "0.15.1",
  "example": [
   {
-   "name": "first level unsorted",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[[0, 1], [2, 3]]",
-   "expected": "[[2, 3], [0, 1]]"
-  },
-  {
-   "name": "second level unsorted",
+   "name": "df.to_xarray: first level unsorted",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[10, 11], [20, 21]]",
    "expected": "[[20, 21], [10, 11]]"
   },
   {
-   "name": "middle of three levels unsorted",
+   "name": "ds.from_dataframe: second level unsorted, incomplete grid",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1, 2], [3, 4]]",
-   "expected": "[[3, 4], [1, 2]]"
+   "observed": "[[1, 2], [3, 4], [None, None]]",
+   "expected": "[[3, 4], [1, 2], [5, 6]]"
   },
   {
-   "name": "sorted first level, same logical row order",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[[2, 3], [0, 1]]",
-   "expected": "[[2, 3], [0, 1]]"
+   "name": "da.from_series: middle of three levels unsorted, rows sorted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[200, 100]",
+   "expected": "[100, 200]"
   },
   {
-   "name": "sorted second level, same logical row order",
+   "name": "s.to_xarray: numeric level unsorted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[7, 8, None]",
+   "expected": "[8, 7, 9]"
+  },
+  {
+   "name": "df.to_xarray: sorted levels, unsorted row order",
    "trigger": false,
    "outcome": "right",
    "observed": "[[20, 21], [10, 11]]",
    "expected": "[[20, 21], [10, 11]]"
   },
   {
-   "name": "sorted middle level, same logical row order",
+   "name": "ds.from_dataframe: unused label makes level unsorted but used labels sorted",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[3, 4], [1, 2]]",
-   "expected": "[[3, 4], [1, 2]]"
+   "observed": "[[10, 11], [20, 21]]",
+   "expected": "[[10, 11], [20, 21]]"
+  },
+  {
+   "name": "da.from_series: sorted middle level, permuted rows",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[200, 100]",
+   "expected": "[200, 100]"
   }
  ]
 }

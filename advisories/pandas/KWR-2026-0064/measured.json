@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -259,50 +259,50 @@
    "name": "uint8, new row and column labels",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1, 2, 2, 2], [3, 4, 4, 4], [3, 4, 4, 4], [3, 4, 4, 4]]",
-   "expected": "[[1, 2, 10, 10], [3, 4, 10, 10], [10, 10, 10, 10], [10, 10, 10, 10]]"
+   "observed": "[[1.0, 2.0, 2.0], [3.0, 4.0, 4.0], [3.0, 4.0, 4.0]]",
+   "expected": "[[1.0, 2.0, 10.0], [3.0, 4.0, 10.0], [10.0, 10.0, 10.0]]"
   },
   {
-   "name": "uint16, new row and column labels",
+   "name": "float16, reindex_like default NaN fill",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[5, 6, 6], [7, 8, 8], [7, 8, 8]]",
-   "expected": "[[5, 6, 20], [7, 8, 20], [20, 20, 20]]"
+   "observed": "[[1.0, 2.0, 2.0], [3.0, 4.0, 4.0], [3.0, 4.0, 4.0]]",
+   "expected": "[[1.0, 2.0, None], [3.0, 4.0, None], [None, None, None]]"
   },
   {
-   "name": "uint8, different labels and fill value",
+   "name": "complex128, new row and reordered columns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[2, 3, 3], [4, 5, 5], [4, 5, 5]]",
-   "expected": "[[2, 3, 7], [4, 5, 7], [7, 7, 7]]"
+   "observed": "[[[2.0, 0.0], [1.0, 0.0]], [[4.0, 0.0], [3.0, 0.0]], [[4.0, 0.0], [3.0, 0.0]]]",
+   "expected": "[[[2.0, 0.0], [1.0, 0.0]], [[4.0, 0.0], [3.0, 0.0]], [[0.0, 0.0], [0.0, 0.0]]]"
   },
   {
    "name": "int64, same expansion is correct",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 2, 10, 10], [3, 4, 10, 10], [10, 10, 10, 10], [10, 10, 10, 10]]",
-   "expected": "[[1, 2, 10, 10], [3, 4, 10, 10], [10, 10, 10, 10], [10, 10, 10, 10]]"
+   "observed": "[[1.0, 2.0, 10.0], [3.0, 4.0, 10.0], [10.0, 10.0, 10.0]]",
+   "expected": "[[1.0, 2.0, 10.0], [3.0, 4.0, 10.0], [10.0, 10.0, 10.0]]"
   },
   {
    "name": "uint8, index axis only",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 2], [3, 4], [10, 10], [10, 10]]",
-   "expected": "[[1, 2], [3, 4], [10, 10], [10, 10]]"
+   "observed": "[[1.0, 2.0], [3.0, 4.0], [10.0, 10.0]]",
+   "expected": "[[1.0, 2.0], [3.0, 4.0], [10.0, 10.0]]"
   },
   {
-   "name": "uint8, columns axis only",
+   "name": "uint8, columns unchanged",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 2, 10, 10], [3, 4, 10, 10]]",
-   "expected": "[[1, 2, 10, 10], [3, 4, 10, 10]]"
+   "observed": "[[1.0, 2.0], [3.0, 4.0], [10.0, 10.0]]",
+   "expected": "[[1.0, 2.0], [3.0, 4.0], [10.0, 10.0]]"
   },
   {
-   "name": "uint8, both arguments but no new column",
+   "name": "uint8, negative fill promotes to signed int",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 2], [3, 4], [9, 9]]",
-   "expected": "[[1, 2], [3, 4], [9, 9]]"
+   "observed": "[[1.0, 2.0, -1.0], [3.0, 4.0, -1.0], [-1.0, -1.0, -1.0]]",
+   "expected": "[[1.0, 2.0, -1.0], [3.0, 4.0, -1.0], [-1.0, -1.0, -1.0]]"
   }
  ]
 }

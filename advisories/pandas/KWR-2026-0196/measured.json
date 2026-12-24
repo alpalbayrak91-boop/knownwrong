@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,46 +256,67 @@
  "example_release": "2.0.1",
  "example": [
   {
-   "name": "deeper frame on the left, 2019 dates",
+   "name": "df.mul deep first, 2019 dates",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[75.0]",
-   "expected": "[]"
+   "observed": "{'levels': [['ref'], ['2019-02-01', '2019-01-31'], ['A', 'B']], 'sliced': [75.0]}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']], 'sliced': []}"
   },
   {
-   "name": "deeper frame on the left, 2020 dates",
+   "name": "df.add deep first, 2020 dates",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[25.0]",
-   "expected": "[]"
+   "observed": "{'levels': [['ref'], ['2020-04-01', '2020-03-31'], ['A', 'B']], 'sliced': [50.5]}",
+   "expected": "{'levels': [['ref'], ['2020-03-31', '2020-04-01'], ['A', 'B']], 'sliced': []}"
   },
   {
-   "name": "deeper frame on the left, 2021 dates",
+   "name": "df.sub deep first, 2021 dates",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2.0]",
-   "expected": "[]"
+   "observed": "{'levels': [['ref'], ['2021-07-01', '2021-06-30'], ['A', 'B']], 'sliced': [-7.75]}",
+   "expected": "{'levels': [['ref'], ['2021-06-30', '2021-07-01'], ['A', 'B']], 'sliced': []}"
+  },
+  {
+   "name": "Series.mul deep first",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'levels': [['ref'], ['2019-02-01', '2019-01-31'], ['A', 'B']], 'sliced': [75.0]}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']], 'sliced': []}"
+  },
+  {
+   "name": "MultiIndex.join outer dup rev",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'levels': [['ref'], ['2019-02-01', '2019-01-31']]}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01']]}"
   },
   {
    "name": "shallower frame on the left",
    "trigger": false,
    "outcome": "right",
-   "observed": "[]",
-   "expected": "[]"
+   "observed": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']], 'sliced': []}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A', 'B']], 'sliced': []}"
   },
   {
-   "name": "slice includes the common date",
+   "name": "single code (no duplicate on left)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[25.0]",
-   "expected": "[25.0]"
+   "observed": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A']], 'sliced': []}",
+   "expected": "{'levels': [['ref'], ['2019-01-31', '2019-02-01'], ['A']], 'sliced': []}"
   },
   {
    "name": "product explicitly sorted before slicing",
    "trigger": false,
    "outcome": "right",
-   "observed": "[]",
-   "expected": "[]"
+   "observed": "{'levels': [['ref'], ['2021-06-30', '2021-07-01'], ['A', 'B']], 'sliced': []}",
+   "expected": "{'levels': [['ref'], ['2021-06-30', '2021-07-01'], ['A', 'B']], 'sliced': []}"
+  },
+  {
+   "name": "earlier key on left (no inversion)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'levels': [['ref'], ['2019-02-01', '2019-03-01']]}",
+   "expected": "{'levels': [['ref'], ['2019-02-01', '2019-03-01']]}"
   }
  ]
 }

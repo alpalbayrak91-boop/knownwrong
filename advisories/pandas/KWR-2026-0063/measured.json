@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -263,18 +263,32 @@
    "expected": "-0.8164965809277261"
   },
   {
-   "name": "ties only in y",
+   "name": "ties only in y, int64",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-0.3333333333333333",
    "expected": "-0.18257418583505536"
   },
   {
-   "name": "ties in both columns",
+   "name": "ties in both columns with NaN keeping tie",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-1.0",
    "expected": "-0.8"
+  },
+  {
+   "name": "all tied in x returns 1/-1 instead of NaN",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.0",
+   "expected": "None"
+  },
+  {
+   "name": "diagonal with valid count equal to min_periods",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "None",
+   "expected": "1.0"
   },
   {
    "name": "no ties, mixed order",
@@ -284,18 +298,25 @@
    "expected": "0.0"
   },
   {
-   "name": "no ties, one inversion",
+   "name": "NaN hides the only tie",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-1.0",
+   "expected": "-1.0"
+  },
+  {
+   "name": "diagonal with valid count above min_periods",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "1.0"
+  },
+  {
+   "name": "no ties, one inversion, float32",
    "trigger": false,
    "outcome": "right",
    "observed": "0.6666666666666666",
    "expected": "0.6666666666666666"
-  },
-  {
-   "name": "no ties, two separated inversions",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.3333333333333333",
-   "expected": "0.3333333333333333"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,25 +96,39 @@
  "example_release": "1.10.1",
  "example": [
   {
-   "name": "a=2, centre (1,0), r=3",
+   "name": "a=2, centre (1,0), r=3 (e=-16)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "4.123105625617661",
    "expected": "3.0"
   },
   {
-   "name": "a=3, centre (0,0), r=2",
+   "name": "a=2, centre (5,0), r=4 (e=18 > 0, radius too small)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.4641016151377544",
-   "expected": "2.0"
+   "observed": "2.6457513110645907",
+   "expected": "4.0"
   },
   {
-   "name": "a=5, centre (-2,1), r=4",
+   "name": "a=0.5, centre (1,0), r=3 (0 < a < 1)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "7.745966692414834",
-   "expected": "4.0"
+   "observed": "2.23606797749979",
+   "expected": "3.0"
+  },
+  {
+   "name": "a=-1, centre (5,0), r=3 (negative a)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "6.4031242374328485",
+   "expected": "3.0"
+  },
+  {
+   "name": "Eq form with a=2, centre (0,0), r=3",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "4.242640687119285",
+   "expected": "3.0"
   },
   {
    "name": "a=2, centre (1,0), r=1 (e = 0)",
@@ -131,7 +145,7 @@
    "expected": "3.0"
   },
   {
-   "name": "a=1, centre (-2,1), r=4",
+   "name": "Eq form with a=1, centre (-2,1), r=4",
    "trigger": false,
    "outcome": "right",
    "observed": "4.0",

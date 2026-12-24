@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "affected",
@@ -340,46 +340,74 @@
  "example_release": "2.1.3",
  "example": [
   {
-   "name": "three variables, one observation",
+   "name": "cov, three variables, one observation, ddof=0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.6666666666666666",
    "expected": "[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]"
   },
   {
-   "name": "constant values still require a matrix",
+   "name": "cov, default ddof=None, one observation",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.0",
+   "expected": "[[nan, nan, nan], [nan, nan, nan], [nan, nan, nan]]"
+  },
+  {
+   "name": "cov, bias=True, one observation",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.6666666666666666",
+   "expected": "[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]"
+  },
+  {
+   "name": "cov, constant values, ddof=0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "[[0.0, 0.0], [0.0, 0.0]]"
   },
   {
-   "name": "four variables, one observation",
+   "name": "corrcoef, three variables, one observation",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.25",
-   "expected": "[[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]"
+   "observed": "1.0",
+   "expected": "[[nan, nan, nan], [nan, nan, nan], [nan, nan, nan]]"
   },
   {
-   "name": "two observations of three variables",
+   "name": "cov, two observations of three variables",
    "trigger": false,
    "outcome": "right",
    "observed": "[[0.25, 0.25, 0.25], [0.25, 0.25, 0.25], [0.25, 0.25, 0.25]]",
    "expected": "[[0.25, 0.25, 0.25], [0.25, 0.25, 0.25], [0.25, 0.25, 0.25]]"
   },
   {
-   "name": "equivalent single observation with rowvar=True",
+   "name": "cov, equivalent single observation with rowvar=True",
    "trigger": false,
    "outcome": "right",
    "observed": "[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]",
    "expected": "[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]"
   },
   {
-   "name": "one observation of only one variable",
+   "name": "cov, one observation of one variable",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
+  },
+  {
+   "name": "cov, 1-D input with rowvar=False",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.6666666666666666",
+   "expected": "0.6666666666666666"
+  },
+  {
+   "name": "corrcoef, two observations of three variables",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[0.9999999999999999, 0.9999999999999999, 0.9999999999999999], [0.9999999999999999, 0.9999999999999999, 0.9999999999999999], [0.9999999999999999, 0.9999999999999999, 0.9999999999999999]]",
+   "expected": "[[1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]"
   }
  ]
 }

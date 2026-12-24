@@ -2,11 +2,11 @@
  "first_affected": "1.35.1",
  "last_affected": "1.35.2",
  "first_fixed": "1.36.1",
- "oldest_measured": "0.18.0",
+ "oldest_measured": "0.18.13",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -873,39 +873,39 @@
    "python": "3.11.18"
   },
   "0.18.0": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.2": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.3": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.4": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.6": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.7": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.8": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.11": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.12": {
-   "verdict": "fixed",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.18.13": {
@@ -1312,46 +1312,60 @@
  "example_release": "1.35.2",
  "example": [
   {
-   "name": "first, one-row later chunk sliced at row 1",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[[0], [1], [0]]",
-   "expected": "[[0], [1], [1]]"
-  },
-  {
-   "name": "first, same layout with different values",
+   "name": "select eval first, 3-row multi-chunk with sliced chunk",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[10], [20], [10]]",
    "expected": "[[10], [20], [20]]"
   },
   {
-   "name": "sum, one-row later chunk sliced at row 1",
+   "name": "select_seq eval sum, 5-row multi-chunk with 2-row slice",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[5], [7], [5]]",
-   "expected": "[[5], [7], [7]]"
+   "observed": "[[21], [41], [61], [21], [41]]",
+   "expected": "[[21], [41], [61], [41], [61]]"
   },
   {
-   "name": "first, later chunk contains two sliced rows",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[[0], [1], [2], [1], [2]]",
-   "expected": "[[0], [1], [2], [1], [2]]"
+   "name": "select_seq agg first, sliced chunk placed before base",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[10, 20, 30, 10]",
+   "expected": "[10, 10, 20, 30]"
   },
   {
-   "name": "first, one-row later chunk starts at offset zero",
+   "name": "select eval first, 5-row multi-chunk uses parallel path",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[0], [1], [0]]",
-   "expected": "[[0], [1], [0]]"
+   "observed": "[[10], [20], [30], [20], [30]]",
+   "expected": "[[10], [20], [30], [20], [30]]"
   },
   {
-   "name": "sum, later chunk is not sliced",
+   "name": "select_seq eval first with rechunk=True",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[5], [7], [5], [7]]",
-   "expected": "[[5], [7], [5], [7]]"
+   "observed": "[[10], [20], [20]]",
+   "expected": "[[10], [20], [20]]"
+  },
+  {
+   "name": "select_seq eval first, single-chunk slice without concat",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[20]]",
+   "expected": "[[20]]"
+  },
+  {
+   "name": "select_seq eval elementwise add1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[11, 12], [21, 22], [21, 22]]",
+   "expected": "[[11, 12], [21, 22], [21, 22]]"
+  },
+  {
+   "name": "select_seq eval first, zero-offset slice after base",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[10], [20], [10]]",
+   "expected": "[[10], [20], [10]]"
   }
  ]
 }

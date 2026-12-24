@@ -6,7 +6,7 @@
  "newest_measured": "3.7",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.9": {
    "verdict": "missing",
@@ -136,49 +136,77 @@
  "example_release": "3.6.1",
  "example": [
   {
-   "name": "edgeless subgraph, accept-all edge_match",
+   "name": "C-O in glycine, compare elements",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[[[0, 0]], [[1, 0]]]"
+   "expected": "[[3, 4], [3, 5]]"
   },
   {
-   "name": "edgeless subgraph, graph-only edge label color",
+   "name": "single bond, compare bonds",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[[[0, 0]], [[1, 0]]]"
+   "expected": "[[1, 2], [2, 3], [3, 5]]"
   },
   {
-   "name": "graph-only blue node color, red node still matches",
+   "name": "carboxyl group, all mappings",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[[[0, 0]]]"
+   "expected": "[[[3, 'y'], [4, 'x'], [5, 'z']]]"
   },
   {
-   "name": "same edgeless subgraph without a match callable",
+   "name": "is there a carboxyl group?",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "False",
+   "expected": "True"
+  },
+  {
+   "name": "one carbon, every edge accepted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[[1], [2], [3], [4], [5]]"
+  },
+  {
+   "name": "directed graph",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[]",
+   "expected": "[[3, 4], [3, 5]]"
+  },
+  {
+   "name": "no match functions",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[[0, 0]], [[1, 0]]]",
-   "expected": "[[[0, 0]], [[1, 0]]]"
+   "observed": "[[1, 2], [2, 3], [3, 4], [3, 5]]",
+   "expected": "[[1, 2], [2, 3], [3, 4], [3, 5]]"
   },
   {
-   "name": "subgraph also has an edge, so no edge-color padding",
+   "name": "the subgraph has all elements of the graph",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[[0, 0], [1, 1]], [[0, 1], [1, 0]]]",
-   "expected": "[[[0, 0], [1, 1]], [[0, 1], [1, 0]]]"
+   "observed": "[[1, 2, 3, 4], [1, 2, 3, 5]]",
+   "expected": "[[1, 2, 3, 4], [1, 2, 3, 5]]"
   },
   {
-   "name": "graph and subgraph have only the shared red node color",
+   "name": "the subgraph has all kinds of bonds",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[[0, 0]], [[1, 0]]]",
-   "expected": "[[[0, 0]], [[1, 0]]]"
+   "observed": "[[2, 3, 4], [3, 4, 5]]",
+   "expected": "[[2, 3, 4], [3, 4, 5]]"
   },
   {
-   "name": "blue occurs only in the subgraph, so no match exists",
+   "name": "an element that the graph lacks",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[]",
+   "expected": "[]"
+  },
+  {
+   "name": "no such place in the graph",
    "trigger": false,
    "outcome": "right",
    "observed": "[]",

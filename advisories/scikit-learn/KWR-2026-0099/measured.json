@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -164,46 +164,46 @@
  "example_release": "0.23.2",
  "example": [
   {
-   "name": "float32, automatic solver",
+   "name": "float32, linear, n_components=None, fit_transform",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "18",
+   "observed": "16",
    "expected": "3"
   },
   {
-   "name": "float32, explicit dense solver",
+   "name": "float32, precomputed Gram, transform",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "18",
+   "observed": "9",
+   "expected": "2"
+  },
+  {
+   "name": "float32, linear, n_components=8 > rank with remove_zero_eig=True, fit",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "8",
    "expected": "3"
   },
   {
-   "name": "float32, input copying disabled",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "18",
-   "expected": "3"
-  },
-  {
-   "name": "float64, automatic solver",
+   "name": "float64, linear, n_components=None",
    "trigger": false,
    "outcome": "right",
    "observed": "3",
    "expected": "3"
   },
   {
-   "name": "float64, explicit dense solver",
+   "name": "float32, explicit n_components <= rank",
    "trigger": false,
    "outcome": "right",
-   "observed": "3",
-   "expected": "3"
+   "observed": "2",
+   "expected": "2"
   },
   {
-   "name": "float64, input copying disabled",
+   "name": "float32, n_components > rank with remove_zero_eig=False",
    "trigger": false,
    "outcome": "right",
-   "observed": "3",
-   "expected": "3"
+   "observed": "6",
+   "expected": "6"
   }
  ]
 }

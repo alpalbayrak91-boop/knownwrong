@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -256,39 +256,39 @@
  "example_release": "2.1.4",
  "example": [
   {
-   "name": "pd.NA followed by one real label",
+   "name": "object index, pd.NA before label",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'labels': ['missing', 'missing'], 'values': [1, 2]}",
    "expected": "{'labels': ['missing', 'a'], 'values': [1, 2]}"
   },
   {
-   "name": "pd.NA followed by two real labels",
+   "name": "float64 index, NaN before labels",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'labels': ['missing', 'missing', 'a'], 'values': [1, 2, 3]}",
-   "expected": "{'labels': ['missing', 'a', 'b'], 'values': [1, 2, 3]}"
+   "observed": "{'labels': ['missing', 'missing', 'missing', 'missing', '1.0', '1.0'], 'values': [1, 2, 3, 4, 5, 6]}",
+   "expected": "{'labels': ['missing', 'missing', '1.0', '1.0', '2.0', '2.0'], 'values': [1, 2, 3, 4, 5, 6]}"
   },
   {
-   "name": "pd.NA between two real labels",
+   "name": "Int64 index, NA between labels",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'labels': ['a', 'missing', 'missing'], 'values': [1, 2, 3]}",
-   "expected": "{'labels': ['a', 'missing', 'b'], 'values': [1, 2, 3]}"
+   "observed": "{'labels': ['10', 'missing', 'missing'], 'values': [1, 2, 3]}",
+   "expected": "{'labels': ['10', 'missing', '20'], 'values': [1, 2, 3]}"
   },
   {
-   "name": "missing label replaced by a real label",
+   "name": "missing label only at the end",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'labels': ['x', 'a'], 'values': [1, 2]}",
-   "expected": "{'labels': ['x', 'a'], 'values': [1, 2]}"
+   "observed": "{'labels': ['a', 'b', 'missing'], 'values': [1, 2, 3]}",
+   "expected": "{'labels': ['a', 'b', 'missing'], 'values': [1, 2, 3]}"
   },
   {
-   "name": "three real labels and no missing value",
+   "name": "label after NA already seen before NA",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'labels': ['x', 'a', 'b'], 'values': [1, 2, 3]}",
-   "expected": "{'labels': ['x', 'a', 'b'], 'values': [1, 2, 3]}"
+   "observed": "{'labels': ['a', 'b', 'missing', 'a'], 'values': [1, 2, 3, 4]}",
+   "expected": "{'labels': ['a', 'b', 'missing', 'a'], 'values': [1, 2, 3, 4]}"
   },
   {
    "name": "same trigger with future_stack=False",

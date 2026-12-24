@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1165,23 +1165,23 @@
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.24.0": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.27.1": {
@@ -1312,46 +1312,53 @@
  "example_release": "1.18.0",
  "example": [
   {
-   "name": "equality to literal 1",
+   "name": "join_where: equality to Int32 literal 1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1, 1]]",
    "expected": "[[1, 1], [2, 1], [3, 1], [3, 3]]"
   },
   {
-   "name": "equality to literal 0",
+   "name": "join_where: LazyFrame String equality to literal",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1, 2]]",
    "expected": "[[1, 2], [2, 2], [3, 2]]"
   },
   {
-   "name": "equality to literal 1, other data",
+   "name": "join: left_on=col, right_on=pl.lit",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 1], [3, 1]]",
+   "expected": "[[1, 1], [1, 2], [1, 3], [1, 4], [3, 1], [3, 2], [3, 3], [3, 4]]"
+  },
+  {
+   "name": "join: left_on=pl.lit, right_on=pl.lit",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1, 1]]",
-   "expected": "[[1, 1], [2, 1], [3, 1], [3, 3], [4, 1], [4, 3]]"
+   "expected": "[[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]]"
   },
   {
-   "name": "equality to a column containing literal 1",
+   "name": "join_where: equality to a column containing literal 1",
    "trigger": false,
    "outcome": "right",
    "observed": "[[1, 1], [2, 1], [3, 1], [3, 3]]",
    "expected": "[[1, 1], [2, 1], [3, 1], [3, 3]]"
   },
   {
-   "name": "equality to a column containing literal 0",
+   "name": "join_where: eq_missing against literal 1",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 2], [2, 2], [3, 2]]",
-   "expected": "[[1, 2], [2, 2], [3, 2]]"
+   "observed": "[[1, 1], [2, 1], [3, 1], [3, 3]]",
+   "expected": "[[1, 1], [2, 1], [3, 1], [3, 3]]"
   },
   {
-   "name": "equality to a column containing literal 1, other data",
+   "name": "join_where: 1-row left, 3-row right (only row 0 exists)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[1, 1], [2, 1], [3, 1], [3, 3], [4, 1], [4, 3]]",
-   "expected": "[[1, 1], [2, 1], [3, 1], [3, 3], [4, 1], [4, 3]]"
+   "observed": "[[1, 1]]",
+   "expected": "[[1, 1]]"
   }
  ]
 }

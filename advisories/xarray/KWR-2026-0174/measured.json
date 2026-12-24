@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -424,46 +424,60 @@
  "example_release": "2026.9.0",
  "example": [
   {
-   "name": "us coord, ns target",
+   "name": "da.interp: dt us->ns linear",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[nan, nan, nan]",
+   "observed": "[None, None, None]",
    "expected": "[0.5, 2.5, 4.5]"
   },
   {
-   "name": "ms coord, us target",
+   "name": "ds.interp: dt ms->us linear",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[nan, nan, nan]",
+   "observed": "[None, None, None]",
    "expected": "[0.5, 2.5, 4.5]"
   },
   {
-   "name": "s coord, ms target",
+   "name": "da.interp_like: dt s->ms nearest",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[nan, nan, nan]",
+   "observed": "[None, None, None]",
+   "expected": "[1.0, 3.0, 5.0]"
+  },
+  {
+   "name": "ds.interp_like: td us->ns linear",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[None, None, None]",
    "expected": "[0.5, 2.5, 4.5]"
   },
   {
-   "name": "us coord, us target (same unit)",
+   "name": "da.interp: dt us->us (same unit)",
    "trigger": false,
    "outcome": "right",
    "observed": "[0.5, 2.5, 4.5]",
    "expected": "[0.5, 2.5, 4.5]"
   },
   {
-   "name": "ns coord, us target (coarser target)",
+   "name": "da.interp: dt ns->us (coarser target)",
    "trigger": false,
    "outcome": "right",
    "observed": "[0.5, 2.5, 4.5]",
    "expected": "[0.5, 2.5, 4.5]"
   },
   {
-   "name": "ms coord, ms target (same unit)",
+   "name": "ds.interp_like: td ms->s (coarser target)",
    "trigger": false,
    "outcome": "right",
    "observed": "[0.5, 2.5, 4.5]",
    "expected": "[0.5, 2.5, 4.5]"
+  },
+  {
+   "name": "da.interp: dt us->ns target at xmin only",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.0]",
+   "expected": "[0.0]"
   }
  ]
 }

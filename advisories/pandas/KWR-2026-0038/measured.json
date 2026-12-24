@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -256,46 +256,67 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "first column group has two rows",
+   "name": "df.pivot_table count 2 cols, group has 2 rows",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1]",
-   "expected": "[2, 1]"
+   "observed": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[2.0, 1.0, 1.0, 1.0]]}",
+   "expected": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[2.0, 2.0, 1.0, 1.0]]}"
   },
   {
-   "name": "first column group has three rows",
+   "name": "pd.pivot_table count 1 col",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1]",
-   "expected": "[3, 1]"
+   "observed": "{'columns': ['3', 'All', '4', 'All'], 'values': [[2.0, 1.0, 1.0, 1.0]]}",
+   "expected": "{'columns': ['3', 'All', '4', 'All'], 'values': [[2.0, 2.0, 1.0, 1.0]]}"
   },
   {
-   "name": "both column groups have two rows",
+   "name": "df.pivot_table mean 2 cols unequal subcell sizes",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1]",
-   "expected": "[2, 2]"
+   "observed": "{'columns': ['(3, 5)', '(3, 6)', \"(3, 'All')\", '(4, 7)', \"(4, 'All')\"], 'values': [[15.0, 100.0, 57.5, 50.0, 50.0]]}",
+   "expected": "{'columns': ['(3, 5)', '(3, 6)', \"(3, 'All')\", '(4, 7)', \"(4, 'All')\"], 'values': [[15.0, 100.0, 43.333333333, 50.0, 50.0]]}"
   },
   {
-   "name": "an explicit index gives correct margins",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[2, 1, 3]",
-   "expected": "[2, 1, 3]"
+   "name": "df.pivot_table nunique 2 cols",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[2.0, 1.0, 1.0, 1.0]]}",
+   "expected": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[2.0, 2.0, 1.0, 1.0]]}"
   },
   {
-   "name": "margins disabled gives correct group counts",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[2, 1]",
-   "expected": "[2, 1]"
+   "name": "df.pivot_table std 2 cols drops single-cell All",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': ['(3, 5)'], 'values': [[0.707106781]]}",
+   "expected": "{'columns': ['(3, 5)', \"(3, 'All')\"], 'values': [[0.707106781, 0.707106781]]}"
   },
   {
-   "name": "sum margins are associative and already correct",
+   "name": "explicit index gives correct margins",
    "trigger": false,
    "outcome": "right",
-   "observed": "[15, 9]",
-   "expected": "[15, 9]"
+   "observed": "{'columns': ['(3, 5)', '(4, 6)', \"('All', '')\"], 'values': [[2.0, None, 2.0], [None, 1.0, 1.0], [2.0, 1.0, 3.0]]}",
+   "expected": "{'columns': ['(3, 5)', '(4, 6)', \"('All', '')\"], 'values': [[2.0, None, 2.0], [None, 1.0, 1.0], [2.0, 1.0, 3.0]]}"
+  },
+  {
+   "name": "margins disabled",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': ['(3, 5)', '(4, 6)'], 'values': [[2.0, 1.0]]}",
+   "expected": "{'columns': ['(3, 5)', '(4, 6)'], 'values': [[2.0, 1.0]]}"
+  },
+  {
+   "name": "sum margins are associative",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[15.0, 15.0, 9.0, 9.0]]}",
+   "expected": "{'columns': ['(3, 5)', \"(3, 'All')\", '(4, 6)', \"(4, 'All')\"], 'values': [[15.0, 15.0, 9.0, 9.0]]}"
+  },
+  {
+   "name": "min margins are associative",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': ['(3, 5)', '(3, 6)', \"(3, 'All')\", '(4, 7)', \"(4, 'All')\"], 'values': [[10.0, 100.0, 10.0, 50.0, 50.0]]}",
+   "expected": "{'columns': ['(3, 5)', '(3, 6)', \"(3, 'All')\", '(4, 7)', \"(4, 'All')\"], 'values': [[10.0, 100.0, 10.0, 50.0, 50.0]]}"
   }
  ]
 }

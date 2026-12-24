@@ -2,78 +2,78 @@
  "first_affected": "1.10.0",
  "last_affected": "1.12.0",
  "first_fixed": "1.14.0",
- "oldest_measured": "0.0.1",
+ "oldest_measured": "0.14.17",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "raises",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -1312,46 +1312,53 @@
  "example_release": "1.12.0",
  "example": [
   {
-   "name": "empty frame + 3-row frame",
+   "name": "empty frame vstack 3-row frame",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 1]",
    "expected": "[3, 1]"
   },
   {
-   "name": "empty frame + 1-row frame",
+   "name": "empty frame vstack in_place=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 1]",
-   "expected": "[1, 1]"
+   "observed": "[0, 2]",
+   "expected": "[2, 2]"
   },
   {
-   "name": "empty frame + 4-row frame",
+   "name": "vertical concat starting with empty frame",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 1]",
    "expected": "[4, 1]"
   },
   {
-   "name": "non-empty frame + 3-row frame",
+   "name": "0-row 1-col frame vstack 3-row frame",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4, 1]",
-   "expected": "[4, 1]"
+   "observed": "[3, 1]",
+   "expected": "[3, 1]"
   },
   {
-   "name": "non-empty frame + 1-row frame",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[2, 1]",
-   "expected": "[2, 1]"
-  },
-  {
-   "name": "non-empty frame + 4-row frame",
+   "name": "non-empty frame vstack 3-row frame",
    "trigger": false,
    "outcome": "right",
    "observed": "[5, 1]",
    "expected": "[5, 1]"
+  },
+  {
+   "name": "empty frame vstack 0-row 1-col frame",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0, 1]",
+   "expected": "[0, 1]"
+  },
+  {
+   "name": "diagonal concat starting with empty frame",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[3, 2]",
+   "expected": "[3, 2]"
   }
  ]
 }

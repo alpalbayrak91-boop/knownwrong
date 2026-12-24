@@ -6,74 +6,74 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -729,7 +729,7 @@
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.8": {
@@ -1312,53 +1312,60 @@
  "example_release": "1.16.0",
  "example": [
   {
-   "name": "first, empty slice of one-row group",
+   "name": "1-row group_by empty slice first",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "456",
-   "expected": "None"
+   "observed": "[456]",
+   "expected": "[None]"
   },
   {
-   "name": "last, empty slice of one-row group",
+   "name": "1-row group_by empty slice min",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "456",
-   "expected": "None"
+   "observed": "[456]",
+   "expected": "[None]"
   },
   {
-   "name": "first, empty slice of another one-row group",
+   "name": "1-row group_by empty filter mean",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-7",
-   "expected": "None"
+   "observed": "[456.0]",
+   "expected": "[None]"
   },
   {
-   "name": "first, non-empty slice of one-row group",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "456",
-   "expected": "456"
+   "name": "1-row over empty slice last",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-7]",
+   "expected": "[None]"
   },
   {
-   "name": "last, non-empty slice of one-row group",
+   "name": "1-row group_by non-empty slice first",
    "trigger": false,
    "outcome": "right",
-   "observed": "456",
-   "expected": "456"
+   "observed": "[456]",
+   "expected": "[456]"
   },
   {
-   "name": "first, empty slice of three-row group",
+   "name": "1-row group_by empty slice sum",
    "trigger": false,
    "outcome": "right",
-   "observed": "None",
-   "expected": "None"
+   "observed": "[0]",
+   "expected": "[0]"
   },
   {
-   "name": "last, interior slice of three-row group",
+   "name": "2-row group_by empty slice first",
    "trigger": false,
    "outcome": "right",
-   "observed": "30",
-   "expected": "30"
+   "observed": "[None]",
+   "expected": "[None]"
+  },
+  {
+   "name": "two 1-row groups empty slice first",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[None, None]",
+   "expected": "[None, None]"
   }
  ]
 }

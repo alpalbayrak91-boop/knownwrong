@@ -1,12 +1,12 @@
 {
- "first_affected": "0.16.10",
+ "first_affected": "0.20.7",
  "last_affected": "1.16.0",
  "first_fixed": "1.17.0",
- "oldest_measured": "0.16.10",
+ "oldest_measured": "0.20.7",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -673,119 +673,119 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.15.17": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.15.18": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.1": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.2": {
-   "verdict": "missing",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.3": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.4": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.5": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.6": {
@@ -793,215 +793,215 @@
    "python": "3.11.18"
   },
   "0.16.7": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.8": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.9": {
-   "verdict": "missing",
+   "verdict": "broken",
    "python": "3.11.18"
   },
   "0.16.10": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.11": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.12": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.13": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.14": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.15": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.16": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.16.18": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.9": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.10": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.11": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.12": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.13": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.14": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.17.15": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.6": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.7": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.8": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.11": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.12": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.13": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.18.15": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.6": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.7": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.11": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.12": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.13": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.3": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.4": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.11.18"
   },
   "0.20.7": {
@@ -1312,46 +1312,74 @@
  "example_release": "1.16.0",
  "example": [
   {
-   "name": "pre-epoch, 1 microsecond",
+   "name": "Series ms from pre-epoch 1us",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-31535999999",
-   "expected": "-31536000000"
+   "observed": "[-31535999999]",
+   "expected": "[-31536000000]"
   },
   {
-   "name": "pre-epoch, 999 microseconds",
+   "name": "DataFrame ms from pre-epoch 999us",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-86399999",
-   "expected": "-86400000"
+   "observed": "[0]",
+   "expected": "[-1]"
   },
   {
-   "name": "pre-epoch, 1500 microseconds",
+   "name": "Series.dt.cast_time_unit ns to us",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-17279999998",
-   "expected": "-17279999999"
+   "observed": "[0, None, 0]",
+   "expected": "[-1, None, 0]"
   },
   {
-   "name": "post-epoch, 1 microsecond",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0",
-   "expected": "0"
+   "name": "Expr.dt.cast_time_unit ns to ms",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-1]",
+   "expected": "[-2]"
   },
   {
-   "name": "post-epoch, 999 microseconds",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "951782400000",
-   "expected": "951782400000"
+   "name": "Series.dt.cast_time_unit us to ms",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-1]",
+   "expected": "[-2]"
   },
   {
-   "name": "pre-epoch, exact millisecond",
+   "name": "Series ms from post-epoch 1us",
    "trigger": false,
    "outcome": "right",
-   "observed": "-31535999999",
-   "expected": "-31535999999"
+   "observed": "[0]",
+   "expected": "[0]"
+  },
+  {
+   "name": "DataFrame ms exact multiple of 1000us",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-1]",
+   "expected": "[-1]"
+  },
+  {
+   "name": "Series.dt.cast_time_unit ns to us exact",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-1, 0, 1]",
+   "expected": "[-1, 0, 1]"
+  },
+  {
+   "name": "Series.dt.cast_time_unit ms to us upcast",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-1000]",
+   "expected": "[-1000]"
+  },
+  {
+   "name": "Series.cast us to ms unaffected",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-1]",
+   "expected": "[-1]"
   }
  ]
 }

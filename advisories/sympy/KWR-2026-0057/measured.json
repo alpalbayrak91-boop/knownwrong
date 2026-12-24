@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,46 +96,53 @@
  "example_release": "1.14.0",
  "example": [
   {
-   "name": "abs(sin) 0..7pi",
+   "name": "Integral Abs(sin) 0..7pi",
    "trigger": true,
    "outcome": "wrong",
    "observed": "2.0",
    "expected": "14.0"
   },
   {
-   "name": "abs(sin) 0..3pi",
+   "name": "integrate Abs(cos) -pi/2..pi/2",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "2.0"
+  },
+  {
+   "name": "integrate Abs(sin(2x)) 0..2pi",
    "trigger": true,
    "outcome": "wrong",
    "observed": "2.0",
-   "expected": "6.0"
+   "expected": "4.0"
   },
   {
-   "name": "abs(cos) 0..4pi",
+   "name": "integrate Abs(sin) -2pi..0",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "4.0",
-   "expected": "8.0"
+   "observed": "0.0",
+   "expected": "4.0"
   },
   {
-   "name": "abs(sin) 0..pi (one half period)",
+   "name": "Integral Abs(sin) 0..2pi (inside first period)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "4.0",
+   "expected": "4.0"
+  },
+  {
+   "name": "integrate Abs(sin) -pi..pi (sin<=0 on -pi..0)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "4.0",
+   "expected": "4.0"
+  },
+  {
+   "name": "integrate Abs(cos) pi/2..3pi/2",
    "trigger": false,
    "outcome": "right",
    "observed": "2.0",
    "expected": "2.0"
-  },
-  {
-   "name": "abs(sin) 0..2pi (one full period)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "4.0",
-   "expected": "4.0"
-  },
-  {
-   "name": "abs(cos) 0..2pi (one full period)",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "4.0",
-   "expected": "4.0"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -256,25 +256,39 @@
  "example_release": "1.4.4",
  "example": [
   {
-   "name": "two categories, reversed order",
+   "name": "df.join left, two categories reversed",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['a', 'a', 'b'], ['b', 'b', 'a']]",
    "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
   },
   {
-   "name": "three categories, rotated order",
+   "name": "df.join inner, non-lex left categories",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['x', 'x', 'z'], ['y', 'y', 'x'], ['z', 'z', 'y']]",
+   "observed": "[['a', 'a', 'b'], ['b', 'b', 'a']]",
+   "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
+  },
+  {
+   "name": "df.join right, three categories rotated",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['x', 'y', 'x'], ['y', 'z', 'y'], ['z', 'x', 'z']]",
    "expected": "[['x', 'x', 'x'], ['y', 'y', 'y'], ['z', 'z', 'z']]"
   },
   {
-   "name": "three categories, reversed order",
+   "name": "merge outer, three categories partial swap",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['p', 'p', 'r'], ['q', 'q', 'q'], ['r', 'r', 'p']]",
-   "expected": "[['p', 'p', 'p'], ['q', 'q', 'q'], ['r', 'r', 'r']]"
+   "observed": "[['a', 'a', 'a'], ['b', 'b', 'c'], ['c', 'c', 'b']]",
+   "expected": "[['a', 'a', 'a'], ['b', 'b', 'b'], ['c', 'c', 'c']]"
+  },
+  {
+   "name": "idx.join left, integer categories reversed",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['1', '1', '2'], ['2', '2', '1']]",
+   "expected": "[['1', '1', '1'], ['2', '2', '2']]"
   },
   {
    "name": "same category order",
@@ -287,8 +301,15 @@
    "name": "different category sets",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['a', 'a', 'nan'], ['b', 'b', 'b']]",
-   "expected": "[['a', 'a', 'nan'], ['b', 'b', 'b']]"
+   "observed": "[['a', 'a', 'a'], ['b', 'b', 'b']]",
+   "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
+  },
+  {
+   "name": "ordered CategoricalIndexes",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['a', 'a', 'a'], ['b', 'b', 'b']]",
+   "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
   },
   {
    "name": "plain object index",

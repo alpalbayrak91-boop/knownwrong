@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.17.3": {
    "verdict": "affected",
@@ -340,25 +340,32 @@
  "example_release": "1.24.4",
  "example": [
   {
-   "name": "reversed, Saturday to Thursday",
+   "name": "reversed, Saturday to Thursday, default weekmask",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-2",
    "expected": "-1"
   },
   {
-   "name": "reversed, Monday to Sunday",
+   "name": "reversed, Monday to Sunday, default weekmask",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0",
    "expected": "-1"
   },
   {
-   "name": "reversed, Sunday to Monday",
+   "name": "reversed, Sun-Thu weekmask, Friday to Thursday",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-5",
-   "expected": "-4"
+   "observed": "-1",
+   "expected": "0"
+  },
+  {
+   "name": "reversed, holiday at enddates",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0",
+   "expected": "-1"
   },
   {
    "name": "reversed, two business-day endpoints",
@@ -380,6 +387,13 @@
    "outcome": "right",
    "observed": "2",
    "expected": "2"
+  },
+  {
+   "name": "equal dates",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0",
+   "expected": "0"
   }
  ]
 }

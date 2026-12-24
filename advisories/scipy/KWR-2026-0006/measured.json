@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51568054555",
  "releases": {
   "1.3.2": {
    "verdict": "missing",
@@ -210,18 +210,25 @@
    "expected": "[2, 2]"
   },
   {
-   "name": "row 0 has band 1 but row 2 has band 2",
+   "name": "rectangular 6x4, C order, float64",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0, 1]",
    "expected": "[0, 2]"
   },
   {
-   "name": "row 0 has band 2 but row 2 has band 3",
+   "name": "non-contiguous strided slice, complex128",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0, 2]",
-   "expected": "[0, 3]"
+   "observed": "[0, 1]",
+   "expected": "[0, 2]"
+  },
+  {
+   "name": "bool 4x4, C order",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0, 1]",
+   "expected": "[0, 2]"
   },
   {
    "name": "late wide superdiagonal, row 0 has none",
