@@ -1,43 +1,65 @@
-"""polars #11050: fill_null on a joined concat_str column projects the fallback column."""
+"""polars #11050: concat_str / str.concat inherits first column dtype instead of Utf8."""
 
 
 def cases():
     return [
-        ("joined string, fallback int, alias a", True,
-         {"a": [0], "repr": ["Zero"], "fallback": [0], "alias": "a"}),
-        ("joined string, fallback int, alias x", True,
-         {"a": [1, 2], "repr": ["One", "Two"], "fallback": [1, 2], "alias": "x"}),
-        ("joined string, fallback int, alias a, two rows", True,
-         {"a": [3, 4], "repr": ["Three", "Four"], "fallback": [3, 4], "alias": "a"}),
+        ("direct concat_str([int, str]), fill_null(int)", True,
+         {"mode": "direct", "a": [0], "repr": ["Zero"], "fallback": [0], "first": "a", "fb_kind": "int"}),
+        ("join concat_str([int, str]), fill_null(int), sorted", True,
+         {"mode": "join", "a": [1, 2], "repr": ["One", "Two"], "fallback": [1, 2], "first": "a", "fb_kind": "int"}),
+        ("direct concat_str([float, str]), fill_null(float)", True,
+         {"mode": "direct", "a": [1.5], "repr": ["Half"], "fallback": [9.9], "first": "a", "fb_kind": "float"}),
+        ("vertical str.concat on int, fill_null(int)", True,
+         {"mode": "vertical", "a": [1, 2], "repr": ["One", "Two"], "fallback": [9, 8], "first": "a", "fb_kind": "int"}),
         ("fallback already Utf8", False,
-         {"a": [0], "repr": ["Zero"], "fallback": ["0"], "alias": "a"}),
-        ("fallback is the string column itself", False,
-         {"a": [0], "repr": ["Zero"], "fallback": ["0 - Zero"], "alias": "a"}),
-        ("fallback is a different string column", False,
-         {"a": [0], "repr": ["Zero"], "fallback": ["fallback"], "alias": "a"}),
+         {"mode": "direct", "a": [0], "repr": ["Zero"], "fallback": ["0"], "first": "a", "fb_kind": "str"}),
+        ("string-first concat_str([str, int])", False,
+         {"mode": "direct", "a": [0], "repr": ["Zero"], "fallback": [0], "first": "repr", "fb_kind": "int"}),
+        ("join string-first concat_str([str, int])", False,
+         {"mode": "join", "a": [1, 2], "repr": ["One", "Two"], "fallback": [1, 2], "first": "repr", "fb_kind": "int"}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    table = pl.LazyFrame({"a": p["a"]})
-    decoding = (
-        pl.LazyFrame({"a": p["a"], "repr": p["repr"]})
-        .select("a", pl.concat_str(["a", "repr"], separator=" - ").alias("a_repr"))
-    )
-    fallback = pl.LazyFrame({"a": p["a"], "fb": p["fallback"]})
+    cols = [p["first"], "repr" if p["first"] == "a" else "a"]
+    mode = p["mode"]
+    if mode == "vertical":
+        out = (
+            pl.LazyFrame({"a": p["a"], "fb": p["fallback"]})
+            .select(pl.col("a").str.concat("-").fill_null(pl.col("fb")).alias("out"))
+            .collect()
+        )
+        return sorted(out["out"].to_list(), key=str)
+    if mode == "join":
+        table = pl.LazyFrame({"a": p["a"]})
+        decoding = (
+            pl.LazyFrame({"a": p["a"], "repr": p["repr"]})
+            .select("a", pl.concat_str(cols, separator=" - ").alias("a_repr"))
+        )
+        fallback = pl.LazyFrame({"a": p["a"], "fb": p["fallback"]})
+        out = (
+            table
+            .join(decoding, on="a")
+            .join(fallback, on="a")
+            .select(pl.col("a_repr").fill_null(pl.col("fb")).alias("out"))
+            .collect()
+        )
+        return sorted(out["out"].to_list(), key=str)
     out = (
-        table
-        .join(decoding, on="a")
-        .join(fallback, on="a")
-        .select(pl.col("a_repr").fill_null(pl.col("fb")).alias(p["alias"]))
+        pl.LazyFrame({"a": p["a"], "repr": p["repr"], "fb": p["fallback"]})
+        .select(pl.concat_str(cols, separator=" - ").fill_null(pl.col("fb")).alias("out"))
         .collect()
     )
-    return out[p["alias"]].to_list()
+    return sorted(out["out"].to_list(), key=str)
 
 
 def expected(p):
-    # The joined column a_repr is never null (concat_str of non-null values), so
-    # fill_null must return a_repr itself: "<a> - <repr>" for every row.
-    return ["%s - %s" % (a, r) for a, r in zip(p["a"], p["repr"])]
+    if p["mode"] == "vertical":
+        return ["-".join(str(v) for v in p["a"])]
+    if p["first"] == "a":
+        res = ["%s - %s" % (a, r) for a, r in zip(p["a"], p["repr"])]
+    else:
+        res = ["%s - %s" % (r, a) for a, r in zip(p["a"], p["repr"])]
+    return sorted(res, key=str)

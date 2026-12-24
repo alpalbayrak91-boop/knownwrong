@@ -1,13 +1,13 @@
 id = "KWR-2026-0218"
 package = "polars"
-title = "LazyFrame.head after an optimized full join with maintain_order='left_right' returns wrong rows"
+title = "LazyFrame.join with maintain_order followed by head/tail/slice returns wrong rows when optimized"
 symbols = ["polars.LazyFrame.join"]
-condition = "When a lazy full join with maintain_order='left_right', left keys [1, 0, 1, 0], and right keys beginning [0, 1, 0] is followed by head(3) and collected with default in-memory optimizations, slice pushdown omits the second right match of the second left row."
-consequence = "The frame still has the requested three rows and valid-looking join values, but the third row comes from a later left row instead of the earlier left row's second match."
-workaround = "Collect with optimizations=pl.QueryOptFlags.none(), use engine='streaming', or materialize the join before applying head."
-keywords = { how = "full", maintain_order = "left_right" }
+condition = "A LazyFrame.join (full, left, or inner) with maintain_order set to left, right, left_right, or right_left, followed by head(), tail(), or slice() that does not keep the entire result, collected with default optimizations (slice pushdown enabled)."
+consequence = "The query returns the requested row count and plausible-looking join values, but rows are sliced before sorting or after premature input slicing, so the wrong rows appear."
+workaround = "Pass optimizations=pl.QueryOptFlags.none() to collect(), or materialize the join before slicing."
 kind = "wrong rows or labels"
-typical = "rare"
+typical = "some"
+right_by_chance = "A small slice can occasionally match the true prefix when the hash-join output happens to land in the requested order before sorting; on random inputs in these shapes most calls are wrong."
 issue = "https://github.com/pola-rs/polars/issues/28556"
 fixes = ["https://github.com/pola-rs/polars/pull/28578"]
 reported = 2026-07-28

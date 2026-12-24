@@ -1,10 +1,16 @@
 id = "KWR-2026-0287"
 package = "polars"
-title = "SQL COUNT(col) OVER (ORDER BY ...) returns 1 per row instead of a running count"
-symbols = ["polars.SQLContext.execute"]
-condition = "In the SQL interface, an unpartitioned COUNT(column) OVER (ORDER BY that_column ASC or DESC) on at least two rows with distinct, non-NULL values should give a running count attached to each original row. Affected releases instead return 1 for every row."
-consequence = "Every row shows a plausible-looking count of 1, with no error to reveal that the requested running window was not computed."
-workaround = "On an affected release, sort a copy by the window key, assign 1-based running counts, and map them back to the original rows, or upgrade."
+title = "Polars SQL OVER (ORDER BY ...) miscomputes running COUNT, SUM, MIN, and MAX windows"
+symbols = [
+    "polars.SQLContext.execute",
+    "polars.DataFrame.sql",
+    "polars.LazyFrame.sql",
+    "polars.sql",
+]
+condition = "A SQL query uses COUNT(col), COUNT(*), SUM, MIN, or MAX with OVER (... ORDER BY ...), with or without PARTITION BY, on a partition of at least two rows. Before polars 1.30, COUNT with PARTITION BY alone was also affected."
+consequence = "COUNT returns 1 (unpartitioned) or the full partition size instead of a running count; partitioned SUM/MIN/MAX ignore ORDER BY; unpartitioned SUM/MIN/MAX return values in sorted order rather than original row order."
+workaround = "Use the DataFrame API with cumulative expressions and .over(partition_by, order_by=...) instead of SQL window functions."
+right_by_chance = "Unpartitioned SUM, MIN, or MAX matches when rows are already in ORDER BY order, and MIN or MAX can match when the first ordered value is already the partition extremum."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/8550"

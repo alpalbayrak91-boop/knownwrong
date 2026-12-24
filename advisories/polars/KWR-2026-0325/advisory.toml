@@ -1,10 +1,18 @@
 id = "KWR-2026-0325"
 package = "polars"
-title = "SQLContext.execute drops COUNT(*) aliases when a registered scan_csv LazyFrame is collected"
-symbols = ["polars.SQLContext.execute"]
-condition = "A file-backed scan_csv LazyFrame is registered in SQLContext and queried with SELECT COUNT(*) AS <alias>, where <alias> is not the default name len. On affected releases, collect_schema() reports <alias>, but collect() names the single output column len."
-consequence = "The count remains correct but is silently mislabeled, so value-only checks pass while downstream code accesses or exports an unexpected column name."
-workaround = "Register an eager DataFrame instead of a CSV scan, or explicitly rename the collected count column to the requested alias."
+title = "Collecting an aliased row count on an unfiltered file scan drops the alias and names the column 'len'"
+symbols = [
+    "polars.LazyFrame.collect",
+    "polars.scan_csv",
+    "polars.scan_parquet",
+    "polars.scan_ipc",
+    "polars.scan_ndjson",
+    "polars.SQLContext.execute",
+    "polars.LazyFrame.sql",
+]
+condition = "An unfiltered file scan (scan_csv, scan_parquet, scan_ipc, or scan_ndjson) is collected with only an aliased row count (select(pl.len().alias(name)) or SQL SELECT COUNT(*) AS name), where name is not 'len'. collect_schema() reports name, but collect() returns column 'len'."
+consequence = "The row count is right, but the column is silently mislabeled as 'len', breaking downstream column lookups or exports."
+workaround = "Rename the collected column explicitly (.rename({'len': name})), or collect/read eagerly before counting."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/18581"

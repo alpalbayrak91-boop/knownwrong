@@ -1,129 +1,110 @@
-"""polars: predicate pushdown past unique(keep='first'/'last') returns rows that should vanish."""
+"""polars#7741: predicate pushdown past unique(keep='first'/'last') returns rows that should vanish."""
 
 
 def cases():
-    # Each row is (key, timestamp, active). In every trigger case, the first/last
-    # row fails the filter but another row for that key passes it.
     return [
         (
             "keep last: last row inactive, earlier rows active",
             True,
-            {
-                "rows": [("a", 1, True), ("a", 2, True), ("a", 3, False)],
-                "keep": "last",
-                "column": "active",
-                "value": True,
-            },
+            {"rows": [("a", 1, True), ("a", 2, True), ("a", 3, False)], "keep": "last", "column": "active", "value": True, "op": "eq"},
         ),
         (
-            "keep last: last row active, earlier row inactive",
+            "keep last: numeric inequality on ts",
             True,
-            {
-                "rows": [("a", 1, True), ("a", 2, False), ("a", 3, True)],
-                "keep": "last",
-                "column": "active",
-                "value": False,
-            },
+            {"rows": [("a", 1, True), ("a", 2, False), ("a", 3, True)], "keep": "last", "column": "ts", "value": 3, "op": "lt"},
         ),
         (
             "keep first: first row inactive, later rows active",
             True,
-            {
-                "rows": [("a", 1, False), ("a", 2, True), ("a", 3, True)],
-                "keep": "first",
-                "column": "active",
-                "value": True,
-            },
+            {"rows": [("a", 1, False), ("a", 2, True), ("a", 3, True)], "keep": "first", "column": "active", "value": True, "op": "eq"},
         ),
         (
-            "keep first: first row active, later rows inactive",
+            "keep first: maintain_order=False, no sort",
             True,
-            {
-                "rows": [("a", 1, True), ("a", 2, False), ("a", 3, False)],
-                "keep": "first",
-                "column": "active",
-                "value": False,
-            },
+            {"rows": [("a", 1, True), ("a", 2, False), ("a", 3, False)], "keep": "first", "column": "active", "value": False, "op": "eq", "maintain_order": False},
         ),
-        # Near misses: the selected row passes the filter, so filtering before
-        # unique cannot change the selected row.
+        # Near misses
         (
             "keep last: selected last row passes the filter",
             False,
-            {
-                "rows": [("a", 1, False), ("a", 2, True), ("a", 3, True)],
-                "keep": "last",
-                "column": "active",
-                "value": True,
-            },
+            {"rows": [("a", 1, False), ("a", 2, True), ("a", 3, True)], "keep": "last", "column": "active", "value": True, "op": "eq"},
         ),
-        (
-            "keep first: selected first row passes the filter",
-            False,
-            {
-                "rows": [("a", 1, True), ("a", 2, False), ("a", 3, True)],
-                "keep": "first",
-                "column": "active",
-                "value": True,
-            },
-        ),
-        # Filtering on the subset key itself commutes with unique.
         (
             "keep last: filter is on the subset key",
             False,
-            {
-                "rows": [
-                    ("a", 1, True),
-                    ("b", 2, False),
-                    ("a", 3, False),
-                    ("b", 4, True),
-                ],
-                "keep": "last",
-                "column": "key",
-                "value": "a",
-            },
+            {"rows": [("a", 1, True), ("b", 2, False), ("a", 3, False), ("b", 4, True)], "keep": "last", "column": "key", "value": "a", "op": "eq"},
+        ),
+        (
+            "keep last: binary filter on two columns stays local",
+            False,
+            {"rows": [("a", 1, True), ("a", 2, True), ("a", 3, False)], "keep": "last", "column": "active", "value": True, "op": "binary"},
         ),
     ]
 
 
-def expected(p):
-    # Documented rule: keep="last" keeps the last row for each subset group,
-    # and keep="first" keeps the first. Since filter follows unique in the
-    # query, select from ALL timestamp-sorted rows first, then filter.
-    chosen = {}
-    for row in sorted(p["rows"], key=lambda r: r[1]):
-        if p["keep"] == "first":
-            chosen.setdefault(row[0], row)
-        else:
-            chosen[row[0]] = row
+def _matches(row, col, val, op):
+    idx = {"key": 0, "ts": 1, "active": 2}
+    if op == "binary":
+        return row[2] is True and row[1] < 3
+    v = row[idx[col]]
+    if op == "eq":
+        return v == val
+    if op == "lt":
+        return v < val
+    if op == "gt":
+        return v > val
+    raise ValueError(op)
 
-    column_index = {"key": 0, "ts": 1, "active": 2}
-    result = []
-    for key in sorted(chosen):
-        row = chosen[key]
-        if row[column_index[p["column"]]] == p["value"]:
-            result.append([row[0], row[1]])
-    return result
+
+def expected(p):
+    rows = sorted(p["rows"], key=lambda r: r[1])
+    keep = p["keep"]
+    if keep == "none":
+        counts = {}
+        for r in rows:
+            counts[r[0]] = counts.get(r[0], 0) + 1
+        kept = [r for r in rows if counts[r[0]] == 1]
+    else:
+        chosen = {}
+        for r in rows:
+            if keep == "first":
+                chosen.setdefault(r[0], r)
+            else:
+                chosen[r[0]] = r
+        kept = [chosen[k] for k in sorted(chosen)]
+
+    col, val, op = p["column"], p["value"], p.get("op", "eq")
+    return [[r[0], r[1]] for r in kept if _matches(r, col, val, op)]
+
+
+def _filter_expr(pl, p):
+    col, val, op = p["column"], p["value"], p.get("op", "eq")
+    if op == "binary":
+        return (pl.col("active") == True) & (pl.col("ts") < 3)  # noqa: E712
+    if op == "eq":
+        return pl.col(col) == val
+    if op == "lt":
+        return pl.col(col) < val
+    if op == "gt":
+        return pl.col(col) > val
+    raise ValueError(op)
 
 
 def observed(p):
     import polars as pl
 
-    frame = pl.DataFrame(
-        {
-            "key": [r[0] for r in p["rows"]],
-            "ts": [r[1] for r in p["rows"]],
-            "active": [r[2] for r in p["rows"]],
-        }
-    )
+    frame = pl.DataFrame({
+        "key": [r[0] for r in p["rows"]],
+        "ts": [r[1] for r in p["rows"]],
+        "active": [r[2] for r in p["rows"]],
+    })
+    lf = frame.lazy()
+    if p.get("pre_sort", True):
+        lf = lf.sort("ts")
+    subset = p.get("subset", ["key"])
     query = (
-        frame.lazy()
-        .sort("ts")
-        .unique(subset=["key"], keep=p["keep"])
-        .filter(pl.col(p["column"]) == p["value"])
+        lf.unique(subset=subset, keep=p["keep"], maintain_order=p.get("maintain_order", True))
+        .filter(_filter_expr(pl, p))
     )
-    result = query.collect().sort("key")
-    return [
-        [key, ts]
-        for key, ts in zip(result["key"].to_list(), result["ts"].to_list())
-    ]
+    result = query.collect(streaming=p.get("streaming", False)).sort("key")
+    return [[k, t] for k, t in zip(result["key"].to_list(), result["ts"].to_list())]

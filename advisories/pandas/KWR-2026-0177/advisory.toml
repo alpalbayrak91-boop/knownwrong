@@ -1,13 +1,15 @@
 id = "KWR-2026-0177"
 package = "pandas"
-title = "Centered time-based rolling sum/count truncates the first window when it extends past the last row"
-symbols = ["pandas.core.window.rolling.Rolling.sum", "pandas.core.window.rolling.Rolling.count"]
-condition = "On a monotonic DatetimeIndex with center=True and a time-based offset window, the first row's centered window ends after the last index timestamp: first_timestamp + window/2 > last_timestamp. The first aggregate is then computed from a truncated window instead of all rows in its intended window."
-consequence = "The first rolling sum/count is too small or NaN while later rows are correct, making it easy to mistake for a normal partial edge window."
-workaround = "Recompute the first row directly over every row whose timestamp lies in its intended centered window and overwrite that result."
+title = "Centered time-based rolling truncates the first window when it extends past the last row"
+symbols = ["pandas.Series.rolling", "pandas.DataFrame.rolling"]
+condition = "On a monotonic increasing DatetimeIndex with center=True and a time-based window, first_timestamp + window/2 > last_timestamp, and either there are at least 2 rows or closed is 'left' or 'neither'."
+consequence = "The first row's rolling aggregate is computed over only row 0 (for closed='right'/'both') or an empty window (for closed='left'/'neither') due to an out-of-bounds read, while later rows are correct."
+workaround = "Recompute the first row directly over all rows whose timestamp lies in its centered window and overwrite result.iloc[0]."
 keywords = { center = true }
 kind = "wrong aggregate"
 typical = "rare"
+right_by_chance = "The first row can still match if row 0 alone has the same aggregate (for example min/max/mean on equal values) or if the out-of-bounds read happens to see a value >= end_bound."
+limits = "When duplicate timestamps sit exactly on first_timestamp + window/2 with closed='right' or 'both', row 0 also drops duplicates on 1.3.0-1.3.1; duplicate endpoints on later rows remain a separate bug in 1.3.2."
 issue = "https://github.com/pandas-dev/pandas/issues/42753"
 fixes = ["https://github.com/pandas-dev/pandas/pull/42776"]
 reported = 2021-07-27

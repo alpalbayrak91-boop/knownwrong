@@ -1,11 +1,10 @@
 id = "KWR-2026-0249"
 package = "polars"
-title = "LazyFrame sort().unique(keep=\"last\").sort().collect() keeps the wrong row for duplicate groups"
+title = "LazyFrame sort().unique(keep='first' or 'last') drops the first sort before an unordered op"
 symbols = ["polars.LazyFrame.unique"]
-condition = "In `lf.sort(k).unique([c], keep=\"last\").sort(k).collect()` with `c != k` and distinct sort keys, a duplicated `c` group has its largest-`k` row before its last input row; the optimizer drops the first sort, so the last input row survives instead."
-consequence = "Each affected group still contributes one row and the output remains sorted, but the surviving row contains the wrong values, with no warning."
-workaround = "Materialize before the final sort with `lf.sort(k).unique([c], keep=\"last\").collect().sort(k)`, or call `collect(no_optimization=True)` on the original query."
-keywords = { keep = "last" }
+condition = "In a LazyFrame, sort(k) is followed by unique(subset, keep='first' or 'last') and then an order-dropping op such as sort(), unique(maintain_order=False), or group_by(). If subset does not determine k and a duplicated group would pick a different row after sorting, the optimizer drops the first sort."
+consequence = "Each duplicated group still contributes one row and the final output looks properly sorted or aggregated, but the wrong row survives for the group with no warning."
+workaround = "Call collect() before the trailing operation, or call collect(no_optimization=True) on the query."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/22485"

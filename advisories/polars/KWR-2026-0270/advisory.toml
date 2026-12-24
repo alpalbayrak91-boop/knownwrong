@@ -1,10 +1,16 @@
 id = "KWR-2026-0270"
 package = "polars"
-title = "SQLContext GROUP BY on a computed boolean expression repeats the first group key label"
-symbols = ["polars.SQLContext.execute"]
-condition = "A SQLContext query selects a computed boolean comparison under an alias and groups by that same expression, and the comparison evaluates to both true and false across the input rows. The returned key column repeats one group's label instead of distinguishing the true and false groups."
-consequence = "The group counts and number of rows look plausible, but duplicate key labels silently prevent the counts from being attributed to the correct boolean category."
-workaround = "Materialize the comparison as a named DataFrame column before running the SQL GROUP BY, or use the DataFrame API group_by on the expression."
+title = "Polars SQL re-evaluates aliased computed GROUP BY expressions a second time on the group key"
+symbols = [
+    "polars.SQLContext.execute",
+    "polars.DataFrame.sql",
+    "polars.LazyFrame.sql",
+    "polars.sql",
+]
+condition = "A SQL query projects a computed single-column expression under an alias different from the source column and repeats the unaliased expression in GROUP BY (rather than grouping by the alias or ordinal position). Any non-idempotent expression, such as arithmetic or comparisons, is applied twice to the group key."
+consequence = "Group counts are right, but key values are silently corrupted (for example x * 10 becomes x * 100, and True from x >= 5 becomes False)."
+workaround = "Group by the SELECT alias (GROUP BY k) or ordinal position (GROUP BY 1) instead of repeating the expression, or use the DataFrame API."
+right_by_chance = "Inputs whose group keys are fixed points of the expression (such as 0 for x * 10, or False for x >= 5) produce the same value when evaluated twice."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/27735"

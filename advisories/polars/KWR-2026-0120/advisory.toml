@@ -1,10 +1,10 @@
 id = "KWR-2026-0120"
 package = "polars"
-title = "LazyFrame.select(pl.len()) returns 1 instead of the row count after a select mixing first() and a column"
-symbols = ["polars.LazyFrame.select", "polars.len"]
-condition = "With default lazy optimization, a lazy frame with at least two rows is projected with a select mixing an aggregation such as pl.first(\"a\") with a plain full-height column expression (either order), then select(pl.len()) is collected on the result."
-consequence = "The row count silently collapses to 1 instead of the number of rows, and the query still collects without error, so a count used for validation or reporting is quietly wrong."
-workaround = "Collect the intermediate projection before calling select(pl.len()), or call pl.len() on the original lazy frame instead of the projected one."
+title = "Lazy select(pl.len()) returns 1 after a select mixing a scalar and a column sharing the last input name"
+symbols = ["polars.LazyFrame.select", "polars.len", "polars.count"]
+condition = "With default lazy optimization, a frame with at least two rows is projected with select mixing a scalar (first, last, sum, max, lit) named like the input's last column and a full-height column, then select(pl.len()) or pl.count() is collected. Before 1.16.0, only putting the scalar last fails."
+consequence = "The row count silently collapses to 1 instead of the number of rows, on both in-memory and streaming engines, without raising an error."
+workaround = "Alias the scalar expression to a name different from the input's last column, collect the intermediate select before select(pl.len()), or compute pl.len() on the original frame."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/20220"

@@ -1,14 +1,18 @@
-"""polars#26429: lazy unique().tail(n) mis-slices groups when n exceeds the distinct count."""
+"""polars#26429: lazy unique()/group_by().tail(n) mis-slices groups when n exceeds the group count."""
 
 
 def cases():
     return [
-        ("five distinct values, tail(10)", True, {"rows": [1, 2, 3, 4, 5], "n": 10}),
-        ("duplicates, three distinct values, tail(10)", True, {"rows": [1, 1, 2, 2, 3], "n": 10}),
-        ("three distinct values, tail(4)", True, {"rows": [7, 7, 8, 9], "n": 4}),
-        ("tail(5) equals five distinct values", False, {"rows": [1, 2, 3, 4, 5], "n": 5}),
-        ("duplicates, tail(3) equals three distinct values", False, {"rows": [1, 1, 2, 2, 3], "n": 3}),
-        ("other values, tail(3) equals three distinct values", False, {"rows": [7, 7, 8, 9], "n": 3}),
+        ("unique().tail(10) on 5 distinct", True, {"rows": [1, 2, 3, 4, 5], "n": 10, "op": "unique", "keep": "any", "maintain_order": True, "engine": "in-memory"}),
+        ("unique(keep='first').tail(4) on 3 distinct", True, {"rows": [7, 7, 8, 9], "n": 4, "op": "unique", "keep": "first", "maintain_order": True, "engine": "in-memory"}),
+        ("unique(keep='last', maintain_order=False).tail(10) on 3 distinct", True, {"rows": [1, 1, 2, 2, 3], "n": 10, "op": "unique", "keep": "last", "maintain_order": False, "engine": "in-memory"}),
+        ("group_by().first().tail(10) on 5 distinct", True, {"rows": [1, 2, 3, 4, 5], "n": 10, "op": "group_by_first", "maintain_order": True, "engine": "in-memory"}),
+        # Near misses
+        ("unique().tail(5) equals 5 distinct", False, {"rows": [1, 2, 3, 4, 5], "n": 5, "op": "unique", "keep": "any", "maintain_order": True, "engine": "in-memory"}),
+        ("unique().tail(10) on streaming engine", False, {"rows": [1, 2, 3, 4, 5], "n": 10, "op": "unique", "keep": "any", "maintain_order": True, "engine": "streaming"}),
+        ("unique(keep='none').tail(10) with dups", False, {"rows": [1, 1, 2, 2, 3], "n": 10, "op": "unique", "keep": "none", "maintain_order": True, "engine": "in-memory"}),
+        ("unique(keep='last', maintain_order=True).tail(10) with dups", False, {"rows": [1, 1, 2, 2, 3], "n": 10, "op": "unique", "keep": "last", "maintain_order": True, "engine": "in-memory"}),
+        ("unique().tail(10) on empty frame", False, {"rows": [], "n": 10, "op": "unique", "keep": "any", "maintain_order": True, "engine": "in-memory"}),
     ]
 
 
@@ -17,33 +21,50 @@ def observed(p):
 
     import polars as pl
 
-    def values(out):
-        return sorted(int(v) for v in out["x"].to_list())
+    rows = p["rows"]
+    s = pl.Series("x", rows, dtype=pl.Int64) if not rows else pl.Series("x", rows)
+    df = pl.DataFrame({"x": s})
+    if p.get("parquet"):
+        buf = io.BytesIO()
+        df.write_parquet(buf)
+        buf.seek(0)
+        lf = pl.scan_parquet(buf)
+    else:
+        lf = df.lazy()
 
-    # Exercise both public engines and the original Parquet-scan plan. The
-    # grouped-distinct implementation selected for these sources differs by
-    # release; every execution of this query has the same correct result.
-    base = pl.LazyFrame({"x": p["rows"]})
-    in_memory = values(
-        base.unique().tail(p["n"]).collect(engine="in-memory")
-    )
-    streaming = values(
-        base.unique().tail(p["n"]).collect(engine="streaming")
-    )
+    op = p.get("op", "unique")
+    mo = p.get("maintain_order", True)
+    if op == "unique":
+        q = lf.unique(keep=p.get("keep", "any"), maintain_order=mo).tail(p["n"])
+    elif op == "group_by_first":
+        q = lf.group_by("x", maintain_order=mo).first().tail(p["n"])
+    else:
+        raise ValueError(op)
 
-    buf = io.BytesIO()
-    pl.DataFrame({"x": p["rows"]}).write_parquet(buf)
-    buf.seek(0)
-    scanned = values(
-        pl.scan_parquet(buf).unique().tail(p["n"]).collect()
-    )
-    return [in_memory, streaming, scanned]
+    out = q.collect(engine=p.get("engine", "in-memory"))
+    return sorted(int(v) for v in out["x"].to_list())
 
 
 def expected(p):
-    # tail(n) is documented to "Return the last n rows"; when n >= height,
-    # that is the entire frame. unique() leaves one row per distinct x. Every
-    # case has n >= the distinct count, and unique() does not guarantee order,
-    # so each execution must produce the sorted distinct values.
-    want = sorted(set(p["rows"]))
-    return [want, list(want), list(want)]
+    rows = p["rows"]
+    op = p.get("op", "unique")
+    keep = p.get("keep", "any")
+    if op == "unique" and keep == "none":
+        counts = {}
+        for v in rows:
+            counts[v] = counts.get(v, 0) + 1
+        seen = [v for v in rows if counts[v] == 1]
+    elif op == "unique" and keep == "last":
+        seen = []
+        for v in reversed(rows):
+            if v not in seen:
+                seen.append(v)
+        seen.reverse()
+    else:
+        seen = []
+        for v in rows:
+            if v not in seen:
+                seen.append(v)
+    n = p["n"]
+    tail = seen[-n:] if n > 0 else []
+    return sorted(tail)

@@ -1,12 +1,13 @@
 id = "KWR-2026-0154"
 package = "polars"
-title = "SQL join with same-named columns returns the left table's value for both aliases"
+title = "SQLContext join resolves right-table column references to the left table when both share a column name"
 symbols = ["polars.SQLContext.execute"]
-condition = "In a SQLContext inner join, both input tables have a same-named non-key column and the SELECT list projects that column from each side under different aliases, such as a.data AS d1 and b.data AS d2. The right-hand projection silently receives the left table's values."
-consequence = "The result has the expected rows, column names, and dtypes, but the right-hand alias duplicates left-side data, silently corrupting comparisons between the two sources."
-workaround = "Rename the shared non-key column in one input frame before registering it, and update the query to use the distinct source names."
+condition = "In a SQLContext join (INNER, LEFT, FULL OUTER, or CROSS, with ON or USING), both tables share a column name and the query references that column from the right table (in SELECT or WHERE, with or without aliases). Polars resolves the right-table reference to the left table's column."
+consequence = "The query returns the expected schema and row count, but right-side values and filters silently read left-side data instead, corrupting comparisons and joins between two sources."
+workaround = "Rename the shared column in one input frame before registering it, and update the SQL query to use the distinct column name."
 kind = "wrong join or match"
 typical = "rare"
+limits = "Polars 2.2.0 returns multi-row SQL join results without ORDER BY in nondeterministic order, which caused a spurious partial verdict on the old unsorted cases.py; sorting rows removes it and confirms 0.20.31 through 2.2.0 are all fixed."
 issue = "https://github.com/pola-rs/polars/issues/16255"
 fixes = ["https://github.com/pola-rs/polars/pull/16507"]
 reported = 2024-05-15

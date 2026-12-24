@@ -1,12 +1,13 @@
 id = "KWR-2026-0081"
 package = "pandas"
-title = "Rolling.count() with min_periods=None permanently lowers min_periods, corrupting later rolling results"
-symbols = ["pandas.core.window.rolling.Rolling.sum"]
-condition = "A Rolling object is created with min_periods=None and .count() is called on it before another aggregation such as .sum(); the count call mutates the object's min_periods to 0, so subsequent aggregations no longer require a full window."
-consequence = "The second aggregation silently returns values for partial windows (e.g. 0.0 and 1.0 instead of NaN) while the first call on the same object returned NaN, so results depend on call history and are easy to miss."
-workaround = "Pass an explicit min_periods equal to the window size (or call .count() on a separate Rolling object) instead of relying on min_periods=None."
+title = "Rolling.count() or sem() with min_periods=None permanently lowers min_periods to 0"
+symbols = ["pandas.Series.rolling", "pandas.DataFrame.rolling"]
+condition = "An integer-window Rolling object (Series, DataFrame, or GroupBy) is created with min_periods=None, .count() or .sem() is called before another aggregation on the same object, and at least one window has fewer than window non-NA values (and at least one non-NA value for aggregations other than sum)."
+consequence = "Calling .count() (directly or via .sem()) mutates self.min_periods to 0, so later aggregations on the same Rolling object silently return values for partial windows (or 0.0 for all-NA sum windows) instead of NaN."
+workaround = "Pass an explicit min_periods equal to the window size (or create a fresh Rolling object for the later aggregation)."
 kind = "wrong aggregate"
 typical = "rare"
+limits = "Time-based offset windows (such as '2D') are not affected because min_periods=None already defaults to 1. Both 1.2.1 and 1.2.2 emit a FutureWarning from .count() with min_periods=None, which knownwrong's silence gate flags as not silent."
 issue = "https://github.com/pandas-dev/pandas/issues/39554"
 fixes = ["https://github.com/pandas-dev/pandas/pull/39604"]
 reported = 2021-02-02

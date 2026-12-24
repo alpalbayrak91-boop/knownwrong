@@ -1,9 +1,9 @@
 id = "KWR-2026-0073"
 package = "polars"
-title = "Lazy join drops or misreads a column whose suffixed name equals the right join key"
+title = "Lazy join drops or misreads a suffixed column whose name equals the right join key"
 symbols = ["polars.LazyFrame.join"]
-condition = "With the default optimizer, a lazy join uses distinct left_on/right_on keys, and a non-key right column's duplicate-name suffix makes its output name identical to right_on. For example, both frames have id, the right frame also has id_right, and the join uses left_on='id', right_on='id_right'."
-consequence = "An optimized collect silently drops the column or substitutes join-key values, and a filter can return no rows, while the reported schema and unoptimized result remain correct."
+condition = "With the default optimizer (in-memory or streaming), a lazy inner, left, or coalesced full join uses distinct left_on/right_on keys, and a non-key right column's duplicate-name suffix makes its output name equal to right_on. Selecting, filtering, or collecting that column fails."
+consequence = "An optimized collect silently drops the column or substitutes the right join key's values, and filtering on it can return no rows, while the schema and unoptimized result remain correct."
 workaround = "Collect with optimizations=pl.QueryOptFlags.none() or rename the colliding right-hand columns before joining."
 kind = "wrong join or match"
 typical = "rare"

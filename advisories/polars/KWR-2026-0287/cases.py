@@ -1,49 +1,94 @@
-"""polars SQL COUNT(col) OVER (ORDER BY ...) returns 1 instead of a running count."""
+"""Polars SQL OVER (ORDER BY ...) miscomputes running COUNT, SUM, MIN, and MAX windows."""
 
 
 def cases():
     return [
-        ("descending window, input in ascending order", True,
-         {"sales": [10, 20, 30, 40], "window": "DESC"}),
-        ("ascending window, shuffled input", True,
-         {"sales": [30, 10, 40, 20], "window": "ASC"}),
-        ("descending window, five shuffled rows", True,
-         {"sales": [5, 1, 4, 2, 3], "window": "DESC"}),
-        ("same values, but PARTITION BY instead of ORDER BY", False,
-         {"sales": [10, 20, 30, 40], "window": "PARTITION"}),
-        ("partitioned count with one duplicate value", False,
-         {"sales": [30, 10, 30, 20], "window": "PARTITION"}),
-        ("partitioned count with two duplicate groups", False,
-         {"sales": [5, 1, 5, 2, 1], "window": "PARTITION"}),
+        ("COUNT(x) OVER (ORDER BY y DESC)", True,
+         {"g": ["a", "a", "a", "a"], "x": [10, 20, 30, 40], "y": [1, 2, 3, 4],
+          "func": "COUNT", "partition": False, "order": "DESC", "api": "ctx"}),
+        ("COUNT(*) OVER (PARTITION BY g ORDER BY y ASC)", True,
+         {"g": ["a", "a", "b", "b"], "x": [30, 10, 40, 20], "y": [2, 1, 2, 1],
+          "func": "COUNT*", "partition": True, "order": "ASC", "api": "df_sql"}),
+        ("SUM(x) OVER (ORDER BY y ASC) unsorted", True,
+         {"g": ["a", "a", "a", "a"], "x": [30, 10, 40, 20], "y": [3, 1, 4, 2],
+          "func": "SUM", "partition": False, "order": "ASC", "api": "lf_sql"}),
+        ("MAX(x) OVER (PARTITION BY g ORDER BY y ASC)", True,
+         {"g": ["a", "a", "b", "b"], "x": [30, 10, 40, 20], "y": [2, 1, 2, 1],
+          "func": "MAX", "partition": True, "order": "ASC", "api": "pl_sql"}),
+        ("SUM(x) OVER (PARTITION BY g) no ORDER BY", False,
+         {"g": ["a", "a", "b", "b"], "x": [30, 10, 40, 20], "y": [2, 1, 2, 1],
+          "func": "SUM", "partition": True, "order": None, "api": "ctx"}),
+        ("MAX(x) OVER (PARTITION BY g) no ORDER BY", False,
+         {"g": ["a", "a", "b", "b"], "x": [30, 10, 40, 20], "y": [2, 1, 2, 1],
+          "func": "MAX", "partition": True, "order": None, "api": "df_sql"}),
+        ("single row per partition with ORDER BY", False,
+         {"g": ["a", "b", "c"], "x": [10, 20, 30], "y": [1, 2, 3],
+          "func": "COUNT", "partition": True, "order": "ASC", "api": "ctx"}),
     ]
 
 
 def observed(p):
     import polars as pl
 
-    ctx = pl.SQLContext()
-    ctx.register("df", pl.DataFrame({"Sales": p["sales"]}))
-    if p["window"] == "PARTITION":
-        window = "PARTITION BY Sales"
+    df = pl.DataFrame({"g": p["g"], "x": p["x"], "y": p["y"]})
+    parts = []
+    if p["partition"]:
+        parts.append("PARTITION BY g")
+    if p["order"] is not None:
+        parts.append("ORDER BY y " + p["order"])
+    over = " ".join(parts)
+    fn = "COUNT(*)" if p["func"] == "COUNT*" else f"{p['func']}(x)"
+    api = p.get("api", "ctx")
+    table = "self" if api in ("df_sql", "lf_sql") else "df"
+    sql = f"SELECT {fn} OVER ({over}) AS w FROM {table}"
+    if api == "df_sql":
+        out = df.sql(sql)
+    elif api == "lf_sql":
+        out = df.lazy().sql(sql).collect()
+    elif api == "pl_sql":
+        out = pl.sql(sql).collect()
     else:
-        window = "ORDER BY Sales " + p["window"]
-    query = "SELECT Sales, COUNT(Sales) OVER (" + window + ") AS w FROM df"
-    out = ctx.execute(query).collect()
+        ctx = pl.SQLContext()
+        ctx.register("df", df)
+        out = ctx.execute(sql).collect()
     return [int(v) for v in out["w"].to_list()]
 
 
 def expected(p):
-    sales = p["sales"]
+    g, x, y = p["g"], p["x"], p["y"]
+    n = len(x)
+    out = [0] * n
+    groups = {}
+    for i in range(n):
+        key = g[i] if p["partition"] else None
+        groups.setdefault(key, []).append(i)
 
-    if p["window"] == "PARTITION":
-        # With PARTITION BY and no ORDER BY, the frame is the whole partition.
-        # COUNT(Sales) counts non-NULL values; all values here are non-NULL.
-        return [sum(other == value for other in sales) for value in sales]
-
-    # SQL's default ordered frame is "RANGE BETWEEN UNBOUNDED PRECEDING AND
-    # CURRENT ROW", where CURRENT ROW includes peers. The trigger keys are
-    # distinct, so the count is the number of keys up to this one in the
-    # requested order. OVER does not itself reorder the SELECT output.
-    if p["window"] == "ASC":
-        return [sum(other <= value for other in sales) for value in sales]
-    return [sum(other >= value for other in sales) for value in sales]
+    fn = p["func"]
+    for idxs in groups.values():
+        if p["order"] is None:
+            vals = [x[i] for i in idxs]
+            if fn in ("COUNT", "COUNT*"):
+                agg = len(vals)
+            elif fn == "SUM":
+                agg = sum(vals)
+            elif fn == "MIN":
+                agg = min(vals)
+            else:
+                agg = max(vals)
+            for i in idxs:
+                out[i] = agg
+        else:
+            desc = p["order"] == "DESC"
+            ordered = sorted(idxs, key=lambda i: y[i], reverse=desc)
+            acc = None
+            for step, i in enumerate(ordered, 1):
+                if fn in ("COUNT", "COUNT*"):
+                    acc = step
+                elif fn == "SUM":
+                    acc = x[i] if acc is None else acc + x[i]
+                elif fn == "MIN":
+                    acc = x[i] if acc is None else min(acc, x[i])
+                else:
+                    acc = x[i] if acc is None else max(acc, x[i])
+                out[i] = acc
+    return out
