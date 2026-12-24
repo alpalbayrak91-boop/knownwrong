@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1343,7 +1343,7 @@
    "name": "two groups interleaved, shift base field",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[None, None, 1.0, None, 1.0, 1.0]",
+   "observed": "[10.0, 10.0, None, 10.0, None, None]",
    "expected": "[None, 1.0, None, 2.0, 10.0, 20.0]"
   },
   {
@@ -1352,6 +1352,13 @@
    "outcome": "wrong",
    "observed": "[None, None, None, None, None]",
    "expected": "[None, 1.0, 1.0, 1.0, 1.0]"
+  },
+  {
+   "name": "group_by().agg() with cum_sum base field",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0, 1.0, 1.0, 3.0, 3.0, 3.0]",
+   "expected": "[1.0, 3.0, 6.0, 10.0, 30.0, 60.0]"
   },
   {
    "name": "one row per group, cum_sum base field",

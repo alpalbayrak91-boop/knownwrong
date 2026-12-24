@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1331,6 +1331,13 @@
    "outcome": "wrong",
    "observed": "[[10], [0]]",
    "expected": "[[10], [20]]"
+  },
+  {
+   "name": "list of str, null list in middle",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['hello'], ['']]",
+   "expected": "[['hello'], ['world']]"
   },
   {
    "name": "list of struct, no null list",

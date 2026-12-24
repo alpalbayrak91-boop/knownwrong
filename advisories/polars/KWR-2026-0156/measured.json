@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1352,6 +1352,13 @@
    "outcome": "right",
    "observed": "[[1, 2], None, [5, 6]]",
    "expected": "[[1, 2], None, [5, 6]]"
+  },
+  {
+   "name": "masked identical elements match shifted row",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[None, [1]]",
+   "expected": "[None, [1]]"
   },
   {
    "name": "direct None literal has no hidden child values",

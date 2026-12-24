@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1317,6 +1317,13 @@
    "outcome": "wrong",
    "observed": "[40, 70, 90, 100]",
    "expected": "[100, 90, 70, 40]"
+  },
+  {
+   "name": "sorted g, cum_prod over(g, order_by=t)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[5, 20, 60, 120]",
+   "expected": "[120, 60, 20, 5]"
   },
   {
    "name": "sorted g, shift over(g, order_by=t)",
