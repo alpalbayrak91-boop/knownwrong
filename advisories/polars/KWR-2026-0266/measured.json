@@ -1,12 +1,12 @@
 {
- "first_affected": "0.14.17",
+ "first_affected": "0.14.18",
  "last_affected": "1.12.0",
  "first_fixed": "1.14.0",
- "oldest_measured": "0.14.17",
- "newest_measured": "2.2.0",
+ "oldest_measured": "0.14.18",
+ "newest_measured": "1.44.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -673,7 +673,7 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.18": {
@@ -1297,61 +1297,68 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   }
  },
  "example_release": "1.12.0",
  "example": [
   {
-   "name": "name collision, one null",
+   "name": "value_counts collision, is_null",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[1]"
+   "expected": "[(None, 1)]"
   },
   {
-   "name": "name collision, several nulls",
+   "name": "value_counts collision, == 1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[3]"
+   "expected": "[(1, 2)]"
   },
   {
-   "name": "name collision, strings and nulls",
+   "name": "pl.struct collision, != 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[(1, 10), (2, 20), (3, 30)]",
+   "expected": "[(2, 20), (3, 30)]"
+  },
+  {
+   "name": "literal struct collision, strings is_null",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[2]"
+   "expected": "[(None, 20), (None, 50)]"
   },
   {
-   "name": "distinct struct name, one null",
+   "name": "distinct struct name, is_null",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1]",
-   "expected": "[1]"
+   "observed": "[(None, 1)]",
+   "expected": "[(None, 1)]"
   },
   {
-   "name": "distinct struct name, several nulls",
+   "name": "filter on non-colliding field b",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3]",
-   "expected": "[3]"
+   "observed": "[(1, 10)]",
+   "expected": "[(1, 10)]"
   },
   {
-   "name": "distinct struct name, strings and nulls",
+   "name": "predicate_pushdown=False",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2]",
-   "expected": "[2]"
+   "observed": "[(1, 2)]",
+   "expected": "[(1, 2)]"
   }
  ]
 }

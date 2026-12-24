@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51615741469",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -53,7 +53,7 @@
    "python": "3.9.25"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.0.2": {

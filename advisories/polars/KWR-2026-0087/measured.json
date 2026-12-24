@@ -1,12 +1,12 @@
 {
- "first_affected": "0.14.17",
+ "first_affected": "0.15.1",
  "last_affected": "0.16.14",
  "first_fixed": "0.16.15",
- "oldest_measured": "0.14.17",
- "newest_measured": "2.2.0",
+ "oldest_measured": "0.15.1",
+ "newest_measured": "1.44.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -673,47 +673,47 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.10.22"
   },
   "0.15.1": {
@@ -1177,7 +1177,7 @@
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.26.0": {
@@ -1297,15 +1297,15 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   }
  },
@@ -1319,7 +1319,7 @@
    "expected": "[]"
   },
   {
-   "name": "keep last: last row active, earlier row inactive",
+   "name": "keep last: numeric inequality on ts",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['a', 2]]",
@@ -1333,7 +1333,7 @@
    "expected": "[]"
   },
   {
-   "name": "keep first: first row active, later rows inactive",
+   "name": "keep first: maintain_order=False, no sort",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['a', 2]]",
@@ -1347,18 +1347,18 @@
    "expected": "[['a', 3]]"
   },
   {
-   "name": "keep first: selected first row passes the filter",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[['a', 1]]",
-   "expected": "[['a', 1]]"
-  },
-  {
    "name": "keep last: filter is on the subset key",
    "trigger": false,
    "outcome": "right",
    "observed": "[['a', 3]]",
    "expected": "[['a', 3]]"
+  },
+  {
+   "name": "keep last: binary filter on two columns stays local",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[]",
+   "expected": "[]"
   }
  ]
 }

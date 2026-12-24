@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "noenv",
@@ -256,46 +256,46 @@
  "example_release": "3.0.6",
  "example": [
   {
-   "name": "nested, bs4, 1 row",
+   "name": "outer tbody, inner thead+tbody, bs4",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'columns': ['A', 'B'], 'rows': [['A', 'B'], ['1', '2']]}",
    "expected": "{'columns': ['A', 'B'], 'rows': [['1', '2']]}"
   },
   {
-   "name": "nested, html5lib, 2 rows",
+   "name": "outer implicit tbody, inner thead+tbody, html5lib, no attrs",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'columns': ['X', 'Y'], 'rows': [['X', 'Y'], ['10', '20'], ['30', '40']]}",
    "expected": "{'columns': ['X', 'Y'], 'rows': [['10', '20'], ['30', '40']]}"
   },
   {
-   "name": "nested, bs4, 1 column",
+   "name": "outer thead, inner tbody, bs4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'columns': ['K'], 'rows': [['K'], ['7']]}",
-   "expected": "{'columns': ['K'], 'rows': [['7']]}"
+   "observed": "{'columns': [\"('K', '7')\", \"('V', '8')\"], 'rows': [['7', '8']]}",
+   "expected": "{'columns': ['K', 'V'], 'rows': [['7', '8']]}"
   },
   {
-   "name": "flat, bs4, 1 row",
+   "name": "outer tbody, inner tbody only, bs4",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': ['0', '1'], 'rows': [['1', '2'], ['3', '4']]}",
+   "expected": "{'columns': ['0', '1'], 'rows': [['1', '2'], ['3', '4']]}"
+  },
+  {
+   "name": "flat table, inner thead+tbody, bs4",
    "trigger": false,
    "outcome": "right",
    "observed": "{'columns': ['A', 'B'], 'rows': [['1', '2']]}",
    "expected": "{'columns': ['A', 'B'], 'rows': [['1', '2']]}"
   },
   {
-   "name": "flat, html5lib, 2 rows",
+   "name": "outer tbody, inner thead+tbody, lxml",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'columns': ['X', 'Y'], 'rows': [['10', '20'], ['30', '40']]}",
-   "expected": "{'columns': ['X', 'Y'], 'rows': [['10', '20'], ['30', '40']]}"
-  },
-  {
-   "name": "flat, bs4, 1 column",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "{'columns': ['K'], 'rows': [['7']]}",
-   "expected": "{'columns': ['K'], 'rows': [['7']]}"
+   "observed": "{'columns': ['A', 'B'], 'rows': [['1', '2']]}",
+   "expected": "{'columns': ['A', 'B'], 'rows': [['1', '2']]}"
   }
  ]
 }

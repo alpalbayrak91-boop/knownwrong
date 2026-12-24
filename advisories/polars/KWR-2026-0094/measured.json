@@ -3,10 +3,10 @@
  "last_affected": "1.21.0",
  "first_fixed": "1.22.0",
  "oldest_measured": "1.19.0",
- "newest_measured": "2.2.0",
+ "newest_measured": "1.44.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1297,40 +1297,54 @@
    "python": "3.13.18"
   },
   "2.0.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.1.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "broken",
    "python": "3.13.18"
   }
  },
  "example_release": "1.21.0",
  "example": [
   {
-   "name": "rhs + 1",
+   "name": "rhs + 1, equality",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1, 1]]",
    "expected": "[[2, 1]]"
   },
   {
-   "name": "rhs * 2",
+   "name": "rhs * 2, equality",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[2, 2]]",
    "expected": "[[2, 1], [4, 2]]"
   },
   {
-   "name": "rhs - 3",
+   "name": "rhs - 3, inequality <",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[]",
-   "expected": "[[0, 3], [1, 4]]"
+   "observed": "[[0, 3], [0, 4], [1, 3], [1, 4], [2, 3], [2, 4]]",
+   "expected": "[[0, 4]]"
+  },
+  {
+   "name": "cross join + filter, rhs + 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 1]]",
+   "expected": "[[2, 1]]"
+  },
+  {
+   "name": "custom suffix '_r', rhs + 1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 1]]",
+   "expected": "[[2, 1]]"
   },
   {
    "name": "bare rhs column",
@@ -1352,6 +1366,13 @@
    "outcome": "right",
    "observed": "[[1, 1], [2, 2]]",
    "expected": "[[1, 1], [2, 2]]"
+  },
+  {
+   "name": "no_optimization=True",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[2, 1]]",
+   "expected": "[[2, 1]]"
   }
  ]
 }

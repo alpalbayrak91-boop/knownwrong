@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -263,32 +263,32 @@
    "expected": "[7.0, 7.0, 7.0]"
   },
   {
-   "name": "sum, closed=both, first window ends past last row",
+   "name": "mean, closed=both, Series, first window ends past last row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.0, 7.0, 7.0]",
-   "expected": "[7.0, 7.0, 7.0]"
+   "observed": "[1.0, 2.333333, 2.333333]",
+   "expected": "[2.333333, 2.333333, 2.333333]"
   },
   {
-   "name": "sum, closed=left, first window ends past last row",
+   "name": "max, closed=left, first window ends past last row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[nan, 7.0, 7.0]",
-   "expected": "[7.0, 7.0, 7.0]"
+   "observed": "[None, 4.0, 4.0]",
+   "expected": "[4.0, 4.0, 4.0]"
   },
   {
    "name": "count, closed=neither, first window ends past last row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[nan, 3.0, 3.0]",
+   "observed": "[None, 3.0, 3.0]",
    "expected": "[3.0, 3.0, 3.0]"
   },
   {
-   "name": "sum, closed=right, first window ends before last row",
+   "name": "sum, closed=right, exact boundary == last row",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3.0, 7.0, 6.0]",
-   "expected": "[3.0, 7.0, 6.0]"
+   "observed": "[7.0, 7.0, 6.0]",
+   "expected": "[7.0, 7.0, 6.0]"
   },
   {
    "name": "sum, closed=both, first window ends before last row",
@@ -298,11 +298,11 @@
    "expected": "[3.0, 7.0, 6.0]"
   },
   {
-   "name": "sum, closed=left, first window ends before last row",
+   "name": "sum, center=False, 90s",
    "trigger": false,
    "outcome": "right",
-   "observed": "[3.0, 7.0, 6.0]",
-   "expected": "[3.0, 7.0, 6.0]"
+   "observed": "[1.0, 3.0, 7.0]",
+   "expected": "[1.0, 3.0, 7.0]"
   },
   {
    "name": "count, closed=neither, first window ends before last row",

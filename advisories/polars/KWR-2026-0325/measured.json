@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -69,8 +69,8 @@
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "broken",
-   "python": "3.8"
+   "verdict": "missing",
+   "python": "3.8.20"
   },
   "0.7.19": {
    "verdict": "missing",
@@ -1312,49 +1312,49 @@
  "example_release": "1.6.0",
  "example": [
   {
-   "name": "CSV scan, integer values",
+   "name": "scan_csv + pl.len().alias",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['x', 'len']",
    "expected": "['x', 'x']"
   },
   {
-   "name": "CSV scan, nulls in input",
+   "name": "scan_parquet + SQL COUNT(*) AS",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['total_rows', 'len']",
    "expected": "['total_rows', 'total_rows']"
   },
   {
-   "name": "CSV scan, float values",
+   "name": "scan_ipc + lf.sql COUNT(*) AS",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['n', 'len']",
    "expected": "['n', 'n']"
   },
   {
-   "name": "Eager table, integer values",
+   "name": "scan_ndjson + pl.len().alias",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['cnt', 'len']",
+   "expected": "['cnt', 'cnt']"
+  },
+  {
+   "name": "eager DataFrame.lazy()",
    "trigger": false,
    "outcome": "right",
    "observed": "['x', 'x']",
    "expected": "['x', 'x']"
   },
   {
-   "name": "Eager table, nulls in input",
+   "name": "scan_csv with filter",
    "trigger": false,
    "outcome": "right",
-   "observed": "['total_rows', 'total_rows']",
-   "expected": "['total_rows', 'total_rows']"
+   "observed": "['x', 'x']",
+   "expected": "['x', 'x']"
   },
   {
-   "name": "Eager table, float values",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['n', 'n']",
-   "expected": "['n', 'n']"
-  },
-  {
-   "name": "CSV scan, alias is the fallback name",
+   "name": "scan_csv with alias 'len'",
    "trigger": false,
    "outcome": "right",
    "observed": "['len', 'len']",

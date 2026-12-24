@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,60 +256,60 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "9999999999999999, not float64-representable",
+   "name": "frame columns, positive 16-digit string",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[10000000000000000]",
    "expected": "[9999999999999999]"
   },
   {
-   "name": "10000000000000001, not float64-representable",
+   "name": "frame records, negative int above 2**53",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[10000000000000000]",
-   "expected": "[10000000000000001]"
+   "observed": "[-9007199254740992, 42]",
+   "expected": "[-9007199254740993, 42]"
   },
   {
-   "name": "2**53 + 1, 16 digits but not representable",
+   "name": "series values, convert_dates=False, mixed strings",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[9007199254740992]",
-   "expected": "[9007199254740993]"
+   "observed": "[9999999999999998, 10000000000000000, 10000000000000000]",
+   "expected": "[9999999999999998, 9999999999999999, 10000000000000001]"
   },
   {
-   "name": "mixed 16/17-digit strings",
+   "name": "frame lines=True, 2**63 - 1 string",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[9999999999999998, 10000000000000000, 10000000000000000, 10000000000000002]",
-   "expected": "[9999999999999998, 9999999999999999, 10000000000000001, 10000000000000002]"
+   "observed": "[9223372036854775808, 1]",
+   "expected": "[9223372036854775807, 1]"
   },
   {
-   "name": "10000000000000000, 17 digits but exactly representable",
+   "name": "float64-exact 17-digit string",
    "trigger": false,
    "outcome": "right",
    "observed": "[10000000000000000]",
    "expected": "[10000000000000000]"
   },
   {
-   "name": "9999999999999998, 16 digits, exactly representable",
+   "name": "unquoted JSON integer above 2**53",
    "trigger": false,
    "outcome": "right",
-   "observed": "[9999999999999998]",
-   "expected": "[9999999999999998]"
+   "observed": "[9999999999999999]",
+   "expected": "[9999999999999999]"
   },
   {
-   "name": "2**53, exactly representable",
+   "name": "explicit dtype='int64'",
    "trigger": false,
    "outcome": "right",
-   "observed": "[9007199254740992]",
-   "expected": "[9007199254740992]"
+   "observed": "[9999999999999999]",
+   "expected": "[9999999999999999]"
   },
   {
-   "name": "small integers",
+   "name": "small integer strings",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 42, 1000000]",
-   "expected": "[1, 42, 1000000]"
+   "observed": "[1, -42, 9007199254740992]",
+   "expected": "[1, -42, 9007199254740992]"
   }
  ]
 }

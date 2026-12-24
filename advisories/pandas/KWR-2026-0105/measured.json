@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,60 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "1st at 12:34",
+   "name": "MonthBegin: 1st at 12:34, normalize=True",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'2020-03-01T00:00:00'",
    "expected": "'2020-04-01T00:00:00'"
   },
   {
-   "name": "1st at 00:00:01",
+   "name": "MonthEnd: last day at 09:00, normalize=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2020-03-01T00:00:00'",
-   "expected": "'2020-04-01T00:00:00'"
+   "observed": "'2020-03-31T00:00:00'",
+   "expected": "'2020-04-30T00:00:00'"
   },
   {
-   "name": "1st at 23:59",
+   "name": "BusinessDay: weekday at 00:00:01, normalize=True",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'2020-12-01T00:00:00'",
-   "expected": "'2021-01-01T00:00:00'"
+   "observed": "'2020-04-14T00:00:00'",
+   "expected": "'2020-04-15T00:00:00'"
   },
   {
-   "name": "1st at midnight",
+   "name": "DateOffset: any date at 23:59, normalize=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2020-04-14T00:00:00'",
+   "expected": "'2020-04-15T00:00:00'"
+  },
+  {
+   "name": "MonthBegin: 1st at midnight, normalize=True",
    "trigger": false,
    "outcome": "right",
    "observed": "'2020-04-01T00:00:00'",
    "expected": "'2020-04-01T00:00:00'"
   },
   {
-   "name": "2nd at 12:34",
+   "name": "MonthBegin: 2nd at 12:34, normalize=True",
    "trigger": false,
    "outcome": "right",
    "observed": "'2020-04-01T00:00:00'",
    "expected": "'2020-04-01T00:00:00'"
   },
   {
-   "name": "mid-month at 12:34",
+   "name": "BusinessDay: Saturday at 12:00, normalize=True",
    "trigger": false,
    "outcome": "right",
-   "observed": "'2020-04-01T00:00:00'",
-   "expected": "'2020-04-01T00:00:00'"
+   "observed": "'2020-04-17T00:00:00'",
+   "expected": "'2020-04-17T00:00:00'"
+  },
+  {
+   "name": "MonthBegin: 1st at 12:34, normalize=False",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "'2020-04-01T12:34:00'",
+   "expected": "'2020-04-01T12:34:00'"
   }
  ]
 }

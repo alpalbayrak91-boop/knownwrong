@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -92,53 +92,46 @@
  "example_release": "0.15.0",
  "example": [
   {
-   "name": "diff 0.2, 7/34 vs 1/34",
+   "name": "score_test diff 0.2, 7/34 vs 1/34",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.022323594477770103",
    "expected": "0.02640056589437397"
   },
   {
-   "name": "diff -0.2, 2/30 vs 3/30",
+   "name": "score_test diff -0.2, 2/30 vs 3/30",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.21258758414091947",
    "expected": "0.23846565584116403"
   },
   {
-   "name": "diff 0.1, 12/50 vs 5/50",
+   "name": "test_prop score diff 0.1, 12/50 vs 5/50",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.11112173349605509",
-   "expected": "0.1150490542686256"
+   "observed": "0.5463552336739715",
+   "expected": "0.5409860593389488"
   },
   {
-   "name": "diff equals the observed difference",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "0.09298160664755006",
-   "expected": "0.09999999999999998"
-  },
-  {
-   "name": "zero diff uses the pooled shortcut",
+   "name": "score_test zero diff uses pooled shortcut",
    "trigger": false,
    "outcome": "right",
    "observed": "0.11764705882352941",
    "expected": "0.11764705882352941"
   },
   {
-   "name": "zero diff, 2/30 vs 3/30",
+   "name": "score_test ratio 2.0 unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.08333333333333333",
-   "expected": "0.08333333333333333"
+   "observed": "0.07989244255188514",
+   "expected": "0.07989244255188516"
   },
   {
-   "name": "nonzero diff but no failures in group 0",
+   "name": "test_prop score count2 == nobs2 unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.4723184323925304",
-   "expected": "0.47231843239253013"
+   "observed": "-8.396994098039219",
+   "expected": "-8.396994098039219"
   }
  ]
 }

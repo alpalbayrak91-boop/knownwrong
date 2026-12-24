@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "fixed",
@@ -260,51 +260,64 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0.0, 1.0, 3.0]",
-   "expected": "[nan, nan, 3.0]",
+   "expected": "[None, None, 3.0]",
    "warnings": [
     "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
    ]
   },
   {
-   "name": "count then sum, leading NaN, window 3",
+   "name": "sem then sum (indirect via count), min_periods=None",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 0.0, 5.0, 11.0]",
-   "expected": "[nan, nan, nan, nan]",
+   "observed": "[0.0, 1.0, 3.0, 5.0]",
+   "expected": "[None, None, 3.0, 5.0]",
    "warnings": [
     "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
    ]
   },
   {
-   "name": "count then sum, trailing NaN",
+   "name": "count then mean on DataFrame, min_periods=None",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.0, 3.0, 2.0]",
-   "expected": "[nan, 3.0, nan]",
+   "observed": "[None, 1.0, 1.5]",
+   "expected": "[None, None, 1.5]",
    "warnings": [
     "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
    ]
   },
   {
-   "name": "sum only, min_periods=None",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[nan, nan, 3.0]",
-   "expected": "[nan, nan, 3.0]"
+   "name": "count then sum on GroupBy rolling, min_periods=None",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 1.0, 3.0]",
+   "expected": "[None, None, 3.0]",
+   "warnings": [
+    "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+   ]
   },
   {
-   "name": "count then sum, explicit min_periods",
+   "name": "sum only without count/sem",
    "trigger": false,
    "outcome": "right",
-   "observed": "[nan, nan, 3.0]",
-   "expected": "[nan, nan, 3.0]"
+   "observed": "[None, None, 3.0]",
+   "expected": "[None, None, 3.0]"
   },
   {
-   "name": "count then sum, min_periods=1",
+   "name": "count then sum with explicit min_periods=2",
    "trigger": false,
    "outcome": "right",
-   "observed": "[nan, 1.0, 3.0]",
-   "expected": "[nan, 1.0, 3.0]"
+   "observed": "[None, None, 3.0]",
+   "expected": "[None, None, 3.0]"
+  },
+  {
+   "name": "count then mean with window=1 and no partial window",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[None, 1.0, 2.0]",
+   "expected": "[None, 1.0, 2.0]",
+   "warnings": [
+    "FutureWarning: min_periods=None will default to the size of window consistent with other methods in a future version. Specify min_periods=0 instead."
+   ]
   }
  ]
 }

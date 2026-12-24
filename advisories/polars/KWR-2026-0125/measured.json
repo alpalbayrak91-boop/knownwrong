@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1312,39 +1312,60 @@
  "example_release": "1.42.1",
  "example": [
   {
-   "name": "slice(1) then min",
+   "name": "slice(1) asc then min",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'b'",
    "expected": "'a'"
   },
   {
-   "name": "slice(1) then sort",
+   "name": "slice(1) asc then sort",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['b', 'a', 'c']",
    "expected": "['a', 'b', 'c']"
   },
   {
-   "name": "slice(1) then max",
+   "name": "slice(1) desc then min",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'a'",
-   "expected": "'c'"
+   "observed": "'c'",
+   "expected": "'a'"
   },
   {
-   "name": "tail(2) then max",
+   "name": "slice(-2) asc then max",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'xc'",
+   "expected": "'zb'"
+  },
+  {
+   "name": "tail(2) asc then max",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'ba'",
    "expected": "'bc'"
   },
   {
-   "name": "tail(2) then sort",
+   "name": "tail(2) desc then sort",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['ab', 'bc', 'b', 'ba']",
    "expected": "['ab', 'b', 'ba', 'bc']"
+  },
+  {
+   "name": "slice(1) asc then is_sorted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "True",
+   "expected": "False"
+  },
+  {
+   "name": "slice(1) asc then arg_min",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'b'",
+   "expected": "'a'"
   },
   {
    "name": "slice(0, 1) prefix keeps order",
@@ -1352,13 +1373,6 @@
    "outcome": "right",
    "observed": "'x'",
    "expected": "'x'"
-  },
-  {
-   "name": "slice(0, 2) prefix keeps order",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "'zc'",
-   "expected": "'zc'"
   },
   {
    "name": "head(1) prefix keeps order",

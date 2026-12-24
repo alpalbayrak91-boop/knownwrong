@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.10.2": {
    "verdict": "affected",
@@ -127,11 +127,60 @@
    "expected": "2.0"
   },
   {
+   "name": "medianbias uint8, negative differences wrap",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "2.0",
+   "expected": "1.0"
+  },
+  {
+   "name": "medianabs uint8, majority negative differences wrap",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "253.0",
+   "expected": "2.5"
+  },
+  {
+   "name": "vare uint8, a negative difference wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "11970.75",
+   "expected": "2.75"
+  },
+  {
+   "name": "stde uint8, a negative difference wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "109.41092267228167",
+   "expected": "1.6583123951777"
+  },
+  {
+   "name": "iqr uint8, a negative difference wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "2.0"
+  },
+  {
+   "name": "maxabs int8, abs(-128) wraps",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "128.0"
+  },
+  {
    "name": "mse int16, squared differences fit",
    "trigger": false,
    "outcome": "right",
    "observed": "166.66666666666666",
    "expected": "166.66666666666666"
+  },
+  {
+   "name": "mse uint8, negative diff whose square fits",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "3.0",
+   "expected": "3.0"
   },
   {
    "name": "bias uint8, differences are nonnegative",
@@ -153,6 +202,20 @@
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
+  },
+  {
+   "name": "vare int8, differences fit even when squares do not",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "25.0",
+   "expected": "25.0"
+  },
+  {
+   "name": "bias float64, no integer wrap",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
   }
  ]
 }

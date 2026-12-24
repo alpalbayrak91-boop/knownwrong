@@ -1,79 +1,79 @@
 {
- "first_affected": "1.27.1",
+ "first_affected": "1.30.0",
  "last_affected": "1.32.3",
  "first_fixed": "1.33.0",
- "oldest_measured": "1.27.1",
+ "oldest_measured": "1.30.0",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.3": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.4": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.5": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.6": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.7": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.8": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.9": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.11": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.12": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.15": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.16": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.7.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.8.0": {
@@ -673,119 +673,119 @@
    "python": "3.10"
   },
   "0.14.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.19": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.21": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.23": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.24": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.25": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.26": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.27": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.28": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.14.29": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.6": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.7": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.8": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.9": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.10.22"
   },
   "0.15.11": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.13": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.14": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.15": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.16": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.17": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.15.18": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.3": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.4": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.5": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.6": {
@@ -793,11 +793,11 @@
    "python": "3.11.18"
   },
   "0.16.7": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.8": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.11.18"
   },
   "0.16.9": {
@@ -1185,15 +1185,15 @@
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.30.0": {
@@ -1312,25 +1312,39 @@
  "example_release": "1.32.3",
  "example": [
   {
-   "name": "a == len, 4 rows",
+   "name": "join_where a == len, 4x4",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
    "expected": "[[16, 0], [16, 1], [16, 2], [16, 16]]"
   },
   {
-   "name": "a == len, 5 rows",
+   "name": "join_where a < len, 4x4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[9, 2], [9, 3], [9, 9]]",
-   "expected": "[]"
+   "observed": "[[1, 1], [1, 2], [1, 3], [1, 4]]",
+   "expected": "[[1, 1], [1, 2], [1, 3], [1, 4], [5, 1], [5, 2], [5, 3], [5, 4], [10, 1], [10, 2], [10, 3], [10, 4]]"
   },
   {
-   "name": "a == len, 6 rows",
+   "name": "cross+filter a == len, 2x3",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[2, 2], [2, 6]]",
+   "expected": "[[6, 1], [6, 2], [6, 6]]"
+  },
+  {
+   "name": "eager DataFrame.join_where a == len",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[]",
-   "expected": "[[36, 0], [36, 1], [36, 2], [36, 3], [36, 4], [36, 36]]"
+   "expected": "[[16, 0], [16, 1], [16, 2], [16, 16]]"
+  },
+  {
+   "name": "join_where a == a.n_unique(), 4x4",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[2, 1], [2, 2], [2, 3], [2, 4]]",
+   "expected": "[[4, 1], [4, 2], [4, 3], [4, 4]]"
   },
   {
    "name": "a == b, elementwise",
@@ -1347,11 +1361,25 @@
    "expected": "[[0, 1], [0, 2], [0, 16], [1, 2], [1, 16], [2, 16]]"
   },
   {
-   "name": "a == len, single row",
+   "name": "a == len, single row 1x1",
    "trigger": false,
    "outcome": "right",
    "observed": "[[1, 1]]",
    "expected": "[[1, 1]]"
+  },
+  {
+   "name": "streaming engine",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[16, 0], [16, 1], [16, 2], [16, 16]]",
+   "expected": "[[16, 0], [16, 1], [16, 2], [16, 16]]"
+  },
+  {
+   "name": "cross+filter with maintain_order=left",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[16, 0], [16, 1], [16, 2], [16, 16]]",
+   "expected": "[[16, 0], [16, 1], [16, 2], [16, 16]]"
   }
  ]
 }

@@ -6,62 +6,62 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.25.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.0.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.1.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.1.4": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.2.0": {
@@ -256,35 +256,42 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "issue repro, window 2",
+   "name": "issue repro, window 2, std",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[None, 9.192388155425034e+16, 1.414213562373095e+16, 1.0606601717798072e+17, 0.0]",
    "expected": "[None, 9.192388155425034e+16, 1.414213562373095e+16, 1.0606601717798072e+17, 3.5355339059327378]"
   },
   {
-   "name": "issue repro, var",
+   "name": "issue repro, window 2, var",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[None, 8.449999999999844e+33, 2e+32, 1.12499999999997e+34, -2.305843009213694e+18]",
    "expected": "[None, 8.449999999999844e+33, 2e+32, 1.12499999999997e+34, 12.5]"
   },
   {
-   "name": "outlier then two close values, window 2",
+   "name": "issue repro, window 2, sem",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[None, 7.071067811865405e+16, 0.0]",
-   "expected": "[None, 7.071067811865405e+16, 1.4142135623730951]"
+   "observed": "[None, 9.192388155425034e+16, 1.414213562373095e+16, 1.0606601717798072e+17, 0.0]",
+   "expected": "[None, 6.49999999999994e+16, 9999999999999998.0, 7.499999999999899e+16, 2.5]"
   },
   {
-   "name": "outlier then two close values, window 2, var",
+   "name": "former KWR-2026-0138 repro, window 5 min 3",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[None, 4.9999999999999e+33, -5.764607523034235e+17]",
-   "expected": "[None, 4.9999999999999e+33, 2.0]"
+   "observed": "[None, None, None, 550792156.6272027, 476999999.70625, 0.293749992052714]",
+   "expected": "[None, None, None, 550792156.6272027, 476999999.70625, 0.5509097589442393]"
   },
   {
-   "name": "no outlier, window 2",
+   "name": "outlier then two close values, ddof=0 var",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[None, 2.49999999999995e+33, -2.8823037615171174e+17]",
+   "expected": "[None, 2.49999999999995e+33, 1.0]"
+  },
+  {
+   "name": "no outlier, window 2, std",
    "trigger": false,
    "outcome": "right",
    "observed": "[None, 0.7071067811865476, 1.4142135623730951, 2.1213203435596424]",
@@ -298,7 +305,7 @@
    "expected": "[None, None, 5.7735026918962e+16]"
   },
   {
-   "name": "moderate spread, window 3",
+   "name": "moderate spread, window 3, var",
    "trigger": false,
    "outcome": "right",
    "observed": "[None, None, 4.0, 4.0]",

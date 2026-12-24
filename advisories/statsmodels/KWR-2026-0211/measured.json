@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -92,46 +92,46 @@
  "example_release": "0.13.5",
  "example": [
   {
-   "name": "upper-margin test dominates",
+   "name": "poisson wald, asymmetric margins",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.000782701129001274",
    "expected": "0.049323805214649616"
   },
   {
-   "name": "lower-margin test dominates",
+   "name": "poisson score, asymmetric margins",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.049323805214649574",
-   "expected": "0.09201931359821267"
+   "observed": "0.000782701129001274",
+   "expected": "0.03394457743091454"
   },
   {
-   "name": "unequal exposures, upper-margin test dominates",
+   "name": "proportions wald, asymmetric margins",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.004911637253759624",
-   "expected": "0.06252344006555023"
+   "observed": "0.0003981150787954058",
+   "expected": "0.012673659338734137"
   },
   {
-   "name": "balanced Wald margins",
+   "name": "poisson wald, balanced margins",
    "trigger": false,
    "outcome": "right",
    "observed": "0.000782701129001274",
    "expected": "0.0007827011290012761"
   },
   {
-   "name": "balanced Wald margins, second lower margin",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.0920193135982127",
-   "expected": "0.09201931359821272"
-  },
-  {
-   "name": "balanced Wald margins with unequal exposures",
+   "name": "poisson wald, balanced unequal exposures",
    "trigger": false,
    "outcome": "right",
    "observed": "0.004911637253759624",
    "expected": "0.004911637253759627"
+  },
+  {
+   "name": "proportions wald, balanced margins",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.012673659338734126",
+   "expected": "0.012673659338734137"
   }
  ]
 }

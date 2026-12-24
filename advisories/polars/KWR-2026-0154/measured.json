@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1326,11 +1326,18 @@
    "expected": "[[1, 'open', 'closed'], [2, 'open', 'shut']]"
   },
   {
-   "name": "same-named numeric column, inner join",
+   "name": "same-named column, left join with unmatched row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1, 10, 10], [2, 20, 20]]",
-   "expected": "[[1, 10, 100], [2, 20, 200]]"
+   "observed": "[[1, 'open', 'open'], [3, 'pending', 'pending']]",
+   "expected": "[[1, 'open', 'closed'], [3, 'pending', None]]"
+  },
+  {
+   "name": "only right-side same-named column projected",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 'open'], [2, 'pending']]",
+   "expected": "[[1, 'closed'], [2, 'shut']]"
   },
   {
    "name": "distinct payload column names",

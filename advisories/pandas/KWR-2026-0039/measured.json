@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -256,46 +256,53 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "window 2, two points",
+   "name": "rolling(2).sem() default ddof=1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.7071067811865476",
    "expected": "0.5"
   },
   {
-   "name": "window 3, three points",
+   "name": "rolling(3).sem(ddof=0) on DataFrame",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.0801234497346432",
-   "expected": "0.881917103688197"
+   "observed": "0.8819171036881969",
+   "expected": "0.7200822998230956"
   },
   {
-   "name": "window 4, five points",
+   "name": "expanding().sem(ddof=1)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.2886751345948129",
-   "expected": "0.25"
+   "observed": "1.7873008824606016",
+   "expected": "1.547847968417226"
   },
   {
-   "name": "window 2, constant values",
+   "name": "groupby expanding().sem(ddof=0)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.8819171036881969",
+   "expected": "0.7200822998230956"
+  },
+  {
+   "name": "window 2, constant values, ddof=1",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "window 3, constant values",
+   "name": "window 3, constant values, ddof=0",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "window 4, constant values",
+   "name": "window 1, ddof=1",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.0",
-   "expected": "0.0"
+   "observed": "None",
+   "expected": "None"
   }
  ]
 }

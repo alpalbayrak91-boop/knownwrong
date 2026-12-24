@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1315,21 +1315,28 @@
    "name": "default trailing unique, string Series",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['A', 'B', 'C', 'D', 'E'], ['B', 'D', 'C', 'A', 'E']]",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], ['E', 'C', 'A', 'D', 'B']]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], ['A', 'B', 'C', 'D', 'E']]"
   },
   {
    "name": "default trailing unique, integer Series",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['A', 'B', 'C', 'D', 'E'], [10, 40, 30, 20, 50]]",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], [20, 50, 30, 10, 40]]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], [10, 20, 30, 40, 50]]"
   },
   {
-   "name": "default trailing unique, reversed string Series",
+   "name": "default trailing unique, int_range",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['A', 'B', 'C', 'D', 'E'], ['E', 'B', 'D', 'C', 'A']]",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], [1, 2, 0, 4, 3]]",
+   "expected": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]"
+  },
+  {
+   "name": "trailing sort(a) with lit(Series)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], ['E', 'C', 'D', 'A', 'B']]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], ['E', 'D', 'C', 'B', 'A']]"
   },
   {
@@ -1345,6 +1352,13 @@
    "outcome": "right",
    "observed": "[['A', 'B', 'C', 'D', 'E'], ['A', 'B', 'C', 'D', 'E']]",
    "expected": "[['A', 'B', 'C', 'D', 'E'], ['A', 'B', 'C', 'D', 'E']]"
+  },
+  {
+   "name": "scalar literal with default trailing unique",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[['A', 'B', 'C', 'D', 'E'], [7, 7, 7, 7, 7]]",
+   "expected": "[['A', 'B', 'C', 'D', 'E'], [7, 7, 7, 7, 7]]"
   },
   {
    "name": "collect before trailing unique",

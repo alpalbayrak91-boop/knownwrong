@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -259,43 +259,64 @@
    "name": "empty first cell in a middle data row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['one', 'red'], ['blue', None], ['two', 'green']]",
-   "expected": "[['one', 'red'], [None, 'blue'], ['two', 'green']]"
+   "observed": "{'columns': ['col1', 'col2'], 'index': ['0', '1', '2'], 'values': [['one', 'red'], ['blue', None], ['two', 'green']]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['0', '1', '2'], 'values': [['one', 'red'], [None, 'blue'], ['two', 'green']]}"
   },
   {
-   "name": "empty first cell in the first data row",
+   "name": "empty first cell with internal space in second cell",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['x', None], ['one', 'y']]",
-   "expected": "[[None, 'x'], ['one', 'y']]"
+   "observed": "{'columns': ['city', 'state'], 'index': ['one', 'Los'], 'values': [['New', 'York'], ['Angeles', None]]}",
+   "expected": "{'columns': ['city', 'state'], 'index': ['0', '1'], 'values': [['one', 'New York'], [None, 'Los Angeles']]}"
   },
   {
-   "name": "empty first cell with three columns",
+   "name": "leading space before tab on data row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[['one', 'two', 'three'], ['five', 'six', None]]",
-   "expected": "[['one', 'two', 'three'], [None, 'five', 'six']]"
+   "observed": "{'columns': ['col1', 'col2'], 'index': ['0', '1', '2'], 'values': [['one', 'red'], ['blue', None], ['two', 'green']]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['0', '1', '2'], 'values': [['one', 'red'], [' ', 'blue'], ['two', 'green']]}"
+  },
+  {
+   "name": "header with leading tab for index column",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': ['col1', 'col2'], 'index': ['A', 'B'], 'values': [['one', 'red'], ['blue', None]]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['A', 'B'], 'values': [['one', 'red'], [None, 'blue']]}"
+  },
+  {
+   "name": "explicit sep=tab with leading header tab",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'columns': ['Unnamed: 0', 'col1', 'col2'], 'index': ['0', '1'], 'values': [['A', 'one', 'red'], ['B', 'two', 'blue']]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['A', 'B'], 'values': [['one', 'red'], ['two', 'blue']]}"
   },
   {
    "name": "no empty first cell",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['one', 'red'], ['two', 'blue']]",
-   "expected": "[['one', 'red'], ['two', 'blue']]"
+   "observed": "{'columns': ['col1', 'col2'], 'index': ['0', '1'], 'values': [['one', 'red'], ['two', 'blue']]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['0', '1'], 'values': [['one', 'red'], ['two', 'blue']]}"
   },
   {
    "name": "empty second cell only",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['one', 'red'], ['two', None]]",
-   "expected": "[['one', 'red'], ['two', None]]"
+   "observed": "{'columns': ['col1', 'col2'], 'index': ['0', '1'], 'values': [['one', 'red'], ['two', None]]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['0', '1'], 'values': [['one', 'red'], ['two', None]]}"
   },
   {
-   "name": "same leading empty cell but separator specified",
+   "name": "empty first cell only on line 11 (outside 10-line sample)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['one', 'red'], [None, 'blue'], ['two', 'green']]",
-   "expected": "[['one', 'red'], [None, 'blue'], ['two', 'green']]"
+   "observed": "{'columns': ['a', 'b'], 'index': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], 'values': [['r1', 'v1'], ['r2', 'v2'], ['r3', 'v3'], ['r4', 'v4'], ['r5', 'v5'], ['r6', 'v6'], ['r7', 'v7'], ['r8', 'v8'], ['r9', 'v9'], [None, 'late'], ['r10', 'v10']]}",
+   "expected": "{'columns': ['a', 'b'], 'index': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], 'values': [['r1', 'v1'], ['r2', 'v2'], ['r3', 'v3'], ['r4', 'v4'], ['r5', 'v5'], ['r6', 'v6'], ['r7', 'v7'], ['r8', 'v8'], ['r9', 'v9'], [None, 'late'], ['r10', 'v10']]}"
+  },
+  {
+   "name": "empty first cell with explicit sep=tab and no header tab",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'columns': ['col1', 'col2'], 'index': ['0', '1', '2'], 'values': [['one', 'red'], [None, 'blue'], ['two', 'green']]}",
+   "expected": "{'columns': ['col1', 'col2'], 'index': ['0', '1', '2'], 'values': [['one', 'red'], [None, 'blue'], ['two', 'green']]}"
   }
  ]
 }

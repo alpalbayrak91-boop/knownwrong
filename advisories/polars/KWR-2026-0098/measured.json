@@ -1,12 +1,12 @@
 {
- "first_affected": "1.17.0",
+ "first_affected": "1.25.2",
  "last_affected": "1.42.1",
  "first_fixed": "1.43.2",
- "oldest_measured": "1.17.0",
+ "oldest_measured": "1.25.2",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1141,39 +1141,39 @@
    "python": "3.12.16"
   },
   "1.17.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.17.1": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.19.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.24.0": {
-   "verdict": "affected",
+   "verdict": "broken",
    "python": "3.12.16"
   },
   "1.25.2": {
@@ -1326,11 +1326,25 @@
    "expected": "[1]"
   },
   {
-   "name": "left_right, three rows, slice(1,2)",
+   "name": "left, slice(1,1)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2, 1]",
+   "observed": "[1]",
+   "expected": "[0]"
+  },
+  {
+   "name": "right_left, slice(1,2) PR case",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0, 2]",
    "expected": "[0, 1]"
+  },
+  {
+   "name": "full join, left_right, slice(1,1)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1]",
+   "expected": "[0]"
   },
   {
    "name": "left_right, slice(1,1) with filter",
@@ -1359,6 +1373,13 @@
    "outcome": "right",
    "observed": "[]",
    "expected": "[]"
+  },
+  {
+   "name": "maintain_order=none, slice(1,1)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1]",
+   "expected": "[1]"
   }
  ]
 }

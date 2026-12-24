@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,25 +256,25 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "21h series, 15h grid, linear values",
+   "name": "21h series, 15h grid, linear values, method=time",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
    "expected": "[0.0, 0.7142857142857143, 1.4285714285714286, 2.142857142857143, 2.857142857142857, 3.571428571428571]"
   },
   {
-   "name": "21h series, 15h grid, non-linear values",
+   "name": "21h series, 15h grid, non-linear, method=linear",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
-   "expected": "[0.0, 6.428571428571429, 9.0, 8.142857142857142, 3.8571428571428577, 6.428571428571429]"
+   "expected": "[0.0, 4.5, 9.0, 7.0, 5.0, 6.0]"
   },
   {
-   "name": "20h series, 15h grid, non-linear values",
+   "name": "12h to 20h downsampling, off-grid, method=time",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0, 0.75, 1.5, 2.25, 3.0, 3.0]",
-   "expected": "[0.0, 6.75, 9.0, 7.5, 3.0, 7.5]"
+   "observed": "[0.0, 0.0, 0.0]",
+   "expected": "[0.0, 9.0, 5.0]"
   },
   {
    "name": "15h series, 15h grid (aligned)",
@@ -291,7 +291,7 @@
    "expected": "[0.0, 4.5, 9.0, 9.0, 9.0, 6.0, 3.0, 6.0, 9.0]"
   },
   {
-   "name": "10h series, 20h grid (downsampling, off-grid sources)",
+   "name": "10h series, 20h grid (downsampling, every grid point in source)",
    "trigger": false,
    "outcome": "right",
    "observed": "[0.0, 9.0, 9.0]",

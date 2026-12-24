@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -256,46 +256,46 @@
  "example_release": "1.2.5",
  "example": [
   {
-   "name": "blank below second index name",
+   "name": "read_excel: blank below second index name",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'B'",
-   "expected": "None"
+   "observed": "[['x', 'B'], ['y', 'b2']]",
+   "expected": "[['x', None], ['y', 'b2']]"
   },
   {
-   "name": "blank below a different second index name",
+   "name": "read_excel: blank below first index name",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'Subkey'",
-   "expected": "None"
+   "observed": "[['Key', 'b1'], ['k2', 'b2']]",
+   "expected": "[[None, 'b1'], ['k2', 'b2']]"
   },
   {
-   "name": "several rows with initial second index cells blank",
+   "name": "ExcelFile.parse: single list index_col with 3-row header",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'ilvl2'",
-   "expected": "None"
+   "observed": "[['ilvl1'], ['b']]",
+   "expected": "[[None], ['b']]"
   },
   {
-   "name": "second index cell is populated",
+   "name": "first data row index cells all populated",
    "trigger": false,
    "outcome": "right",
-   "observed": "'b1'",
-   "expected": "'b1'"
+   "observed": "[['x', 'b1'], ['y', 'b2']]",
+   "expected": "[['x', 'b1'], ['y', 'b2']]"
   },
   {
-   "name": "second index name is blank",
+   "name": "index name above blank cell is itself blank",
    "trigger": false,
    "outcome": "right",
-   "observed": "None",
-   "expected": "None"
+   "observed": "[['x', None], ['y', 'b2']]",
+   "expected": "[['x', None], ['y', 'b2']]"
   },
   {
-   "name": "later blank inherits a data value rather than the name",
+   "name": "single-row header with list index_col",
    "trigger": false,
    "outcome": "right",
-   "observed": "'b1'",
-   "expected": "'b1'"
+   "observed": "[['x', None], ['y', 'b2']]",
+   "expected": "[['x', None], ['y', 'b2']]"
   }
  ]
 }

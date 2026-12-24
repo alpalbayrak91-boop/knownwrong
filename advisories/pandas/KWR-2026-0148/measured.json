@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -256,39 +256,46 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "naive after -12:00",
+   "name": "naive datetime after -12:00",
    "trigger": true,
    "outcome": "wrong",
    "observed": "['2023-10-15T22:30:00+00:00', '2023-10-16T02:30:00+00:00']",
    "expected": "['2023-10-15T22:30:00+00:00', '2023-10-15T14:30:00+00:00']"
   },
   {
-   "name": "naive after +05:30",
+   "name": "naive datetime after None following +05:30",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['2023-10-15T05:00:00+00:00', '2023-10-15T09:00:00+00:00']",
-   "expected": "['2023-10-15T05:00:00+00:00', '2023-10-15T14:30:00+00:00']"
+   "observed": "['2023-10-15T05:00:00+00:00', None, '2023-10-15T09:00:00+00:00']",
+   "expected": "['2023-10-15T05:00:00+00:00', None, '2023-10-15T14:30:00+00:00']"
   },
   {
-   "name": "two naive after -08:00",
+   "name": "two naive datetimes after -08:00",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "['2023-10-15T18:30:00+00:00', '2023-10-15T22:30:00+00:00', '2023-10-16T00:00:00+00:00']",
-   "expected": "['2023-10-15T18:30:00+00:00', '2023-10-15T14:30:00+00:00', '2023-10-15T16:00:00+00:00']"
+   "observed": "['2023-10-15T18:30:00+00:00', '2023-10-15T22:30:00+00:00', '2023-10-16T00:00:00.250000+00:00']",
+   "expected": "['2023-10-15T18:30:00+00:00', '2023-10-15T14:30:00+00:00', '2023-10-15T16:00:00.250000+00:00']"
   },
   {
-   "name": "naive after Z (zero offset)",
+   "name": "naive after Z (zero offset resets)",
    "trigger": false,
    "outcome": "right",
-   "observed": "['2023-10-15T10:30:00+00:00', '2023-10-15T14:30:00+00:00']",
-   "expected": "['2023-10-15T10:30:00+00:00', '2023-10-15T14:30:00+00:00']"
+   "observed": "['2023-10-15T15:30:00+00:00', '2023-10-15T10:30:00+00:00', '2023-10-15T14:30:00+00:00']",
+   "expected": "['2023-10-15T15:30:00+00:00', '2023-10-15T10:30:00+00:00', '2023-10-15T14:30:00+00:00']"
   },
   {
-   "name": "naive after +00:00 (zero offset)",
+   "name": "date-only naive after -12:00",
    "trigger": false,
    "outcome": "right",
-   "observed": "['2023-10-15T10:30:00+00:00', '2023-10-15T14:30:00+00:00']",
-   "expected": "['2023-10-15T10:30:00+00:00', '2023-10-15T14:30:00+00:00']"
+   "observed": "['2023-10-15T22:30:00+00:00', '2023-10-15T00:00:00+00:00']",
+   "expected": "['2023-10-15T22:30:00+00:00', '2023-10-15T00:00:00+00:00']"
+  },
+  {
+   "name": "format='mixed' with naive after -12:00",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "['2023-10-15T22:30:00+00:00', '2023-10-15T14:30:00+00:00']",
+   "expected": "['2023-10-15T22:30:00+00:00', '2023-10-15T14:30:00+00:00']"
   },
   {
    "name": "all naive",
@@ -296,13 +303,6 @@
    "outcome": "right",
    "observed": "['2023-10-15T14:30:00+00:00', '2023-10-15T16:00:00+00:00']",
    "expected": "['2023-10-15T14:30:00+00:00', '2023-10-15T16:00:00+00:00']"
-  },
-  {
-   "name": "all aware",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "['2023-10-15T22:30:00+00:00', '2023-10-15T09:00:00+00:00']",
-   "expected": "['2023-10-15T22:30:00+00:00', '2023-10-15T09:00:00+00:00']"
   },
   {
    "name": "naive first, aware second",

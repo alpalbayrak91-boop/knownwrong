@@ -1,12 +1,12 @@
 {
- "first_affected": "1.17.0",
+ "first_affected": "1.30.0",
  "last_affected": "1.42.1",
  "first_fixed": "1.43.2",
- "oldest_measured": "1.17.0",
+ "oldest_measured": "1.30.0",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1141,59 +1141,59 @@
    "python": "3.12.16"
   },
   "1.17.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.17.1": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.19.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.24.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "partial",
+   "verdict": "missing",
    "python": "3.12.16"
   },
   "1.30.0": {
@@ -1312,42 +1312,63 @@
  "example_release": "1.42.1",
  "example": [
   {
-   "name": "full join, head 3",
+   "name": "full join, left_right, head 3",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[10, 20, 30], [8, 9, 8]]",
    "expected": "[[10, 20, 20], [8, 9, 7]]"
   },
   {
-   "name": "full join, head 3, unmatched right row",
+   "name": "full join, left, head 3",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[10, 20, 30], [8, 9, 8]]",
    "expected": "[[10, 20, 20], [8, 9, 7]]"
   },
   {
-   "name": "full join, head 3, different payloads",
+   "name": "full join, right_left, head 3",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[100, 200, 300], [80, 90, 80]]",
-   "expected": "[[100, 200, 200], [80, 90, 70]]"
+   "observed": "[[20, 10, 30], [9, 8, 8]]",
+   "expected": "[[20, 40, 10], [9, 9, 8]]"
   },
   {
-   "name": "full join, head 4",
+   "name": "left join, right_left, head 3",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[20, 10, 30], [9, 8, 8]]",
+   "expected": "[[20, 40, 10], [9, 9, 8]]"
+  },
+  {
+   "name": "inner join, right_left, head 3",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[20, 10, 20], [9, 8, 7]]",
+   "expected": "[[20, 40, 10], [9, 9, 8]]"
+  },
+  {
+   "name": "full join, head covers full output",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[10, 20, 20, 30], [8, 9, 7, 8]]",
-   "expected": "[[10, 20, 20, 30], [8, 9, 7, 8]]"
+   "observed": "[[10, 20, 20, 30, 40, 40], [8, 9, 7, 8, 9, 7]]",
+   "expected": "[[10, 20, 20, 30, 40, 40], [8, 9, 7, 8, 9, 7]]"
   },
   {
-   "name": "inner join, head 3",
+   "name": "left join, right_left, head 3, optimizations=none",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[10, 20, 20], [8, 9, 7]]",
-   "expected": "[[10, 20, 20], [8, 9, 7]]"
+   "observed": "[[20, 40, 10], [9, 9, 8]]",
+   "expected": "[[20, 40, 10], [9, 9, 8]]"
   },
   {
-   "name": "left join, head 3",
+   "name": "inner join, right_left, head 3, optimizations=none",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[20, 40, 10], [9, 9, 8]]",
+   "expected": "[[20, 40, 10], [9, 9, 8]]"
+  },
+  {
+   "name": "full join, left_right, head 3, optimizations=none",
    "trigger": false,
    "outcome": "right",
    "observed": "[[10, 20, 20], [8, 9, 7]]",

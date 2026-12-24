@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -260,30 +260,21 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[3, 7, 5], [5, 9, 0]]",
-   "expected": "[[5, 4, 6], [3, 7, 5], [5, 9, 0]]",
-   "warnings": [
-    "PerformanceWarning: indexing past lexsort depth may impact performance."
-   ]
+   "expected": "[[5, 4, 6], [3, 7, 5], [5, 9, 0]]"
   },
   {
    "name": "unsorted, dropped tuple twice apart, two levels",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[2, 1]]",
-   "expected": "[[2, 1], [2, 1]]",
-   "warnings": [
-    "PerformanceWarning: indexing past lexsort depth may impact performance."
-   ]
+   "expected": "[[2, 1], [2, 1]]"
   },
   {
    "name": "unsorted, dropped tuple twice apart, three levels",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[3, 1, 0]]",
-   "expected": "[[3, 1, 0], [3, 1, 0]]",
-   "warnings": [
-    "PerformanceWarning: indexing past lexsort depth may impact performance."
-   ]
+   "expected": "[[3, 1, 0], [3, 1, 0]]"
   },
   {
    "name": "lexsorted, dropped tuple twice and contiguous",
@@ -304,21 +295,14 @@
    "trigger": false,
    "outcome": "right",
    "observed": "[[2, 1], [2, 1]]",
-   "expected": "[[2, 1], [2, 1]]",
-   "warnings": [
-    "PerformanceWarning: indexing past lexsort depth may impact performance."
-   ]
+   "expected": "[[2, 1], [2, 1]]"
   },
   {
    "name": "unsorted, dropped tuple three times at irregular positions",
    "trigger": false,
    "outcome": "right",
    "observed": "[[2, 1], [2, 1]]",
-   "expected": "[[2, 1], [2, 1]]",
-   "warnings": [
-    "PerformanceWarning: dropping on a non-lexsorted multi-index without a level parameter may impact performance.",
-    "PerformanceWarning: indexing past lexsort depth may impact performance."
-   ]
+   "expected": "[[2, 1], [2, 1]]"
   }
  ]
 }

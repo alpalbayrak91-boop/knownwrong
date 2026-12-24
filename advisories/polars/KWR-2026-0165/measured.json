@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1312,25 +1312,32 @@
  "example_release": "2.0.0",
  "example": [
   {
-   "name": "mixed integer keys, original repro",
+   "name": "Int32 vs Int64 keys, original repro",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[0, '', '', ''], [0, '', '', '']]",
    "expected": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]"
   },
   {
-   "name": "mixed integer keys, match is first left row",
+   "name": "Int16 vs Int64 keys",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[0, '', '', ''], [0, '', '', '']]",
    "expected": "[[3, 'e', 'g', 'h'], [4, 'f', None, None]]"
   },
   {
-   "name": "mixed integer keys, larger key values",
+   "name": "Float32 vs Float64 keys",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1.875, '', '', ''], [2.0, '', '', '']]",
+   "expected": "[[1.0, 'j', 'k', 'l'], [2.0, 'i', None, None]]"
+  },
+  {
+   "name": "UInt32 vs UInt64 keys",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[0, '', '', ''], [0, '', '', '']]",
-   "expected": "[[11, 'j', 'k', 'l'], [12, 'i', None, None]]"
+   "expected": "[[11, 'n', 'o', 'p'], [12, 'm', None, None]]"
   },
   {
    "name": "same Int64 key dtype on both sides",
@@ -1338,6 +1345,20 @@
    "outcome": "right",
    "observed": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]",
    "expected": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]"
+  },
+  {
+   "name": "swapped Int64 left vs Int32 right",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]",
+   "expected": "[[1, 'b', 'c', 'd'], [2, 'a', None, None]]"
+  },
+  {
+   "name": "coalesce=False",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1, 'b', 1, 'c', 'd'], [2, 'a', None, None, None]]",
+   "expected": "[[1, 'b', 1, 'c', 'd'], [2, 'a', None, None, None]]"
   },
   {
    "name": "no unique after the join",

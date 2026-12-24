@@ -6,14 +6,14 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51626085823",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "1.3.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "1.3.3": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "1.4.0": {
@@ -196,58 +196,67 @@
  "example_release": "1.7.3",
  "example": [
   {
-   "name": "array a, b, variance",
+   "name": "stats v, wide array a, b (silent)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-1.7860845094764004, -1.7860845094764004, -1.7860845094764004]",
-   "expected": "[0.07965182484851119, 0.07274288610060164, 0.06152077957448565]",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in power"
-   ]
+   "observed": "[0.7470782282124646, 0.7470782282124646]",
+   "expected": "[0.9733369246625415, 0.7737413035499232]"
   },
   {
-   "name": "array a, b, mean and variance",
+   "name": "stats mv, wide array a, b (silent)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[0.4598622292864266, 1.3831690466315525], [-0.8476052890508872, -0.8476052890508872]]",
-   "expected": "[[0.45986222928642656, 1.3831690466315525], [0.07965182484851119, 0.07274288610060164]]",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in power"
-   ]
+   "observed": "[[0.0, 0.0, 0.0], [0.6788860421378387, 0.6788860421378387, 0.6788860421378387]]",
+   "expected": "[[0.0, 0.0, 0.0], [0.9938883776525235, 0.9112563609353919, 0.7737413035499232]]"
   },
   {
-   "name": "array a, b, negative lower bound",
+   "name": "var, wide array a, b (silent)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[-0.8434060772090402, -0.8434060772090402]",
-   "expected": "[0.07965182484851119, 0.07694209794244855]",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in power"
-   ]
+   "observed": "[0.772670593922397, 0.772670593922397]",
+   "expected": "[0.9989292903724738, 0.7737413035499232]"
   },
   {
-   "name": "scalar a, b, variance",
+   "name": "std, wide array a, b (silent)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.864336871950089, 0.864336871950089]",
+   "expected": "[0.9865783925581086, 0.8796256610342398]"
+  },
+  {
+   "name": "moment(2), wide array a, b (silent)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.7470782282124646, 0.7470782282124646]",
+   "expected": "[0.9733369246625415, 0.7737413035499232]"
+  },
+  {
+   "name": "stats v, scalar a, b",
    "trigger": false,
    "outcome": "right",
    "observed": "0.07965182484851119",
    "expected": "0.07965182484851119"
   },
   {
-   "name": "scalar a, b, mean and variance",
+   "name": "stats v, length-1 array a, b",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.3831690466315525, 0.07274288610060176]",
-   "expected": "[1.3831690466315525, 0.07274288610060164]"
+   "observed": "[0.7737413035499232]",
+   "expected": "[0.7737413035499232]"
   },
   {
-   "name": "array a, b, mean only",
+   "name": "stats m, wide array a, b",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.4598622292864266, 1.3831690466315525, 2.3158213267437833]",
-   "expected": "[0.45986222928642656, 1.3831690466315525, 2.3158213267437833]",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in power"
-   ]
+   "observed": "[0.0, 0.0]",
+   "expected": "[0.0, 0.0]"
+  },
+  {
+   "name": "var, scalar a, b",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.7737413035499232",
+   "expected": "0.7737413035499232"
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
  "first_affected": "1.30.0",
- "last_affected": "1.35.2",
- "first_fixed": "1.36.1",
+ "last_affected": "2.2.0",
+ "first_fixed": null,
  "oldest_measured": "1.30.0",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1305,53 +1305,60 @@
    "python": "3.13.18"
   },
   "2.2.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.13.18"
   }
  },
  "example_release": "1.35.2",
  "example": [
   {
-   "name": "descending window, input in ascending order",
+   "name": "COUNT(x) OVER (ORDER BY y DESC)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1, 1, 1, 1]",
    "expected": "[4, 3, 2, 1]"
   },
   {
-   "name": "ascending window, shuffled input",
+   "name": "COUNT(*) OVER (PARTITION BY g ORDER BY y ASC)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1, 1, 1]",
-   "expected": "[3, 1, 4, 2]"
-  },
-  {
-   "name": "descending window, five shuffled rows",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[1, 1, 1, 1, 1]",
-   "expected": "[1, 5, 2, 4, 3]"
-  },
-  {
-   "name": "same values, but PARTITION BY instead of ORDER BY",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[1, 1, 1, 1]",
-   "expected": "[1, 1, 1, 1]"
-  },
-  {
-   "name": "partitioned count with one duplicate value",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[2, 1, 2, 1]",
+   "observed": "[2, 2, 2, 2]",
    "expected": "[2, 1, 2, 1]"
   },
   {
-   "name": "partitioned count with two duplicate groups",
+   "name": "SUM(x) OVER (ORDER BY y ASC) unsorted",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[10, 30, 60, 100]",
+   "expected": "[60, 10, 100, 30]"
+  },
+  {
+   "name": "MAX(x) OVER (PARTITION BY g ORDER BY y ASC)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[30, 30, 40, 40]",
+   "expected": "[30, 10, 40, 20]"
+  },
+  {
+   "name": "SUM(x) OVER (PARTITION BY g) no ORDER BY",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 2, 2, 1, 2]",
-   "expected": "[2, 2, 2, 1, 2]"
+   "observed": "[40, 40, 60, 60]",
+   "expected": "[40, 40, 60, 60]"
+  },
+  {
+   "name": "MAX(x) OVER (PARTITION BY g) no ORDER BY",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[30, 30, 40, 40]",
+   "expected": "[30, 30, 40, 40]"
+  },
+  {
+   "name": "single row per partition with ORDER BY",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[1, 1, 1]",
+   "expected": "[1, 1, 1]"
   }
  ]
 }

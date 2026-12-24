@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "missing",
@@ -259,43 +259,43 @@
    "name": "max, unit s, 4D window",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
-   "expected": "[1, 1, 1, 1, 0, 0, 0, 0, 0, 0]"
+   "observed": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+   "expected": "[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
   },
   {
-   "name": "max, unit ms, 2D window",
+   "name": "sum, unit ms, 2D window, df on=",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
-   "expected": "[1, 1, 0, 0, 0, 0, 0, 0, 0, 0]"
+   "observed": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+   "expected": "[1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
   },
   {
-   "name": "max, unit us, 3D window",
+   "name": "mean, unit us, 3D window, tz UTC",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
-   "expected": "[1, 1, 1, 0, 0, 0, 0, 0, 0, 0]"
+   "observed": "[1.0, 0.5, 0.3333333333333333, 0.25, 0.2, 0.16666666666666666, 0.14285714285714285, 0.125, 0.1111111111111111, 0.1]",
+   "expected": "[1.0, 0.5, 0.3333333333333333, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
   },
   {
    "name": "max, unit ns, 4D window",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 1, 1, 1, 0, 0, 0, 0, 0, 0]",
-   "expected": "[1, 1, 1, 1, 0, 0, 0, 0, 0, 0]"
+   "observed": "[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+   "expected": "[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
   },
   {
-   "name": "max, unit ns, 2D window",
+   "name": "sum, unit ns, 2D window",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 1, 0, 0, 0, 0, 0, 0, 0, 0]",
-   "expected": "[1, 1, 0, 0, 0, 0, 0, 0, 0, 0]"
+   "observed": "[1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+   "expected": "[1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
   },
   {
    "name": "max, unit s, 20D window covers everything",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
-   "expected": "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+   "observed": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+   "expected": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -217,64 +217,78 @@
    "python": "3.14.11"
   },
   "3.0.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.0.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.0.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.0.3": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.0.5": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.0.6": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.1.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.1.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   },
   "3.1.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.14.11"
   }
  },
  "example_release": "1.2.5",
  "example": [
   {
-   "name": "negative decimal comma",
+   "name": "negative decimal comma with names and header=None",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'-9,1'",
    "expected": "-9.1"
   },
   {
-   "name": "positive decimal comma",
+   "name": "thousands='.' silently off by 1000x with header row",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'1,25'",
-   "expected": "1.25"
+   "observed": "1.234",
+   "expected": "1234.0"
   },
   {
-   "name": "fractional negative decimal comma",
+   "name": "read_table with decimal comma and 5 columns colliding at index 2",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "'-0,75'",
-   "expected": "-0.75"
+   "observed": "'-9,1'",
+   "expected": "-9.1"
+  },
+  {
+   "name": "thousands=',' with dict parse_dates",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'2,500'",
+   "expected": "2500.0"
+  },
+  {
+   "name": "no index collision: 2 dropped cols before value col",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "-9.1",
+   "expected": "-9.1"
   },
   {
    "name": "same selection without parse_dates",
@@ -291,7 +305,7 @@
    "expected": "-9.1"
   },
   {
-   "name": "same options with the default decimal point",
+   "name": "default decimal point and no thousands",
    "trigger": false,
    "outcome": "right",
    "observed": "-9.1",

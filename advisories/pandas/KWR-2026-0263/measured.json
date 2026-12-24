@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51582990094",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -256,42 +256,42 @@
  "example_release": "2.3.3",
  "example": [
   {
-   "name": "pyarrow, missing value, non-representable ids above 2**53",
+   "name": "read_csv, pyarrow, Int64, missing value, ids above 2**53",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[9007199254740992, None, 9007199254740996]",
    "expected": "[9007199254740993, None, 9007199254740995]"
   },
   {
-   "name": "pyarrow, missing value, non-representable ids above 2**54",
+   "name": "read_csv, pyarrow, UInt64, missing value, ids above 2**54",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[18014398509481984, None, 18014398509481988]",
    "expected": "[18014398509481985, None, 18014398509481987]"
   },
   {
-   "name": "pyarrow, issue data, ID_DEAL",
+   "name": "read_table, pyarrow, Int64, issue data ID_DEAL",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[2023552585717263360, None, 2023552585717263360]",
    "expected": "[2023552585717263361, None, 2023552585717263363]"
   },
   {
-   "name": "pyarrow, no missing value, large ids",
+   "name": "read_csv, pyarrow, no missing value, large ids",
    "trigger": false,
    "outcome": "right",
    "observed": "[9007199254740993, 9007199254740995]",
    "expected": "[9007199254740993, 9007199254740995]"
   },
   {
-   "name": "pyarrow, missing value, small ids",
+   "name": "read_csv, pyarrow, missing value, small ids",
    "trigger": false,
    "outcome": "right",
    "observed": "[123456789, None, 987654321]",
    "expected": "[123456789, None, 987654321]"
   },
   {
-   "name": "pyarrow, missing value, exactly representable large ids",
+   "name": "read_csv, pyarrow, missing value, float64-exact large ids",
    "trigger": false,
    "outcome": "right",
    "observed": "[9007199254740994, None, 9007199254740996]",
