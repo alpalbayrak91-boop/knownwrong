@@ -14,6 +14,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
+from .infer import OPERATORS, Inference, same_callable, short
 from .model import Advisory
 
 LOCKS = ("uv.lock", "pylock.toml", "poetry.lock", "pdm.lock", "Pipfile.lock", "pixi.lock", "requirements.txt",
@@ -94,6 +95,8 @@ class Call:
     resolved: bool
     keywords: tuple[tuple[str, object], ...]
     text: str
+    types: frozenset[str] = frozenset()     # for a method: possible classes of the object it is called on, see infer.py
+    open: bool = False                      # called with **kwargs, so any keyword may be present
 
 
 UNKNOWN = "<not a literal>"
@@ -123,22 +126,34 @@ def calls_in(source: str, file: str) -> tuple[set[str], list[Call]]:
             for a in n.names:
                 names[a.asname or a.name] = f"{n.module}.{a.name}"
 
-    def dotted(e: ast.expr) -> tuple[str, bool]:
-        parts: list[str] = []
-        while isinstance(e, ast.Attribute):
-            parts.append(e.attr)
-            e = e.value
-        if isinstance(e, ast.Name) and e.id in names:
-            return ".".join([names[e.id], *reversed(parts)]), True
-        return "." + parts[0] if parts else "", False
-
+    guess = Inference(tree, names)
     out = []
+
+    def add(n: ast.expr, path: str, resolved: bool, types: frozenset[str] = frozenset()) -> None:
+        kws = n.keywords if isinstance(n, ast.Call) else []
+        out.append(Call(file, n.lineno, path, resolved, tuple((k.arg, _literal(k.value)) for k in kws if k.arg),
+                        ast.unparse(n)[:120], types, any(k.arg is None for k in kws)))
+
     for n in ast.walk(tree):
         if isinstance(n, ast.Call):
-            path, ok = dotted(n.func)
+            path = guess.path(n.func)
             if path:
-                kw = tuple((k.arg, _literal(k.value)) for k in n.keywords if k.arg)
-                out.append(Call(file, n.lineno, path, ok, kw, ast.unparse(n)[:120]))
+                add(n, path, True)
+            elif isinstance(n.func, ast.Attribute):
+                add(n, "." + n.func.attr, False, guess.types(n.func.value))
+        elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load) and not guess.path(n):
+            if types := guess.types(n.value):              # properties: df.T, index.is_monotonic_increasing
+                add(n, "." + n.attr, False, types)
+        elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Load) and (types := guess.types(n.value)):
+            add(n, ".__getitem__", False, types)
+        elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store) and (types := guess.types(n.value)):
+            add(n, ".__setitem__", False, types)
+        elif isinstance(n, (ast.BinOp, ast.UnaryOp, ast.Compare)):
+            pairs = [(n.op, n.left)] if isinstance(n, ast.BinOp) else [(n.op, n.operand)] if isinstance(n, ast.UnaryOp) \
+                else list(zip(n.ops, [n.left, *n.comparators], strict=False))
+            for op, side in pairs:
+                if type(op) in OPERATORS and (types := guess.types(side)):
+                    add(n, "." + OPERATORS[type(op)], False, types)
     return packages, out
 
 
@@ -185,13 +200,18 @@ def match(a: Advisory, packages: set[str], calls: list[Call]) -> tuple[str, tupl
 
     def keywords_fit(c: Call) -> bool:
         given = dict(c.keywords)
-        return all(k in given and given[k] in (v, UNKNOWN) for k, v in a.keywords.items())
+        return all(given[k] in (v, UNKNOWN) if k in given else c.open for k, v in a.keywords.items())
 
-    exact = tuple(c for c in calls if c.resolved and c.path in a.symbols and keywords_fit(c))
+    def named(c: Call) -> bool:
+        if c.resolved:
+            return any(same_callable(s, c.path) for s in a.symbols)
+        return any(short(s) == t + c.path for s in a.symbols for t in c.types)
+
+    exact = tuple(c for c in calls if named(c) and keywords_fit(c))
     if exact:
         return "called" if a.typical == "rare" else "likely", exact
     methods = {"." + s.rsplit(".", 1)[1] for s in a.symbols}
-    loose = tuple(c for c in calls if not c.resolved and c.path in methods and keywords_fit(c))
+    loose = tuple(c for c in calls if not c.resolved and not c.types and c.path in methods and keywords_fit(c))
     return ("maybe", loose) if loose else ("installed", ())
 
 

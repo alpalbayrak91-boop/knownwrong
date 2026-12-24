@@ -6,9 +6,9 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from .model import Advisory
+from .model import RIGHT, WRONG, Advisory
 
-TESTED = ("affected", "partial", "fixed", "imprecise", "missing")     # the evidence gave an answer on this release
+TESTED = (*WRONG, *RIGHT, "imprecise", "missing")     # the evidence gave an answer on this release
 
 
 def stats(advisories: list[Advisory]) -> dict:
@@ -24,6 +24,9 @@ def stats(advisories: list[Advisory]) -> dict:
                                 if r["verdict"] in TESTED}),
         "evidence_runs": sum(runs[v] for v in TESTED),
         "open_points": {
+            "the condition has not been tested on random inputs": sum(not (a.path / "rule.py").exists() for a in live),
+            "that test was run and found a problem": sum((a.path / "rule.py").exists() and bool(a.open_problems) for a in live),
+            "newer releases raise an error instead of returning the right value": sum(a.fix == "error" for a, _ in measured),
             "no release contains the fix yet": sum(not m["first_fixed"] for _, m in measured),
             "a near miss is wrong on some release": sum(any(r["verdict"] == "imprecise" for r in m["releases"].values())
                                                         for _, m in measured),

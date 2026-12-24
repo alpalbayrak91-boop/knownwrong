@@ -35,6 +35,7 @@ def test_affects(advisory, version, affected):
     ("import scipy.stats\nscipy.stats.pearson3.cdf(0, -1)", "likely"),
     ("from scipy.stats import norm\nnorm.cdf(0)", "installed"),
     ("from scipy import stats\nd = stats.pearson3\nd.cdf(0, -1)", "maybe"),
+    ("from scipy import stats\nd = stats.pearson3(1)\nd.cdf(0, -1)", "maybe"),
     ("import numpy\nx.cdf(0)", "installed"),
 ])
 def test_levels(advisory, tmp_path, code, level):
@@ -110,3 +111,45 @@ def test_evidence_rules(source, problem):
 def test_shipped_advisories_are_valid():
     root = Path(__file__).parents[1] / "advisories"
     assert {a.id: model.validate(a) for a in model.load_all(root) if model.validate(a)} == {}
+
+
+@pytest.mark.parametrize("symbol, code, level", [
+    ("sklearn.model_selection.StratifiedGroupKFold.split", "cv = {0}(5)\nfor a, b in cv.split(X, y, g): ...", "likely"),
+    ("sklearn.model_selection.StratifiedGroupKFold.split", "cv = Other(5)\ncv.split(X, y, g)", "maybe"),
+    ("pandas.core.groupby.generic.DataFrameGroupBy.std", "df = pd.read_csv(f)\ndf.groupby('a').std()", "likely"),
+    ("pandas.core.groupby.generic.DataFrameGroupBy.std", "df = pd.read_csv(f)\ndf.std()", "installed"),
+    ("pandas.core.groupby.generic.DataFrameGroupBy.std", "df = pd.read_csv(f)\ndf.groupby('a')['b'].std()", "installed"),
+    ("pandas.core.groupby.generic.DataFrameGroupBy.std", "x.std()", "maybe"),
+    ("pandas.Series.str.match", "s = pd.Series(['a'])\ns.str.match('a')", "likely"),
+    ("pandas.Series.str.match", "pd.DataFrame(d)['a'].fillna('').str.match('a')", "likely"),
+    ("pandas.core.window.rolling.Rolling.sum", "pd.Series(x).rolling(3).sum()", "likely"),
+    ("pandas.Series.__add__", "s = pd.Series(x)\ns + 1", "likely"),
+    ("pandas.Series.__add__", "1 + 1", "installed"),
+    ("pandas.arrays.SparseArray.__getitem__", "a = pd.arrays.SparseArray([1])\na[m]", "likely"),
+    ("polars.Expr.list.unique", "df.select(pl.col('a').list.unique())", "likely"),
+    ("polars.LazyFrame.head", "pl.DataFrame(d).lazy().filter(c).head(3)", "likely"),
+    ("polars.LazyFrame.head", "pl.DataFrame(d).head(3)", "installed"),
+    ("pandas.DataFrame", "pd.DataFrame(m)", "likely"),
+])
+def test_receiver_types(advisory, symbol, code, level):
+    from dataclasses import replace
+    head = "import pandas as pd, polars as pl\nfrom sklearn.model_selection import StratifiedGroupKFold\n"
+    packages, calls = scan.calls_in(head + code.replace("{0}", symbol.split(".")[-2]), "x.py")
+    assert scan.match(replace(advisory, symbols=(symbol,)), packages, calls)[0] == level
+
+
+@pytest.mark.parametrize("a, b, same", [
+    ("statsmodels.stats.proportion.proportions_ztest", "statsmodels.api.stats.proportions_ztest", True),
+    ("pandas.core.window.rolling.Rolling.sum", "pandas.Rolling.sum", True),
+    ("scipy.signal.resample", "scipy.stats.resample", False), ("numpy.mean", "scipy.mean", False),
+    ("scipy.stats.pearson3.cdf", "scipy.stats.norm.cdf", False), ("pandas.merge", "pandas.concat", False),
+])
+def test_re_exports(a, b, same):
+    from knownwrong.infer import same_callable
+    assert same_callable(a, b) is same
+
+
+def test_unpacked_keywords_may_contain_anything(advisory):
+    from dataclasses import replace
+    packages, calls = scan.calls_in("import pandas as pd\npd.merge(a, b, **kw)", "x.py")
+    assert scan.match(replace(advisory, symbols=("pandas.merge",), keywords={"how": "left"}), packages, calls)[0] == "likely"

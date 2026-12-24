@@ -1,0 +1,80 @@
+# Runs every documented condition, workaround and example on the last affected and the first fixed release, on random
+# inputs, and records the counts in tested.json. The log of this workflow is the proof: anyone can read it and re-run it.
+name: rules
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Packages, separated by spaces (empty: all)"
+        default: ""
+  workflow_run:
+    workflows: [measure]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: rules
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    outputs:
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - id: plan
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          list=${PACKAGES:-$(ls advisories/*/*/rule.py 2>/dev/null | cut -d/ -f2 | sort -u)}
+          echo "packages=$(printf '%s\n' $list | jq -Rnc '[inputs | select(. != "")]')" >> "$GITHUB_OUTPUT"
+  test:
+    needs: plan
+    if: needs.plan.outputs.packages != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.plan.outputs.packages) }}
+    name: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - env:
+          PACKAGE: ${{ matrix.package }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          uv run knownwrong test-rules "$PACKAGE" --run-url "$RUN_URL" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          tar cf "tested-$PACKAGE.tar" advisories/"$PACKAGE"/*/tested.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-${{ matrix.package }}
+          path: tested-*.tar
+  record:
+    needs: test
+    if: always() && needs.test.result != 'cancelled' && needs.test.result != 'skipped'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: parts
+          merge-multiple: true
+      - name: Commit results
+        run: |
+          for f in parts/*.tar; do tar xf "$f"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add advisories
+          git diff --cached --quiet || (git commit -m "Update rule tests" -m "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" && git pull --rebase && git push)

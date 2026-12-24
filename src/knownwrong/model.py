@@ -2,7 +2,10 @@
 
     advisories/<package>/KWR-YYYY-NNNN/advisory.toml   what is wrong, when, and who fixed it
                                       /cases.py        evidence that runs (see harness.py)
+                                      /rule.py         the condition and the workaround as code (see harness.py)
+                                      /example.py      a few lines as a user would write them, printing the wrong value
                                       /measured.json   which releases were found affected, written by measure.py
+                                      /tested.json     how rule.py and example.py did, written by measure.py
 """
 from __future__ import annotations
 
@@ -28,6 +31,10 @@ STDLIB = frozenset(sys.stdlib_module_names) - {
     "asyncio", "ctypes", "ftplib", "http", "imaplib", "multiprocessing", "poplib", "smtplib", "socket", "socketserver",
     "ssl", "subprocess", "telnetlib", "urllib", "webbrowser", "xmlrpc",
 }
+
+
+WRONG = ("affected", "partial")                    # verdicts of a release, see harness.py
+RIGHT = ("fixed", "raises")                        # it no longer returns a wrong value
 
 
 class AdvisoryError(ValueError):
@@ -59,10 +66,26 @@ class Advisory:
         f = self.path / "measured.json"
         return json.loads(f.read_text()) if f.exists() else None
 
+    @property
+    def tested(self) -> dict | None:
+        f = self.path / "tested.json"
+        return json.loads(f.read_text()) if f.exists() else None
+
+    @property
+    def open_problems(self) -> list[str]:
+        """Why the text of this advisory is not fully backed by a test yet. Empty: every claim has been executed."""
+        return rule_problems(self.tested) if (self.path / "rule.py").exists() else ["the condition has not been tested"]
+
+    @property
+    def fix(self) -> str:
+        """"value": a release returns the right value. "error": it raises instead. "": no release contains the fix yet."""
+        m = self.measured
+        first = m and m["first_fixed"]
+        return "" if not first else "error" if m["releases"][first]["verdict"] == "raises" else "value"
+
     def affected_versions(self) -> list[str]:
         m = self.measured
-        return [] if not m else sorted((v for v, r in m["releases"].items() if r["verdict"] in ("affected", "partial")),
-                                       key=Version)
+        return [] if not m else sorted((v for v, r in m["releases"].items() if r["verdict"] in WRONG), key=Version)
 
     def affects(self, version: str) -> bool | None:
         """True or False if this release is covered by the measurement, None if we do not know."""
@@ -70,7 +93,7 @@ class Advisory:
         if not m:
             return None
         v, rel = Version(version), {Version(k): r["verdict"] for k, r in m["releases"].items()}
-        known = {k: x in ("affected", "partial") for k, x in rel.items() if x in ("affected", "partial", "fixed")}
+        known = {k: x in WRONG for k, x in rel.items() if x in WRONG + RIGHT}
         if v in known:
             return known[v]
         if not known:
@@ -111,6 +134,17 @@ def _imports(node: ast.AST) -> set[str]:
     return out
 
 
+def _reach(funcs: dict[str, ast.FunctionDef], name: str, seen: set[str] | None = None) -> set[str]:
+    """Names of the functions of a file that are used by one of them, directly or not, itself included."""
+    seen = set() if seen is None else seen
+    if name in funcs and name not in seen:
+        seen.add(name)
+        for x in ast.walk(funcs[name]):
+            if isinstance(x, ast.Name):
+                _reach(funcs, x.id, seen)
+    return seen
+
+
 def check_evidence(source: str, package: str) -> list[str]:
     """Rules that can be read off the source of cases.py. The most important one: expected() is independent."""
     try:
@@ -122,23 +156,15 @@ def check_evidence(source: str, package: str) -> list[str]:
     if bad:
         return bad
 
-    def reach(name: str, seen: set[str]) -> set[str]:
-        if name in funcs and name not in seen:
-            seen.add(name)
-            for x in ast.walk(funcs[name]):
-                if isinstance(x, ast.Name):
-                    reach(x.id, seen)
-        return seen
-
     top = set().union(*(_imports(n) for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom)))) - STDLIB
     if top:
         bad.append(f"module-level imports must come from the standard library: {sorted(top)}")
     for root in ("cases", "expected", "same"):
-        for f in sorted(reach(root, set())):
+        for f in sorted(_reach(funcs, root)):
             third = _imports(funcs[f]) - STDLIB
             if third:
                 bad.append(f"{root}() must be independent of third-party code, but {f}() imports {sorted(third)}")
-    if "observed" in reach("expected", set()):
+    if "observed" in _reach(funcs, "expected"):
         bad.append("expected() must not call observed()")
     for x in ast.walk(funcs["observed"]):
         if isinstance(x, ast.Attribute) and x.attr.startswith("_"):
@@ -147,6 +173,82 @@ def check_evidence(source: str, package: str) -> list[str]:
             bad.append("observed() must not catch exceptions")
     if "__version__" in source:
         bad.append("evidence must not look at the package version")
+    return bad
+
+
+def check_rule(source: str) -> list[str]:
+    """Rules for rule.py: the condition is computed without any third-party code, the workaround uses the public API."""
+    try:
+        tree = ast.parse(source, feature_version=(3, 8))
+    except SyntaxError as e:
+        return [f"rule.py: not valid Python 3.8: {e}"]
+    funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    bad = [f"rule.py: {n}() is missing" for n in ("sample", "applies") if n not in funcs]
+    top = set().union(*(_imports(n) for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom)))) - STDLIB
+    if top:
+        bad.append(f"rule.py: module-level imports must come from the standard library: {sorted(top)}")
+    for name, f in funcs.items():
+        if name == "workaround" or name not in _reach(funcs, "sample") | _reach(funcs, "applies"):
+            continue
+        if third := _imports(f) - STDLIB:
+            bad.append(f"rule.py: {name}() must be independent of third-party code, but imports {sorted(third)}")
+    for x in ast.walk(funcs["workaround"]) if "workaround" in funcs else ():
+        if isinstance(x, ast.Attribute) and x.attr.startswith("_"):
+            bad.append(f"rule.py: workaround() uses a private name: {x.attr}")
+        if isinstance(x, ast.Try):
+            bad.append("rule.py: workaround() must not catch exceptions")
+    if "workaround" in funcs and {"expected", "applies"} & _reach(funcs, "workaround"):
+        bad.append("rule.py: workaround() must not compute the answer itself or look at applies()")
+    if "__version__" in source:
+        bad.append("rule.py: must not look at the package version")
+    return bad
+
+
+MIN_EACH = 40                                      # random inputs on each side of the condition
+MAX_LUCKY = 0.05                                   # share of inputs that meet the condition and are right by coincidence
+
+
+def rule_problems(t: dict | None) -> list[str]:
+    """Read tested.json: does the documented condition separate wrong from right, and does the workaround work?"""
+    if not t:
+        return ["rule.py has not been run"]
+    bad = []
+    on = t["affected"]["rule"]
+    if on.get("error"):
+        return [f"rule.py failed on {t['affected']['version']}: {on['error'][-300:]}"]
+    inside, outside = on["condition"]["applies"], on["condition"]["other"]
+    n_in, n_out = sum(inside.values()), sum(outside.values())
+    if min(n_in, n_out) < MIN_EACH:
+        bad.append(f"too few random inputs: {n_in} meet the condition, {n_out} do not, at least {MIN_EACH} of each are needed")
+    if outside.get("wrong"):
+        bad.append(f"the condition is too narrow: {outside['wrong']} of {n_out} inputs that do not meet it are wrong too")
+    if n_in and n_in - inside.get("wrong", 0) > MAX_LUCKY * n_in:
+        bad.append(f"the condition is too broad: only {inside.get('wrong', 0)} of {n_in} inputs that meet it are wrong")
+    if n_out and n_out - outside.get("right", 0) - outside.get("wrong", 0) > MAX_LUCKY * n_out:
+        bad.append(f"sample() draws invalid inputs: {outside} for inputs that do not meet the condition")
+    if on["condition"]["applies"].get("wrong") and on["wrong_without_warning"] < inside["wrong"] + outside.get("wrong", 0):
+        loud = inside["wrong"] + outside.get("wrong", 0) - on["wrong_without_warning"]
+        bad.append(f"not silent: {loud} wrong results came with a warning")
+    around = on["workaround"]
+    if around and around.get("right", 0) < sum(around.values()):
+        bad.append(f"the workaround fails: {around}")
+    if fixed := t.get("fixed"):
+        r = fixed["rule"]
+        if r.get("error"):
+            bad.append(f"rule.py failed on {fixed['version']}: {r['error'][-300:]}")
+        else:
+            wrong = sum(g.get("wrong", 0) for g in r["condition"].values())
+            if wrong:
+                bad.append(f"{wrong} random inputs are still wrong on {fixed['version']}, so expected() or sample() is at fault")
+            odd = sum(n for k, n in r["condition"]["other"].items() if k not in ("right", "wrong"))
+            if odd > MAX_LUCKY * n_out:
+                bad.append(f"sample() draws inputs that {fixed['version']} rejects: {r['condition']['other']}")
+    ex = t["affected"].get("example")
+    if ex is not None:
+        if not ex["ok"] or not ex["output"].strip():
+            bad.append(f"example.py does not run on {t['affected']['version']}: {ex['output'][-300:]}")
+        elif fixed and fixed.get("example", {}).get("output") == ex["output"]:
+            bad.append("example.py prints the same on the affected and on the fixed release")
     return bad
 
 
@@ -162,6 +264,8 @@ def validate(a: Advisory) -> list[str]:
         bad.append("title must have 10 to 130 characters")
     if a.typical not in TYPICAL:
         bad.append(f"typical must be one of {', '.join(TYPICAL)}")
+    if not a.symbols and not a.withdrawn:
+        bad.append("name at least one affected function in symbols")
     if any("." not in s for s in a.symbols):
         bad.append("symbols must be fully qualified")
     if not a.issue.startswith("https://") or not a.fixes:
@@ -171,6 +275,8 @@ def validate(a: Advisory) -> list[str]:
     if not (a.path / "cases.py").exists():
         return bad + ["cases.py is missing"]
     bad += check_evidence((a.path / "cases.py").read_text(), a.package)
+    if (a.path / "rule.py").exists():
+        bad += check_rule((a.path / "rule.py").read_text())
     m = a.measured
     if m and not a.affected_versions():
         bad.append("no affected release in measured.json")
