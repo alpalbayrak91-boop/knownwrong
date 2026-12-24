@@ -7,12 +7,14 @@ def cases():
          {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len"}),
         ("join_where a < len, 4x4", True,
          {"a": [1, 5, 10, 20], "b": [1, 2, 3, 4], "pred": "lt_len"}),
-        ("cross+filter a == len, 2x3", True,
-         {"a": [2, 6], "b": [1, 2, 6], "pred": "len", "mode": "cross_filter"}),
+        ("cross+filter a == len with explicit maintain_order='none'", True,
+         {"a": [2, 6], "b": [1, 2, 6], "pred": "len", "mode": "cross_filter", "maintain_order": "none"}),
         ("eager DataFrame.join_where a == len", True,
          {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "len", "mode": "eager"}),
         ("join_where a == a.n_unique(), 4x4", True,
          {"a": [1, 2, 3, 4], "b": [1, 2, 3, 4], "pred": "nunique"}),
+        ("join_where a == a.max(), 2x2", True,
+         {"a": [1, 5], "b": [10, 20], "pred": "max"}),
         ("a == b, elementwise", False,
          {"a": [0, 1, 2, 16], "b": [0, 1, 2, 16], "pred": "eq"}),
         ("a < b, elementwise", False,
@@ -36,6 +38,8 @@ def observed(p):
         cond = pl.col("a") < pl.len()
     elif pred == "nunique":
         cond = pl.col("a") == pl.col("a").n_unique()
+    elif pred == "max":
+        cond = pl.col("a") == pl.col("a").max()
     elif pred == "eq":
         cond = pl.col("a") == pl.col("b")
     else:
@@ -60,11 +64,10 @@ def observed(p):
 
 
 def expected(p):
-    # join_where / cross+filter is defined as a cross join followed by a filter over
-    # the full cross product of length len(a) * len(b).
     a_vals, b_vals = p["a"], p["b"]
     n = len(a_vals) * len(b_vals)
     nuniq = len(set(a_vals)) if b_vals else 0
+    amax = max(a_vals) if (a_vals and b_vals) else None
     rows = []
     for a in a_vals:
         for b in b_vals:
@@ -75,6 +78,8 @@ def expected(p):
                 keep = a < n
             elif pred == "nunique":
                 keep = a == nuniq
+            elif pred == "max":
+                keep = a == amax
             elif pred == "eq":
                 keep = a == b
             else:

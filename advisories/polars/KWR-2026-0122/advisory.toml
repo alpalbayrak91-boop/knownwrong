@@ -1,13 +1,14 @@
 id = "KWR-2026-0122"
 package = "polars"
-title = "join_where and cross join filter evaluate non-elementwise predicates per batch in in-memory engine"
+title = "join_where() and cross join filters evaluate aggregate predicates per batch instead of full output"
 symbols = ["polars.LazyFrame.join_where", "polars.DataFrame.join_where", "polars.LazyFrame.join"]
-condition = "A join_where call (lazy or eager) or a lazy cross join with maintain_order='none' followed by filter(), collected on the in-memory (default) engine, with a non-elementwise predicate (e.g. pl.len(), .max(), .n_unique()) over a cross product with more than one row where batch-local evaluation differs from the full result."
-consequence = "The predicate sees batch-local counts or aggregates instead of the full cross-join frame, silently keeping wrong rows or dropping matching rows."
-workaround = "Collect with engine='streaming', or pass maintain_order='left' (or 'right'/'left_right') on a cross join before filter()."
+condition = "A join_where() call (lazy or eager) or a lazy cross join with maintain_order unset or 'none' followed by filter() runs on the in-memory engine using a whole-column predicate (such as pl.len(), .max(), or .n_unique()) over a multi-row cross product where per-batch values differ from full-table values."
+consequence = "Polars evaluates the aggregate or row count inside each internal batch instead of across the full joined table, silently keeping wrong rows or dropping matching ones."
+workaround = "Rewrite as a lazy cross join with maintain_order='left' (or 'right') before filter(), or on Polars 1.30.0 and newer collect with engine='streaming'."
 kind = "wrong join or match"
 typical = "rare"
-right_by_chance = "A non-elementwise predicate can still agree with the full cross join if none of the input values fall between the batch-local aggregate and the full-frame aggregate."
+right_by_chance = "A whole-column predicate can still agree with the full cross join when no input values fall between the batch-local aggregate and the full-table aggregate."
+limits = "On Polars 1.27.1 through 1.29.0, engine='streaming' also falls back to the affected per-batch evaluation; use a cross join with maintain_order='left' before filter() on those releases."
 issue = "https://github.com/pola-rs/polars/issues/24134"
 fixes = ["https://github.com/pola-rs/polars/pull/24135"]
 reported = 2025-08-20

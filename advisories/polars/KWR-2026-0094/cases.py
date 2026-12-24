@@ -15,6 +15,8 @@ def cases():
          {"left": [1, 2], "right": [1], "op": "add", "k": 1, "cmp": "eq", "suffix": "_r"}),
         ("bare rhs column", False,
          {"left": [1, 2], "right": [1, 2], "op": "none", "k": 0, "cmp": "eq"}),
+        ("inequality != is not lowered to equijoin/IEJoin", False,
+         {"left": [1, 2], "right": [1], "op": "add", "k": 1, "cmp": "ne"}),
         ("lhs transformed instead", False,
          {"left": [1, 2], "right": [2, 3], "op": "lhs_add", "k": 1, "cmp": "eq"}),
         ("rhs + 0 is identity", False,
@@ -37,6 +39,8 @@ def _rhs_value(v, op, k):
 def _compare(a, b, cmp_op):
     if cmp_op == "eq":
         return a == b
+    if cmp_op == "ne":
+        return a != b
     if cmp_op == "lt":
         return a < b
     if cmp_op == "le":
@@ -69,6 +73,8 @@ def observed(p):
 
     if cmp_op == "eq":
         cond = lhs == rhs
+    elif cmp_op == "ne":
+        cond = lhs != rhs
     elif cmp_op == "lt":
         cond = lhs < rhs
     elif cmp_op == "le":
@@ -91,8 +97,6 @@ def observed(p):
 
 
 def expected(p):
-    # join_where (and cross+filter) keeps every (left, right) pair for which
-    # the comparison between left and (possibly transformed) right is true.
     op, k = p["op"], p["k"]
     cmp_op = p.get("cmp", "eq")
     pairs = []
