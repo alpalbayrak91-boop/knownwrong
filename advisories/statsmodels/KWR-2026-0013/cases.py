@@ -69,3 +69,9 @@ def expected(p):
         return 1.0 - _phi((crit - diff) / s_alt)
     crit = _z(alpha) * s_null
     return _phi((crit - diff) / s_alt)
+
+
+def same(a, b):
+    # stdlib math.erf underflows extreme tails below ~1e-16 where scipy.stats.norm.sf
+    # remains accurate, and bisection on erf has ~1e-13 tail noise.
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-11)
