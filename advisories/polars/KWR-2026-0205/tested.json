@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.39.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 69
+    },
+    "other": {
+     "right": 331
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 69
+   },
+   "wrong_without_warning": 69
+  },
+  "example": {
+   "ok": true,
+   "output": "[0, 5, 7]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.40.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 69
+    },
+    "other": {
+     "right": 331
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[4.0, 6.0, 6.0]",
+     "observed": "[4.0, 6.0, 6.0]",
+     "outcome": "right",
+     "payload": "{'values': [4.0, 8.0, 12.0], 'lower': [None, 6.0, None], 'upper': 6.0, 'api': 'Series', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 0.0, 3.0]",
+     "observed": "[1.0, 0.0, 3.0]",
+     "outcome": "right",
+     "payload": "{'values': [12.0, -3.0, 3.0], 'lower': 0.0, 'upper': [1.0, None, None], 'api': 'Expr', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 5.0, 5.0, 5.0]",
+     "observed": "[None, 5.0, 5.0, 5.0]",
+     "outcome": "right",
+     "payload": "{'values': [None, -4.0, -3.0, 4.0], 'lower': 5.0, 'upper': [9.0, None, 5.0, 8.0], 'api': 'Expr', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, 8, 4, None, 4]",
+     "observed": "[4, 8, 4, None, 4]",
+     "outcome": "right",
+     "payload": "{'values': [-2, 8, 10, None, 4], 'lower': 4, 'upper': [None, 10, 4, None, 6], 'api': 'Expr', 'dtype': 'i64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[6.0, 6.0, 6.0, 6.0]",
+     "observed": "[6.0, 6.0, 6.0, 6.0]",
+     "outcome": "right",
+     "payload": "{'values': [7.0, 6.0, 12.0, 12.0], 'lower': [0.0, None, None, 2.0], 'upper': 6.0, 'api': 'Expr', 'dtype': 'f64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[7, 7, 8]",
+     "observed": "[7, 7, 8]",
+     "outcome": "right",
+     "payload": "{'values': [-2, 7, 12], 'lower': [7, None, None], 'upper': 8, 'api': 'Expr', 'dtype': 'i64'}"
+    }
+   ],
+   "workaround": {
+    "right": 69
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[2, 5, 7]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

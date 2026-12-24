@@ -1,30 +1,4 @@
 {
- "affected": {
-  "version": "1.19.0",
-  "verdict": "affected",
-  "rule": {
-   "condition": {
-    "applies": {
-     "wrong": 51
-    },
-    "other": {
-     "right": 349
-    }
-   },
-   "python": "3.12.16",
-   "seed": 1,
-   "tested": 400,
-   "unexpected": [],
-   "workaround": {
-    "right": 51
-   },
-   "wrong_without_warning": 51
-  },
-  "example": {
-   "ok": true,
-   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 player \u2506 score \u2502\n\u2502 ---    \u2506 ---   \u2502\n\u2502 str    \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 b      \u2506 50    \u2502\n\u2502 a      \u2506 10    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
-  }
- },
  "fixed": {
   "version": "1.20.0",
   "verdict": "fixed",
@@ -94,5 +68,31 @@
    "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 player \u2506 score \u2502\n\u2502 ---    \u2506 ---   \u2502\n\u2502 str    \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 d      \u2506 100   \u2502\n\u2502 c      \u2506 90    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51584463513"
+ "affected": {
+  "version": "1.19.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 51
+    },
+    "other": {
+     "right": 349
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 51
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 player \u2506 score \u2502\n\u2502 ---    \u2506 ---   \u2502\n\u2502 str    \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 b      \u2506 50    \u2502\n\u2502 a      \u2506 10    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
 }

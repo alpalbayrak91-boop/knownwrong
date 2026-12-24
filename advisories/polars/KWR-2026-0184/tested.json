@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 45
+    },
+    "other": {
+     "right": 355
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 45
+   },
+   "wrong_without_warning": 45
+  },
+  "example": {
+   "ok": true,
+   "output": "[[1], [2]]\n"
+  }
+ },
+ "fixed": {
+  "version": "2.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 45
+    },
+    "other": {
+     "right": 355
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['c'], ['c', 'd', 'a']]",
+     "observed": "[['c'], ['c', 'd', 'a']]",
+     "outcome": "right",
+     "payload": "{'rows': [[['c'], []], [['c', 'd'], ['a']]], 'api': 'Expr', 'dtype': 'str', 'empty_as_null': False, 'keep_nulls': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[[6, 6, -6], [-4]]",
+     "observed": "[[6, 6, -6], [-4]]",
+     "outcome": "right",
+     "payload": "{'rows': [[[6, 6], [-6]], [None, [-4]]], 'api': 'Series', 'dtype': 'i64', 'empty_as_null': False, 'keep_nulls': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[['b'], ['a', 'd', 'c'], ['d', None]]",
+     "observed": "[['b'], ['a', 'd', 'c'], ['d', None]]",
+     "outcome": "right",
+     "payload": "{'rows': [[['b'], None], [['a'], ['d', 'c']], [['d'], []]], 'api': 'Expr', 'dtype': 'str', 'empty_as_null': True, 'keep_nulls': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[[None], [None], [None], ['b', 'a', 'b']]",
+     "observed": "[[None], [None], [None], ['b', 'a', 'b']]",
+     "outcome": "right",
+     "payload": "{'rows': [[None], [[], None], [None], [['b'], ['a', 'b']]], 'api': 'Series', 'dtype': 'str', 'empty_as_null': False, 'keep_nulls': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[[-3, -4], [7, 2], [], []]",
+     "observed": "[[-3, -4], [7, 2], [], []]",
+     "outcome": "right",
+     "payload": "{'rows': [[[-3, -4]], [[7, 2]], [[]], [[]]], 'api': 'Expr', 'dtype': 'i64', 'empty_as_null': False, 'keep_nulls': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[[-2, -9, None], [None], [None]]",
+     "observed": "[[-2, -9, None], [None], [None]]",
+     "outcome": "right",
+     "payload": "{'rows': [[[-2, -9], None], [None, []], [None]], 'api': 'Expr', 'dtype': 'i64', 'empty_as_null': False, 'keep_nulls': True}"
+    }
+   ],
+   "workaround": {
+    "right": 45
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[[], [1, 2]]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

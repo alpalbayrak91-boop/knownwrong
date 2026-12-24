@@ -1,0 +1,88 @@
+{
+ "affected": {
+  "version": "1.20.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 165
+    },
+    "other": {
+     "right": 235
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {},
+   "wrong_without_warning": 165
+  },
+  "example": {
+   "ok": true,
+   "output": "passed\nraised\n"
+  }
+ },
+ "fixed": {
+  "version": "1.21.0",
+  "verdict": "raises",
+  "rule": {
+   "condition": {
+    "applies": {
+     "raises": 165
+    },
+    "other": {
+     "right": 235
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "observed": "AssertionError: DataFrames are different (value mismatch for column 'a')\n[left]:  [0.0, nan, 1.0, inf]\n[right]: [-inf, nan, 1.0, inf]",
+     "outcome": "raises",
+     "payload": "{'left': [0.0, nan, 1.0, inf], 'right': [-inf, nan, 1.0, inf], 'dtype': 'Float64', 'frame': True, 'rtol': 0.001, 'atol': 0.0}"
+    },
+    {
+     "applies": true,
+     "observed": "AssertionError: Series are different (value mismatch)\n[left]:  [1.0, -1.0]\n[right]: [inf, -1.0]",
+     "outcome": "raises",
+     "payload": "{'left': [1.0, -1.0], 'right': [inf, -1.0], 'dtype': 'Float64', 'frame': False, 'rtol': 0.001, 'atol': 1e-06}"
+    },
+    {
+     "applies": true,
+     "observed": "AssertionError: DataFrames are different (value mismatch for column 'a')\n[left]:  [-inf]\n[right]: [inf]",
+     "outcome": "raises",
+     "payload": "{'left': [-inf], 'right': [inf], 'dtype': 'Float64', 'frame': True, 'rtol': 1e-05, 'atol': 0.0}"
+    },
+    {
+     "applies": true,
+     "observed": "AssertionError: Series are different (value mismatch)\n[left]:  [inf, 2.0]\n[right]: [-inf, 2.0]",
+     "outcome": "raises",
+     "payload": "{'left': [inf, 2.0], 'right': [-inf, 2.0], 'dtype': 'Float64', 'frame': False, 'rtol': 1e-05, 'atol': 1e-08}"
+    },
+    {
+     "applies": true,
+     "observed": "AssertionError: Series are different (value mismatch)\n[left]:  [0.0, -inf]\n[right]: [-inf, -inf]",
+     "outcome": "raises",
+     "payload": "{'left': [0.0, -inf], 'right': [-inf, -inf], 'dtype': 'Float64', 'frame': False, 'rtol': 0.0, 'atol': 1e-08}"
+    },
+    {
+     "applies": true,
+     "observed": "AssertionError: Series are different (value mismatch)\n[left]:  [1.0, 0.0]\n[right]: [-inf, 0.0]",
+     "outcome": "raises",
+     "payload": "{'left': [1.0, 0.0], 'right': [-inf, 0.0], 'dtype': 'Float64', 'frame': False, 'rtol': 0.0, 'atol': 1e-08}"
+    }
+   ],
+   "workaround": {},
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "raised\nraised\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

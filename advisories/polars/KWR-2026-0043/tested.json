@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.26.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 70
+    },
+    "other": {
+     "right": 330
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 70
+   },
+   "wrong_without_warning": 70
+  },
+  "example": {
+   "ok": true,
+   "output": "[10, 30, 20, 40]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.27.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 70
+    },
+    "other": {
+     "right": 330
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[3, 6, 0, 8, 3, 7]",
+     "observed": "[3, 6, 0, 8, 3, 7]",
+     "outcome": "right",
+     "payload": "{'cols': {'a': [3, 6, 0], 'b': [8, 3, 7], 'c': [7, 8, 3]}, 'exprs': ['a', 'b'], 'streaming': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, 1, 5, 8, 6, 8, 3, 4, 4, 9]",
+     "observed": "[4, 1, 5, 8, 6, 8, 3, 4, 4, 9]",
+     "outcome": "right",
+     "payload": "{'cols': {'a': [4, 1, 5, 8, 6], 'b': [8, 3, 4, 4, 9], 'c': [7, 8, 6, 9, 0]}, 'exprs': ['a', 'b'], 'streaming': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, 0, 1, 1, 0, 7, 0, 4, 3, 4, 1, 9]",
+     "observed": "[4, 0, 1, 1, 0, 7, 0, 4, 3, 4, 1, 9]",
+     "outcome": "right",
+     "payload": "{'cols': {'a': [4, 0, 1, 1, 0, 7], 'b': [0, 4, 3, 4, 1, 9], 'c': [2, 5, 4, 1, 2, 2]}, 'exprs': ['a', 'b'], 'streaming': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, 7, 5, 7, 7, 1, 0, 4, 6, 5]",
+     "observed": "[4, 7, 5, 7, 7, 1, 0, 4, 6, 5]",
+     "outcome": "right",
+     "payload": "{'cols': {'a': [4, 7, 5, 7, 7], 'b': [1, 0, 4, 6, 5]}, 'exprs': ['a', 'b'], 'streaming': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[5, 6, 0, 4, 2, 3, 0, 4, 1, 1]",
+     "observed": "[5, 6, 0, 4, 2, 3, 0, 4, 1, 1]",
+     "outcome": "right",
+     "payload": "{'cols': {'a': [5, 6, 0, 4, 2], 'b': [3, 0, 4, 1, 1], 'c': [4, 4, 2, 6, 9]}, 'exprs': ['a', 'b'], 'streaming': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[6, 4, 0, 2, 3, 5]",
+     "observed": "[6, 4, 0, 2, 3, 5]",
+     "outcome": "right",
+     "payload": "{'cols': {'a': [6, 4], 'b': [0, 2], 'c': [3, 5]}, 'exprs': ['a', 'b', 'c'], 'streaming': True}"
+    }
+   ],
+   "workaround": {
+    "right": 70
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[10, 20, 30, 40]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

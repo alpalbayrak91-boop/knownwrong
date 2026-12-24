@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.40.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 57
+    },
+    "other": {
+     "right": 343
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 57
+   },
+   "wrong_without_warning": 57
+  },
+  "example": {
+   "ok": true,
+   "output": "['u2', 'u2']\n"
+  }
+ },
+ "fixed": {
+  "version": "1.41.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 57
+    },
+    "other": {
+     "right": 343
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['c', 'a']",
+     "observed": "['c', 'a']",
+     "outcome": "right",
+     "payload": "{'rows': ['a', 'c', 'b', 'b'], 'hit_a': ['c'], 'hit_b': ['a'], 'len_a': 1000, 'len_b': 1000, 'cse': True, 'same_src': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['d', 'a', 'a', 'c']",
+     "observed": "['d', 'a', 'a', 'c']",
+     "outcome": "right",
+     "payload": "{'rows': ['c', 'd', 'a', 'a'], 'hit_a': ['d', 'a'], 'hit_b': ['b', 'c'], 'len_a': 1020, 'len_b': 1001, 'cse': True, 'same_src': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['b', 'c', 'b']",
+     "observed": "['b', 'c', 'b']",
+     "outcome": "right",
+     "payload": "{'rows': ['a', 'a', 'c', 'b'], 'hit_a': ['b'], 'hit_b': ['c', 'b'], 'len_a': 1020, 'len_b': 1001, 'cse': True, 'same_src': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['b', 'c', 'c']",
+     "observed": "['b', 'c', 'c']",
+     "outcome": "right",
+     "payload": "{'rows': ['c', 'b', 'a', 'a', 'c'], 'hit_a': ['b'], 'hit_b': ['c', 'd'], 'len_a': 1000, 'len_b': 1020, 'cse': True, 'same_src': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['c', 'c', 'c', 'a']",
+     "observed": "['c', 'c', 'c', 'a']",
+     "outcome": "right",
+     "payload": "{'rows': ['c', 'b', 'a', 'c', 'c'], 'hit_a': ['c', 'd'], 'hit_b': ['a', 'd'], 'len_a': 1001, 'len_b': 1001, 'cse': True, 'same_src': True}"
+    },
+    {
+     "applies": true,
+     "expected": "['c', 'd', 'b', 'd', 'b']",
+     "observed": "['c', 'd', 'b', 'd', 'b']",
+     "outcome": "right",
+     "payload": "{'rows': ['d', 'c', 'b', 'd', 'b'], 'hit_a': ['a', 'c'], 'hit_b': ['d', 'b'], 'len_a': 1000, 'len_b': 1020, 'cse': True, 'same_src': True}"
+    }
+   ],
+   "workaround": {
+    "right": 57
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['u1', 'u2']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

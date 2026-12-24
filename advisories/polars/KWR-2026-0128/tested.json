@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "2.1.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 65,
+     "wrong": 170
+    },
+    "other": {
+     "right": 165
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, True, False, True, True], 'agg': 'first', 'op': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [False, False, True, False, True, False], 'agg': 'bitwise_and', 'op': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, False, True, False, True], 'agg': 'max', 'op': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, True, True, False, False, True], 'agg': 'bitwise_or', 'op': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, False, False, True, True], 'agg': 'first', 'op': 'min'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, False, True, True], 'agg': 'bitwise_or', 'op': 'min'}"
+    }
+   ],
+   "workaround": {
+    "right": 235
+   },
+   "wrong_without_warning": 170
+  },
+  "example": {
+   "ok": true,
+   "output": "None 4\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 235
+    },
+    "other": {
+     "right": 165
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'keep': [True, False, True, False], 'agg': 'bitwise_or', 'op': 'unique_len'}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'keep': [True, True, False, True, False, False], 'agg': 'first', 'op': 'unique_len'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, True, False, True, True], 'agg': 'first', 'op': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'keep': [True, False, True, True, False, False], 'agg': 'max', 'op': 'n_unique'}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'keep': [True, False, False, True], 'agg': 'bitwise_and', 'op': 'max'}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'keep': [False, True, False, False], 'agg': 'max', 'op': 'n_unique'}"
+    }
+   ],
+   "workaround": {
+    "right": 235
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "5 2\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

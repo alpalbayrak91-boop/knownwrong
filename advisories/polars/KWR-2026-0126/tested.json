@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.43.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 203
+    },
+    "other": {
+     "right": 197
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 203
+   },
+   "wrong_without_warning": 203
+  },
+  "example": {
+   "ok": true,
+   "output": "[['', '\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00\\x00', ''], ['\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00\\x00', '']]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.44.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 203
+    },
+    "other": {
+     "right": 197
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[None, [[]]]",
+     "observed": "[None, [[]]]",
+     "outcome": "right",
+     "payload": "{'rows': [None, ['']], 'outer': 'large_list', 'child': 'binary', 'api': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['']]",
+     "observed": "[['']]",
+     "outcome": "right",
+     "payload": "{'rows': [['']], 'outer': 'large_list', 'child': 'large_string', 'api': 'from_arrow'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[[]]]",
+     "observed": "[[[]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[[]]], 'outer': 'nested_large_list', 'child': 'large_string', 'api': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[], ['']]",
+     "observed": "[[], ['']]",
+     "outcome": "right",
+     "payload": "{'rows': [[], ['']], 'outer': 'large_list', 'child': 'string', 'api': 'from_arrow'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['b', '']]",
+     "observed": "[['b', '']]",
+     "outcome": "right",
+     "payload": "{'rows': [['b', '']], 'outer': 'large_list', 'child': 'string', 'api': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[[[97], []]], [[[98], [98]]]]",
+     "observed": "[[[[97], []]], [[[98], [98]]]]",
+     "outcome": "right",
+     "payload": "{'rows': [[['a', '']], [['b', 'b']]], 'outer': 'nested_large_list', 'child': 'binary', 'api': 'from_arrow'}"
+    }
+   ],
+   "workaround": {
+    "right": 203
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[['alpha', 'beta'], ['gamma']]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

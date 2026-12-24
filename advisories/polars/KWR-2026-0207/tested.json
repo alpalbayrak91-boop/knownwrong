@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.43.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 66,
+     "wrong": 76
+    },
+    "other": {
+     "right": 258
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[10.0, 10.0, 10.0, 2.0]",
+     "observed": "[10.0, 10.0, 10.0, 2.0]",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'method': 'pl', 'dtype': 'Float32', 'args': ['b', 'a', 'c'], 'cols': {'a': [1.0, 10.0, 4.0, nan], 'b': [7.0, -5.0, 10.0, 2.0], 'c': [10.0, 7.0, 4.0, 2.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 0.0, 0.0, -5.0]",
+     "observed": "[0.0, 0.0, 0.0, -5.0]",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'method': 'df', 'dtype': 'Float64', 'args': ['a', 'b'], 'cols': {'a': [0.0, 10.0, 0.0, nan], 'b': [4.0, 0.0, None, -5.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0]",
+     "observed": "[2.0]",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'method': 'df', 'dtype': 'Float64', 'args': ['a', 'b', 'c'], 'cols': {'a': [7.0], 'b': [2.0], 'c': [nan]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, -5.0, 4.0]",
+     "observed": "[1.0, -5.0, 4.0]",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'method': 'pl', 'dtype': 'Float64', 'args': ['a', 'b'], 'cols': {'a': [1.0, nan, 4.0], 'b': [-5.0, -5.0, 1.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[-5.0, -5.0, 4.0, 0.0]",
+     "observed": "[-5.0, -5.0, 4.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'method': 'df', 'dtype': 'Float64', 'args': ['b', 'c', 'd', 'a'], 'cols': {'a': [None, 1.0, nan, 0.0], 'b': [2.0, -5.0, 7.0, 4.0], 'c': [2.0, 1.0, nan, 1.0], 'd': [-5.0, 4.0, 4.0, 4.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 1.0]",
+     "observed": "[0.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'method': 'df', 'dtype': 'Float64', 'args': ['a', 'c', 'b'], 'cols': {'a': [0.0, nan], 'b': [0.0, -5.0], 'c': [nan, 1.0]}}"
+    }
+   ],
+   "workaround": {
+    "right": 142
+   },
+   "wrong_without_warning": 76
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 q1  \u2502\n\u2502 --- \u2502\n\u2502 f64 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 2.0 \u2502\n\u2502 9.0 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.44.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 142
+    },
+    "other": {
+     "right": 258
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[10.0, 1.0]",
+     "observed": "[10.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'method': 'df', 'dtype': 'Float64', 'args': ['b', 'c', 'd', 'a'], 'cols': {'a': [10.0, -5.0], 'b': [nan, 1.0], 'c': [None, nan], 'd': [10.0, nan]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 10.0, 4.0, 4.0]",
+     "observed": "[2.0, 10.0, 4.0, 4.0]",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'method': 'pl', 'dtype': 'Float64', 'args': ['b', 'a'], 'cols': {'a': [2.0, nan, 4.0, 7.0], 'b': [7.0, 10.0, 7.0, 4.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0]",
+     "observed": "[1.0]",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'method': 'df', 'dtype': 'Float32', 'args': ['b', 'c', 'a', 'd'], 'cols': {'a': [nan], 'b': [1.0], 'c': [nan], 'd': [0.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[10.0, 10.0, 10.0, 2.0]",
+     "observed": "[10.0, 10.0, 10.0, 2.0]",
+     "outcome": "right",
+     "payload": "{'op': 'max', 'method': 'pl', 'dtype': 'Float32', 'args': ['b', 'a', 'c'], 'cols': {'a': [1.0, 10.0, 4.0, nan], 'b': [7.0, -5.0, 10.0, 2.0], 'c': [10.0, 7.0, 4.0, 2.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 0.0, 0.0, -5.0]",
+     "observed": "[0.0, 0.0, 0.0, -5.0]",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'method': 'df', 'dtype': 'Float64', 'args': ['a', 'b'], 'cols': {'a': [0.0, 10.0, 0.0, nan], 'b': [4.0, 0.0, None, -5.0]}}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0]",
+     "observed": "[2.0]",
+     "outcome": "right",
+     "payload": "{'op': 'min', 'method': 'df', 'dtype': 'Float64', 'args': ['a', 'b', 'c'], 'cols': {'a': [7.0], 'b': [2.0], 'c': [nan]}}"
+    }
+   ],
+   "workaround": {
+    "right": 142
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 1)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 q1  \u2502\n\u2502 --- \u2502\n\u2502 f64 \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 1.0 \u2502\n\u2502 9.0 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

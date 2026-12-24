@@ -1,0 +1,142 @@
+{
+ "affected": {
+  "version": "1.38.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 9,
+     "wrong": 182
+    },
+    "other": {
+     "right": 209
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[1, 1]",
+     "observed": "[1, 1]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b'], 'source': 'sum', 'op': 'cum_count', 'value': 2.5, 'values': [7.5, -4.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[-4, 5]",
+     "observed": "[-4, 5]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b'], 'source': 'first', 'op': 'cum_max', 'value': 11, 'values': [-4, 5], 'dtype': 'Int32', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[-4.5, 2.5]",
+     "observed": "[-4.5, 2.5]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b'], 'source': 'first', 'op': 'ewm_mean', 'value': 7.5, 'values': [-4.5, 2.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[7.5, 7.5, 7.5]",
+     "observed": "[7.5, 7.5, 7.5]",
+     "outcome": "right",
+     "payload": "{'groups': ['b', 'a', 'c'], 'source': 'lit', 'op': 'cum_max', 'value': 7.5, 'values': [1.5, -4.5, 3.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[9.5, 1.5]",
+     "observed": "[9.5, 1.5]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b'], 'source': 'sum', 'op': 'cum_sum', 'value': -4.5, 'values': [9.5, 1.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 1.0]",
+     "observed": "[1.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b'], 'source': 'first', 'op': 'rank', 'value': 2, 'values': [2, 13], 'dtype': 'Int32', 'over': True}"
+    }
+   ],
+   "workaround": {
+    "right": 191
+   },
+   "wrong_without_warning": 182
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (6, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 group \u2506 running \u2502\n\u2502 ---   \u2506 ---     \u2502\n\u2502 str   \u2506 i32     \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a     \u2506 1       \u2502\n\u2502 a     \u2506 0       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2502 b     \u2506 0       \u2502\n\u2502 b     \u2506 2       \u2502\n\u2502 a     \u2506 0       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.39.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 191
+    },
+    "other": {
+     "right": 209
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[16, 16]",
+     "observed": "[16, 16]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'a'], 'source': 'sum', 'op': 'cum_max', 'value': 11, 'values': [3, 13], 'dtype': 'Int32', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.5, 2.5, 2.5, 2.5, 2.5, 2.5]",
+     "observed": "[2.5, 2.5, 2.5, 2.5, 2.5, 2.5]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'a', 'a', 'a', 'a', 'a'], 'source': 'lit', 'op': 'ewm_mean', 'value': 2.5, 'values': [3.5, 7.5, 9.5, 9.5, 9.5, 3.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3, 3]",
+     "observed": "[3, 3, 3]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'a', 'a'], 'source': 'lit', 'op': 'cum_min', 'value': 3, 'values': [11, 5, 11], 'dtype': 'Int64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+     "observed": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+     "outcome": "right",
+     "payload": "{'groups': ['b', 'b', 'b', 'b', 'a', 'a'], 'source': 'first', 'op': 'rank', 'value': 3, 'values': [5, 2, 5, 11, -4, 3], 'dtype': 'Int32', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[7.5, 7.5, 7.5, 7.5, 7.5]",
+     "observed": "[7.5, 7.5, 7.5, 7.5, 7.5]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'a', 'a', 'b', 'a'], 'source': 'lit', 'op': 'cum_min', 'value': 7.5, 'values': [9.5, -4.5, 7.5, 2.5, 9.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3, 3]",
+     "observed": "[3, 3, 3]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b', 'b'], 'source': 'lit', 'op': 'cum_sum', 'value': 3, 'values': [-4, 7, 3], 'dtype': 'Int64', 'over': True}"
+    }
+   ],
+   "workaround": {
+    "right": 191
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (6, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 group \u2506 running \u2502\n\u2502 ---   \u2506 ---     \u2502\n\u2502 str   \u2506 i32     \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a     \u2506 1       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2502 b     \u2506 1       \u2502\n\u2502 b     \u2506 1       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2.0.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 87
+    },
+    "other": {
+     "right": 313
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 87
+   },
+   "wrong_without_warning": 87
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-01-01 10:30:00 [datetime.datetime(2020, 1, 1, 10, 30), datetime.datetime(2020, 1, 1, 0, 0)]\n"
+  }
+ },
+ "fixed": {
+  "version": "2.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 87
+    },
+    "other": {
+     "right": 313
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['2010-03-04T00:00:00', '2010-03-04T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00']",
+     "observed": "['2010-03-04T00:00:00', '2010-03-04T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00']",
+     "outcome": "right",
+     "payload": "{'mode': 'tz_truncate', 'tz': 'Antarctica/Casey', 'start': '2010-03-04T13:00:00', 'n': 5, 'desc': False, 'api': 'Expr'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2020-01-01', '2020-01-01', '2020-01-01', '2020-02-01', '2020-02-03']",
+     "observed": "['2020-01-01', '2020-01-01', '2020-01-01', '2020-02-01', '2020-02-03']",
+     "outcome": "right",
+     "payload": "{'mode': 'per_row_date', 'vals': ['2020-01-02', '2020-01-15', '2020-02-03', '2020-02-18'], 'everys': ['1mo', '1mo', '1d', '1mo'], 'desc': False, 'api': 'Expr'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2020-02-01', '2020-02-01', '2020-02-01', '2020-02-07']",
+     "observed": "['2020-02-01', '2020-02-01', '2020-02-01', '2020-02-07']",
+     "outcome": "right",
+     "payload": "{'mode': 'per_row_date', 'vals': ['2020-02-01', '2020-02-07', '2020-02-26'], 'everys': ['1mo', '1d', '1mo'], 'desc': False, 'api': 'Expr'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2020-01-01', '2020-01-01', '2020-01-07', '2020-01-23']",
+     "observed": "['2020-01-01', '2020-01-01', '2020-01-07', '2020-01-23']",
+     "outcome": "right",
+     "payload": "{'mode': 'per_row_date', 'vals': ['2020-01-07', '2020-01-13', '2020-01-23'], 'everys': ['1d', '1mo', '1d'], 'desc': False, 'api': 'Series'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2010-03-04T00:00:00', '2010-03-04T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00']",
+     "observed": "['2010-03-04T00:00:00', '2010-03-04T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00']",
+     "outcome": "right",
+     "payload": "{'mode': 'tz_truncate', 'tz': 'Antarctica/Casey', 'start': '2010-03-04T14:00:00', 'n': 4, 'desc': False, 'api': 'Expr'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2010-03-04T00:00:00', '2010-03-04T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00']",
+     "observed": "['2010-03-04T00:00:00', '2010-03-04T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00', '2010-03-05T00:00:00']",
+     "outcome": "right",
+     "payload": "{'mode': 'tz_truncate', 'tz': 'Antarctica/Casey', 'start': '2010-03-04T14:00:00', 'n': 5, 'desc': False, 'api': 'Expr'}"
+    }
+   ],
+   "workaround": {
+    "right": 87
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "2020-01-01 00:00:00 [datetime.datetime(2020, 1, 1, 0, 0), datetime.datetime(2020, 1, 1, 10, 30)]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

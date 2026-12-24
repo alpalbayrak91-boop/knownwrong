@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.38.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 110
+    },
+    "other": {
+     "right": 290
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 110
+   },
+   "wrong_without_warning": 110
+  },
+  "example": {
+   "ok": true,
+   "output": "['y', 'y']\n"
+  }
+ },
+ "fixed": {
+  "version": "1.39.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 110
+    },
+    "other": {
+     "right": 290
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "(['x', 'y'], {'x': [4], 'y': [-4]})",
+     "observed": "(['x', 'y'], {'x': [4], 'y': [-4]})",
+     "outcome": "right",
+     "payload": "{'a': [4], 'b': [-4], 'mode': 'horizontal', 'same_src': True, 'same_fn': False, 'cse': True}"
+    },
+    {
+     "applies": true,
+     "expected": "(['x'], [], ['y'], [])",
+     "observed": "(['x'], [], ['y'], [])",
+     "outcome": "right",
+     "payload": "{'a': [], 'b': [], 'mode': 'collect_all', 'same_src': True, 'same_fn': False, 'cse': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[-3, -4, 3, -1, -5, 5, -4, -4]",
+     "observed": "[-3, -4, 3, -1, -5, 5, -4, -4]",
+     "outcome": "right",
+     "payload": "{'a': [-3, -4, 3, -1], 'b': [-5, 5, -4, -4], 'mode': 'vertical', 'same_src': True, 'same_fn': False, 'cse': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 2, -4, -5]",
+     "observed": "[2, 2, -4, -5]",
+     "outcome": "right",
+     "payload": "{'a': [2, 2], 'b': [-4, -5], 'mode': 'vertical', 'same_src': True, 'same_fn': False, 'cse': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 5, 5, 1, -5, -1, -3, -2]",
+     "observed": "[0, 5, 5, 1, -5, -1, -3, -2]",
+     "outcome": "right",
+     "payload": "{'a': [0, 5, 5, 1], 'b': [-5, -1, -3, -2], 'mode': 'vertical', 'same_src': True, 'same_fn': False, 'cse': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, 3]",
+     "observed": "[4, 3]",
+     "outcome": "right",
+     "payload": "{'a': [4], 'b': [3], 'mode': 'vertical', 'same_src': True, 'same_fn': False, 'cse': True}"
+    }
+   ],
+   "workaround": {
+    "right": 110
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "['x', 'y']\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}

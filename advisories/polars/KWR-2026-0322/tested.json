@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.36.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 60
+    },
+    "other": {
+     "right": 340
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 60
+   },
+   "wrong_without_warning": 60
+  },
+  "example": {
+   "ok": true,
+   "output": "0\n5\n"
+  }
+ },
+ "fixed": {
+  "version": "1.37.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 60
+    },
+    "other": {
+     "right": 340
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'layout': 'max_ext', 'op': '==', 'binary': True, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "5",
+     "observed": "5",
+     "outcome": "right",
+     "payload": "{'layout': 'max_ext', 'op': '>=', 'binary': False, 'page_size': 8192, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "3",
+     "observed": "3",
+     "outcome": "right",
+     "payload": "{'layout': 'min_prefix', 'op': '==', 'binary': False, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'layout': 'min_empty', 'op': '<=', 'binary': False, 'page_size': 8192, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'layout': 'min_empty', 'op': '<=', 'binary': False, 'page_size': 4096, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'layout': 'max_ext', 'op': '>', 'binary': False, 'page_size': 8192, 'write_stats': True, 'use_stats': True, 'pushdown': True, 'count': 1}"
+    }
+   ],
+   "workaround": {
+    "right": 60
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "5\n5\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51595316385"
+}
