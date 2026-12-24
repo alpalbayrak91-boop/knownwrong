@@ -2,10 +2,12 @@
 
 
 def sample(rng):
-    n = rng.choice([0, 1, 2, 3, 4, 5, 8])
-    values = [None if rng.random() < 0.15 else rng.randint(-10, 10) for _ in range(n)]
-    offset = rng.randint(-12, 5)
-    length = rng.choice([None, None, None, 0, 1, 2, 3, 10])
+    n = rng.choice([0, 1, 2, 3, 4, 5, 8, 15])
+    values = [None if rng.random() < 0.2 else rng.randint(-100, 100) for _ in range(n)]
+    offset = rng.choice([
+        -n - 10, -n - 2, -n - 1, -n, -max(1, n - 1), -1, 0, 1, max(1, n - 1), n, n + 2,
+    ])
+    length = rng.choice([None, None, None, None, 0, 1, 2, n, n + 3])
     return {"values": values, "offset": offset, "length": length}
 
 

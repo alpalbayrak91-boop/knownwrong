@@ -1,10 +1,14 @@
 id = "KWR-2026-0053"
 package = "scipy"
-title = "scipy.stats.hypergeom mean, var, std, and stats wrap modulo 2**32 when n*N or M >= 2**32"
-symbols = ["scipy.stats.hypergeom.mean", "scipy.stats.hypergeom.stats", "scipy.stats.hypergeom.var", "scipy.stats.hypergeom.std"]
-condition = "With positive n and N, either n*N >= 2**32 (affects mean and stats with 'm' in moments) or M >= 2**32 (affects mean, var, std, and stats). Affected releases store parameters and multiply n*N in 32-bit unsigned arithmetic, wrapping modulo 2**32."
-consequence = "Moments are silently wrong with no warning, often drastically off (e.g. mean 371.88 instead of 11384.62), because parameters and the n*N product wrap modulo 2**32."
-workaround = "Compute mean directly as n / M * N and variance as (n / M) * (N / (M - 1)) * ((M - n) / M) * (M - N) in floating point."
+title = "hypergeom.mean, stats, and moment(1) wrap n*N modulo 2**32 on overflow"
+symbols = [
+    "scipy.stats.hypergeom.mean",
+    "scipy.stats.hypergeom.stats",
+    "scipy.stats.hypergeom.moment",
+]
+condition = "For hypergeom(M, n, N), the product n * N is at least 2**32 (4294967296). Affected releases compute n * N in 32-bit unsigned integer arithmetic before dividing by M, affecting mean(), stats() when moments includes 'm', and moment(1)."
+consequence = "The returned mean is silently underestimated as ((n * N) mod 2**32) / M (for example 371.88 instead of 11384.62, or 0.0 when n * N is a multiple of 2**32), with no warning. Variance, std, skewness, and kurtosis are unaffected."
+workaround = "Compute the mean directly in floating point as n / M * N instead of calling hypergeom.mean, hypergeom.stats, or hypergeom.moment(1)."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/18511"

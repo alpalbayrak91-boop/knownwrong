@@ -1,5 +1,5 @@
 from scipy.stats import fisher_exact
 
 table = [[345, 455], [260, 345]]
-oddsratio, pvalue = fisher_exact(table)
-print("fisher_exact p-value:", pvalue)
+_, pvalue = fisher_exact(table, alternative="two-sided")
+print(round(float(pvalue), 6))

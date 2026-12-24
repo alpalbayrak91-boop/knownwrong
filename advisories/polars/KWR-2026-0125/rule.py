@@ -30,20 +30,30 @@ def _transform(p):
 
 
 def sample(rng):
-    alphabet = "abcde"
-    n = rng.choice([0, 1, 2, 3, 4, 5, 6])
-    values = [
-        "".join(rng.choice(alphabet) for _ in range(rng.randint(1, 5)))
-        for _ in range(n)
-    ]
-    sort_input = rng.choice(["asc", "desc", "none"])
-    op = rng.choice(["slice", "tail", "head"])
+    mode = rng.choice(["ascii", "ascii", "unicode", "same_boundary", "edge_len"])
+    if mode == "unicode":
+        alphabet = ["a", "b", "c", "é", "ö", "ü", "α", "β"]
+        n = rng.choice([2, 3, 4, 5, 6])
+        values = ["".join(rng.choice(alphabet) for _ in range(rng.randint(2, 5))) for _ in range(n)]
+    elif mode == "same_boundary":
+        n = rng.randint(4, 7)
+        values = ["aa", "dz"] + [rng.choice(["bx", "by", "bz", "ca", "cb", "cc"]) for _ in range(n - 2)]
+    elif mode == "edge_len":
+        n = rng.choice([0, 1, 2, 3, 4, 5])
+        values = ["".join(rng.choice("abcde") for _ in range(rng.choice([0, 1, 2, 4, 7]))) for _ in range(n)]
+    else:
+        alphabet = "abcde"
+        n = rng.choice([2, 3, 4, 5, 6])
+        values = ["".join(rng.choice(alphabet) for _ in range(rng.randint(2, 5))) for _ in range(n)]
+
+    sort_input = rng.choice(["asc", "asc", "desc", "desc", "none"])
+    op = rng.choice(["slice", "slice", "tail", "tail", "head"])
     if op == "slice":
         offset = rng.choice([-3, -2, -1, 0, 1, 2, 3])
-        length = rng.choice([None, 0, 1, 2, 3])
+        length = rng.choice([None, None, 1, 2, 3, 6])
     else:
         offset = None
-        length = rng.choice([0, 1, 2, 3])
+        length = rng.choice([0, 1, 2, 3, 5])
     agg = rng.choice(["min", "max", "sort", "arg_min", "arg_max", "is_sorted"])
     return {
         "values": values,

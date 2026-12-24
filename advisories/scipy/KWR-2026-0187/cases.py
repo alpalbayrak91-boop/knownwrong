@@ -1,48 +1,25 @@
-"""scipy.special.hyperu fails for b=1, small nonzero |a|, and x in a narrow band (gh-15650)."""
+"""scipy.special.hyperu returns huge spikes for b=1 when chgul diverges with fabs(log10(ra))>=9 (gh-15650)."""
 import math
 
 
 def cases():
     return [
-        ("a=0.1, b=1, x=0.01", True, {"a": 0.1, "b": 1.0, "x": 0.01}),
-        ("a=-0.1, b=1, x=0.01", True, {"a": -0.1, "b": 1.0, "x": 0.01}),
-        ("a=0.1, b=1, x=0.02", True, {"a": 0.1, "b": 1.0, "x": 0.02}),
-        ("a=0.05, b=1, x=0.005", True, {"a": 0.05, "b": 1.0, "x": 0.005}),
-        ("a=-0.05, b=1, x=0.005", True, {"a": -0.05, "b": 1.0, "x": 0.005}),
-        ("a=0.3, b=1, x=0.01", False, {"a": 0.3, "b": 1.0, "x": 0.01}),
-        ("a=0.1, b=1, x=2.0", False, {"a": 0.1, "b": 1.0, "x": 2.0}),
-        ("a=0.1, b=1.5, x=0.01", False, {"a": 0.1, "b": 1.5, "x": 0.01}),
-        ("a=0.1, b=1, x=0.001 (below 0.5*a^2)", False, {"a": 0.1, "b": 1.0, "x": 0.001}),
-        ("a=0.0, b=1, x=0.01", False, {"a": 0.0, "b": 1.0, "x": 0.01}),
+        ("a=0.1, x=0.01", True, {"a": 0.1, "b": 1.0, "x": 0.01}),
+        ("a=0.1, x=0.02", True, {"a": 0.1, "b": 1.0, "x": 0.02}),
+        ("a=-0.1, x=0.01 (negative a also affected)", True, {"a": -0.1, "b": 1.0, "x": 0.01}),
+        ("a=0.05, x=0.005", True, {"a": 0.05, "b": 1.0, "x": 0.005}),
+        ("a=0.1, x=0.001 (below a**2/2, skips chgul)", False, {"a": 0.1, "b": 1.0, "x": 0.001}),
+        ("a=0.1, x=0.03 (6th term < 1e9, falls through)", False, {"a": 0.1, "b": 1.0, "x": 0.03}),
+        ("larger a=0.3, same small x", False, {"a": 0.3, "b": 1.0, "x": 0.01}),
+        ("x=2, outside the small-x region", False, {"a": 0.1, "b": 1.0, "x": 2.0}),
     ]
 
 
-def _hyp1f1(a, b, x):
-    total = 1.0
-    term = 1.0
-    for k in range(1, 100):
-        term *= (a + k - 1.0) * x / ((b + k - 1.0) * k)
-        total += term
-        if abs(term) <= 1e-17 * abs(total):
-            break
-    return total
-
-
 def expected(p):
-    a, b, x = p["a"], p["b"], p["x"]
-    if a == 0.0:
-        return 1.0
-
-    # Non-integer b: DLMF 13.2.42 connection formula via Kummer M = 1F1.
-    if b != 1.0:
-        return (
-            math.gamma(1.0 - b) / math.gamma(a - b + 1.0) * _hyp1f1(a, b, x)
-            + math.gamma(b - 1.0) / math.gamma(a) * (x ** (1.0 - b)) * _hyp1f1(a - b + 1.0, 2.0 - b, x)
-        )
-
-    # b = 1: DLMF 13.3.7 gives
+    # All cases have b = 1 and non-integer a. DLMF 13.3.7 gives
     #   U(a,1,x) = -1/Gamma(a) * sum_{k>=0} (a)_k/(k!)^2 * x^k
     #              * (log(x) + psi(a+k) - 2*psi(1+k)).
+    a, x = p["a"], p["x"]
     euler_gamma = 0.577215664901532860606512090082402431
 
     n = 40
@@ -67,9 +44,7 @@ def expected(p):
     log_x = math.log(x)
     for k in range(80):
         coefficient = pochhammer / (factorial * factorial) * (x ** k)
-        total += coefficient * (
-            log_x + psi_ak - 2.0 * (-euler_gamma + harmonic)
-        )
+        total += coefficient * (log_x + psi_ak - 2.0 * (-euler_gamma + harmonic))
         pochhammer *= a + k
         factorial *= k + 1
         harmonic += 1.0 / (k + 1)

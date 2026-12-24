@@ -1,14 +1,14 @@
 id = "KWR-2026-0165"
 package = "polars"
-title = "Coalescing full join with upcast left key and unique() returns corrupted rows on streaming engine"
+title = "Coalescing full join with an upcast left key and unique() corrupts rows on the streaming engine"
 symbols = ["polars.LazyFrame.join"]
-condition = "A LazyFrame.join with how=\"full\" and coalesce=True where the left key is narrower than the common numeric supertype (e.g. Int32 vs Int64, Int16 vs Int64, Float32 vs Float64), followed by unique(), collected on the streaming (default) engine."
-consequence = "The join schema keeps the narrower left dtype while the data is upcast. With unique() and three String columns, rows come back corrupted (all-zero keys and empty strings, wrong numbers, or stray bytes); with fewer String columns, the query panics."
-workaround = "Collect with engine=\"in-memory\" (or cast both key columns to the same dtype before joining)."
+condition = "A LazyFrame full join with coalesce=True joins numeric keys where the left key must be widened or converted to a common supertype (such as Int32 with Int64, Float32 with Float64, or unsigned UInt32/UInt64 with any signed integer), followed by unique() on the default streaming engine."
+consequence = "Polars keeps the original left key type in the plan while upcasting the data in memory. With three or more String columns, unique() returns corrupted rows (zeroed or shifted keys and empty or garbled strings); with fewer String columns, it crashes."
+workaround = "Cast both join keys to their common numeric type before joining, or collect with engine='in-memory'."
 keywords = { how = "full", coalesce = true }
 kind = "wrong rows or labels"
 typical = "rare"
-limits = "Tests focus on numeric key pairs with three String payload columns; fewer String columns panic on polars 2.0.0 instead of returning wrong rows."
+limits = "Random tests cover 64-bit and 128-bit numeric supertype pairs with three String columns; 32-bit supertype pairs (such as Int16 with Int32) and queries with fewer than three String columns crash on Polars 2.0.0 instead of returning corrupted rows."
 issue = "https://github.com/pola-rs/polars/issues/29903"
 fixes = ["https://github.com/pola-rs/polars/pull/29931"]
 reported = 2026-10-12

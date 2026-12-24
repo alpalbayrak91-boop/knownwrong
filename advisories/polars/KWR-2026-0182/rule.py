@@ -4,14 +4,20 @@ import math
 
 
 def sample(rng):
-    n = rng.randint(1, 16)
-    w = rng.randint(1, max(1, n))
+    n = rng.choice([0, 1, 2, 4, 5, 6, 8, 10, 12, 16])
+    w = rng.randint(max(1, min(3, n)), max(1, n)) if n >= 3 and rng.random() < 0.7 else rng.randint(1, max(1, n))
     ms = rng.choice([1, min(3, w), w])
-    q = rng.choice([0.0, 0.5, 1.0]) if rng.random() < 0.15 else round(rng.uniform(0.01, 0.99), 2)
-    interp = rng.choice([None, None, "nearest", "nearest", "nearest", "linear", "lower", "higher"])
-    vals = [float(rng.randint(0, 20)) for _ in range(n)]
-    if n >= 3 and rng.random() < 0.35:
-        vals[rng.randrange(n)] = None
+    q = rng.choice([0.0, 0.25, 0.5, 0.75, 1.0]) if rng.random() < 0.2 else round(rng.uniform(0.05, 0.95), 2)
+    # Exclude 'midpoint': Polars 1.32.0 still has a separate unfixed bug in no-null rolling midpoint.
+    interp = rng.choice([None, None, "nearest", "nearest", "nearest", "nearest", "linear", "lower", "higher"])
+    use_ties = rng.random() < 0.2
+    if use_ties:
+        vals = [float(rng.choice([0, 1, 2, 5])) for _ in range(n)]
+    else:
+        vals = [round(rng.uniform(-50.0, 50.0), 2) for _ in range(n)]
+    if n >= 2 and rng.random() < 0.3:
+        for _ in range(rng.randint(1, min(2, n))):
+            vals[rng.randrange(n)] = None
     return {
         "values": vals,
         "q": q,

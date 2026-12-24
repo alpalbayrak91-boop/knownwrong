@@ -1,11 +1,12 @@
 id = "KWR-2026-0130"
 package = "polars"
-title = "join(maintain_order=...).head(n) followed by sort, unique, or agg slices the wrong order"
-symbols = ["polars.LazyFrame.join", "polars.LazyFrame.join_asof"]
-condition = "With default optimizations, a lazy join with maintain_order (left, right, left_right, or right_left) takes a partial head, tail, or slice and feeds it to an order-insensitive step such as sort, unique, sum, min, mean, or group_by, when internal join order differs from requested order."
-consequence = "The optimizer drops maintain_order before slicing, so the slice runs in the engine's internal join order and the downstream sort, unique, or aggregation silently receives the wrong rows."
-workaround = "Collect the join before slicing, or disable the optimization with optimizations=pl.QueryOptFlags(slice_pushdown=False) or optimizations=pl.QueryOptFlags(check_order_observe=False)."
-right_by_chance = "A slice can match the requested order by coincidence depending on the engine's internal join order (for example, trailing slices of a full join with maintain_order='right')."
+title = "Slicing a LazyFrame.join() with maintain_order takes wrong rows before sort, unique, or agg"
+symbols = ["polars.LazyFrame.join"]
+condition = "With optimizations enabled, a lazy join with maintain_order (except in-memory left joins ordered by left or left_right, and in-memory right joins ordered by right or right_left) takes a partial head(), tail(), or slice() before an order-insensitive step such as sort(), unique(), group_by(), or an aggregation."
+consequence = "Polars drops maintain_order before applying the slice because the downstream step does not preserve row order, so the slice picks the wrong rows and corrupts the sorted, deduplicated, or aggregated result."
+workaround = "Materialize the join before slicing, or collect with optimizations=pl.QueryOptFlags(slice_pushdown=False, check_order_observe=False)."
+right_by_chance = "A slice can match the requested order by coincidence when the engine's internal join order agrees on the sliced positions or when distinct sliced rows happen to carry equal values."
+limits = "On Polars 1.25.2 through 1.42.1, slicing a join with maintain_order can already return wrong rows even without a following sort, unique, or aggregation step."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30668"

@@ -38,27 +38,22 @@ def sample(rng):
     op = rng.choice(["add", "sub", "mul"])
     as_col = rng.choice([False, True])
     if dt.startswith("UInt"):
-        small = rng.randint(1, 5)
+        small = rng.choice([0, 1, 2, 5, 10])
     else:
-        small = rng.choice([-3, -1, 1, 2, 5])
+        small = rng.choice([-10, -3, -1, 0, 1, 2, 5])
 
     bucket = rng.choice([
         "small_pos", "small_neg", "i64_edge", "u64_range",
         "over_u64", "under_i64", "huge_pos", "huge_neg",
     ])
     if bucket == "small_pos":
-        big = rng.randint(1, 1000)
+        big = rng.choice([0, 1, rng.randint(2, 1000)])
     elif bucket == "small_neg":
         big = -rng.randint(1, 1000)
     elif bucket == "i64_edge":
-        big = -(2 ** 63) if (op == "add" and small > 0) else 2 ** 60
+        big = rng.choice([-(2 ** 63), -(2 ** 63) + 1, 2 ** 63 - 1])
     elif bucket == "u64_range":
-        if op == "mul":
-            big = rng.randint(1, 10 ** 8)
-        elif dt.startswith("UInt"):
-            big = 2 ** 63 + rng.randint(0, 1000)
-        else:
-            big = rng.choice([2 ** 63, 2 ** 64 - 1])
+        big = rng.choice([2 ** 63, 2 ** 63 + 1, 2 ** 64 - 1])
     elif bucket == "over_u64":
         big = 2 ** 64 + rng.randint(0, 100)
     elif bucket == "under_i64":

@@ -1,6 +1,6 @@
 id = "KWR-2026-0125"
 package = "polars"
-title = "polars str.slice(offset != 0) and str.tail() leave a stale sorted flag on sorted strings"
+title = "String slicing with a non-zero offset or tail() keeps a stale sorted flag on sorted columns"
 symbols = [
     "polars.Series.min",
     "polars.Series.max",
@@ -19,9 +19,9 @@ symbols = [
     "polars.Expr.bottom_k",
     "polars.DataFrame.sort",
 ]
-condition = "A sorted string Series or column (ascending or descending) is sliced with a scalar non-zero offset in str.slice or scalar str.tail, breaking the original order, then passed to min, max, sort, arg_min, arg_max, is_sorted, top_k, or bottom_k."
-consequence = "The stale sortedness flag makes min, max, arg_min, arg_max, top_k, and bottom_k return wrong values, is_sorted report True on unsorted data, and sort skip sorting without warning."
-workaround = "Rebuild the sliced Series with pl.Series(s.name, s.to_list(), dtype=pl.String) before calling order-dependent methods so the stale sortedness flag is dropped."
+condition = "A sorted string column or Series (ascending or descending) is sliced with a non-zero offset in str.slice or with str.tail, changing its sort order, and then passed to min, max, sort, arg_min, arg_max, is_sorted, top_k, or bottom_k."
+consequence = "Order-dependent methods trust the stale sorted flag without warning: min, max, arg_min, arg_max, top_k, and bottom_k return wrong values, is_sorted reports True on unsorted text, and sort skips sorting."
+workaround = "Rebuild the sliced Series from its values with pl.Series(s.name, s.to_list(), dtype=pl.String) before calling order-dependent methods so the stale sorted flag is cleared."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28559"

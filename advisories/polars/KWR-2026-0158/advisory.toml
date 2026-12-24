@@ -1,6 +1,6 @@
 id = "KWR-2026-0158"
 package = "polars"
-title = "polars rolling_mean and rolling_sum return NaN after non-finite floats"
+title = "rolling_mean and rolling_sum silently return NaN after a NaN or infinity value"
 symbols = [
     "polars.Series.rolling_mean",
     "polars.Series.rolling_sum",
@@ -11,9 +11,10 @@ symbols = [
     "polars.Expr.rolling_mean_by",
     "polars.Expr.rolling_sum_by",
 ]
-condition = "A Float32 or Float64 rolling_mean or rolling_sum with window_size >= 2 encounters NaN or infinity: with any null in the Series, finite windows after the non-finite leaves become NaN; with or without nulls, an infinity window turns into NaN once multiple finite values enter or leave."
-consequence = "Valid finite or infinite rolling means and sums silently turn into NaN without warning, looking like ordinary NaN propagation."
-workaround = "Collect each window as a list with DataFrame.rolling(...).agg(pl.col('v').drop_nulls()) and apply list.mean() or list.sum() when list.len() >= min_samples."
+condition = "rolling_mean, rolling_sum, rolling_mean_by, or rolling_sum_by is called on a Float32 or Float64 column with window_size at least 2, the data contains NaN or infinity, and a later output window has a finite or single-sign infinite true value."
+right_by_chance = "Some affected windows still return the right value when the rolling accumulator resets cleanly as a non-finite leaves or before enough finite or repeated infinite values poison the running sum."
+consequence = "Valid finite or infinite rolling averages and totals silently turn into NaN without warning, looking like ordinary NaN propagation."
+workaround = "Collect each window into a list with DataFrame.rolling(...).agg(pl.col('v').drop_nulls()) and take list.mean() or list.sum() when the list length is at least min_samples."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/23115"

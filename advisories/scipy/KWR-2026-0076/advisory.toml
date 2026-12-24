@@ -1,13 +1,12 @@
 id = "KWR-2026-0076"
 package = "scipy"
-title = "scipy.special.nctdtr returns the CDF at x=0 for small nonzero x whenever nc is nonzero"
+title = "scipy.special.nctdtr returns CDF at x=0 when cumtnc central beta terms underflow 1e-10"
 symbols = ["scipy.special.nctdtr"]
-condition = "For any df > 0 (not just large df) and nonzero nc, when |x| is small and nonzero (roughly |x| <= 0.012*(|nc|-1)^2 for |nc| >= 2, and up to ~0.0007 for |nc| near 1), the Fortran cumtnc routine returns the exact CDF at x=0 instead of the true CDF."
-consequence = "The returned CDF is a plausible number in [0, 1] that is flat over a symmetric interval around x=0 and off by up to a few percent, with no warning raised. Both positive and negative nc and x are affected."
-workaround = "Use scipy.stats.nct.cdf(x, df, nc), which already routes through Boost on SciPy 1.14 and matches the fixed nctdtr routine."
-limits = "sample() focuses on df >= 1 and |nc| >= 2 (avoiding the narrow transition outside the flat plateau and the separate cumtnc sign-flip at x=0 for small negative nc in roughly (-0.8, 0))."
+condition = "With nonzero nc and nonzero x, the Fortran cumtnc routine short-circuits to Phi(-nc) whenever I_y(cent+0.5, df/2) + I_y(cent+1, df/2) < 1e-10, where y = x**2/(df+x**2) and cent = max(1, floor(nc**2/2)). This affects all df >= 1, not only large df."
+consequence = "The returned CDF stays flat at Phi(-nc) over a neighborhood of x=0, producing silent probability errors of several percent to over 80% with no warning. scipy.stats.nct.cdf is unaffected on 1.14.1."
+workaround = "Call scipy.stats.nct.cdf(x, df, nc) instead of scipy.special.nctdtr(df, nc, x)."
 kind = "wrong probability"
-typical = "some"
+typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/8344"
 fixes = ["https://github.com/scipy/scipy/pull/21728"]
 reported = 2018-01-30

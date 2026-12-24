@@ -2,9 +2,13 @@
 
 
 def sample(rng):
-    n = rng.choice([0, 1, 2, 3, 4])
-    a = [rng.randint(-5, 5) for _ in range(n)]
-    b = [rng.randint(-5, 5) for _ in range(n)]
+    n = rng.choice([0, 1, 2, 3, 5, 10])
+    has_nulls = rng.random() < 0.3
+    a = [None if (has_nulls and rng.random() < 0.25) else rng.randint(-5, 5) for _ in range(n)]
+    if rng.random() < 0.25:
+        b = list(a)
+    else:
+        b = [None if (has_nulls and rng.random() < 0.25) else rng.randint(-5, 5) for _ in range(n)]
     same_fn = rng.choice([False, False, True])
     mode = rng.choice(["vertical", "collect_all"]) if same_fn else rng.choice(["horizontal", "vertical", "collect_all"])
     same_src = rng.choice([True, True, False])

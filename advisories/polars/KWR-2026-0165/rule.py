@@ -10,31 +10,46 @@ _WIDTH = {
     "Float64": 64,
 }
 
-_PAIRS = [
-    ("Int32", "Int64"),
-    ("Int16", "Int64"),
-    ("UInt32", "UInt64"),
-    ("Float32", "Float64"),
-    ("Int64", "Int32"),
-    ("Int32", "Int32"),
-    ("Int64", "Int64"),
-    ("Float64", "Float64"),
-]
+_INT_TYPES = ["Int16", "Int32", "Int64", "UInt32", "UInt64"]
+_FLOAT_TYPES = ["Float32", "Float64"]
+
+
+def _supertype(a, b):
+    if a == b:
+        return a
+    if a.startswith("Float") and b.startswith("Float"):
+        return "Float64"
+    if a.startswith("Float") or b.startswith("Float"):
+        return None
+    if a.startswith("Int") and b.startswith("Int"):
+        return a if _WIDTH[a] >= _WIDTH[b] else b
+    if a.startswith("UInt") and b.startswith("UInt"):
+        return a if _WIDTH[a] >= _WIDTH[b] else b
+    u = a if a.startswith("UInt") else b
+    return "Int128" if u == "UInt64" else "Int64"
 
 
 def sample(rng: random.Random):
-    ldtype, rdtype = rng.choice(_PAIRS)
-    is_float = ldtype.startswith("Float") or rdtype.startswith("Float")
-    ln = rng.randint(1, 4)
-    rn = rng.randint(1, 3)
-    lk = [rng.randint(1, 9) for _ in range(ln)]
-    rk = [rng.randint(1, 9) for _ in range(rn)]
-    if is_float:
-        lk = [float(x) for x in lk]
-        rk = [float(x) for x in rk]
-    ls = [rng.choice(["a", "b", "c", "d"]) for _ in range(ln)]
-    rx = [rng.choice(["e", "f", "g"]) for _ in range(rn)]
-    ry = [rng.choice(["h", "i", "j"]) for _ in range(rn)]
+    if rng.random() < 0.25:
+        ldtype = rng.choice(_FLOAT_TYPES)
+        rdtype = rng.choice(_FLOAT_TYPES)
+    else:
+        ldtype = rng.choice(_INT_TYPES)
+        rdtype = rng.choice(_INT_TYPES)
+        if ldtype == "Int16" and rdtype == "Int32":
+            rdtype = "Int64"
+
+    nl = rng.randint(1, 5)
+    nr = rng.randint(1, 5)
+    pool = [1, 2, 3, 4, 5, 6, 7]
+    lk = [float(v) if "Float" in ldtype else v for v in (rng.choice(pool) for _ in range(nl))]
+    rk = [float(v) if "Float" in rdtype else v for v in (rng.choice(pool) for _ in range(nr))]
+
+    words = ["a", "b", "c", "d", "longer_string_12345", ""]
+    ls = [rng.choice(words) for _ in range(nl)]
+    rx = [rng.choice(words) for _ in range(nr)]
+    ry = [rng.choice(words) for _ in range(nr)]
+
     return {
         "lk": lk,
         "ls": ls,
@@ -43,20 +58,22 @@ def sample(rng: random.Random):
         "ry": ry,
         "ldtype": ldtype,
         "rdtype": rdtype,
-        "how": rng.choice(["full", "full", "full", "full", "inner", "left", "right"]),
+        "how": rng.choice(["full", "full", "full", "full", "full", "left", "right", "inner"]),
         "coalesce": rng.choice([True, True, True, True, False]),
         "unique": rng.choice([True, True, True, True, False]),
-        "engine": rng.choice([None, "streaming", "streaming", "in-memory"]),
+        "engine": rng.choice([None, "streaming", "streaming", "streaming", "in-memory"]),
     }
 
 
 def applies(p):
+    st = _supertype(p["ldtype"], p["rdtype"])
     return (
         p.get("how", "full") == "full"
         and p.get("coalesce", True) is True
         and p["unique"] is True
         and p["engine"] in (None, "streaming")
-        and _WIDTH[p["ldtype"]] < _WIDTH[p["rdtype"]]
+        and st is not None
+        and st != p["ldtype"]
     )
 
 

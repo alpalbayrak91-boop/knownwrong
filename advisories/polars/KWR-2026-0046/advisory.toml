@@ -1,15 +1,15 @@
 id = "KWR-2026-0046"
 package = "polars"
-title = "polars top_k and bottom_k on Categorical rank values by physical code instead of lexically"
+title = "top_k and bottom_k on Categorical columns rank by internal code instead of alphabetically"
 symbols = [
     "polars.Series.top_k",
     "polars.Series.bottom_k",
     "polars.Expr.top_k",
     "polars.Expr.bottom_k",
 ]
-condition = "On a Categorical Series or Expr (excluding Enum), top_k(k) or bottom_k(k) with 0 < k < len(non_null) ranks by first-appearance physical code instead of lexical order, returning wrong elements whenever the physical-code top/bottom k multiset differs from the lexical one."
-consequence = "Affected calls silently select the wrong category values; for example, top_k(2) on ['9', '1', '5', '3'] returns ['3', '5'] instead of ['9', '5']."
-workaround = "Cast to String before ranking, e.g. s.cast(pl.String).top_k(k).cast(pl.Categorical), or use top_k_by / DataFrame.top_k."
+condition = "top_k(k) or bottom_k(k) is called on a Categorical Series or expression (not Enum) with k between 1 and one less than the number of non-null values, and the first-appearance order differs from alphabetical order for those top or bottom k items."
+consequence = "The call silently returns the wrong category values; for example, top_k(2) on ['9', '1', '5', '3'] returns ['3', '5'] instead of ['9', '5']."
+workaround = "Cast to String before ranking and cast back afterward: s.cast(pl.String).top_k(k).cast(pl.Categorical), or use top_k_by or DataFrame.top_k."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28344"
