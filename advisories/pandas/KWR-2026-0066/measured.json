@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.25.2": {
    "verdict": "partial",
@@ -263,6 +263,13 @@
    "expected": "nan"
   },
   {
+   "name": "Series.kurt constant non-dyadic 0.7 n=6",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.0",
+   "expected": "nan"
+  },
+  {
    "name": "DataFrame.skew constant n=3",
    "trigger": true,
    "outcome": "wrong",
@@ -277,7 +284,7 @@
    "expected": "nan"
   },
   {
-   "name": "Rolling.kurt constant n=5",
+   "name": "Rolling.kurt constant with missing value",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-3.0",
@@ -312,7 +319,7 @@
    "expected": "nan"
   },
   {
-   "name": "Rolling.kurt non-constant spread",
+   "name": "Rolling.kurt non-constant spread with missing value",
    "trigger": false,
    "outcome": "right",
    "observed": "3.1519999999999984",

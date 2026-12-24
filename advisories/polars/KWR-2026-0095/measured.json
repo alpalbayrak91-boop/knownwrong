@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -1352,6 +1352,27 @@
    "outcome": "wrong",
    "observed": "{'dtype': 'Float64', 'values': [1.0, -1.7014118346046923e+38]}",
    "expected": "{'dtype': 'Int64', 'values': [1, None]}"
+  },
+  {
+   "name": "Series String out-of-range int",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'dtype': 'String', 'values': ['0', '3.402823669209385e+38']}",
+   "expected": "{'dtype': 'String', 'values': ['0', None]}"
+  },
+  {
+   "name": "DataFrame Boolean out-of-range int",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'dtype': 'Boolean', 'values': [False, True]}",
+   "expected": "{'dtype': 'Boolean', 'values': [False, None]}"
+  },
+  {
+   "name": "from_dicts Float64 out-of-range int",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'dtype': 'Float64', 'values': [0.0, -1.7014118346046923e+38]}",
+   "expected": "{'dtype': 'Float64', 'values': [0.0, None]}"
   },
   {
    "name": "Series Int128 MIN - 2**74 - 1",

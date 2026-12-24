@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -275,6 +275,13 @@
    "outcome": "wrong",
    "observed": "'{\"2021-01-01T00:00:00.500Z\":{\"a\":1},\"2021-01-01T00:00:01.250Z\":{\"a\":2}}'",
    "expected": "'{\"2021-01-01T00:00:00.500\":{\"a\":1},\"2021-01-01T00:00:01.250\":{\"a\":2}}'"
+  },
+  {
+   "name": "DataFrame orient=table default date_format",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "'[{\"index\":\"2020-12-28T00:00:00.000Z\",\"a\":10},{\"index\":\"2020-12-28T01:00:00.000Z\",\"a\":20}]'",
+   "expected": "'[{\"index\":\"2020-12-28T00:00:00.000\",\"a\":10},{\"index\":\"2020-12-28T01:00:00.000\",\"a\":20}]'"
   },
   {
    "name": "DataFrame datetime64 column naive, iso records",

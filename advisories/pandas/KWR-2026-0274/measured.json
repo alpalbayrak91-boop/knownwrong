@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.25.2": {
    "verdict": "partial",
@@ -275,6 +275,20 @@
    "outcome": "wrong",
    "observed": "-6.0",
    "expected": "0.5"
+  },
+  {
+   "name": "Series.mean of decimal zero and digit string",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.01",
+   "expected": "1.0"
+  },
+  {
+   "name": "Series.mean of negative zero and digit string",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-2.0",
+   "expected": "2.0"
   },
   {
    "name": "Series.mean of int and decimal string",

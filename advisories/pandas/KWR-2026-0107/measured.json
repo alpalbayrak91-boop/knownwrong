@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -133,7 +133,7 @@
    "python": "3.10.22"
   },
   "1.5.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.5.1": {
@@ -289,6 +289,13 @@
    "outcome": "wrong",
    "observed": "{'a': 1.0, 'b': 3.0}",
    "expected": "{'a': 1.0, None: 2.0, 'b': 3.0}"
+  },
+  {
+   "name": "unused category with observed=False",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "{'a': 4.0, 'b': 0.0}",
+   "expected": "{'a': 4.0, None: 2.0, 'b': 0.0}"
   },
   {
    "name": "all-NaN categorical, sum",

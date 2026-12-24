@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -61,7 +61,7 @@
    "python": "3.9.25"
   },
   "1.1.5": {
-   "verdict": "partial",
+   "verdict": "broken",
    "python": "3.9.25"
   },
   "1.2.0": {
@@ -260,49 +260,63 @@
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
-   "expected": "14.500000000000002"
+   "expected": "14.5"
   },
   {
    "name": "DataFrame.kurtosis shifted mean",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
-   "expected": "14.500000000000002"
+   "expected": "14.5"
   },
   {
    "name": "Series.skew tiny m3 with m2 above 1e-14",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
-   "expected": "2.1042001174967506"
+   "expected": "2.104200117496751"
   },
   {
    "name": "DataFrame.skew Float64 tiny m3",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
-   "expected": "2.1042001174967506"
+   "expected": "2.104200117496751"
   },
   {
    "name": "Series.kurt above 1e-14 cutoff",
    "trigger": false,
    "outcome": "right",
    "observed": "14.500000000000002",
-   "expected": "14.500000000000009"
+   "expected": "14.5"
   },
   {
    "name": "Series.skew above 1e-14 cutoff",
    "trigger": false,
    "outcome": "right",
    "observed": "2.104200117496751",
-   "expected": "2.104200117496751"
+   "expected": "2.1042001174967506"
+  },
+  {
+   "name": "Series.skew symmetric tiny m2 has true skew 0.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
+  },
+  {
+   "name": "Series.kurt Float64 fewer than 4 values is NaN",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "nan",
+   "expected": "nan"
   },
   {
    "name": "Series.kurt shifted mean, normal scale",
    "trigger": false,
    "outcome": "right",
    "observed": "14.499999999999998",
-   "expected": "14.499999999999998"
+   "expected": "14.5"
   }
  ]
 }

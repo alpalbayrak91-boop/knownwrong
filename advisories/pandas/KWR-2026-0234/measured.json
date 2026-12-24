@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "0.25.2": {
    "verdict": "broken",
@@ -185,35 +185,35 @@
    "python": "3.12.16"
   },
   "2.2.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "2.2.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "2.3.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "3.0.0": {
@@ -270,14 +270,21 @@
    "expected": "[True]"
   },
   {
-   "name": "Series fullmatch accepts an accented word",
+   "name": "Series contains case=False accepts uppercase accented word",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False]",
    "expected": "[True]"
   },
   {
-   "name": "Index match accepts an initial accented letter",
+   "name": "Series match flags=IGNORECASE accepts accented word",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[False]",
+   "expected": "[True]"
+  },
+  {
+   "name": "Series fullmatch accepts an accented word",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False]",
@@ -289,6 +296,13 @@
    "outcome": "wrong",
    "observed": "[3]",
    "expected": "[4]"
+  },
+  {
+   "name": "Series replace honors word boundary around accented letters",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "['_\u00e9']",
+   "expected": "['_']"
   },
   {
    "name": "Series contains matches Unicode digit with \\d",
@@ -305,18 +319,18 @@
    "expected": "['cafe creme', 'MullerLudenscheidt']"
   },
   {
-   "name": "count with ASCII-only data",
+   "name": "replace case=False falls back to Python regex",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4]",
-   "expected": "[4]"
+   "observed": "['caf\u00e9']",
+   "expected": "['caf\u00e9']"
   },
   {
-   "name": "literal accented pattern has no character class",
+   "name": "escaped backslash literal \\\\w is unaffected",
    "trigger": false,
    "outcome": "right",
-   "observed": "['cafe cr\u00e8me!', 'M\u00fcller']",
-   "expected": "['cafe cr\u00e8me!', 'M\u00fcller']"
+   "observed": "['X caf\u00e9']",
+   "expected": "['X caf\u00e9']"
   },
   {
    "name": "object dtype uses Unicode-aware regexes",

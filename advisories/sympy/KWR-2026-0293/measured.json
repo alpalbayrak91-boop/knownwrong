@@ -1,35 +1,35 @@
 {
- "first_affected": "1.4",
+ "first_affected": "1.7",
  "last_affected": "1.9",
  "first_fixed": "1.10",
- "oldest_measured": "1.4",
+ "oldest_measured": "1.7",
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51654007259",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51658606024",
  "releases": {
   "1.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.6": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.6.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.6.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.7": {
@@ -96,46 +96,53 @@
  "example_release": "1.9",
  "example": [
   {
-   "name": "manual, negative sine at -0.5",
+   "name": "integrate manual=True, real x, sin<0 at -0.5",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-0.20747374046217165",
    "expected": "0.20747374046217165"
   },
   {
-   "name": "manual, negative sine at -1.0",
+   "name": "manualintegrate, real x, sin<0 at -1.0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-0.11476080720641484",
    "expected": "0.11476080720641484"
   },
   {
-   "name": "manual, negative sine at -2.0",
+   "name": "Integral.doit(manual=True), real x, cos<0 at 2.0",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "0.08621549601183932",
-   "expected": "-0.08621549601183932"
+   "observed": "-0.21789087010439118",
+   "expected": "0.21789087010439118"
   },
   {
-   "name": "automatic, same point -0.5",
+   "name": "integrate manual=True, real x, k=2, sin(2x)<0 at -0.5",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.05187160994816055",
+   "expected": "0.05187160994816055"
+  },
+  {
+   "name": "automatic manual=False, real x, same point -0.5",
    "trigger": false,
    "outcome": "right",
    "observed": "0.20747374046217165",
    "expected": "0.20747374046217165"
   },
   {
-   "name": "automatic, same point -1.0",
+   "name": "manualintegrate, plain symbol x (no real=True)",
    "trigger": false,
    "outcome": "right",
    "observed": "0.11476080720641484",
    "expected": "0.11476080720641484"
   },
   {
-   "name": "automatic, same point -2.0",
+   "name": "integrate manual=True, real x, positive sin at 0.5",
    "trigger": false,
    "outcome": "right",
-   "observed": "-0.08621549601183932",
-   "expected": "-0.08621549601183932"
+   "observed": "0.20747374046217165",
+   "expected": "0.20747374046217165"
   }
  ]
 }
