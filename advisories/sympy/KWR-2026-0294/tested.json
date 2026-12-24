@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.9",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 110
+    },
+    "other": {
+     "right": 290
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "'16'",
+     "observed": "'16'",
+     "outcome": "right",
+     "payload": "{'name': 'theta', 'expr': 'theta(4+2*theta)', 'assumption': 'noncommutative', 'trans': 'ima', 'form': 'before', 'c': 4, 'k': 2, 'value': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "'80'",
+     "observed": "'80'",
+     "outcome": "right",
+     "payload": "{'name': 'y', 'expr': 'y(1+3*y)', 'assumption': 'integer', 'trans': 'im', 'form': 'before', 'c': 1, 'k': 3, 'value': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "'76'",
+     "observed": "'76'",
+     "outcome": "right",
+     "payload": "{'name': 'y', 'expr': 'y (3+4*y)', 'assumption': 'positive', 'trans': 'ima', 'form': 'before_space', 'c': 3, 'k': 4, 'value': 4}"
+    },
+    {
+     "applies": true,
+     "expected": "'35'",
+     "observed": "'35'",
+     "outcome": "right",
+     "payload": "{'name': 'theta', 'expr': 'theta (2+1*theta)', 'assumption': 'noncommutative', 'trans': 'ima', 'form': 'before_space', 'c': 2, 'k': 1, 'value': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "'1'",
+     "observed": "'1'",
+     "outcome": "right",
+     "payload": "{'name': 'x', 'expr': 'x(1)', 'assumption': 'noncommutative', 'trans': 'im', 'form': 'before', 'c': 1, 'k': 0, 'value': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "'15'",
+     "observed": "'15'",
+     "outcome": "right",
+     "payload": "{'name': 'a', 'expr': 'a (2+1*a)', 'assumption': 'positive', 'trans': 'ima', 'form': 'before_space', 'c': 2, 'k': 1, 'value': 3}"
+    }
+   ],
+   "workaround": {
+    "right": 110
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "10\n"
+  }
+ },
+ "affected": {
+  "version": "1.8",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 110
+    },
+    "other": {
+     "right": 290
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 110
+   },
+   "wrong_without_warning": 110
+  },
+  "example": {
+   "ok": true,
+   "output": "5*x\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51611489048"
+}

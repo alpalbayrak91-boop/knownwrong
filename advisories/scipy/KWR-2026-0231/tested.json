@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.13.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[7.246607732828448e-12, 3.372779602608892e-15]",
+     "observed": "[7.246607732828446e-12, 3.3727796026088912e-15]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipfian', 'a': 10, 'k': [13, 28], 'n': 58, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[4.6461298756523886e-09, 9.037593140709935e-11, 2.6361406385144947e-12]",
+     "observed": "[4.646129875652388e-09, 9.037593140709933e-11, 2.6361406385144943e-12]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipf', 'a': 8, 'k': [11, 18, 28], 'n': None, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.6361406385146546e-12]",
+     "observed": "[2.636140638514654e-12]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipfian', 'a': 8, 'k': [28], 'n': 58, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[3.185061524216248e-22, 3.60159899555708e-22, 1.1421904024159985e-20]",
+     "observed": "[3.185061524216248e-22, 3.60159899555708e-22, 1.1421904024159983e-20]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipf', 'a': 11, 'k': [90, 89, 65], 'n': None, 'a_dtype': 'int32', 'k_dtype': 'int64', 'frozen': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.363518467615659e-19, 1.7542789905254923e-21]",
+     "observed": "[1.3635184676156588e-19, 1.754278990525492e-21]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipfian', 'a': 10, 'k': [77, 119], 'n': 135, 'a_dtype': 'pyint', 'k_dtype': 'pyint', 'frozen': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.7542789905254923e-21, 4.955403946641571e-13]",
+     "observed": "[1.754278990525492e-21, 4.95540394664157e-13]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipfian', 'a': 10, 'k': [119, 17], 'n': 131, 'a_dtype': 'pyint', 'k_dtype': 'pyint', 'frozen': True}"
+    }
+   ],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "4.2324757098725727e-10\n"
+  }
+ },
+ "affected": {
+  "version": "1.13.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 94
+    },
+    "other": {
+     "right": 306
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 94
+   },
+   "wrong_without_warning": 94
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51611489048"
+}

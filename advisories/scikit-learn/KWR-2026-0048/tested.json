@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.3.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 100
+    },
+    "other": {
+     "right": 300
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 100
+   },
+   "wrong_without_warning": 100
+  },
+  "example": {
+   "ok": true,
+   "output": "1.0\n"
+  }
+ },
+ "fixed": {
+  "version": "1.4.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 100
+    },
+    "other": {
+     "right": 300
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'fbeta_score', 'y_true': [1, 2, 0, 1], 'y_pred': [2, 1, 2, 2], 'average': 'weighted', 'beta': 0.5, 'zero_division': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "0.4",
+     "observed": "0.4",
+     "outcome": "right",
+     "payload": "{'fn': 'classification_report', 'y_true': [0, 0, 0], 'y_pred': [0, 0, 1], 'average': 'macro', 'beta': 1.0, 'zero_division': 'nan'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.2",
+     "observed": "0.2",
+     "outcome": "right",
+     "payload": "{'fn': 'prfs', 'y_true': [0, 1, 0, 2, 2], 'y_pred': [1, 0, 2, 2, 0], 'average': 'weighted', 'beta': 1.0, 'zero_division': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'prfs', 'y_true': [0, 1, 2], 'y_pred': [1, 0, 1], 'average': 'micro', 'beta': 2.0, 'zero_division': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[1.0, 0.8333333333333334, 0.0]",
+     "observed": "[1.0, 0.8333333333333334, 0.0]",
+     "outcome": "right",
+     "payload": "{'fn': 'fbeta_score', 'y_true': [0, 2, 0, 1, 0], 'y_pred': [0, 1, 0, 1, 0], 'average': None, 'beta': 2.0, 'zero_division': 'nan'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.35714285714285715",
+     "observed": "0.35714285714285715",
+     "outcome": "right",
+     "payload": "{'fn': 'classification_report', 'y_true': [1, 2, 1, 0, 1, 1, 0], 'y_pred': [1, 1, 0, 2, 1, 2, 0], 'average': 'macro', 'beta': 1.0, 'zero_division': 'nan'}"
+    }
+   ],
+   "workaround": {
+    "right": 100
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "0.0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51611489048"
+}

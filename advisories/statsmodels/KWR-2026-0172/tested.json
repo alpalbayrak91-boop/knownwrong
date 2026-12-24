@@ -1,0 +1,107 @@
+{
+ "affected": {
+  "version": "0.13.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 198
+    },
+    "other": {
+     "right": 202
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 198
+   },
+   "wrong_without_warning": 198
+  },
+  "example": {
+   "ok": true,
+   "output": "first cycle fitted: [12.0, 5.0, 10.0, 20.0]\n"
+  }
+ },
+ "fixed": {
+  "version": "0.13.2",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 198
+    },
+    "other": {
+     "right": 202
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[9.87, 9.13, 7.77, 9.99, 13.24]",
+     "observed": "[9.87, 9.13, 7.77, 9.99, 13.24]",
+     "outcome": "right",
+     "payload": "{'seasonal': 'add', 'init_method': 'known', 'method': 'smooth', 'level': 10.0, 'init': [-0.13, -0.87, -2.23, -0.01, 3.24]}",
+     "warnings": [
+      "RuntimeWarning: divide by zero encountered in log",
+      "RuntimeWarning: invalid value encountered in true_divide"
+     ]
+    },
+    {
+     "expected": "[9.87, 9.13, 7.77, 9.99, 13.24]",
+     "observed": "[13.24, 9.989663, 7.769577033699999, 9.12957707599663, 9.869663118289031]",
+     "outcome": "wrong",
+     "payload": "{'seasonal': 'add', 'init_method': 'known', 'method': 'smooth', 'level': 10.0, 'init': [-0.13, -0.87, -2.23, -0.01, 3.24]}",
+     "workaround": true
+    },
+    {
+     "applies": true,
+     "expected": "[4.2667, 11.2467, 9.6867]",
+     "observed": "[4.266699999999996, 11.246699999999997, 9.686699999999997]",
+     "outcome": "right",
+     "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 8.4, 'init': [-4.1333, 2.8467, 1.2867]}"
+    },
+    {
+     "expected": "[4.2667, 11.2467, 9.6867]",
+     "observed": "[9.686699999999997, 11.246157999999996, 4.2661580541999955]",
+     "outcome": "wrong",
+     "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 8.4, 'init': [-4.1333, 2.8467, 1.2867]}",
+     "workaround": true
+    },
+    {
+     "applies": true,
+     "expected": "[20.458199999999998, 17.3124, 22.425900000000002, 23.8035]",
+     "observed": "[20.458199999999998, 17.3124, 22.425900000000002, 23.8035]",
+     "outcome": "right",
+     "payload": "{'seasonal': 'mul', 'init_method': 'known', 'method': 'smooth', 'level': 21.0, 'init': [0.9742, 0.8244, 1.0679, 1.1335]}",
+     "warnings": [
+      "RuntimeWarning: divide by zero encountered in log",
+      "RuntimeWarning: invalid value encountered in cdouble_scalars",
+      "RuntimeWarning: invalid value encountered in true_divide"
+     ]
+    },
+    {
+     "expected": "[20.458199999999998, 17.3124, 22.425900000000002, 23.8035]",
+     "observed": "[23.8035, 22.425584830536394, 17.311761965855204, 20.458050371741177]",
+     "outcome": "wrong",
+     "payload": "{'seasonal': 'mul', 'init_method': 'known', 'method': 'smooth', 'level': 21.0, 'init': [0.9742, 0.8244, 1.0679, 1.1335]}",
+     "workaround": true
+    }
+   ],
+   "workaround": {
+    "wrong": 198
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "first cycle fitted: [20.0, 10.0, 5.0, 12.0]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51611489048"
+}

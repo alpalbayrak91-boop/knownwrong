@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "2023.8.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 108
+    },
+    "other": {
+     "right": 292
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 108
+   },
+   "wrong_without_warning": 108
+  },
+  "example": {
+   "ok": true,
+   "output": "True 1\n"
+  }
+ },
+ "fixed": {
+  "version": "2023.9.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 108
+    },
+    "other": {
+     "right": 292
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'in_coords': {'bar': True, 'baz': False, 'x': True}, 'len_data_vars': 2}",
+     "observed": "{'in_coords': {'bar': True, 'baz': False, 'x': True}, 'len_data_vars': 2}",
+     "outcome": "right",
+     "payload": "{'fn': 'combine_nested', 'compat': 'minimal', 'join': 'exact', 'coords1': {'x': [0, 1, 2, 3], 'bar': 2, 'baz': 1}, 'coords2': {'x': [0, 1, 2, 3], 'bar': 2, 'baz': 'a'}, 'non_dim_1d': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}",
+     "observed": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}",
+     "outcome": "right",
+     "payload": "{'fn': 'ds.merge', 'compat': 'minimal', 'join': 'exact', 'coords1': {'x': [0, 1], 'c': [0, 0]}, 'coords2': {'x': [0, 1], 'c': [3, 0]}, 'non_dim_1d': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'in_coords': {'bar': False, 'x': True}, 'len_data_vars': 2}",
+     "observed": "{'in_coords': {'bar': False, 'x': True}, 'len_data_vars': 2}",
+     "outcome": "right",
+     "payload": "{'fn': 'combine_nested', 'compat': 'minimal', 'join': 'exact', 'coords1': {'x': [0, 1, 2], 'bar': 1}, 'coords2': {'x': [0, 1, 2], 'bar': 2}, 'non_dim_1d': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'in_coords': {'bar': False, 'baz': False, 'x': True}, 'len_data_vars': 2}",
+     "observed": "{'in_coords': {'bar': False, 'baz': False, 'x': True}, 'len_data_vars': 2}",
+     "outcome": "right",
+     "payload": "{'fn': 'xr.merge', 'compat': 'minimal', 'join': 'outer', 'coords1': {'x': [0, 1], 'bar': 1, 'baz': 1}, 'coords2': {'x': [0, 1], 'bar': 'b', 'baz': 2}, 'non_dim_1d': False}"
+    },
+    {
+     "applies": true,
+     "expected": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}",
+     "observed": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}",
+     "outcome": "right",
+     "payload": "{'fn': 'ds.merge', 'compat': 'minimal', 'join': 'exact', 'coords1': {'x': [0, 1], 'c': [1, 1]}, 'coords2': {'x': [0, 1], 'c': [1, 2]}, 'non_dim_1d': True}"
+    },
+    {
+     "applies": true,
+     "expected": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}",
+     "observed": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}",
+     "outcome": "right",
+     "payload": "{'fn': 'xr.merge', 'compat': 'minimal', 'join': 'inner', 'coords1': {'x': [0, 1, 2], 'c': [3, 1, 2]}, 'coords2': {'x': [0, 1, 2], 'c': [3, 1, 0]}, 'non_dim_1d': True}"
+    }
+   ],
+   "workaround": {
+    "right": 108
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "False 2\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51611489048"
+}

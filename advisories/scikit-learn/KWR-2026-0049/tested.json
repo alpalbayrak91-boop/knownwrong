@@ -1,0 +1,142 @@
+{
+ "fixed": {
+  "version": "1.8.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 224
+    },
+    "other": {
+     "right": 176
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'n_splits': 3, 'shuffle': True, 'seed': 83}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'n_splits': 3, 'shuffle': True, 'seed': 49}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 0, 0, 0, 0], 'groups': [0, 0, 1, 1, 2, 2, 3, 3], 'n_splits': 2, 'shuffle': True, 'seed': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'n_splits': 2, 'shuffle': True, 'seed': 29}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'n_splits': 2, 'shuffle': True, 'seed': 31}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1], 'groups': [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'n_splits': 2, 'shuffle': True, 'seed': 94}"
+    }
+   ],
+   "workaround": {
+    "right": 224
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[0.333, 0.333, 0.333]\n"
+  }
+ },
+ "affected": {
+  "version": "1.7.2",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 182,
+     "wrong": 42
+    },
+    "other": {
+     "right": 176
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'n_splits': 3, 'shuffle': True, 'seed': 83}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'n_splits': 3, 'shuffle': True, 'seed': 49}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 0, 0, 0, 0], 'groups': [0, 0, 1, 1, 2, 2, 3, 3], 'n_splits': 2, 'shuffle': True, 'seed': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'n_splits': 2, 'shuffle': True, 'seed': 29}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'groups': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'n_splits': 2, 'shuffle': True, 'seed': 31}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'y': [1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1], 'groups': [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'n_splits': 2, 'shuffle': True, 'seed': 94}"
+    }
+   ],
+   "workaround": {
+    "right": 224
+   },
+   "wrong_without_warning": 42
+  },
+  "example": {
+   "ok": true,
+   "output": "[0.667, 0.25, 0.286]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51611489048"
+}
