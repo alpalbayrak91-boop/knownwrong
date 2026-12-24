@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 152
+     "wrong": 134
     },
     "other": {
-     "right": 248
+     "right": 266
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 152
+    "right": 134
    },
-   "wrong_without_warning": 152
+   "wrong_without_warning": 134
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 152
+     "right": 134
     },
     "other": {
-     "right": 248
+     "right": 266
     }
    },
    "python": "3.14.11",
@@ -71,10 +71,10 @@
     },
     {
      "applies": true,
-     "expected": "72057594037927945",
-     "observed": "72057594037927945",
+     "expected": "-72057594037927954",
+     "observed": "-72057594037927954",
      "outcome": "right",
-     "payload": "{'container': 'DataFrame', 'value': 72057594037927945, 'unit': 'ns', 'op': 'mul', 'other': 1.0}"
+     "payload": "{'container': 'Timedelta', 'value': 36028797018963977, 'unit': 'ns', 'op': 'rmul', 'other': -2.0}"
     },
     {
      "applies": true,
@@ -85,7 +85,7 @@
     }
    ],
    "workaround": {
-    "right": 152
+    "right": 134
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "9007199254740993\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

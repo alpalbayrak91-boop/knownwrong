@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 244
+     "right": 260
     },
     "other": {
-     "right": 156
+     "right": 140
     }
    },
    "python": "3.14.11",
@@ -17,49 +17,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['2', '1']",
-     "observed": "['2', '1']",
-     "outcome": "right",
-     "payload": "{'unit': 'us', 'tz': None, 'values': ['2006-02-16', '2000-07-14', '2019-01-23', '2014-05-24'], 'groups': [1, 1, 2, 1], 'field': 'month', 'container': 'frame'}"
-    },
-    {
-     "applies": true,
-     "expected": "['2020']",
-     "observed": "['2020']",
-     "outcome": "right",
-     "payload": "{'unit': 'us', 'tz': None, 'values': ['2020-09-01'], 'groups': [0], 'field': 'year', 'container': 'frame'}"
-    },
-    {
-     "applies": true,
-     "expected": "['2011', '2007', '2017']",
-     "observed": "['2011', '2007', '2017']",
-     "outcome": "right",
-     "payload": "{'unit': 's', 'tz': 'UTC', 'values': ['2011-04-22', '2007-08-10', '2000-07-27', '2017-11-04', '2005-11-24'], 'groups': [0, 1, 1, 2, 0], 'field': 'year', 'container': 'frame'}"
-    },
-    {
-     "applies": true,
      "expected": "['8', '8']",
      "observed": "['8', '8']",
      "outcome": "right",
-     "payload": "{'unit': 'ms', 'tz': None, 'values': ['2011-08-24', '2000-08-02'], 'groups': [2, 1], 'field': 'month', 'container': 'frame'}"
+     "payload": "{'unit': 'us', 'tz': None, 'values': ['2003-08-01 12:00:00', '2013-10-25 00:00:00', '2022-08-09 23:00:00', '2007-10-04 10:00:00'], 'groups': [1, 1, 2, 1], 'field': 'month', 'container': 'frame'}"
     },
     {
      "applies": true,
-     "expected": "['17', '24']",
-     "observed": "['17', '24']",
+     "expected": "['18']",
+     "observed": "['18']",
      "outcome": "right",
-     "payload": "{'unit': 'ms', 'tz': 'Europe/Berlin', 'values': ['2007-07-17', '2011-10-12', '2014-05-22', '2017-10-24', '2000-07-26'], 'groups': [0, 0, 0, 2, 2], 'field': 'day', 'container': 'series'}"
+     "payload": "{'unit': 'ms', 'tz': 'Europe/Berlin', 'values': ['2005-02-26 17:00:00', '2008-01-27 21:00:00'], 'groups': [2, 2], 'field': 'hour', 'container': 'series'}"
     },
     {
      "applies": true,
-     "expected": "['2019', '2016', '2011']",
-     "observed": "['2019', '2016', '2011']",
+     "expected": "['3', '12']",
+     "observed": "['3', '12']",
      "outcome": "right",
-     "payload": "{'unit': 'us', 'tz': 'UTC', 'values': ['2016-07-16', '2011-07-12', '2000-09-18', '2019-10-11'], 'groups': [1, 2, 2, 0], 'field': 'year', 'container': 'frame'}"
+     "payload": "{'unit': 'us', 'tz': 'America/New_York', 'values': ['2016-03-22 08:00:00', '2020-12-10 14:00:00'], 'groups': [0, 1], 'field': 'month', 'container': 'frame'}"
+    },
+    {
+     "applies": true,
+     "expected": "['6']",
+     "observed": "['6']",
+     "outcome": "right",
+     "payload": "{'unit': 'ms', 'tz': 'Europe/Berlin', 'values': ['2012-06-14 06:00:00'], 'groups': [1], 'field': 'month', 'container': 'frame'}"
+    },
+    {
+     "applies": true,
+     "expected": "['3']",
+     "observed": "['3']",
+     "outcome": "right",
+     "payload": "{'unit': 'ms', 'tz': 'Europe/Berlin', 'values': ['2004-03-06 17:00:00'], 'groups': [0], 'field': 'month', 'container': 'series'}"
+    },
+    {
+     "applies": true,
+     "expected": "['2', '5']",
+     "observed": "['2', '5']",
+     "outcome": "right",
+     "payload": "{'unit': 'ms', 'tz': None, 'values': ['2012-02-19 17:00:00', '2007-10-03 08:00:00', '2011-05-19 17:00:00', '2003-08-09 03:00:00'], 'groups': [0, 0, 1, 0], 'field': 'month', 'container': 'frame'}"
     }
    ],
    "workaround": {
-    "right": 244
+    "right": 260
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 244
+     "wrong": 260
     },
     "other": {
-     "right": 156
+     "right": 140
     }
    },
    "python": "3.12.16",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 244
+    "right": 260
    },
-   "wrong_without_warning": 244
+   "wrong_without_warning": 259
   },
   "example": {
    "ok": true,
    "output": "[Timestamp('1970-01-01 00:00:00.000002022+0000', tz='UTC'), Timestamp('1970-01-01 00:00:00.000002023+0000', tz='UTC')]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

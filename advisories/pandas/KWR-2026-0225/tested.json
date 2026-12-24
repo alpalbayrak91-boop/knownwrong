@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 145
+     "wrong": 87
     },
     "other": {
-     "right": 255
+     "right": 313
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 145
+    "right": 87
    },
-   "wrong_without_warning": 145
+   "wrong_without_warning": 87
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 145
+     "right": 87
     },
     "other": {
-     "right": 255
+     "right": 313
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[False, False, False, False, False, False, False, False]",
-     "observed": "[False, False, False, False, False, False, False, False]",
+     "expected": "[True, True, True]",
+     "observed": "[True, True, True]",
      "outcome": "right",
-     "payload": "{'start': '2022-02-01', 'freq': '2MS', 'periods': 8, 'attr': 'is_year_start', 'clear_freq': False, 'tz': None}"
+     "payload": "{'start': '2024-07-01', 'freq': '3MS', 'periods': 3, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': 'US/Eastern'}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, True, False, False, True, False]",
+     "observed": "[False, True, False, False, True, False]",
+     "outcome": "right",
+     "payload": "{'start': '2023-12-01', 'freq': 'BMS', 'periods': 6, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, True, False, False, True, False, False, True]",
+     "observed": "[False, True, False, False, True, False, False, True]",
+     "outcome": "right",
+     "payload": "{'start': '2023-06-01', 'freq': 'MS', 'periods': 8, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': 'UTC'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True, True, True, True, True, True, True]",
+     "observed": "[True, True, True, True, True, True, True, True]",
+     "outcome": "right",
+     "payload": "{'start': '2024-04-01', 'freq': '3MS', 'periods': 8, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, False, True, False]",
+     "observed": "[False, False, True, False]",
+     "outcome": "right",
+     "payload": "{'start': '2020-02-01', 'freq': 'MS', 'periods': 4, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': 'UTC'}"
     },
     {
      "applies": true,
      "expected": "[False, False, False, False]",
      "observed": "[False, False, False, False]",
      "outcome": "right",
-     "payload": "{'start': '2020-09-01', 'freq': '3MS', 'periods': 4, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': None}"
-    },
-    {
-     "applies": true,
-     "expected": "[True, True, True, True, True, True]",
-     "observed": "[True, True, True, True, True, True]",
-     "outcome": "right",
-     "payload": "{'start': '2022-10-01', 'freq': '3MS', 'periods': 6, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': None}"
-    },
-    {
-     "applies": true,
-     "expected": "[False, True, False, False]",
-     "observed": "[False, True, False, False]",
-     "outcome": "right",
-     "payload": "{'start': '2021-09-01', 'freq': 'MS', 'periods': 4, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': None}"
-    },
-    {
-     "applies": true,
-     "expected": "[True, True, True]",
-     "observed": "[True, True, True]",
-     "outcome": "right",
-     "payload": "{'start': '2020-10-01', 'freq': '3MS', 'periods': 3, 'attr': 'is_quarter_start', 'clear_freq': False, 'tz': None}"
-    },
-    {
-     "applies": true,
-     "expected": "[False, False, True]",
-     "observed": "[False, False, True]",
-     "outcome": "right",
-     "payload": "{'start': '2022-09-01', 'freq': '2MS', 'periods': 3, 'attr': 'is_year_start', 'clear_freq': False, 'tz': 'UTC'}"
+     "payload": "{'start': '2022-06-01', 'freq': '6MS', 'periods': 4, 'attr': 'is_year_start', 'clear_freq': False, 'tz': 'UTC'}"
     }
    ],
    "workaround": {
-    "right": 145
+    "right": 87
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[True, False, False, False] [True, False, False, True]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

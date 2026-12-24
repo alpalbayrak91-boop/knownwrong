@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 52
+     "wrong": 59
     },
     "other": {
-     "right": 348
+     "right": 341
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 52
+    "right": 59
    },
-   "wrong_without_warning": 52
+   "wrong_without_warning": 59
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 52
+     "right": 59
     },
     "other": {
-     "right": 348
+     "right": 341
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "'2023-01-01T00:00:00.000000001'",
-     "observed": "'2023-01-01T00:00:00.000000001'",
+     "expected": "'1969-12-31T23:59:59.000000000+09:00'",
+     "observed": "'1969-12-31T23:59:59.000000000+09:00'",
      "outcome": "right",
-     "payload": "{'ts': '2023-01-01 00:00:00', 'ns': 1, 'spec': 'nanoseconds', 'sep': 'T', 'tz': None, 'unit': 'ns'}"
+     "payload": "{'ts': '1969-12-31 23:59:59', 'ns': 0, 'spec': 'nanoseconds', 'sep': 'T', 'tz': 'Asia/Tokyo', 'unit': 'us'}"
     },
     {
      "applies": true,
-     "expected": "'2023-06-15_12:34:56.000000001'",
-     "observed": "'2023-06-15_12:34:56.000000001'",
+     "expected": "'1969-12-31T23:59:59.000000001'",
+     "observed": "'1969-12-31T23:59:59.000000001'",
      "outcome": "right",
-     "payload": "{'ts': '2023-06-15 12:34:56', 'ns': 1, 'spec': 'nanoseconds', 'sep': '_', 'tz': None, 'unit': 'ns'}"
+     "payload": "{'ts': '1969-12-31 23:59:59', 'ns': 1, 'spec': 'nanoseconds', 'sep': 'T', 'tz': None, 'unit': 'ns'}"
     },
     {
      "applies": true,
-     "expected": "'2023-01-01 00:00:00.000000007'",
-     "observed": "'2023-01-01 00:00:00.000000007'",
+     "expected": "'1969-12-31_23:59:59.000000999+00:00'",
+     "observed": "'1969-12-31_23:59:59.000000999+00:00'",
      "outcome": "right",
-     "payload": "{'ts': '2023-01-01 00:00:00', 'ns': 7, 'spec': 'nanoseconds', 'sep': ' ', 'tz': None, 'unit': 'ns'}"
+     "payload": "{'ts': '1969-12-31 23:59:59', 'ns': 999, 'spec': 'nanoseconds', 'sep': '_', 'tz': 'UTC', 'unit': 'ns'}"
     },
     {
      "applies": true,
-     "expected": "'1969-12-31T23:59:59.000000000'",
-     "observed": "'1969-12-31T23:59:59.000000000'",
+     "expected": "'2023-01-01T00:00:00.000000007'",
+     "observed": "'2023-01-01T00:00:00.000000007'",
      "outcome": "right",
-     "payload": "{'ts': '1969-12-31 23:59:59', 'ns': 0, 'spec': 'nanoseconds', 'sep': 'T', 'tz': None, 'unit': 'us'}"
+     "payload": "{'ts': '2023-01-01 00:00:00', 'ns': 7, 'spec': 'nanoseconds', 'sep': 'T', 'tz': None, 'unit': 'ns'}"
     },
     {
      "applies": true,
-     "expected": "'2023-01-01 00:00:00.000000000'",
-     "observed": "'2023-01-01 00:00:00.000000000'",
+     "expected": "'2023-01-01T00:00:00.000000001+00:00'",
+     "observed": "'2023-01-01T00:00:00.000000001+00:00'",
      "outcome": "right",
-     "payload": "{'ts': '2023-01-01 00:00:00', 'ns': 0, 'spec': 'nanoseconds', 'sep': ' ', 'tz': None, 'unit': 's'}"
+     "payload": "{'ts': '2023-01-01 00:00:00', 'ns': 1, 'spec': 'nanoseconds', 'sep': 'T', 'tz': 'UTC', 'unit': 'ns'}"
     },
     {
      "applies": true,
-     "expected": "'2023-06-15 12:34:56.000000001+00:00'",
-     "observed": "'2023-06-15 12:34:56.000000001+00:00'",
+     "expected": "'1969-12-31_23:59:59.000000000'",
+     "observed": "'1969-12-31_23:59:59.000000000'",
      "outcome": "right",
-     "payload": "{'ts': '2023-06-15 12:34:56', 'ns': 1, 'spec': 'nanoseconds', 'sep': ' ', 'tz': 'UTC', 'unit': 'ns'}"
+     "payload": "{'ts': '1969-12-31 23:59:59', 'ns': 0, 'spec': 'nanoseconds', 'sep': '_', 'tz': None, 'unit': 'us'}"
     }
    ],
    "workaround": {
-    "right": 52
+    "right": 59
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2023-01-01T00:00:00.000000000\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

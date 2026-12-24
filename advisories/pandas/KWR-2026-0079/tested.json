@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 1,
-     "wrong": 92
+     "right": 15,
+     "wrong": 89
     },
     "other": {
-     "right": 307
+     "right": 296
     }
    },
    "python": "3.8.20",
@@ -18,16 +18,51 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[284, 234, 237, 237]",
-     "observed": "[284, 234, 237, 237]",
+     "expected": "[4, 3, 3, 3]",
+     "observed": "[4, 3, 3, 3]",
      "outcome": "right",
-     "payload": "{'op': 'get_indexer', 'idx_order': 'mono_inc_freq', 'start': '2019-02-08', 'n': 380, 'targets': [['dt', '2019-11-19'], ['date', '2019-09-30'], ['ts', '2019-10-03'], ['ts', '2019-10-03']]}"
+     "payload": "{'op': 'df_reindex', 'idx_order': 'mono_inc_freq', 'start': '2019-09-04', 'n': 5, 'targets': [['dt', '2019-09-08'], ['date', '2019-09-07'], ['date', '2019-09-07'], ['date', '2019-09-07']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 1, 2]",
+     "observed": "[2, 1, 2]",
+     "outcome": "right",
+     "payload": "{'op': 'get_indexer', 'idx_order': 'mono_dec_nofreq', 'start': '2019-11-03', 'n': 3, 'targets': [['dt', '2019-11-03'], ['ts', '2019-11-05'], ['date', '2019-11-03']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 0, 0, 0]",
+     "observed": "[1, 0, 0, 0]",
+     "outcome": "right",
+     "payload": "{'op': 'df_reindex', 'idx_order': 'mono_dec_nofreq', 'start': '2019-09-11', 'n': 3, 'targets': [['ts', '2019-09-13'], ['date', '2019-09-15'], ['date', '2019-09-15'], ['date', '2019-09-15']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[4, 0, 4]",
+     "observed": "[4, 0, 4]",
+     "outcome": "right",
+     "payload": "{'op': 'get_indexer_for', 'idx_order': 'mono_inc_freq', 'start': '2019-11-04', 'n': 5, 'targets': [['ts', '2019-11-08'], ['date', '2019-11-04'], ['dt', '2019-11-08']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 0, 0, 1]",
+     "observed": "[2, 0, 0, 1]",
+     "outcome": "right",
+     "payload": "{'op': 'df_reindex', 'idx_order': 'mono_inc_freq', 'start': '2019-02-18', 'n': 3, 'targets': [['dt', '2019-02-20'], ['ts', '2019-02-18'], ['date', '2019-02-18'], ['date', '2019-02-19']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[None, 2, 0]",
+     "observed": "[None, 2, 0]",
+     "outcome": "right",
+     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_dec_nofreq', 'start': '2019-06-18', 'n': 3, 'targets': [['ts', '2019-06-08'], ['date', '2019-06-18'], ['dt', '2019-06-22']]}"
     }
    ],
    "workaround": {
-    "right": 93
+    "right": 104
    },
-   "wrong_without_warning": 92
+   "wrong_without_warning": 89
   },
   "example": {
    "ok": true,
@@ -40,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 93
+     "right": 104
     },
     "other": {
-     "right": 307
+     "right": 296
     }
    },
    "python": "3.8.20",
@@ -52,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[17, 301, 201]",
-     "observed": "[17, 301, 201]",
+     "expected": "[25, None, 14]",
+     "observed": "[25, None, 14]",
      "outcome": "right",
-     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_inc_nofreq', 'start': '2019-05-19', 'n': 477, 'targets': [['dt', '2019-06-22'], ['date', '2021-01-10'], ['dt', '2020-06-24']]}"
+     "payload": "{'op': 'df_reindex', 'idx_order': 'mono_inc_nofreq', 'start': '2019-12-01', 'n': 26, 'targets': [['dt', '2020-01-20'], ['dt', '2019-11-21'], ['date', '2019-12-29']]}"
     },
     {
      "applies": true,
-     "expected": "[323, 294, 345]",
-     "observed": "[323, 294, 345]",
+     "expected": "[4, 3, 3, 3]",
+     "observed": "[4, 3, 3, 3]",
      "outcome": "right",
-     "payload": "{'op': 'get_indexer_for', 'idx_order': 'dup', 'start': '2019-11-01', 'n': 451, 'targets': [['ts', '2021-08-06'], ['date', '2021-06-09'], ['dt', '2021-09-19']]}"
+     "payload": "{'op': 'df_reindex', 'idx_order': 'mono_inc_freq', 'start': '2019-09-04', 'n': 5, 'targets': [['dt', '2019-09-08'], ['date', '2019-09-07'], ['date', '2019-09-07'], ['date', '2019-09-07']]}"
     },
     {
      "applies": true,
-     "expected": "[-1, 144, 205]",
-     "observed": "[-1, 144, 205]",
+     "expected": "[2, 1, 2]",
+     "observed": "[2, 1, 2]",
      "outcome": "right",
-     "payload": "{'op': 'get_indexer_for', 'idx_order': 'dup', 'start': '2019-08-01', 'n': 433, 'targets': [['nat', None], ['dt', '2020-05-13'], ['date', '2020-09-12']]}"
+     "payload": "{'op': 'get_indexer', 'idx_order': 'mono_dec_nofreq', 'start': '2019-11-03', 'n': 3, 'targets': [['dt', '2019-11-03'], ['ts', '2019-11-05'], ['date', '2019-11-03']]}"
     },
     {
      "applies": true,
-     "expected": "[234, 234, 141, None]",
-     "observed": "[234, 234, 141, None]",
+     "expected": "[1, 1, 1, 0]",
+     "observed": "[1, 1, 1, 0]",
      "outcome": "right",
-     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_dec_nofreq', 'start': '2019-10-18', 'n': 379, 'targets': [['ts', '2020-08-01'], ['date', '2020-08-01'], ['ts', '2021-02-03'], ['dt', '2019-10-08']]}"
+     "payload": "{'op': 'get_indexer', 'idx_order': 'mono_inc_nofreq', 'start': '2019-12-02', 'n': 3, 'targets': [['dt', '2019-12-04'], ['date', '2019-12-04'], ['date', '2019-12-04'], ['date', '2019-12-02']]}"
     },
     {
      "applies": true,
-     "expected": "[-1, 340]",
-     "observed": "[-1, 340]",
+     "expected": "[None, 8, 7, None]",
+     "observed": "[None, 8, 7, None]",
      "outcome": "right",
-     "payload": "{'op': 'get_indexer_for', 'idx_order': 'nonmono', 'start': '2019-02-17', 'n': 433, 'targets': [['dt', '2019-02-07'], ['date', '2020-12-26']]}"
+     "payload": "{'op': 'df_reindex', 'idx_order': 'mono_inc_freq', 'start': '2019-02-19', 'n': 26, 'targets': [['nat', None], ['ts', '2019-02-27'], ['date', '2019-02-26'], ['ts', '2019-02-09']]}"
     },
     {
      "applies": true,
-     "expected": "[369, 161, None, 279]",
-     "observed": "[369, 161, None, 279]",
+     "expected": "[1, 2, 1, 2, 3, 3]",
+     "observed": "[1, 2, 1, 2, 3, 3]",
      "outcome": "right",
-     "payload": "{'op': 'series_reindex', 'idx_order': 'mono_inc_freq', 'start': '2019-03-07', 'n': 386, 'targets': [['dt', '2020-03-10'], ['date', '2019-08-15'], ['nat', None], ['dt', '2019-12-11']]}"
+     "payload": "{'op': 'get_indexer_for', 'idx_order': 'dup', 'start': '2019-03-19', 'n': 5, 'targets': [['ts', '2019-03-21'], ['date', '2019-03-21'], ['dt', '2019-03-23'], ['date', '2019-03-23']]}"
     }
    ],
    "workaround": {
-    "right": 93
+    "right": 104
    },
    "wrong_without_warning": 0
   },
@@ -103,5 +138,5 @@
    "output": "[0, 1]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

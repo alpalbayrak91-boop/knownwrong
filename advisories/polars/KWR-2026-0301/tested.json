@@ -5,8 +5,8 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 18,
-     "wrong": 124
+     "right": 16,
+     "wrong": 126
     },
     "other": {
      "right": 258
@@ -18,17 +18,10 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
-     "observed": "[['A', 'B', 'C', 'D', 'E'], [0, 1, 2, 3, 4]]",
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C', 'D', 'E'], 'values': [0, 1, 2, 3, 4], 'expr': 'arange', 'mode': 'keep_none'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[1, 2, 3], [0, 1, 2]]",
-     "observed": "[[1, 2, 3], [0, 1, 2]]",
-     "outcome": "right",
-     "payload": "{'keys': [1, 2, 3], 'values': [0, 1, 2], 'expr': 'lit_explode', 'mode': 'default'}"
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'int_range', 'mode': 'default'}"
     },
     {
      "applies": true,
@@ -46,10 +39,17 @@
     },
     {
      "applies": true,
-     "expected": "[[1, 2], [0, 1]]",
-     "observed": "[[1, 2], [0, 1]]",
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
      "outcome": "right",
-     "payload": "{'keys': [1, 2], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'default'}"
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'keep_none'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'int_range', 'mode': 'subset_a'}"
     },
     {
      "applies": true,
@@ -62,11 +62,11 @@
    "workaround": {
     "right": 142
    },
-   "wrong_without_warning": 124
+   "wrong_without_warning": 126
   },
   "example": {
    "ok": true,
-   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [20, 30, 10, 50, 40]}\n"
+   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [40, 20, 50, 30, 10]}\n"
   }
  },
  "fixed": {
@@ -138,5 +138,5 @@
    "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [10, 20, 30, 40, 50]}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

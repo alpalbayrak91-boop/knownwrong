@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 145
+     "wrong": 140
     },
     "other": {
-     "right": 255
+     "right": 260
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 145
+    "right": 140
    },
-   "wrong_without_warning": 145
+   "wrong_without_warning": 140
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 145
+     "right": 140
     },
     "other": {
-     "right": 255
+     "right": 260
     }
    },
    "python": "3.14.11",
@@ -57,35 +57,35 @@
     },
     {
      "applies": true,
-     "expected": "{'t': {'0': 1276135810000000}, 'v': {'0': 12}}",
-     "observed": "{'t': {'0': 1276135810000000}, 'v': {'0': 12}}",
+     "expected": "[[1650580408228000000, 12]]",
+     "observed": "[[1650580408228000000, 12]]",
      "outcome": "right",
-     "payload": "{'obj': 'df', 'where': 'col', 'ts': '2010-06-10T02:10:10', 'unit': 's', 'tz': None, 'orient': 'columns', 'date_format': 'epoch', 'date_unit': 'us'}"
+     "payload": "{'obj': 'df', 'where': 'col', 'ts': '2022-04-21T22:33:28.228', 'unit': 'ms', 'tz': None, 'orient': 'values', 'date_format': 'epoch', 'date_unit': 'ns'}"
     },
     {
      "applies": true,
-     "expected": "{'0': 1178838626000}",
-     "observed": "{'0': 1178838626000}",
+     "expected": "{'t': {'0': 1108353176828247}, 'v': {'0': 12}}",
+     "observed": "{'t': {'0': 1108353176828247}, 'v': {'0': 12}}",
      "outcome": "right",
-     "payload": "{'obj': 'series', 'where': 'col', 'ts': '2007-05-10T23:10:26', 'unit': 's', 'tz': None, 'orient': 'index', 'date_format': 'epoch', 'date_unit': 'ms'}"
+     "payload": "{'obj': 'df', 'where': 'col', 'ts': '2005-02-14T03:52:56.828247', 'unit': 'us', 'tz': None, 'orient': 'columns', 'date_format': 'epoch', 'date_unit': 'us'}"
     },
     {
      "applies": true,
-     "expected": "{'1725279142000000000': 12}",
-     "observed": "{'1725279142000000000': 12}",
+     "expected": "{'0': 1136108798}",
+     "observed": "{'0': 1136108798}",
      "outcome": "right",
-     "payload": "{'obj': 'series', 'where': 'index', 'ts': '2024-09-02T12:12:22', 'unit': 's', 'tz': None, 'orient': 'index', 'date_format': 'epoch', 'date_unit': 'ns'}"
+     "payload": "{'obj': 'series', 'where': 'col', 'ts': '2006-01-01T09:46:38.335807', 'unit': 'us', 'tz': 'UTC', 'orient': 'index', 'date_format': 'epoch', 'date_unit': 's'}"
     },
     {
      "applies": true,
-     "expected": "{'name': None, 'index': [1383569975352], 'data': [12]}",
-     "observed": "{'name': None, 'index': [1383569975352], 'data': [12]}",
+     "expected": "{'name': None, 'index': [0], 'data': [1549695039]}",
+     "observed": "{'name': None, 'index': [0], 'data': [1549695039]}",
      "outcome": "right",
-     "payload": "{'obj': 'series', 'where': 'index', 'ts': '2013-11-04T12:59:35.352', 'unit': 'ms', 'tz': None, 'orient': 'split', 'date_format': 'epoch', 'date_unit': 'ms'}"
+     "payload": "{'obj': 'series', 'where': 'col', 'ts': '2019-02-09T06:50:39.815707', 'unit': 'us', 'tz': 'UTC', 'orient': 'split', 'date_format': 'epoch', 'date_unit': 's'}"
     }
    ],
    "workaround": {
-    "right": 145
+    "right": 140
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "{\"clicks\":{\"1709283600000\":42,\"1709370000000\":57}}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

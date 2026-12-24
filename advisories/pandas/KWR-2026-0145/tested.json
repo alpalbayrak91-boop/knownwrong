@@ -5,50 +5,20 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 4,
-     "wrong": 133
+     "wrong": 114
     },
     "other": {
-     "right": 263
+     "right": 286
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [
-    {
-     "applies": true,
-     "expected": "{'index': ['b', 'a'], 'columns': ['x', 'w'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
-     "observed": "{'index': ['b', 'a'], 'columns': ['x', 'w'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
-     "outcome": "right",
-     "payload": "{'rows': ['b', 'b', 'a', 'a'], 'cols': ['x', 'w', 'x', 'w'], 'vals': [1.0, 2.0, 3.0, 4.0], 'level': -1, 'sort': False, 'container': 'Series'}"
-    },
-    {
-     "applies": true,
-     "expected": "{'index': ['b', 'a'], 'columns': ['w', 'x'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
-     "observed": "{'index': ['b', 'a'], 'columns': ['w', 'x'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
-     "outcome": "right",
-     "payload": "{'rows': ['b', 'b', 'a', 'a'], 'cols': ['w', 'x', 'w', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0], 'level': -1, 'sort': False, 'container': 'Series'}"
-    },
-    {
-     "applies": true,
-     "expected": "{'index': ['b', 'c', 'a', 'd'], 'columns': ['w', 'x'], 'values': [[1.0, None], [2.0, None], [3.0, None], [None, 4.0]]}",
-     "observed": "{'index': ['b', 'c', 'a', 'd'], 'columns': ['w', 'x'], 'values': [[1.0, None], [2.0, None], [3.0, None], [None, 4.0]]}",
-     "outcome": "right",
-     "payload": "{'rows': ['b', 'c', 'a', 'd'], 'cols': ['w', 'w', 'w', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0], 'level': -1, 'sort': False, 'container': 'DataFrame'}"
-    },
-    {
-     "applies": true,
-     "expected": "{'index': ['w', 'y', 'x', 'z'], 'columns': ['a', 'b', 'c'], 'values': [[1.0, 2.0, None], [3.0, None, None], [4.0, None, None], [None, None, 5.0]]}",
-     "observed": "{'index': ['w', 'y', 'x', 'z'], 'columns': ['a', 'b', 'c'], 'values': [[1.0, 2.0, None], [3.0, None, None], [4.0, None, None], [None, None, 5.0]]}",
-     "outcome": "right",
-     "payload": "{'rows': ['a', 'b', 'a', 'a', 'c'], 'cols': ['w', 'w', 'y', 'x', 'z'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0], 'level': 0, 'sort': False, 'container': 'DataFrame'}"
-    }
-   ],
+   "unexpected": [],
    "workaround": {
-    "right": 137
+    "right": 114
    },
-   "wrong_without_warning": 133
+   "wrong_without_warning": 114
   },
   "example": {
    "ok": true,
@@ -61,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 137
+     "right": 114
     },
     "other": {
-     "right": 263
+     "right": 286
     }
    },
    "python": "3.14.11",
@@ -73,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'index': ['b', 'a'], 'columns': ['y', 'x', 'w'], 'values': [[1.0, 4.0, 5.0], [None, 2.0, 3.0]]}",
-     "observed": "{'index': ['b', 'a'], 'columns': ['y', 'x', 'w'], 'values': [[1.0, 4.0, 5.0], [None, 2.0, 3.0]]}",
+     "expected": "{'index': ['East', 'West', 'North'], 'columns': ['y', 'w', 'x'], 'values': [[1.0, None, None], [None, 2.0, None], [None, None, 3.0]]}",
+     "observed": "{'index': ['East', 'West', 'North'], 'columns': ['y', 'w', 'x'], 'values': [[1.0, None, None], [None, 2.0, None], [None, None, 3.0]]}",
      "outcome": "right",
-     "payload": "{'rows': ['b', 'a', 'a', 'b', 'b'], 'cols': ['y', 'x', 'w', 'x', 'w'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0], 'level': -1, 'sort': False, 'container': 'Series'}"
+     "payload": "{'rows': ['East', 'West', 'North'], 'cols': ['y', 'w', 'x'], 'vals': [1.0, 2.0, 3.0], 'level': 1, 'sort': False, 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['w', 'x'], 'columns': ['a', 'b', 'c', 'd'], 'values': [[1.0, None, 3.0, None], [5.0, 2.0, None, 4.0]]}",
-     "observed": "{'index': ['w', 'x'], 'columns': ['a', 'b', 'c', 'd'], 'values': [[1.0, None, 3.0, None], [5.0, 2.0, None, 4.0]]}",
+     "expected": "{'index': ['West', 'East'], 'columns': ['w', 'x', 'z', 'y'], 'values': [[1.0, 3.0, 4.0, 6.0], [2.0, 8.0, 7.0, 5.0]]}",
+     "observed": "{'index': ['West', 'East'], 'columns': ['w', 'x', 'z', 'y'], 'values': [[1.0, 3.0, 4.0, 6.0], [2.0, 8.0, 7.0, 5.0]]}",
      "outcome": "right",
-     "payload": "{'rows': ['a', 'b', 'c', 'd', 'a'], 'cols': ['w', 'x', 'w', 'x', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0], 'level': 0, 'sort': False, 'container': 'Series'}"
+     "payload": "{'rows': ['West', 'East', 'West', 'West', 'East', 'West', 'East', 'East'], 'cols': ['w', 'w', 'x', 'z', 'y', 'y', 'z', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0], 'level': -1, 'sort': False, 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['x', 'w', 'z', 'y'], 'columns': ['d', 'c', 'a', 'b'], 'values': [[1.0, None, None, None], [7.0, 2.0, None, 6.0], [3.0, None, 5.0, 8.0], [None, 4.0, None, None]]}",
-     "observed": "{'index': ['x', 'w', 'z', 'y'], 'columns': ['d', 'c', 'a', 'b'], 'values': [[1.0, None, None, None], [7.0, 2.0, None, 6.0], [3.0, None, 5.0, 8.0], [None, 4.0, None, None]]}",
+     "expected": "{'index': ['Rural', 'Other', 'Suburban', 'Urban'], 'columns': ['a', 'b'], 'values': [[1.0, 3.0], [None, 2.0], [4.0, 7.0], [5.0, 6.0]]}",
+     "observed": "{'index': ['Rural', 'Other', 'Suburban', 'Urban'], 'columns': ['a', 'b'], 'values': [[1.0, 3.0], [None, 2.0], [4.0, 7.0], [5.0, 6.0]]}",
      "outcome": "right",
-     "payload": "{'rows': ['d', 'c', 'd', 'c', 'a', 'b', 'd', 'b'], 'cols': ['x', 'w', 'z', 'y', 'z', 'w', 'w', 'z'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0], 'level': 0, 'sort': False, 'container': 'DataFrame'}"
+     "payload": "{'rows': ['a', 'b', 'b', 'a', 'a', 'b', 'b'], 'cols': ['Rural', 'Other', 'Rural', 'Suburban', 'Urban', 'Urban', 'Suburban'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], 'level': 0, 'sort': False, 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['b', 'a'], 'columns': ['w', 'y', 'x'], 'values': [[1.0, 3.0, 6.0], [5.0, 2.0, 4.0]]}",
-     "observed": "{'index': ['b', 'a'], 'columns': ['w', 'y', 'x'], 'values': [[1.0, 3.0, 6.0], [5.0, 2.0, 4.0]]}",
+     "expected": "{'index': ['e', 'z', '2'], 'columns': ['y', 'w', 'x'], 'values': [[1.0, 4.0, None], [2.0, 3.0, 6.0], [7.0, 8.0, 5.0]]}",
+     "observed": "{'index': ['e', 'z', '2'], 'columns': ['y', 'w', 'x'], 'values': [[1.0, 4.0, None], [2.0, 3.0, 6.0], [7.0, 8.0, 5.0]]}",
      "outcome": "right",
-     "payload": "{'rows': ['b', 'a', 'b', 'a', 'a', 'b'], 'cols': ['w', 'y', 'y', 'x', 'w', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0], 'level': -1, 'sort': False, 'container': 'Series'}"
+     "payload": "{'rows': ['e', 'z', 'z', 'e', '2', 'z', '2', '2'], 'cols': ['y', 'y', 'w', 'w', 'x', 'x', 'y', 'w'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0], 'level': 1, 'sort': False, 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['b', 'a'], 'columns': ['x', 'w'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
-     "observed": "{'index': ['b', 'a'], 'columns': ['x', 'w'], 'values': [[1.0, 2.0], [3.0, 4.0]]}",
+     "expected": "{'index': ['w', 'x', 'y'], 'columns': ['2', 'z', 'e'], 'values': [[1.0, 2.0, 4.0], [7.0, 3.0, 5.0], [6.0, None, None]]}",
+     "observed": "{'index': ['w', 'x', 'y'], 'columns': ['2', 'z', 'e'], 'values': [[1.0, 2.0, 4.0], [7.0, 3.0, 5.0], [6.0, None, None]]}",
      "outcome": "right",
-     "payload": "{'rows': ['b', 'b', 'a', 'a'], 'cols': ['x', 'w', 'x', 'w'], 'vals': [1.0, 2.0, 3.0, 4.0], 'level': -1, 'sort': False, 'container': 'Series'}"
+     "payload": "{'rows': ['2', 'z', 'z', 'e', 'e', '2', '2'], 'cols': ['w', 'w', 'x', 'w', 'x', 'y', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], 'level': 0, 'sort': False, 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['w', 'x'], 'columns': ['a', 'c', 'b'], 'values': [[1.0, 2.0, None], [3.0, 5.0, 4.0]]}",
-     "observed": "{'index': ['w', 'x'], 'columns': ['a', 'c', 'b'], 'values': [[1.0, 2.0, None], [3.0, 5.0, 4.0]]}",
+     "expected": "{'index': ['East', 'West'], 'columns': ['x', 'w'], 'values': [[1.0, 3.0], [None, 2.0]]}",
+     "observed": "{'index': ['East', 'West'], 'columns': ['x', 'w'], 'values': [[1.0, 3.0], [None, 2.0]]}",
      "outcome": "right",
-     "payload": "{'rows': ['a', 'c', 'a', 'b', 'c'], 'cols': ['w', 'w', 'x', 'x', 'x'], 'vals': [1.0, 2.0, 3.0, 4.0, 5.0], 'level': 0, 'sort': False, 'container': 'Series'}"
+     "payload": "{'rows': ['East', 'West', 'East'], 'cols': ['x', 'w', 'w'], 'vals': [1.0, 2.0, 3.0], 'level': -1, 'sort': False, 'container': 'DataFrame'}"
     }
    ],
    "workaround": {
-    "right": 137
+    "right": 114
    },
    "wrong_without_warning": 0
   },
@@ -124,5 +94,5 @@
    "output": "         Q2    Q1\nWest  120.0  80.0\nEast  110.0  95.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

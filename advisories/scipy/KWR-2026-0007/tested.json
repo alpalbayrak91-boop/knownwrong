@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.17.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 186
+    },
+    "other": {
+     "right": 214
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 186
+   },
+   "wrong_without_warning": 186
+  },
+  "example": {
+   "ok": true,
+   "output": "[[ 2. -6.  4.]\n [ 2.  2.  0.]]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.17.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 186
+    },
+    "other": {
+     "right": 214
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "{'b': [[0.5, -1.5], [0.5, 0.0]], 'a': [1.0, -2.0, 0.0]}",
+     "observed": "{'b': [[0.5, -1.5], [0.5, 0.0]], 'a': [1.0, -2.0, 0.0]}",
+     "outcome": "right",
+     "payload": "{'z': [[3.0], [0.0]], 'p': [2.0, 0.0], 'k': 0.5, 'dtype': 'float64', 'fn': 'zpk2tf'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'d': [-2.5, -2.5]}",
+     "observed": "{'d': [-2.5, -2.5]}",
+     "outcome": "right",
+     "payload": "{'z': [[1.0, 3.0, 2.0], [-2.0, -1.0, -1.0]], 'p': [1.0, 0.0, 3.0], 'k': -2.5, 'dtype': 'float32', 'fn': 'zpk2ss'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'d': [-2.5]}",
+     "observed": "{'d': [-2.5]}",
+     "outcome": "right",
+     "payload": "{'z': [[1.0]], 'p': [3.0], 'k': -2.5, 'dtype': 'float32', 'fn': 'zpk2ss'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'b': [[2.5, -10.0, 7.5], [2.5, -5.0, 2.5], [2.5, -5.0, 0.0]], 'a': [1.0, 2.0]}",
+     "observed": "{'b': [[2.5, -10.0, 7.5], [2.5, -5.0, 2.5], [2.5, -5.0, 0.0]], 'a': [1.0, 2.0]}",
+     "outcome": "right",
+     "payload": "{'z': [[3.0, 1.0], [1.0, 1.0], [0.0, 2.0]], 'p': [-2.0], 'k': 2.5, 'dtype': 'float64', 'fn': 'zpk2tf'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'d': [-2.5, -2.5, -2.5]}",
+     "observed": "{'d': [-2.5, -2.5, -2.5]}",
+     "outcome": "right",
+     "payload": "{'z': [[3.0], [1.0], [-2.0]], 'p': [0.0], 'k': -2.5, 'dtype': 'float32', 'fn': 'zpk2ss'}"
+    },
+    {
+     "applies": true,
+     "expected": "{'b': [[-0.5, -0.0, 1.5, -1.0]], 'a': [1.0, -3.0]}",
+     "observed": "{'b': [[-0.5, -0.0, 1.5, -1.0]], 'a': [1.0, -3.0]}",
+     "outcome": "right",
+     "payload": "{'z': [[1.0, 1.0, -2.0]], 'p': [3.0], 'k': -0.5, 'dtype': 'float64', 'fn': 'zpk2tf'}"
+    }
+   ],
+   "workaround": {
+    "right": 186
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[[ 2.5 -7.5  5. ]\n [ 2.5  2.5  0. ]]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+}

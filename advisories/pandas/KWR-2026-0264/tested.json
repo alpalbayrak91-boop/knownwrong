@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 88
+     "wrong": 67
     },
     "other": {
-     "right": 312
+     "right": 333
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 88
+    "right": 67
    },
-   "wrong_without_warning": 88
+   "wrong_without_warning": 67
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 88
+     "right": 67
     },
     "other": {
-     "right": 312
+     "right": 333
     }
    },
    "python": "3.14.11",
@@ -46,46 +46,46 @@
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'values': ['k1', 'k2', 'k3', 'k4', 'k5', 'k6'], 'dtype': 'object', 'start': 1, 'stop': 1, 'step': 1, 'prime': 'is_monotonic_increasing', 'check': 'is_monotonic_decreasing', 'do_copy': False}"
+     "payload": "{'values': [1, 2, 3, 4, 5, 6], 'dtype': 'Int64', 'start': 1, 'stop': 1, 'step': 1, 'prime': 'is_monotonic_increasing', 'check': 'is_monotonic_decreasing', 'do_copy': False}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'values': [3, 3, 3, 2, 2, 2], 'dtype': 'int64', 'start': 2, 'stop': 3, 'step': 2, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': False}"
+     "payload": "{'values': [3, 3, 2, 2], 'dtype': 'int64', 'start': 2, 'stop': 3, 'step': 2, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': False}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'values': [2, 2, 2, 2], 'dtype': 'int64', 'start': 4, 'stop': 3, 'step': 1, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': False}"
+     "payload": "{'values': [3, 3, 2, 1], 'dtype': 'int64', 'start': 3, 'stop': 3, 'step': 1, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'values': [1, 2, 3, 4, 5], 'dtype': 'Int64', 'start': 0, 'stop': 1, 'step': 1, 'prime': 'is_monotonic_decreasing', 'check': 'is_monotonic_decreasing', 'do_copy': False}"
+     "payload": "{'values': ['k1', 'k1', 'k1', 'k2', 'k3', 'k3'], 'dtype': 'object', 'start': 2, 'stop': 1, 'step': 1, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'values': [1, 1, 1, 1, 1], 'dtype': 'int64', 'start': 2, 'stop': 1, 'step': 1, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': False}"
+     "payload": "{'values': [2.0, 3.0], 'dtype': 'float64', 'start': 2, 'stop': 2, 'step': 2, 'prime': 'is_monotonic_increasing', 'check': 'is_monotonic_decreasing', 'do_copy': False}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'values': [3, 3, 3, 2, 2, 2], 'dtype': 'int64', 'start': 5, 'stop': 1, 'step': 1, 'prime': 'is_monotonic_decreasing', 'check': 'is_monotonic_increasing', 'do_copy': True}"
+     "payload": "{'values': [3, 3, 3, 3, 3], 'dtype': 'Int64', 'start': 1, 'stop': 1, 'step': 2, 'prime': 'is_unique', 'check': 'is_unique', 'do_copy': False}"
     }
    ],
    "workaround": {
-    "right": 88
+    "right": 67
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "True\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

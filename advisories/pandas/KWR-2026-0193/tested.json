@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 79
+     "wrong": 56
     },
     "other": {
-     "right": 321
+     "right": 344
     }
    },
    "python": "3.8.20",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 79
+    "right": 56
    },
-   "wrong_without_warning": 79
+   "wrong_without_warning": 56
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 79
+     "right": 56
     },
     "other": {
-     "right": 321
+     "right": 344
     }
    },
    "python": "3.8.20",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "73.5",
-     "observed": "73.5",
+     "expected": "'X'",
+     "observed": "'X'",
      "outcome": "right",
-     "payload": "{'dtype': 'float64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'loc_mask', 'write': 'at', 'read': 'to_numpy', 'old': 4.5, 'new': 73.5}"
+     "payload": "{'dtype': 'object', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'iloc_list', 'write': 'at', 'read': 'to_numpy', 'old': 'a', 'new': 'X'}"
     },
     {
      "applies": true,
-     "expected": "81.5",
-     "observed": "81.5",
+     "expected": "'Z'",
+     "observed": "'Z'",
      "outcome": "right",
-     "payload": "{'dtype': 'float64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'loc_mask', 'write': 'at', 'read': 'to_numpy', 'old': 4.5, 'new': 81.5}"
+     "payload": "{'dtype': 'object', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'take', 'write': 'at', 'read': 'to_numpy', 'old': 'c', 'new': 'Z'}"
     },
     {
      "applies": true,
-     "expected": "64.5",
-     "observed": "64.5",
+     "expected": "True",
+     "observed": "True",
      "outcome": "right",
-     "payload": "{'dtype': 'float64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'iloc_list', 'write': 'at', 'read': 'iloc', 'old': 5.5, 'new': 64.5}"
+     "payload": "{'dtype': 'bool', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'loc_mask', 'write': 'at', 'read': 'iloc', 'old': False, 'new': True}"
     },
     {
      "applies": true,
-     "expected": "66.0",
-     "observed": "66.0",
+     "expected": "'X'",
+     "observed": "'X'",
      "outcome": "right",
-     "payload": "{'dtype': 'int64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'take', 'write': 'at', 'read': 'iloc', 'old': 1, 'new': 66}"
+     "payload": "{'dtype': 'object', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'iloc_list', 'write': 'at', 'read': 'iloc', 'old': 'a', 'new': 'X'}"
     },
     {
      "applies": true,
-     "expected": "70.5",
-     "observed": "70.5",
+     "expected": "12.0",
+     "observed": "12.0",
      "outcome": "right",
-     "payload": "{'dtype': 'float64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'loc_mask', 'write': 'at', 'read': 'iloc', 'old': 1.5, 'new': 70.5}"
+     "payload": "{'dtype': 'int64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'loc_mask', 'write': 'at', 'read': 'iloc', 'old': 4, 'new': 12}"
     },
     {
      "applies": true,
-     "expected": "63.0",
-     "observed": "63.0",
+     "expected": "27.5",
+     "observed": "27.5",
      "outcome": "right",
-     "payload": "{'dtype': 'int64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'mask', 'write': 'at', 'read': 'iloc', 'old': 3, 'new': 63}"
+     "payload": "{'dtype': 'float64', 'split': True, 'diff_dtype': False, 'cache': True, 'trigger': 'take', 'write': 'at', 'read': 'iloc', 'old': 5.5, 'new': 27.5}"
     }
    ],
    "workaround": {
-    "right": 79
+    "right": 56
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "shipped\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

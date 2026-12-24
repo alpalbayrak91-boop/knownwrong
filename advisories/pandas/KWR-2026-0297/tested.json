@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 84
+     "wrong": 51
     },
     "other": {
-     "right": 316
+     "right": 349
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 84
+    "right": 51
    },
-   "wrong_without_warning": 84
+   "wrong_without_warning": 51
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 84
+     "right": 51
     },
     "other": {
-     "right": 316
+     "right": 349
     }
    },
    "python": "3.9.25",
@@ -46,46 +46,46 @@
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'freq': 'month_end', 'n_left': 3, 'n_right': 3, 'drop_freq': False, 'start_left': 0, 'start_right': 7, 'len_left': 4, 'len_right': 3, 'tz': 'UTC', 'sort': None}"
+     "payload": "{'freq': 'bday', 'n_left': 3, 'n_right': 3, 'drop_freq': False, 'start_left': 5, 'start_right': 7, 'len_left': 5, 'len_right': 4, 'tz': 'US/Eastern', 'sort': None}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'freq': 'bday', 'n_left': 2, 'n_right': 2, 'drop_freq': False, 'start_left': 4, 'start_right': 3, 'len_left': 4, 'len_right': 3, 'tz': 'UTC', 'sort': None}"
+     "payload": "{'freq': 'year', 'n_left': 4, 'n_right': 4, 'drop_freq': False, 'start_left': 1, 'start_right': 6, 'len_left': 5, 'len_right': 4, 'tz': None, 'sort': False}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'freq': 'month_end', 'n_left': 2, 'n_right': 2, 'drop_freq': False, 'start_left': 1, 'start_right': 6, 'len_left': 4, 'len_right': 4, 'tz': None, 'sort': False}"
+     "payload": "{'freq': 'bday', 'n_left': 4, 'n_right': 4, 'drop_freq': False, 'start_left': 3, 'start_right': 1, 'len_left': 5, 'len_right': 2, 'tz': 'US/Eastern', 'sort': None}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'freq': 'year', 'n_left': 3, 'n_right': 3, 'drop_freq': False, 'start_left': 2, 'start_right': 6, 'len_left': 3, 'len_right': 4, 'tz': None, 'sort': False}"
+     "payload": "{'freq': 'quarter', 'n_left': 3, 'n_right': 3, 'drop_freq': False, 'start_left': 4, 'start_right': 0, 'len_left': 5, 'len_right': 3, 'tz': 'UTC', 'sort': None}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'freq': 'month_end', 'n_left': 2, 'n_right': 2, 'drop_freq': False, 'start_left': 4, 'start_right': 3, 'len_left': 5, 'len_right': 2, 'tz': 'UTC', 'sort': False}"
+     "payload": "{'freq': 'bday', 'n_left': 4, 'n_right': 4, 'drop_freq': False, 'start_left': 0, 'start_right': 1, 'len_left': 5, 'len_right': 5, 'tz': 'UTC', 'sort': False}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'freq': 'quarter', 'n_left': 3, 'n_right': 3, 'drop_freq': False, 'start_left': 3, 'start_right': 4, 'len_left': 2, 'len_right': 3, 'tz': None, 'sort': False}"
+     "payload": "{'freq': 'bday', 'n_left': 2, 'n_right': 2, 'drop_freq': False, 'start_left': 15, 'start_right': 10, 'len_left': 4, 'len_right': 5, 'tz': 'US/Eastern', 'sort': False}"
     }
    ],
    "workaround": {
-    "right": 84
+    "right": 51
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 328
+     "wrong": 351
     },
     "other": {
-     "right": 72
+     "right": 49
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 328
+    "right": 351
    },
-   "wrong_without_warning": 328
+   "wrong_without_warning": 351
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 328
+     "right": 351
     },
     "other": {
-     "right": 72
+     "right": 49
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'index': ['5', '2', '9'], 'name': None}",
-     "observed": "{'index': ['5', '2', '9'], 'name': None}",
+     "expected": "{'index': [5], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}",
+     "observed": "{'index': [5], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}",
      "outcome": "right",
-     "payload": "{'index': [5, 2, 9], 'name': None, 'tz': None, 'dtype': 'datetime64[us]', 'start_date': '2026-01-01'}"
+     "payload": "{'index': [5], 'index_name': None, 'name': None, 'tz': None, 'dtype': 'datetime64[us]', 'start_date': '2025-06-15'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['5', '2', '9'], 'name': ''}",
-     "observed": "{'index': ['5', '2', '9'], 'name': ''}",
+     "expected": "{'index': ['0', '1', '2'], 'index_types': [\"<class 'str'>\", \"<class 'str'>\", \"<class 'str'>\"], 'index_name': None, 'name': None}",
+     "observed": "{'index': ['0', '1', '2'], 'index_types': [\"<class 'str'>\", \"<class 'str'>\", \"<class 'str'>\"], 'index_name': None, 'name': None}",
      "outcome": "right",
-     "payload": "{'index': [5, 2, 9], 'name': '', 'tz': None, 'dtype': 'datetime64[us]', 'start_date': '2025-06-15'}"
+     "payload": "{'index': ['0', '1', '2'], 'index_name': None, 'name': None, 'tz': 'US/Eastern', 'dtype': None, 'start_date': '2026-01-01'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['0', '1', '2', '3'], 'name': 'dates'}",
-     "observed": "{'index': ['0', '1', '2', '3'], 'name': 'dates'}",
+     "expected": "{'index': ['0', '1', '2'], 'index_types': [\"<class 'str'>\", \"<class 'str'>\", \"<class 'str'>\"], 'index_name': 'row_id', 'name': 0}",
+     "observed": "{'index': ['0', '1', '2'], 'index_types': [\"<class 'str'>\", \"<class 'str'>\", \"<class 'str'>\"], 'index_name': 'row_id', 'name': 0}",
      "outcome": "right",
-     "payload": "{'index': [0, 1, 2, 3], 'name': 'dates', 'tz': None, 'dtype': 'datetime64[us]', 'start_date': '2024-02-29'}"
+     "payload": "{'index': ['0', '1', '2'], 'index_name': 'row_id', 'name': 0, 'tz': None, 'dtype': 'datetime64[us]', 'start_date': '2025-06-15'}"
     },
     {
      "applies": true,
-     "expected": "{'index': [], 'name': 'dates'}",
-     "observed": "{'index': [], 'name': 'dates'}",
+     "expected": "{'index': [5], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}",
+     "observed": "{'index': [5], 'index_types': [\"<class 'int'>\"], 'index_name': None, 'name': None}",
      "outcome": "right",
-     "payload": "{'index': [], 'name': 'dates', 'tz': 'US/Eastern', 'dtype': None, 'start_date': '2024-02-29'}"
+     "payload": "{'index': [5], 'index_name': None, 'name': None, 'tz': None, 'dtype': None, 'start_date': '2026-01-01'}"
     },
     {
      "applies": true,
-     "expected": "{'index': [], 'name': ''}",
-     "observed": "{'index': [], 'name': ''}",
+     "expected": "{'index': [0, 1, 2, 3], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': ''}",
+     "observed": "{'index': [0, 1, 2, 3], 'index_types': [\"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\", \"<class 'int'>\"], 'index_name': None, 'name': ''}",
      "outcome": "right",
-     "payload": "{'index': [], 'name': '', 'tz': None, 'dtype': 'datetime64[s]', 'start_date': '2024-02-29'}"
+     "payload": "{'index': [0, 1, 2, 3], 'index_name': None, 'name': '', 'tz': None, 'dtype': 'datetime64[us]', 'start_date': '2024-02-29'}"
     },
     {
      "applies": true,
-     "expected": "{'index': ['0', '1'], 'name': 0}",
-     "observed": "{'index': ['0', '1'], 'name': 0}",
+     "expected": "{'index': [], 'index_types': [], 'index_name': None, 'name': 0}",
+     "observed": "{'index': [], 'index_types': [], 'index_name': None, 'name': 0}",
      "outcome": "right",
-     "payload": "{'index': [0, 1], 'name': 0, 'tz': 'UTC', 'dtype': None, 'start_date': '2024-02-29'}"
+     "payload": "{'index': [], 'index_name': None, 'name': 0, 'tz': 'US/Eastern', 'dtype': None, 'start_date': '2025-06-15'}"
     }
    ],
    "workaround": {
-    "right": 328
+    "right": 351
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[10, 11, 12] event_date\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

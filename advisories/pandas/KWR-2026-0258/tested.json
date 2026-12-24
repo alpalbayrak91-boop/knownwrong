@@ -139,5 +139,5 @@
    "output": "day  sector\nMon  Tech      10.0\n     Energy     5.0\nTue  Tech      12.0\n     Energy    20.0\nName: amount, dtype: float64\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

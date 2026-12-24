@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 165
+     "wrong": 175
     },
     "other": {
-     "right": 235
+     "right": 225
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 165
+    "right": 175
    },
-   "wrong_without_warning": 165
+   "wrong_without_warning": 175
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 165
+     "right": 175
     },
     "other": {
-     "right": 235
+     "right": 225
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'kind': 'frame', 'columns': ['c', 'b', 'a'], 'index': [1], 'values': [[1.0, 15.0, 1.0]]}",
-     "observed": "{'kind': 'frame', 'columns': ['c', 'b', 'a'], 'index': [1], 'values': [[1.0, 15.0, 1.0]]}",
+     "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [3], 'values': [[6.0]]}",
+     "observed": "{'kind': 'frame', 'columns': ['b'], 'index': [3], 'values': [[6.0]]}",
      "outcome": "right",
-     "payload": "{'a': [1, 1, 1, 2, 3], 'b': [10.0, 15.0, 11.0, 16.0, 16.0], 'c': [4.0, 1.0, 10.0, 13.0, 11.0], 'sel': ['c', 'b', 'a'], 'n': 1, 'dropna': 'any', 'sort': True}"
+     "payload": "{'a': [3, -5, 1, -5], 'b': [-10.0, 2.0, 3.0, 6.0], 'c': [4.0, 7.0, -3.0, 14.0], 'sel': ['b'], 'n': 1, 'dropna': 'any', 'sort': False}"
     },
     {
      "applies": true,
      "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [], 'values': []}",
      "observed": "{'kind': 'frame', 'columns': ['b'], 'index': [], 'values': []}",
      "outcome": "right",
-     "payload": "{'a': [3, 2, 1], 'b': [10.0, 3.0, 3.0], 'c': [10.0, 10.0, 6.0], 'sel': ['b'], 'n': 1, 'dropna': 'any', 'sort': False}"
+     "payload": "{'a': [1, -5, 3, 3, 3, 3, 1], 'b': [7.0, 17.0, 7.0, 16.0, -9.0, 11.0, 17.0], 'c': [-10.0, -2.0, -7.0, -5.0, -8.0, -2.0, -5.0], 'sel': ['b'], 'n': 5, 'dropna': 'all', 'sort': False}"
     },
     {
      "applies": true,
-     "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [0, 5, 6], 'values': [[13.0], [9.0], [13.0]]}",
-     "observed": "{'kind': 'frame', 'columns': ['b'], 'index': [0, 5, 6], 'values': [[13.0], [9.0], [13.0]]}",
+     "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [4], 'values': [[20.0]]}",
+     "observed": "{'kind': 'frame', 'columns': ['b'], 'index': [4], 'values': [[20.0]]}",
      "outcome": "right",
-     "payload": "{'a': [1, 2, 1, 3, 2, 2, 3], 'b': [13.0, 1.0, None, 19.0, 11.0, 9.0, 13.0], 'c': [12.0, 18.0, 18.0, None, 3.0, None, None], 'sel': ['b'], 'n': -1, 'dropna': 'all', 'sort': True}"
+     "payload": "{'a': [2, 7, 1, 2, 2], 'b': [0.0, -4.0, -2.0, 6.0, 20.0], 'c': [16.0, -3.0, -6.0, 20.0, 12.0], 'sel': ['b'], 'n': 2, 'dropna': 'any', 'sort': False}"
     },
     {
      "applies": true,
-     "expected": "{'kind': 'frame', 'columns': ['c', 'b', 'a'], 'index': [0, 1], 'values': [[16.0, 7.0, 2.0], [12.0, 20.0, 3.0]]}",
-     "observed": "{'kind': 'frame', 'columns': ['c', 'b', 'a'], 'index': [0, 1], 'values': [[16.0, 7.0, 2.0], [12.0, 20.0, 3.0]]}",
+     "expected": "{'kind': 'frame', 'columns': ['b'], 'index': [], 'values': []}",
+     "observed": "{'kind': 'frame', 'columns': ['b'], 'index': [], 'values': []}",
      "outcome": "right",
-     "payload": "{'a': [2, 3, 2], 'b': [7.0, 20.0, 18.0], 'c': [16.0, 12.0, 9.0], 'sel': ['c', 'b', 'a'], 'n': 0, 'dropna': 'any', 'sort': True}"
+     "payload": "{'a': [7, 7, 3, 2], 'b': [8.0, 11.0, -9.0, -6.0], 'c': [18.0, -8.0, -1.0, -1.0], 'sel': ['b'], 'n': 5, 'dropna': 'any', 'sort': True}"
     },
     {
      "applies": true,
-     "expected": "{'kind': 'frame', 'columns': ['b', 'c'], 'index': [4], 'values': [[2.0, 14.0]]}",
-     "observed": "{'kind': 'frame', 'columns': ['b', 'c'], 'index': [4], 'values': [[2.0, 14.0]]}",
+     "expected": "{'kind': 'frame', 'columns': ['c'], 'index': [], 'values': []}",
+     "observed": "{'kind': 'frame', 'columns': ['c'], 'index': [], 'values': []}",
      "outcome": "right",
-     "payload": "{'a': [3, 3, 3, 3, 3], 'b': [10.0, 14.0, 18.0, 6.0, 2.0], 'c': [8.0, 9.0, 3.0, 15.0, 14.0], 'sel': ['b', 'c'], 'n': -1, 'dropna': 'any', 'sort': False}"
+     "payload": "{'a': [1, -5], 'b': [15.0, None], 'c': [None, None], 'sel': ['c'], 'n': 2, 'dropna': 'all', 'sort': False}"
     },
     {
      "applies": true,
-     "expected": "{'kind': 'frame', 'columns': ['b', 'c'], 'index': [0, 1], 'values': [[16.0, 1.0], [4.0, 17.0]]}",
-     "observed": "{'kind': 'frame', 'columns': ['b', 'c'], 'index': [0, 1], 'values': [[16.0, 1.0], [4.0, 17.0]]}",
+     "expected": "{'kind': 'frame', 'columns': ['c'], 'index': [], 'values': []}",
+     "observed": "{'kind': 'frame', 'columns': ['c'], 'index': [], 'values': []}",
      "outcome": "right",
-     "payload": "{'a': [1, 2, 2, 2, 1, 2], 'b': [16.0, 4.0, 18.0, 4.0, 9.0, None], 'c': [1.0, 17.0, 1.0, None, 8.0, 7.0], 'sel': ['b', 'c'], 'n': 0, 'dropna': 'all', 'sort': False}"
+     "payload": "{'a': [3, 3], 'b': [1.0, 8.0], 'c': [-7.0, -2.0], 'sel': ['c'], 'n': -3, 'dropna': 'any', 'sort': True}"
     }
    ],
    "workaround": {
-    "right": 165
+    "right": 175
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "   revenue\n0    120.0\n2    210.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

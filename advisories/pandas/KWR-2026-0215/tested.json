@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 102
+     "wrong": 69
     },
     "other": {
-     "right": 298
+     "right": 331
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 102
+    "right": 69
    },
-   "wrong_without_warning": 102
+   "wrong_without_warning": 69
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 102
+     "right": 69
     },
     "other": {
-     "right": 298
+     "right": 331
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[949276800512345678, 946684800512345678, 949276800512345678]",
-     "observed": "[949276800512345678, 946684800512345678, 949276800512345678]",
+     "expected": "[946684800012000000, 1592222400012000000, None]",
+     "observed": "[946684800012000000, 1592222400012000000, None]",
      "outcome": "right",
-     "payload": "{'container': 'DatetimeIndex', 'op': 'sub', 'ts': ['2000-01-31 00:00:00.012345678', '2000-01-01 00:00:00.012345678', '2000-01-31 00:00:00.012345678'], 'offset': {'milliseconds': 500}, 'n': -1, 'normalize': False}"
+     "payload": "{'container': 'DataFrame', 'op': 'radd', 'unit': 's', 'ts': ['2000-01-01 00:00:00.000000000', '2020-06-15 12:00:00.000000000', None], 'offset': {'milliseconds': 4}, 'n': 3, 'normalize': False}"
     },
     {
      "applies": true,
-     "expected": "[946684800000000000, 949276800000000000]",
-     "observed": "[946684800000000000, 949276800000000000]",
+     "expected": "[1577930399001000000, 1577930399001000000]",
+     "observed": "[1577930399001000000, 1577930399001000000]",
      "outcome": "right",
-     "payload": "{'container': 'DataFrame', 'op': 'm_sub', 'ts': ['2000-01-01 00:00:00.012345678', '2000-01-31 00:00:00.012345678'], 'offset': {'milliseconds': 4}, 'n': 1, 'normalize': True}"
+     "payload": "{'container': 'DataFrame', 'op': 'sub', 'unit': 's', 'ts': ['2020-01-01 23:59:59.000000000', '2020-01-01 23:59:59.000000000'], 'offset': {'milliseconds': 1, 'hours': 2}, 'n': -1, 'normalize': False}"
     },
     {
      "applies": true,
-     "expected": "[1592222400504000000]",
-     "observed": "[1592222400504000000]",
+     "expected": "[946684800013000000, 946684800013000000]",
+     "observed": "[946684800013000000, 946684800013000000]",
      "outcome": "right",
-     "payload": "{'container': 'Series', 'op': 'add', 'ts': ['2020-06-15 12:00:00.500000000'], 'offset': {'milliseconds': -4}, 'n': -1, 'normalize': False}"
+     "payload": "{'container': 'Series', 'op': 'm_add', 'unit': 'ms', 'ts': ['2000-01-01 00:00:00.012000000', '2000-01-01 00:00:00.012000000'], 'offset': {'milliseconds': 1}, 'n': 1, 'normalize': False}"
     },
     {
      "applies": true,
-     "expected": "[1592222400504000000, None]",
-     "observed": "[1592222400504000000, None]",
+     "expected": "[None, None, 1592222400504000000]",
+     "observed": "[None, None, 1592222400504000000]",
      "outcome": "right",
-     "payload": "{'container': 'DatetimeIndex', 'op': 'sub', 'ts': ['2020-06-15 12:00:00.500000000', None], 'offset': {'milliseconds': -4}, 'n': 1, 'normalize': False}"
+     "payload": "{'container': 'Series', 'op': 'sub', 'unit': 'ns', 'ts': [None, None, '2020-06-15 12:00:00.500000000'], 'offset': {'milliseconds': -4}, 'n': 1, 'normalize': False}"
     },
     {
      "applies": true,
-     "expected": "[1592218796000000000]",
-     "observed": "[1592218796000000000]",
+     "expected": "[1577923195750000000, 1577923195750000000]",
+     "observed": "[1577923195750000000, 1577923195750000000]",
      "outcome": "right",
-     "payload": "{'container': 'DataFrame', 'op': 'm_add', 'ts': ['2020-06-15 12:00:00.500000000'], 'offset': {'milliseconds': 1500, 'seconds': 3, 'hours': 1}, 'n': -1, 'normalize': False}"
+     "payload": "{'container': 'DataFrame', 'op': 'm_sub', 'unit': 's', 'ts': ['2020-01-01 23:59:59.000000000', '2020-01-01 23:59:59.000000000'], 'offset': {'milliseconds': 250, 'seconds': 3}, 'n': 1, 'normalize': False}"
     },
     {
      "applies": true,
-     "expected": "[1592222580488000000, 951782580000345678, 1592222580488000000]",
-     "observed": "[1592222580488000000, 951782580000345678, 1592222580488000000]",
+     "expected": "[946684800008345678, 946684800008345678]",
+     "observed": "[946684800008345678, 946684800008345678]",
      "outcome": "right",
-     "payload": "{'container': 'Series', 'op': 'add', 'ts': ['2020-06-15 12:00:00.500000000', '2000-02-29 00:00:00.012345678', '2020-06-15 12:00:00.500000000'], 'offset': {'milliseconds': -4, 'minutes': 1}, 'n': 3, 'normalize': False}"
+     "payload": "{'container': 'Series', 'op': 'radd', 'unit': 'ns', 'ts': ['2000-01-01 00:00:00.012345678', '2000-01-01 00:00:00.012345678'], 'offset': {'milliseconds': -4}, 'n': 1, 'normalize': False}"
     }
    ],
    "workaround": {
-    "right": 102
+    "right": 69
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "0   2000-01-01 00:00:00.016345678\n1   2000-01-31 00:00:00.016345678\ndtype: datetime64[ns]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51650849858"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
 }

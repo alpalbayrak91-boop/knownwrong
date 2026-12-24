@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 118
+    },
+    "other": {
+     "right": 282
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'fn': 'limit', 'a': 1, 'scale': 1, 'power': 1, 'at': 1, 'dir': '+-', 'mode': 'quotient'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.5",
+     "observed": "0.5",
+     "outcome": "right",
+     "payload": "{'fn': 'expr_limit', 'a': 2, 'scale': 1, 'power': 1, 'at': 2, 'dir': None, 'mode': 'derivative'}"
+    },
+    {
+     "applies": true,
+     "expected": "-3.0",
+     "observed": "-3.0",
+     "outcome": "right",
+     "payload": "{'fn': 'limit', 'a': 1, 'scale': -3, 'power': 1, 'at': 1, 'dir': None, 'mode': 'quotient'}"
+    },
+    {
+     "applies": true,
+     "expected": "-1.0",
+     "observed": "-1.0",
+     "outcome": "right",
+     "payload": "{'fn': 'gruntz', 'a': 1, 'scale': -1, 'power': 1, 'at': 1, 'dir': None, 'mode': 'quotient'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.0",
+     "observed": "2.0",
+     "outcome": "right",
+     "payload": "{'fn': 'limit', 'a': 1, 'scale': 2, 'power': 1, 'at': 1, 'dir': '+-', 'mode': 'quotient'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.6666666666666666",
+     "observed": "0.6666666666666666",
+     "outcome": "right",
+     "payload": "{'fn': 'gruntz', 'a': 3, 'scale': 2, 'power': 1, 'at': 3, 'dir': '-', 'mode': 'quotient'}"
+    }
+   ],
+   "workaround": {
+    "right": 118
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "affected": {
+  "version": "1.13.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 118
+    },
+    "other": {
+     "right": 282
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 118
+   },
+   "wrong_without_warning": 118
+  },
+  "example": {
+   "ok": true,
+   "output": "0\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+}
