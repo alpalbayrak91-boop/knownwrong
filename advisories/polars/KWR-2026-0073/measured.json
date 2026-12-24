@@ -1,12 +1,12 @@
 {
- "first_affected": "1.35.1",
+ "first_affected": "1.39.0",
  "last_affected": "2.1.0",
  "first_fixed": "2.2.0",
- "oldest_measured": "1.35.1",
+ "oldest_measured": "1.39.0",
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672364045",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1229,27 +1229,27 @@
    "python": "3.12.16"
   },
   "1.35.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.35.2": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.36.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.12.16"
   },
   "1.37.0": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.37.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.38.1": {
-   "verdict": "affected",
+   "verdict": "imprecise",
    "python": "3.13.18"
   },
   "1.39.0": {
@@ -1361,6 +1361,13 @@
    "expected": "[[1, 'ann', 7, 5], [2, 'bob', 8, 6], [3, 'cy', None, None], [7, None, 9, 0]]"
   },
   {
+   "name": "filter non-colliding score column still drops colliding column",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 'ann', 5]]",
+   "expected": "[[1, 'ann', 7, 5]]"
+  },
+  {
    "name": "collect, suffixed name differs from right key",
    "trigger": false,
    "outcome": "right",
@@ -1382,11 +1389,18 @@
    "expected": "[[1, 'ann', 7, 5]]"
   },
   {
-   "name": "select unused non-colliding column",
+   "name": "select non-colliding score column",
    "trigger": false,
    "outcome": "right",
-   "observed": "[['ann'], ['bob']]",
-   "expected": "[['ann'], ['bob']]"
+   "observed": "[[5], [6]]",
+   "expected": "[[5], [6]]"
+  },
+  {
+   "name": "full join coalesce=True, filter on colliding column",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1, 'ann', 7, 5]]",
+   "expected": "[[1, 'ann', 7, 5]]"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672364045",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,56 +196,70 @@
  "example_release": "1.16.3",
  "example": [
   {
-   "name": "reported example, upper-tail 5e-8",
+   "name": "fdtri, reported example (q=5e-8)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "3333.8385803475894",
-   "expected": "29.725915443017584"
+   "expected": "29.725915444145357"
   },
   {
-   "name": "stats.f.ppf, upper-tail 1e-7",
+   "name": "fdtri, dfn=1, dfd=50000, q=9e-7",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3333.846081572963",
-   "expected": "28.38232360636539"
+   "observed": "3333.9694697507543",
+   "expected": "24.137060156095686"
   },
   {
-   "name": "stats.f.isf, upper-tail 5e-8",
+   "name": "fdtri, dfn=1, dfd=24000, q=1e-7",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3333.8385803475894",
-   "expected": "29.725915443017584"
+   "observed": "1600.5049416706522",
+   "expected": "28.391358311202566"
   },
   {
-   "name": "dfn=2, dfd=50000, upper-tail 5e-8",
+   "name": "fdtri, dfn=2, dfd=50000, q=1e-8",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1667.1676670755774",
-   "expected": "16.8168964557899"
+   "observed": "1667.1650799510535",
+   "expected": "18.427468840605798"
   },
   {
-   "name": "lower tail with swapped df (50000, 1, 5e-8)",
+   "name": "f.ppf, dfn=1, dfd=50000, q=1e-8",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.151376594412741e-12",
-   "expected": "0.03364067969172867"
+   "observed": "3333.8325985642587",
+   "expected": "32.852369814147096"
   },
   {
-   "name": "upper-tail 1e-6 (just outside)",
+   "name": "f.isf, dfn=1, dfd=100000, q=1e-9",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "6667.164740257916",
+   "expected": "37.33204634505819"
+  },
+  {
+   "name": "fdtri, dfn=1, dfd=50000, q=1e-6",
    "trigger": false,
    "outcome": "right",
    "observed": "23.934092830431144",
-   "expected": "23.93409283033907"
+   "expected": "23.93409283039"
   },
   {
-   "name": "dfd=20000 (just below threshold)",
+   "name": "fdtri, dfn=1, dfd=20000, q=1e-7",
    "trigger": false,
    "outcome": "right",
-   "observed": "29.739617555191447",
-   "expected": "29.739617552042546"
+   "observed": "28.394834254665515",
+   "expected": "28.39483424384707"
   },
   {
-   "name": "ordinary 99th percentile",
+   "name": "fdtri, dfn=1, dfd=50000, q=1e-4",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "15.139148066171561",
+   "expected": "15.139148066056805"
+  },
+  {
+   "name": "f.isf, dfn=1, dfd=50000, q=1e-2",
    "trigger": false,
    "outcome": "right",
    "observed": "6.635403196432557",

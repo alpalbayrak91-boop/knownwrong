@@ -1,12 +1,12 @@
 {
  "first_affected": "0.18.4",
- "last_affected": "1.44.2",
- "first_fixed": "2.0.0",
+ "last_affected": "0.19.2",
+ "first_fixed": "0.19.3",
  "oldest_measured": "0.16.10",
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51667856565",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51672364045",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1185,115 +1185,115 @@
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.30.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.31.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.32.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.32.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.32.3": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.33.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.33.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.34.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.35.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.35.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.36.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.12.16"
   },
   "1.37.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.37.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.38.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.39.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.39.3": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.40.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.40.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.41.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.41.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.42.0": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.42.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.43.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.44.1": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "1.44.2": {
-   "verdict": "partial",
+   "verdict": "fixed",
    "python": "3.13.18"
   },
   "2.0.0": {
@@ -1319,39 +1319,46 @@
    "expected": "['0 - Zero']"
   },
   {
-   "name": "join concat_str([int, str]), fill_null(int), sorted",
+   "name": "direct concat_str([int, str]) with null row, fill_null(int)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 2]",
-   "expected": "['1 - One', '2 - Two']"
+   "observed": "[8, 9]",
+   "expected": "['1 - One', '8']"
+  },
+  {
+   "name": "join concat_str([int, str]), fill_null(int), duplicate keys",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[10, 10, 10, 10, 10, 10, 10, 10, 20]",
+   "expected": "['1 - One', '1 - One', '1 - One', '1 - One', '1 - Uno', '1 - Uno', '1 - Uno', '1 - Uno', '2 - Two']"
   },
   {
    "name": "direct concat_str([float, str]), fill_null(float)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[9.9]",
+   "observed": "[9.5]",
    "expected": "['1.5 - Half']"
   },
   {
-   "name": "vertical str.concat on int, fill_null(int)",
+   "name": "direct concat_str([int, str]), fill_null(literal int)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[9]",
-   "expected": "['1-2']"
+   "observed": "[99, 99]",
+   "expected": "['1 - One', '99']"
   },
   {
    "name": "fallback already Utf8",
    "trigger": false,
    "outcome": "right",
-   "observed": "['0 - Zero']",
-   "expected": "['0 - Zero']"
+   "observed": "['0 - Zero', '9']",
+   "expected": "['0 - Zero', '9']"
   },
   {
    "name": "string-first concat_str([str, int])",
    "trigger": false,
    "outcome": "right",
-   "observed": "['Zero - 0']",
-   "expected": "['Zero - 0']"
+   "observed": "['9', 'Zero - 0']",
+   "expected": "['9', 'Zero - 0']"
   },
   {
    "name": "join string-first concat_str([str, int])",
