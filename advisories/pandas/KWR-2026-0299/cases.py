@@ -10,8 +10,6 @@ def cases():
          {"dtype": "Float64", "method": "min",
           "values": [5.4954145e29, -9.791984e-21, 9.3715776e-26, None, 1.8790257e-28]}),
         ("dense ranks of Float32", True, {"dtype": "Float32", "method": "dense", "values": p_values}),
-        ("nothing missing", False,
-         {"dtype": "Float64", "method": "average", "values": [3e-20, 0.04, 7e-16, 0.5]}),
         ("NumPy float64", False, {"dtype": "float64", "method": "average", "values": p_values}),
         ("method='first'", False, {"dtype": "Float64", "method": "first", "values": p_values}),
         ("1e-12 apart", False,

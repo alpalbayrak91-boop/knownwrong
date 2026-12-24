@@ -1,8 +1,8 @@
 id = "KWR-2026-0299"
 package = "pandas"
-title = "Series.rank ties different values that are 1e-13 or less apart in nullable Float columns with missing values"
+title = "Series.rank ties different values that are 1e-13 or less apart in nullable Float columns"
 symbols = ["pandas.Series.rank"]
-condition = "The Series is Float64 or Float32 (nullable, capital F), has at least one missing value and two different values that are 1e-13 or less apart, and method is not 'first'."
+condition = "The Series is Float64 or Float32 (nullable, capital F) and has two different values that are 1e-13 or less apart; method is not 'first'. From pandas 1.5 on it must also have at least one missing value."
 consequence = "The close values get the same rank, as if they were equal. Small p-values, for example, all share one rank."
 workaround = "Convert to NumPy floats first: s.astype('float64').rank()."
 kind = "wrong numeric value"
