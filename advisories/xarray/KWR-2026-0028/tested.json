@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "0.15.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 218
+    },
+    "other": {
+     "right": 182
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 218
+   },
+   "wrong_without_warning": 218
+  },
+  "example": {
+   "ok": true,
+   "output": "120\n"
+  }
+ },
+ "fixed": {
+  "version": "0.16.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 218
+    },
+    "other": {
+     "right": 182
+    }
+   },
+   "python": "3.8.20",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[4843], [838], [2601], [251], [183]]",
+     "observed": "[[4843], [838], [2601], [251], [183]]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.from_dataframe', 'levels': [['d', 'e', 'f'], ['d', 'a']], 'codes': [[1, 2, 0, 1, 0], [1, 0, 0, 0, 1]], 'values': [[4843], [838], [2601], [251], [183]], 'queries': [['e', 'a'], ['f', 'd'], ['d', 'd'], ['e', 'd'], ['d', 'a']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3314, 4209]",
+     "observed": "[3314, 4209]",
+     "outcome": "right",
+     "payload": "{'api': 'da.from_series', 'levels': [['f', 'e', 'd'], ['b', 'e']], 'codes': [[0, 2], [1, 0]], 'values': [[3314], [4209]], 'queries': [['f', 'e'], ['d', 'b']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[4292, 252, 3236]",
+     "observed": "[4292, 252, 3236]",
+     "outcome": "right",
+     "payload": "{'api': 's.to_xarray', 'levels': [['d', 'a'], ['a', 'b']], 'codes': [[0, 1, 1], [1, 0, 1]], 'values': [[4292], [252], [3236]], 'queries': [['d', 'b'], ['a', 'a'], ['a', 'b']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[[2778], [3517], [1746], [2184], [790]]",
+     "observed": "[[2778], [3517], [1746], [2184], [790]]",
+     "outcome": "right",
+     "payload": "{'api': 'ds.from_dataframe', 'levels': [[12, 31, 37], [24, 42], [32, 31]], 'codes': [[1, 0, 0, 0, 1], [0, 0, 1, 1, 0], [0, 0, 0, 1, 1]], 'values': [[2778], [3517], [1746], [2184], [790]], 'queries': [[31, 24, 32], [12, 24, 32], [12, 42, 32], [12, 42, 31], [31, 24, 31]]}"
+    },
+    {
+     "applies": true,
+     "expected": "[934, 2386, 1927]",
+     "observed": "[934, 2386, 1927]",
+     "outcome": "right",
+     "payload": "{'api': 'da.from_series', 'levels': [['a', 'f'], ['f', 'b'], ['e']], 'codes': [[1, 0, 1], [0, 1, 1], [0, 0, 0]], 'values': [[934], [2386], [1927]], 'queries': [['f', 'f', 'e'], ['a', 'b', 'e'], ['f', 'b', 'e']]}"
+    },
+    {
+     "applies": true,
+     "expected": "[843, 3565, 3099, 4448, 2409]",
+     "observed": "[843, 3565, 3099, 4448, 2409]",
+     "outcome": "right",
+     "payload": "{'api': 'da.from_series', 'levels': [[42, 39, 0], [5, 26], [2]], 'codes': [[0, 0, 1, 2, 1], [1, 0, 1, 0, 0], [0, 0, 0, 0, 0]], 'values': [[843], [3565], [3099], [4448], [2409]], 'queries': [[42, 26, 2], [42, 5, 2], [39, 26, 2], [0, 5, 2], [39, 5, 2]]}"
+    }
+   ],
+   "workaround": {
+    "right": 218
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "340\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

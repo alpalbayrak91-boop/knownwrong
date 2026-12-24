@@ -1,0 +1,113 @@
+{
+ "affected": {
+  "version": "2.1.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 76
+    },
+    "other": {
+     "right": 324
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 76
+   },
+   "wrong_without_warning": 76
+  },
+  "example": {
+   "ok": true,
+   "output": "0.6666666666666666\n"
+  }
+ },
+ "fixed": {
+  "version": "2.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 76
+    },
+    "other": {
+     "right": 324
+    }
+   },
+   "python": "3.13.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]",
+     "observed": "[[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]",
+     "outcome": "right",
+     "payload": "{'fn': 'cov', 'data': [[2.0, 5.0, 1.0, -2.0]], 'dtype': 'int64', 'rowvar': False, 'bias': False, 'ddof': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[[nan, nan, nan], [nan, nan, nan], [nan, nan, nan]]",
+     "observed": "[[nan, nan, nan], [nan, nan, nan], [nan, nan, nan]]",
+     "outcome": "right",
+     "payload": "{'fn': 'corrcoef', 'data': [[-3.79, -1.67, 2.21]], 'dtype': 'float64', 'rowvar': False, 'bias': False, 'ddof': None}",
+     "warnings": [
+      "RuntimeWarning: Degrees of freedom <= 0 for slice",
+      "RuntimeWarning: divide by zero encountered in divide",
+      "RuntimeWarning: invalid value encountered in multiply"
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 0.0], [0.0, 0.0]]",
+     "observed": "[[0.0, 0.0], [0.0, 0.0]]",
+     "outcome": "right",
+     "payload": "{'fn': 'cov', 'data': [[4.52, 1.57]], 'dtype': 'float32', 'rowvar': False, 'bias': True, 'ddof': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "[[nan, nan, nan], [nan, nan, nan], [nan, nan, nan]]",
+     "observed": "[[nan, nan, nan], [nan, nan, nan], [nan, nan, nan]]",
+     "outcome": "right",
+     "payload": "{'fn': 'corrcoef', 'data': [[-1.13, -0.79, -3.12]], 'dtype': 'float32', 'rowvar': False, 'bias': False, 'ddof': None}",
+     "warnings": [
+      "RuntimeWarning: Degrees of freedom <= 0 for slice",
+      "RuntimeWarning: divide by zero encountered in divide",
+      "RuntimeWarning: invalid value encountered in multiply"
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 0.0], [0.0, 0.0]]",
+     "observed": "[[0.0, 0.0], [0.0, 0.0]]",
+     "outcome": "right",
+     "payload": "{'fn': 'cov', 'data': [[3.97, 0.91]], 'dtype': 'float32', 'rowvar': False, 'bias': True, 'ddof': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[[nan, nan, nan, nan], [nan, nan, nan, nan], [nan, nan, nan, nan], [nan, nan, nan, nan]]",
+     "observed": "[[nan, nan, nan, nan], [nan, nan, nan, nan], [nan, nan, nan, nan], [nan, nan, nan, nan]]",
+     "outcome": "right",
+     "payload": "{'fn': 'cov', 'data': [[-3.92, -4.54, -2.04, 1.14]], 'dtype': 'float32', 'rowvar': False, 'bias': False, 'ddof': None}",
+     "warnings": [
+      "RuntimeWarning: Degrees of freedom <= 0 for slice",
+      "RuntimeWarning: divide by zero encountered in divide",
+      "RuntimeWarning: invalid value encountered in multiply"
+     ]
+    }
+   ],
+   "workaround": {
+    "right": 76
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[[0. 0. 0.]\n [0. 0. 0.]\n [0. 0. 0.]]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

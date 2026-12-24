@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.1.5",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 76
+    },
+    "other": {
+     "right": 324
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 76
+   },
+   "wrong_without_warning": 76
+  },
+  "example": {
+   "ok": true,
+   "output": "            revenue\nnorth 2019      150\n      2020       95\nsouth 2019       80\n"
+  }
+ },
+ "fixed": {
+  "version": "1.2.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 76
+    },
+    "other": {
+     "right": 324
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[11, 21, 1]",
+     "observed": "[11, 21, 1]",
+     "outcome": "right",
+     "payload": "{'target': 'series', 'op': 'get', 'index': [['a', 'x', 0], ['a', 'x', 1], ['a', 'x', 2], ['a', 'y', 0], ['a', 'y', 1], ['b', 'x', 0], ['b', 'y', 0]], 'key': ['a', 'x', [1, 2, 0]], 'box': 'ndarray', 'col_sel': 'single', 'values': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[21, 41, 11]",
+     "observed": "[21, 41, 11]",
+     "outcome": "right",
+     "payload": "{'target': 'df_rows', 'op': 'get', 'index': [['a', 'y', 1], ['a', 'x', 2], ['a', 'x', 0], ['a', 'y', 0], ['a', 'x', 1], ['b', 'x', 0]], 'key': ['a', 'x', [0, 1, 2]], 'box': 'ndarray', 'col_sel': 'single', 'values': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[[41, 11, 21], [42, 12, 22]]",
+     "observed": "[[41, 11, 21], [42, 12, 22]]",
+     "outcome": "right",
+     "payload": "{'target': 'df_cols', 'op': 'get', 'index': [['a', 'y', 1], ['a', 'x', 2], ['a', 'x', 0], ['a', 'y', 0], ['a', 'x', 1], ['b', 'x', 0]], 'key': ['a', 'x', [1, 2, 0]], 'box': 'ndarray', 'col_sel': 'list', 'values': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[[41, 42], [31, 32]]",
+     "observed": "[[41, 42], [31, 32]]",
+     "outcome": "right",
+     "payload": "{'target': 'df_rows', 'op': 'get', 'index': [['a', 0], ['a', 1], ['a', 2], ['b', 0], ['b', 1]], 'key': ['b', [1, 0]], 'box': 'index', 'col_sel': 'list', 'values': None}"
+    },
+    {
+     "applies": true,
+     "expected": "[[1, 2], [11, 12], [21, 22], [55, 85], [50, 80]]",
+     "observed": "[[1, 2], [11, 12], [21, 22], [55, 85], [50, 80]]",
+     "outcome": "right",
+     "payload": "{'target': 'df_rows', 'op': 'set', 'index': [['a', 0], ['a', 1], ['a', 2], ['b', 0], ['b', 1]], 'key': ['b', [1, 0]], 'box': 'index', 'col_sel': 'slice', 'values': [[50, 80], [55, 85]]}"
+    },
+    {
+     "applies": true,
+     "expected": "[[55, 50, 21, 31, 41], [85, 80, 22, 32, 42]]",
+     "observed": "[[55, 50, 21, 31, 41], [85, 80, 22, 32, 42]]",
+     "outcome": "right",
+     "payload": "{'target': 'df_cols', 'op': 'set', 'index': [['a', 2], ['a', 0], ['a', 1], ['b', 1], ['b', 0]], 'key': ['a', [0, 2]], 'box': 'ndarray', 'col_sel': 'slice', 'values': [[50, 55], [80, 85]]}"
+    }
+   ],
+   "workaround": {
+    "right": 76
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "            revenue\nnorth 2019       95\n      2020      150\nsouth 2019       80\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

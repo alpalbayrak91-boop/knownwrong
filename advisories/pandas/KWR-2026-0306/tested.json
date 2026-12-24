@@ -1,0 +1,130 @@
+{
+ "affected": {
+  "version": "3.0.6",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 57
+    },
+    "other": {
+     "raises": 5,
+     "right": 338
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": false,
+     "observed": "TypeError: Invalid value '[[nan]\n [ 9.]]' for dtype 'int64'",
+     "outcome": "raises",
+     "payload": "{'columns': ['D', 'B', 'C', 'A'], 'nrows': 2, 'dtype': None, 'key': ['C'], 'rows': [True, True], 'value': 'frame'}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Invalid value '[[nan nan nan nan]]' for dtype 'int64'",
+     "outcome": "raises",
+     "payload": "{'columns': ['D', 'B', 'C', 'A'], 'nrows': 1, 'dtype': None, 'key': ['C', 'A', 'D', 'B'], 'rows': [True], 'value': 'frame'}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Invalid value '[[nan]]' for dtype 'int64'",
+     "outcome": "raises",
+     "payload": "{'columns': ['D', 'B'], 'nrows': 3, 'dtype': None, 'key': ['D'], 'rows': [True, False, False], 'value': 'frame'}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Invalid value '[[nan]]' for dtype 'int64'",
+     "outcome": "raises",
+     "payload": "{'columns': ['B', 'C', 'A'], 'nrows': 2, 'dtype': None, 'key': ['A'], 'rows': [True, False], 'value': 'frame'}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Invalid value '[[nan]]' for dtype 'int64'",
+     "outcome": "raises",
+     "payload": "{'columns': ['D', 'B', 'C', 'A'], 'nrows': 1, 'dtype': None, 'key': ['A'], 'rows': [True], 'value': 'frame'}"
+    }
+   ],
+   "workaround": {
+    "right": 57
+   },
+   "wrong_without_warning": 57
+  },
+  "example": {
+   "ok": true,
+   "output": "[[10, 15, 20], [5, 25, 7], [5, 35, 7], [40, 45, 50], [b'', b'', b''], [nan, nan, nan]]\n"
+  }
+ },
+ "fixed": {
+  "version": "3.1.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 57
+    },
+    "other": {
+     "raises": 5,
+     "right": 338
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['D', [99.0]], ['B', [99.0]], ['B', [99.0]], ['C', [3.0]], ['A', [4.0]], ['F', [99.0]]]",
+     "observed": "[['D', [99.0]], ['B', [99.0]], ['B', [99.0]], ['C', [3.0]], ['A', [4.0]], ['F', [99.0]]]",
+     "outcome": "right",
+     "payload": "{'columns': ['D', 'B', 'C', 'A'], 'nrows': 1, 'dtype': 'object', 'key': ['B', 'D', 'F', 'B'], 'rows': [True], 'value': 'scalar'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['B', [None]], ['C', [None]], ['C', [None]], ['A', [3.0]], ['E', [None]]]",
+     "observed": "[['B', [None]], ['C', [None]], ['C', [None]], ['A', [3.0]], ['E', [None]]]",
+     "outcome": "right",
+     "payload": "{'columns': ['B', 'C', 'A'], 'nrows': 1, 'dtype': 'Int64', 'key': ['B', 'E', 'C', 'C'], 'rows': [True], 'value': 'frame'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['D', [1.0]], ['B', [99.0]], ['B', [99.0]], ['B', [99.0]], ['C', [3.0]], ['A', [4.0]], ['F', [99.0]]]",
+     "observed": "[['D', [1.0]], ['B', [99.0]], ['B', [99.0]], ['B', [99.0]], ['C', [3.0]], ['A', [4.0]], ['F', [99.0]]]",
+     "outcome": "right",
+     "payload": "{'columns': ['D', 'B', 'C', 'A'], 'nrows': 1, 'dtype': None, 'key': ['B', 'F', 'B', 'B'], 'rows': [True], 'value': 'scalar'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['B', [None, 4.0]], ['B', [None, 4.0]], ['C', [2.0, 5.0]], ['A', [3.0, 6.0]], ['E', [None, None]]]",
+     "observed": "[['B', [None, 4.0]], ['B', [None, 4.0]], ['C', [2.0, 5.0]], ['A', [3.0, 6.0]], ['E', [None, None]]]",
+     "outcome": "right",
+     "payload": "{'columns': ['B', 'C', 'A'], 'nrows': 2, 'dtype': 'Int64', 'key': ['E', 'B', 'B'], 'rows': [True, False], 'value': 'frame'}"
+    },
+    {
+     "applies": false,
+     "observed": "TypeError: Invalid value '[[nan]\n [ 9.]]' for dtype 'int64'",
+     "outcome": "raises",
+     "payload": "{'columns': ['D', 'B', 'C', 'A'], 'nrows': 2, 'dtype': None, 'key': ['C'], 'rows': [True, True], 'value': 'frame'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['B', [1.0, 99.0]], ['C', [2.0, 99.0]], ['C', [2.0, 99.0]], ['A', [3.0, 6.0]], ['X', [None, 99.0]], ['X', [None, 99.0]]]",
+     "observed": "[['B', [1.0, 99.0]], ['C', [2.0, 99.0]], ['C', [2.0, 99.0]], ['A', [3.0, 6.0]], ['X', [None, 99.0]], ['X', [None, 99.0]]]",
+     "outcome": "right",
+     "payload": "{'columns': ['B', 'C', 'A'], 'nrows': 2, 'dtype': 'object', 'key': ['C', 'B', 'X', 'X', 'C'], 'rows': [False, True], 'value': 'scalar'}"
+    }
+   ],
+   "workaround": {
+    "right": 57
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[[10, 15, 20], [5, 25, 7], [5, 25, 7], [30, 35, 40], [40, 45, 50], [nan, nan, nan]]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

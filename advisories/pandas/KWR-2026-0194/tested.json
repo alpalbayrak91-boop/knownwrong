@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.3.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 150
+    },
+    "other": {
+     "right": 250
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 150
+   },
+   "wrong_without_warning": 150
+  },
+  "example": {
+   "ok": true,
+   "output": "[\"b'\\\\x01\\\\x02'\", \"b'abc'\"] string\n"
+  }
+ },
+ "fixed": {
+  "version": "1.3.4",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 150
+    },
+    "other": {
+     "right": 250
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[['bytes', '616263'], ['bytes', '72617700ff'], ['bytes', '72617700ff']]",
+     "observed": "[['bytes', '616263'], ['bytes', '72617700ff'], ['bytes', '72617700ff']]",
+     "outcome": "right",
+     "payload": "{'container': 'df', 'kind': 'bytes', 'values': ['abc', 'raw\\x00\u00ff', 'raw\\x00\u00ff'], 'convert_string': True, 'infer_objects': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[['bytes', '72617700ff'], ['bytes', '']]",
+     "observed": "[['bytes', '72617700ff'], ['bytes', '']]",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'kind': 'bytes', 'values': ['raw\\x00\u00ff', ''], 'convert_string': True, 'infer_objects': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[['bytes', '616263'], ['bytes', '616263'], ['bytes', '616263']]",
+     "observed": "[['bytes', '616263'], ['bytes', '616263'], ['bytes', '616263']]",
+     "outcome": "right",
+     "payload": "{'container': 'df', 'kind': 'bytes', 'values': ['abc', 'abc', 'abc'], 'convert_string': True, 'infer_objects': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[['na', None], ['bytes', '616263'], ['bytes', '68656c6c6f'], ['bytes', '78797a']]",
+     "observed": "[['na', None], ['bytes', '616263'], ['bytes', '68656c6c6f'], ['bytes', '78797a']]",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'kind': 'bytes', 'values': [None, 'abc', 'hello', 'xyz'], 'convert_string': True, 'infer_objects': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[['bytes', ''], ['bytes', '72617700ff'], ['bytes', '']]",
+     "observed": "[['bytes', ''], ['bytes', '72617700ff'], ['bytes', '']]",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'kind': 'bytes', 'values': ['', 'raw\\x00\u00ff', ''], 'convert_string': True, 'infer_objects': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[['bytes', '616263'], ['bytes', '72617700ff'], ['na', None]]",
+     "observed": "[['bytes', '616263'], ['bytes', '72617700ff'], ['na', None]]",
+     "outcome": "right",
+     "payload": "{'container': 'series', 'kind': 'bytes', 'values': ['abc', 'raw\\x00\u00ff', None], 'convert_string': True, 'infer_objects': False}"
+    }
+   ],
+   "workaround": {
+    "right": 150
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[b'\\x01\\x02', b'abc'] object\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

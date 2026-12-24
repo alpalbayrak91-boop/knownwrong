@@ -1,0 +1,59 @@
+{
+ "affected": {
+  "version": "1.14.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 4,
+     "wrong": 263
+    },
+    "other": {
+     "right": 133
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[2, 1]",
+     "observed": "[2, 1]",
+     "outcome": "right",
+     "payload": "{'n': 3, 'rows': [3, -4, -2], 'cols': [-3, -1, 2]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 1]",
+     "observed": "[3, 1]",
+     "outcome": "right",
+     "payload": "{'n': 3, 'rows': [None, 3, 1], 'cols': [3, 1, -2]}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 1]",
+     "observed": "[1, 1]",
+     "outcome": "right",
+     "payload": "{'n': 3, 'rows': [1, 2, 1], 'cols': [3, 0, -2]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 1]",
+     "observed": "[2, 1]",
+     "outcome": "right",
+     "payload": "{'n': 3, 'rows': [3, -4, -2], 'cols': [1, 2, 1]}"
+    }
+   ],
+   "workaround": {
+    "right": 267
+   },
+   "wrong_without_warning": 263
+  },
+  "example": {
+   "ok": true,
+   "output": "(5, 5)\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

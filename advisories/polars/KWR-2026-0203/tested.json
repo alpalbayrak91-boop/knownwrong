@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.19.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 51
+    },
+    "other": {
+     "right": 349
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 51
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 player \u2506 score \u2502\n\u2502 ---    \u2506 ---   \u2502\n\u2502 str    \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 b      \u2506 50    \u2502\n\u2502 a      \u2506 10    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "fixed": {
+  "version": "1.20.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 51
+    },
+    "other": {
+     "right": 349
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[6.9]",
+     "observed": "[6.9]",
+     "outcome": "right",
+     "payload": "{'op': 'lf_sort_head', 'a': [6.9, 0.1, 1.8, -9.3, -5.1, 5.9], 'b': [5, 11, 17, 11, 2, 14], 'k': 1, 'presort': 'set_sorted', 'reverse': False, 'by_two': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[-4, -2, -1, 7]",
+     "observed": "[-4, -2, -1, 7]",
+     "outcome": "right",
+     "payload": "{'op': 'df_top_k', 'a': [-2, -4, -5, -1, -6, 7], 'b': [9, 18, 8, 14, 5, 17], 'k': 4, 'presort': 'asc', 'reverse': False, 'by_two': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['c']",
+     "observed": "['c']",
+     "outcome": "right",
+     "payload": "{'op': 'lf_top_k', 'a': ['b', 'b', 'c'], 'b': [2, 16, 11], 'k': 1, 'presort': 'desc', 'reverse': False, 'by_two': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[5.2, 6.8]",
+     "observed": "[5.2, 6.8]",
+     "outcome": "right",
+     "payload": "{'op': 'lf_top_k', 'a': [5.2, 6.8, -5.4, -4.5, 4.1], 'b': [4, 8, 6, 13, 17], 'k': 2, 'presort': 'desc', 'reverse': False, 'by_two': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['f', 'f']",
+     "observed": "['f', 'f']",
+     "outcome": "right",
+     "payload": "{'op': 'lf_bottom_k', 'a': ['e', 'f', 'e', 'a', 'e', 'c', 'd', 'f'], 'b': [2, 18, 4, 6, 15, 10, 11, 9], 'k': 2, 'presort': 'set_sorted', 'reverse': True, 'by_two': False}"
+    },
+    {
+     "applies": true,
+     "expected": "['c']",
+     "observed": "['c']",
+     "outcome": "right",
+     "payload": "{'op': 'df_bottom_k', 'a': ['a', 'a', 'c', 'b'], 'b': [20, 3, 3, 13], 'k': 1, 'presort': 'set_sorted', 'reverse': True, 'by_two': False}"
+    }
+   ],
+   "workaround": {
+    "right": 51
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 player \u2506 score \u2502\n\u2502 ---    \u2506 ---   \u2502\n\u2502 str    \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 d      \u2506 100   \u2502\n\u2502 c      \u2506 90    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

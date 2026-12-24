@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.11.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 117
+    },
+    "other": {
+     "right": 283
+    }
+   },
+   "python": "3.10.22",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 117
+   },
+   "wrong_without_warning": 117
+  },
+  "example": {
+   "ok": true,
+   "output": "nan\n"
+  }
+ },
+ "fixed": {
+  "version": "1.12",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 117
+    },
+    "other": {
+     "right": 283
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'cls': 'Integral', 'via': 'method', 'form': 'log', 'a': 4, 'b': 4, 'inf': 'pos', 'basic': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'cls': 'Integral', 'via': 'method', 'form': 'tele', 'a': 4, 'b': 2, 'inf': 'pos', 'basic': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'cls': 'Integral', 'via': 'func', 'form': 'tele', 'a': 4, 'b': 5, 'inf': 'neg', 'basic': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'cls': 'Sum', 'via': 'func', 'form': 'log', 'a': 3, 'b': 1, 'inf': 'pos', 'basic': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'cls': 'Sum', 'via': 'func', 'form': 'tele', 'a': 2, 'b': 3, 'inf': 'neg', 'basic': True}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'cls': 'Integral', 'via': 'func', 'form': 'tele', 'a': 4, 'b': 3, 'inf': 'pos', 'basic': True}"
+    }
+   ],
+   "workaround": {
+    "right": 117
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}

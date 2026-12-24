@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.12.0",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 48
+    },
+    "other": {
+     "right": 352
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 48
+   },
+   "wrong_without_warning": 48
+  },
+  "example": {
+   "ok": true,
+   "output": "(0, 2) 0\n"
+  }
+ },
+ "fixed": {
+  "version": "1.14.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 48
+    },
+    "other": {
+     "right": 352
+    }
+   },
+   "python": "3.12.16",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[3, 2]",
+     "observed": "[3, 2]",
+     "outcome": "right",
+     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 2]",
+     "observed": "[3, 2]",
+     "outcome": "right",
+     "payload": "{'op': 'concat_vertical', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 2}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3]",
+     "observed": "[3, 3]",
+     "outcome": "right",
+     "payload": "{'op': 'concat_vertical', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "[5, 1]",
+     "observed": "[5, 1]",
+     "outcome": "right",
+     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 5, 'other_cols': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[5, 3]",
+     "observed": "[5, 3]",
+     "outcome": "right",
+     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 5, 'other_cols': 3}"
+    },
+    {
+     "applies": true,
+     "expected": "[5, 1]",
+     "observed": "[5, 1]",
+     "outcome": "right",
+     "payload": "{'op': 'vstack', 'in_place': True, 'base_cols': 0, 'base_rows': 0, 'other_rows': 5, 'other_cols': 1}"
+    }
+   ],
+   "workaround": {
+    "right": 48
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "(3, 2) 3\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51562977063"
+}
