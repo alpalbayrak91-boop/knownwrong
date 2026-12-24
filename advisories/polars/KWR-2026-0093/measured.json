@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51547922587",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1181,27 +1181,27 @@
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.30.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.31.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.32.0": {

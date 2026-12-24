@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51547922587",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51560800282",
  "releases": {
   "0.0.1": {
    "verdict": "missing",
@@ -957,151 +957,151 @@
    "python": "3.11.18"
   },
   "0.19.14": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.19.15": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.19.17": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.19.18": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.19.19": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.3": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.4": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.5": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.6": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.7": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.8": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.9": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.10": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.13": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.14": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.15": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.16": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.17": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.18": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.19": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.21": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.22": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.23": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.25": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.26": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.30": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "0.20.31": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.0.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.3.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.4.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.6.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.7.1": {
@@ -1113,119 +1113,119 @@
    "python": "3.12.16"
   },
   "1.9.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.10.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.11.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.12.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.14.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.15.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.16.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.17.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.17.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.18.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.19.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.20.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.21.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.22.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.23.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.24.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.25.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.26.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.27.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.28.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.29.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.30.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.31.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.32.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.32.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.32.3": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.33.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.33.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.34.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.12.16"
   },
   "1.35.1": {
@@ -1322,14 +1322,14 @@
    "name": "literal cum_sum over another grouping",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2, 32568, 465232824, 32568]",
+   "observed": "[2, 32656, 450552760, 32656]",
    "expected": "[2, 2, 2, 2]"
   },
   {
    "name": "literal cum_sum over a single group",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[3, 32568, 465232824]",
+   "observed": "[3, 32656, 450552760]",
    "expected": "[3, 3, 3]"
   },
   {
