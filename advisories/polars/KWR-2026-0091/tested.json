@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 48
+     "wrong": 70
     },
     "other": {
-     "right": 352
+     "right": 330
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 48
+    "right": 70
    },
-   "wrong_without_warning": 48
+   "wrong_without_warning": 70
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 48
+     "right": 70
     },
     "other": {
-     "right": 352
+     "right": 330
     }
    },
    "python": "3.12.16",
@@ -43,24 +43,24 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[3, 2]",
-     "observed": "[3, 2]",
+     "expected": "[3, 5]",
+     "observed": "[3, 5]",
      "outcome": "right",
-     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 2}"
+     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 5}"
     },
     {
      "applies": true,
-     "expected": "[3, 2]",
-     "observed": "[3, 2]",
+     "expected": "[3, 5]",
+     "observed": "[3, 5]",
      "outcome": "right",
-     "payload": "{'op': 'concat_vertical', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 2}"
+     "payload": "{'op': 'concat_vertical', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 5}"
     },
     {
      "applies": true,
-     "expected": "[3, 3]",
-     "observed": "[3, 3]",
+     "expected": "[12, 5]",
+     "observed": "[12, 5]",
      "outcome": "right",
-     "payload": "{'op': 'concat_vertical', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 3, 'other_cols': 3}"
+     "payload": "{'op': 'vstack', 'in_place': True, 'base_cols': 0, 'base_rows': 0, 'other_rows': 12, 'other_cols': 5}"
     },
     {
      "applies": true,
@@ -71,21 +71,21 @@
     },
     {
      "applies": true,
-     "expected": "[5, 3]",
-     "observed": "[5, 3]",
+     "expected": "[1, 2]",
+     "observed": "[1, 2]",
      "outcome": "right",
-     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 5, 'other_cols': 3}"
+     "payload": "{'op': 'vstack', 'in_place': False, 'base_cols': 0, 'base_rows': 0, 'other_rows': 1, 'other_cols': 2}"
     },
     {
      "applies": true,
-     "expected": "[5, 1]",
-     "observed": "[5, 1]",
+     "expected": "[2, 5]",
+     "observed": "[2, 5]",
      "outcome": "right",
-     "payload": "{'op': 'vstack', 'in_place': True, 'base_cols': 0, 'base_rows': 0, 'other_rows': 5, 'other_cols': 1}"
+     "payload": "{'op': 'concat_vertical', 'in_place': True, 'base_cols': 0, 'base_rows': 0, 'other_rows': 2, 'other_cols': 5}"
     }
    ],
    "workaround": {
-    "right": 48
+    "right": 70
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "(3, 2) 3\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

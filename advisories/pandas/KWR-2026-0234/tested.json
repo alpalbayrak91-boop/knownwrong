@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 52
+     "wrong": 45
     },
     "other": {
-     "right": 348
+     "right": 355
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 52
+    "right": 45
    },
-   "wrong_without_warning": 52
+   "wrong_without_warning": 45
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 52
+     "right": 45
     },
     "other": {
-     "right": 348
+     "right": 355
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['\\xa0']",
-     "observed": "['\\xa0']",
+     "expected": "[1, 0, 1]",
+     "observed": "[1, 0, 1]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['a\\xa0b'], 'method': 'replace', 'pat': '\\\\S', 'flags': 0, 'repl': ''}"
+     "payload": "{'api': 'series', 'dtype': 'str', 'values': ['caf\u00e9!', 'cafe', 'M\u00fcller-L\u00fcdenscheidt'], 'method': 'count', 'pat': '[^\\\\w\\\\s]', 'flags': 0}"
     },
     {
      "applies": true,
-     "expected": "['', '', '\\xa0']",
-     "observed": "['', '', '\\xa0']",
+     "expected": "[0, 1]",
+     "observed": "[0, 1]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['cafe', 'caf\u00e9', 'a\\xa0b'], 'method': 'replace', 'pat': '\\\\w+', 'flags': 0, 'repl': ''}"
+     "payload": "{'api': 'series', 'dtype': 'str', 'values': ['\u00fc\u00e7gen', 'caf\u00e9'], 'method': 'count', 'pat': '\\\\b[a-z\u00e9]+\\\\b', 'flags': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "['\u0662\u0663', 'na\u00efve', '_w caf\u00e9']",
+     "observed": "['\u0662\u0663', 'na\u00efve', '_w caf\u00e9']",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'str', 'values': ['\u0662\u0663', 'na\u00efve', '\\\\w caf\u00e9'], 'method': 'replace', 'pat': '[^\\\\w\\\\s]', 'flags': 0, 'case': True, 'repl': '_'}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, True, True]",
+     "observed": "[True, True, True]",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'str', 'values': ['123', 'cafe', '\u0662\u0663'], 'method': 'contains', 'pat': '^\\\\w+', 'flags': 0, 'case': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[1, 0]",
+     "observed": "[1, 0]",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['M\u00fcller-L\u00fcdenscheidt', 'caf\u00e9'], 'method': 'count', 'pat': '[^\\\\w\\\\s]', 'flags': 0}"
     },
     {
      "applies": true,
      "expected": "[True, False, True]",
      "observed": "[True, False, True]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['\u00e9clair', '\\xa0', 'M\u00fcller'], 'method': 'match', 'pat': '\\\\w', 'flags': 0}"
-    },
-    {
-     "applies": true,
-     "expected": "[True]",
-     "observed": "[True]",
-     "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['caf\u00e9'], 'method': 'contains', 'pat': '\\\\bcaf\u00e9\\\\b', 'flags': 0}"
-    },
-    {
-     "applies": true,
-     "expected": "[True, True]",
-     "observed": "[True, True]",
-     "outcome": "right",
-     "payload": "{'api': 'series', 'dtype': 'string[pyarrow]', 'values': ['\u0662\u0663', 'naive'], 'method': 'fullmatch', 'pat': '\\\\w+', 'flags': 0}"
-    },
-    {
-     "applies": true,
-     "expected": "['', 'hello world']",
-     "observed": "['', 'hello world']",
-     "outcome": "right",
-     "payload": "{'api': 'series', 'dtype': 'string[pyarrow]', 'values': ['caf\u00e9', 'hello world'], 'method': 'replace', 'pat': '\\\\bcaf\u00e9\\\\b', 'flags': 0, 'repl': ''}"
+     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['na\u00efve', 'M\u00fcller-L\u00fcdenscheidt', 'naive'], 'method': 'fullmatch', 'pat': '\\\\w+', 'flags': 0, 'case': False}"
     }
    ],
    "workaround": {
-    "right": 52
+    "right": 45
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "['caf\u00e9 cr\u00e8me', 'M\u00fcller']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

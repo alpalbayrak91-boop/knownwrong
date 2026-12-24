@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 106
+     "wrong": 89
     },
     "other": {
-     "right": 294
+     "right": 311
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 106
+    "right": 89
    },
-   "wrong_without_warning": 106
+   "wrong_without_warning": 89
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 106
+     "right": 89
     },
     "other": {
-     "right": 294
+     "right": 311
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[13, None, None]",
-     "observed": "[13, None, None]",
+     "expected": "[10, None]",
+     "observed": "[10, None]",
      "outcome": "right",
-     "payload": "{'left': {'index': [1, 2, 3], 'key': [4.0, 6.0, 8.0], 'group': [0, 1, 1]}, 'right': {'index': [10, 11, 12, 13], 'key': [1.25, 3.5, 5.75, 8.0], 'group': [1, 1, None, 0]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'u32', 'multi_by': False}"
+     "payload": "{'left': {'index': [1, 2], 'key': [2.0, 4.0], 'group': [1.0, 0.0]}, 'right': {'index': [10, 11], 'key': [3.0, 4.0], 'group': [1.0, None]}, 'strategy': 'forward', 'allow_exact': True, 'lazy': True, 'group_dtype': 'f64', 'multi_by': False}"
     },
     {
      "applies": true,
-     "expected": "[None, 10]",
-     "observed": "[None, 10]",
+     "expected": "[None, None, 11]",
+     "observed": "[None, None, 11]",
      "outcome": "right",
-     "payload": "{'left': {'index': [1, 2], 'key': [0.0, 8.0], 'group': [None, 0.0]}, 'right': {'index': [10, 11], 'key': [1.0, 7.0], 'group': [0.0, None]}, 'strategy': 'backward', 'allow_exact': False, 'lazy': False, 'group_dtype': 'f64', 'multi_by': False}"
+     "payload": "{'left': {'index': [1, 2, 3], 'key': [1.0, 3.0, 3.0], 'group': [None, 0, 1]}, 'right': {'index': [10, 11, 12], 'key': [2.0, 4.0, 4.0], 'group': [None, 1, None]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'u32', 'multi_by': False}"
     },
     {
      "applies": true,
-     "expected": "[None, 11, None]",
-     "observed": "[None, 11, None]",
+     "expected": "[None]",
+     "observed": "[None]",
      "outcome": "right",
-     "payload": "{'left': {'index': [1, 2, 3], 'key': [0.0, 2.0, 8.0], 'group': [0.0, 1.0, 0.0]}, 'right': {'index': [10, 11], 'key': [5.0, 7.0], 'group': [None, 1.0]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'f64', 'multi_by': False}"
+     "payload": "{'left': {'index': [1], 'key': [2.0], 'group': [0]}, 'right': {'index': [10, 11], 'key': [1.0, 2.0], 'group': [None, 1]}, 'strategy': 'nearest', 'allow_exact': False, 'lazy': False, 'group_dtype': 'datetime', 'multi_by': False}"
     },
     {
      "applies": true,
-     "expected": "[None, 11]",
-     "observed": "[None, 11]",
+     "expected": "[None, None, None]",
+     "observed": "[None, None, None]",
      "outcome": "right",
-     "payload": "{'left': {'index': [1, 2], 'key': [0.0, 2.0], 'group': [False, True]}, 'right': {'index': [10, 11], 'key': [3.0, 5.0], 'group': [None, True]}, 'strategy': 'nearest', 'allow_exact': False, 'lazy': False, 'group_dtype': 'bool', 'multi_by': False}"
+     "payload": "{'left': {'index': [1, 2, 3], 'key': [1.0, 2.0, 4.0], 'group': [0, 0, 0]}, 'right': {'index': [10, 11, 12], 'key': [3.0, 3.0, 4.0], 'group': [None, None, 0]}, 'strategy': 'backward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'u32', 'multi_by': False}"
     },
     {
      "applies": true,
-     "expected": "[11]",
-     "observed": "[11]",
+     "expected": "[None, None, 10]",
+     "observed": "[None, None, 10]",
      "outcome": "right",
-     "payload": "{'left': {'index': [1], 'key': [0.0], 'group': [0]}, 'right': {'index': [10, 11], 'key': [1.0, 3.0], 'group': [None, 0]}, 'strategy': 'forward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'date', 'multi_by': False}"
+     "payload": "{'left': {'index': [1, 2, 3], 'key': [0.0, 4.0, 4.0], 'group': [None, 0, 1]}, 'right': {'index': [10, 11, 12], 'key': [0.0, 1.0, 3.0], 'group': [1, None, None]}, 'strategy': 'backward', 'allow_exact': False, 'lazy': True, 'group_dtype': 'datetime', 'multi_by': False}"
     },
     {
      "applies": true,
-     "expected": "[11]",
-     "observed": "[11]",
+     "expected": "[None, None]",
+     "observed": "[None, None]",
      "outcome": "right",
-     "payload": "{'left': {'index': [1], 'key': [0.0], 'group': [0.0]}, 'right': {'index': [10, 11, 12, 13], 'key': [1.0, 3.0, 5.0, None], 'group': [None, 0.0, 0.0, 1.0]}, 'strategy': 'forward', 'allow_exact': True, 'lazy': True, 'group_dtype': 'f64', 'multi_by': False}"
+     "payload": "{'left': {'index': [1, 2], 'key': [4.0, 4.0], 'group': [0, 0]}, 'right': {'index': [10], 'key': [2.0], 'group': [None]}, 'strategy': 'nearest', 'allow_exact': False, 'lazy': True, 'group_dtype': 'datetime', 'multi_by': False}"
     }
    ],
    "workaround": {
-    "right": 106
+    "right": 89
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[None]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

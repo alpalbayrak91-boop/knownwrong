@@ -5,8 +5,8 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 6,
-     "wrong": 185
+     "right": 7,
+     "wrong": 184
     },
     "other": {
      "right": 209
@@ -22,6 +22,13 @@
      "observed": "[1, 1]",
      "outcome": "right",
      "payload": "{'groups': ['a', 'b'], 'source': 'sum', 'op': 'cum_count', 'value': 2.5, 'values': [7.5, -4.5], 'dtype': 'Float64', 'over': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[-4.5, 2.5]",
+     "observed": "[-4.5, 2.5]",
+     "outcome": "right",
+     "payload": "{'groups': ['a', 'b'], 'source': 'first', 'op': 'ewm_mean', 'value': 7.5, 'values': [-4.5, 2.5], 'dtype': 'Float64', 'over': True}"
     },
     {
      "applies": true,
@@ -50,19 +57,12 @@
      "observed": "[5, 5]",
      "outcome": "right",
      "payload": "{'groups': ['a', 'b'], 'source': 'lit', 'op': 'cum_sum', 'value': 5, 'values': [5, -4], 'dtype': 'Int32', 'over': True}"
-    },
-    {
-     "applies": true,
-     "expected": "[-4, 2]",
-     "observed": "[-4, 2]",
-     "outcome": "right",
-     "payload": "{'groups': ['a', 'b'], 'source': 'first', 'op': 'cum_max', 'value': 3, 'values': [-4, 2], 'dtype': 'Int32', 'over': True}"
     }
    ],
    "workaround": {
     "right": 191
    },
-   "wrong_without_warning": 185
+   "wrong_without_warning": 184
   },
   "example": {
    "ok": true,
@@ -138,5 +138,5 @@
    "output": "shape: (6, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 group \u2506 running \u2502\n\u2502 ---   \u2506 ---     \u2502\n\u2502 str   \u2506 i32     \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 a     \u2506 1       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2502 b     \u2506 1       \u2502\n\u2502 b     \u2506 1       \u2502\n\u2502 a     \u2506 1       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

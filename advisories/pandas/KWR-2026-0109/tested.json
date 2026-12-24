@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 94
+     "wrong": 82
     },
     "other": {
-     "right": 306
+     "right": 318
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 94
+    "right": 82
    },
-   "wrong_without_warning": 94
+   "wrong_without_warning": 82
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 94
+     "right": 82
     },
     "other": {
-     "right": 306
+     "right": 318
     }
    },
    "python": "3.10.22",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000]",
-     "observed": "[1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000, 1578493440000000000]",
+     "expected": "[1579927680000000000]",
+     "observed": "[1579927680000000000]",
      "outcome": "right",
-     "payload": "{'target': 'frame', 'method': 'transform', 'dtype': 'datetime', 'groups': [1, 1, 1, 1, 1, 1], 'days': [6, 4, 10, None, 8, 10]}"
+     "payload": "{'target': 'frame', 'method': 'mean', 'dtype': 'datetime', 'groups': [3, 3, 3, 3, 3, 3], 'days': [40, None, 25, 24, 0, 32]}"
     },
     {
      "applies": true,
-     "expected": "[1578355200000000000, 1578182400000000000]",
-     "observed": "[1578355200000000000, 1578182400000000000]",
+     "expected": "[1580083200000000000, 1580083200000000000, 1576022400000000000, 1580515200000000000]",
+     "observed": "[1580083200000000000, 1580083200000000000, 1576022400000000000, 1580515200000000000]",
      "outcome": "right",
-     "payload": "{'target': 'frame', 'method': 'agg', 'dtype': 'datetime', 'groups': [1, 2, 1, 2], 'days': [6, 4, None, 4]}"
+     "payload": "{'target': 'frame', 'method': 'transform', 'dtype': 'datetime_utc', 'groups': [10, 10, 3, 1], 'days': [26, None, -21, 31]}"
     },
     {
      "applies": true,
-     "expected": "[432000000000000, 432000000000000, 432000000000000]",
-     "observed": "[432000000000000, 432000000000000, 432000000000000]",
+     "expected": "[-691200000000000, -691200000000000, -691200000000000, -691200000000000, -691200000000000]",
+     "observed": "[-691200000000000, -691200000000000, -691200000000000, -691200000000000, -691200000000000]",
      "outcome": "right",
-     "payload": "{'target': 'series', 'method': 'transform', 'dtype': 'timedelta', 'groups': [1, 1, 1], 'days': [10, None, 0]}"
+     "payload": "{'target': 'series', 'method': 'transform', 'dtype': 'timedelta', 'groups': [-1, -1, -1, -1, -1], 'days': [29, None, -6, -13, -42]}"
     },
     {
      "applies": true,
-     "expected": "[345600000000000]",
-     "observed": "[345600000000000]",
+     "expected": "[1581638400000000000, 1581638400000000000, 1576800000000000000, 1574899200000000000]",
+     "observed": "[1581638400000000000, 1581638400000000000, 1576800000000000000, 1574899200000000000]",
      "outcome": "right",
-     "payload": "{'target': 'frame', 'method': 'mean', 'dtype': 'timedelta', 'groups': [2, 2, 2, 2, 2], 'days': [6, 4, None, 2, 4]}"
+     "payload": "{'target': 'frame', 'method': 'transform', 'dtype': 'datetime_utc', 'groups': [-1, -1, 10, 3], 'days': [None, 44, -12, -34]}"
     },
     {
      "applies": true,
-     "expected": "[172800000000000, 691200000000000]",
-     "observed": "[172800000000000, 691200000000000]",
+     "expected": "[1581508800000000000, 1578744000000000000]",
+     "observed": "[1581508800000000000, 1578744000000000000]",
      "outcome": "right",
-     "payload": "{'target': 'frame', 'method': 'agg', 'dtype': 'timedelta', 'groups': [2, 1, 2], 'days': [8, 2, None]}"
+     "payload": "{'target': 'frame', 'method': 'mean', 'dtype': 'datetime_utc', 'groups': [-1, 1, -1, 1, 1, -1, 1], 'days': [None, -6, 37, 18, 12, 48, 18]}"
     },
     {
      "applies": true,
-     "expected": "[0, 864000000000000, 0, 0, 864000000000000]",
-     "observed": "[0, 864000000000000, 0, 0, 864000000000000]",
+     "expected": "[1577664000000000000]",
+     "observed": "[1577664000000000000]",
      "outcome": "right",
-     "payload": "{'target': 'series', 'method': 'transform', 'dtype': 'timedelta', 'groups': [2, 1, 2, 2, 1], 'days': [None, 10, 0, 0, None]}"
+     "payload": "{'target': 'frame', 'method': 'mean', 'dtype': 'datetime', 'groups': [1, 1], 'days': [None, -2]}"
     }
    ],
    "workaround": {
-    "right": 94
+    "right": 82
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "route\nA   2 days\nName: elapsed, dtype: timedelta64[ns]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

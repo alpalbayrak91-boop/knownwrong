@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 2,
-     "wrong": 207
+     "right": 49,
+     "wrong": 173
     },
     "other": {
-     "right": 191
+     "right": 178
     }
    },
    "python": "3.11.18",
@@ -18,23 +18,51 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.75",
-     "observed": "0.75",
+     "expected": "0.6666666666666666",
+     "observed": "0.6666666666666666",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'values': ['1.5', '0'], 'dtype': 'object'}"
+     "payload": "{'api': 'series', 'values': ['2.', '0', '0'], 'dtype': 'object'}"
     },
     {
      "applies": true,
-     "expected": "0.5",
-     "observed": "0.5",
+     "expected": "1.0",
+     "observed": "1.0",
      "outcome": "right",
-     "payload": "{'api': 'groupby', 'values': ['1.5', '0', '0'], 'dtype': 'object'}"
+     "payload": "{'api': 'groupby', 'values': ['2.', '0'], 'dtype': 'object'}"
+    },
+    {
+     "applies": true,
+     "expected": "10.0",
+     "observed": "10.0",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': ['0', '0', '30'], 'dtype': 'object'}"
+    },
+    {
+     "applies": true,
+     "expected": "1.625",
+     "observed": "1.625",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': ['3.25', '0'], 'dtype': 'object'}"
+    },
+    {
+     "applies": true,
+     "expected": "14.5",
+     "observed": "14.5",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'values': ['0', '29'], 'dtype': 'object'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.6666666666666666",
+     "observed": "0.6666666666666666",
+     "outcome": "right",
+     "payload": "{'api': 'groupby', 'values': ['0', '0', '2'], 'dtype': 'object'}"
     }
    ],
    "workaround": {
-    "right": 209
+    "right": 222
    },
-   "wrong_without_warning": 207
+   "wrong_without_warning": 173
   },
   "example": {
    "ok": true,
@@ -47,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "raises": 209
+     "raises": 222
     },
     "other": {
-     "right": 191
+     "right": 178
     }
    },
    "python": "3.11.18",
@@ -59,50 +87,50 @@
    "unexpected": [
     {
      "applies": true,
-     "observed": "TypeError: Could not convert string '155' to numeric",
+     "observed": "TypeError: Could not convert string '2.00' to numeric",
      "outcome": "raises",
-     "payload": "{'api': 'series', 'values': ['1', '5', '5'], 'dtype': 'object'}"
+     "payload": "{'api': 'series', 'values': ['2.', '0', '0'], 'dtype': 'object'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: Could not convert string '450567898' to numeric",
+     "outcome": "raises",
+     "payload": "{'api': 'series', 'values': ['4', '50', '56', '78', '98'], 'dtype': 'object'}"
+    },
+    {
+     "applies": true,
+     "observed": "TypeError: Could not convert ['484'] to numeric",
+     "outcome": "raises",
+     "payload": "{'api': 'dataframe', 'values': ['4', '84'], 'dtype': 'object'}"
     },
     {
      "applies": true,
      "observed": "TypeError: agg function failed [how->mean,dtype->object]",
      "outcome": "raises",
-     "payload": "{'api': 'groupby', 'values': ['-1', '2', '0', '2.5'], 'dtype': 'object'}"
-    },
-    {
-     "applies": true,
-     "observed": "TypeError: Could not convert ['-115'] to numeric",
-     "outcome": "raises",
-     "payload": "{'api': 'dataframe', 'values': ['-1', '1', '5'], 'dtype': 'object'}"
+     "payload": "{'api': 'groupby', 'values': ['88', '28', '55', '93', '4'], 'dtype': 'object'}"
     },
     {
      "applies": true,
      "observed": "TypeError: agg function failed [how->mean,dtype->object]",
      "outcome": "raises",
-     "payload": "{'api': 'groupby', 'values': ['-5', '1', '5'], 'dtype': 'object'}"
+     "payload": "{'api': 'groupby', 'values': ['1.5', '9', '4'], 'dtype': 'object'}"
     },
     {
      "applies": true,
-     "observed": "TypeError: Could not convert string '2510' to numeric",
+     "observed": "TypeError: Could not convert ['1e28'] to numeric",
      "outcome": "raises",
-     "payload": "{'api': 'series', 'values': ['25', '10'], 'dtype': 'object'}"
-    },
-    {
-     "applies": true,
-     "observed": "TypeError: Could not convert ['25110'] to numeric",
-     "outcome": "raises",
-     "payload": "{'api': 'dataframe', 'values': ['25', '1', '10'], 'dtype': 'object'}"
+     "payload": "{'api': 'dataframe', 'values': ['1e2', '8'], 'dtype': 'object'}"
     }
    ],
    "workaround": {
-    "right": 209
+    "right": 222
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": false,
-   "output": "numeric_only, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/generic.py\", line 11969, in mean\n    return self._stat_function(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/generic.py\", line 11926, in _stat_function\n    return self._reduce(\n           ^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/series.py\", line 6134, in _reduce\n    return op(delegate, skipna=skipna, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 147, in f\n    result = alt(values, axis=axis, skipna=skipna, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 404, in new_func\n    result = func(values, axis=axis, skipna=skipna, mask=mask, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 720, in nanmean\n    the_sum = _ensure_numeric(the_sum)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-6akd517z/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 1693, in _ensure_numeric\n    raise TypeError(f\"Could not convert string '{x}' to numeric\")\nTypeError: Could not convert string '102030' to numeric\n"
+   "output": "numeric_only, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/generic.py\", line 11969, in mean\n    return self._stat_function(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/generic.py\", line 11926, in _stat_function\n    return self._reduce(\n           ^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/series.py\", line 6134, in _reduce\n    return op(delegate, skipna=skipna, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 147, in f\n    result = alt(values, axis=axis, skipna=skipna, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 404, in new_func\n    result = func(values, axis=axis, skipna=skipna, mask=mask, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 720, in nanmean\n    the_sum = _ensure_numeric(the_sum)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-khl9_dhx/env/lib/python3.11/site-packages/pandas/core/nanops.py\", line 1693, in _ensure_numeric\n    raise TypeError(f\"Could not convert string '{x}' to numeric\")\nTypeError: Could not convert string '102030' to numeric\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

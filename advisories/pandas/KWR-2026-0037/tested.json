@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 180
+     "wrong": 133
     },
     "other": {
-     "right": 220
+     "right": 267
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 180
+    "right": 133
    },
-   "wrong_without_warning": 180
+   "wrong_without_warning": 133
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 180
+     "right": 133
     },
     "other": {
-     "right": 220
+     "right": 267
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "2.058720946050337",
-     "observed": "2.0587209460503364",
+     "expected": "3.0657486370083245",
+     "observed": "3.0657486370083245",
      "outcome": "right",
-     "payload": "{'api': 'series', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, -1e-08, 5e-09, 3.0000000000000004e-08]}"
+     "payload": "{'api': 'series', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-06, 5e-07, 3e-06]}"
     },
     {
      "applies": true,
-     "expected": "7.842249112830346",
-     "observed": "7.842249112830346",
+     "expected": "7.842249058096863",
+     "observed": "7.842248813074025",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'method': 'kurt', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-08, 5e-09, 3.0000000000000004e-08]}"
+     "payload": "{'api': 'series', 'method': 'kurt', 'dtype': 'Float64', 'values': [25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 24.9999999, 25.00000005, 25.0000003, None]}"
     },
     {
      "applies": true,
-     "expected": "2.6145503230361284",
-     "observed": "2.6145503230361284",
+     "expected": "0.9352195319857526",
+     "observed": "0.9352195058205356",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-06, 5e-07, 3e-06]}"
+     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'Float64', 'values': [-2.5000001, -2.5, -2.4999998]}"
     },
     {
      "applies": true,
-     "expected": "-1.1780425567884643",
-     "observed": "-1.1780425567884647",
+     "expected": "1.7021505092048568",
+     "observed": "1.7021504993876946",
      "outcome": "right",
-     "payload": "{'api': 'series', 'method': 'kurt', 'dtype': 'float64', 'values': [0.0, 4e-05, 1e-05, 4e-05, 0.0, 0.0, 0.0, 4e-05, 1e-05, 4e-05, 1e-05, 4e-05, -2e-05, 1e-05, 0.0]}"
+     "payload": "{'api': 'series', 'method': 'skew', 'dtype': 'float64', 'values': [-2.5, -2.5, -2.5, -2.5000001, None, -2.49999995, -2.4999997]}"
     },
     {
      "applies": true,
-     "expected": "1.141840457628061",
-     "observed": "1.141840457628061",
+     "expected": "2.2271468114209605",
+     "observed": "2.227146811420962",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'method': 'kurtosis', 'dtype': 'float64', 'values': [1.0, 0.99998, 1.00001, 1.00004, 0.99998, 1.0]}"
+     "payload": "{'api': 'dataframe', 'method': 'kurt', 'dtype': 'float64', 'values': [25.0, 25.0, 24.999999, 25.000002]}"
     },
     {
      "applies": true,
-     "expected": "9.740686632578527",
-     "observed": "9.740686632578527",
+     "expected": "7.046382188603742",
+     "observed": "7.0463821911461055",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'method': 'kurtosis', 'dtype': 'Float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-08, 2e-08]}"
+     "payload": "{'api': 'dataframe', 'method': 'kurt', 'dtype': 'float64', 'values': [-2.5, -2.5, -2.5, -2.5, -2.5, -2.5, -2.5, -2.500001, -2.4999995, -2.499997]}"
     }
    ],
    "workaround": {
-    "right": 180
+    "right": 133
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "14.5\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

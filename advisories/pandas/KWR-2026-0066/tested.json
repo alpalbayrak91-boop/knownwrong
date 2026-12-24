@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 130
+     "wrong": 148
     },
     "other": {
-     "right": 270
+     "right": 252
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 130
+    "right": 148
    },
-   "wrong_without_warning": 130
+   "wrong_without_warning": 148
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 130
+     "right": 148
     },
     "other": {
-     "right": 270
+     "right": 252
     }
    },
    "python": "3.14.11",
@@ -46,46 +46,46 @@
      "expected": "nan",
      "observed": "nan",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'float64', 'values': [1.0, 1.0, 1.0, 1.0]}"
+     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'float64', 'values': [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]}"
     },
     {
      "applies": true,
      "expected": "nan",
      "observed": "nan",
      "outcome": "right",
-     "payload": "{'api': 'rolling', 'method': 'kurt', 'dtype': 'float64', 'values': [1.0, 1.0, 1.0, 1.0, 1.0]}"
+     "payload": "{'api': 'rolling', 'method': 'skew', 'dtype': 'Float64', 'values': [1.0, 1.0, 1.0]}"
     },
     {
      "applies": true,
      "expected": "nan",
      "observed": "nan",
      "outcome": "right",
-     "payload": "{'api': 'rolling', 'method': 'kurt', 'dtype': 'float64', 'values': [-2.0, -2.0, -2.0, -2.0, -2.0]}"
+     "payload": "{'api': 'dataframe', 'method': 'skew', 'dtype': 'float64', 'values': [0.1, 0.1, 0.1, 0.1]}"
     },
     {
      "applies": true,
      "expected": "nan",
      "observed": "nan",
      "outcome": "right",
-     "payload": "{'api': 'expanding', 'method': 'kurt', 'dtype': 'int64', 'values': [1, 1, 1, 1, 1, 1, 1]}"
+     "payload": "{'api': 'series', 'method': 'skew', 'dtype': 'Float64', 'values': [1.0, 1.0, 1.0]}"
     },
     {
      "applies": true,
      "expected": "nan",
      "observed": "nan",
      "outcome": "right",
-     "payload": "{'api': 'expanding', 'method': 'skew', 'dtype': 'float64', 'values': [0.0, 0.0, 0.0, 0.0]}"
+     "payload": "{'api': 'rolling', 'method': 'skew', 'dtype': 'Float64', 'values': [0.7, 0.7, 0.7, 0.7]}"
     },
     {
      "applies": true,
      "expected": "nan",
      "observed": "nan",
      "outcome": "right",
-     "payload": "{'api': 'groupby', 'method': 'kurt', 'dtype': 'Float64', 'values': [0.0, 0.0, 0.0, 0.0, 0.0]}"
+     "payload": "{'api': 'series', 'method': 'skew', 'dtype': 'float64', 'values': [-10.0, -10.0, -10.0, -10.0, -10.0, -10.0]}"
     }
    ],
    "workaround": {
-    "right": 130
+    "right": 148
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "nan nan\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

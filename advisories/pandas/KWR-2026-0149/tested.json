@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 170
+     "wrong": 211
     },
     "other": {
-     "right": 230
+     "right": 189
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 170
+    "right": 211
    },
-   "wrong_without_warning": 170
+   "wrong_without_warning": 211
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 170
+     "right": 211
     },
     "other": {
-     "right": 230
+     "right": 189
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[nan, nan, -1.2333417012330854, -1.3860056519603368]",
-     "observed": "[nan, nan, -1.2333417012330858, -1.3860056519603372]",
+     "expected": "[nan, nan, nan, nan, nan, nan, nan, -1.6068679137771915, -2.102671374126456]",
+     "observed": "[nan, nan, nan, nan, nan, nan, nan, -1.6068679137771902, -2.1026713741264587]",
      "outcome": "right",
-     "payload": "{'values': [1.196e-10, -3.926e-10, 3.05e-10, 1.492e-10], 'kind': 'rolling', 'window': 3, 'min_periods': 3, 'method': 'skew', 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [3.31e-17, 3.5129999999999996e-16, -9.499999999999999e-17, None, -6.23e-17, -3.768e-16, -2.226e-16, -4.97e-17, -3.4e-18], 'kind': 'rolling', 'window': 4, 'min_periods': 4, 'method': 'kurt', 'dtype': 'float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[nan, nan, nan, nan, 2.0640324958408067, 4.80205644653206, 5.764187260815508, 5.229111417340124]",
-     "observed": "[nan, nan, nan, nan, 2.064032495840796, 4.8020564465320605, 5.764187260815508, 5.229111417340122]",
+     "expected": "[nan, nan, nan, nan, -1.2249390867872083]",
+     "observed": "[nan, nan, nan, nan, -1.224939086787208]",
      "outcome": "right",
-     "payload": "{'values': [None, 8.663999999999999e-08, 7.163999999999999e-08, 7.130999999999998e-08, 7.592999999999999e-08, -5.8739999999999995e-08, 8.201999999999999e-08, 4.155e-08], 'kind': 'expanding', 'window': None, 'min_periods': 4, 'method': 'kurt', 'dtype': 'float64', 'container': 'Series'}"
+     "payload": "{'values': [1.035e-12, 1.789e-12, -1.629e-12, 1.945e-12, 3.165e-12], 'kind': 'expanding', 'window': None, 'min_periods': 5, 'method': 'skew', 'dtype': 'Float64', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[nan, nan, nan, -3.9001373626849354, 4.536902941569245, 0.17610411715789143, -1.2814168681899272, -1.2664602765960686]",
-     "observed": "[nan, nan, nan, -3.900136726034631, 4.536902896985095, 0.1761040333091398, -1.2814169319088158, -1.266460338677146]",
+     "expected": "[nan, nan, nan, 1.6394142266999294, 1.5537025442655303]",
+     "observed": "[nan, nan, nan, 1.6394142266999294, 1.5537025442655263]",
      "outcome": "right",
-     "payload": "{'values': [-2.523e-08, -1.678e-08, -2.6600000000000003e-08, -1.958e-08, 3.616e-08, 1.2529999999999999e-08, 1.186e-08, -1.644e-08], 'kind': 'rolling', 'window': 6, 'min_periods': 4, 'method': 'kurt', 'dtype': 'float32', 'container': 'Series'}"
+     "payload": "{'values': [-1.958e-10, 3.616e-10, 1.253e-10, 1.186e-10, -1.644e-10], 'kind': 'rolling', 'window': 4, 'min_periods': 4, 'method': 'kurt', 'dtype': 'float64', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[nan, nan, -1.5475384984276561, -1.4674162478388164, -0.4548573188235703, -0.4548573188235703, -0.13534601040329133]",
-     "observed": "[nan, nan, -1.5475384984276572, -1.4674162478388164, -0.45485731882356994, -0.45485731882356994, -0.1353460104032916]",
+     "expected": "[nan, nan, 1.7315749729321372, 0.04335413997905169, 0.3913850809865647, -1.4049239071766282, -1.0322685537544922]",
+     "observed": "[nan, nan, 1.7315749732658423, 0.0433541282066059, 0.39138511380696844, -1.4049238664678343, -1.032268517218646]",
      "outcome": "right",
-     "payload": "{'values': [4.9109999999999994e-08, 4.2749999999999996e-08, 1.0739999999999999e-08, -6.705e-08, 1.1415e-07, None, 3.99e-09], 'kind': 'expanding', 'window': None, 'min_periods': 1, 'method': 'skew', 'dtype': 'Float64', 'container': 'Series'}"
+     "payload": "{'values': [1.185e-07, -9.665e-08, -9.86e-08, 9.205e-08, 1.907e-07, 1.8625e-07, -2.735e-08], 'kind': 'rolling', 'window': 4, 'min_periods': 1, 'method': 'skew', 'dtype': 'float32', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[nan, nan, nan, -0.10984324860742323, 1.0575175187006458, 1.673973891485062, 2.0520986931609344, 0.7036741639104861]",
-     "observed": "[nan, nan, nan, -0.1098432486074179, 1.057517518700648, 1.6739738914850626, 2.0520986931609375, 0.7036741639104891]",
+     "expected": "[nan, nan, -1.5475384984276561, -1.4674162478388162, -0.4548573188235701, -0.4548573188235701, -0.13534601040329222]",
+     "observed": "[nan, nan, -1.5475384984276568, -1.4674162478388166, -0.45485731882357006, -0.45485731882357006, -0.13534601040329186]",
      "outcome": "right",
-     "payload": "{'values': [2.5550000000000005e-10, 3.698e-10, 5.620000000000001e-11, -2.628e-10, 2.9420000000000003e-10, 3.7900000000000004e-10, 1.632e-10, 7.099999999999999e-12], 'kind': 'expanding', 'window': None, 'min_periods': 3, 'method': 'kurt', 'dtype': 'float64', 'container': 'Series'}"
+     "payload": "{'values': [1.6370000000000001e-10, 1.425e-10, 3.58e-11, -2.235e-10, 3.8050000000000003e-10, None, 1.3300000000000002e-11], 'kind': 'expanding', 'window': None, 'min_periods': 1, 'method': 'skew', 'dtype': 'Float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[nan, nan, nan, nan, 1.1784236671863808]",
-     "observed": "[nan, nan, nan, nan, 1.1784236730770674]",
+     "expected": "[nan, nan, nan, -5.723366962710903]",
+     "observed": "[nan, nan, nan, -5.723366962388175]",
      "outcome": "right",
-     "payload": "{'values': [None, 2.763e-08, 6.764999999999999e-08, -2.9279999999999998e-08, 1.6979999999999997e-08], 'kind': 'rolling', 'window': 4, 'min_periods': 3, 'method': 'kurt', 'dtype': 'float32', 'container': 'Series'}"
+     "payload": "{'values': [0.99999995353, 1.00000008604, 0.99999995449, 1.00000010542], 'kind': 'expanding', 'window': None, 'min_periods': 4, 'method': 'kurt', 'dtype': 'float64', 'container': 'DataFrame'}"
     }
    ],
    "workaround": {
-    "right": 170
+    "right": 211
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "skew: [nan, nan, nan, nan, -1.5488498021914384e-16, 0.2482483169992059, -0.47296228700573384]\nkurt: [nan, nan, nan, nan, -1.1999999999999993, -1.5010436870135764, -2.6295294753921015]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

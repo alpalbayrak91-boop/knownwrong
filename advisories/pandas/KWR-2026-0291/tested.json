@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 136
+     "wrong": 107
     },
     "other": {
-     "right": 264
+     "right": 293
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 136
+    "right": 107
    },
-   "wrong_without_warning": 136
+   "wrong_without_warning": 107
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 136
+     "right": 107
     },
     "other": {
-     "right": 264
+     "right": 293
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, 100.0, 10.0, 100.0]",
-     "observed": "[None, 100.0, 10.0, 100.0]",
+     "expected": "[100.0, -1.39, -1.39, -14.5, -0.61, 19.67, 100.0]",
+     "observed": "[100.0, -1.39, -1.39, -14.5, -0.61, 19.67, 100.0]",
      "outcome": "right",
-     "payload": "{'values': [100.0, 8.0, 10.0, 4.0], 'window': [1, 2, 2, 4], 'op': 'max', 'container': 'series', 'dtype': 'float32', 'min_periods': 2}"
+     "payload": "{'values': [100.0, -1.39, -6.02, -14.5, -0.61, 19.67, -5.51], 'window': [1, 1, 2, 1, 2, 2, 7], 'op': 'max', 'container': 'df', 'dtype': 'float64', 'min_periods': 1}"
     },
     {
      "applies": true,
-     "expected": "[None, 100.0, 0.0, None, 100.0]",
-     "observed": "[None, 100.0, 0.0, None, 100.0]",
+     "expected": "[-4.28, -16.35, 2.44, 2.44, 8.72, -6.26, -16.35]",
+     "observed": "[-4.28, -16.35, 2.44, 2.44, 8.72, -6.26, -16.35]",
      "outcome": "right",
-     "payload": "{'values': [100.0, -14.0, 0.0, -19.0, None], 'window': [1, 2, 2, 1, 5], 'op': 'max', 'container': 'df', 'dtype': 'float32', 'min_periods': 2}"
+     "payload": "{'values': [-4.28, -16.35, 2.44, 10.15, 8.72, -6.26, -3.05], 'window': [1, 1, 1, 2, 2, 3, 6], 'op': 'min', 'container': 'df', 'dtype': 'float64', 'min_periods': 1}"
     },
     {
      "applies": true,
-     "expected": "[None, 100.0, None, 12.0, 100.0]",
-     "observed": "[None, 100.0, None, 12.0, 100.0]",
+     "expected": "[2.54, -15.96, -20.42, 2.55, -20.42]",
+     "observed": "[2.54, -15.96, -20.42, 2.55, -20.42]",
      "outcome": "right",
-     "payload": "{'values': [-18.0, 100.0, 8.0, 12.0, 7.0], 'window': [1, 2, 1, 2, 4], 'op': 'max', 'container': 'series', 'dtype': 'float64', 'min_periods': 2}"
+     "payload": "{'values': [2.54, -15.96, -20.42, 2.55, 17.56], 'window': [1, 2, 3, 1, 5], 'op': 'min', 'container': 'series', 'dtype': 'Float64', 'min_periods': 1}"
     },
     {
      "applies": true,
-     "expected": "[None, None, -5.0, -100.0]",
-     "observed": "[None, None, -5.0, -100.0]",
+     "expected": "[None, -100.0, -5.67, -100.0]",
+     "observed": "[None, -100.0, -5.670000076293945, -100.0]",
      "outcome": "right",
-     "payload": "{'values': [-100, -5, 18, 11], 'window': [1, 1, 2, 4], 'op': 'min', 'container': 'df', 'dtype': 'int64', 'min_periods': 2}"
+     "payload": "{'values': [-100.0, -5.67, -3.95, None], 'window': [1, 2, 2, 4], 'op': 'min', 'container': 'df', 'dtype': 'float32', 'min_periods': 2}"
     },
     {
      "applies": true,
-     "expected": "[None, None, None, None, None, 100.0]",
-     "observed": "[None, None, None, None, None, 100.0]",
+     "expected": "[4.0, 4.0, 2.0, 4.0]",
+     "observed": "[4.0, 4.0, 2.0, 4.0]",
      "outcome": "right",
-     "payload": "{'values': [10, 0, 100, -7, 0, -18], 'window': [1, 1, 1, 1, 1, 4], 'op': 'max', 'container': 'df', 'dtype': 'int64', 'min_periods': 2}"
+     "payload": "{'values': [4, -8, 2, -14], 'window': [1, 2, 2, 4], 'op': 'max', 'container': 'df', 'dtype': 'int64', 'min_periods': 1}"
     },
     {
      "applies": true,
-     "expected": "[100.0, 100.0, 100.0, 100.0, 17.0, 100.0]",
-     "observed": "[100.0, 100.0, 100.0, 100.0, 17.0, 100.0]",
+     "expected": "[5.61, -4.88, -10.93, -17.15, 17.88, -17.15]",
+     "observed": "[5.610000133514404, -4.880000114440918, -10.930000305175781, -17.149999618530273, 17.8799991607666, -17.149999618530273]",
      "outcome": "right",
-     "payload": "{'values': [100, 0, 17, -1, -5, 1], 'window': [1, 2, 3, 4, 4, 6], 'op': 'max', 'container': 'df', 'dtype': 'int64', 'min_periods': 1}"
+     "payload": "{'values': [5.61, -4.88, -10.93, -17.15, 17.88, 15.56], 'window': [1, 1, 2, 2, 1, 6], 'op': 'min', 'container': 'df', 'dtype': 'float32', 'min_periods': 1}"
     }
    ],
    "workaround": {
-    "right": 136
+    "right": 107
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[0.0, 10.0, 10.0, 1.0, 10.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

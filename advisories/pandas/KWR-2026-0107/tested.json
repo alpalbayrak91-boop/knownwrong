@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 97
+     "wrong": 86
     },
     "other": {
-     "right": 303
+     "right": 314
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 97
+    "right": 86
    },
-   "wrong_without_warning": 97
+   "wrong_without_warning": 86
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 97
+     "right": 86
     },
     "other": {
-     "right": 303
+     "right": 314
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "{'c': 27.0, None: 8.0, 'b': 9.0}",
-     "observed": "{'b': 9.0, 'c': 27.0, None: 8.0}",
+     "expected": "{'c': 10.0, None: 8.0, 'b': 9.0}",
+     "observed": "{'c': 10.0, None: 8.0, 'b': 9.0}",
      "outcome": "right",
-     "payload": "{'values': [10.0, 8.0, 9.0, 7.0, 10.0], 'cats': ['c', None, 'b', 'c', 'c'], 'agg': 'sum', 'dropna': False, 'grouper_kind': 'cat_series', 'ordered': True, 'observed': True, 'sort': True, 'df_mode': True}"
+     "payload": "{'values': [10.0, 8.0, 9.0, 7.0, 10.0], 'cats': ['c', None, 'b', 'c', 'c'], 'categories': None, 'agg': 'max', 'dropna': False, 'grouper_kind': 'cat', 'ordered': True, 'observed': False, 'sort': False, 'df_mode': True}"
     },
     {
      "applies": true,
-     "expected": "{'b': 2.0, None: 2.0, 'a': 1.0}",
-     "observed": "{'a': 1.0, 'b': 2.0, None: 2.0}",
+     "expected": "{None: 10.0, 'b': 1.0, 'a': 5.0, 'c': 4.0, 'unused': 0.0}",
+     "observed": "{None: 10.0, 'b': 1.0, 'a': 5.0, 'c': 4.0, 'unused': 0.0}",
      "outcome": "right",
-     "payload": "{'values': [6.0, 10.0, 9.0, 4.0, 9.0], 'cats': ['b', 'b', None, 'a', None], 'agg': 'size', 'dropna': False, 'grouper_kind': 'cat_index', 'ordered': True, 'observed': True, 'sort': True, 'df_mode': True}"
+     "payload": "{'values': [7.0, 1.0, 5.0, 3.0, 4.0], 'cats': [None, 'b', 'a', None, 'c'], 'categories': ['a', 'b', 'c', 'unused'], 'agg': 'sum', 'dropna': False, 'grouper_kind': 'cat', 'ordered': True, 'observed': False, 'sort': False, 'df_mode': True}"
     },
     {
      "applies": true,
-     "expected": "{'a': 1.0, 'b': 2.0, None: 1.0}",
-     "observed": "{'a': 1.0, 'b': 2.0, None: 1.0}",
+     "expected": "{'c': 8.0, None: 4.0}",
+     "observed": "{'c': 8.0, None: 4.0}",
      "outcome": "right",
-     "payload": "{'values': [10.0, 9.0, 1.0, 7.0], 'cats': ['a', 'b', None, 'b'], 'agg': 'count', 'dropna': False, 'grouper_kind': 'cat', 'ordered': False, 'observed': True, 'sort': True, 'df_mode': True}"
+     "payload": "{'values': [6.0, 2.0, 4.0], 'cats': ['c', 'c', None], 'categories': ['a', 'b', 'c', 'unused'], 'agg': 'sum', 'dropna': False, 'grouper_kind': 'cat_index', 'ordered': True, 'observed': True, 'sort': False, 'df_mode': True}"
     },
     {
      "applies": true,
-     "expected": "{'c': 1.0, None: 1.0, 'b': 1.0}",
-     "observed": "{'c': 1.0, None: 1.0, 'b': 1.0}",
+     "expected": "{'c': 8.0, None: 3.0}",
+     "observed": "{'c': 8.0, None: 3.0}",
      "outcome": "right",
-     "payload": "{'values': [2.0, 1.0, 2.0], 'cats': ['c', None, 'b'], 'agg': 'count', 'dropna': False, 'grouper_kind': 'cat_series', 'ordered': False, 'observed': True, 'sort': False, 'df_mode': True}"
+     "payload": "{'values': [8.0, 3.0], 'cats': ['c', None], 'categories': None, 'agg': 'mean', 'dropna': False, 'grouper_kind': 'cat', 'ordered': False, 'observed': False, 'sort': True, 'df_mode': False}"
     },
     {
      "applies": true,
-     "expected": "{'a': 1.0, None: 1.0}",
-     "observed": "{'a': 1.0, None: 1.0}",
+     "expected": "{None: 1.0, 'b': 4.0}",
+     "observed": "{None: 1.0, 'b': 4.0}",
      "outcome": "right",
-     "payload": "{'values': [10.0, 7.0], 'cats': ['a', None], 'agg': 'size', 'dropna': False, 'grouper_kind': 'cat', 'ordered': True, 'observed': False, 'sort': False, 'df_mode': False}"
+     "payload": "{'values': [1.0, 4.0], 'cats': [None, 'b'], 'categories': None, 'agg': 'max', 'dropna': False, 'grouper_kind': 'cat_index', 'ordered': True, 'observed': True, 'sort': False, 'df_mode': True}"
     },
     {
      "applies": true,
-     "expected": "{'b': 3.0, None: 2.0, 'c': 10.0}",
-     "observed": "{'b': 3.0, 'c': 10.0, None: 2.0}",
+     "expected": "{None: 2.0, 'b': 1.0, 'c': 2.0}",
+     "observed": "{None: 2.0, 'b': 1.0, 'c': 2.0}",
      "outcome": "right",
-     "payload": "{'values': [3.0, 2.0, 10.0], 'cats': ['b', None, 'c'], 'agg': 'sum', 'dropna': False, 'grouper_kind': 'cat_index', 'ordered': True, 'observed': True, 'sort': True, 'df_mode': True}"
+     "payload": "{'values': [4.0, 1.0, 2.0, 9.0, 6.0], 'cats': [None, 'b', None, 'c', 'c'], 'categories': None, 'agg': 'count', 'dropna': False, 'grouper_kind': 'cat_series', 'ordered': True, 'observed': True, 'sort': False, 'df_mode': False}"
     }
    ],
    "workaround": {
-    "right": 97
+    "right": 86
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "{'north': 250.0, 'south': 200.0, nan: 50.0}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

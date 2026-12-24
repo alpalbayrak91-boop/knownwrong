@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 49,
-     "wrong": 117
+     "right": 72,
+     "wrong": 158
     },
     "other": {
-     "right": 234
+     "right": 170
     }
    },
    "python": "3.14.11",
@@ -18,51 +18,51 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, 6.25e+22, 2.499999999975e+23, 2.25, 2.25, 0.0]",
-     "observed": "[None, 6.25e+22, 2.499999999975e+23, 2.25, 2.25, 0.0]",
+     "expected": "[None, 5.624999999978895e+23, 0.5321702500000001, 0.35343024999999995, 0.501264]",
+     "observed": "[None, 5.624999999978895e+23, 0.5321702500000002, 0.35343025000000067, 0.5012640000000007]",
      "outcome": "right",
-     "payload": "{'values': [1500000000000.0, 1000000000000.0, 5.0, 2.0, 5.0, 5.0], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [1500000000000.0, 2.814, 1.355, 0.166, 1.582], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[None, 1060660170.3656077, 0.7071067811865476, 0.7071067811865476]",
-     "observed": "[None, 1060660170.3656077, 0.7071067811865476, 0.7071067811865476]",
+     "expected": "[None, 0.0, 22222217057778.082, 25000002472501.434, 18749999813751.816, 3.1685731875]",
+     "observed": "[None, 0.0, 22222217057778.074, 25000002472501.43, 18749999813751.812, 3.1649010209196256]",
      "outcome": "right",
-     "payload": "{'values': [1500000000.0, 2.0, 1.0, 2.0], 'window': 2, 'min_periods': 2, 'method': 'std', 'ddof': 1, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [-10000000.0, -10000000.0, -1.162, 2.151, -1.138, 2.636], 'window': 4, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'Float64', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[None, None, 7.5e+17, None, None, None, 2.3333333333333335]",
-     "observed": "[None, None, 7.5e+17, None, None, None, 2.333333333333333]",
+     "expected": "[None, 7.5e+16, 1.423]",
+     "observed": "[None, 7.5e+16, 1.423]",
      "outcome": "right",
-     "payload": "{'values': [1500000000.0, 1500000000.0, 0.0, None, 4.0, 5.0, 2.0], 'window': 3, 'min_periods': 3, 'method': 'var', 'ddof': 1, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [1.5e+17, 7.593999999999999, 10.44], 'window': 2, 'min_periods': 2, 'method': 'std', 'ddof': 0, 'dtype': 'Float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[None, 1.25e+23, 1.1249999984955e+24, 0.5, 0.0]",
-     "observed": "[None, 1.25e+23, 1.1249999984955e+24, 0.5, 0.0]",
+     "expected": "[None, None, 66666695166670.06, 37500014085001.7, 3.6522189999999997]",
+     "observed": "[None, None, 66666695166670.055, 37500014085001.695, 3.651725999942187]",
      "outcome": "right",
-     "payload": "{'values': [1000000000000.0, 1500000000000.0, 1003.0, 1002.0, 1002.0], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 1, 'dtype': 'Float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [-10000000.0, 1.721, 2.554, 1.359, -1.078], 'window': 4, 'min_periods': 3, 'method': 'var', 'ddof': 2, 'dtype': 'float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[None, 2.5e+33, 6.25, 0.25]",
-     "observed": "[None, 2.5e+33, 6.25, 0.25]",
+     "expected": "[None, 62500000000.0, 561749053798.6367, 0.12320099999999937]",
+     "observed": "[None, 62500000000.0, 561749053798.6368, 0.12320099999999937]",
      "outcome": "right",
-     "payload": "{'values': [-1e+17, 0.0, 5.0, 4.0], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [1000000.0, 1500000.0, 1001.596, 1002.298], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[None, 0.0, 7.5e+16, 1.5, 1.5, 2.0]",
-     "observed": "[None, 0.0, 7.5e+16, 1.5, 1.5, 2.0]",
+     "expected": "[None, 250000.0, 623610.1395194608, 707107.0256100729, 0.7453671727559661]",
+     "observed": "[None, 250000.0, 623610.1395194608, 707107.0256100729, 0.7452237382802188]",
      "outcome": "right",
-     "payload": "{'values': [1.5e+17, 1.5e+17, 5.0, 2.0, 5.0, 1.0], 'window': 2, 'min_periods': 2, 'method': 'std', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [1000000.0, 1500000.0, -1.291, 0.254, -1.361], 'window': 3, 'min_periods': 2, 'method': 'std', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
     }
    ],
    "workaround": {
-    "right": 166
+    "right": 230
    },
-   "wrong_without_warning": 117
+   "wrong_without_warning": 158
   },
   "example": {
    "ok": true,
@@ -75,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 166
+     "right": 230
     },
     "other": {
-     "right": 234
+     "right": 170
     }
    },
    "python": "3.14.11",
@@ -87,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, 7.499999999999949e+16, 7.499999999999949e+16, 1.5, 1.5]",
-     "observed": "[None, 7.499999999999949e+16, 7.499999999999949e+16, 1.5, 1.5]",
+     "expected": "[None, None, None, 499999500.6155, 489897459.0726508, 399999600.0175, 1.3726583551634417, 1.3710640247632482]",
+     "observed": "[None, None, None, 499999500.61550003, 489897459.07265085, 399999600.01750004, 1.3726583551634626, 1.3710640247632748]",
      "outcome": "right",
-     "payload": "{'values': [1.5e+17, 1003.0, None, 1000.0, 1003.0], 'window': 3, 'min_periods': 2, 'method': 'std', 'ddof': 0, 'dtype': 'Float64', 'container': 'Series'}"
+     "payload": "{'values': [1000000000.0, 1000000000.0, 999.278, 998.26, 999.927, 1002.36, 999.339, 1000.645], 'window': 5, 'min_periods': 4, 'method': 'std', 'ddof': 0, 'dtype': 'Float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[None, 1.1249999999999848e+34, 8.0]",
-     "observed": "[None, 1.1249999999999848e+34, 8.0]",
+     "expected": "[None, 5.624999999978895e+23, 0.5321702500000001, 0.35343024999999995, 0.501264]",
+     "observed": "[None, 5.624999999978895e+23, 0.5321702500000002, 0.35343024999999995, 0.501264]",
      "outcome": "right",
-     "payload": "{'values': [1.5e+17, 1004.0, 1000.0], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 1, 'dtype': 'float64', 'container': 'Series'}"
+     "payload": "{'values': [1500000000000.0, 2.814, 1.355, 0.166, 1.582], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[None, None, None, 7.500000000000002e+16, 7.5e+16, 1.8257418583505538, 1.7320508075688772, 1.2583057392117916]",
-     "observed": "[None, None, None, 7.500000000000002e+16, 7.5e+16, 1.8257418583505538, 1.7320508075688772, 1.2583057392117913]",
+     "expected": "[None, 353553390593.27374, 1060660171074.4116, 2.245771137048426, 0.40022243815160774, 1.8130217869622827]",
+     "observed": "[None, 353553390593.27374, 1060660171074.4116, 2.245771137048426, 0.40022243815160774, 1.8130217869622425]",
      "outcome": "right",
-     "payload": "{'values': [-1e+17, -1.5e+17, 14.0, 15.0, 11.0, 12.0, 12.0, 14.0], 'window': 4, 'min_periods': 4, 'method': 'std', 'ddof': 1, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [1000000000000.0, 1500000000000.0, 997.6, 1000.776, 1001.342, 998.778], 'window': 2, 'min_periods': 2, 'method': 'std', 'ddof': 1, 'dtype': 'Float64', 'container': 'Series'}"
     },
     {
      "applies": true,
-     "expected": "[None, 6.25e+22, 2.499999999975e+23, 2.25, 2.25, 0.0]",
-     "observed": "[None, 6.25e+22, 2.499999999975e+23, 2.25, 2.25, 0.0]",
+     "expected": "[None, None, 1.1666666666666834e+34, 1.50000000000002e+34, 7.136674666666602]",
+     "observed": "[None, None, 1.1666666666666834e+34, 1.50000000000002e+34, 7.1366746666665035]",
      "outcome": "right",
-     "payload": "{'values': [1500000000000.0, 1000000000000.0, 5.0, 2.0, 5.0, 5.0], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [-1e+17, -1.5e+17, 1001.784, 999.486, 998.038], 'window': 3, 'min_periods': 3, 'method': 'var', 'ddof': 2, 'dtype': 'Float64', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[None, 7.071067811865475e+16, 5.773502691896258e+16, 1.5275252316519468, 2.081665999466133]",
-     "observed": "[None, 7.071067811865475e+16, 5.773502691896257e+16, 1.5275252316519468, 2.081665999466133]",
+     "expected": "[None, 1.1249999999999848e+34, None, None, 0.32886050000002875]",
+     "observed": "[None, 1.1249999999999848e+34, None, None, 0.3288605000000749]",
      "outcome": "right",
-     "payload": "{'values': [1e+17, 2.0, 5.0, 4.0, 1.0], 'window': 3, 'min_periods': 2, 'method': 'std', 'ddof': 1, 'dtype': 'Float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [1.5e+17, 1001.855, None, 1000.368, 999.557], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 1, 'dtype': 'Float64', 'container': 'DataFrame'}"
     },
     {
      "applies": true,
-     "expected": "[None, 5.0000000000000504e+16, 4.714045207910365e+16, 4.330127018922237e+16, 0.7071067811865476, 1.479019945774904]",
-     "observed": "[None, 5.0000000000000504e+16, 4.714045207910364e+16, 4.330127018922237e+16, 0.7071067811865476, 1.479019945774904]",
+     "expected": "[None, 0.0, 24999957515018.047, 0.17639999999999995]",
+     "observed": "[None, 0.0, 24999957515018.047, 0.17639999999999995]",
      "outcome": "right",
-     "payload": "{'values': [-1e+17, 1004.0, 1005.0, 1003.0, 1004.0, 1001.0], 'window': 4, 'min_periods': 2, 'method': 'std', 'ddof': 0, 'dtype': 'float64', 'container': 'DataFrame'}"
+     "payload": "{'values': [10000000.0, 10000000.0, 8.497, 7.657], 'window': 2, 'min_periods': 2, 'method': 'var', 'ddof': 0, 'dtype': 'float64', 'container': 'Series'}"
     }
    ],
    "workaround": {
-    "right": 166
+    "right": 230
    },
    "wrong_without_warning": 0
   },
@@ -138,5 +138,5 @@
    "output": "std: [nan, 9.192388155425034e+16, 1.414213562373095e+16, 1.0606601717798072e+17, 3.5355339059327378]\nvar: [nan, 8.449999999999844e+33, 2e+32, 1.12499999999997e+34, 12.5]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

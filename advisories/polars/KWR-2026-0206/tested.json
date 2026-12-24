@@ -5,20 +5,29 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 66
+     "right": 1,
+     "wrong": 64
     },
     "other": {
-     "right": 334
+     "right": 335
     }
    },
    "python": "3.13.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "['2024-02-01', '2024-02-09', None]",
+     "observed": "['2024-02-01', '2024-02-09', None]",
+     "outcome": "right",
+     "payload": "{'s': ['a', 'b', 'a', 'a', 'a', 'd'], 'z': [35, 19, 11, 18, 23, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': False, 'post_nulls_last': True, 'mo': True, 'target': 'series', 'dtype': 'Date'}"
+    }
+   ],
    "workaround": {
-    "right": 66
+    "right": 65
    },
-   "wrong_without_warning": 66
+   "wrong_without_warning": 64
   },
   "example": {
    "ok": true,
@@ -31,10 +40,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 66
+     "right": 65
     },
     "other": {
-     "right": 334
+     "right": 335
     }
    },
    "python": "3.13.18",
@@ -43,49 +52,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[False, True]",
-     "observed": "[False, True]",
+     "expected": "[26, 10, 8]",
+     "observed": "[26, 10, 8]",
      "outcome": "right",
-     "payload": "{'s': ['a', 'b', 'b', 'b', 'a', 'a'], 'z': [True, False, False, False, True, None], 'pre_sort': 'asc', 'pre_nulls_last': False, 'agg': 'max', 'post_desc': False, 'post_nulls_last': False, 'mo': True, 'target': 'df', 'dtype': 'Boolean'}"
+     "payload": "{'s': ['a', 'b', 'c', 'a', 'b', 'c', 'c'], 'z': [8, -9, 0, 2, 10, 26, None], 'pre_sort': 'asc', 'pre_nulls_last': False, 'agg': 'max', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Int64'}"
     },
     {
      "applies": true,
-     "expected": "[25.0, 27.0, 39.0]",
-     "observed": "[25.0, 27.0, 39.0]",
+     "expected": "[-7, 0, 22, None]",
+     "observed": "[-7, 0, 22, None]",
      "outcome": "right",
-     "payload": "{'s': ['a', 'b', 'c', 'a', 'a'], 'z': [27.0, 25.0, 39.0, -4.0, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'max', 'post_desc': False, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Float64'}"
+     "payload": "{'s': ['a', 'b', 'c', 'c', 'b', 'b', 'd'], 'z': [22, 25, 37, -7, 0, 9, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': False, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Int64'}"
     },
     {
      "applies": true,
-     "expected": "[40, 8]",
-     "observed": "[40, 8]",
+     "expected": "['k135', 'k132', 'k124']",
+     "observed": "['k135', 'k132', 'k124']",
      "outcome": "right",
-     "payload": "{'s': ['a', 'b', 'b', 'a'], 'z': [40, 8, 36, None], 'pre_sort': 'asc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': True, 'post_nulls_last': False, 'mo': True, 'target': 'series', 'dtype': 'Int64'}"
+     "payload": "{'s': ['a', 'b', 'c', 'c', 'a'], 'z': ['k135', 'k124', 'k117', 'k132', None], 'pre_sort': 'asc', 'pre_nulls_last': True, 'agg': 'max', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'series', 'dtype': 'String'}"
     },
     {
      "applies": true,
-     "expected": "[11.0, 5.0, -4.0]",
-     "observed": "[11.0, 5.0, -4.0]",
+     "expected": "[22, 20]",
+     "observed": "[22, 20]",
      "outcome": "right",
-     "payload": "{'s': ['a', 'b', 'c', 'a', 'a', 'a'], 'z': [5.0, 11.0, -4.0, 24.0, 29.0, None], 'pre_sort': 'desc', 'pre_nulls_last': True, 'agg': 'min', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Float64'}"
+     "payload": "{'s': ['a', 'b', 'b', 'b'], 'z': [22, 20, 22, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': True, 'post_nulls_last': False, 'mo': True, 'target': 'series', 'dtype': 'Int64'}"
     },
     {
      "applies": true,
-     "expected": "[-10.0, 1.0]",
-     "observed": "[-10.0, 1.0]",
+     "expected": "[True, False]",
+     "observed": "[True, False]",
      "outcome": "right",
-     "payload": "{'s': ['a', 'b', 'a', 'a', 'b'], 'z': [21.0, -10.0, 1.0, 23.0, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': False, 'post_nulls_last': True, 'mo': True, 'target': 'df', 'dtype': 'Float64'}"
+     "payload": "{'s': ['a', 'b', 'a', 'b', 'a'], 'z': [False, True, False, False, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'max', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'series', 'dtype': 'Boolean'}"
     },
     {
      "applies": true,
-     "expected": "[30, 21]",
-     "observed": "[30, 21]",
+     "expected": "['2024-02-26', '2024-02-22']",
+     "observed": "['2024-02-26', '2024-02-22']",
      "outcome": "right",
-     "payload": "{'s': ['a', 'b', 'b', 'b'], 'z': [21, 30, -2, None], 'pre_sort': 'asc', 'pre_nulls_last': True, 'agg': 'max', 'post_desc': True, 'post_nulls_last': True, 'mo': True, 'target': 'series', 'dtype': 'Int64'}"
+     "payload": "{'s': ['a', 'b', 'a', 'a'], 'z': [38, 36, 32, None], 'pre_sort': 'desc', 'pre_nulls_last': False, 'agg': 'min', 'post_desc': True, 'post_nulls_last': False, 'mo': True, 'target': 'df', 'dtype': 'Date'}"
     }
    ],
    "workaround": {
-    "right": 66
+    "right": 65
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +103,5 @@
    "output": "{'region': ['south', 'north'], 'max_score': [2, 1]}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

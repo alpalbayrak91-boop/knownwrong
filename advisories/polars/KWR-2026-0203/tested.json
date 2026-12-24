@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 51
+     "right": 54
     },
     "other": {
-     "right": 349
+     "right": 346
     }
    },
    "python": "3.12.16",
@@ -17,49 +17,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[6.9]",
-     "observed": "[6.9]",
+     "expected": "[72]",
+     "observed": "[72]",
      "outcome": "right",
-     "payload": "{'op': 'lf_sort_head', 'a': [6.9, 0.1, 1.8, -9.3, -5.1, 5.9], 'b': [5, 11, 17, 11, 2, 14], 'k': 1, 'presort': 'set_sorted', 'reverse': False, 'by_two': False}"
+     "payload": "{'op': 'df_top_k', 'a': [72, -82], 'b': [-19, 8], 'k': 1, 'presort': 'asc', 'reverse': False, 'by_two': False}"
     },
     {
      "applies": true,
-     "expected": "[-4, -2, -1, 7]",
-     "observed": "[-4, -2, -1, 7]",
+     "expected": "[-245]",
+     "observed": "[-245]",
      "outcome": "right",
-     "payload": "{'op': 'df_top_k', 'a': [-2, -4, -5, -1, -6, 7], 'b': [9, 18, 8, 14, 5, 17], 'k': 4, 'presort': 'asc', 'reverse': False, 'by_two': False}"
+     "payload": "{'op': 'lf_top_k', 'a': [-940, -245], 'b': [-7, -17], 'k': 1, 'presort': 'asc', 'reverse': False, 'by_two': False}"
     },
     {
      "applies": true,
-     "expected": "['c']",
-     "observed": "['c']",
+     "expected": "[-407, -212]",
+     "observed": "[-407, -212]",
      "outcome": "right",
-     "payload": "{'op': 'lf_top_k', 'a': ['b', 'b', 'c'], 'b': [2, 16, 11], 'k': 1, 'presort': 'desc', 'reverse': False, 'by_two': False}"
+     "payload": "{'op': 'df_top_k', 'a': [-862, -407, -436, -212, -894, -672, -960, -584], 'b': [-11, -12, 1, -13, 19, 17, 4, -16], 'k': 2, 'presort': 'desc', 'reverse': False, 'by_two': False}"
     },
     {
      "applies": true,
-     "expected": "[5.2, 6.8]",
-     "observed": "[5.2, 6.8]",
+     "expected": "[17, 57]",
+     "observed": "[17, 57]",
      "outcome": "right",
-     "payload": "{'op': 'lf_top_k', 'a': [5.2, 6.8, -5.4, -4.5, 4.1], 'b': [4, 8, 6, 13, 17], 'k': 2, 'presort': 'desc', 'reverse': False, 'by_two': False}"
-    },
-    {
-     "applies": true,
-     "expected": "['f', 'f']",
-     "observed": "['f', 'f']",
-     "outcome": "right",
-     "payload": "{'op': 'lf_bottom_k', 'a': ['e', 'f', 'e', 'a', 'e', 'c', 'd', 'f'], 'b': [2, 18, 4, 6, 15, 10, 11, 9], 'k': 2, 'presort': 'set_sorted', 'reverse': True, 'by_two': False}"
+     "payload": "{'op': 'df_bottom_k', 'a': [17, -30, -73, -89, -25, -97, 57], 'b': [-15, 6, -13, -18, -8, -5, 17], 'k': 2, 'presort': 'asc', 'reverse': True, 'by_two': False}"
     },
     {
      "applies": true,
      "expected": "['c']",
      "observed": "['c']",
      "outcome": "right",
-     "payload": "{'op': 'df_bottom_k', 'a': ['a', 'a', 'c', 'b'], 'b': [20, 3, 3, 13], 'k': 1, 'presort': 'set_sorted', 'reverse': True, 'by_two': False}"
+     "payload": "{'op': 'lf_top_k', 'a': ['b', 'b', 'c', 'b'], 'b': [-3, -1, 17, -4], 'k': 1, 'presort': 'set_sorted', 'reverse': False, 'by_two': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 35, 54, 62, 76]",
+     "observed": "[2, 35, 54, 62, 76]",
+     "outcome": "right",
+     "payload": "{'op': 'lf_sort_head', 'a': [2, 62, 76, -30, 54, -23, -47, 35, -47, -40], 'b': [-3, -16, -16, 13, 3, 9, 12, 15, -17, -10], 'k': 5, 'presort': 'asc', 'reverse': False, 'by_two': False}"
     }
    ],
    "workaround": {
-    "right": 51
+    "right": 54
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 51
+     "wrong": 54
     },
     "other": {
-     "right": 349
+     "right": 346
     }
    },
    "python": "3.12.16",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 51
+    "right": 54
    },
-   "wrong_without_warning": 51
+   "wrong_without_warning": 54
   },
   "example": {
    "ok": true,
    "output": "shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 player \u2506 score \u2502\n\u2502 ---    \u2506 ---   \u2502\n\u2502 str    \u2506 i64   \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 b      \u2506 50    \u2502\n\u2502 a      \u2506 10    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

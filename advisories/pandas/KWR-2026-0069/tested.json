@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 53
+     "wrong": 56
     },
     "other": {
-     "right": 347
+     "right": 344
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 53
+    "right": 56
    },
-   "wrong_without_warning": 53
+   "wrong_without_warning": 56
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 53
+     "right": 56
     },
     "other": {
-     "right": 347
+     "right": 344
     }
    },
    "python": "3.14.11",
@@ -46,46 +46,46 @@
      "expected": "[False, False, False, False]",
      "observed": "[False, False, False, False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['xdog', 'zdogy', 'zdogy', 'xdog'], 'pat': '^(cat)|dog', 'case': True}"
-    },
-    {
-     "applies": true,
-     "expected": "[False, False, False]",
-     "observed": "[False, False, False]",
-     "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['zzz', 'xcat', 'zcdy'], 'pat': '^(cat)|cd', 'case': True}"
-    },
-    {
-     "applies": true,
-     "expected": "[True, False]",
-     "observed": "[True, False]",
-     "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['blue', 'xfoo|blue'], 'pat': '^foo|blue$', 'case': True}"
+     "payload": "{'api': 'index', 'dtype': 'arrow_string', 'values': ['XCD', 'baz', 'xfoo|cd', ']b'], 'pat': '^foo|cd', 'case': False}"
     },
     {
      "applies": true,
      "expected": "[False, False, False, False]",
      "observed": "[False, False, False, False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'arrow_string', 'values': ['zdogy', 'zdogy', 'XRED', 'XRED'], 'pat': '^red|dog', 'case': False}"
+     "payload": "{'api': 'series', 'dtype': 'str', 'values': ['xac', 'xac', 'BAZ', 'XBLUE'], 'pat': '^cat|blue', 'case': False}"
     },
     {
      "applies": true,
-     "expected": "[False, False, False]",
-     "observed": "[False, False, False]",
+     "expected": "[False, True, True]",
+     "observed": "[False, True, True]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'dtype': 'arrow_string', 'values': ['zbluey', 'xfoo', 'zzz'], 'pat': '^(foo)|blue', 'case': True}"
+     "payload": "{'api': 'index', 'dtype': 'str', 'values': ['xab|bar', 'ab', 'ab|bar'], 'pat': '^^ab|bar', 'case': True}"
     },
     {
      "applies": true,
-     "expected": "[False, False, False, True]",
-     "observed": "[False, False, False, True]",
+     "expected": "[False, False, True, False, True]",
+     "observed": "[False, False, True, False, True]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'string[pyarrow]', 'values': ['xbar', 'xbar', 'zbary', 'ab|bar'], 'pat': '^ab|bar', 'case': True}"
+     "payload": "{'api': 'series', 'dtype': 'string[pyarrow]', 'values': ['zbary', 'xfoo|bar', 'foo|bar', 'xbar', 'foo'], 'pat': '^(foo)|bar', 'case': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, False, False, False, False]",
+     "observed": "[False, False, False, False, False]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'dtype': 'arrow_string', 'values': ['zcdy', 'xac', 'ab', 'xac', 'xbaz'], 'pat': '^(foo)|cd', 'case': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, False, False, False, True]",
+     "observed": "[True, False, False, False, True]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'dtype': 'str', 'values': ['ab', 'zcdy', 'xab|cd', 'zcdy', 'ab'], 'pat': '^ab|cd$', 'case': True}"
     }
    ],
    "workaround": {
-    "right": 53
+    "right": 56
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[False, True, True, False]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

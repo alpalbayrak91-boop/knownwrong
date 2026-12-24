@@ -87,6 +87,13 @@
    "unexpected": [
     {
      "applies": true,
+     "expected": "[0]",
+     "observed": "[0]",
+     "outcome": "right",
+     "payload": "{'data': [1, 0], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 1}"
+    },
+    {
+     "applies": true,
      "expected": "[0.0]",
      "observed": "[0.0]",
      "outcome": "right",
@@ -101,13 +108,6 @@
     },
     {
      "applies": true,
-     "expected": "[1.0]",
-     "observed": "[1.0]",
-     "outcome": "right",
-     "payload": "{'data': [1.0, 0.0, 2.0], 'keep': 'last', 'op': 'head', 'n': 1}"
-    },
-    {
-     "applies": true,
      "expected": "['k0']",
      "observed": "['k0']",
      "outcome": "right",
@@ -115,17 +115,17 @@
     },
     {
      "applies": true,
-     "expected": "[0.0]",
-     "observed": "[0.0]",
+     "expected": "['k2']",
+     "observed": "['k2']",
      "outcome": "right",
-     "payload": "{'data': [2.0, 0.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': -2, 'n': 1}"
+     "payload": "{'data': ['k2', 'k2', 'k2', 'k1', 'k1'], 'keep': 'last', 'op': 'head', 'n': 1}"
     },
     {
      "applies": true,
-     "expected": "[None]",
-     "observed": "[None]",
+     "expected": "[2.0]",
+     "observed": "[2.0]",
      "outcome": "right",
-     "payload": "{'data': [None, 0], 'keep': 'last', 'op': 'head', 'n': 1}"
+     "payload": "{'data': [0.0, 2.0], 'keep': 'last', 'op': 'tail', 'n': 1}"
     }
    ],
    "workaround": {
@@ -135,8 +135,8 @@
   },
   "example": {
    "ok": true,
-   "output": "[104, 102, 106]\n"
+   "output": "[101, 103, 106]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

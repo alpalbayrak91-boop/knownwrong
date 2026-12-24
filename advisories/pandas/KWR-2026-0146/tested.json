@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 119
+     "wrong": 46
     },
     "other": {
-     "right": 281
+     "right": 354
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 119
+    "right": 46
    },
-   "wrong_without_warning": 119
+   "wrong_without_warning": 46
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 119
+     "right": 46
     },
     "other": {
-     "right": 281
+     "right": 354
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[False]",
-     "observed": "[False]",
-     "outcome": "right",
-     "payload": "{'api': 'series', 'dtype': 'float64', 'values': [9007199254740996.0], 'targets': [9007199254740995, 9007199254740995, 9007199254740993, 9007199254740992], 'target_dtype': 'int64'}"
-    },
-    {
-     "applies": true,
-     "expected": "[False, False, False]",
-     "observed": "[False, False, False]",
-     "outcome": "right",
-     "payload": "{'api': 'dataframe', 'dtype': 'float64', 'values': [1.2598467895233718e+18, 1.2598467895223718e+18, 1.2598467895223718e+18], 'targets': [1259846789523371681, 1259846789522371681, 1259846789522371697, 1259846789523371681], 'target_dtype': 'uint64'}"
-    },
-    {
-     "applies": true,
      "expected": "[False, False]",
      "observed": "[False, False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'uint64', 'values': [276837438312205663, 276837438312205657], 'targets': [2.768374383122058e+17, 2.768374383122058e+17, 2.7683743831220566e+17, 2.768374383122058e+17], 'target_dtype': 'float64'}"
+     "payload": "{'api': 'index', 'dtype': 'int64', 'values': [9223372036854775807, 9223372036854775807], 'targets': [9.223372036854776e+18, 9.223372036854776e+18, 9.223372036854776e+18, 9.223372036854776e+18], 'target_dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, False, False, False]",
+     "observed": "[False, False, False, False]",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'Int64', 'values': [9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807], 'targets': [9.223372036854776e+18, 9.223372036854776e+18], 'target_dtype': 'float32'}"
     },
     {
      "applies": true,
      "expected": "[False, False, False]",
      "observed": "[False, False, False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'int64', 'values': [1502985428425196716, 1502985428425196716, 1502985428425196708], 'targets': [1.5029854284251968e+18, 1.5029854284251968e+18, 1.5029854284251968e+18, 1.5029854284251968e+18], 'target_dtype': 'float64'}"
-    },
-    {
-     "applies": true,
-     "expected": "[True, False]",
-     "observed": "[True, False]",
-     "outcome": "right",
-     "payload": "{'api': 'dataframe', 'dtype': 'uint64', 'values': [2352953963049929484, 2352953963048929492], 'targets': [2352953963048929612, 2352953963048929485, 2352953963049929484, 2352953963049929484], 'target_dtype': 'int64'}"
+     "payload": "{'api': 'index', 'dtype': 'int64', 'values': [9007199254740993, 9007199254740997, 9007199254740996], 'targets': [9007199254740992.0], 'target_dtype': 'float32'}"
     },
     {
      "applies": true,
      "expected": "[False]",
      "observed": "[False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'uint64', 'values': [2673635162046491225], 'targets': [2673635162047491223, 2673635162047491223, 2673635162046491239, 2673635162046491223], 'target_dtype': 'int64'}"
+     "payload": "{'api': 'dataframe', 'dtype': 'UInt64', 'values': [9223372036854775808], 'targets': [9223372036854775807], 'target_dtype': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, True]",
+     "observed": "[False, True]",
+     "outcome": "right",
+     "payload": "{'api': 'index', 'dtype': 'int64', 'values': [-1015609713515458561, -1015609713515458560], 'targets': [-1.0156097135154586e+18, -1.0156097135154586e+18], 'target_dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[False, False, False, False]",
+     "observed": "[False, False, False, False]",
+     "outcome": "right",
+     "payload": "{'api': 'series', 'dtype': 'float64', 'values': [9.223372036854776e+18, 9.223372036854776e+18, 9.223372036854776e+18, 9.223372036854776e+18], 'targets': [9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807], 'target_dtype': 'int64'}"
     }
    ],
    "workaround": {
-    "right": 119
+    "right": 46
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[False, False]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

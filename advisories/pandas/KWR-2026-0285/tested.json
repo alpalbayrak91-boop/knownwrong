@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 103
+     "wrong": 61
     },
     "other": {
-     "right": 297
+     "right": 339
     }
    },
    "python": "3.8.20",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 103
+    "right": 61
    },
-   "wrong_without_warning": 103
+   "wrong_without_warning": 61
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 103
+     "right": 61
     },
     "other": {
-     "right": 297
+     "right": 339
     }
    },
    "python": "3.8.20",
@@ -46,46 +46,46 @@
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': ['hello world'], 'dtype': 'string', 'deep': True}"
+     "payload": "{'api': 'dataframe', 'values': ['\u00e7\u011f\u0131\u00f6\u015f\u00fc', None, None, ''], 'dtype': 'string', 'deep': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': [None, 'a', 'alpha', 'a'], 'dtype': 'string', 'deep': True}"
+     "payload": "{'api': 'dataframe', 'values': ['', None, 'a', '\u00e7\u011f\u0131\u00f6\u015f\u00fc', None, 'hello world'], 'dtype': 'string', 'deep': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'values': ['', 'alpha'], 'dtype': 'string', 'deep': True}"
+     "payload": "{'api': 'dataframe', 'values': ['\u00e7\u011f\u0131\u00f6\u015f\u00fc', '\u00e7\u011f\u0131\u00f6\u015f\u00fc', 'hello world', '\u6771\u4eac', 'a', 'a'], 'dtype': 'string', 'deep': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'values': [None, 'hello world'], 'dtype': 'string', 'deep': True}"
+     "payload": "{'api': 'series', 'values': [None, '\u00e7\u011f\u0131\u00f6\u015f\u00fc', 'a', 'hello world', '\u00e7\u011f\u0131\u00f6\u015f\u00fc', 'alpha'], 'dtype': 'string', 'deep': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'values': ['hello world'], 'dtype': 'string', 'deep': True}"
+     "payload": "{'api': 'dataframe', 'values': ['alpha'], 'dtype': 'string', 'deep': True}"
     },
     {
      "applies": true,
      "expected": "True",
      "observed": "True",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'values': ['alpha', '', 'hello world', None, '', 'a'], 'dtype': 'string', 'deep': True}"
+     "payload": "{'api': 'series', 'values': [''], 'dtype': 'string', 'deep': True}"
     }
    ],
    "workaround": {
-    "right": 103
+    "right": 61
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "24 185\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 79
+     "wrong": 80
     },
     "other": {
-     "right": 321
+     "right": 320
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 79
+    "right": 80
    },
-   "wrong_without_warning": 79
+   "wrong_without_warning": 80
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 79
+     "right": 80
     },
     "other": {
-     "right": 321
+     "right": 320
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[False, False, True]",
-     "observed": "[False, False, True]",
+     "expected": "[False, False, False, False, False]",
+     "observed": "[False, False, False, False, False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'uint64', 'container': 'list', 'values': [3845878383771190326, 3845878383770190327, 3845878383770190328], 'candidates': [3845878383770190328, 3845878383770190454, 3845878383770190342, 3845878383770190454]}"
+     "payload": "{'api': 'index', 'dtype': 'UInt64', 'container': 'list', 'values': [3845878383771190326, 3845878383770190327, 3845878383770190328, 3845878383770190328, 3845878383770190390], 'candidates': [3845878383770190342, 3845878383770190454, 3845878383770190342, 3845878383770190454]}"
     },
     {
      "applies": true,
      "expected": "[False, False, False, False]",
      "observed": "[False, False, False, False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'uint64', 'container': 'tuple', 'values': [3397300235383115260, 3397300235383115268, 3397300235383115260, 3397300235383115262], 'candidates': [3397300235384115260, 3397300235383115388, 3397300235383115388]}"
+     "payload": "{'api': 'series', 'dtype': 'UInt64', 'container': 'tuple', 'values': [9223372036854775872, 9223372036854774784, 9223372036854775872, 9223372036854775808], 'candidates': [9223372036854775807, 9223372036854775809]}"
     },
     {
      "applies": true,
-     "expected": "[True, False, False]",
-     "observed": "[True, False, False]",
+     "expected": "[False]",
+     "observed": "[False]",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'dtype': 'uint64', 'container': 'set', 'values': [9007199254740996, 9007199254740997, 9007199254740993], 'candidates': [9007199254740996]}"
+     "payload": "{'api': 'index', 'dtype': 'UInt64', 'container': 'tuple', 'values': [9223372036854775808], 'candidates': [9007199254740993, 9223372036854775809, 9223372036854775809, 9223372036854775809]}"
     },
     {
      "applies": true,
      "expected": "[False, False, False, False, False]",
      "observed": "[False, False, False, False, False]",
      "outcome": "right",
-     "payload": "{'api': 'dataframe', 'dtype': 'uint64', 'container': 'set', 'values': [9007199254740993, 9007199254740993, 9007199254740997, 9007199254740997, 9007199254740993], 'candidates': [9007199254740992]}"
+     "payload": "{'api': 'series', 'dtype': 'uint64', 'container': 'tuple', 'values': [9223372036854774784, 9223372036854775872, 9223372036854777856, 9223372036854775872, 9223372036854774784], 'candidates': [9223372036854775807, 9007199254740993, 9223372036854775809]}"
     },
     {
      "applies": true,
-     "expected": "[False, False, False]",
-     "observed": "[False, False, False]",
+     "expected": "[False]",
+     "observed": "[False]",
      "outcome": "right",
-     "payload": "{'api': 'index', 'dtype': 'uint64', 'container': 'set', 'values': [9007199254740996, 9007199254740992, 9007199254740992], 'candidates': [9007199254740994, 9007199254740995, 9007199254740994, 9007199254740995]}"
+     "payload": "{'api': 'series', 'dtype': 'UInt64', 'container': 'tuple', 'values': [1356714573250173129], 'candidates': [1356714573250173130, 1356714573250173130]}"
     },
     {
      "applies": true,
-     "expected": "[False, False, False, True, False]",
-     "observed": "[False, False, False, True, False]",
+     "expected": "[False, True, False, True]",
+     "observed": "[False, True, False, True]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'dtype': 'uint64', 'container': 'list', 'values': [9007199254740997, 9007199254740996, 9007199254740992, 9007199254740993, 9007199254740992], 'candidates': [9007199254740995, 9007199254740993]}"
+     "payload": "{'api': 'dataframe', 'dtype': 'uint64', 'container': 'list', 'values': [9007199254740997, 9007199254740993, 9007199254740997, 9007199254740996], 'candidates': [9007199254740993, 9007199254740996, 9007199254740992, 9007199254740995]}"
     }
    ],
    "workaround": {
-    "right": 79
+    "right": 80
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[False, False]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

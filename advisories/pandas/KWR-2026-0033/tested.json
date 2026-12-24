@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 94
+     "wrong": 84
     },
     "other": {
-     "right": 306
+     "right": 316
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 94
+    "right": 84
    },
-   "wrong_without_warning": 94
+   "wrong_without_warning": 84
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 94
+     "right": 84
     },
     "other": {
-     "right": 306
+     "right": 316
     }
    },
    "python": "3.10.22",
@@ -46,46 +46,46 @@
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'kind': 'series', 'axis': 0, 'index': [7, 7], 'values': [16, 7], 'before': 8, 'after': None}"
+     "payload": "{'kind': 'dataframe', 'axis': 0, 'index': ['b', 'b'], 'values': [0, 11], 'before': 'm', 'after': None}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'kind': 'dataframe', 'axis': 1, 'index': [3, 3, 3], 'values': [7, 8, 3], 'before': None, 'after': 1}"
+     "payload": "{'kind': 'dataframe', 'axis': 1, 'index': ['2021-06-29', '2021-06-29'], 'values': [3, -2], 'before': None, 'after': '2021-06-01'}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'kind': 'series', 'axis': 0, 'index': [6, 6], 'values': [8, 16], 'before': None, 'after': 4}"
+     "payload": "{'kind': 'dataframe', 'axis': 0, 'index': [-1, -1], 'values': [-5, 7], 'before': 15, 'after': None}"
     },
     {
      "applies": true,
-     "expected": "[19, 13]",
-     "observed": "[19, 13]",
+     "expected": "[22, 7, 23, 4, -5]",
+     "observed": "[22, 7, 23, 4, -5]",
      "outcome": "right",
-     "payload": "{'kind': 'dataframe', 'axis': 0, 'index': [2, 2], 'values': [19, 13], 'before': 2, 'after': 6}"
+     "payload": "{'kind': 'series', 'axis': 0, 'index': ['2021-06-28', '2021-06-28', '2021-06-28', '2021-06-28', '2021-06-28'], 'values': [22, 7, 23, 4, -5], 'before': None, 'after': '2021-07-01'}"
     },
     {
      "applies": true,
      "expected": "[]",
      "observed": "[]",
      "outcome": "right",
-     "payload": "{'kind': 'series', 'axis': 0, 'index': [5, 5, 5, 5], 'values': [18, 8, 4, 0], 'before': 7, 'after': None}"
+     "payload": "{'kind': 'series', 'axis': 0, 'index': [3, 3, 3], 'values': [6, 23, 4], 'before': None, 'after': -1}"
     },
     {
      "applies": true,
-     "expected": "[10, 19, 16]",
-     "observed": "[10, 19, 16]",
+     "expected": "[-2, 1, 15]",
+     "observed": "[-2, 1, 15]",
      "outcome": "right",
-     "payload": "{'kind': 'series', 'axis': 0, 'index': [3, 3, 3], 'values': [10, 19, 16], 'before': 3, 'after': 4}"
+     "payload": "{'kind': 'dataframe', 'axis': 0, 'index': ['a', 'a', 'a'], 'values': [-2, 1, 15], 'before': None, 'after': 'z'}"
     }
    ],
    "workaround": {
-    "right": 94
+    "right": 84
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[10, 20, 30]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }

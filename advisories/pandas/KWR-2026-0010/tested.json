@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 79
+     "wrong": 77
     },
     "other": {
-     "right": 321
+     "right": 323
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 79
+    "right": 77
    },
-   "wrong_without_warning": 79
+   "wrong_without_warning": 77
   },
   "example": {
    "ok": true,
@@ -31,30 +31,16 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 79
+     "right": 77
     },
     "other": {
-     "right": 321
+     "right": 323
     }
    },
    "python": "3.9.25",
    "seed": 1,
    "tested": 400,
    "unexpected": [
-    {
-     "applies": true,
-     "expected": "[True, False]",
-     "observed": "[True, False]",
-     "outcome": "right",
-     "payload": "{'api': 'multiindex', 'values': [('b', 'same'), ('z', 9.0)], 'comps': [('b', 'same')]}"
-    },
-    {
-     "applies": true,
-     "expected": "[True, False]",
-     "observed": "[True, False]",
-     "outcome": "right",
-     "payload": "{'api': 'dataframe', 'values': [('a', 'nan'), ('z', 9)], 'comps': [('a', 'nan')]}"
-    },
     {
      "applies": true,
      "expected": "[True, False]",
@@ -74,18 +60,32 @@
      "expected": "[True, False]",
      "observed": "[True, False]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': [('cplx', 'nan', 'nan'), ('cplx', 5.0, 6.0)], 'comps': [('cplx', 'nan', 'nan')]}"
+     "payload": "{'api': 'multiindex', 'values': [('a', 'same'), ('z', 9.0)], 'comps': [('a', 'same')]}"
     },
     {
      "applies": true,
      "expected": "[True, False]",
      "observed": "[True, False]",
      "outcome": "right",
-     "payload": "{'api': 'series', 'values': [('cplx', 1.0, 'nan'), ('cplx', 5.0, 6.0)], 'comps': [('cplx', 1.0, 'nan')]}"
+     "payload": "{'api': 'series', 'values': [('b', 'nan'), ('z', 9)], 'comps': [('b', 'nan')]}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, False]",
+     "observed": "[True, False]",
+     "outcome": "right",
+     "payload": "{'api': 'multiindex', 'values': [('b', 'nan'), ('z', 9.0)], 'comps': [('b', 'nan')]}"
+    },
+    {
+     "applies": true,
+     "expected": "[True, False]",
+     "observed": "[True, False]",
+     "outcome": "right",
+     "payload": "{'api': 'dataframe', 'values': [('nan',), ('z', 9)], 'comps': [('nan',)]}"
     }
    ],
    "workaround": {
-    "right": 79
+    "right": 77
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[True, False]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51655499742"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51660069273"
 }
