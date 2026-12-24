@@ -1,14 +1,19 @@
 id = "KWR-2026-0007"
 package = "scipy"
-title = "zpk2tf and zpk2ss truncate non-integer gains to int64 when z is 2-D"
-symbols = ["scipy.signal.zpk2tf", "scipy.signal.zpk2ss"]
-condition = "z is a nonempty 2-D float or complex array and k is a real gain (scalar or 1-D array matching z.shape[0]) with a non-integer finite value. For zpk2ss, gains with |k| < 1 truncate b to zero and emit a BadCoefficients warning. Integer z still truncates on 1.17.1."
-consequence = "The numerator b (and matrices C and D in zpk2ss) is scaled by int64(k) instead of k: k=2.5 uses 2 and k=0.5 zeroes b. The denominator a is unaffected. Gains >= 2**63 overflow int64 with a RuntimeWarning."
-workaround = "Call zpk2tf separately for each row of z as a 1-D array with the corresponding gain element, then stack the returned b rows (and pass b, a to tf2ss for zpk2ss)."
+title = "zpk2tf, zpk2ss, and ZerosPolesGain conversions truncate non-integer gains for 2-D zeros"
+symbols = [
+    "scipy.signal.zpk2tf",
+    "scipy.signal.zpk2ss",
+    "scipy.signal.ZerosPolesGain.to_tf",
+    "scipy.signal.ZerosPolesGain.to_ss",
+]
+condition = "The zeros array is two-dimensional with at least one row (representing a multi-output system, even with zero columns when there are no finite zeros) and has a floating-point or complex data type, while the finite real gain (scalar or 1-D array) has a fractional part."
+consequence = "Each output channel's gain is converted to a 64-bit integer before scaling its numerator polynomial (for example, 2.5 becomes 2 and 0.5 becomes 0), silently corrupting numerator coefficients in transfer-function conversions and the output or feedthrough matrix in state-space conversions unless every gain has magnitude below 1 in state-space conversion."
+workaround = "Convert each 1-D row of zeros separately with its corresponding gain value using zpk2tf, stack the resulting numerator rows, and pass the stacked numerator and denominator to tf2ss when a state-space model is needed."
+limits = "Two separate bugs remain unfixed on SciPy 1.17.1 and 1.18.1: 2-D integer zeros arrays still truncate fractional gains, and 2-D complex zeros whose first row has purely real polynomial coefficients discard imaginary parts in later rows with a ComplexWarning. Gains all below 1 in magnitude emit BadCoefficients in state-space conversion, and gains at or above 2**63 overflow with a runtime warning."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/24382"
 fixes = ["https://github.com/scipy/scipy/pull/24385"]
 reported = 2026-01-15
 fixed = 2026-01-16
-limits = "Tests finite real gains with normal magnitude (excluding all-|k|<1 for zpk2ss, which warns with BadCoefficients); complex gains (ComplexWarning) and gains overflowing int64 (RuntimeWarning) are not sampled."
