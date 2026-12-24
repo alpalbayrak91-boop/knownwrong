@@ -1,6 +1,6 @@
 id = "KWR-2026-0275"
 package = "pandas"
-title = "MultiIndex list-like .loc and Series[key] misread level 0 when CategoricalIndex order differs from categories"
+title = "MultiIndex list-like .loc and Series[key] misread or fail when level 0 is a reordered CategoricalIndex"
 symbols = [
     "pandas.Series.loc.__getitem__",
     "pandas.Series.loc.__setitem__",
@@ -8,9 +8,11 @@ symbols = [
     "pandas.DataFrame.loc.__setitem__",
     "pandas.Series.__getitem__",
 ]
-condition = "MultiIndex level 0 is a CategoricalIndex where levels[0] does not match categories[:len(levels[0])] position-for-position (from dropped earlier categories or reordered categories), and list-like .loc (or Series[key]) selects or assigns labels in categories[:len(levels[0])] whose level position differs from their category position."
-consequence = "List-like selection returns rows or columns belonging to a different category without warning, and .loc assignment overwrites the wrong category's rows."
-workaround = "Convert level 0 from CategoricalIndex to a plain Index of its values before list-like indexing: idx = idx.set_levels(pd.Index(idx.levels[0].to_numpy()), level=0)."
+condition = "From pandas 1.4 onward, a MultiIndex has a CategoricalIndex first level whose active labels do not match the leading entries of its category list in order, and list-like .loc or Series indexing requests labels from those leading categories whose level position differs from their category position."
+consequence = "Selection silently returns rows or columns belonging to a different category, and .loc assignment overwrites the wrong category's rows or columns. Requesting a present label that sits later in the category list raises a spurious KeyError instead."
+workaround = "Convert the first MultiIndex level from a CategoricalIndex to a plain Index of its label values before list-like indexing (for example, with index.set_levels(pd.Index(index.levels[0].to_numpy()), level=0))."
+right_by_chance = "An assignment can match by coincidence if the assigned value already equals the existing values at both the requested and misdirected positions. Pandas 0.25 through 1.0 were partially affected, and pandas 1.1 through 1.3 were fixed before the defect returned in 1.4."
+limits = "Multi-row groups (such as from groupby with observed=True) and unsorted category codes are also affected, whereas a CategoricalIndex on a later MultiIndex level is unaffected."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/72206"

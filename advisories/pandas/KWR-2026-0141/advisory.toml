@@ -1,6 +1,6 @@
 id = "KWR-2026-0141"
 package = "pandas"
-title = "Subtracting a Period from a PeriodIndex, PeriodArray, Series, or DataFrame scales offsets by freq.n"
+title = "Subtracting a Period from a PeriodIndex, PeriodArray, Series, or DataFrame scales offsets by frequency step"
 symbols = [
     "pandas.PeriodIndex.__sub__",
     "pandas.PeriodIndex.__rsub__",
@@ -12,10 +12,12 @@ symbols = [
     "pandas.Series.rsub",
     "pandas.DataFrame.__sub__",
     "pandas.DataFrame.__rsub__",
+    "pandas.DataFrame.sub",
+    "pandas.DataFrame.rsub",
 ]
-condition = "Subtracting a non-NaT Period and a PeriodIndex, Series, DataFrame, or NaT-free PeriodArray with PeriodDtype (either order) when freq multiplier > 1 (e.g. '2h', '3D') and at least one non-NaT element differs from the Period. (PeriodArray with NaT also fails, with a RuntimeWarning.)"
-consequence = "The result looks like a plausible Index or Series of DateOffsets, so elapsed periods are silently too large by a factor of the freq multiplier."
-workaround = "Compute differences from integer ordinals multiplied by freq.base, or subtract elementwise with a list comprehension."
+condition = "Subtracting a non-missing Period and a PeriodIndex, Series, DataFrame, or missing-free PeriodArray in either order when the period frequency has a multiplier greater than 1 (such as '2h' or '3D') and at least one value differs from the Period."
+consequence = "The returned offsets look valid but are silently too large by a factor of the frequency multiplier."
+workaround = "Subtract element by element in a list comprehension, or compute the difference from the integer period ordinals."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/45999"

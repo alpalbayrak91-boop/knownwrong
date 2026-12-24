@@ -123,7 +123,11 @@ def expected(p):
             row["extra"] = p["extra"][i]
         rows.append(row)
 
-    def key_values(name):
+    cat_names = {"sector"} | ({"dates"} if p.get("date_cat") else set())
+    cat_keys = [k for k in keys if k in cat_names]
+    noncat_keys = [k for k in keys if k not in cat_names]
+
+    def cat_values(name):
         if name == "sector":
             vals = list(p["categories"])
             if not dropna and any(r["sector"] is None for r in rows):
@@ -138,7 +142,25 @@ def expected(p):
                 seen.append(v)
         return seen
 
-    combos = itertools.product(*[key_values(k) for k in keys])
+    if noncat_keys:
+        obs_noncat = []
+        for r in rows:
+            tup = tuple(r[k] for k in noncat_keys)
+            if dropna and any(v is None for v in tup):
+                continue
+            if tup not in obs_noncat:
+                obs_noncat.append(tup)
+    else:
+        obs_noncat = [()]
+
+    cat_combos = list(itertools.product(*[cat_values(k) for k in cat_keys])) if cat_keys else [()]
+    combos = []
+    for nc in obs_noncat:
+        for cc in cat_combos:
+            nc_map = dict(zip(noncat_keys, nc))
+            cc_map = dict(zip(cat_keys, cc))
+            combos.append(tuple(cc_map[k] if k in cat_names else nc_map[k] for k in keys))
+
     result = []
     for combo in combos:
         vals = [r["metric"] for r in rows if all(r[k] == v for k, v in zip(keys, combo))]

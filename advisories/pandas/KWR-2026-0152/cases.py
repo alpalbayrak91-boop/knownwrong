@@ -1,4 +1,4 @@
-"""pandas IntervalArray and IntervalIndex derive their subtype from left only, accepting >= 2**64 right endpoints."""
+"""pandas IntervalArray and IntervalIndex derive their subtype from left only, accepting out-of-range right endpoints."""
 
 
 def cases():
@@ -13,6 +13,8 @@ def cases():
          {"ctor": "ii", "closed": "right", "pairs": [[0, 2 ** 64], None]}),
         ("IntervalArray.from_arrays, int64 left, right >= 2**64", True,
          {"ctor": "ia_arrays", "closed": "neither", "pairs": [[-5, 2 ** 64]]}),
+        ("IntervalArray, float64 left, right < -2**63", True,
+         {"ctor": "ia", "closed": "right", "pairs": [[-1e20, -(2 ** 63) - 1]]}),
         ("both endpoints fit in int64", False,
          {"ctor": "ia", "closed": "right", "pairs": [[-(2 ** 63), 2 ** 63 - 1]]}),
         ("both endpoints fit in uint64", False,
@@ -54,16 +56,22 @@ def observed(p):
 
 def expected(p):
     # IntervalArray/IntervalIndex requires both endpoints to share one supported
-    # numeric subtype; an integer endpoint >= 2**64 overflows into object and must be rejected.
+    # numeric subtype; an integer endpoint outside int64/uint64 overflows into object and must be rejected.
     non_null = [x for x in p["pairs"] if x is not None]
     has_none = any(x is None for x in p["pairs"])
     has_float = any(isinstance(x[0], float) or isinstance(x[1], float) for x in non_null)
-    if any((isinstance(x[0], int) and (x[0] < -(2 ** 63) or x[0] >= 2 ** 64)) or
-           (isinstance(x[1], int) and x[1] >= 2 ** 64) for x in non_null):
+    if any(
+        (isinstance(x[0], int) and (x[0] < -(2 ** 63) or x[0] >= 2 ** 64))
+        or (isinstance(x[1], int) and (x[1] < -(2 ** 63) or x[1] >= 2 ** 64))
+        for x in non_null
+    ):
         return {"subtype": "rejected", "left_dtype": "rejected", "right_dtype": "rejected"}
-    if has_float or has_none:
+    ints = [v for x in non_null for v in x if isinstance(v, int)]
+    has_neg = any(v < 0 for v in ints)
+    has_u64 = any(v >= 2 ** 63 for v in ints)
+    if has_float or has_none or (has_neg and has_u64):
         dt = "float64"
-    elif any(x[0] >= 2 ** 63 or x[1] >= 2 ** 63 for x in non_null):
+    elif has_u64:
         dt = "uint64"
     else:
         dt = "int64"

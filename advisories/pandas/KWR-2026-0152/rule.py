@@ -8,7 +8,16 @@ def sample(rng: random.Random):
     closed = rng.choice(["right", "left", "both", "neither"])
     count = rng.randint(1, 3)
 
-    mode = rng.choice(["overflow_int64", "overflow_uint64", "overflow_missing", "valid_int64", "valid_uint64", "valid_float"])
+    mode = rng.choice([
+        "overflow_int64",
+        "overflow_uint64",
+        "overflow_missing",
+        "overflow_neg_right",
+        "mixed_int64_uint64",
+        "valid_int64",
+        "valid_uint64",
+        "valid_float",
+    ])
     pairs = []
     if mode == "overflow_int64":
         for i in range(count):
@@ -22,6 +31,10 @@ def sample(rng: random.Random):
         pairs = [[rng.choice([-5, 0, 10]), rng.choice([2 ** 64, 2 ** 64 + 1])], None]
         if rng.random() < 0.5:
             pairs.reverse()
+    elif mode == "overflow_neg_right":
+        pairs = [[-1e20, -(2 ** 63) - rng.choice([1, 5, 100])]]
+    elif mode == "mixed_int64_uint64":
+        pairs = [[-1, 0], [0, 2 ** 63]]
     elif mode == "valid_uint64" and ctor in ("ia", "ii"):
         lo = rng.choice([2 ** 63, 2 ** 63 + 5])
         pairs = [[lo, rng.choice([lo + 10, 2 ** 64 - 1])]]
@@ -43,13 +56,14 @@ def sample(rng: random.Random):
 
 def applies(p):
     non_null = [x for x in p["pairs"] if x is not None]
-    return any(isinstance(x[1], int) and x[1] >= 2 ** 64 for x in non_null)
+    if any(isinstance(x[0], int) and (x[0] < -(2 ** 63) or x[0] >= 2 ** 64) for x in non_null):
+        return False
+    return any(isinstance(x[1], int) and (x[1] >= 2 ** 64 or x[1] < -(2 ** 63)) for x in non_null)
 
 
 def workaround(p):
     import pandas as pd
 
-    # Documented pre-validation: reject integer endpoints outside int64 / uint64 bounds before construction.
     non_null = [x for x in p["pairs"] if x is not None]
     ints = [v for x in non_null for v in x if isinstance(v, int)]
     if ints:

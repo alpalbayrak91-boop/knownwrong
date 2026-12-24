@@ -10,7 +10,7 @@ def _multiplier(freq):
 
 def sample(rng: random.Random):
     container = rng.choice(["PeriodIndex", "PeriodArray", "Series", "DataFrame"])
-    if container == "Series":
+    if container in ("Series", "DataFrame"):
         op = rng.choice(["sub", "rsub", "m_sub", "m_rsub"])
     else:
         op = rng.choice(["sub", "rsub"])

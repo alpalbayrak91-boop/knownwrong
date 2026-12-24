@@ -2,7 +2,7 @@ import random
 
 
 def sample(rng: random.Random):
-    op = rng.choice(["mul", "add", "sub", "div", "truediv", "floordiv", "mod", "pow", "mi_join"])
+    op = rng.choice(["mul", "add", "sub", "div", "truediv", "floordiv", "mod", "pow", "mi_join", "align"])
     container = "DataFrame" if op == "mi_join" else rng.choice(["DataFrame", "Series"])
     date_pair = rng.choice([
         ("2019-01-31", "2019-02-01"),
@@ -33,10 +33,6 @@ def sample(rng: random.Random):
 
 
 def applies(p):
-    # Bug requires:
-    # 1. Not explicitly sorted after join/op
-    # 2. Left index has duplicate keys in the shared (ref, date) level (len(codes) >= 2 and deep_first)
-    # 3. Right index introduces a date strictly earlier than left's common date (first < common)
     if p["sort"]:
         return False
     if not p["deep_first"]:
@@ -72,6 +68,19 @@ def workaround(p):
         }
 
     left, right = (deep, shallow) if p["deep_first"] else (shallow, deep)
+    if p["op"] == "align":
+        if p["container"] == "Series":
+            a_left, _ = left["value"].align(right["value"], join="outer")
+            joined = a_left.to_frame("value")
+        else:
+            a_left, _ = left.align(right, join="outer")
+            joined = a_left
+        joined = joined.sort_index()
+        return {
+            "levels": [lvl.strftime("%Y-%m-%d").tolist() if hasattr(lvl, "strftime") else [str(x) for x in lvl.tolist()]
+                       for lvl in joined.index.levels],
+        }
+
     if p["container"] == "Series":
         joined = getattr(left["value"], p["op"])(right["value"]).to_frame("value")
     else:

@@ -1,6 +1,6 @@
 id = "KWR-2026-0196"
 package = "pandas"
-title = "MultiIndex.join and binary ops leave levels unsorted when left has duplicates and right adds earlier keys"
+title = "MultiIndex outer joins and aligned arithmetic leave index levels unsorted"
 symbols = [
     "pandas.MultiIndex.join",
     "pandas.DataFrame.align",
@@ -22,9 +22,10 @@ symbols = [
     "pandas.Series.mod",
     "pandas.Series.pow",
 ]
-condition = "A MultiIndex outer join (via MultiIndex.join, align, or binary ops such as mul, add, sub, div, truediv, floordiv, mod, pow) has duplicate keys on the left index in a shared level and a right index that inserts a smaller key before or between left's values in that level."
-consequence = "The joined MultiIndex has an unsorted level array, so later label slices such as .loc[:cutoff] can silently return rows past the cutoff even though .equals() matches a correctly sorted result."
-workaround = "Call .sort_index() on the joined or computed DataFrame or Series before slicing; for a standalone MultiIndex from MultiIndex.join, rebuild it with pd.MultiIndex.from_tuples(sorted(idx.tolist()), names=idx.names)."
+condition = "Performing an outer join on MultiIndex objects (directly via MultiIndex.join, align, or arithmetic methods such as add, sub, mul, div, truediv, floordiv, mod, pow) when the left index has repeated keys in a shared level and the right index adds an earlier key to that level."
+consequence = "The resulting MultiIndex stores its level values out of order, so later label slices such as .loc[:cutoff] can silently include rows past the cutoff even though .equals() appears unchanged."
+workaround = "Call .sort_index() on the resulting DataFrame or Series before slicing, or rebuild a standalone MultiIndex with pd.MultiIndex.from_tuples(sorted(idx.tolist()), names=idx.names)."
+limits = "MultiIndex.join with how='right' still leaves levels unsorted in pandas 2.0.2; only outer joins were fixed in 2.0.2."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/53093"

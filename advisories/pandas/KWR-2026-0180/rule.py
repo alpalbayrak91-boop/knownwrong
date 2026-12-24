@@ -25,14 +25,16 @@ def sample(rng: random.Random):
 
     positions = [rng.randrange(n) for _ in range(rng.randint(1, 5))]
     if rng.random() < 0.45 and len(positions) >= 2:
-        # Ensure a duplicate exists often enough on both sides of max(positions).
         positions[rng.randrange(len(positions))] = rng.choice(positions)
 
-    use_neg = op in ("s_iloc", "df_iloc") and rng.random() < 0.35
-    idx = [p - n if (use_neg and rng.random() < 0.7) else p for p in positions]
+    use_neg = op in ("s_iloc", "df_iloc") and rng.random() < 0.45
+    idx = [p - n if (use_neg and rng.random() < 0.5) else p for p in positions]
 
-    if rng.random() < 0.15:
+    r = rng.random()
+    if r < 0.15:
         vals = rng.choice(pool)
+    elif r < 0.45:
+        vals = [rng.choice(pool) for _ in positions]
     else:
         val_map = {pos: rng.choice(pool) for pos in set(positions)}
         vals = [val_map[pos] for pos in positions]
@@ -45,15 +47,18 @@ def applies(p):
         return False
     n = len(p["data"])
     positions = [i + n if i < 0 else i for i in p["idx"]]
-    val_by_pos = dict(zip(positions, p["vals"]))
+    first_val = {}
     counts = {}
-    for pos in positions:
+    for pos, v in zip(positions, p["vals"]):
+        if pos not in first_val:
+            first_val[pos] = v
         counts[pos] = counts.get(pos, 0) + 1
     repeated = [pos for pos, c in counts.items() if c >= 2]
     if not repeated:
         return False
     r_min = min(repeated)
-    return any(pos > r_min and val_by_pos[pos] != val_by_pos[r_min] for pos in val_by_pos)
+    has_inconsistent_repeat = any(v != first_val[pos] for pos, v in zip(positions, p["vals"]))
+    return has_inconsistent_repeat or any(pos > r_min and first_val[pos] != first_val[r_min] for pos in first_val)
 
 
 def workaround(p):

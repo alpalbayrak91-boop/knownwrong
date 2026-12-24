@@ -1,6 +1,6 @@
 id = "KWR-2026-0152"
 package = "pandas"
-title = "IntervalArray and IntervalIndex accept a >= 2**64 right endpoint while reporting a numeric subtype"
+title = "IntervalArray and IntervalIndex accept an out-of-range integer right endpoint with a numeric subtype"
 symbols = [
     "pandas.arrays.IntervalArray",
     "pandas.arrays.IntervalArray.from_tuples",
@@ -9,9 +9,10 @@ symbols = [
     "pandas.IntervalIndex.from_tuples",
     "pandas.IntervalIndex.from_arrays",
 ]
-condition = "Constructing an IntervalArray or IntervalIndex (from Interval objects, from_tuples, or from_arrays) where left endpoints infer to int64, uint64, or float64 and at least one integer right endpoint is 2**64 or larger (inferred as object)."
-consequence = "arr.dtype.subtype advertises int64, uint64, or float64 even though arr.right.dtype, length, and mid are object, with no error or warning at construction."
-workaround = "Check before construction that every integer endpoint fits in int64 (or all non-missing endpoints fit in uint64 when non-negative), or convert endpoints to float first."
+condition = "Constructing an IntervalArray or IntervalIndex (from Interval objects, from_tuples, or from_arrays) where left endpoints fit in 64-bit integers or floats, and at least one integer right endpoint lies outside 64-bit range (2**64 or larger, or below -2**63 when left endpoints are floats)."
+consequence = "The interval container reports a 64-bit numeric subtype while its right endpoints, lengths, and midpoints have object dtype, with no error or warning. Pandas 0.25 through 1.2 were partially affected, pandas 1.3 through 1.5 raised TypeError, and the bug returned in 2.0."
+workaround = "Check before construction that every integer endpoint fits in signed 64-bit integers (-2**63 to 2**63 - 1), or unsigned 64-bit integers (0 to 2**64 - 1) when all endpoints are non-negative, or convert endpoints to float first."
+limits = "In from_arrays, missing intervals are represented with NaN endpoints rather than None."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/66518"

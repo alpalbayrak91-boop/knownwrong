@@ -4,8 +4,13 @@ import random
 def sample(rng: random.Random):
     ncols = rng.randint(1, 4)
     nrows = rng.randint(1, 3)
-    if rng.random() < 0.3:
+    col_mode = rng.choice(["range", "str", "str", "int_custom"])
+    if col_mode == "range":
         cols = list(range(ncols))
+    elif col_mode == "int_custom":
+        cols = [rng.choice([-2, 0, 2, 5, 8]) for _ in range(ncols)]
+        if rng.random() < 0.45:
+            cols.sort(reverse=rng.random() < 0.5)
     else:
         pool = ["a", "b", "c", "d", "e"]
         cols = rng.sample(pool, ncols)

@@ -29,6 +29,10 @@ def cases():
          _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="mul", container="Series")),
         ("MultiIndex.join outer dup rev", True,
          _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="mi_join")),
+        ("DataFrame.align outer dup rev", True,
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="align", container="DataFrame")),
+        ("Series.align outer dup rev", True,
+         _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, op="align", container="Series")),
         ("shallower frame on the left", False,
          _payload("2019-01-31", "2019-02-01", "2019-01-31", 100.0, 0.75, deep_first=False)),
         ("single code (no duplicate on left)", False,
@@ -85,6 +89,20 @@ def _build_and_run(p, force_sort=False):
         }
 
     left, right = (deep, shallow) if p["deep_first"] else (shallow, deep)
+    if p["op"] == "align":
+        if p["container"] == "Series":
+            a_left, _ = left["value"].align(right["value"], join="outer")
+            joined = a_left.to_frame("value")
+        else:
+            a_left, _ = left.align(right, join="outer")
+            joined = a_left
+        if force_sort or p["sort"]:
+            joined = joined.sort_index()
+        return {
+            "levels": [lvl.strftime("%Y-%m-%d").tolist() if hasattr(lvl, "strftime") else [str(x) for x in lvl.tolist()]
+                       for lvl in joined.index.levels],
+        }
+
     if p["container"] == "Series":
         left_s, right_s = left["value"], right["value"]
         joined = getattr(left_s, p["op"])(right_s).to_frame("value")
@@ -114,6 +132,8 @@ def expected(p):
         return {"levels": [["ref"], dates]}
     codes_sorted = sorted(p["codes"])
     levels = [["ref"], dates, codes_sorted]
+    if p["op"] == "align":
+        return {"levels": levels}
     left_val, right_val = (p["weight"], p["base"]) if p["deep_first"] else (p["base"], p["weight"])
     val = float(_apply_op(p["op"], left_val, right_val))
     sliced = [val] if p["common"] <= p["cutoff"] else []

@@ -1,4 +1,4 @@
-"""Arrow-backed pandas Series and DataFrame columns misalign values when a non-maximum index position is repeated."""
+"""Arrow-backed pandas Series and DataFrame columns misalign values when target index positions repeat."""
 
 
 def cases():
@@ -15,6 +15,12 @@ def cases():
         ("DataFrame.iloc, negative indices repeating non-max position", True,
          {"dtype": "bool[pyarrow]", "op": "df_iloc", "box": "list",
           "data": [False, False, False, False], "idx": [-3, -3, -1], "vals": [True, True, False]}),
+        ("Series[idx], inconsistent values on repeated non-max key", True,
+         {"dtype": "int64[pyarrow]", "op": "s_item", "box": "list",
+          "data": [0, 1, 2, 3], "idx": [0, 0, 2], "vals": [-1, -9, -2]}),
+        ("Series.iloc, mixed positive and negative index for same row", True,
+         {"dtype": "int64[pyarrow]", "op": "s_iloc", "box": "list",
+          "data": [0, 1, 2, 3], "idx": [1, -3, 2], "vals": [10, 10, 20]}),
         ("repeated key is the largest selected position", False,
          {"dtype": "int64[pyarrow]", "op": "s_item", "box": "list",
           "data": [0, 1, 2, 3], "idx": [2, 2, 0], "vals": [20, 20, 10]}),
@@ -72,7 +78,10 @@ def observed(p):
 def expected(p):
     out = list(p["data"])
     n = len(out)
+    seen = set()
     for k, i in enumerate(p["idx"]):
         pos = i + n if i < 0 else i
-        out[pos] = p["vals"][k] if isinstance(p["vals"], list) else p["vals"]
+        if pos not in seen:
+            seen.add(pos)
+            out[pos] = p["vals"][k] if isinstance(p["vals"], list) else p["vals"]
     return out

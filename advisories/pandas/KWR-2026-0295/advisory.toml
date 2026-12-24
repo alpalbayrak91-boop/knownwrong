@@ -6,9 +6,10 @@ symbols = [
     "pandas.DataFrame.loc.__setitem__",
     "pandas.MultiIndex.get_locs",
 ]
-condition = "A row or column MultiIndex has tuple values in a level, and a matching tuple key supplies a tuple for that level in idx.get_locs(key), df.loc[key, :] or df.loc[:, key] reads, or df.loc writes where key also contains a slice."
-consequence = "Reads and get_locs return an empty selection, and slice-containing .loc assignments silently leave every target cell unchanged."
-workaround = "For reads, select non-slice key levels with df.xs(vals, level=levels, axis=axis); for get_locs or writes, locate integer positions via pd.Series(range(len(idx)), index=idx).xs(vals, level=levels) and assign with df.iloc."
+condition = "A row or column MultiIndex stores tuples as values inside one of its levels, and a matching lookup key passes a tuple for that level in MultiIndex.get_locs, DataFrame.loc reads, or DataFrame.loc assignments whose key also includes a slice."
+consequence = "Reads and get_locs return an empty selection, and slice-containing .loc assignments leave every target cell unchanged without warning. From pandas 2.1.1 onward these calls raise an error instead."
+workaround = "For reads, select the non-slice levels with df.xs (when filtering a single tuple-valued level, pass level as an integer rather than a one-item list, or wrap the tuple in a one-element tuple). For get_locs or writes, find integer positions on a numbered Series with .xs and assign with .iloc."
+limits = "Unsorted MultiIndex objects built with from_tuples and MultiIndex objects with two tuple-valued levels also return empty selections on affected releases, while Series.loc raises ValueError."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/27591"

@@ -1,10 +1,11 @@
 id = "KWR-2026-0065"
 package = "pandas"
-title = "DataFrame.min and max with axis=1, skipna=False ignore NaT before valid values in tz-aware rows"
+title = "DataFrame.min and max with axis=1 and skipna=False ignore missing timestamps before valid ones"
 symbols = ["pandas.DataFrame.min", "pandas.DataFrame.max"]
-condition = "DataFrame.min or DataFrame.max with axis=1 and skipna=False on timezone-aware datetime columns (any timezone) when at least one row contains NaT followed by a non-NaT timestamp. With skipna=True, pandas 1.5 also returns all NaT but emits a FutureWarning."
-consequence = "Rows that must be NaT under skipna=False silently return the min or max of the timestamps after the last NaT, dropping the missing value and making incomplete rows look valid."
-workaround = "Convert each column to timezone-naive UTC datetimes before calling min(axis=1, skipna=False) or max(axis=1, skipna=False), then localize the result back to UTC (or convert to the original timezone when uniform)."
+condition = "Calling DataFrame.min or DataFrame.max with axis=1 and skipna=False on timezone-aware datetime columns when at least one row contains a missing timestamp (NaT) and ends with a non-missing timestamp."
+consequence = "Rows that should evaluate to NaT silently return the minimum or maximum of the timestamps after the last NaT, making incomplete rows appear complete."
+workaround = "Convert each column to timezone-naive UTC timestamps, call min or max with axis=1 and skipna=False, then attach the timezone back to the result."
+limits = "Rows whose last column is NaT still return NaT. With skipna=True, pandas 1.5 also returns all NaT for these columns, but emits a FutureWarning."
 keywords = { axis = 1, skipna = false }
 kind = "wrong date or time"
 typical = "rare"

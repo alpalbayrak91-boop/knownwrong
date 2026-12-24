@@ -1,6 +1,6 @@
 id = "KWR-2026-0180"
 package = "pandas"
-title = "Arrow-backed Series and DataFrame assignment misaligns values when a non-maximum position is repeated"
+title = "Arrow-backed Series and DataFrame assignment misaligns values when target positions repeat"
 symbols = [
     "pandas.Series.__setitem__",
     "pandas.Series.iloc.__setitem__",
@@ -8,9 +8,11 @@ symbols = [
     "pandas.DataFrame.iloc.__setitem__",
     "pandas.DataFrame.loc.__setitem__",
 ]
-condition = "On a pyarrow-backed ArrowDtype Series or DataFrame column, list-like assignment (via s[idx], .iloc, or .loc) repeats a target row position smaller than the largest selected position (with consistent values per repeated key) while assigning a different value to a larger selected position."
-consequence = "The duplicate value shifts onto a larger selected row position and trailing values are silently dropped, while the Series or DataFrame keeps its expected length and dtype."
-workaround = "Deduplicate the index and value pairs before assigning, for example pairs = dict(zip(idx, vals)) followed by s.iloc[list(pairs)] = list(pairs.values())."
+condition = "On a PyArrow-backed Series or DataFrame column, list-like assignment (with square brackets, .iloc, or .loc) repeats any target row position with differing values, or repeats a row position below the largest selected position while assigning a different value to a larger selected position."
+consequence = "A duplicate value shifts onto a larger selected row and trailing assigned values are silently dropped, while the column keeps its length and dtype. In pandas 1.5 (experimental Arrow support), any repeated position can also overwrite unselected rows or raise IndexError."
+workaround = "Keep only the first occurrence of each target position and its paired value before assigning (when using .iloc, convert negative row positions by adding the column length before deduplicating)."
+right_by_chance = "When a repeated position receives different values, the result can still match by coincidence if the shifted duplicate happens to equal the intended value, or if sorting leaves the first occurrence in place at the largest selected position."
+limits = "Pandas versions before 2.0 did not fully support PyArrow column types."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/58530"

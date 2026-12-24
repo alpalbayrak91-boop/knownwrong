@@ -1,6 +1,11 @@
 import random
 
-NULLABLE = ("Int64", "Int32", "UInt8", "Float64", "Float32", "boolean", "string")
+NULLABLE = (
+    "Int8", "Int16", "Int32", "Int64",
+    "UInt8", "UInt16", "UInt32", "UInt64",
+    "Float32", "Float64",
+    "boolean", "string",
+)
 
 
 def sample(rng: random.Random):
@@ -13,12 +18,11 @@ def sample(rng: random.Random):
     elif ncols == 1:
         boxes = ["list", "ndarray", "index", "ea"]
     else:
-        # On 3.0.5, 2-column .iloc assignment only accepted numpy bool arrays (loud TypeError otherwise).
         boxes = ["ndarray"]
     mask_box = rng.choice(boxes)
-    length = rng.randint(2, 5)
+    length = rng.randint(1, 5)
 
-    if dtype in ("Int64", "Int32", "UInt8", "int64"):
+    if dtype in ("Int8", "Int16", "Int32", "Int64", "UInt8", "UInt16", "UInt32", "UInt64", "int64"):
         values = [rng.choice([1, 2, 5, 10]) for _ in range(length)]
         scalars = ["NA", 99, 0, values[0]] if dtype != "int64" else [99, 0, values[0]]
     elif dtype in ("Float64", "Float32", "float64"):
