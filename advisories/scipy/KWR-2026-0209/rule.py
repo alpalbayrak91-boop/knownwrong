@@ -2,7 +2,7 @@ import random
 
 
 def sample(rng: random.Random):
-    n = rng.randint(2, 4)
+    n = rng.randint(1, 4)
     fn = rng.choice(["eigh", "eigvalsh"])
     t = rng.choice([1, 2, 2, 3, 3])
     driver = rng.choice([None, "gv", "gvd", "gvx"])
@@ -51,10 +51,20 @@ def _is_zero(m):
     return all(abs(x) <= 1e-12 for row in m for x in row)
 
 
+def _ab_equals_a(a, b):
+    n = len(a)
+    for i in range(n):
+        for j in range(n):
+            ab_ij = sum(a[i][k] * b[k][j] for k in range(n))
+            if abs(ab_ij - a[i][j]) > 1e-12:
+                return False
+    return True
+
+
 def applies(p):
     if p["type"] not in (2, 3) or p.get("b") is None:
         return False
-    return not _is_identity(p["b"]) and not _is_zero(p["a"])
+    return not _ab_equals_a(p["a"], p["b"])
 
 
 def workaround(p):

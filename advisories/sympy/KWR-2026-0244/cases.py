@@ -1,55 +1,57 @@
-"""rsolve can return an expression that does not satisfy its recurrence."""
+"""rsolve and rsolve_hyper return non-solutions when polynomial forcing degree >= 1 and 1 is not a characteristic root."""
 
 
 def cases():
-    # c = [-2, 1] means f(n+1) - 2*f(n); rhs lists polynomial coefficients
-    # in ascending order, so [1, -1] is the original issue's 1 - n.
     return [
-        ("original issue, a = 1", True,
-         {"c": [-2, 1], "rhs": [1, -1]}),
-        ("scaled forcing, a = 2", True,
-         {"c": [-2, 1], "rhs": [2, -2]}),
-        ("negated forcing, a = -1", True,
-         {"c": [-2, 1], "rhs": [-1, 1]}),
-        ("constant forcing", False,
-         {"c": [-2, 1], "rhs": [1]}),
+        ("original issue, f(n+1) - 2*f(n) = 1 - n (deg 1)", True,
+         {"fn": "rsolve", "c": [-2, 1], "rhs": [1, -1], "init": None}),
+        ("quadratic forcing, f(n+1) - 3*f(n) = n**2 (deg 2)", True,
+         {"fn": "rsolve", "c": [-3, 1], "rhs": [0, 0, 1], "init": None}),
+        ("with initial condition f(0) = 1", True,
+         {"fn": "rsolve", "c": [-2, 1], "rhs": [1, -1], "init": [1]}),
+        ("second-order recurrence, rsolve_hyper (deg 1)", True,
+         {"fn": "rsolve_hyper", "c": [6, -5, 1], "rhs": [1, -1], "init": None}),
+        ("cubic forcing, rsolve (deg 3)", True,
+         {"fn": "rsolve", "c": [2, 1], "rhs": [1, 0, -1, 2], "init": None}),
+        ("constant forcing (deg 0)", False,
+         {"fn": "rsolve", "c": [-2, 1], "rhs": [3], "init": None}),
         ("homogeneous recurrence", False,
-         {"c": [-2, 1], "rhs": [0]}),
-        ("nonconstant forcing with unit characteristic root", False,
-         {"c": [-1, 1], "rhs": [0, 1]}),
+         {"fn": "rsolve", "c": [-2, 1], "rhs": [0], "init": None}),
+        ("second-order constant forcing (deg 0)", False,
+         {"fn": "rsolve_hyper", "c": [6, -5, 1], "rhs": [-2], "init": None}),
     ]
+
+
+def _check_solution(sp, sol, c, rhs, n, init):
+    if sol is None:
+        return ["None"]
+    sol_eval = sol.subs({s: 1 for s in sol.free_symbols if s != n})
+    residuals = []
+    for k in range(4):
+        res = sum(c[i] * sol_eval.subs(n, k + i) for i in range(len(c)))
+        rhs_k = sum(rhs[i] * (k ** i) for i in range(len(rhs)))
+        residuals.append(str(sp.expand(res - rhs_k)))
+    if init is not None:
+        for k, val in enumerate(init):
+            residuals.append(str(sp.expand(sol_eval.subs(n, k) - val)))
+    return residuals
 
 
 def observed(p):
     import sympy as sp
-
     n = sp.Symbol("n")
     f = sp.Function("f")
     c, rhs = p["c"], p["rhs"]
-    equation = sp.Eq(
-        sum(c[i] * f(n + i) for i in range(len(c))),
-        sum(rhs[i] * n**i for i in range(len(rhs))),
-    )
-    solution = sp.rsolve(equation, f(n))
-
-    # Select one member of the claimed general solution.  A correct general
-    # solution must satisfy the recurrence for this choice of constants too.
-    solution = solution.subs(
-        {symbol: 1 for symbol in solution.free_symbols if symbol != n}
-    )
-
-    residuals = []
-    for k in range(4):
-        residual = sum(
-            c[i] * solution.subs(n, k + i) for i in range(len(c))
-        )
-        residual -= sum(rhs[i] * k**i for i in range(len(rhs)))
-        residuals.append(str(sp.simplify(residual)))
-    return residuals
+    rhs_expr = sum(rhs[i] * (n ** i) for i in range(len(rhs)))
+    if p["fn"] == "rsolve_hyper":
+        sol = sp.rsolve_hyper(c, rhs_expr, n, symbols=False)
+    else:
+        eq = sp.Eq(sum(c[i] * f(n + i) for i in range(len(c))), rhs_expr)
+        init_dict = {f(k): v for k, v in enumerate(p["init"])} if p["init"] is not None else None
+        sol = sp.rsolve(eq, f(n), init_dict)
+    return _check_solution(sp, sol, c, rhs, n, p["init"])
 
 
 def expected(p):
-    # observed() reports c0*y(k) + c1*y(k+1) - rhs(k).  By the defining
-    # equation of a recurrence solution, exact back-substitution must give
-    # zero at every test point, regardless of the arbitrary constant's value.
-    return ["0" for _ in range(4)]
+    count = 4 + (len(p["init"]) if p["init"] is not None else 0)
+    return ["0"] * count

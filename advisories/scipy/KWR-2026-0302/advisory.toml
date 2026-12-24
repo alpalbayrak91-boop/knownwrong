@@ -2,8 +2,8 @@ id = "KWR-2026-0302"
 package = "scipy"
 title = "scipy.linalg.pinvh returns an invalid pseudoinverse and rank for some singular Hermitian matrices"
 symbols = ["scipy.linalg.pinvh"]
-condition = "With default atol=None and rtol=None, a nonzero singular Hermitian matrix of any supported real, complex, or integer dtype has a zero eigenvalue that LAPACK SYEVR or HEEVR perturbs above n * eps * max(|s|). Whether a given singular matrix crosses that roundoff cutoff is solver-dependent."
-consequence = "pinvh reciprocates the spurious eigenvalue, producing huge entries that violate A+ A A+ = A+ and over-reporting the matrix rank when return_rank=True."
+condition = "With default atol=None and rtol=None, a nonzero singular Hermitian matrix of any supported real, complex, or integer dtype has a zero eigenvalue perturbed above the default cutoff by rounding. Whether a given singular matrix crosses that cutoff is solver-dependent."
+consequence = "pinvh inverts the spurious tiny eigenvalue, producing huge entries that fail the pseudoinverse identities and over-reporting the matrix rank when return_rank=True."
 workaround = "Use scipy.linalg.pinv(A), or pass an explicit rtol (such as 1e-4 for float32/complex64 or 1e-12 for float64/complex128) large enough to filter out zero eigenvalues."
 kind = "wrong algebra"
 typical = "some"
@@ -11,4 +11,4 @@ issue = "https://github.com/scipy/scipy/issues/12515"
 fixes = ["https://github.com/scipy/scipy/pull/20297"]
 reported = 2020-07-09
 fixed = 2024-03-29
-right_by_chance = "Whether rounding pushes a zero eigenvalue over the cutoff depends on the matrix: in our random tests 13 to 19 percent of such calls were wrong."
+right_by_chance = "Whether rounding pushes a zero eigenvalue over the cutoff depends on the matrix: in random tests roughly 13 to 19 percent of such calls are wrong."

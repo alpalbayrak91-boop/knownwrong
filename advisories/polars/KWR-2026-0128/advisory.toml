@@ -1,11 +1,18 @@
 id = "KWR-2026-0128"
 package = "polars"
-title = "Literal group_by aggregation with interleaved nulls keeps a stale sorted flag, breaking max, min, and unique"
-symbols = ["polars.Series.max", "polars.Series.min", "polars.Series.n_unique", "polars.Series.unique", "polars.DataFrame.group_by"]
-condition = "A constant pl.lit(...) column is aggregated per group (with first, last, min, max, mean, median, bitwise_and, or bitwise_or) and empty groups leave nulls neither all at the start nor all at the end of the resulting Series."
-consequence = "The aggregated Series retains SORTED_ASC metadata despite interleaved or two-sided nulls, so downstream max() and min() can return None while n_unique() and unique() overcount distinct values without warning."
-workaround = "Clear the stale sorted flag before calling max, min, n_unique, or unique, for example via v = v.gather(pl.int_range(0, len(v), eager=True)) or pl.Series(v.to_list())."
-right_by_chance = "On some interleaved null patterns, max() or min() indexes a slot that happens to hold the non-null constant, so only n_unique() and unique() fail on those patterns."
+title = "Aggregating a constant column with interleaved empty groups breaks max, min, and unique"
+symbols = [
+    "polars.Series.max",
+    "polars.Series.min",
+    "polars.Series.n_unique",
+    "polars.Series.unique",
+    "polars.DataFrame.group_by",
+]
+condition = "A constant pl.lit(...) column is aggregated per group (using first, last, min, max, mean, median, bitwise_and, or bitwise_or) and empty groups produce nulls that are neither all at the start nor all at the end of the result."
+consequence = "Polars still marks the aggregated Series as sorted despite nulls in the middle or at both ends, so later max() or min() calls can return None and n_unique() or unique() can overcount distinct values."
+workaround = "Clear the stale sorted mark before calling max, min, n_unique, or unique, for example with v = v.gather(pl.int_range(0, len(v), eager=True)) or pl.Series(v.to_list())."
+right_by_chance = "On some null layouts, max() or min() happens to read a non-null position and returns the right value, while n_unique() and unique() still fail."
+limits = "In Polars 1.14.0 through 1.16.0, n_unique() was also affected when nulls appeared only at the start of the result."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30326"

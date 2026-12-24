@@ -7,17 +7,18 @@ def sample(rng: random.Random):
     palette = ["a", "b", "c"][:n_groups]
     groups = [rng.choice(palette) for _ in range(n)]
     source = rng.choice(["lit", "lit", "first", "sum", "col"])
-    dtype = rng.choice(["Int64", "Int32", "Float64"])
+    dtype = rng.choice(["Int64", "Int32", "UInt64", "Float64", "Float32"])
     op = rng.choice(["cum_sum", "cum_prod", "cum_min", "cum_max", "cum_count", "rank", "ewm_mean", "none"])
-    if op == "ewm_mean":
-        dtype = "Float64"
     over = rng.random() < 0.8
-    if dtype == "Float64":
-        value = float(rng.choice([1.5, 2.5, 3.5, -4.5, 7.5]))
-        values = [float(rng.choice([1.5, 2.5, 3.5, -4.5, 7.5, 9.5])) for _ in range(n)]
+    if dtype in ("Float64", "Float32"):
+        value = float(rng.choice([0.0, 1.5, 2.5, 3.5, -4.5, 7.5]))
+        values = [float(rng.choice([0.0, 1.5, 2.5, 3.5, -4.5, 7.5, 9.5])) for _ in range(n)]
+    elif dtype == "UInt64":
+        value = rng.choice([0, 2, 3, 5, 7, 11])
+        values = [rng.choice([0, 2, 3, 5, 7, 11, 13]) for _ in range(n)]
     else:
-        value = rng.choice([2, 3, 5, 7, -4, 11])
-        values = [rng.choice([2, 3, 5, 7, -4, 11, 13]) for _ in range(n)]
+        value = rng.choice([0, 2, 3, 5, 7, -4, 11])
+        values = [rng.choice([0, 2, 3, 5, 7, -4, 11, 13]) for _ in range(n)]
     return {
         "groups": groups,
         "source": source,

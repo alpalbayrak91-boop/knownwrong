@@ -1,10 +1,20 @@
 id = "KWR-2026-0278"
 package = "polars"
-title = "Temporal ops that insert interior or two-sided nulls keep a stale sorted flag, breaking aggregates and group_by"
-symbols = ["polars.Series.max", "polars.Series.min", "polars.Series.n_unique", "polars.DataFrame.group_by", "polars.Series.dt.replace_time_zone", "polars.Series.cast"]
-condition = "On a sorted Series, dt.replace_time_zone(..., non_existent='null') across a DST gap or non-strict cast (Date or Datetime('us'/'ms') to Datetime('ns'), or Datetime('ms') to Date) introduces nulls that are not all at one end of the Series."
-consequence = "The output retains SORTED_ASC or SORTED_DESC metadata despite interior or two-sided nulls, so downstream min(), max(), n_unique(), and group_by() silently return wrong extrema, distinct counts, or merged/duplicated groups."
-workaround = "Clear the stale sorted flag before aggregating or grouping, for example via s = s.gather(pl.int_range(0, len(s), eager=True)) or pl.Series(s.to_list(), dtype=s.dtype)."
+title = "Temporal operations that insert interior or two-sided nulls leave a stale sorted mark"
+symbols = [
+    "polars.Series.max",
+    "polars.Series.min",
+    "polars.Series.n_unique",
+    "polars.DataFrame.group_by",
+    "polars.Series.dt.replace_time_zone",
+    "polars.Expr.dt.replace_time_zone",
+    "polars.Series.cast",
+    "polars.Expr.cast",
+]
+condition = "On a sorted column, dt.replace_time_zone(..., non_existent='null') across a daylight-saving gap or a non-strict cast between Date and Datetime units introduces nulls that are not all grouped at one end."
+consequence = "Polars keeps the sorted mark even with nulls in the middle or at both ends, so later min(), max(), n_unique(), and group_by() calls silently return wrong extrema, distinct counts, or merged and duplicated groups."
+workaround = "Clear the stale sorted mark before aggregating or grouping, for example with s = s.gather(pl.int_range(0, len(s), eager=True)) or pl.Series(s.to_list(), dtype=s.dtype)."
+limits = "Before Polars 1.31.0, out-of-range temporal casts wrapped around instead of producing nulls (see KWR-2026-0041), so even one-sided out-of-range casts returned wrong values."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/30077"

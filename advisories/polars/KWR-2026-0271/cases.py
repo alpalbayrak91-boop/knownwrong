@@ -1,6 +1,7 @@
 """polars rolling() mistakes equal duration estimates for offset == -period."""
 import calendar
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 
 def cases():
@@ -77,21 +78,15 @@ def _fixed_delta(duration):
 def _to_utc(dt, tz):
     if tz is None:
         return dt
-    if tz != "Europe/Amsterdam":
-        raise ValueError(tz)
-    # Amsterdam spring forward 2024-03-31 02:00 -> 03:00 (UTC+1 -> UTC+2).
-    after_transition = dt >= datetime(2024, 3, 31, 3, 0)
-    return dt - timedelta(hours=2 if after_transition else 1)
+    z = ZoneInfo(tz)
+    return dt.replace(tzinfo=z).astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 
 
 def _from_utc(dt, tz):
     if tz is None:
         return dt
-    if tz != "Europe/Amsterdam":
-        raise ValueError(tz)
-    # 2024-03-31 01:00 UTC is the spring-forward instant (02:00 CET -> 03:00 CEST).
-    after_transition = dt >= datetime(2024, 3, 31, 1, 0)
-    return dt + timedelta(hours=2 if after_transition else 1)
+    z = ZoneInfo(tz)
+    return dt.replace(tzinfo=ZoneInfo("UTC")).astimezone(z).replace(tzinfo=None)
 
 
 def _in_window(val, lower, upper, closed):

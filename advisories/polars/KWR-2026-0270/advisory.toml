@@ -1,16 +1,17 @@
 id = "KWR-2026-0270"
 package = "polars"
-title = "Polars SQL re-evaluates aliased computed GROUP BY expressions a second time on the group key"
+title = "SQL queries with an aliased formula in GROUP BY apply the formula twice to group keys"
 symbols = [
     "polars.SQLContext.execute",
     "polars.DataFrame.sql",
     "polars.LazyFrame.sql",
     "polars.sql",
 ]
-condition = "A SQL query projects a computed single-column expression under an alias different from the source column and repeats the unaliased expression in GROUP BY (rather than grouping by the alias or ordinal position). Any non-idempotent expression, such as arithmetic or comparisons, is applied twice to the group key."
-consequence = "Group counts are right, but key values are silently corrupted (for example x * 10 becomes x * 100, and True from x >= 5 becomes False)."
-workaround = "Group by the SELECT alias (GROUP BY k) or ordinal position (GROUP BY 1) instead of repeating the expression, or use the DataFrame API."
-right_by_chance = "Inputs whose group keys are fixed points of the expression (such as 0 for x * 10, or False for x >= 5) produce the same value when evaluated twice."
+condition = "A SQL query selects a computed expression on one column under a new alias and repeats that expression in GROUP BY. Any expression whose output changes when applied again, such as arithmetic or a comparison, is evaluated twice."
+consequence = "Row counts per group stay right, but the returned group keys are silently wrong (for example x * 10 becomes x * 100, and True from x >= 5 becomes False)."
+workaround = "Group by the SELECT alias (GROUP BY k) or column position (GROUP BY 1) instead of repeating the expression, or use the DataFrame API. On releases before 1.36.1, use the DataFrame API."
+right_by_chance = "Group keys that stay unchanged when the expression runs a second time (such as 0 for x * 10, or False for x >= 5) still return the right value."
+limits = "Before Polars 1.36.1, unaliased computed GROUP BY keys were also affected, and grouping by alias or ordinal position raised an error."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/27735"

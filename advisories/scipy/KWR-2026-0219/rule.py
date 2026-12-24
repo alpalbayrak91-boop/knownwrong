@@ -6,8 +6,8 @@ def sample(rng: random.Random):
     method = rng.choice(["LSODA", "LSODA", "RK45", "DOP853", "Radau", "BDF"])
     ode = rng.choice(["exp", "osc", "damped_trig", "const"])
     api = rng.choice(["solve_ivp_sol", "solve_ivp_teval", "direct_left", "direct_right", "solve_ivp_knots"])
-    rate = round(rng.uniform(0.6, 1.5), 2)
-    rtol = rng.choice([1e-3, 1e-4, 1e-5, 1e-6])
+    rate = rng.choice([0.05, 0.5, 1.2, 2.5, -0.5])
+    rtol = rng.choice([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-9])
     atol = rtol * 1e-3
     single_step = rng.random() < 0.12
     span = 1e-4 if single_step else round(rng.uniform(1.5, 4.0), 2)
@@ -31,7 +31,9 @@ def applies(p):
         return False
     if p["api"] in ("direct_right", "solve_ivp_knots"):
         return False
-    if p["ode"] == "const" or p["single_step"] or p["t0"] == p["tf"]:
+    if p["ode"] == "const" or p["t0"] == p["tf"]:
+        return False
+    if p["single_step"] and (abs(p["rate"] * (p["tf"] - p["t0"])) ** 2) <= p["rtol"]:
         return False
     return True
 

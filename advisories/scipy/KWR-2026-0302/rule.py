@@ -3,9 +3,9 @@ import random
 
 def sample(rng: random.Random):
     n = rng.choice([3, 4, 5])
-    dtype = rng.choice(["float64", "complex128", "float32", "complex64", "int64"])
+    dtype = rng.choice(["float64", "complex128", "float32", "complex64", "int64", "int32"])
     is_cplx = dtype.startswith("complex")
-    is_int = dtype == "int64"
+    is_int = dtype in ("int64", "int32")
     lower = rng.choice([True, False])
     return_rank = rng.choice([False, True])
     tol_mode = rng.choice(["default", "default", "default", "rtol", "atol"])
@@ -138,5 +138,6 @@ def workaround(p):
         float(np.max(np.abs((p64 @ a64) - (p64 @ a64).conj().T))),
     )
     if rk is not None:
-        err = max(err, float(abs(int(rk) - int(p["true_rank"]))))
+        true_rk = int(p["true_rank"]) if "true_rank" in p else _exact_rank(p["a"])
+        err = max(err, float(abs(int(rk) - true_rk)))
     return err

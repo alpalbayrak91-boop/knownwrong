@@ -2,8 +2,7 @@
 
 Note: workaround() is omitted because the fixed behavior of assert_series_equal /
 assert_frame_equal on mismatched inputs is to raise AssertionError, which the rule
-checker currently rejects in workaround() (model.py requires outcome == 'right' and
-forbids catching exceptions inside workaround()).
+checker currently rejects in workaround().
 """
 import math
 
@@ -13,7 +12,7 @@ def sample(rng):
     ninf = float("-inf")
     nan = float("nan")
     dtype = rng.choice(["Float64", "Float32"])
-    n = rng.randint(1, 4)
+    n = rng.choice([0, 1, 2, 3, 4])
     rtol = rng.choice([0.0, 1e-5, 1e-3])
     atol = rng.choice([0.0, 1e-8, 1e-6])
     frame = rng.choice([False, True])
@@ -23,7 +22,7 @@ def sample(rng):
     mode = rng.choice(["inf_right", "opp_inf", "clean", "clean", "close"])
     for i in range(n):
         if i == 0 and mode == "inf_right":
-            left.append(rng.choice([-5.0, 0.0, 1.0, 2.5]))
+            left.append(rng.choice([-5.0, -0.0, 0.0, 1.0, 2.5]))
             right.append(rng.choice([inf, ninf]))
         elif i == 0 and mode == "opp_inf":
             s = rng.choice([inf, ninf])
@@ -35,7 +34,7 @@ def sample(rng):
             left.append(v)
             right.append(v + eps)
         else:
-            v = rng.choice([None, -1.0, 0.0, 1.0, 2.0, inf, ninf, nan])
+            v = rng.choice([None, -1.0, -0.0, 0.0, 1.0, 2.0, inf, ninf, nan])
             left.append(v)
             right.append(v)
 

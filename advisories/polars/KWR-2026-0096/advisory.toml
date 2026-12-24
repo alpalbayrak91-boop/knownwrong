@@ -1,6 +1,6 @@
 id = "KWR-2026-0096"
 package = "polars"
-title = "Windowed cumulative, rank, or EWM ops on a scalar literal or aggregation read uninitialized memory"
+title = "Running totals, ranks, or moving averages on a constant or group summary inside over() return garbage values"
 symbols = [
     "polars.Expr.over",
     "polars.Expr.cum_sum",
@@ -12,10 +12,10 @@ symbols = [
     "polars.Expr.ewm_mean",
     "polars.lit",
 ]
-condition = "A scalar expression (pl.lit(...) or a group aggregation like first() or sum()) is followed by cum_sum, cum_prod, cum_min, cum_max, cum_count, rank, or ewm_mean inside over() on a frame with at least two rows and numeric output."
-consequence = "The output contains uninitialized memory (arbitrary integers or floats) or misordered group values with no error, so corrupted numbers can look like plausible running totals."
-workaround = "Compute the scalar expression in group_by(group).agg(...) and join it back (or omit over() for a plain literal); if you wanted per-group running values, materialize the literal as a column first."
-right_by_chance = "On two-row frames with two distinct groups, a swapped or uninitialized slot can occasionally match the expected scalar by coincidence."
+condition = "On a table with at least two rows, a constant value or a single-value group summary such as first() or sum() is followed by a cumulative operation, rank(), or ewm_mean() inside over()."
+consequence = "The result column silently fills with arbitrary leftover memory numbers or values placed in the wrong group, with no error or warning."
+workaround = "Compute the group summary with group_by(group).agg(...) and join it back, or omit over() for a constant. To compute a running value per group from a constant, add it as a regular column first."
+right_by_chance = "On a two-row table with two groups, an arbitrary leftover value or swapped slot can occasionally match the expected number by coincidence."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/26800"

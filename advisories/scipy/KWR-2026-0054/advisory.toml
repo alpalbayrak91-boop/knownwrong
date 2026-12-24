@@ -7,8 +7,8 @@ symbols = [
     "scipy.linalg.solve_lyapunov",
     "scipy.linalg.solve_sylvester",
 ]
-condition = "At least one argument has a complex dtype while a real or integer operator matrix has non-real eigenvalues: a in solve_continuous_lyapunov, solve_lyapunov, or solve_discrete_lyapunov (with method='bilinear', or default method=None when size >= 10), or either a or b in solve_sylvester."
-consequence = "The real Schur 2x2 subdiagonal blocks are ignored by LAPACK complex TRSYL, silently returning a matrix with large Lyapunov or Sylvester equation residuals and no warning or exception."
+condition = "At least one input has a complex dtype while a real or integer operator matrix has non-real eigenvalues, or repeated or nearly equal real eigenvalues that form a 2x2 real Schur block (with method='bilinear' or size >= 10 for solve_discrete_lyapunov, and nonzero q)."
+consequence = "The solver ignores the 2x2 blocks of the real Schur form when calling the complex solver, silently returning a matrix with large Lyapunov or Sylvester equation residuals and no warning."
 workaround = "Cast all input arrays to their common dtype via common = np.result_type(*arrays) before calling the solver."
 kind = "wrong algebra"
 typical = "rare"
@@ -16,3 +16,4 @@ issue = "https://github.com/scipy/scipy/issues/26177"
 fixes = ["https://github.com/scipy/scipy/pull/26227"]
 reported = 2026-09-13
 fixed = 2026-10-10
+right_by_chance = "For repeated or nearly equal real eigenvalues (within roughly sqrt(eps * ||A||)), rounding produces a 2x2 real Schur block in only about a third of orientations; results are also right if q is zero on that block's subspace."

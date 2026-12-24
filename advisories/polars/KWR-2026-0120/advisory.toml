@@ -1,12 +1,13 @@
 id = "KWR-2026-0120"
 package = "polars"
-title = "Lazy select(pl.len()) returns 1 after a select mixing a scalar and a column sharing the last input name"
+title = "Lazy select(pl.len()) returns 1 after a select mixing a scalar and a full column"
 symbols = ["polars.LazyFrame.select", "polars.len", "polars.count"]
-condition = "With default lazy optimization, a frame with at least two rows is projected with select mixing a scalar (first, last, sum, max, lit) named like the input's last column and a full-height column, then select(pl.len()) or pl.count() is collected. Before 1.16.0, only putting the scalar last fails."
-consequence = "The row count silently collapses to 1 instead of the number of rows, on both in-memory and streaming engines, without raising an error."
-workaround = "Alias the scalar expression to a name different from the input's last column, collect the intermediate select before select(pl.len()), or compute pl.len() on the original frame."
+condition = "With default lazy optimization, a frame with at least two rows runs select() mixing a full column and a scalar expression (first, last, sum, max, or lit) keeping the name of the input's last column, followed by select(pl.len()) or pl.count()."
+consequence = "The row count silently drops to 1 instead of the true row count on both in-memory and streaming engines."
+workaround = "Alias the scalar expression to a different name, collect the first select before counting, or count rows on the original frame."
 kind = "wrong aggregate"
 typical = "rare"
+limits = "Before Polars 1.16.0 (0.20.31 through 1.15.0), only placing the scalar expression last in select() triggers the bug; from 1.16.0 to 1.17.0 any order triggers it."
 issue = "https://github.com/pola-rs/polars/issues/20220"
 fixes = ["https://github.com/pola-rs/polars/pull/20222", "https://github.com/pola-rs/polars/pull/20223"]
 reported = 2024-12-09

@@ -1,14 +1,14 @@
 id = "KWR-2026-0301"
 package = "polars"
-title = "Order-sensitive expressions in with_columns() align to wrong rows between lazy unique() and unordered op"
+title = "Order-sensitive with_columns() expressions misalign rows between lazy unique() and an unordered step"
 symbols = ["polars.LazyFrame.unique", "polars.LazyFrame.with_columns"]
-condition = "On a LazyFrame with at least two rows, unique(maintain_order=True) precedes with_columns() adding a non-constant order-sensitive expression (such as lit(Series), arange(), int_range(), row_index(), explode(), gather(), or sort_by(..., maintain_order=True)), followed by default unique(), unique(keep='none'), unique(subset=...), or sort()."
-consequence = "The optimizer moves the first unique() past with_columns(), so the added column's values are attached to the wrong rows while row count and value set remain unchanged."
-workaround = "Call collect() immediately after with_columns() before the trailing operation, or call collect(no_optimization=True)."
+condition = "On a LazyFrame with at least two rows, unique(maintain_order=True) precedes with_columns() adding a non-constant order-sensitive expression (such as lit(Series), arange, int_range, row_index, explode, gather, or sort_by), followed by default unique(), unique(keep='none'), unique(subset=...), or sort()."
+consequence = "The added column's values attach to the wrong rows while row count and value sets look unchanged, silently scrambling row-level associations."
+workaround = "Call collect() right after with_columns() before the trailing operation, or collect with no_optimization=True."
 kind = "wrong rows or labels"
 typical = "rare"
-right_by_chance = "Because the reordered unique() permutes rows via randomized hashing, small frames (especially 2 or 3 rows) can occasionally keep the original order by coincidence."
-limits = "Only Polars 1.33.0 is affected; PR #24354 also covers non-elementwise map/eval expressions which sample() does not draw."
+right_by_chance = "Because the reordered unique() hashes rows in randomized order, small frames (especially 2 or 3 rows) can occasionally keep the original row order by coincidence."
+limits = "Only Polars 1.33.0 is affected; non-elementwise map and eval expressions can also misalign rows."
 issue = "https://github.com/pola-rs/polars/issues/24355"
 fixes = ["https://github.com/pola-rs/polars/pull/24354"]
 reported = 2025-09-03

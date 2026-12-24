@@ -37,9 +37,6 @@ def _dedup(data, keep):
 
 
 def expected(p):
-    # Polars documents keep="last" as "Keep the last row" and maintain_order=True
-    # as "Keep the same order as the original DataFrame". Thus last-kept rows are
-    # ordered by their last occurrences; keep="first" uses first occurrences.
     dedup = _dedup(p["data"], p["keep"])
     op = p["op"]
     if op == "tail":
@@ -50,7 +47,11 @@ def expected(p):
     if op == "slice":
         offset, n = p["offset"], p["n"]
         if offset < 0:
-            offset = max(0, len(dedup) + offset)
+            start = len(dedup) + offset
+            end = start + n
+            if end <= 0 or n <= 0:
+                return []
+            return dedup[max(0, start):end]
         return dedup[offset:offset + n]
     return dedup
 

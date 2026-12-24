@@ -14,17 +14,16 @@ def sample(rng: random.Random):
         "alias_scalar": rng.choice([False, False, True]),
         "two_cols": rng.choice([False, False, True]),
         "streaming": streaming,
+        "no_opt": rng.random() < 0.2,
         "direct": rng.random() < 0.1,
     }
 
 
 def applies(p):
-    if p.get("direct") or p["n"] < 2:
+    if p.get("direct") or p.get("no_opt") or p["n"] < 2:
         return False
     if "col" not in p["exprs"] or not any(e in ("first", "scalar") for e in p["exprs"]):
         return False
-    # The scalar expression's output name is "a" unless aliased away;
-    # the input's last column is "c" when two_cols is True, else "a".
     if p.get("alias_scalar") or p.get("two_cols"):
         return False
     return True
@@ -58,5 +57,9 @@ def workaround(p):
         else:
             exprs.append(pl.col("a").alias("b" if i == 0 else f"b{i}"))
     q = lf.select(*exprs)
-    kw = {"streaming": True} if p.get("streaming") else {}
+    kw = {}
+    if p.get("streaming"):
+        kw["streaming"] = True
+    if p.get("no_opt"):
+        kw["no_optimization"] = True
     return int(q.select(pl.len()).collect(**kw).item())

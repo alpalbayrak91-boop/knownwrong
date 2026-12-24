@@ -100,7 +100,7 @@ def _apply_outer(values, outer):
         return float(min(values))
     if outer == "mean":
         return float(sum(values) / len(values))
-    if outer == "median":
+    if outer in ("median", "quantile"):
         return float(statistics.median(values))
     if outer == "std":
         return float(statistics.stdev(values)) if len(values) > 1 else None
@@ -166,7 +166,10 @@ def observed(p):
         expr = expr.tail(1)
 
     outer = p.get("outer", "sum")
-    expr = getattr(expr, outer)()
+    if outer == "quantile":
+        expr = expr.quantile(0.5, interpolation="linear")
+    else:
+        expr = getattr(expr, outer)()
 
     engine = p.get("engine", "in-memory")
     out = (

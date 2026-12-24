@@ -11,7 +11,6 @@ def sample(rng: random.Random):
     if size == 0:
         data = []
     elif rng.random() < 0.4:
-        # no duplicates
         pool = list(range(size))
         rng.shuffle(pool)
         data = pool
@@ -48,15 +47,16 @@ def applies(p):
     if u_len < 2:
         return False
     op = p["op"]
-    if op == "head":
-        kept = min(p["n"], u_len)
-    elif op == "tail":
+    if op in ("head", "tail"):
         kept = min(p["n"], u_len)
     else:
-        offset = p["offset"]
+        offset, n = p["offset"], p["n"]
         if offset < 0:
-            offset = max(0, u_len + offset)
-        kept = max(0, min(u_len, offset + p["n"]) - offset)
+            start = u_len + offset
+            end = min(u_len, start + n)
+            kept = 0 if (end <= 0 or n <= 0) else max(0, end - max(0, start))
+        else:
+            kept = max(0, min(u_len, offset + n) - offset)
     return 0 < kept < u_len
 
 

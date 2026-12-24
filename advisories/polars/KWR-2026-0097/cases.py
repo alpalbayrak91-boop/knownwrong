@@ -1,20 +1,46 @@
-"""polars: lazy select with pl.len() next to a slice expression counts the sliced frame."""
+"""polars#27820: lazy select with a column slice pushes the slice past pl.len()."""
 
 
 def cases():
     return [
-        ("first + len, 3 rows", True, {"a": [1, 2, 3], "slice": "first", "k": 1}),
-        ("last + len, 4 rows", True, {"a": [1, 2, 3, 4], "slice": "last", "k": 1}),
-        ("head(2) + len, 5 rows", True, {"a": [1, 2, 3, 4, 5], "slice": "head", "k": 2}),
-        ("tail(2) + len, 4 rows", True, {"a": [1, 2, 3, 4], "slice": "tail", "k": 2}),
-        ("slice(1,2) + len, 6 rows", True, {"a": [1, 2, 3, 4, 5, 6], "slice": "slice", "offset": 1, "k": 2}),
-        ("first + len, streaming", True, {"a": [1, 2, 3], "slice": "first", "k": 1, "engine": "streaming"}),
-        ("max + len, 3 rows (no slice)", False, {"a": [1, 2, 3], "slice": "max", "k": 1}),
-        ("first + max + len, 3 rows", False, {"a": [1, 2, 3], "slice": "first", "k": 1, "extra": "max"}),
-        ("first + len, 1 row (slice covers frame)", False, {"a": [7], "slice": "first", "k": 1}),
-        ("head(3) + len, 3 rows (slice covers frame)", False, {"a": [1, 2, 3], "slice": "head", "k": 3}),
-        ("eager DataFrame.select, first + len", False, {"a": [1, 2, 3], "slice": "first", "k": 1, "container": "dataframe"}),
+        ("first() with pl.len()", True,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1}),
+        ("last() with pl.len()", True,
+         {"a": [1, 2, 3, 4], "slice": "last", "k": 1}),
+        ("head(2) with pl.len()", True,
+         {"a": [10, 20, 30, 40, 50], "slice": "head", "k": 2}),
+        ("tail(2) with pl.len()", True,
+         {"a": [10, 20, 30, 40, 50], "slice": "tail", "k": 2}),
+        ("slice(1, 2) with pl.len()", True,
+         {"a": [10, 20, 30, 40, 50], "slice": "slice", "offset": 1, "k": 2}),
+        ("first() with pl.len() and scalar literal", True,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1, "extra": "lit"}),
+        ("first() with pl.len() on streaming engine", True,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1, "engine": "streaming"}),
+        ("first() with cast pl.len()", True,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1, "len_op": "cast"}),
+        ("eager DataFrame.select is unaffected", False,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1, "container": "dataframe"}),
+        ("non-slice aggregation max() with pl.len()", False,
+         {"a": [1, 2, 3, 4], "slice": "max", "k": 1}),
+        ("extra max() blocks slice pushdown", False,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1, "extra": "max"}),
+        ("head(k) covering all rows matches full len", False,
+         {"a": [1, 2, 3, 4], "slice": "head", "k": 4}),
+        ("slice_pushdown=False is unaffected", False,
+         {"a": [1, 2, 3, 4], "slice": "first", "k": 1, "slice_pushdown": False}),
     ]
+
+
+def _slice_py(a, off, k):
+    n = len(a)
+    if off < 0:
+        start = n + off
+        end = start + k
+        if end <= 0 or k <= 0:
+            return []
+        return a[max(0, start):end]
+    return a[off:off + k]
 
 
 def observed(p):
@@ -36,10 +62,13 @@ def observed(p):
     else:
         s = col.max()
     exprs = {"s": s}
-    if p.get("extra") == "max":
+    extra = p.get("extra")
+    if extra == "max":
         exprs["m"] = col.max()
-    if p.get("extra") == "col":
+    elif extra == "col":
         exprs["c"] = col
+    elif extra == "lit":
+        exprs["lit"] = pl.lit(99)
     len_op = p.get("len_op", "len")
     if len_op == "cast":
         exprs["n"] = pl.len().cast(pl.Int64)
@@ -69,8 +98,7 @@ def expected(p):
     elif kind == "tail":
         s = a[-p["k"]:][0]
     elif kind == "slice":
-        off = p.get("offset", 0)
-        s = a[off: off + p["k"]][0]
+        s = _slice_py(a, p.get("offset", 0), p["k"])[0]
     else:
         s = max(a)
     return {"s": s, "n": len(a)}

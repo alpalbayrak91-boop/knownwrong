@@ -1,16 +1,17 @@
 id = "KWR-2026-0287"
 package = "polars"
-title = "Polars SQL OVER (ORDER BY ...) miscomputes running COUNT, SUM, MIN, and MAX windows"
+title = "SQL running COUNT, SUM, MIN, and MAX windows with ORDER BY return wrong values"
 symbols = [
     "polars.SQLContext.execute",
     "polars.DataFrame.sql",
     "polars.LazyFrame.sql",
     "polars.sql",
 ]
-condition = "A SQL query uses COUNT(col), COUNT(*), SUM, MIN, or MAX with OVER (... ORDER BY ...), with or without PARTITION BY, on a partition of at least two rows. Before polars 1.30, COUNT with PARTITION BY alone was also affected."
-consequence = "COUNT returns 1 (unpartitioned) or the full partition size instead of a running count; partitioned SUM/MIN/MAX ignore ORDER BY; unpartitioned SUM/MIN/MAX return values in sorted order rather than original row order."
-workaround = "Use the DataFrame API with cumulative expressions and .over(partition_by, order_by=...) instead of SQL window functions."
-right_by_chance = "Unpartitioned SUM, MIN, or MAX matches when rows are already in ORDER BY order, and MIN or MAX can match when the first ordered value is already the partition extremum."
+condition = "A SQL query computes a running COUNT, SUM, MIN, or MAX using OVER (... ORDER BY ...), with or without PARTITION BY, on any partition containing at least two rows."
+consequence = "COUNT returns 1 or the full group size instead of a running count; partitioned SUM, MIN, and MAX ignore ORDER BY; unpartitioned SUM, MIN, and MAX return values in sorted order rather than the original row order."
+workaround = "Compute running windows with the DataFrame API using cumulative methods (such as cum_sum or cum_count) combined with .over(partition_by, order_by=...)."
+right_by_chance = "Unpartitioned SUM, MIN, or MAX matches when rows are already in ORDER BY order, and MIN or MAX can match when the first ordered value is already the group minimum or maximum."
+limits = "The bug was fixed in Polars 1.36.1 through 2.1.0, but Polars 2.2.0 partially regressed partitioned OVER (PARTITION BY ... ORDER BY ...) windows. Before Polars 1.30, COUNT with PARTITION BY alone was also affected."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/8550"

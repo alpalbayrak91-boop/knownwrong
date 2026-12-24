@@ -2,7 +2,7 @@ import random
 
 
 def sample(rng: random.Random):
-    n = rng.choice([2, 3])
+    n = rng.choice([2, 3, 4])
     fn = rng.choice(["inv", "solve"])
     dtype = rng.choice(["complex128", "complex64", "float64"])
     lower = rng.choice([False, True])

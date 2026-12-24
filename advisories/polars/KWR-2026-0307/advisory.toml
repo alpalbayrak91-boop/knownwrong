@@ -1,10 +1,16 @@
 id = "KWR-2026-0307"
 package = "polars"
-title = "dt.date() and dt.truncate() keep a stale sorted flag when local dates or per-row intervals step backward"
-symbols = ["polars.Series.dt.date", "polars.Expr.dt.date", "polars.Series.dt.truncate", "polars.Expr.dt.truncate"]
-condition = "A sorted Datetime or Date Series/Expr has dt.date() or dt.truncate() applied and the output order is no longer monotonic, either because a timezone offset moves backward across a date boundary or because dt.truncate() uses a per-row Series of intervals."
-consequence = "The output retains the input SORTED_ASC or SORTED_DESC flag even though values are out of order, so downstream min(), max(), and sort() silently return wrong values or unsorted rows."
-workaround = "Clear the stale sorted flag before calling min(), max(), or sort() by gathering in place: out = out.gather(pl.int_range(0, len(out), eager=True)) (or pl.Series(out.to_list()))."
+title = "dt.date() and dt.truncate() keep a stale sorted mark when results step backward"
+symbols = [
+    "polars.Series.dt.date",
+    "polars.Expr.dt.date",
+    "polars.Series.dt.truncate",
+    "polars.Expr.dt.truncate",
+]
+condition = "A sorted Datetime or Date column has dt.date() or dt.truncate() applied and the result is no longer in sorted order, either because a time zone clock shift steps backward across midnight or because dt.truncate() uses per-row intervals."
+consequence = "Polars still treats the result as sorted even though values are out of order, so later calls to min(), max(), and sort() silently return wrong values or unsorted rows."
+workaround = "Clear the stale sorted flag before calling min(), max(), or sort(), for example with out = out.gather(pl.int_range(0, len(out), eager=True)) or pl.Series(out.to_list())."
+limits = "In Polars 1.2.1 through 1.7.1, only dt.truncate() was affected; dt.date() became affected starting in 1.8.2."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/28560"

@@ -85,4 +85,5 @@ def expected(p):
 
 
 def same(a, b):
+    # Fixed 1.12.0 continuity error stays <= 1e-10 across all sampled tolerances and rates.
     return abs(a - b) <= 1e-10

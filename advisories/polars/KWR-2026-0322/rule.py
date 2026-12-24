@@ -33,35 +33,50 @@ def _build_data(p):
 
 def sample(rng):
     layout = rng.choice([
-        "min_empty", "min_prefix", "max_ext",
+        "min_empty", "min_empty", "min_empty",
+        "min_prefix", "min_prefix", "min_prefix",
+        "max_ext", "max_ext", "max_ext",
         "min_first", "max_first", "no_prefix",
     ])
-    if layout in ("min_empty", "min_prefix", "min_first"):
-        op = rng.choice(["==", "<=", "<"])
-    elif layout in ("max_ext", "max_first"):
-        op = rng.choice(["==", ">=", ">"])
-    else:
-        op = rng.choice(["==", "<=", ">="])
+    op = rng.choice(["==", "<=", "<", ">=", ">"])
+    n = rng.choice([100, 150, 200, 200, 300])
     return {
+        "n": n,
         "layout": layout,
         "op": op,
         "binary": rng.choice([False, False, True]),
-        "page_size": rng.choice([4096, 4096, 8192, 1048576]),
-        "write_stats": rng.choice([True, True, True, False]),
-        "use_stats": rng.choice([True, True, False]),
-        "pushdown": rng.choice([True, True, True, False]),
+        "page_size": rng.choice([2048, 4096, 4096, 8192, 16384, 1048576]),
+        "write_stats": rng.choice([True, True, True, True, True, False]),
+        "use_stats": rng.choice([True, True, True, True, False]),
+        "pushdown": rng.choice([True, True, True, True, True, False]),
         "count": rng.randint(1, 6),
     }
 
 
 def applies(p):
-    return (
-        p["layout"] in ("min_empty", "min_prefix", "max_ext")
-        and p["page_size"] < 100000
-        and p["write_stats"]
-        and p["use_stats"]
-        and p["pushdown"]
-    )
+    if not (p["write_stats"] and p["use_stats"] and p["pushdown"]):
+        return False
+    layout = p["layout"]
+    op = p["op"]
+    if layout in ("min_empty", "min_prefix"):
+        if op not in ("==", "<=", "<"):
+            return False
+    elif layout == "max_ext":
+        if op not in ("==", ">=", ">"):
+            return False
+    else:
+        return False
+    vals, _ = _build_data(p)
+    # Polars checks page size every 128 rows; a second page starts only if
+    # bytes accumulated by a 128-row boundary before the trailing target reach page_size.
+    target_start = len(vals) - p.get("count", 5 if layout != "max_ext" else 3)
+    ps = p["page_size"]
+    acc = 0
+    for idx, v in enumerate(vals[:target_start], 1):
+        acc += len(v) + 4
+        if idx % 128 == 0 and acc >= ps:
+            return True
+    return False
 
 
 def workaround(p):

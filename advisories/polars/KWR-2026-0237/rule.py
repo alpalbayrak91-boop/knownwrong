@@ -21,17 +21,21 @@ def sample(rng):
     n_short = n - n_long
     short_pool = [f"v{i}" for i in range(n_short)]
     long_pool = [f"long_string_value_{i:03d}" for i in range(n_long)]
-    absent_short = ["zzz1", "zzz2", "zzz3", "zzz4"]
-    absent_long = ["absent_long_value_999"]
+    absent_short = ["", "a" * 12, "zzz1", "zzz2"]
+    absent_long = ["b" * 13, "absent_long_value_999"]
 
     kind = rng.choice([
         "short_only", "short_only", "short_then_long",
-        "long_then_short", "long_only", "mixed",
+        "long_then_short", "long_only", "mixed", "dup_short",
     ])
     if kind == "short_only":
         k = rng.randint(1, 7)
         pool = short_pool + absent_short
         targets = [rng.choice(pool) for _ in range(k)]
+    elif kind == "dup_short":
+        t0 = rng.choice(short_pool)
+        t1 = rng.choice(short_pool)
+        targets = [t0] * rng.choice([3, 4]) + [t1]
     elif kind == "short_then_long":
         k_s = rng.randint(1, 5)
         k_l = rng.randint(1, 3)
@@ -68,10 +72,8 @@ def applies(p):
         return False
     if p["has_null"]:
         return False
-    # Native Polars write_parquet uses PLAIN encoding on unique columns with n > 128.
     if p["n"] <= 128:
         return False
-    # Count leading short (<=12B) targets before the first spill (either >12B or 5th target).
     leading_short = []
     spilled = False
     for t in p["targets"]:

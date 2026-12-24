@@ -1,9 +1,9 @@
 id = "KWR-2026-0184"
 package = "polars"
-title = "list.agg(pl.element().explode()) misaligns rows when total exploded length equals total inner-list count"
+title = "list.agg(pl.element().explode()) shifts values across rows when total length stays unchanged"
 symbols = ["polars.Series.list.agg", "polars.Expr.list.agg"]
-condition = "On a List(List(T)) Series or Expr, list.agg(pl.element().explode(...)) is called when the total number of exploded elements across all rows equals the total number of inner lists, while at least one row changes length after exploding."
-consequence = "Polars reuses the original outer list offsets instead of recomputing per-row boundaries, silently shifting exploded values across neighboring rows while keeping the total element count unchanged."
+condition = "On a column of lists of lists, list.agg(pl.element().explode(...)) is called when at least one row changes length after exploding, yet the total number of exploded elements across all rows still equals the original number of inner lists."
+consequence = "Polars reuses the original row boundaries instead of recomputing them, silently shifting exploded values into neighboring rows while keeping the overall element count the same."
 workaround = "Use list.eval(pl.element().explode(...)) instead of list.agg(pl.element().explode(...)), which preserves per-row boundaries."
 kind = "wrong rows or labels"
 typical = "rare"
