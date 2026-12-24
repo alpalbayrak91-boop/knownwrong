@@ -1,63 +1,63 @@
 {
- "first_affected": "1.3.2",
+ "first_affected": "1.7.0",
  "last_affected": "1.13.0",
  "first_fixed": "1.13.1",
- "oldest_measured": "1.3.2",
+ "oldest_measured": "1.7.0",
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.3.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.4.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.6.0": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.6.1": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.6.2": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.6.3": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.9.25"
   },
   "1.7.0": {
@@ -196,49 +196,56 @@
  "example_release": "1.13.0",
  "example": [
   {
-   "name": "int32 a and k: 11**9 overflows int32",
+   "name": "zipf int32: 11**9 overflows int32",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0.0]",
    "expected": "[4.232475709872574e-10]"
   },
   {
-   "name": "int32 a and k: 12**9 overflows int32",
+   "name": "zipfian int32: 12**9 overflows int32",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1.154001579655571e-09]",
-   "expected": "[1.9341823966284256e-10]"
+   "observed": "[1.1540015796563724e-09]",
+   "expected": "[1.934182396629769e-10]"
   },
   {
-   "name": "int32 a and k: 13**9 overflows int32",
+   "name": "zipf pyint/int64: 100**10 overflows int64",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4.953901915407117e-10]",
-   "expected": "[9.411058434986078e-11]"
+   "observed": "[1.2863384535153844e-19]",
+   "expected": "[9.990064130690308e-21]"
   },
   {
-   "name": "same dtypes but 10**9 fits in int32",
+   "name": "zipfian frozen int64: 100**10 overflows int64",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.2863384535153844e-19]",
+   "expected": "[9.990064130690308e-21]"
+  },
+  {
+   "name": "zipf int32: 10**9 fits in int32",
    "trigger": false,
    "outcome": "right",
    "observed": "[9.979956327307619e-10]",
    "expected": "[9.979956327307623e-10]"
   },
   {
-   "name": "float a prevents integer overflow",
+   "name": "zipf float64 a prevents overflow",
    "trigger": false,
    "outcome": "right",
    "observed": "[4.2324757098725727e-10]",
    "expected": "[4.232475709872574e-10]"
   },
   {
-   "name": "float k prevents integer overflow",
+   "name": "zipfian float64 k prevents overflow",
    "trigger": false,
    "outcome": "right",
-   "observed": "[4.2324757098725727e-10]",
-   "expected": "[4.232475709872574e-10]"
+   "observed": "[4.232475709875512e-10]",
+   "expected": "[4.232475709875514e-10]"
   },
   {
-   "name": "int64 k represents 11**9 exactly",
+   "name": "zipf int64 k represents 11**9 exactly",
    "trigger": false,
    "outcome": "right",
    "observed": "[4.2324757098725727e-10]",

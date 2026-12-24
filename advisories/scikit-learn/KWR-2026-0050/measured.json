@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.22": {
    "verdict": "broken",
@@ -89,15 +89,15 @@
    "python": "3.11.18"
   },
   "1.3.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.3.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.0": {
@@ -164,49 +164,49 @@
  "example_release": "1.8.0",
  "example": [
   {
-   "name": "nan in col 0 hides nan in col 1, best split on col 1",
+   "name": "DTR: col 0 NaN shadows col 1, nan left",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.5",
    "expected": "0.0"
   },
   {
-   "name": "nan in col 0 hides nan in col 2, best split on col 2",
+   "name": "DTR: col 0 NaN shadows col 1, nan right",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.5",
    "expected": "0.0"
   },
   {
-   "name": "nan in col 0 hides nan in col 1, 4 rows",
+   "name": "DTC: col 0 NaN shadows col 1, gini",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.0",
+   "expected": "0.0"
+  },
+  {
+   "name": "RFR: col 0 NaN shadows col 2, 4 rows",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.6666666666666666",
    "expected": "0.0"
   },
   {
-   "name": "nan only in the last column",
+   "name": "DTR: col 1 NaN is first in its row",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "no nan at all",
+   "name": "DTC: no NaNs at all",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "nan in col 0 but the split is on col 0",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0.0",
-   "expected": "0.0"
-  },
-  {
-   "name": "col 1 nan is the first nan in its row, so it is detected",
+   "name": "DTR: NaN only in col 0, split on col 0",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",

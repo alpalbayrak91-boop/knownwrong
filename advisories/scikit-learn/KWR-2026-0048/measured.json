@@ -6,94 +6,94 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.22": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.22.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.22.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.22.2.post1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.23.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.23.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.23.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.8.20"
   },
   "0.24.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "0.24.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "0.24.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "1.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "1.0.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.9.25"
   },
   "1.0.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.10.22"
   },
   "1.1.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.10.22"
   },
   "1.1.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.10.22"
   },
   "1.1.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.10.22"
   },
   "1.1.3": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "1.2.0": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "1.2.1": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "1.2.2": {
-   "verdict": "fixed",
+   "verdict": "raises",
    "python": "3.11.18"
   },
   "1.3.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.3.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.2": {
@@ -164,53 +164,60 @@
  "example_release": "1.3.2",
  "example": [
   {
-   "name": "binary, swapped labels",
+   "name": "f1 binary, swapped labels, zd=1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.0",
    "expected": "0.0"
   },
   {
-   "name": "binary, class 1 present and predicted, never correct",
+   "name": "fbeta macro, TP=0 FP=0 FN>0, zd=nan",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.7777777777777778",
+   "expected": "0.5185185185185185"
+  },
+  {
+   "name": "prfs None, TP=0 FP>0 FN>0, zd=1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0, 1.0, 1.0]",
+   "expected": "[0.0, 0.0, 1.0]"
+  },
+  {
+   "name": "classification_report macro, zd=1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.0",
-   "expected": "0.0"
+   "expected": "0.3333333333333333"
   },
   {
-   "name": "macro, class 1 present and predicted, never correct",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "1.0",
-   "expected": "0.0"
-  },
-  {
-   "name": "binary, perfect prediction",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "1.0",
-   "expected": "1.0"
-  },
-  {
-   "name": "binary, class 1 present but never predicted (FP=0)",
+   "name": "f1 binary, zero_division=0",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "binary, class 1 predicted but never present (FN=0)",
+   "name": "f1 binary, FP=0 FN>0 with zd=1",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "binary, all zeros (true division by zero)",
+   "name": "f1 binary, all zeros (true 0/0) with zd=1",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
    "expected": "1.0"
+  },
+  {
+   "name": "fbeta beta=0.0 with zd=1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -96,21 +96,21 @@
  "example_release": "1.8",
  "example": [
   {
-   "name": "real local Symbol, implicit x(...)",
+   "name": "real local Symbol, implicit_multiplication_application",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'5*x'",
    "expected": "'10'"
   },
   {
-   "name": "real local Symbol y, implicit y(...)",
+   "name": "positive local Symbol, implicit_multiplication",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'5*y'",
    "expected": "'15'"
   },
   {
-   "name": "real local Symbol a, implicit a(...)",
+   "name": "integer local Symbol with space before '('",
    "trigger": true,
    "outcome": "wrong",
    "observed": "'7*a'",
@@ -124,14 +124,14 @@
    "expected": "'10'"
   },
   {
-   "name": "implicit multiplication with a plain local Symbol",
+   "name": "implicit multiplication with plain local Symbol",
    "trigger": false,
    "outcome": "right",
    "observed": "'10'",
    "expected": "'10'"
   },
   {
-   "name": "parenthesised factor before the real Symbol",
+   "name": "parenthesised factor before real Symbol",
    "trigger": false,
    "outcome": "right",
    "observed": "'10'",

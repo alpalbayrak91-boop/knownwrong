@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -97,31 +97,31 @@
    "python": "3.8.20"
   },
   "0.10.9": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.11.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.11.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.11.2": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.11.3": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.12.0": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.12.1": {
-   "verdict": "broken",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "0.12.2": {
@@ -424,46 +424,46 @@
  "example_release": "2023.8.0",
  "example": [
   {
-   "name": "one conflicting scalar coordinate",
+   "name": "xr.merge conflicting scalar coord",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'bar': True, 'foo': True}",
-   "expected": "{'bar': False, 'foo': True}"
+   "observed": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 1}",
+   "expected": "{'in_coords': {'bar': False, 'foo': True}, 'len_data_vars': 2}"
   },
   {
-   "name": "one conflict plus an equal scalar coordinate",
+   "name": "ds.merge conflicting 1D non-dim coord",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'offset': True, 'scale': True, 'x': True}",
-   "expected": "{'offset': False, 'scale': True, 'x': True}"
+   "observed": "{'in_coords': {'c': True, 'x': True}, 'len_data_vars': 1}",
+   "expected": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}"
   },
   {
-   "name": "two conflicting scalar coordinates",
+   "name": "combine_by_coords conflicting scalar coord",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "{'bar': True, 'baz': True, 'foo': True}",
-   "expected": "{'bar': False, 'baz': False, 'foo': True}"
+   "observed": "{'in_coords': {'tag': True, 'x': True}, 'len_data_vars': 1}",
+   "expected": "{'in_coords': {'tag': False, 'x': True}, 'len_data_vars': 2}"
   },
   {
-   "name": "equal scalar coordinate is kept",
+   "name": "equal scalar coord is kept",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'bar': True, 'foo': True}",
-   "expected": "{'bar': True, 'foo': True}"
+   "observed": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}",
+   "expected": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}"
   },
   {
-   "name": "override keeps the conflicting coordinate",
+   "name": "compat='override' keeps conflicting coord",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'bar': True, 'foo': True}",
-   "expected": "{'bar': True, 'foo': True}"
+   "observed": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}",
+   "expected": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}"
   },
   {
-   "name": "coordinate present in only one input is kept",
+   "name": "coord present in only one input is kept",
    "trigger": false,
    "outcome": "right",
-   "observed": "{'bar': True, 'foo': True}",
-   "expected": "{'bar': True, 'foo': True}"
+   "observed": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}",
+   "expected": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}"
   }
  ]
 }

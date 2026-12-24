@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51573081891",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -103,14 +103,14 @@
    "expected": "[True, False, True]"
   },
   {
-   "name": "real identity, pole at 1",
+   "name": "real identity via solveset_real, pole at 1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False, False, False]",
    "expected": "[True, False, True]"
   },
   {
-   "name": "complex identity, pole at 2",
+   "name": "Eq form identity, pole at 2",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[False, False, False]",
@@ -124,14 +124,14 @@
    "expected": "[True, False, False]"
   },
   {
-   "name": "real non-identity, only root is the excluded pole",
+   "name": "real non-identity, only root is excluded pole",
    "trigger": false,
    "outcome": "right",
    "observed": "[False, False, False]",
    "expected": "[False, False, False]"
   },
   {
-   "name": "complex non-identity, root 2",
+   "name": "Eq non-identity, root 2",
    "trigger": false,
    "outcome": "right",
    "observed": "[False, False, True]",

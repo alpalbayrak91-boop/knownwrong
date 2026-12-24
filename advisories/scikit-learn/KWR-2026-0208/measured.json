@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51578048583",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.22": {
    "verdict": "broken",
@@ -164,42 +164,49 @@
  "example_release": "1.7.2",
  "example": [
   {
-   "name": "NaNs at split, learned missing child is left",
+   "name": "DTC: NaNs at split, missing goes left",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
    "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
   },
   {
-   "name": "one NaN at split, learned missing child is left",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
-   "expected": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
-  },
-  {
-   "name": "NaN in second feature, learned missing child is left",
+   "name": "DTR: NaNs at split, missing goes left",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
    "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
   },
   {
-   "name": "no NaN at the split",
+   "name": "RFC: NaN in 2nd feature, missing goes left",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
+   "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
+  },
+  {
+   "name": "RFR: NaNs at split, missing goes left",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
+   "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
+  },
+  {
+   "name": "DTC: no NaN at the split",
    "trigger": false,
    "outcome": "right",
    "observed": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]",
    "expected": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
   },
   {
-   "name": "NaN at split, learned missing child is right",
+   "name": "DTR: NaN at split, missing goes right",
    "trigger": false,
    "outcome": "right",
    "observed": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
    "expected": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]"
   },
   {
-   "name": "NaNs only in an unused feature",
+   "name": "DTC: NaNs only in an unused feature",
    "trigger": false,
    "outcome": "right",
    "observed": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]",

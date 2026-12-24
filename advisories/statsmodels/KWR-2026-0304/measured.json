@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -92,46 +92,67 @@
  "example_release": "0.13.0",
  "example": [
   {
-   "name": "plain list, five-point line",
+   "name": "Holt plain list, five-point line",
    "trigger": true,
    "outcome": "wrong",
    "observed": "70.00018989949795",
    "expected": "60.0"
   },
   {
-   "name": "plain list, four-point line",
+   "name": "Holt ndarray, four-point line",
    "trigger": true,
    "outcome": "wrong",
    "observed": "11.000011938165478",
    "expected": "9.0"
   },
   {
-   "name": "plain list, six-point line",
+   "name": "Holt default RangeIndex Series",
    "trigger": true,
    "outcome": "wrong",
    "observed": "38.00009254107074",
    "expected": "33.0"
   },
   {
-   "name": "DatetimeIndex, five-point line",
+   "name": "ExponentialSmoothing trend=add, plain list",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "70.00018989949795",
+   "expected": "60.0"
+  },
+  {
+   "name": "ExponentialSmoothing trend=mul, plain list",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "127.99785267890266",
+   "expected": "64.0"
+  },
+  {
+   "name": "Holt DatetimeIndex, five-point line",
    "trigger": false,
    "outcome": "right",
    "observed": "60.000095009122184",
    "expected": "60.0"
   },
   {
-   "name": "DatetimeIndex, four-point line",
+   "name": "ExponentialSmoothing trend=add, DatetimeIndex",
    "trigger": false,
    "outcome": "right",
-   "observed": "9.000005972472849",
-   "expected": "9.0"
+   "observed": "60.000095009122184",
+   "expected": "60.0"
   },
   {
-   "name": "DatetimeIndex, six-point line",
+   "name": "ExponentialSmoothing trend=mul, DatetimeIndex",
    "trigger": false,
    "outcome": "right",
-   "observed": "33.0000477124474",
-   "expected": "33.0"
+   "observed": "63.999411763043305",
+   "expected": "64.0"
+  },
+  {
+   "name": "Holt plain list, explicit start=len(endog)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "60.000095009122184",
+   "expected": "60.0"
   }
  ]
 }

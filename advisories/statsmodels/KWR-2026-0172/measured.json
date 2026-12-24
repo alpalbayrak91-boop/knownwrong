@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -95,43 +95,82 @@
    "name": "add, known seasonal, period 4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[8.99860007, -1.0014998200069998, -5.999899770024999, 1.001300189952003]",
-   "expected": "[10.0, 0.0, -5.0, 2.0]"
+   "observed": "[12.0, 5.0008, 10.00129992, 20.000799790008]",
+   "expected": "[20.0, 10.0, 5.0, 12.0]"
   },
   {
-   "name": "add, known seasonal, period 3",
+   "name": "mul, known seasonal, period 4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[0.0005999699999999339, 1.000499930003, 2.00019990001]",
-   "expected": "[1.0, 2.0, 3.0]"
+   "observed": "[12.0, 6.0001, 8.000399986666668, 14.000349906669]",
+   "expected": "[14.0, 8.0, 6.0, 12.0]"
   },
   {
-   "name": "add, known seasonal, period 5",
+   "name": "add, heuristic seasonal, period 4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2.9988000599999998, -1.999799920006, -0.49999991001399935, 0.999500119977002, -3.9986999300349955]",
-   "expected": "[4.0, -1.0, 0.5, 2.0, -3.0]"
+   "observed": "[11.999999999999993, 5.000799999999993, 10.001299919999994, 20.000799790007996]",
+   "expected": "[20.0, 10.0, 5.0, 12.0]"
   },
   {
-   "name": "add, symmetric seasonal (order irrelevant)",
+   "name": "mul, heuristic seasonal, period 4",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[11.999999999999993, 6.000099999999997, 8.000399986666665, 14.00034990666899]",
+   "expected": "[14.0, 8.0, 6.0, 12.0]"
+  },
+  {
+   "name": "add, known seasonal, period 5, smooth",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[17.0, 22.000700000000002, 20.50039993, 19.000399890007, 24.000699850018]",
+   "expected": "[24.0, 19.0, 20.5, 22.0, 17.0]"
+  },
+  {
+   "name": "add, symmetric seasonal (palindrome, order irrelevant)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[0.9999408850893473, 1.999999994088509, 1.9999999999994087, 0.9999999999999999]",
-   "expected": "[1.0, 2.0, 2.0, 1.0]"
+   "observed": "[11.0, 12.0, 12.0, 11.0]",
+   "expected": "[11.0, 12.0, 12.0, 11.0]",
+   "warnings": [
+    "RuntimeWarning: divide by zero encountered in log",
+    "RuntimeWarning: invalid value encountered in cdouble_scalars",
+    "RuntimeWarning: invalid value encountered in true_divide"
+   ]
+  },
+  {
+   "name": "mul, symmetric seasonal (palindrome, order irrelevant)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[12.0, 8.0, 8.0, 12.0]",
+   "expected": "[12.0, 8.0, 8.0, 12.0]",
+   "warnings": [
+    "RuntimeWarning: divide by zero encountered in log",
+    "RuntimeWarning: invalid value encountered in cdouble_scalars",
+    "RuntimeWarning: invalid value encountered in true_divide"
+   ]
+  },
+  {
+   "name": "add, heuristic symmetric seasonal",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[12.999999999999995, 6.999999999999995, 6.999999999999995, 12.999999999999995]",
+   "expected": "[13.0, 7.0, 7.0, 13.0]",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in true_divide"
+   ]
   },
   {
    "name": "add, constant seasonal",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.9999320602174029, 1.9999999932060217, 1.9999999999993205]",
-   "expected": "[2.0, 2.0, 2.0]"
-  },
-  {
-   "name": "add, period 2, symmetric",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "[2.9999227335490763, 2.999999992273355]",
-   "expected": "[3.0, 3.0]"
+   "observed": "[12.0, 12.0, 12.0]",
+   "expected": "[12.0, 12.0, 12.0]",
+   "warnings": [
+    "RuntimeWarning: divide by zero encountered in log",
+    "RuntimeWarning: invalid value encountered in cdouble_scalars",
+    "RuntimeWarning: invalid value encountered in true_divide"
+   ]
   }
  ]
 }

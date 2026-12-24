@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51599067280",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51610462056",
  "releases": {
   "0.10.2": {
    "verdict": "broken",
@@ -95,49 +95,49 @@
    "name": "wald_test one-hot row 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.743789718843171",
+   "observed": "3.743789718843177",
    "expected": "11.29519880693344"
   },
   {
    "name": "t_test difference contrast",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-3.559865089605364",
+   "observed": "-3.5598650896053843",
    "expected": "3.769195207824145"
   },
   {
    "name": "f_test multi-row contrast",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "8.491708823733955",
+   "observed": "8.491708823733708",
    "expected": "7.147105975746381"
   },
   {
    "name": "near miss: wald_test index 0",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.4187595681740794",
+   "observed": "1.4187595681740333",
    "expected": "1.4187595681740293"
   },
   {
    "name": "near miss: two outcomes (1D params)",
    "trigger": false,
    "outcome": "right",
-   "observed": "3.4309972986399693",
+   "observed": "3.430997298639967",
    "expected": "3.4309972986399755"
   },
   {
    "name": "near miss: intercept only (1 regressor)",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.4118434887955762",
+   "observed": "1.4118434887955766",
    "expected": "1.4118434887956033"
   },
   {
    "name": "near miss: symmetric contrast",
    "trigger": false,
    "outcome": "right",
-   "observed": "5.241355685029269",
+   "observed": "5.241355685029272",
    "expected": "5.241355685029229"
   }
  ]
