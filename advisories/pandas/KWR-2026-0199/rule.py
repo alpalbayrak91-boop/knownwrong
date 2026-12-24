@@ -7,9 +7,13 @@ def sample(rng: random.Random):
     col_names = [f"s{j + 1}" for j in range(ncols)]
     rows = []
     base_year = rng.randint(2000, 2020)
+    constant_rows = rng.random() < 0.2
     for r in range(nrows):
         for j, c in enumerate(col_names):
-            rows.append([r, c, base_year + r * 10 + j])
+            if constant_rows:
+                rows.append([r, c, base_year + r])
+            else:
+                rows.append([r, c, base_year + r * 10 + j])
 
     source = rng.choice(["unstack", "pivot", "transpose", "dict"])
     op = rng.choice(["reindex", "getitem", "loc", "iloc", "take", "drop"])
@@ -67,7 +71,15 @@ def applies(p):
     if p["op"] == "reindex" and cols == orig_cols:
         return False
     existing_non_first = [c for c in cols if c in orig_cols and c != orig_cols[0]]
-    return bool(existing_non_first)
+    if not existing_non_first:
+        return False
+    table = {(r[0], r[1]): r[2] for r in p["rows"]}
+    first_col = orig_cols[0]
+    for c in existing_non_first:
+        for a in a_labels:
+            if table.get((a, c)) != table.get((a, first_col)):
+                return True
+    return False
 
 
 def workaround(p):
@@ -75,6 +87,7 @@ def workaround(p):
 
     a_labels = sorted({r[0] for r in p["rows"]})
     b_labels = sorted({r[1] for r in p["rows"]})
+    table = {(r[0], r[1]): r[2] for r in p["rows"]}
     df = pd.DataFrame(p["rows"], columns=["A", "B", "C"])
     if p["as_str"]:
         df["C"] = df["C"].astype(str)
@@ -83,9 +96,16 @@ def workaround(p):
     if p["source"] == "pivot":
         wide = df.pivot(index="A", columns="B", values="C")
     elif p["source"] == "transpose":
-        table = {(r[0], r[1]): r[2] for r in p["rows"]}
         wide = pd.DataFrame({
-            a: pd.Series([pd.Period(table[(a, b)], freq="Y") for b in b_labels], index=b_labels)
+            a: pd.Series(
+                [
+                    (None if table.get((a, b)) is None else str(table[(a, b)]))
+                    if p["as_str"]
+                    else (pd.NaT if table.get((a, b)) is None else pd.Period(table[(a, b)], freq="Y"))
+                    for b in b_labels
+                ],
+                index=b_labels,
+            )
             for a in a_labels
         }).T
     else:

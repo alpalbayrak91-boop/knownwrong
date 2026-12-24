@@ -1,4 +1,4 @@
-"""On Python 3.12+, slice is hashable so DataFrame.__getitem__ treats slice(None) as a MultiIndex column key."""
+"""On Python 3.12+, slice is hashable so DataFrame.__getitem__ treats row slices as MultiIndex column keys."""
 
 
 def cases():
@@ -13,6 +13,8 @@ def cases():
          {"fn": "merge", "how": "outer", "left": [["A", "a"]], "right": [["B", ""]], "index": ["x", "y"]}),
         ("df[:], 2-level MultiIndex columns", True,
          {"fn": "df[:]", "left": [["A", "a"], ["B", "b"]], "index": ["x", "y", "z"]}),
+        ("df['x':'y'], string MultiIndex columns", True,
+         {"fn": "df[:]", "slice": ["x", "y"], "left": [["A", "a"], ["B", "b"]], "index": ["x", "y", "z"]}),
         ("df.join, non-empty level-1 labels", False,
          {"fn": "df.join", "how": "left", "left": [["A", "a"]], "right": [["B", "b"]], "index": ["x", "y", "z"]}),
         ("df.join, empty level-0 label only", False,
@@ -39,7 +41,10 @@ def observed(p):
     fn = p["fn"]
     df1 = _make_df(pd, p["left"], p["index"], start=1)
     if fn == "df[:]":
-        res = df1[:]
+        sl = p.get("slice")
+        res = df1[slice(*sl)] if sl is not None else df1[:]
+        if isinstance(res, pd.Series):
+            return ["Series:" + str(res.name)]
         return [str(c) for c in res.columns]
     df2 = _make_df(pd, p["right"], p["index"], start=11)
     how = p.get("how", "left")

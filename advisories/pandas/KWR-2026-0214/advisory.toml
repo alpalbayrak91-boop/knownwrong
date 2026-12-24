@@ -1,6 +1,6 @@
 id = "KWR-2026-0214"
 package = "pandas"
-title = "B/C resample with right-closed bins shifts bin edges forward by one day for intraday timestamps"
+title = "Business-day resampling with right-closed bins shifts intraday timestamps into the previous bin"
 symbols = [
     "pandas.DataFrame.resample",
     "pandas.Series.resample",
@@ -8,9 +8,10 @@ symbols = [
     "pandas.core.groupby.DataFrameGroupBy.resample",
     "pandas.core.groupby.SeriesGroupBy.resample",
 ]
-condition = "Resampling a DatetimeIndex with intraday timestamps on business days using a B or C frequency (including multiples like 2B) and right-closed bins (closed='right', or default closed with origin='end' or origin='end_day')."
-consequence = "Right bin edges are pushed forward by nearly one day, so intraday samples on a business day are silently placed into the preceding business-day bin across all aggregations."
-workaround = "Shift the DatetimeIndex back by 1 nanosecond and resample with closed='left' (passing the desired label explicitly): s.set_axis(s.index - pd.Timedelta(1, unit='ns')).resample(rule, closed='left', label=label)."
+condition = "Resampling a DatetimeIndex that has intraday timestamps on business days with a business-day frequency (B or C, including multiples like 2B) and right-closed bins (closed='right', or default closed with origin='end' or origin='end_day')."
+consequence = "Right bin edges shift forward by almost a full day, so intraday readings on a business day are silently grouped into the previous business-day bin across all aggregations."
+workaround = "Shift the DatetimeIndex back by 1 nanosecond and resample with closed='left' (passing label explicitly): s.set_axis(s.index - pd.Timedelta(1, unit='ns')).resample(rule, closed='left', label=label)."
+limits = "In pandas 1.1.0 through 1.2.5, only some combinations (such as explicit closed='right') are affected because origin='end' behaved differently in those releases."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/55281"

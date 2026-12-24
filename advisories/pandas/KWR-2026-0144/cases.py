@@ -55,10 +55,18 @@ def expected(p):
     if isinstance(w, int):
         out = []
         for i in range(n):
-            if i + 1 < w:
+            if closed == "right":
+                lo, hi = max(0, i - w + 1), i + 1
+            elif closed == "left":
+                lo, hi = max(0, i - w), i
+            elif closed == "both":
+                lo, hi = max(0, i - w), i + 1
+            else:
+                lo, hi = max(0, i - w + 1), i
+            if hi - lo < w:
                 out.append(None)
             else:
-                out.append(float(sum(values[i - w + 1 : i + 1])))
+                out.append(float(sum(values[lo:hi])))
         return out
 
     width = int(w.rstrip("s"))
@@ -66,16 +74,13 @@ def expected(p):
     for i, t in enumerate(offsets):
         lo = t - width
         acc = []
-        for j in range(i + 1):
+        hi_j = i + 1 if closed in ("right", "both") else i
+        for j in range(hi_j):
             tj = offsets[j]
-            if closed == "right":
-                ok = lo < tj <= t
-            elif closed == "left":
-                ok = lo <= tj < t
-            elif closed == "both":
-                ok = lo <= tj <= t
+            if closed in ("right", "neither"):
+                ok = lo < tj
             else:
-                ok = lo < tj < t
+                ok = lo <= tj
             if ok:
                 acc.append(values[j])
         out.append(None if not acc else float(sum(acc)))

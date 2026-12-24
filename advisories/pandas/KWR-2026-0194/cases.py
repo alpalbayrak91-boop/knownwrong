@@ -2,8 +2,6 @@
 
 
 def cases():
-    # Payloads cannot contain bytes, so bytes values are carried as latin-1 text;
-    # latin-1 round-trips every byte value from 0 through 255.
     return [
         ("DataFrame single bytes value", True,
          {"container": "df", "kind": "bytes", "values": ["binary-string"], "convert_string": True, "infer_objects": True}),

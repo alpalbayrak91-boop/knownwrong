@@ -74,9 +74,6 @@ def observed(p):
 
 
 def expected(p):
-    # pandas aligns a DataFrame RHS on row and column labels (missing rows/cols
-    # become NaN) and broadcasts a scalar RHS to every selected cell. Unselected
-    # rows and unmentioned columns keep their original values.
     cols = list(p.get("columns", ["D", "B", "C", "A"]))
     nrows = p.get("nrows", 3)
     orig = {
@@ -93,9 +90,6 @@ def expected(p):
     rows = p["rows"]
     is_scalar = p.get("value", "frame") == "scalar"
 
-    # When df.loc expands columns, existing columns keep their original order
-    # with repeated labels inserted next to their first occurrence, and new
-    # labels appended in order of first appearance.
     key_counts = {}
     for k in key:
         key_counts[k] = key_counts.get(k, 0) + 1

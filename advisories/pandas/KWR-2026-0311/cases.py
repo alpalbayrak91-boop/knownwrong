@@ -76,7 +76,6 @@ def expected(p):
         sm = [rsum(c) for c in cols]
         return [[sm[j][i] for j in range(len(cols))] for i in range(len(data))]
 
-    # expanding_sum
     def esum(seq):
         s = 0.0
         out = []

@@ -21,7 +21,6 @@ def sample(rng: random.Random):
         if right_cats == left_cats:
             right_cats = list(reversed(right_cats))
 
-    # Optionally add an extra category to one side
     if rng.random() < 0.15:
         extra = "z_extra" if isinstance(base[0], str) else 99
         if rng.random() < 0.5:
@@ -29,15 +28,20 @@ def sample(rng: random.Random):
         else:
             right_cats = right_cats + [extra]
 
-    # Build labels in own category order (most of the time) or shuffled
-    left = list(base)
+    # Note: inner/outer joins with unused categories have a separate bug that persists in pandas 1.5.0.
+    if how in ("left", "right") and rng.random() < 0.4:
+        left = rng.sample(base, k=rng.randint(1, len(base)))
+        right = rng.sample(base, k=rng.randint(1, len(base)))
+    else:
+        left = list(base)
+        right = list(base)
+
     if rng.random() < 0.85:
         l_pos = {c: i for i, c in enumerate(left_cats)}
         left.sort(key=lambda x: l_pos[x])
     else:
         rng.shuffle(left)
 
-    right = list(base)
     if rng.random() < 0.85:
         r_pos = {c: i for i, c in enumerate(right_cats)}
         right.sort(key=lambda x: r_pos[x])
@@ -69,13 +73,22 @@ def applies(p):
     if set(lc) != set(rc) or lc == rc:
         return False
     left, right = p["left"], p["right"]
-    if not left or not right or set(left) != set(right):
+    if not left or not right or left == right:
         return False
     if not (_mono_in_cats(left, lc) and _mono_in_cats(right, rc)):
         return False
-    # Bug attaches values by position instead of label; only produces a wrong
-    # result when the two sequences are not already in the same order.
-    return left != right
+    l_pos = {c: i for i, c in enumerate(lc)}
+    r_pos = {c: i for i, c in enumerate(rc)}
+    # Monotonic join compares raw category codes instead of labels.
+    code_pairs = {(x, y) for x in left for y in right if l_pos[x] == r_pos[y]}
+    label_pairs = {(x, x) for x in set(left) & set(right)}
+    if code_pairs != label_pairs:
+        return True
+    if p["how"] == "outer":
+        l_codes = {l_pos[x] for x in left}
+        if any(lc[r_pos[y]] != y for y in right if r_pos[y] not in l_codes):
+            return True
+    return False
 
 
 def workaround(p):
@@ -96,10 +109,11 @@ def workaround(p):
         out_r = [str(p["right"][i]) if i != -1 else "nan" for i in (range(len(ri)) if ridx is None else ridx)]
         return sorted([[str(idx), l, r] for idx, l, r in zip(res.tolist(), out_l, out_r)])
 
-    df1 = pd.DataFrame({"c1": p["left"]}, index=li)
-    df2 = pd.DataFrame({"c2": p["right"]}, index=ri)
+    df1 = pd.DataFrame({"c1": [str(v) for v in p["left"]]}, index=li)
+    df2 = pd.DataFrame({"c2": [str(v) for v in p["right"]]}, index=ri)
     if p["fn"] == "merge":
         result = pd.merge(df1, df2, left_index=True, right_index=True, how=p["how"], sort=p["sort"])
     else:
         result = df1.join(df2, how=p["how"], sort=p["sort"])
-    return sorted([[str(idx), str(row["c1"]), str(row["c2"])] for idx, row in result.iterrows()])
+    return sorted([[str(idx), "nan" if pd.isna(row["c1"]) else str(row["c1"]),
+                    "nan" if pd.isna(row["c2"]) else str(row["c2"])] for idx, row in result.iterrows()])

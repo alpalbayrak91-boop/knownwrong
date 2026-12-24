@@ -63,9 +63,6 @@ def applies(p):
         cat_idx = cats.index(cat_val)
         if seen.index(cat_val) == cat_idx or cat_idx >= len(seen):
             return False
-        # Because indices maps cat_val's category code to seen[code],
-        # get_group silently returns another group's rows when the swapped
-        # key exists (and raises KeyError when it does not).
         swapped = list(p["key"])
         swapped[g_key_idx] = seen[cat_idx]
         key_cols = [columns.index(k) for k in p["keys"]]
@@ -78,8 +75,7 @@ def workaround(p):
     import pandas as pd
 
     nrows = len(p["rows"])
-    ncols = len(p["rows"][0]) if nrows else len(p["keys"])
-    columns = ["x", "g", "h"][:ncols]
+    columns = ["x", "g", "h"][:len(p["rows"][0])] if nrows else list(p["keys"])
     df = pd.DataFrame(p["rows"], columns=columns)
     if p.get("is_cat", True) and "g" in columns:
         df["g"] = pd.Categorical(

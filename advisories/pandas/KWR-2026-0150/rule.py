@@ -80,7 +80,6 @@ def applies(p):
     has_na = any(k == "__PD_NA__" for k in missing_keys)
 
     if not non_missing:
-        # Only nan fails by itself; None-only and pd.NA-only stay object dtype.
         return has_nan
 
     kinds = set()

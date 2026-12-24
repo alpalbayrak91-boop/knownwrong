@@ -45,7 +45,7 @@ def workaround(p):
 
     if p.get("diag"):
         valid = sum(1 for v in p["x"] if v is not None)
-        return 1.0 if valid >= p["min_periods"] and valid >= 2 else None
+        return 1.0 if valid >= p["min_periods"] and valid >= 1 else None
     df = pd.DataFrame({"x": p["x"], "y": p["y"]}, dtype=p["dtype"]).dropna()
     if len(df) < max(2, p["min_periods"]):
         return None

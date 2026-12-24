@@ -1,15 +1,16 @@
 id = "KWR-2026-0144"
 package = "pandas"
-title = "rolling with a time window on a non-nanosecond datetime or timedelta index uses a widened window"
+title = "rolling() with a time window on a non-nanosecond datetime or timedelta index widens the window"
 symbols = [
     "pandas.DataFrame.rolling",
     "pandas.Series.rolling",
     "pandas.core.groupby.DataFrameGroupBy.rolling",
     "pandas.core.groupby.SeriesGroupBy.rolling",
 ]
-condition = "Calling rolling() with a time-based window on a DatetimeIndex, TimedeltaIndex, or on= column stored in s, ms, or us resolution rather than ns, when the data span exceeds the requested window."
-consequence = "The window width is interpreted in nanoseconds against the coarser index unit, inflating the window by 1e3 to 1e9 so aggregates silently include out-of-window rows."
+condition = "Calling rolling() with a time-based window on a DatetimeIndex, TimedeltaIndex, or on= column stored in seconds, milliseconds, or microseconds instead of nanoseconds, when the time span reaches or exceeds the requested window."
+consequence = "The window length is read as nanoseconds against the coarser time unit, making the window 1,000 to 1,000,000,000 times too wide so aggregates silently include out-of-window rows."
 workaround = "Convert the index or on= column to nanosecond resolution with .as_unit('ns') before calling rolling()."
+right_by_chance = "If all rows outside the requested window have zero values (or cancel out in a sum), the widened window can return the expected number by coincidence."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/55106"

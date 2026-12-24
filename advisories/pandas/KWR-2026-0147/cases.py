@@ -1,5 +1,5 @@
-"""pandas DataFrame.min and DataFrame.max on datetime64[ns] or timedelta64[ns] cast the result to float64 when any output
-position is NaT, silently rounding non-NaT values that are not exactly representable as float64."""
+"""pandas DataFrame.min and DataFrame.max on datetime64 or timedelta64 cast the result to float64 when any output
+position is NaT from an all-NaT row or column, silently rounding non-NaT values that exceed 53-bit precision."""
 import datetime
 import re
 
@@ -38,17 +38,28 @@ def cases():
     ]
 
 
-def _to_ns(cell, dtype):
+def _unit(dtype):
+    m = re.search(r"\[(ns|us|ms|s)\]$", dtype)
+    return m.group(1) if m else "ns"
+
+
+def _to_int(cell, dtype):
+    u = _unit(dtype)
+    scale = {"ns": 10 ** 9, "us": 10 ** 6, "ms": 10 ** 3, "s": 1}[u]
+    digits = {"ns": 9, "us": 6, "ms": 3, "s": 0}[u]
     if dtype.startswith("datetime64"):
         date_part, _, frac = cell.partition(".")
         t = datetime.datetime.strptime(date_part, "%Y-%m-%d %H:%M:%S")
         seconds = int((t - datetime.datetime(1970, 1, 1)).total_seconds())
-        return seconds * 10 ** 9 + int(frac.ljust(9, "0")[:9])
+        fval = int(frac.ljust(digits, "0")[:digits]) if digits else 0
+        return seconds * scale + fval
+    if isinstance(cell, int):
+        return cell
     m = re.match(r"^(-?\d+) days (\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?$", cell)
     days, hh, mm, ss, frac = m.groups()
-    frac = (frac or "").ljust(9, "0")[:9]
+    fval = int((frac or "").ljust(digits, "0")[:digits]) if digits else 0
     total_sec = int(days) * 86400 + int(hh) * 3600 + int(mm) * 60 + int(ss)
-    return total_sec * 10 ** 9 + int(frac)
+    return total_sec * scale + fval
 
 
 def expected(p):
@@ -63,7 +74,7 @@ def expected(p):
         if not skipna and any(c == "NaT" for c in sl):
             out.append(None)
             continue
-        vals = [_to_ns(c, dtype) for c in sl if c != "NaT"]
+        vals = [_to_int(c, dtype) for c in sl if c != "NaT"]
         if not vals:
             out.append(None)
         else:
@@ -72,12 +83,21 @@ def expected(p):
 
 
 def observed(p):
+    import numpy as np
     import pandas as pd
+
     dtype = p["dtype"]
+    u = _unit(dtype)
     if dtype.startswith("timedelta64"):
-        vals = [[pd.NaT if c == "NaT" else pd.Timedelta(_to_ns(c, dtype), unit="ns") for c in r] for r in p["rows"]]
+        arr = np.array(
+            [[np.timedelta64("NaT", u) if c == "NaT" else np.timedelta64(_to_int(c, dtype), u) for c in r] for r in p["rows"]],
+            dtype=dtype,
+        )
     else:
-        vals = [[pd.NaT if c == "NaT" else pd.Timestamp(_to_ns(c, dtype), unit="ns") for c in r] for r in p["rows"]]
-    df = pd.DataFrame(vals, dtype=dtype)
+        arr = np.array(
+            [[np.datetime64("NaT", u) if c == "NaT" else np.datetime64(_to_int(c, dtype), u) for c in r] for r in p["rows"]],
+            dtype=dtype,
+        )
+    df = pd.DataFrame(arr)
     s = getattr(df, p["op"])(axis=p["axis"], skipna=p["skipna"])
-    return [None if pd.isna(v) else int(v.value) for v in s]
+    return [None if pd.isna(v) else int(v.asm8.view("i8")) for v in s]

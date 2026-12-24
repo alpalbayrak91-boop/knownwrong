@@ -94,8 +94,12 @@ def expected(p):
     op = p["op"]
     if op == "compare":
         left, right = p["self"], p["other"]
+        ea = {"Float64", "Float32", "Int64", "Int32", "boolean", "string"}
+        has_ea = p["self_dtype"] in ea or p["other_dtype"] in ea
         different = [
-            False if (x is None or y is None) else (x != y)
+            (False if (x is None or y is None) else (x != y))
+            if has_ea
+            else (False if (x is None and y is None) else (x != y))
             for x, y in zip(left, right)
         ]
         if p["keep_shape"]:

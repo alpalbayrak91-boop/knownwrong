@@ -1,6 +1,6 @@
 id = "KWR-2026-0199"
 package = "pandas"
-title = "Column selection or reindex on a 2D Period block returns the first column's values for every selected column"
+title = "Selecting or reindexing columns on a reshaped Period DataFrame repeats the first column's values"
 symbols = [
     "pandas.DataFrame.reindex",
     "pandas.DataFrame.__getitem__",
@@ -9,9 +9,10 @@ symbols = [
     "pandas.DataFrame.take",
     "pandas.DataFrame.drop",
 ]
-condition = "A DataFrame has two or more Period columns in one 2D block (from unstack, pivot, or transposing a 1-column Period frame), and list-based column selection (df[cols], loc, iloc, take, drop; or reindex when columns change) selects an existing column past the first."
-consequence = "Every selected column silently receives the first column's Period values while keeping the requested column labels, with no warning."
-workaround = "Rebuild the DataFrame from separate column Series before selecting: pd.DataFrame({c: df[c] for c in df.columns}, index=df.index)."
+condition = "A DataFrame has two or more Period columns created by unstack, pivot, or transposing a single-row Period table, and list-based column selection (df[cols], loc, iloc, take, drop, or reindex that changes columns) picks an existing column after the first whose values differ from the first column."
+consequence = "Every selected column silently gets the first column's Period values while keeping the requested column names, with no warning."
+workaround = "Rebuild the DataFrame from individual column Series before selecting: pd.DataFrame({c: df[c] for c in df.columns}, index=df.index)."
+right_by_chance = "If every selected column happens to have the same Period values as the first column, the repeated values match the expected result."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/60980"

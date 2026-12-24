@@ -1,6 +1,6 @@
 id = "KWR-2026-0311"
 package = "pandas"
-title = "select_dtypes(include=float) and axis=1 ewm/rolling/expanding silently drop float32 and Float32 columns"
+title = "select_dtypes(include=float) and row-wise window methods silently drop float32 columns"
 symbols = [
     "pandas.DataFrame.select_dtypes",
     "pandas.DataFrame.ewm",
@@ -10,9 +10,10 @@ symbols = [
     "pandas.DataFrame.rolling",
     "pandas.DataFrame.expanding",
 ]
-condition = "DataFrame.select_dtypes is called with include/exclude float or 'float' on a frame containing float32 or Float32 columns; or ewm, rolling, or expanding with axis=1 is called on a frame containing float32, Float32, or float16 columns."
-consequence = "select_dtypes drops float32 and Float32 columns (or keeps them on exclude). Row-wise ewm, rolling, and expanding silently drop those columns, returning zero columns when all columns are affected."
-workaround = "Cast float32, Float32, or float16 columns to float64 before calling ewm/rolling/expanding with axis=1, or pass include=[np.float64, np.float32] (or 'floating') to select_dtypes."
+condition = "Calling DataFrame.select_dtypes with include or exclude set to float or 'float' on a table with float32 or Float32 columns, or calling ewm, rolling, or expanding with axis=1 on float32, Float32, or float16 columns."
+consequence = "select_dtypes omits float32 and Float32 columns (or leaves them in on exclude). Row-wise ewm, rolling, and expanding silently drop affected columns and can return an empty table with zero columns."
+workaround = "Convert float32, Float32, or float16 columns to float64 before calling row-wise ewm, rolling, or expanding. For select_dtypes, pass an explicit list such as ['float64', 'float32', 'Float64', 'Float32'] (passing 'floating' also matches float16)."
+limits = "Pandas 0.25.2 through 1.1.5 are only partially affected because the row-wise window regression appeared in later 1.x releases."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/42452"

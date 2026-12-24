@@ -1,4 +1,4 @@
-"""pandas 1.1.0-1.4.4: unordered CategoricalIndex joins align by position when category orders differ."""
+"""pandas 1.1.0-1.4.4: unordered CategoricalIndex joins align by category code instead of label when category orders differ."""
 
 
 def cases():
@@ -54,13 +54,14 @@ def observed(p):
         out_r = [str(p["right"][i]) if i != -1 else "nan" for i in (range(len(ri)) if ridx is None else ridx)]
         return sorted([[str(idx), l, r] for idx, l, r in zip(res.tolist(), out_l, out_r)])
 
-    df1 = pd.DataFrame({"c1": p["left"]}, index=li)
-    df2 = pd.DataFrame({"c2": p["right"]}, index=ri)
+    df1 = pd.DataFrame({"c1": [str(v) for v in p["left"]]}, index=li)
+    df2 = pd.DataFrame({"c2": [str(v) for v in p["right"]]}, index=ri)
     if p["fn"] == "merge":
         result = pd.merge(df1, df2, left_index=True, right_index=True, how=p["how"], sort=p["sort"])
     else:
         result = df1.join(df2, how=p["how"], sort=p["sort"])
-    return sorted([[str(idx), str(row["c1"]), str(row["c2"])] for idx, row in result.iterrows()])
+    return sorted([[str(idx), "nan" if pd.isna(row["c1"]) else str(row["c1"]),
+                    "nan" if pd.isna(row["c2"]) else str(row["c2"])] for idx, row in result.iterrows()])
 
 
 def expected(p):

@@ -69,7 +69,6 @@ def expected(p):
     sort = p["sort"]
 
     if how == "outer":
-        # Compute outer join label multiplicities
         counts = {}
         for idx in all_idxs:
             c = {}
@@ -120,7 +119,6 @@ def expected(p):
             labels.sort()
         return [str(x) for x in labels]
 
-    # how == "right" (sequential pairwise right joins)
     cur = a_idx
     for o_idx in o_idxs:
         c = {}

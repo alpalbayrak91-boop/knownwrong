@@ -61,10 +61,8 @@ def applies(p):
         mixed = (d1 in NUMPY_DTYPES and d2 in EA_DTYPES) or (d1 in EA_DTYPES and d2 in NUMPY_DTYPES)
         return mixed and any(x is not None and y is not None and x != y for x, y in zip(p["self"], p["other"]))
 
-    # where / mask
     if p["dtype"] not in NUMPY_DTYPES or p["cond_dtype"] != "boolean":
         return False
-    # If every entry would already be replaced by other, replacing all matches the expected value.
     keep_val = True if p["op"] == "where" else False
     return any(c is keep_val and v != p["other"] for v, c in zip(p["values"], p["cond"]))
 
@@ -100,7 +98,6 @@ def workaround(p):
     df = pd.DataFrame({"a": pd.Series(p["values"], dtype=p["dtype"])})
     cond = pd.DataFrame({"a": pd.Series([False if c is None else c for c in p["cond"]], dtype="bool")})
     if any(c is None for c in p["cond"]):
-        # For mask, NA should be treated as True (replace), not False.
         if op == "mask":
             cond = pd.DataFrame({"a": pd.Series([True if c is None else c for c in p["cond"]], dtype="bool")})
     other = float("nan") if p["other"] is None else p["other"]

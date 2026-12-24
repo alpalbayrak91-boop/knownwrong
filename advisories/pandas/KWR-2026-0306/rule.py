@@ -7,7 +7,6 @@ def sample(rng: random.Random):
     pool = cols + ["E", "F", "X"]
     klen = rng.randint(1, 5)
     key = [rng.choice(pool) for _ in range(klen)]
-    # Ensure at least one row is selected (all-False raises in pandas with DataFrame RHS).
     if nrows == 1:
         rows = [True]
     else:
@@ -37,10 +36,6 @@ def applies(p):
         seen.add(k)
     if not (has_new and dup_existing and p.get("nrows", 3) > 0):
         return False
-    # The shifted indexer corrupts columns positioned after the first
-    # duplicated existing column, or unselected rows of a duplicated column.
-    # If every row is selected and every column after the duplicate is also
-    # assigned, the assignment overwrites the shifted values.
     key_set = set(key)
     first_dup_pos = min(cols.index(c) for c in dup_existing)
     has_unselected = not all(p["rows"])

@@ -5,17 +5,26 @@ def sample(rng: random.Random):
     kind = rng.choice(["df", "series", "index"])
     axis = rng.choice([0, 1]) if kind == "df" else 0
     n = rng.randint(1, 5)
+    pool_type = rng.choice(["int", "int", "float", "str"])
+    if pool_type == "int":
+        pool = [-2, 0, 1, 3, 5, 9]
+    elif pool_type == "float":
+        pool = [-1.5, 0.0, 1.5, 2.5]
+    else:
+        pool = ["a", "b", "c", "d"]
     if rng.random() < 0.2:
-        v = rng.randint(1, 5)
+        v = rng.choice(pool)
         idx = [v] * n
     else:
-        idx = [rng.randint(1, 9) for _ in range(n)]
+        idx = [rng.choice(pool) for _ in range(n)]
     level = rng.choice([0, [0]])
     asc = rng.choice([[False], [False], [True], False, True])
     return {"kind": kind, "idx": idx, "level": level, "asc": asc, "axis": axis}
 
 
 def applies(p):
+    if p["kind"] != "index" and p["level"] is None:
+        return False
     if p["asc"] != [False]:
         return False
     return len(set(p["idx"])) >= 2
