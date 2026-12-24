@@ -59,5 +59,6 @@ def to_osv(a: Advisory, base_url: str, modified: date | None = None) -> dict:
         "database_specific": {"informational": "wrong-result", "kind": a.kind, "typical": a.typical},
     }
     if a.withdrawn:
-        out["withdrawn"] = a.withdrawn
+        out["withdrawn"] = out["modified"] = a.withdrawn
+        out["details"] = f"Withdrawn: {a.withdrawn_reason}\n\n" + out["details"]
     return out

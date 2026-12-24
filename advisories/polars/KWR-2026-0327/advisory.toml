@@ -1,0 +1,13 @@
+id = "KWR-2026-0327"
+package = "polars"
+title = "polars.read_csv splits quoted newlines into extra rows during parallel parsing with ignore_errors=True"
+symbols = ["polars.read_csv"]
+condition = "With ignore_errors=True and low_memory=False, a sufficiently large CSV is affected when a parallel byte-chunk target lands inside a quoted field before that field's embedded newline. The old one-pass chunker mistakes that quoted newline for a record boundary."
+consequence = "A large CSV silently gains partial rows with truncated or shifted values and null columns, although the same records parse correctly in a small or single-threaded input."
+workaround = "On an affected release, pass n_threads=1 to avoid parallel chunk boundaries, or upgrade to a fixed release."
+kind = "wrong rows or labels"
+typical = "rare"
+issue = "https://github.com/pola-rs/polars/issues/19078"
+fixes = ["https://github.com/pola-rs/polars/pull/19088"]
+reported = 2024-10-02
+fixed = 2024-10-05

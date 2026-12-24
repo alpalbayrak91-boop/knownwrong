@@ -154,6 +154,8 @@ def calls_in(source: str, file: str) -> tuple[set[str], list[Call]]:
             for op, side in pairs:
                 if type(op) in OPERATORS and (types := guess.types(side)):
                     add(n, "." + OPERATORS[type(op)], False, types)
+            if isinstance(n, ast.BinOp) and type(n.op) in OPERATORS and (types := guess.types(n.right)):
+                add(n, ".__r" + OPERATORS[type(n.op)][2:], False, types)
     return packages, out
 
 

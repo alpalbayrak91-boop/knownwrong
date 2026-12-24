@@ -1,7 +1,7 @@
 id = "KWR-2026-0295"
 package = "pandas"
 title = "DataFrame.loc returns an empty selection for a full key on a MultiIndex with a tuple-valued level"
-symbols = []
+symbols = ["pandas.DataFrame.loc.__getitem__"]
 condition = "The columns are a three-level MultiIndex whose middle level holds tuple values, and .loc is given a full tuple key supplying a value for every level, as in df.loc[:, ('a', (0, 1), 0)]."
 consequence = "The selection is empty even though the key matches a column, so downstream code can silently treat real data as absent."
 workaround = "Select the same key with df.xs(key, level=[0, 1, 2], axis=1) instead."

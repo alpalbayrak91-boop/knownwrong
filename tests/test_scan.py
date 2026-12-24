@@ -130,6 +130,11 @@ def test_shipped_advisories_are_valid():
     ("polars.LazyFrame.head", "pl.DataFrame(d).lazy().filter(c).head(3)", "likely"),
     ("polars.LazyFrame.head", "pl.DataFrame(d).head(3)", "installed"),
     ("pandas.DataFrame", "pd.DataFrame(m)", "likely"),
+    ("pandas.DataFrame.loc.__setitem__", "df = pd.read_csv(f)\ndf.loc[m, 'a'] = 1", "likely"),
+    ("pandas.DataFrame.loc.__setitem__", "df = pd.read_csv(f)\ndf['a'] = df.loc[m, 'b']", "installed"),
+    ("pandas.DataFrame.__setitem__", "df = pd.read_csv(f)\ndf.loc[m, 'a'] = 1", "installed"),
+    ("pandas.tseries.offsets.BusinessHour.__rsub__", "t = pd.Timestamp(x)\nt - 2 * pd.offsets.BusinessHour()", "likely"),
+    ("pandas.tseries.offsets.BusinessHour.__rsub__", "t = pd.Timestamp(x)\nt - pd.offsets.BusinessHour(2)", "likely"),
 ])
 def test_receiver_types(advisory, symbol, code, level):
     from dataclasses import replace

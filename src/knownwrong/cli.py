@@ -84,6 +84,8 @@ def cmd_show(args: argparse.Namespace) -> int:
         return 2
     m = a.measured or {}
     print(f"{a.id}  {a.package}\n{a.title}\n")
+    if a.withdrawn:
+        print(_wrap("WITHDRAWN", a.withdrawn_reason) + "\n")
     for k, v in (("when", a.condition), ("effect", a.consequence), ("until", a.workaround),
                  ("affected", f"{m.get('first_affected')} to {m.get('last_affected')}, "
                               f"measured on {len(m.get('releases', {}))} releases"),
@@ -239,9 +241,11 @@ def cmd_export(args: argparse.Namespace) -> int:
     """records.json: all advisories as OSV. index.json: package -> affected version -> ids, for the endpoint."""
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    advisories = [a for a in model.load_all(database(args.db)) if a.affected_versions() and not a.withdrawn]
+    advisories = [a for a in model.load_all(database(args.db)) if a.affected_versions()]
     index: dict[str, dict[str, list[str]]] = {}
-    for a in advisories:
+    for a in advisories:                              # withdrawn entries stay readable by id, but no version points to them
+        if a.withdrawn:
+            continue
         for v in a.measured["releases"]:              # includes releases between two affected ones that no longer install
             if a.affects(v):
                 index.setdefault(scan.normalise(a.package), {}).setdefault(v, []).append(a.id)

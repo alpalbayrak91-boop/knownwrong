@@ -110,8 +110,9 @@ def advisory_page(a: model.Advisory) -> str:
     links = [f'<a href="{E(a.issue)}">report</a>'] + [f'<a href="{E(u)}">fix</a>' for u in a.fixes]
     links += ['<a href="cases.py">cases.py</a>', '<a href="osv.json">OSV record</a>']
     links += [f'<a href="{E(m["run"])}">measurement log</a>'] if m["run"].startswith("http") else []
+    gone = f'<p class="wrong">Withdrawn on {E(a.withdrawn[:10])}: {E(a.withdrawn_reason)}</p>' if a.withdrawn else ""
     return page(f"{a.id}: {a.title}", f"""
-<h1>{E(a.title)}</h1><p class="soft">{a.id} · {E(a.package)} · reported {a.reported} · fixed {a.fixed}</p>
+<h1>{E(a.title)}</h1>{gone}<p class="soft">{a.id} · {E(a.package)} · reported {a.reported} · fixed {a.fixed}</p>
 <dl>{''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts)}</dl>
 {tested_block(a)}
 <h2>Which releases are wrong</h2>{strip(m)}
@@ -121,11 +122,13 @@ def advisory_page(a: model.Advisory) -> str:
 <p>{' · '.join(links)}</p><pre>uvx knownwrong run {a.id}</pre>""", a.title, 1)
 
 
-def index_page(items: list[model.Advisory]) -> str:
+def index_page(items: list[model.Advisory], gone: list[model.Advisory]) -> str:
     rows = "".join(f'<tr data-p="{E(a.package)}"><td class="num"><a href="{a.id}/">{a.id}</a></td><td>{E(a.package)}</td>'
                    f'<td>{E(a.title)}</td><td class="num">{E(span(a.measured))}</td>'
                    f'<td class="num">{E(a.measured["first_fixed"] or "unreleased")}</td></tr>' for a in reversed(items))
     options = "".join(f"<option>{E(p)}</option>" for p in sorted({a.package for a in items}))
+    withdrawn = ("<h2>Withdrawn</h2><ul>" + "".join(f'<li><a href="{a.id}/">{a.id}</a> {E(a.title)}: {E(a.withdrawn_reason)}</li>' for a in gone)
+                 + "</ul>") if gone else ""
     releases = sum(len(a.measured["releases"]) for a in items)
     return page("knownwrong: known wrong results in scientific Python packages", f"""
 <h1>Released packages that returned a wrong number without an error</h1>
@@ -136,6 +139,7 @@ and the affected releases as measured, not as remembered. {releases:,} release c
 <select id="p" aria-label="Package"><option value="">All packages</option>{options}</select></div>
 <div class="scroll"><table id="t"><thead><tr><th>Id</th><th>Package</th><th>What comes out wrong</th><th>Affected</th><th>Fixed in</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
+{withdrawn}
 <p class="soft">Being listed is not a verdict on a package. These are the packages whose maintainers keep a public record and fix what they
 find. No entry does not mean that a result is right.</p>
 <script>const q=document.getElementById("q"),p=document.getElementById("p"),r=[...document.querySelectorAll("#t tbody tr")];
@@ -152,11 +156,12 @@ def feed(items: list[model.Advisory]) -> str:
 
 
 def main(out: Path) -> None:
-    items = [a for a in model.load_all(ROOT / "advisories") if a.affected_versions() and not a.withdrawn]
+    every = [a for a in model.load_all(ROOT / "advisories") if a.affected_versions()]
+    items, gone = [a for a in every if not a.withdrawn], [a for a in every if a.withdrawn]
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     records = []
-    for a in items:
+    for a in every:
         d = out / a.id
         d.mkdir()
         (d / "index.html").write_text(advisory_page(a))
@@ -165,7 +170,7 @@ def main(out: Path) -> None:
                 shutil.copy(a.path / f, d / f)
         records.append(osv.to_osv(a, SITE))
         (d / "osv.json").write_text(json.dumps(records[-1], indent=1))
-    (out / "index.html").write_text(index_page(items))
+    (out / "index.html").write_text(index_page(items, gone))
     (out / "style.css").write_text(CSS)
     (out / "feed.xml").write_text(feed(items))
     (out / "osv.json").write_text(json.dumps(records))

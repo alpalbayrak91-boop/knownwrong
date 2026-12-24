@@ -59,7 +59,8 @@ class Advisory:
     workaround: str = ""
     extra_packages: tuple[str, ...] = ()
     keywords: dict = field(default_factory=dict)   # keyword arguments that must be present for a static match
-    withdrawn: str = ""
+    withdrawn: str = ""                            # time of withdrawal, as in OSV; the entry stays readable but is not reported
+    withdrawn_reason: str = ""
 
     @property
     def measured(self) -> dict | None:
@@ -273,6 +274,8 @@ def validate(a: Advisory) -> list[str]:
         bad.append("symbols must be fully qualified")
     if not a.issue.startswith("https://") or not a.fixes:
         bad.append("an upstream report and an upstream fix are required")
+    if bool(a.withdrawn) != bool(a.withdrawn_reason):
+        bad.append("withdrawn and withdrawn_reason belong together")
     if a.fixed < a.reported:
         bad.append("fixed before reported")
     if not (a.path / "cases.py").exists():

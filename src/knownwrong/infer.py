@@ -8,6 +8,7 @@ import ast
 import re
 
 ACCESSORS = {"str", "dt", "cat", "list", "arr", "struct", "bin", "name", "meta", "sparse"}
+INDEXERS = {"loc", "iloc", "at", "iat"}
 SKIP = {"api", "core"}
 OPERATORS = {
     ast.Add: "__add__", ast.Sub: "__sub__", ast.Mult: "__mul__", ast.Div: "__truediv__", ast.FloorDiv: "__floordiv__",
@@ -201,7 +202,9 @@ class Inference:
         base = t.split(".")
         if attr in ACCESSORS and base[-1] in ("Series", "Expr", "Index", "DatetimeIndex", "DataArray"):
             return frozenset({f"{t}.{attr}"})
-        if attr in ("loc", "iloc", "at", "iat", "T", "real", "imag"):
+        if attr in INDEXERS and t in ("pandas.DataFrame", "pandas.Series", "xarray.DataArray", "xarray.Dataset"):
+            return frozenset({f"{t}.{attr}"})
+        if attr in ("T", "real", "imag"):
             return frozenset({t})
         if t in ("pandas.DataFrame", "pandas.Series") and attr in ("index", "columns"):
             return frozenset({"pandas.Index"})
@@ -214,6 +217,9 @@ class Inference:
     def _item(self, t: str, index: ast.expr) -> Types:
         one = isinstance(index, ast.Constant) and isinstance(index.value, str)
         many = isinstance(index, ast.List)
+        if t.rsplit(".", 1)[-1] in INDEXERS:
+            base = t.rsplit(".", 1)[0]
+            return frozenset({base, "pandas.Series"} if base.startswith("pandas.") else {base})
         if t == "pandas.DataFrameGroupBy":
             return frozenset({"pandas.SeriesGroupBy"} if one else {t} if many else {t, "pandas.SeriesGroupBy"})
         if t in ("pandas.DataFrame", "polars.DataFrame"):
@@ -248,7 +254,7 @@ class Inference:
         if len(parts) == 2 and re.match(r"[A-Z]", parts[1]) and top != "numpy":
             return frozenset({"sympy.Expr" if top == "sympy" and "Matrix" not in parts[1] else s})
         if len(parts) > 2 and s.count(".") == 2 and parts[1][:1].isupper():        # DataFrame.from_dict, MultiIndex.from_tuples
-            return frozenset({f"{top}.{parts[1]}"}) if parts[2].startswith("from_") else NONE
+            return frozenset({f"{top}.{parts[1]}"}) if parts[2].startswith(("from_", "now", "today")) else NONE
         if top == "pandas" and name.startswith("read_"):
             return frozenset({"pandas.DataFrame"})
         if top == "polars":
