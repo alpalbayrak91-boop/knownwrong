@@ -59,7 +59,6 @@ def _p0_mle(x1, n1, x0, n0, d, compare):
                 hi = mid
         p0 = 0.5 * (lo + hi)
         return p0, d * p0
-    # odds-ratio
     if d == 1:
         p0 = (x1 + x0) / (n1 + n0)
         return p0, p0

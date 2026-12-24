@@ -74,4 +74,4 @@ def expected(p):
 def same(a, b):
     # Numerical optimization causes tiny deviations (~1e-4) on exact lines/geometrics;
     # the skipped-horizon bug shifts the forecast by a full step (>= 1).
-    return abs(a - b) <= 1e-2 * max(1.0, abs(b))
+    return abs(a - b) <= 1e-4 * max(1.0, abs(b))

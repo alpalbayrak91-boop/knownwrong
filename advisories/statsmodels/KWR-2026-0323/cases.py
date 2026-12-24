@@ -79,4 +79,10 @@ def expected(p):
     upper = math.log(upp) - z * math.sqrt(v0_upp / n1)
     mean = math.log(r1 / r2)
     sd = math.sqrt(v1 / n1)
-    return max(0.0, nd.cdf((upper - mean) / sd) - nd.cdf((lower - mean) / sd))
+    # _power_equivalence_het returns unclipped 1 - (p1 + p2)
+    return nd.cdf((upper - mean) / sd) - nd.cdf((lower - mean) / sd)
+
+
+def same(a, b):
+    # NormalDist().cdf vs scipy.stats.norm.sf can differ by ~1e-33 when both tails underflow near 0.
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-11)

@@ -56,6 +56,8 @@ def expected(p):
     py, px = p["lags"], p["xlags"]
     trend = p.get("trend", "c")
     start = max(py, px)
+    if all(v == 0 for v in y[start - 1:]):
+        return [0.0] * (len(y) - start)
     rows, target = [], []
     for t in range(start, len(y)):
         row = []
@@ -76,6 +78,8 @@ def expected(p):
         pivot = max(range(i, k), key=lambda r: abs(a[r][i]))
         a[i], a[pivot] = a[pivot], a[i]
         b[i], b[pivot] = b[pivot], b[i]
+        if a[i][i] == 0:
+            continue
         for r in range(i + 1, k):
             factor = a[r][i] / a[i][i]
             for c in range(i, k):
@@ -83,15 +87,18 @@ def expected(p):
             b[r] -= factor * b[i]
     beta = [Fraction(0)] * k
     for i in range(k - 1, -1, -1):
-        beta[i] = (b[i] - sum(a[i][j] * beta[j]
-                              for j in range(i + 1, k))) / a[i][i]
+        if a[i][i] == 0:
+            beta[i] = Fraction(0)
+        else:
+            beta[i] = (b[i] - sum(a[i][j] * beta[j]
+                                  for j in range(i + 1, k))) / a[i][i]
     residuals = [t - sum(r[i] * beta[i] for i in range(k))
                  for r, t in zip(rows, target)]
     return [float(r) for r in residuals]
 
 
 def same(a, b):
-    # Allow only tiny OLS roundoff; the affected UECM values differ by y_{t-1}.
+    # Allow only tiny OLS roundoff; tighter abs_tol catches small-scale y_{t-1} shifts.
     if isinstance(a, list):
         return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
-    return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-8)
+    return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-12)

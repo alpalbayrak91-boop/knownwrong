@@ -1,15 +1,15 @@
 id = "KWR-2026-0055"
 package = "statsmodels"
-title = "UECM.fit().resid and sigma2 subtract fitted differences from level endog instead of differenced endog"
+title = "UECM residuals and residual variance subtract fitted differences from raw levels instead of differences"
 symbols = [
     "statsmodels.tsa.ardl.UECM.fit",
     "statsmodels.tsa.ardl.UECM.from_ardl",
     "statsmodels.tsa.ardl.UECMResults.resid",
     "statsmodels.tsa.ardl.UECMResults.sigma2",
 ]
-condition = "Fitting any UECM model (constructed directly or via UECM.from_ardl) and reading resid or sigma2 when the lagged endogenous series is not identically zero. UECMResults inherits ARDLResults.resid, which subtracts fitted first differences from the level series y_t instead of delta y_t."
-consequence = "Every residual is shifted by the lagged level y_{t-1} and sigma2 is inflated to the scale of squared levels, silently corrupting residual diagnostics."
-workaround = "Compute residuals from the first difference of the endogenous series minus fittedvalues: np.diff(y)[-len(res.fittedvalues):] - res.fittedvalues (or read resid from the equivalent fitted ARDL)."
+condition = "Fitting any unrestricted error-correction model (UECM, directly or via UECM.from_ardl) and reading resid or sigma2 whenever the lagged dependent series is not all zero."
+consequence = "Every residual is shifted by the previous observation of the dependent series, and sigma2 is inflated to the scale of squared levels, silently corrupting residual diagnostics."
+workaround = "Compute residuals from the first difference of the dependent series minus the fitted values: np.diff(y)[-len(res.fittedvalues):] - res.fittedvalues (or read resid from the equivalent fitted ARDL model)."
 kind = "wrong numeric value"
 typical = "most"
 issue = "https://github.com/statsmodels/statsmodels/issues/9323"

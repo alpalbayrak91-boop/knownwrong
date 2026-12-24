@@ -26,16 +26,18 @@ def _pm_root(y, v):
 
 def sample(rng: random.Random):
     method = rng.choice(["pm", "iterated", None, "pm", "iterated", "dl"])
-    k = rng.randint(3, 6)
+    k = rng.randint(3, 8)
     if rng.random() < 0.15:
         base = rng.uniform(-1.0, 1.0)
         eff = [round(base + rng.uniform(-0.02, 0.02), 4) for _ in range(k)]
         var = [round(rng.uniform(0.1, 0.5), 4) for _ in range(k)]
     else:
         eff = [round(rng.uniform(-2.0, 2.0), 4) for _ in range(k)]
-        # Keep study variances within a balanced range so iteration from below does not overshoot.
-        v0 = round(rng.uniform(0.05, 0.2), 4)
-        var = [v0] * k if rng.random() < 0.5 else [round(v0 * rng.uniform(0.7, 1.3), 4) for _ in range(k)]
+        if rng.random() < 0.4:
+            v0 = round(rng.uniform(0.05, 0.2), 4)
+            var = [v0] * k
+        else:
+            var = [round(10 ** rng.uniform(-2.0, 0.3), 5) for _ in range(k)]
     root = _pm_root(eff, var)
     mode = rng.choice(["zero", "below", "slightly_above", "above", "far_above"])
     if mode == "zero":

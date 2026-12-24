@@ -39,7 +39,10 @@ def _make_endog(p):
     init = np.asarray(p["init"], dtype=float)
     level = float(p["level"])
     cycle = (init + level) if p["seasonal"] == "add" else (init * level)
-    return np.tile(cycle, 4)
+    # Heuristic initialization requires at least 10 observations (matters for period 2).
+    min_obs = 10 + 2 * (len(init) // 2)
+    reps = max(4, (min_obs + len(init) - 1) // len(init))
+    return np.tile(cycle, reps)
 
 
 def observed(p):
@@ -76,7 +79,8 @@ def expected(p):
 
 
 def same(a, b):
-    # Allow tiny smoothing drift across the first cycle (alpha, gamma = 1e-4).
+    # Exact periodic series has ~1e-12 residual on fixed releases; 1e-5 avoids false passes
+    # on small seasonal amplitudes at large levels (previously 1e-2 hid real reversals).
     if isinstance(a, list):
         return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
-    return math.isclose(a, b, rel_tol=1e-2, abs_tol=1e-2)
+    return math.isclose(a, b, rel_tol=1e-5, abs_tol=1e-5)

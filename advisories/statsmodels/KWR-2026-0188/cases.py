@@ -50,7 +50,7 @@ def expected(p):
     lam = p["use_boxcox"]
     if lam is False:
         return y_last
-    lam = float(lam)
+    lam = 0.0 if lam == "log" else float(lam)
     if lam == 0.0:
         return math.log(y_last)
     return (y_last ** lam - 1.0) / lam
