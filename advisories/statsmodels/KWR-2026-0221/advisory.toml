@@ -1,10 +1,19 @@
 id = "KWR-2026-0221"
 package = "statsmodels"
-title = "NegativeBinomial.fit(use_t=True) returns normal-based confidence intervals with nonrobust covariance"
-symbols = ["statsmodels.discrete.discrete_model.NegativeBinomial.fit"]
-condition = "NegativeBinomial.fit is called with use_t=True and cov_type='nonrobust', including when cov_type is omitted (its default). The nonrobust path drops the flag, so conf_int() and other inference methods use the normal distribution instead of Student-t with df_resid degrees of freedom."
-consequence = "The analyst gets confidence intervals and p-values based on the normal distribution instead of Student-t with df_resid degrees of freedom, with no warning. The difference is small (about 2% in the critical value at n=60) and easy to overlook, but it is the wrong reference distribution and grows with smaller samples."
-workaround = "Set res.use_t = True immediately after fitting, before calling conf_int(), pvalues, summary(), t_test or wald_test, to restore t-based inference with the original nonrobust covariance."
+title = "NegativeBinomial and related discrete models drop use_t=True under nonrobust covariance"
+symbols = [
+    "statsmodels.discrete.discrete_model.NegativeBinomial.fit",
+    "statsmodels.discrete.discrete_model.NegativeBinomialP.fit",
+    "statsmodels.discrete.discrete_model.GeneralizedPoisson.fit",
+    "statsmodels.discrete.count_model.ZeroInflatedPoisson.fit",
+    "statsmodels.discrete.count_model.ZeroInflatedNegativeBinomialP.fit",
+    "statsmodels.discrete.count_model.ZeroInflatedGeneralizedPoisson.fit",
+    "statsmodels.discrete.truncated_model.TruncatedLFPoisson.fit",
+    "statsmodels.discrete.truncated_model.TruncatedLFNegativeBinomialP.fit",
+]
+condition = "fit() is called with use_t=True and cov_type='nonrobust' (including when cov_type is omitted) on NegativeBinomial, NegativeBinomialP, GeneralizedPoisson, ZeroInflatedPoisson, ZeroInflatedGeneralizedPoisson, ZeroInflatedNegativeBinomialP, TruncatedLFPoisson, or TruncatedLFNegativeBinomialP. The nonrobust path drops use_t, returning normal/chi-square inference instead of Student-t/F."
+consequence = "The fitted result has use_t=False with no warning, so conf_int(), pvalues, summary(), t_test(), and wald_test() silently use normal and chi-square distributions instead of Student-t and F with df_resid degrees of freedom."
+workaround = "Call res.t_test(r_matrix, use_t=True) or res.wald_test(r_matrix, use_f=True) for Student-t and F inference; assigning res.use_t = True on the wrapper does not affect conf_int() or pvalues."
 keywords = { use_t = true }
 kind = "wrong probability"
 typical = "rare"

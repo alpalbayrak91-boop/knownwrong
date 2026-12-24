@@ -1,10 +1,10 @@
 id = "KWR-2026-0092"
 package = "polars"
-title = "Sorting a one-row Categorical slice can reset a surviving category's nonzero physical code to 0"
-symbols = ["polars.DataFrame.sort"]
-condition = "With a freshly constructed Categorical whose codes follow order of first appearance, slice so exactly one row remains and the surviving category's original code is nonzero, then sort by that column; affected releases re-encode the one-row result, so to_physical() returns 0 instead of the original code."
-consequence = "The string label remains correct, but code that compares the physical value with category IDs from the original column or stores it as that ID uses the wrong integer; joining the re-encoded categorical back to the original can also warn and require re-encoding."
-workaround = "Materialize the original codes with to_physical() before slicing and sorting, and carry that integer column through those operations."
+title = "Sorting a one-row Categorical slice resets a surviving category's nonzero physical code to 0"
+symbols = ["polars.DataFrame.sort", "polars.LazyFrame.sort", "polars.Expr.sort_by"]
+condition = "A sliced, filtered, or tail/head-selected DataFrame or LazyFrame has one non-null Categorical row whose original physical code was nonzero, and is sorted via DataFrame.sort or LazyFrame.sort (by that Categorical column, or by another column with descending=True) or via Expr.sort_by."
+consequence = "The string label stays intact, but to_physical() resets to 0 instead of preserving the original category code, corrupting downstream category-ID comparisons."
+workaround = "Materialize original category codes with pl.col(col).to_physical() into an integer column before slicing, filtering, and sorting."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/19868"

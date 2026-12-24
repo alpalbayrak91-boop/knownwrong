@@ -1,10 +1,14 @@
 id = "KWR-2026-0295"
 package = "pandas"
-title = "DataFrame.loc returns an empty selection for a full key on a MultiIndex with a tuple-valued level"
-symbols = ["pandas.DataFrame.loc.__getitem__"]
-condition = "The columns are a three-level MultiIndex whose middle level holds tuple values, and .loc is given a full tuple key supplying a value for every level, as in df.loc[:, ('a', (0, 1), 0)]."
-consequence = "The selection is empty even though the key matches a column, so downstream code can silently treat real data as absent."
-workaround = "Select the same key with df.xs(key, level=[0, 1, 2], axis=1) instead."
+title = "DataFrame.loc and MultiIndex.get_locs miss matches when a tuple key indexes a tuple-valued level"
+symbols = [
+    "pandas.DataFrame.loc.__getitem__",
+    "pandas.DataFrame.loc.__setitem__",
+    "pandas.MultiIndex.get_locs",
+]
+condition = "A row or column MultiIndex has tuple values in a level, and a matching tuple key supplies a tuple for that level in idx.get_locs(key), df.loc[key, :] or df.loc[:, key] reads, or df.loc writes where key also contains a slice."
+consequence = "Reads and get_locs return an empty selection, and slice-containing .loc assignments silently leave every target cell unchanged."
+workaround = "For reads, select non-slice key levels with df.xs(vals, level=levels, axis=axis); for get_locs or writes, locate integer positions via pd.Series(range(len(idx)), index=idx).xs(vals, level=levels) and assign with df.iloc."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/27591"

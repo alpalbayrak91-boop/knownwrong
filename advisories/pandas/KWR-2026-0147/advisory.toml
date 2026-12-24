@@ -1,11 +1,10 @@
 id = "KWR-2026-0147"
 package = "pandas"
-title = "DataFrame.max(axis=1) on a one-column datetime64[ns] frame with NaT rounds timestamps to float64 precision"
-symbols = ["pandas.DataFrame.max"]
-condition = "With default options, the frame has exactly one datetime64[ns] column containing a NaT, and a non-NaT value whose integer nanoseconds since the epoch is not exactly representable as float64."
-consequence = "Affected non-NaT timestamps can be silently changed by the float64 round trip instead of being returned exactly, so the result need not equal the source column and exact equality checks can fail."
-workaround = "Avoid the float cast, e.g. take the max of the underlying int64 view and convert back, or use df.apply(lambda r: r.max(), axis=1)."
-keywords = { axis = 1 }
+title = "DataFrame.min and max on datetime64[ns] or timedelta64[ns] with an all-NaT row or column round values"
+symbols = ["pandas.DataFrame.min", "pandas.DataFrame.max"]
+condition = "DataFrame.min or DataFrame.max on datetime64[ns] or timedelta64[ns] columns (axis=0 or axis=1, any skipna) when at least one row (axis=1) or column (axis=0) is all NaT and another non-NaT result is not exactly representable as float64."
+consequence = "The reduction casts the entire result to float64 before inserting NaT, silently rounding non-NaT timestamps or timedeltas by up to hundreds of nanoseconds."
+workaround = "Convert to int64, reduce with the same axis and skipna using pandas or a masked int64 check without casting to float64, then convert back to the original dtype."
 kind = "wrong date or time"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/60646"

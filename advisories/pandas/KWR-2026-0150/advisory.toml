@@ -1,10 +1,10 @@
 id = "KWR-2026-0150"
 package = "pandas"
-title = "DataFrame.from_records turns values under a None record key into an all-NaN column"
-symbols = ["pandas.DataFrame.from_records"]
-condition = "Called without columns on a list of dictionaries where at least one dictionary uses None as a key, from_records discards that key's values and makes the corresponding column entirely NaN."
-consequence = "The analyst sees a NaN-labelled column containing only NaN, so a real extra field looks empty and its contents are silently lost."
-workaround = "Rename each None key to a non-missing key such as 'extra' before calling from_records."
+title = "DataFrame constructors turn missing dict keys (None, NaN, pd.NA) into all-NaN columns or rows"
+symbols = ["pandas.DataFrame", "pandas.DataFrame.from_records", "pandas.DataFrame.from_dict"]
+condition = "DataFrame(list_of_dicts), DataFrame.from_records(list_of_dicts), DataFrame(dict_of_dicts), or DataFrame.from_dict(dict_of_dicts, orient='columns') is called without explicit columns when a dict has a None, NaN, or pd.NA key and pandas infers a homogeneous key dtype (str, int, or float)."
+consequence = "The missing-key column or row contains only NaN, silently discarding its stored values with no warning."
+workaround = "Replace None, NaN, and pd.NA dict keys with a non-missing key before constructing the DataFrame, then rename the label if needed."
 kind = "wrong conversion"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/63889"

@@ -1,10 +1,10 @@
 id = "KWR-2026-0235"
 package = "polars"
-title = "join_where drops matching rows when an equality condition compares a column to a literal"
-symbols = ["polars.DataFrame.join_where"]
-condition = "A predicate passed to join_where uses == between a column expression and a scalar literal, such as pl.col('flag_right').cast(pl.Int32) == 1. On affected releases the literal is not expanded for the join, so the result contains only a subset of the row pairs satisfying all predicates."
-consequence = "The joined table silently loses rows that satisfy every predicate, making downstream counts and aggregates too small with no error or warning."
-workaround = "Materialize the literal as a column with with_columns(pl.lit(1).alias('lit')) and compare against pl.col('lit') instead of the scalar."
+title = "join_where and join drop matching rows past index 0 when joining a column against a scalar literal"
+symbols = ["polars.DataFrame.join_where", "polars.LazyFrame.join_where", "polars.DataFrame.join", "polars.LazyFrame.join"]
+condition = "join_where includes a dtype-matching equality between a right-table column and a scalar literal (or join uses pl.lit in left_on or right_on), and a matching row pair exists with row index 1 or greater on the literal's side."
+consequence = "Rows past index 0 on the literal's side are silently dropped, making joined row counts and downstream aggregates too small without any error or warning."
+workaround = "Materialize the literal as a column with with_columns(pl.lit(val).alias('lit')) and compare or join against that column instead of the scalar."
 kind = "wrong join or match"
 typical = "some"
 issue = "https://github.com/pola-rs/polars/issues/20061"

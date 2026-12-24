@@ -1,29 +1,71 @@
-"""polars.Series(dtype=pl.Int128, strict=False) keeps some out-of-range values as the Int128 minimum instead of null."""
+"""strict=False converts out-of-range Python ints via f64 instead of returning null."""
 
 MIN_I128 = -(1 << 127)
 MAX_I128 = (1 << 127) - 1
+MAX_U128 = (1 << 128) - 1
+ROUND_CUTOFF = MIN_I128 - (1 << 74)
 
 
 def cases():
     return [
-        ("min - 1", True, {"values": [MIN_I128 - 1]}),
-        ("min - 2", True, {"values": [MIN_I128 - 2]}),
-        ("min - 2**63", True, {"values": [MIN_I128 - (1 << 63)]}),
-        ("mixed in-range and min - 1", True, {"values": [0, MIN_I128 - 1, 5]}),
-        ("exactly min", False, {"values": [MIN_I128]}),
-        ("exactly max", False, {"values": [MAX_I128]}),
-        ("in-range negatives", False, {"values": [MIN_I128 + 1, -1, 0]}),
-        ("far out of range, -2**128", False, {"values": [-(1 << 128)]}),
+        ("Series Int128 MIN - 1", True, {"api": "series", "dtype": "Int128", "values": [MIN_I128 - 1]}),
+        ("Series Int128 exact f64 tie MIN - 2**74", True, {"api": "series", "dtype": "Int128", "values": [ROUND_CUTOFF]}),
+        ("DataFrame Int128 mixed with MIN - 2**63", True, {"api": "dataframe", "dtype": "Int128", "values": [0, MIN_I128 - (1 << 63), None, 5]}),
+        ("from_dicts Int128 MIN - 2", True, {"api": "from_dicts", "dtype": "Int128", "values": [0, MIN_I128 - 2]}),
+        ("Series inferred dtype [1, 2**128]", True, {"api": "series", "dtype": None, "values": [1, MAX_U128 + 1]}),
+        ("DataFrame inferred dtype [1, MIN - 1]", True, {"api": "dataframe", "dtype": None, "values": [1, MIN_I128 - 1]}),
+        ("Series Int128 MIN - 2**74 - 1", False, {"api": "series", "dtype": "Int128", "values": [ROUND_CUTOFF - 1]}),
+        ("Series Int128 -2**128", False, {"api": "series", "dtype": "Int128", "values": [-(1 << 128)]}),
+        ("Series Int128 exact MIN and MAX", False, {"api": "series", "dtype": "Int128", "values": [MIN_I128, MAX_I128]}),
+        ("Series Int128 positive overflow 2**128", False, {"api": "series", "dtype": "Int128", "values": [MAX_U128 + 1]}),
+        ("Series UInt128 overflow 2**128", False, {"api": "series", "dtype": "UInt128", "values": [MAX_U128 + 1]}),
+        ("Series Int64 MIN_I128 - 1", False, {"api": "series", "dtype": "Int64", "values": [MIN_I128 - 1]}),
     ]
 
 
 def observed(p):
     import polars as pl
-    s = pl.Series(p["values"], dtype=pl.Int128, strict=False)
-    return [None if v is None else int(v) for v in s.to_list()]
+
+    dmap = {"Int128": pl.Int128, "UInt128": pl.UInt128, "Int64": pl.Int64, "Float64": pl.Float64}
+    dtype = dmap[p["dtype"]] if p["dtype"] is not None else None
+    api, values = p["api"], p["values"]
+    if api == "series":
+        s = pl.Series(values, dtype=dtype, strict=False) if dtype is not None else pl.Series(values, strict=False)
+    elif api == "dataframe":
+        s = (
+            pl.DataFrame({"a": values}, schema={"a": dtype}, strict=False)["a"]
+            if dtype is not None
+            else pl.DataFrame({"a": values}, strict=False)["a"]
+        )
+    else:
+        rows = [{"a": v} for v in values]
+        s = (
+            pl.from_dicts(rows, schema={"a": dtype}, strict=False)["a"]
+            if dtype is not None
+            else pl.from_dicts(rows, strict=False)["a"]
+        )
+    return {
+        "dtype": str(s.dtype),
+        "values": [None if v is None else (int(v) if isinstance(v, int) else float(v)) for v in s.to_list()],
+    }
 
 
 def expected(p):
-    # With strict=False, values that cannot be represented in the target dtype become null.
-    # Int128 holds exactly the integers in [-2**127, 2**127 - 1].
-    return [v if MIN_I128 <= v <= MAX_I128 else None for v in p["values"]]
+    dtype, values = p["dtype"], p["values"]
+    if dtype == "Int128":
+        return {"dtype": "Int128", "values": [v if (v is not None and MIN_I128 <= v <= MAX_I128) else None for v in values]}
+    if dtype == "UInt128":
+        return {"dtype": "UInt128", "values": [v if (v is not None and 0 <= v <= MAX_U128) else None for v in values]}
+    if dtype == "Int64":
+        return {"dtype": "Int64", "values": [v if (v is not None and -(1 << 63) <= v <= (1 << 63) - 1) else None for v in values]}
+    if dtype == "Float64":
+        return {"dtype": "Float64", "values": [None if v is None else float(v) for v in values]}
+    out = [v if (v is not None and MIN_I128 <= v <= MAX_U128) else None for v in values]
+    non_null = [v for v in out if v is not None]
+    if not non_null:
+        return {"dtype": "Null", "values": out}
+    if any(v > MAX_I128 for v in non_null):
+        return {"dtype": "UInt128", "values": [v if (v is not None and v >= 0) else None for v in out]}
+    if any(v < -(1 << 63) or v > (1 << 63) - 1 for v in non_null):
+        return {"dtype": "Int128", "values": out}
+    return {"dtype": "Int64", "values": out}

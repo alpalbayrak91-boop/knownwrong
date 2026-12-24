@@ -1,54 +1,51 @@
-"""sympy.gcd loses the shared factor x - 35541 in large-coefficient GCDs."""
+"""sympy.gcd and Poly.gcd lose shared factor x - r when heuristic GCD hits x = 2*r."""
 import math
 from fractions import Fraction
 
 
-def polynomial_pair(c, r, shared):
-    """Return low-degree-first coefficients of c*(x-r) and a second polynomial."""
-    a = [-c * r, c]
+def polynomial_pair(c, r, a, b, shared, meth="gcd"):
+    """Return low-degree-first coefficients of c*(x-r) and c*(x-r)*(a*x+b) or c*(a*x+b)."""
+    pa = [-c * r, c]
     if shared:
-        # c*(x-r)*(2*x+1) = c*(-r + (1-2*r)*x + 2*x**2)
-        b = [-c * r, c * (1 - 2 * r), 2 * c]
+        pb = [-c * b * r, c * (b - a * r), c * a]
     else:
-        b = [c, 2 * c]  # c*(2*x+1), which is coprime to x-r
-    return {"a": a, "b": b}
+        pb = [c * b, c * a]
+    return {"a": pa, "b": pb, "c": c, "r": r, "fa": a, "fb": b, "shared": shared, "meth": meth}
 
 
 def cases():
     return [
-        ("issue example with content -32425", True,
-         polynomial_pair(-32425, 35541, True)),
-        ("same primitive polynomials", True,
-         polynomial_pair(1, 35541, True)),
-        ("same polynomials with content +32425", True,
-         polynomial_pair(32425, 35541, True)),
-        ("same construction with a small root", False,
-         polynomial_pair(1, 7, True)),
-        ("small root but large content", False,
-         polynomial_pair(32425, 7, True)),
-        ("large coefficients but no shared factor", False,
-         polynomial_pair(1, 35541, False)),
+        ("issue example with content -32425", True, polynomial_pair(-32425, 35541, 2, 1, True)),
+        ("primitive polynomials at threshold r=4851", True, polynomial_pair(1, 4851, 2, 1, True)),
+        ("Poly.gcd with a=3, b=2, r=10000", True, polynomial_pair(1, 10000, 3, 2, True, "poly_gcd")),
+        ("a=4, b=3, r=5000", True, polynomial_pair(7, 5000, 4, 3, True)),
+        ("below threshold r=4850", False, polynomial_pair(1, 4850, 2, 1, True)),
+        ("island r=4900 where 99*isqrt(2*r+29) > 2*r", False, polynomial_pair(1, 4900, 2, 1, True)),
+        ("negative root r=-35541", False, polynomial_pair(1, -35541, 2, 1, True)),
+        ("b >= a (b=3, a=2)", False, polynomial_pair(1, 10000, 2, 3, True)),
+        ("coprime large polynomials", False, polynomial_pair(1, 35541, 2, 1, False)),
     ]
 
 
 def observed(p):
     from sympy import Poly, Symbol, gcd
+
     x = Symbol("x")
     a = sum(v * x ** i for i, v in enumerate(p["a"]))
     b = sum(v * x ** i for i, v in enumerate(p["b"]))
-    result = Poly(gcd(a, b), x, domain="ZZ")
-    # Compare low-degree-first integer coefficients, including the constant case.
+    if p.get("meth", "gcd") == "poly_gcd":
+        result = Poly(a, x, domain="ZZ").gcd(Poly(b, x, domain="ZZ"))
+    else:
+        result = Poly(gcd(a, b), x, domain="ZZ")
     return [int(v) for v in reversed(result.all_coeffs())]
 
 
 def expected(p):
-    # Rule used: gcd(f,g) is the gcd of their positive integer contents times
-    # the gcd of their primitive parts, normalized to positive leading coefficient.
     def content(coeffs):
-        result = 0
+        res = 0
         for v in coeffs:
-            result = math.gcd(result, abs(v))
-        return result
+            res = math.gcd(res, abs(v))
+        return res
 
     a, b = p["a"], p["b"]
     ca, cb = content(a), content(b)
@@ -56,8 +53,6 @@ def expected(p):
     pa = [v // ca for v in a]
     pb = [v // cb for v in b]
 
-    # Every a here is linear. After removing content, its factor divides b
-    # exactly when b vanishes at a's rational root; Fraction makes this exact.
     root = Fraction(-pa[0], pa[1])
     at_root = sum(Fraction(v) * root ** i for i, v in enumerate(pb))
     if at_root != 0:

@@ -1,10 +1,13 @@
 id = "KWR-2026-0254"
 package = "xarray"
-title = "groupby_bins with unsorted string labels maps labels to the wrong bins"
-symbols = ["xarray.DataArray.groupby_bins"]
-condition = "When explicit string labels are supplied in an order different from their alphabetical order, the affected release sorts the group keys alphabetically but leaves the index arrays in bin order. For a requested non-empty bin, groups[label] therefore selects another bin whenever those orders differ."
-consequence = "Indexing data with groups[label] returns a different bin's values, so per-label counts and statistics look plausible but are attached to the wrong label."
-workaround = "On the affected release, choose labels already alphabetically ordered by bin, or use the default interval labels."
+title = "groupby_bins with unsorted explicit labels maps labels to the wrong bins"
+symbols = [
+    "xarray.DataArray.groupby_bins",
+    "xarray.Dataset.groupby_bins",
+]
+condition = "Explicit labels are passed to groupby_bins and the labels of the non-empty bins are not in sorted order (whether strings or numbers)."
+consequence = "Bin labels are sorted while group indices stay in bin order, so .groups and bin reductions silently attach each bin's values to the wrong label."
+workaround = "Call groupby_bins with labels=None (default sorted interval labels) and then map or assign the desired labels in bin order."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/7766"

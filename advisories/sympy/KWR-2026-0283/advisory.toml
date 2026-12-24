@@ -1,10 +1,10 @@
 id = "KWR-2026-0283"
 package = "sympy"
-title = "sympy.gcd returns only the content instead of a shared linear factor for large integer coefficients"
-symbols = ["sympy.gcd"]
-condition = "SymPy 1.12's heuristic integer-polynomial GCD can discard the shared nonconstant factor when coefficients are large. In particular, c*(x - 35541) and c*(x - 35541)*(2*x + 1), with c = 1, 32425, or -32425, return only abs(c) instead of abs(c)*(x - 35541)."
-consequence = "The GCD is a plausible constant such as 1 or 32425, so code checking coprimality or cancelling polynomial factors gets a silent wrong answer with no obvious sign of failure."
-workaround = "On an affected release, factor both inputs and reconstruct the GCD from their shared factors, or upgrade to a fixed release."
+title = "sympy.gcd and Poly.gcd drop a shared linear factor when heuristic GCD evaluates at 2*r"
+symbols = ["sympy.gcd", "sympy.polys.polytools.Poly.gcd"]
+condition = "gcd or Poly.gcd computes the integer-polynomial GCD of c*(x - r) and c*(x - r)*(a*x + b) with a >= 2, 1 <= b < a, and r > 0 large enough that 99*isqrt(2*r + 29) <= 2*r (4851 <= r <= 4885 or r >= 4901), making the heuristic evaluation point equal 2*r."
+consequence = "The heuristic GCD reconstructs the shared factor as a constant and returns only abs(c) instead of abs(c)*(x - r), silently reporting coprime polynomials."
+workaround = "For univariate integer polynomials on affected releases, compute the polynomial GCD via sympy.gcdex(f, g, x)[2], take its primitive part with sympy.primitive, and multiply by the integer GCD of the two contents, or upgrade to SymPy 1.13.0 or later."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/25723"

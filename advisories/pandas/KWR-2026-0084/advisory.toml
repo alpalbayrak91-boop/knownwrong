@@ -1,12 +1,12 @@
 id = "KWR-2026-0084"
 package = "pandas"
-title = "DataFrame.convert_dtypes drops values from columns of a sliced mixed-dtype frame"
+title = "DataFrame.convert_dtypes truncates string columns to one value in multi-column object blocks"
 symbols = ["pandas.DataFrame.convert_dtypes"]
-condition = "Mixed-type row construction leaves at least two object-dtype columns in one consolidated block, and a .loc row slice followed by .copy() leaves at least two rows with homogeneous values within each retained column. When convert_dtypes() converts an object column to an ExtensionArray-backed string dtype, that column keeps only its first value."
-consequence = "The converted frame still reports the expected shape, but the affected column keeps only its first value and silently loses the rest; subsequent operations such as concat can then fail."
-workaround = "Call convert_dtypes() on each column as a separate Series and reassemble the DataFrame."
+condition = "A DataFrame with at least two rows has two or more object-dtype columns in one block (sliced or constructed with dtype=object), where one holds only strings and another infers to a non-string dtype (int, float, bool), with infer_objects=True and any convert_* option enabled."
+consequence = "The converted DataFrame still reports the expected shape, but each affected string column keeps only its first value and silently drops the rest."
+workaround = "Call convert_dtypes() on each column as a separate Series and reassemble the DataFrame, or pass infer_objects=False."
 kind = "wrong rows or labels"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/pandas-dev/pandas/issues/64702"
 fixes = ["https://github.com/pandas-dev/pandas/pull/64712"]
 reported = 2026-03-19

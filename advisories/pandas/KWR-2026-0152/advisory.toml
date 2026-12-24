@@ -1,10 +1,17 @@
 id = "KWR-2026-0152"
 package = "pandas"
-title = "IntervalArray accepts an int64-overflowing right endpoint and reports interval[int64] while right is object"
-symbols = ["pandas.arrays.IntervalArray"]
-condition = "Constructing an IntervalArray or IntervalIndex from Interval objects whose left side is inferred as int64 and whose right side is inferred as object, e.g. pd.Interval(0, 2**64), silently advertises interval[int64, right] while right.dtype is object."
-consequence = "arr.dtype.subtype reports int64 although arr.right.dtype is object, and length and mid inherit object dtype; construction gives no error or warning, so code trusting the advertised subtype is misled."
-workaround = "Validate the endpoints yourself (e.g. check that both left and right fit in int64) before constructing the IntervalArray, or build the array from explicit left/right arrays of a consistent dtype."
+title = "IntervalArray and IntervalIndex accept a >= 2**64 right endpoint while reporting a numeric subtype"
+symbols = [
+    "pandas.arrays.IntervalArray",
+    "pandas.arrays.IntervalArray.from_tuples",
+    "pandas.arrays.IntervalArray.from_arrays",
+    "pandas.IntervalIndex",
+    "pandas.IntervalIndex.from_tuples",
+    "pandas.IntervalIndex.from_arrays",
+]
+condition = "Constructing an IntervalArray or IntervalIndex (from Interval objects, from_tuples, or from_arrays) where left endpoints infer to int64, uint64, or float64 and at least one integer right endpoint is 2**64 or larger (inferred as object)."
+consequence = "arr.dtype.subtype advertises int64, uint64, or float64 even though arr.right.dtype, length, and mid are object, with no error or warning at construction."
+workaround = "Check before construction that every integer endpoint fits in int64 (or all non-missing endpoints fit in uint64 when non-negative), or convert endpoints to float first."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/66518"

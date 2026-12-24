@@ -1,10 +1,16 @@
 id = "KWR-2026-0180"
 package = "pandas"
-title = "ArrowDtype Series assignment writes wrong values when a list-like index key is repeated"
-symbols = ["pandas.Series.__setitem__"]
-condition = "On a pyarrow-backed ArrowDtype Series, list-like integer assignment repeats a key before a later distinct key whose value differs from the repeated key's value, e.g. s[[0, 0, 1]] = [-1, -1, -2]. The affected implementation de-duplicates the keys without selecting the corresponding values."
-consequence = "A value can be assigned to the wrong row and the intended later value silently dropped, while the Series retains its expected length and dtype."
-workaround = "Convert to a NumPy-backed dtype, perform the assignment, and convert back, or assign each position separately."
+title = "Arrow-backed Series and DataFrame assignment misaligns values when a non-maximum position is repeated"
+symbols = [
+    "pandas.Series.__setitem__",
+    "pandas.Series.iloc.__setitem__",
+    "pandas.Series.loc.__setitem__",
+    "pandas.DataFrame.iloc.__setitem__",
+    "pandas.DataFrame.loc.__setitem__",
+]
+condition = "On a pyarrow-backed ArrowDtype Series or DataFrame column, list-like assignment (via s[idx], .iloc, or .loc) repeats a target row position smaller than the largest selected position (with consistent values per repeated key) while assigning a different value to a larger selected position."
+consequence = "The duplicate value shifts onto a larger selected row position and trailing values are silently dropped, while the Series or DataFrame keeps its expected length and dtype."
+workaround = "Deduplicate the index and value pairs before assigning, for example pairs = dict(zip(idx, vals)) followed by s.iloc[list(pairs)] = list(pairs.values())."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/58530"

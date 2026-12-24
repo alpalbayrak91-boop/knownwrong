@@ -1,10 +1,10 @@
 id = "KWR-2026-0123"
 package = "polars"
-title = "polars DataFrame.pivot returns 0 or null for the null bucket when the on column contains nulls"
-symbols = ["polars.DataFrame.pivot"]
-condition = "In an aggregated DataFrame.pivot with a single on column containing nulls, ordinary equality is used to select rows for the null output bucket. Null-keyed rows therefore never match, and that bucket is aggregated over an empty input."
-consequence = "The null column shows 0 for sum or len and null for first or min instead of the real aggregate, while the other pivot columns look plausible and the loss is easy to overlook."
-workaround = "Fill nulls in the on column with a non-colliding sentinel before pivoting, then rename that sentinel's output column back to null."
+title = "DataFrame.pivot and LazyFrame.pivot drop null-keyed rows from the null output column"
+symbols = ["polars.DataFrame.pivot", "polars.LazyFrame.pivot"]
+condition = "pivot() has at least one null in the single or multi-column on key (with a non-null row in that selected index group's null bucket), for any aggregate_function including None."
+consequence = "The null output column aggregates over zero rows, returning 0 for sum/len or null for first/last/min/max/mean/median/None instead of the true values."
+workaround = "Cast or fill nulls in the on column(s) with a non-colliding sentinel before pivoting, then rename the sentinel output column back to 'null'."
 kind = "wrong aggregate"
 typical = "some"
 issue = "https://github.com/pola-rs/polars/issues/27272"

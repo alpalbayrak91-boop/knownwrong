@@ -1,10 +1,10 @@
 id = "KWR-2026-0026"
 package = "scipy"
-title = "scipy.linalg.inv returns a wrong inverse for complex symmetric matrices in 1.17.0"
-symbols = ["scipy.linalg.inv"]
-condition = "The input matrix is complex (non-real) and symmetric (A == A.T, not Hermitian), so the Cholesky-based fast path is wrongly taken."
-consequence = "The returned matrix looks like a plausible inverse but A @ inv(A) is far from the identity, and nothing is raised, so the error is easy to miss."
-workaround = "Use `numpy.linalg.inv(A)`. Alternatively, explicitly use general LU: `lu, piv = scipy.linalg.lu_factor(A)`, then `scipy.linalg.lu_solve((lu, piv), numpy.eye(A.shape[0], dtype=A.dtype))`."
+title = "scipy.linalg.inv and solve return wrong results for complex symmetric matrices in 1.17.0"
+symbols = ["scipy.linalg.inv", "scipy.linalg.solve"]
+condition = "With default assume_a=None, a non-diagonal complex64 or complex128 matrix A (or batch slice) is symmetric (A == A.T) and not Hermitian, and the Hermitian matrix formed from Re(diag(A)) and A's upper triangle is positive definite (with nonzero b for solve)."
+consequence = "Auto-detection takes a Hermitian Cholesky fast path that ignores Im(diag(A)) and conjugates off-diagonals, returning an inverse or solution with large residuals and no error."
+workaround = "Pass assume_a='sym' to scipy.linalg.inv or scipy.linalg.solve, or use numpy.linalg.inv and numpy.linalg.solve."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/24359"

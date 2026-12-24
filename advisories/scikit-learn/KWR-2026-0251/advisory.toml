@@ -1,10 +1,15 @@
 id = "KWR-2026-0251"
 package = "scikit-learn"
-title = "QuantileTransformer computes all-zero quantiles for sparse columns when its nonzero subsample is empty"
-symbols = ["sklearn.preprocessing.QuantileTransformer.fit"]
-condition = "With CSC sparse input and ignore_implicit_zeros=True, a column with nonzero stored values must have nnz > subsample and n_samples > nnz * subsample, so subsample * nnz // n_samples is zero. The affected release fits that column from [0] instead of its stored values, making every entry in its quantiles_ column zero."
-consequence = "The affected feature silently gets a degenerate transformation instead of a uniform-looking spread, while similar features outside the condition still look normal."
-workaround = "Set subsample to at least the largest per-column stored nnz so that no column enters the empty-subsample branch."
+title = "QuantileTransformer and quantile_transform fit zero quantiles on sparse columns when subsample*nnz < n_samples"
+symbols = [
+    "sklearn.preprocessing.QuantileTransformer.fit",
+    "sklearn.preprocessing.QuantileTransformer.fit_transform",
+    "sklearn.preprocessing.QuantileTransformer.transform",
+    "sklearn.preprocessing.quantile_transform",
+]
+condition = "Sparse input (any SciPy format) with ignore_implicit_zeros=True and integer subsample, where a column with nonzero stored values has stored count nnz > subsample and n_samples > subsample * nnz."
+consequence = "The affected column gets all-zero quantiles_ instead of its nonzero distribution, collapsing transform and fit_transform outputs on that feature without warning."
+workaround = "Set subsample to at least the largest per-column stored nnz (e.g. int(sparse.csc_matrix(X).getnnz(axis=0).max())) or X.shape[0]."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/32585"

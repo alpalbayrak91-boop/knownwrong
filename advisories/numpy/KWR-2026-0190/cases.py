@@ -1,39 +1,39 @@
-"""numpy.busday_count used the wrong half-open interval for reversed dates."""
+"""numpy.busday_count used the wrong half-open interval for reversed dates
+under any weekmask, holidays, or busdaycal (PR #23229)."""
 from datetime import date, timedelta
 
 
 def cases():
     return [
-        # The issue's example: Thursday is a business day, Saturday is not.
-        ("reversed, Saturday to Thursday", True,
-         {"begin": "2000-01-01", "end": "1999-12-30"}),
-        # The old implementation counts no days in [Sunday, Monday).
-        ("reversed, Monday to Sunday", True,
-         {"begin": "2023-02-06", "end": "2023-02-05"}),
-        # A longer span where the old result is one too negative.
-        ("reversed, Sunday to Monday", True,
-         {"begin": "2023-02-12", "end": "2023-02-06"}),
-        # Both endpoints are business days, so swapping happens to agree.
+        ("reversed, Saturday to Thursday, default weekmask", True,
+         {"begin": "2000-01-01", "end": "1999-12-30", "weekmask": "1111100", "holidays": []}),
+        ("reversed, Monday to Sunday, default weekmask", True,
+         {"begin": "2023-02-06", "end": "2023-02-05", "weekmask": "1111100", "holidays": []}),
+        ("reversed, Sun-Thu weekmask, Friday to Thursday", True,
+         {"begin": "2023-02-10", "end": "2023-02-09", "weekmask": "1111001", "holidays": []}),
+        ("reversed, holiday at enddates", True,
+         {"begin": "2023-02-08", "end": "2023-02-07", "weekmask": "1111100", "holidays": ["2023-02-07"]}),
         ("reversed, two business-day endpoints", False,
-         {"begin": "2023-02-09", "end": "2023-02-07"}),
-        # Both endpoints are weekend days, with business days between them.
+         {"begin": "2023-02-09", "end": "2023-02-07", "weekmask": "1111100", "holidays": []}),
         ("reversed, two weekend endpoints", False,
-         {"begin": "2023-02-12", "end": "2023-02-04"}),
-        # Forward order was unaffected, even with differing endpoint statuses.
+         {"begin": "2023-02-12", "end": "2023-02-04", "weekmask": "1111100", "holidays": []}),
         ("forward, Thursday to Saturday", False,
-         {"begin": "1999-12-30", "end": "2000-01-01"}),
+         {"begin": "1999-12-30", "end": "2000-01-01", "weekmask": "1111100", "holidays": []}),
+        ("equal dates", False,
+         {"begin": "2023-02-06", "end": "2023-02-06", "weekmask": "1111100", "holidays": []}),
     ]
 
 
+def _is_valid_day(d, weekmask, holiday_set):
+    return weekmask[d.weekday()] == "1" and d not in holiday_set
+
+
 def expected(p):
-    # The docstring says: "Counts the number of valid days between begindates
-    # and enddates, not including the day of enddates", and an earlier enddates
-    # makes the count negative. Thus forward order counts begin <= day < end,
-    # while reversed order counts end < day <= begin and negates the result.
-    # With the default weekmask, valid days are Monday through Friday.
     begin = date.fromisoformat(p["begin"])
     end = date.fromisoformat(p["end"])
     one_day = timedelta(days=1)
+    weekmask = p["weekmask"]
+    holiday_set = {date.fromisoformat(h) for h in p["holidays"]}
 
     if begin <= end:
         first, stop, sign = begin, end, 1
@@ -43,7 +43,7 @@ def expected(p):
     count = 0
     day = first
     while day < stop:
-        if day.weekday() < 5:
+        if _is_valid_day(day, weekmask, holiday_set):
             count += 1
         day += one_day
     return sign * count
@@ -51,4 +51,5 @@ def expected(p):
 
 def observed(p):
     import numpy as np
-    return int(np.busday_count(p["begin"], p["end"]))
+
+    return int(np.busday_count(p["begin"], p["end"], weekmask=p["weekmask"], holidays=p["holidays"]))

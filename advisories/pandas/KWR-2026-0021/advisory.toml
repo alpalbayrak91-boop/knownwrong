@@ -1,11 +1,10 @@
 id = "KWR-2026-0021"
 package = "pandas"
-title = "DataFrame.join(how='inner') drops matching rows when MultiIndex levels use StringDtype"
-symbols = ["pandas.DataFrame.join"]
-condition = "Both MultiIndexes have StringDtype levels, share only the join level by name, and retain other levels; an inner join has multiple left rows matching the same right key."
-consequence = "The joined DataFrame keeps only one row for a repeated match instead of all matching rows, silently dropping records and understating downstream counts or sums."
-workaround = "Rebuild the inputs with dtype=object before set_index, or cast every index level to object, before joining."
-keywords = { how = "inner" }
+title = "Index and DataFrame joins drop duplicate matches on nullable extension dtypes"
+symbols = ["pandas.DataFrame.join", "pandas.MultiIndex.join", "pandas.Index.join", "pandas.merge"]
+condition = "Joining two Indexes or MultiIndexes on a nullable extension dtype (string, Int64, Int32, Float64, or boolean) where both join keys are sorted ascending, one side has duplicate matching keys and the other is unique, and how is inner, or left with right duplicates, or right with left duplicates."
+consequence = "Duplicate matches from the non-unique side are collapsed to a single row instead of keeping every matching pair, silently dropping records and understating downstream counts or sums. In MultiIndex joins, materializing the result index can also raise ValueError."
+workaround = "Cast the join keys or index levels to object dtype before joining, or convert MultiIndex levels to numpy arrays before joining."
 kind = "wrong join or match"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/49277"

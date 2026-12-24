@@ -1,10 +1,14 @@
 id = "KWR-2026-0314"
 package = "pandas"
-title = "DataFrame.rolling(axis=1).sum() drops integer addends from float columns on mixed-dtype frames"
-symbols = ["pandas.DataFrame.rolling"]
-condition = "DataFrame.rolling(window=w, min_periods=1, axis=1).sum() with w > 1 is wrong when integer columns are followed by a float column stored in a separate dtype block. Affected releases roll within each dtype block instead of across the complete row."
-consequence = "A float column can contain only its own value rather than its sum with preceding integer columns, producing plausible-looking but understated row totals."
-workaround = "Cast the entire DataFrame to float with df.astype(float) before performing the same row-wise rolling sum."
+title = "Row-wise rolling, expanding, and ewm on mixed numeric dtypes compute separately per dtype block"
+symbols = [
+    "pandas.DataFrame.rolling",
+    "pandas.DataFrame.expanding",
+    "pandas.DataFrame.ewm",
+]
+condition = "Calling rolling (with window > 1), expanding, or ewm with axis=1 or axis='columns' on a DataFrame with at least two columns of different numeric dtypes (such as int64 and float64, or int64 and int32)."
+consequence = "Window calculations restart independently inside each dtype block instead of spanning across columns, silently dropping contributions from columns of other numeric dtypes."
+workaround = "Cast the DataFrame to a single float dtype before calling the window method: df.astype('float64').rolling(...)."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pandas-dev/pandas/issues/20649"

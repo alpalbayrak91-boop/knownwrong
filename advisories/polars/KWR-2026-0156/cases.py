@@ -1,45 +1,44 @@
-"""polars.DataFrame.write_ndjson writes a masked-out list into a later non-null row."""
+"""polars write_ndjson and write_json write masked-out list elements into later non-null rows."""
 import json
 
 
 def cases():
     return [
-        ("masked middle row, single column", True,
-         {"rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, True, False]}),
-        ("masked first row, two later rows", True,
-         {"rows": [[1, 2], [3, 4], [5, 6]], "mask": [True, False, False]}),
-        ("masked middle row, longer lists", True,
-         {"rows": [[10, 20, 30], [40, 50, 60], [70, 80, 90]], "mask": [False, True, False]}),
+        ("write_ndjson masked middle row", True,
+         {"op": "write_ndjson", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, True, False], "direct": False}),
+        ("write_json masked first row", True,
+         {"op": "write_json", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [True, False, False], "direct": False}),
+        ("write_ndjson masked string list", True,
+         {"op": "write_ndjson", "rows": [["a", "b"], ["c", "d"], ["e", "f"]], "mask": [False, True, False], "direct": False}),
         ("no row masked", False,
-         {"rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, False, False]}),
-        ("all rows masked", False,
-         {"rows": [[1, 2], [3, 4], [5, 6]], "mask": [True, True, True]}),
-        ("masked row replaced by an empty list instead of None", False,
-         {"rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, True, False], "fill": []}),
+         {"op": "write_ndjson", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, False, False], "direct": False}),
+        ("masked row is last", False,
+         {"op": "write_ndjson", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, False, True], "direct": False}),
+        ("masked row had empty list", False,
+         {"op": "write_ndjson", "rows": [[1, 2], [], [5, 6]], "mask": [False, True, False], "direct": False}),
+        ("direct None literal has no hidden child values", False,
+         {"op": "write_ndjson", "rows": [[1, 2], [3, 4], [5, 6]], "mask": [False, True, False], "direct": True}),
     ]
 
 
-def observed(p):
+def _make_df(p):
     import polars as pl
+
+    if p["direct"]:
+        vals = [None if m else r for r, m in zip(p["rows"], p["mask"])]
+        return pl.DataFrame({"id": list(range(len(vals))), "v": vals})
     df = pl.DataFrame({"id": list(range(len(p["rows"]))), "v": p["rows"]})
     mask = pl.Series(p["mask"])
-    if "fill" in p:
-        out = df.with_columns(
-            pl.when(mask).then(pl.lit(p["fill"], dtype=pl.List(pl.Int64)))
-            .otherwise(pl.col("v")).alias("v")
-        )
-    else:
-        out = df.with_columns(
-            pl.when(mask).then(None).otherwise(pl.col("v")).alias("v")
-        )
+    return df.with_columns(pl.when(mask).then(None).otherwise(pl.col("v")).alias("v"))
+
+
+def observed(p):
+    out = _make_df(p)
+    if p["op"] == "write_json":
+        return [row["v"] for row in json.loads(out.write_json())]
     text = out.write_ndjson()
     return [json.loads(line)["v"] for line in text.strip().split("\n")]
 
 
 def expected(p):
-    # The DataFrame holds, for each row, the list in "rows" unless the mask is True, in
-    # which case the when/then expression yields null (or the explicit fill value).
-    # write_ndjson must serialize exactly the values present in the DataFrame: a masked
-    # row comes out as None (or the fill), and every unmasked row keeps its own list.
-    fill = p.get("fill", None)
-    return [fill if m else r for r, m in zip(p["rows"], p["mask"])]
+    return [None if m else r for r, m in zip(p["rows"], p["mask"])]

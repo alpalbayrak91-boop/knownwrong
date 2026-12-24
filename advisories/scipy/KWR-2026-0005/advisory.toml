@@ -1,10 +1,10 @@
 id = "KWR-2026-0005"
 package = "scipy"
-title = "scipy.spatial.distance.sokalmichener ignores weights on mismatched positions"
-symbols = ["scipy.spatial.distance.sokalmichener"]
-condition = "Weights w are supplied and change the result: with A the weight sum over matched positions, Mw the weight sum over mismatched positions and M0 the unweighted mismatch count, the old release is wrong exactly when A > 0 and Mw != M0."
-consequence = "The distance mixes weighted match counts with unweighted mismatch counts, giving a plausible value in [0, 1] that silently disagrees with the weighted Sokal-Michener formula."
-workaround = "Compute the weighted counts yourself: ntt=(u*v*w).sum(), nff=((1-u)*(1-v)*w).sum(), ntf=((1-u)*v*w).sum(), nft=(u*(1-v)*w).sum(), then 2*(ntf+nft)/(ntt+nff+2*(ntf+nft))."
+title = "scipy.spatial.distance.sokalmichener and cdist/pdist ignore weights on mismatched positions"
+symbols = ["scipy.spatial.distance.sokalmichener", "scipy.spatial.distance.cdist", "scipy.spatial.distance.pdist"]
+condition = "Weights w are given (sokalmichener, or cdist/pdist with metric='sokalmichener') and, for some pair of vectors, the weights of matching positions add up to more than 0 and the weights of mismatching positions do not add up to their count."
+consequence = "The distance mixes weighted match counts with unweighted mismatch counts. It is a plausible number between 0 and 1 and stays at 0 only for identical vectors, so a weighted analysis looks fine."
+workaround = "Compute the weighted counts yourself, per pair: ntt=(u*v*w).sum(), nff=((1-u)*(1-v)*w).sum(), mismatch=((1-u)*v*w).sum()+(u*(1-v)*w).sum(), then 2*mismatch/(ntt+nff+2*mismatch)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/13693"

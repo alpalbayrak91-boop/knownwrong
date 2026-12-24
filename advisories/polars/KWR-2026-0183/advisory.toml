@@ -1,11 +1,15 @@
 id = "KWR-2026-0183"
 package = "polars"
-title = "grouped drop_nulls().tail(1) returns wrong values when an all-null group precedes them"
-symbols = ["polars.DataFrame.group_by"]
-condition = "Inside DataFrame.group_by(..., maintain_order=True).agg(...), drop_nulls().tail(1) is used and an all-null group precedes non-empty groups in the maintained group order. Emptying that group leaves stale slice offsets, so subsequent groups return an earlier element or another group's value."
-consequence = "The sorted output retains the right keys and list shapes but contains plausible values such as [3] instead of [5], with no error to reveal the offset corruption."
-workaround = "Use drop_nulls().last() if a scalar result is acceptable, or filter nulls before group_by and use tail(1), re-adding any all-null groups as empty lists if they are needed."
-keywords = { maintain_order = true }
+title = "grouped drop_nulls or drop_nans followed by head, tail, or slice shifts offsets after an empty group"
+symbols = [
+    "polars.DataFrame.group_by",
+    "polars.LazyFrame.group_by",
+    "polars.DataFrame.group_by_dynamic",
+    "polars.DataFrame.rolling",
+]
+condition = "In DataFrame/LazyFrame.group_by, eager DataFrame.group_by_dynamic, or DataFrame.rolling aggregations, drop_nulls() or drop_nans() is followed by head(), tail(), or slice(), and an emptied group precedes a non-empty group in the execution group order. Any dtype is affected."
+consequence = "Exploding the empty group inserts a null placeholder, shifting offsets so later groups silently return wrong elements or nulls from earlier groups while keeping valid list shapes."
+workaround = "Filter out nulls or NaNs before grouping and then apply head, tail, or slice, or use scalar reductions such as first() or last() when a list is not needed."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pola-rs/polars/issues/24259"
