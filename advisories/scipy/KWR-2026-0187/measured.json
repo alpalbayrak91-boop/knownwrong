@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51693695655",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51697796857",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,56 +196,63 @@
  "example_release": "1.14.1",
  "example": [
   {
-   "name": "a=0.1, x=0.01",
+   "name": "a=0.1, b=1, x=0.01",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-1135129660.6112866",
    "expected": "1.4590186053848546"
   },
   {
-   "name": "a=0.1, x=0.02",
+   "name": "a=0.1, b=1, x=0.02",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-32999769.369336467",
    "expected": "1.3866355085278312"
   },
   {
-   "name": "a=-0.1, x=0.01 (negative a also affected)",
+   "name": "a=-0.1, b=1, x=0.01 (negative a)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-196025661.39965478",
    "expected": "0.542803463035316"
   },
   {
-   "name": "a=0.05, x=0.005",
+   "name": "a=0.05, b=1, x=0.005",
    "trigger": true,
    "outcome": "wrong",
    "observed": "-6133314969.184881",
    "expected": "1.2657054791674605"
   },
   {
-   "name": "a=0.1, x=0.001 (below a**2/2, skips chgul)",
+   "name": "a=0.1, b=1, x=0.001 (below a**2 / 2)",
    "trigger": false,
    "outcome": "right",
    "observed": "1.7005186033713844",
    "expected": "1.7005186033713835"
   },
   {
-   "name": "a=0.1, x=0.03 (6th term < 1e9, falls through)",
+   "name": "a=0.1, b=1, x=0.03 (ratio below 1e9)",
    "trigger": false,
    "outcome": "right",
    "observed": "1.3444389695273609",
    "expected": "1.3444389695273609"
   },
   {
-   "name": "larger a=0.3, same small x",
+   "name": "larger a=0.3, b=1, x=0.01",
    "trigger": false,
    "outcome": "right",
    "observed": "2.3299412757999214",
    "expected": "2.3299412757999214"
   },
   {
-   "name": "x=2, outside the small-x region",
+   "name": "b=0.5 (non-unit b unaffected)",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.1551893879993205",
+   "expected": "1.1551893879993202"
+  },
+  {
+   "name": "x=2, outside small-x region",
    "trigger": false,
    "outcome": "right",
    "observed": "0.9292571669664749",

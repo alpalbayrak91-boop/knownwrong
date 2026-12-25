@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51693695655",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51697796857",
  "releases": {
   "1.3.2": {
    "verdict": "missing",
@@ -231,6 +231,13 @@
    "expected": "[0.0, -1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]"
   },
   {
+   "name": "tilted symmetric indefinite, det > 0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.3846153846153847, 0.9230769230769231, 0.0, 0.9230769230769231, -0.3846153846153847, 0.0, 0.0, 0.0, -1.0]",
+   "expected": "[0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, -1.0]"
+  },
+  {
    "name": "positive scalar multiple of identity",
    "trigger": false,
    "outcome": "right",
@@ -245,11 +252,11 @@
    "expected": "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]"
   },
   {
-   "name": "symmetric 1.5 * Rz(180)",
+   "name": "tilted symmetric positive-definite",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 1.0]",
-   "expected": "[-1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 1.0]"
+   "observed": "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]",
+   "expected": "[1.0, -2.7755575615628914e-17, 0.0, -5.551115123125783e-17, 1.0, 0.0, 0.0, 0.0, 1.0]"
   },
   {
    "name": "exact rotation",

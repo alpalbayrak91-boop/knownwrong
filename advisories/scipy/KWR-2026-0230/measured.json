@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51693695655",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51697796857",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,28 +196,35 @@
  "example_release": "1.8.1",
  "example": [
   {
-   "name": "reported issue table",
+   "name": "reported issue table near mode",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.0",
    "expected": "0.9566778639926435"
   },
   {
-   "name": "near second mode, a=200",
+   "name": "near mode, a=200",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.0",
    "expected": "0.9437033133735769"
   },
   {
-   "name": "near second mode, a=300",
+   "name": "opposite-tail near-tie crossing p=0.05 (0.0661 vs 0.0393)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.0",
-   "expected": "0.9540008769245072"
+   "observed": "0.0660645041468638",
+   "expected": "0.039269410441872786"
   },
   {
-   "name": "same construction but outside the relative tolerance",
+   "name": "opposite-tail near-tie in small tail (0.0225 vs 0.0151)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.022542914575350827",
+   "expected": "0.015110250518240437"
+  },
+  {
+   "name": "outside the 1e-4 relative tolerance",
    "trigger": false,
    "outcome": "right",
    "observed": "0.8251391213011792",
@@ -231,18 +238,18 @@
    "expected": "1.0"
   },
   {
-   "name": "same affected table, greater tail",
+   "name": "same affected tail table, greater tail",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.4999292772874255",
-   "expected": "0.49992927728742553"
+   "observed": "0.9943994007759408",
+   "expected": "0.9943994007759408"
   },
   {
-   "name": "same affected table, less tail",
+   "name": "same affected tail table, less tail",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.556366001921832",
-   "expected": "0.5563660019218319"
+   "observed": "0.03239501219700555",
+   "expected": "0.032395012197005545"
   }
  ]
 }

@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51693695655",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51697796857",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,67 +196,67 @@
  "example_release": "1.16.3",
  "example": [
   {
-   "name": "fdtri, reported example (q=5e-8)",
+   "name": "fdtri, reported example (dfn=1, dfd=50000, q=5e-8)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "3333.8385803475894",
-   "expected": "29.725915444145357"
+   "expected": "29.725915443017584"
   },
   {
-   "name": "fdtri, dfn=1, dfd=50000, q=9e-7",
+   "name": "fdtri, dfn=1, dfd=23300, q=1e-7",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3333.9694697507543",
-   "expected": "24.137060156095686"
-  },
-  {
-   "name": "fdtri, dfn=1, dfd=24000, q=1e-7",
-   "trigger": true,
-   "outcome": "wrong",
-   "observed": "1600.5049416706522",
-   "expected": "28.391358311202566"
+   "observed": "1553.8380650474423",
+   "expected": "28.391880410903468"
   },
   {
    "name": "fdtri, dfn=2, dfd=50000, q=1e-8",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1667.1650799510535",
-   "expected": "18.427468840605798"
+   "expected": "18.427468835574473"
   },
   {
-   "name": "f.ppf, dfn=1, dfd=50000, q=1e-8",
+   "name": "f.ppf, dfn=10, dfd=80000, q=1e-8",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3333.8325985642587",
-   "expected": "32.852369814147096"
+   "observed": "366.22649467095914",
+   "expected": "5.76818637633769"
+  },
+  {
+   "name": "f.ppf, dfn=50, dfd=60000, q=5e-10",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "53.35036452292248",
+   "expected": "2.741772302643003"
   },
   {
    "name": "f.isf, dfn=1, dfd=100000, q=1e-9",
    "trigger": true,
    "outcome": "wrong",
    "observed": "6667.164740257916",
-   "expected": "37.33204634505819"
+   "expected": "37.33204640023905"
   },
   {
    "name": "fdtri, dfn=1, dfd=50000, q=1e-6",
    "trigger": false,
    "outcome": "right",
    "observed": "23.934092830431144",
-   "expected": "23.93409283039"
+   "expected": "23.93409283033907"
   },
   {
    "name": "fdtri, dfn=1, dfd=20000, q=1e-7",
    "trigger": false,
    "outcome": "right",
    "observed": "28.394834254665515",
-   "expected": "28.39483424384707"
+   "expected": "28.394834244869344"
   },
   {
-   "name": "fdtri, dfn=1, dfd=50000, q=1e-4",
+   "name": "fdtri, dfn=10, dfd=50000, q=1e-4",
    "trigger": false,
    "outcome": "right",
-   "observed": "15.139148066171561",
-   "expected": "15.139148066056805"
+   "observed": "3.5573818240213404",
+   "expected": "3.5573818239903625"
   },
   {
    "name": "f.isf, dfn=1, dfd=50000, q=1e-2",
