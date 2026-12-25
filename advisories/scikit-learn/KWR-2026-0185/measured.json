@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51721959778",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51725892847",
  "releases": {
   "0.22": {
    "verdict": "broken",
@@ -181,7 +181,7 @@
    "name": "float32 wide n=3, p=4000, fit_intercept=True, score",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[4.7683709780699246e-07]",
+   "observed": "[-3.552713678800501e-15]",
    "expected": "[0.9999999986653866]"
   },
   {
@@ -202,7 +202,7 @@
    "name": "float32 n=400, ratio=3e-4 above max(X.shape)*eps32",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.0000276565551758, 1.999963402748108]",
+   "observed": "[1.0000277757644653, 1.9999631643295288]",
    "expected": "[1.0000148267775613, 1.9999802417424428]"
   },
   {
@@ -216,7 +216,7 @@
    "name": "float32 n=4000, ratio=3e-4, sparse CSR uses lsqr(tol=1e-6)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1.0000028976403428, 1.9999953011927118]",
+   "observed": "[1.0000028976404565, 1.9999953607975272]",
    "expected": "[1.0000021695243027, 1.9999971070853464]"
   }
  ]

@@ -6,7 +6,7 @@
  "newest_measured": "2026.12.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51709907182",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51725892847",
  "releases": {
   "0.7.0": {
    "verdict": "noenv",
@@ -438,7 +438,7 @@
    "expected": "{'in_coords': {'c': False, 'x': True}, 'len_data_vars': 2}"
   },
   {
-   "name": "combine_by_coords conflicting scalar coord",
+   "name": "combine_by_coords conflicting scalar coord across adjacent tiles",
    "trigger": true,
    "outcome": "wrong",
    "observed": "{'in_coords': {'tag': True, 'x': True}, 'len_data_vars': 1}",
@@ -450,6 +450,13 @@
    "outcome": "right",
    "observed": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}",
    "expected": "{'in_coords': {'bar': True, 'foo': True}, 'len_data_vars': 2}"
+  },
+  {
+   "name": "partially overlapping 1D non-dim coord equal on inner overlap is kept",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "{'in_coords': {'c': True, 'x': True}, 'len_data_vars': 2}",
+   "expected": "{'in_coords': {'c': True, 'x': True}, 'len_data_vars': 2}"
   },
   {
    "name": "compat='override' keeps conflicting coord",

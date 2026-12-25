@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51721959778",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51725892847",
  "releases": {
   "0.22": {
    "verdict": "broken",
@@ -178,11 +178,11 @@
    "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
   },
   {
-   "name": "RFC: NaN in 2nd feature, missing goes left",
+   "name": "RFC: multiclass noisy split, missing goes left",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
-   "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1]]"
+   "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
+   "expected": "[[1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1]]"
   },
   {
    "name": "RFR: NaNs at split, missing goes left",
@@ -204,6 +204,13 @@
    "outcome": "right",
    "observed": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]",
    "expected": "[[1, 1, 0], [1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]]"
+  },
+  {
+   "name": "DTR: exact tie on missing direction routes right",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 1, 0], [1, 0, 1]]",
+   "expected": "[[1, 1, 0], [1, 0, 1], [1, 0, 1], [1, 1, 0], [1, 0, 1]]"
   },
   {
    "name": "DTC: NaNs only in an unused feature",
