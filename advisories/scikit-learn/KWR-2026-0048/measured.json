@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51721959778",
  "releases": {
   "0.22": {
    "verdict": "raises",
@@ -171,14 +171,14 @@
    "expected": "0.0"
   },
   {
-   "name": "fbeta macro, TP=0 FP=0 FN>0, zd=nan",
+   "name": "fbeta macro, missed cases without false alarms, zd=nan",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.7777777777777778",
    "expected": "0.5185185185185185"
   },
   {
-   "name": "prfs None, TP=0 FP>0 FN>0, zd=1",
+   "name": "prfs None, missed cases and false alarms, zd=1",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[1.0, 1.0, 1.0]",
@@ -192,6 +192,13 @@
    "expected": "0.3333333333333333"
   },
   {
+   "name": "fbeta binary, tiny beta<=1e-4 with missed cases only, zd=1",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "1.0",
+   "expected": "0.0"
+  },
+  {
    "name": "f1 binary, zero_division=0",
    "trigger": false,
    "outcome": "right",
@@ -199,14 +206,21 @@
    "expected": "0.0"
   },
   {
-   "name": "f1 binary, FP=0 FN>0 with zd=1",
+   "name": "f1 binary, missed cases only with zd=1",
    "trigger": false,
    "outcome": "right",
    "observed": "0.0",
    "expected": "0.0"
   },
   {
-   "name": "f1 binary, all zeros (true 0/0) with zd=1",
+   "name": "fbeta binary, beta=2e-4 > 1e-4 with missed cases only, zd=1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "0.0",
+   "expected": "0.0"
+  },
+  {
+   "name": "f1 binary, all zeros (absent class) with zd=1",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",

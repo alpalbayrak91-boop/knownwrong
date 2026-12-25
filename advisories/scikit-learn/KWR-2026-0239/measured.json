@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51721959778",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -25,15 +25,15 @@
    "python": "3.8.20"
   },
   "0.23.0": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.23.1": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.23.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.8.20"
   },
   "0.24.0": {
@@ -45,7 +45,7 @@
    "python": "3.9.25"
   },
   "0.24.2": {
-   "verdict": "partial",
+   "verdict": "affected",
    "python": "3.9.25"
   },
   "1.0": {
@@ -164,28 +164,45 @@
  "example_release": "1.0.2",
  "example": [
   {
-   "name": "469 samples, min average returns 3.9921875",
+   "name": "NMI 469 samples, min average returns 3.9921875",
    "trigger": true,
    "outcome": "wrong",
    "observed": "3.9921875",
    "expected": "0.0"
   },
   {
-   "name": "500 samples, geometric average returns 3.9921875",
+   "name": "NMI 469 samples, geometric average returns 3.9921875",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "3.9921875",
-   "expected": "0.0"
+   "observed": "nan",
+   "expected": "0.0",
+   "warnings": [
+    "RuntimeWarning: invalid value encountered in sqrt"
+   ]
   },
   {
-   "name": "469 samples, arithmetic average returns nonzero residual",
+   "name": "NMI 469 samples, arithmetic average returns nonzero residual",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1.1629904336596315e-13",
    "expected": "0.0"
   },
   {
+   "name": "AMI 469 samples, min average exceeds 1.0",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "-0.998046875",
+   "expected": "0.0"
+  },
+  {
    "name": "both constant labellings return 1.0",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "1.0"
+  },
+  {
+   "name": "AMI both constant labellings return 1.0",
    "trigger": false,
    "outcome": "right",
    "observed": "1.0",
@@ -202,8 +219,8 @@
    "name": "two nonconstant labellings",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.14049394671331766",
-   "expected": "0.14049394671331836"
+   "observed": "0.1043471769307285",
+   "expected": "0.10434717693072955"
   }
  ]
 }
