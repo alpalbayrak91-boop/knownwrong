@@ -19,53 +19,64 @@ def _shape(x):
 def sample(rng: random.Random):
     ndim = rng.choice([2, 2, 3])
     if ndim == 2:
-        shape = (rng.randint(2, 5), rng.randint(2, 5))
+        shape = (rng.randint(1, 6), rng.randint(1, 6))
     else:
-        shape = (rng.randint(2, 4), rng.randint(2, 4), rng.randint(2, 4))
-    axis = rng.choice(list(range(-ndim, ndim)))
+        shape = (rng.randint(1, 4), rng.randint(2, 4), rng.randint(1, 5))
     kind = rng.choice(["list", "list", "tuple", "ndarray"])
+    use_seq = rng.random() < 0.42
+    if use_seq:
+        fn = rng.choice(["array_split", "split", "dsplit"] if ndim == 3 else ["array_split", "split"])
+    else:
+        fn = "array_split"
+    axis = 2 if fn == "dsplit" else rng.choice(list(range(-ndim, ndim)))
     ax = axis % ndim
     length = shape[ax]
-    if rng.random() < 0.75:
-        spec = rng.randint(1, max(2, max(shape[0], length)))
+    if not use_seq:
+        spec = rng.randint(1, max(2, max(shape[0], length) + 1))
     else:
-        k = rng.randint(1, max(1, length - 1))
-        spec = sorted(rng.sample(range(1, length), k)) if length > 1 else [1]
-    return {"ary": _make_nested(rng, shape), "spec": spec, "axis": axis, "kind": kind}
-
-
-def _div_points(total, spec):
-    if isinstance(spec, int):
-        q, r = divmod(total, spec)
-        pts = [0]
-        for i in range(spec):
-            pts.append(pts[-1] + q + (1 if i < r else 0))
-        return pts
-    return [0] + list(spec) + [total]
+        sub = rng.random()
+        if sub < 0.15:
+            spec = []
+        elif sub < 0.35 and length >= 1:
+            spec = [rng.randint(-length, -1)]
+        elif sub < 0.55:
+            spec = [length, length + 1] if length >= 1 else [1]
+        else:
+            k = rng.randint(1, max(1, min(3, length)))
+            pool = list(range(1, max(2, length + 1)))
+            spec = sorted(rng.sample(pool, min(k, len(pool))))
+    return {"fn": fn, "ary": _make_nested(rng, shape), "spec": spec, "axis": axis, "kind": kind}
 
 
 def applies(p):
     if p["kind"] == "ndarray":
         return False
     shape = _shape(p["ary"])
-    ax = p["axis"] % len(shape)
+    fn_name = p.get("fn", "array_split")
+    axis = 2 if fn_name == "dsplit" else p["axis"]
+    ax = axis % len(shape)
     if ax == 0:
         return False
     rows, target = shape[0], shape[ax]
     if rows == target:
         return False
-    if isinstance(p["spec"], int):
-        got = _div_points(rows, p["spec"])
-        want = _div_points(target, p["spec"])
-        return any(
-            (min(got[i], target), min(got[i + 1], target)) != (min(want[i], target), min(want[i + 1], target))
-            for i in range(len(want) - 1)
-        )
-    return rows < target and (not p["spec"] or p["spec"][-1] < target)
+    spec = p["spec"]
+    if isinstance(spec, int):
+        if rows < target:
+            return spec >= 1
+        return target >= 2 and 2 <= spec < rows
+    return rows < target and (len(spec) == 0 or spec[-1] < target)
 
 
 def workaround(p):
     import numpy as np
 
-    parts = np.array_split(np.asarray(p["ary"]), p["spec"], axis=p["axis"])
+    arr = np.asarray(p["ary"])
+    fn_name = p.get("fn", "array_split")
+    if fn_name == "dsplit":
+        parts = np.dsplit(arr, p["spec"])
+    elif fn_name == "split":
+        parts = np.split(arr, p["spec"], axis=p["axis"])
+    else:
+        parts = np.array_split(arr, p["spec"], axis=p["axis"])
     return [part.tolist() for part in parts]

@@ -1,12 +1,20 @@
 """numpy ufunc.at writes out-of-bounds before a->data (dropping updates to a) in
-trivial_at_loop (1-D a, matching-dtype b, non-scalar indices, indexed binary ufuncs)
-in numpy 1.25.0-1.25.1 (PR #24150)."""
+trivial_at_loop (1-D a, matching-dtype scalar or 1-D b, non-scalar indices, indexed
+binary ufuncs) in numpy 1.25.0-1.25.1 (PR #24150)."""
+
+import struct
+
+
+def _round_f32(val):
+    return struct.unpack("f", struct.pack("f", float(val)))[0]
 
 
 def cases():
     return [
         ("add.at float64 1-D, idx=[-1]", True,
          {"op": "add", "dtype": "float64", "b_dtype": "float64", "x": [1.0, 2.0], "idx": [-1], "v": 1.0, "idx_kind": "ndarray"}),
+        ("add.at float64 1-D with 1-D operand b, idx=[-1, 0]", True,
+         {"op": "add", "dtype": "float64", "b_dtype": "float64", "x": [10.0, 20.0, 30.0], "idx": [-1, 0], "v": [5.0, 7.0], "idx_kind": "ndarray"}),
         ("multiply.at float64 1-D, idx=[-2]", True,
          {"op": "multiply", "dtype": "float64", "b_dtype": "float64", "x": [1.0, 3.0, 5.0], "idx": [-2], "v": 2.0, "idx_kind": "ndarray"}),
         ("divide.at float64 1-D, idx=[-1]", True,
@@ -33,8 +41,6 @@ def observed(p):
 
     dt = getattr(np, p["dtype"])
     b_dt = getattr(np, p["b_dtype"])
-    # Place 1-D x as a slice inside a padded buffer so the negative-index write
-    # in 1.25.1 lands in padding instead of corrupting glibc malloc headers.
     raw = np.array(p["x"], dtype=dt)
     if raw.ndim == 1:
         pad = len(raw) + 2
@@ -51,46 +57,63 @@ def observed(p):
         idx = (np.array(p["idx"], dtype=np.intp),)
     else:
         idx = np.array(p["idx"], dtype=np.intp)
-    b = b_dt(p["v"])
+    if isinstance(p["v"], list):
+        b = np.array(p["v"], dtype=b_dt)
+    else:
+        b = b_dt(p["v"])
     getattr(np, p["op"]).at(x, idx, b)
     return x.tolist()
 
 
-def _apply_op(op, a, b):
+def _apply_op(op, a, b, is_int, is_f32):
     if op == "add":
-        return a + b
-    if op == "subtract":
-        return a - b
-    if op == "multiply":
-        return a * b
-    if op in ("divide", "true_divide"):
-        return a / b
-    if op == "floor_divide":
-        return a // b
-    if op in ("maximum", "fmax"):
-        return a if a >= b else b
-    if op in ("minimum", "fmin"):
-        return a if a <= b else b
-    if op == "bitwise_or":
-        return a | b
-    raise ValueError(op)
+        res = a + b
+    elif op == "subtract":
+        res = a - b
+    elif op == "multiply":
+        res = a * b
+    elif op in ("divide", "true_divide"):
+        res = a / b
+    elif op == "floor_divide":
+        res = a // b
+    elif op in ("maximum", "fmax"):
+        res = a if a >= b else b
+    elif op in ("minimum", "fmin"):
+        res = a if a <= b else b
+    elif op == "bitwise_or":
+        res = a | b
+    else:
+        raise ValueError(op)
+    if is_int:
+        return int(res)
+    if is_f32:
+        return _round_f32(res)
+    return float(res)
 
 
 def expected(p):
-    is_int = p["dtype"].startswith("int")
-    conv = int if is_int else float
-    v = conv(p["v"])
+    is_int = "int" in p["dtype"]
+    is_f32 = p["dtype"] == "float32"
+    conv = int if is_int else (_round_f32 if is_f32 else float)
+    b_is_int = "int" in p["b_dtype"]
+    b_is_f32 = p["b_dtype"] == "float32"
+    b_conv = int if b_is_int else (_round_f32 if b_is_f32 else float)
     idx = [p["idx"]] if p["idx_kind"] == "scalar" else list(p["idx"])
+    if isinstance(p["v"], list):
+        vs = [b_conv(val) for val in p["v"]]
+    else:
+        vs = [b_conv(p["v"])] * len(idx)
+
     if p["x"] and isinstance(p["x"][0], list):
         x = [[conv(c) for c in row] for row in p["x"]]
         n = len(x)
-        for i in idx:
+        for i, v_i in zip(idx, vs):
             j = i + n if i < 0 else i
-            x[j] = [_apply_op(p["op"], c, v) for c in x[j]]
+            x[j] = [_apply_op(p["op"], c, v_i, is_int, is_f32) for c in x[j]]
         return x
     x = [conv(c) for c in p["x"]]
     n = len(x)
-    for i in idx:
+    for i, v_i in zip(idx, vs):
         j = i + n if i < 0 else i
-        x[j] = _apply_op(p["op"], x[j], v)
+        x[j] = _apply_op(p["op"], x[j], v_i, is_int, is_f32)
     return x

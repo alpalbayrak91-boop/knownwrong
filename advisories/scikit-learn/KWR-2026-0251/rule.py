@@ -2,68 +2,68 @@ import random
 
 
 def sample(rng: random.Random):
-    subsample = rng.choice([6, 8, 10, 12])
-    n_cols = rng.choice([2, 3])
     fmt = rng.choice(["csc", "csr", "coo"])
     dtype = rng.choice(["float64", "float32"])
     fn = rng.choice(["fit", "fit_transform", "transform", "quantile_transform"])
-    ignore = rng.choice([True, True, True, False])
+    n_cols = rng.randint(1, 3)
+    subsample = rng.choice([12, 14, 16, 20])
+    mode = rng.choice([
+        "zero_collapse",
+        "undersample_1",
+        "straddle_zero",
+        "no_subsample",
+        "full_column",
+        "all_zero_stored",
+        "ignore_false",
+    ])
 
-    nnz, lows, highs = [], [], []
-    if ignore and rng.random() < 0.5:
-        big = rng.randint(subsample + 1, 2 * subsample - 1)
-        small = rng.randint(2, subsample)
-        nnz = [small, big] if n_cols == 2 else [small, big, rng.randint(2, subsample)]
-        rng.shuffle(nnz)
+    lows, highs = [], []
+    if mode in ("zero_collapse", "straddle_zero"):
+        ignore = True
+        nnz = [rng.randint(subsample + 2, subsample + 8) for _ in range(n_cols)]
+        if n_cols > 1 and rng.random() < 0.5:
+            nnz[0] = rng.randint(2, subsample)
         n_rows = subsample * max(nnz) + rng.randint(1, 60)
+    elif mode == "undersample_1":
+        ignore = True
+        c_hi = subsample + rng.randint(2, 6)
+        prod = subsample * c_hi
+        n_rows = rng.randint(prod // 2 + 1, prod)
+        nnz = [c_hi] + [rng.randint(2, subsample) for _ in range(n_cols - 1)]
+        rng.shuffle(nnz)
+    elif mode == "no_subsample":
+        ignore = True
+        nnz = [rng.randint(2, subsample) for _ in range(n_cols)]
+        n_rows = max(nnz) + rng.randint(10, 160)
+    elif mode == "full_column":
+        ignore = True
+        n_rows = subsample + rng.randint(2, 8)
+        nnz = [n_rows] + [rng.randint(2, subsample) for _ in range(n_cols - 1)]
+        rng.shuffle(nnz)
+    elif mode == "all_zero_stored":
+        ignore = True
+        nnz = [subsample + rng.randint(2, 6) for _ in range(n_cols)]
+        n_rows = subsample * max(nnz) + rng.randint(5, 40)
+        lows = [0.0] * n_cols
+        highs = [0.0] * n_cols
+    else:
+        ignore = False
+        nnz = [rng.randint(2, subsample) for _ in range(n_cols)]
+        n_rows = max(nnz) + rng.randint(20, 140)
+
+    if not lows:
         for _ in range(n_cols):
-            if rng.random() < 0.5:
-                lo = float(rng.randint(1, 8))
-                hi = lo + float(rng.randint(1, 6))
+            if mode == "straddle_zero":
+                lo = round(rng.uniform(-25.0, -2.0), 2)
+                hi = round(rng.uniform(2.0, 25.0), 2)
+            elif not ignore:
+                lo = round(rng.uniform(1.0, 12.0), 2)
+                hi = round(lo + rng.uniform(1.5, 15.0), 2)
             else:
-                hi = -float(rng.randint(1, 8))
-                lo = hi - float(rng.randint(1, 6))
+                lo = round(rng.uniform(-30.0, 25.0), 2)
+                hi = round(lo + rng.uniform(1.5, 20.0), 2)
             lows.append(lo)
             highs.append(hi)
-    else:
-        mode = "ignore_false" if not ignore else rng.choice(["small_nnz", "enough_rows", "zero_vals"])
-        if mode == "small_nnz":
-            nnz = [rng.randint(2, subsample) for _ in range(n_cols)]
-            n_rows = subsample * max(nnz) + rng.randint(1, 50)
-            for _ in range(n_cols):
-                if rng.random() < 0.5:
-                    lo = float(rng.randint(1, 8))
-                    hi = lo + float(rng.randint(1, 5))
-                else:
-                    hi = -float(rng.randint(1, 8))
-                    lo = hi - float(rng.randint(1, 5))
-                lows.append(lo)
-                highs.append(hi)
-        elif mode == "enough_rows":
-            big = rng.randint(subsample + 1, 2 * subsample - 1)
-            nnz = [rng.randint(2, subsample), big][:n_cols]
-            if len(nnz) < n_cols:
-                nnz.append(rng.randint(2, subsample))
-            n_rows = rng.randint(max(nnz) + 1, subsample * min(c for c in nnz if c > subsample))
-            for _ in range(n_cols):
-                val = float(rng.randint(1, 9)) * rng.choice([1.0, -1.0])
-                lows.append(val)
-                highs.append(val)
-        elif mode == "zero_vals":
-            big = rng.randint(subsample + 1, 2 * subsample - 1)
-            nnz = [rng.randint(2, subsample), big][:n_cols]
-            if len(nnz) < n_cols:
-                nnz.append(big)
-            n_rows = subsample * max(nnz) + rng.randint(1, 40)
-            lows = [0.0] * n_cols
-            highs = [0.0] * n_cols
-        else:
-            nnz = [rng.randint(2, subsample + 4) for _ in range(n_cols)]
-            n_rows = max(nnz) + rng.randint(5, 150)
-            for _ in range(n_cols):
-                val = float(rng.randint(1, 9))
-                lows.append(val)
-                highs.append(val)
 
     return {
         "n_rows": n_rows,
@@ -82,9 +82,7 @@ def applies(p):
     if not p["ignore"]:
         return False
     return any(
-        count > p["subsample"]
-        and p["n_rows"] > p["subsample"] * count
-        and (lo != 0.0 or hi != 0.0)
+        p["subsample"] < count < p["n_rows"] and (lo != 0.0 or hi != 0.0)
         for count, lo, hi in zip(p["nnz"], p["lows"], p["highs"])
     )
 
@@ -107,7 +105,7 @@ def workaround(p):
     elif p["fmt"] == "coo":
         m = m.tocoo()
 
-    safe_sub = max(p["subsample"], int(sparse.csc_matrix(m).getnnz(axis=0).max()))
+    safe_sub = max(p["subsample"], int(m.shape[0]))
     n_q = min(5, p["subsample"])
     fn = p["fn"]
     if fn == "quantile_transform":

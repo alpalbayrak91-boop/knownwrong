@@ -1,10 +1,11 @@
 id = "KWR-2026-0176"
 package = "numpy"
-title = "np.cov and np.corrcoef with rowvar=False return a scalar for one observation of multiple variables"
+title = "numpy.cov and numpy.corrcoef return a scalar for one observation of several variables"
 symbols = ["numpy.cov", "numpy.corrcoef"]
-condition = "rowvar=False is passed and the input is 2-D with shape (1, n_variables) where n_variables > 1 (one observation of multiple variables). Both np.cov (for any ddof or bias) and np.corrcoef (with non-constant row values; constant rows warn) are affected."
-consequence = "The call silently returns a scalar computed across the single row instead of an (n_variables, n_variables) matrix, and no warning is emitted on affected releases."
-workaround = "Transpose the input to shape (n_variables, 1) and call np.cov or np.corrcoef with rowvar=True (keeping the same ddof or bias)."
+condition = "The input is a 2-D table with 1 row and 2 or more columns (a single observation across multiple variables), and rowvar=False (or 0) is passed."
+consequence = "Instead of returning a square variable-by-variable matrix, the call treats the single row as one variable with multiple observations and returns a single scalar value (silently whenever ddof is below the column count and values vary)."
+workaround = "Transpose the input so variables are rows and observations are columns, then call numpy.cov or numpy.corrcoef with rowvar=True and the same ddof or bias."
+limits = "Passing a second 2-D array y with 1 row and rowvar=False remains unfixed through NumPy 2.5.5: when y has shape (1, n_observations), cov and corrcoef skip transposing y and silently compute wrong cross-covariances instead of raising ValueError."
 keywords = { rowvar = false }
 kind = "wrong statistic"
 typical = "rare"

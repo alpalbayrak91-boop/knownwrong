@@ -12,7 +12,7 @@ def sample(rng: random.Random):
     else:
         rows = rng.choice([1, 1, 2, 3])
         cols = rng.choice([1, 2, 3, 4])
-        if fn == "cov" and rng.random() < 0.15:
+        if rng.random() < 0.15:
             val = float(rng.randint(-5, 5))
             data = [[val] * cols for _ in range(rows)]
         else:
@@ -20,11 +20,8 @@ def sample(rng: random.Random):
                 [float(rng.randint(-5, 5)) if dtype == "int64" else round(rng.uniform(-5, 5), 2) for _ in range(cols)]
                 for _ in range(rows)
             ]
-            # Constant 1-row corrcoef(rowvar=False) emits RuntimeWarning (not silent); avoid drawing it.
-            if fn == "corrcoef" and rows == 1 and cols > 1 and not rowvar and len(set(data[0])) == 1:
-                data[0][-1] += 1.0
     bias = rng.choice([False, True]) if fn == "cov" else False
-    ddof = rng.choice([None, 0, 1]) if fn == "cov" else None
+    ddof = rng.choice([None, 0, 1, 2]) if fn == "cov" else None
     return {"fn": fn, "data": data, "dtype": dtype, "rowvar": rowvar, "bias": bias, "ddof": ddof}
 
 
@@ -34,11 +31,7 @@ def applies(p):
         return False
     if not data or not isinstance(data[0], list):
         return False
-    if len(data) != 1 or len(data[0]) <= 1:
-        return False
-    if p["fn"] == "corrcoef" and len(set(data[0])) == 1:
-        return False
-    return True
+    return len(data) == 1 and len(data[0]) > 1
 
 
 def workaround(p):

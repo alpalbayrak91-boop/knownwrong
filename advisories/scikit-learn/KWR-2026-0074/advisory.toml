@@ -1,6 +1,6 @@
 id = "KWR-2026-0074"
 package = "scikit-learn"
-title = "RidgeClassifier, RidgeClassifierCV, and LabelBinarizer wrap negative targets on unsigned integer y"
+title = "RidgeClassifier and LabelBinarizer wrap negative encoded targets when labels use unsigned integers"
 symbols = [
     "sklearn.linear_model.RidgeClassifier.fit",
     "sklearn.linear_model.RidgeClassifier.decision_function",
@@ -14,9 +14,11 @@ symbols = [
     "sklearn.preprocessing.LabelBinarizer.transform",
     "sklearn.preprocessing.label_binarize",
 ]
-condition = "Passing y with an unsigned integer dtype (uint8, uint16, uint32, or uint64) and at least two classes to RidgeClassifier or RidgeClassifierCV, or to dense label_binarize or LabelBinarizer with neg_label < 0."
-consequence = "Negative binarized targets underflow modulo 2**bits into huge positive integers (such as 255 or 2**64 - 1), corrupting coef_ and decision_function by orders of magnitude and inverting binary and multiclass predictions and accuracy scores without warning."
-workaround = "Cast y to a signed integer dtype such as np.int64 (for example, np.asarray(y, dtype=np.int64)) before calling fit, fit_transform, transform, or label_binarize."
+condition = "Passing target labels with an unsigned integer dtype (uint8, uint16, uint32, or uint64) across at least two classes to RidgeClassifier or RidgeClassifierCV, or to dense LabelBinarizer or label_binarize when neg_label is negative."
+consequence = "Negative binarized targets wrap around into large positive integers (such as 255 for uint8), corrupting fitted coefficients, intercepts, and decision scores by orders of magnitude and distorting predicted classes and accuracy scores without warning."
+workaround = "Convert target labels to a signed integer dtype such as int64 before calling fit, fit_transform, transform, or label_binarize."
+right_by_chance = "When strong regularization and class imbalance toward the higher binary label make every decision score positive under both signed and wrapped targets, predict and score still return the same majority-class predictions."
+limits = "Single-class unsigned targets with neg_label < 0 raise OverflowError rather than returning a silent wrong array on 1.8.0; even on 1.9.0 through 1.10.0, 2D unsigned integer multilabel indicators raise OverflowError when neg_label < 0, and label_binarize with class labels outside the unsigned dtype range still wraps those class labels silently."
 kind = "wrong numeric value"
 typical = "some"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/33390"

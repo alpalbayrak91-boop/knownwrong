@@ -29,6 +29,7 @@ def cases():
 def observed(p):
     from sklearn.linear_model import LassoLarsIC
 
+    X_copy = [row[:] for row in p["X"]]
     model = LassoLarsIC(
         criterion=p["criterion"],
         fit_intercept=p["fit_intercept"],
@@ -37,7 +38,7 @@ def observed(p):
     )
     if "normalize" in model.get_params():
         model.set_params(normalize=p.get("normalize", False))
-    model.fit(p["X"], p["y"])
+    model.fit(X_copy, p["y"])
     return float(model.criterion_[-1] - model.criterion_[0])
 
 
@@ -45,27 +46,26 @@ def expected(p):
     x = [row[0] for row in p["X"]]
     y = p["y"]
     n = len(y)
+    positive = p.get("positive", False)
 
     if p["fit_intercept"]:
         mean_x = sum(x) / n
         mean_y = sum(y) / n
         xc = [v - mean_x for v in x]
         yc = [v - mean_y for v in y]
-        sxx = sum(v * v for v in xc)
-        sxy = sum(xc[i] * yc[i] for i in range(n))
-        slope = sxy / sxx
-        intercept = mean_y - slope * mean_x
-        residuals = [y[i] - intercept - slope * x[i] for i in range(n)]
-        rss0 = sum(v * v for v in yc)
         q = 2
     else:
-        sxx = sum(v * v for v in x)
-        sxy = sum(x[i] * y[i] for i in range(n))
-        slope = sxy / sxx
-        residuals = [y[i] - slope * x[i] for i in range(n)]
-        rss0 = sum(v * v for v in y)
+        xc = x[:]
+        yc = y[:]
         q = 1
 
+    sxx = sum(v * v for v in xc)
+    sxy = sum(xc[i] * yc[i] for i in range(n))
+    slope = (max(0.0, sxy) / sxx) if positive else (sxy / sxx)
+    if abs(slope) <= 1e-15:
+        return 0.0
+    residuals = [yc[i] - slope * xc[i] for i in range(n)]
+    rss0 = sum(v * v for v in yc)
     rss = sum(v * v for v in residuals)
     noise_variance = rss / (n - q)
     K = 2.0 if p["criterion"] == "aic" else math.log(n)

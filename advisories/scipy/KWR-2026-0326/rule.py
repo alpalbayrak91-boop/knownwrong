@@ -13,6 +13,11 @@ def sample(rng: random.Random):
     if n == 1:
         a = [round(rng.uniform(-4, 1), 2)]
         b = [round(a[0] + rng.uniform(0.3, 5), 2)]
+    elif rng.random() < 0.15:
+        av = round(-rng.uniform(2.5, 6), 2)
+        bv = round(rng.uniform(2.5, 6), 2)
+        a = [av] * n
+        b = [bv] * n
     else:
         a = [round(-rng.uniform(2.5, 6), 2) for _ in range(n)]
         b = [round(rng.uniform(2.5, 6), 2) for _ in range(n)]
@@ -38,14 +43,10 @@ def sample(rng: random.Random):
     return p
 
 
-def _intervals(p):
-    return len(p["a"]) if isinstance(p["a"], list) else 1
-
-
 def applies(p):
-    # a and b hold several (at least two) values, and the call asks for a variance, standard deviation, skewness,
-    # kurtosis or a moment of order 2 or higher (not for the mean or first moment)
-    if not (isinstance(p["a"], list) and len(p["a"]) >= 2):
+    # Both a and b must hold at least two values, and the call must ask for variance,
+    # standard deviation, skewness, kurtosis, or a moment of order 2 or higher.
+    if not (isinstance(p["a"], list) and len(p["a"]) >= 2 and isinstance(p["b"], list) and len(p["b"]) >= 2):
         return False
     f = p["func"]
     if f in ("var", "std"):
@@ -58,7 +59,6 @@ def applies(p):
 
 
 def workaround(p):
-    import numpy as np
     from scipy.stats import truncnorm
 
     # one scalar call per interval

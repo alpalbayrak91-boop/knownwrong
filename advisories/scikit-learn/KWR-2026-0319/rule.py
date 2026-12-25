@@ -1,47 +1,67 @@
-import math
 import random
 
 
-def sample(rng: random.Random):
-    c1 = round(rng.uniform(16.0, 28.0), 2)
-    c2 = round(rng.uniform(4.0, 6.0), 2)
-    c3 = round(rng.uniform(0.5, 2.0), 2)
-    model = rng.choice([
-        "elastic_net", "elastic_net_cv",
-        "multitask_elastic_net", "multitask_elastic_net_cv",
-        "lasso", "lasso_cv", "linear_regression",
-    ])
-    multi = model in ("multitask_elastic_net", "multitask_elastic_net_cv")
-    rep = 2 if model.endswith("_cv") else 1
+def _orth_data(coeffs, multi=False, repeat=1):
     base_X = [
         [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0],
         [0.0, 1.0, 0.0], [0.0, -1.0, 0.0],
         [0.0, 0.0, 1.0], [0.0, 0.0, -1.0],
     ]
     base_y = []
-    for c in (c1, c2, c3):
+    for c in coeffs:
         if multi:
-            base_y.extend([[c, 0.0], [-c, 0.0]])
+            base_y.extend([[float(c), 0.0], [-float(c), 0.0]])
         else:
-            base_y.extend([c, -c])
+            base_y.extend([float(c), -float(c)])
+    return base_X * repeat, base_y * repeat
 
+
+def sample(rng: random.Random):
+    model = rng.choice([
+        "elastic_net", "elastic_net", "elastic_net_cv",
+        "multitask_elastic_net", "multitask_elastic_net_cv",
+        "lasso", "lasso_cv", "linear_regression",
+    ])
+    multi = model in ("multitask_elastic_net", "multitask_elastic_net_cv")
+    rep = 2 if model.endswith("_cv") else rng.choice([1, 2])
+    alpha = rng.choice([0.5, 1.0, 1.5])
+    profile = rng.choice(["skewed", "skewed", "one_active", "two_above_mean", "all_zero"])
+    if profile == "skewed":
+        coeffs = [
+            round(3.0 * alpha + rng.uniform(9.0, 18.0), 2),
+            round(3.0 * alpha + rng.uniform(0.6, 2.0), 2),
+            round(3.0 * alpha + rng.uniform(0.1, 0.8), 2),
+        ]
+    elif profile == "one_active":
+        coeffs = [
+            round(3.0 * alpha + rng.uniform(4.0, 12.0), 2),
+            round(rng.uniform(0.2, 2.4 * alpha), 2),
+            round(rng.uniform(0.1, 2.0 * alpha), 2),
+        ]
+    elif profile == "two_above_mean":
+        hi = round(3.0 * alpha + rng.uniform(6.0, 10.0), 2)
+        mid = round(hi - rng.uniform(0.4, 1.2), 2)
+        coeffs = [hi, mid, round(rng.uniform(0.1, 2.0 * alpha), 2)]
+    else:
+        if model == "linear_regression":
+            coeffs = [4.0, 2.2, 1.0]
+        else:
+            coeffs = [round(rng.uniform(0.1, 2.2 * alpha), 2) for _ in range(3)]
+
+    X, y = _orth_data(coeffs, multi=multi, repeat=rep)
     enet_models = ("elastic_net", "elastic_net_cv", "multitask_elastic_net", "multitask_elastic_net_cv")
     if model in enet_models:
-        l1_ratio = rng.choice([1.0, 1, 0.9999999, 0.99999, 0.9999, 0.99, 0.5, 0.0])
+        l1_ratio = rng.choice([1.0, 1.0, 1, 0.999999, 0.99999, 0.9999, 0.99, 0.5])
     else:
         l1_ratio = None
-    alpha = rng.choice([0.2, 0.5, 1.0])
-    threshold = rng.choice([None, None, None, None, None, 1e-5, 0.25, "mean", "median"])
+    threshold = rng.choice([None, None, None, None, 1e-5, 0.25, "mean", "median"])
     prefit = rng.choice([False, True])
-    if prefit:
-        fn = rng.choice(["get_support", "transform"])
-    else:
-        fn = rng.choice(["fit", "fit_transform", "transform", "get_support"])
+    fn = rng.choice(["get_support", "transform"]) if prefit else rng.choice(["fit", "fit_transform", "transform", "get_support"])
 
     return {
         "model": model,
-        "X": base_X * rep,
-        "y": base_y * rep,
+        "X": X,
+        "y": y,
         "l1_ratio": l1_ratio,
         "alpha": alpha,
         "threshold": threshold,
@@ -55,7 +75,7 @@ def applies(p):
         return False
     if p["model"] not in ("elastic_net", "elastic_net_cv", "multitask_elastic_net", "multitask_elastic_net_cv"):
         return False
-    return math.isclose(float(p["l1_ratio"]), 1.0, rel_tol=1e-5, abs_tol=1e-8)
+    return abs(float(p["l1_ratio"]) - 1.0) <= 1e-8 + 1e-5
 
 
 def workaround(p):

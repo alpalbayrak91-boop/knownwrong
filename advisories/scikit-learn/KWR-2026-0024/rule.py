@@ -3,14 +3,19 @@ import random
 
 
 def sample(rng: random.Random):
-    dim = rng.randint(6, 8)
-    n = rng.randint(dim + 2, dim + 7)
     n_components = rng.choice([1, 1, 2, 3, 4, 5])
+    dim = rng.randint(max(2, n_components), 7)
+    n = rng.randint(dim + 2, dim + 5)
     init = rng.choice(["classical_mds", "classical_mds", "random"])
-    n_init = 1 if init == "classical_mds" else rng.choice([1, 2])
+    # n_init > 1 is also affected and fails silently without a distinguishing warning
+    n_init = rng.choice([1, 1, 2])
     fn = rng.choice(["fit", "fit_transform"])
     metric_mds = rng.choice([True, False])
-    metric = rng.choice(["euclidean", "manhattan", "precomputed"]) if n_components <= 3 else rng.choice(["euclidean", "precomputed"])
+    metric = (
+        rng.choice(["euclidean", "manhattan", "precomputed"])
+        if n_components <= 3 and dim >= n_components + 2
+        else rng.choice(["euclidean", "precomputed"])
+    )
     dtype = rng.choice(["float64", "float32", "int64", "list"])
     fit_init = rng.random() < 0.2
     return {

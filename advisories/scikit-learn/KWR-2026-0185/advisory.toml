@@ -1,14 +1,15 @@
 id = "KWR-2026-0185"
 package = "scikit-learn"
-title = "LinearRegression truncates singular values on dense float32 or float16 X when max(X.shape) * eps exceeds tol"
+title = "LinearRegression drops valid low-variance directions on dense float32 or float16 feature matrices"
 symbols = [
     "sklearn.linear_model.LinearRegression.fit",
     "sklearn.linear_model.LinearRegression.predict",
     "sklearn.linear_model.LinearRegression.score",
 ]
-condition = "Fitting dense LinearRegression (with positive=False, fit_intercept=True or False, weighted or unweighted, 1-D or 2-D y) on float32 or float16 X when max(X.shape) * eps(X.dtype) exceeds tol (default 1e-6) and the centered, weighted design matrix has a singular value ratio s_i / s_max between tol and max(X.shape) * eps(X.dtype)."
-consequence = "scipy.linalg.lstsq drops valid singular directions above tol, reducing rank_ and returning wrong coef_, intercept_, predictions, and R2 scores without warning; on 1.7 and 1.8, passing tol on dense data is also silently ignored."
-workaround = "Cast X (and y if float32 or float16) to float64 before calling fit, predict, and score."
+condition = "Fitting LinearRegression on a dense float32 or float16 feature matrix with positive=False when the larger matrix dimension times machine precision (over 9 rows or columns for float32, any multi-row float16 matrix) exceeds 1e-6 and the centered, weighted features have nearly collinear directions above 1e-6."
+consequence = "Nearly collinear but valid feature directions are treated as zero, lowering fitted rank_ and corrupting coefficients, intercepts, predictions, and R-squared scores without warning (on 1.7 and 1.8, passing a custom tol on dense inputs is also silently ignored, and 1.6 has no tol option)."
+workaround = "Convert the feature matrix (and the target array when stored in float32 or float16) to float64 before calling fit, predict, or score."
+limits = "Sparse inputs use an iterative solver with its own 1e-6 stopping tolerance and are unaffected; releases 1.4.0 through 1.5.2 are unaffected for positive=False but appear imprecise in release measurements because positive=True on nearly collinear float32 inputs lost precision in non-negative least squares."
 kind = "wrong numeric value"
 typical = "some"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/33032"

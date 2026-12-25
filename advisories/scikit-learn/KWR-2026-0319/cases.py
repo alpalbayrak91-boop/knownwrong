@@ -113,7 +113,7 @@ def expected(p):
     thr = p["threshold"]
     if thr is None:
         if m in ("lasso", "lasso_cv") or (
-            m in enet_models and math.isclose(float(p["l1_ratio"]), 1.0, rel_tol=1e-5, abs_tol=1e-8)
+            m in enet_models and (abs(float(p["l1_ratio"]) - 1.0) <= 1e-8 + 1e-5)
         ):
             t_val = 1e-5
         else:
@@ -137,5 +137,6 @@ def expected(p):
 
 def same(a, b):
     if isinstance(a, float) and isinstance(b, float):
-        return abs(a - b) <= 1e-5 * max(1.0, abs(a), abs(b))
+        # Tight relative tolerance without a 1e-5 floor so threshold_=0.0 never matches 1e-5
+        return abs(a - b) <= 1e-6 * max(1e-5, abs(a), abs(b))
     return a == b

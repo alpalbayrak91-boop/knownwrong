@@ -5,10 +5,10 @@ def sample(rng: random.Random):
     model = rng.choice(["bayes", "ard"])
     fi = rng.choice([True, True, False])
     dtype = rng.choice(["float64", "float32", "int64"])
-    d = rng.randint(1, 3)
-    n = rng.randint(d + 3, d + 6)
+    d = rng.randint(1, 4)
+    n = rng.randint(d + 3, d + 7)
     use_w = (model == "bayes") and rng.choice([False, True])
-    centered = rng.choice([False, True])
+    mode = rng.choice(["shifted", "shifted", "partial_shift", "ard_pruned", "centered"])
 
     if dtype == "int64":
         use_w = False
@@ -16,7 +16,12 @@ def sample(rng: random.Random):
         top = [[rng.randint(1, 5) for _ in range(d)] for _ in range(half)]
         bot = [[-row[j] for j in range(d)] for row in top]
         Xc = top + bot + ([[0] * d] if n % 2 == 1 else [])
-        shift = [0] * d if centered else [rng.choice([-40, -20, 20, 40]) for _ in range(d)]
+        if mode == "centered":
+            shift = [0] * d
+        elif mode == "partial_shift" and d >= 2:
+            shift = [rng.choice([-40, 20, 40]) if j == 0 else 0 for j in range(d)]
+        else:
+            shift = [rng.choice([-40, -20, 20, 40]) for _ in range(d)]
         X = [[Xc[i][j] + shift[j] for j in range(d)] for i in range(n)]
         weights = None
     else:
@@ -28,18 +33,25 @@ def sample(rng: random.Random):
         else:
             means = [sum(raw[i][j] for i in range(n)) / n for j in range(d)]
         Xc = [[raw[i][j] - means[j] for j in range(d)] for i in range(n)]
-        if centered:
+        if mode == "centered":
             X = Xc
+        elif mode == "partial_shift" and d >= 2:
+            shift = [rng.choice([-1.0, 1.0]) * round(rng.uniform(12.0, 45.0), 2) if j == 0 else 0.0 for j in range(d)]
+            X = [[Xc[i][j] + shift[j] for j in range(d)] for i in range(n)]
         else:
             shift = [rng.choice([-1.0, 1.0]) * round(rng.uniform(12.0, 45.0), 2) for _ in range(d)]
             X = [[Xc[i][j] + shift[j] for j in range(d)] for i in range(n)]
 
-    slopes = [rng.choice([-1.0, 1.0]) * rng.uniform(1.5, 3.5) for _ in range(d)]
-    intercept = rng.uniform(-5.0, 5.0) if fi else 0.0
-    y = [
-        round(intercept + sum(X[i][j] * slopes[j] for j in range(d)) + rng.uniform(-0.2, 0.2), 3)
-        for i in range(n)
-    ]
+    if mode == "ard_pruned" and model == "ard":
+        intercept = rng.uniform(-5.0, 5.0) if fi else 0.0
+        y = [round(intercept + rng.uniform(-0.15, 0.15), 3) for _ in range(n)]
+    else:
+        slopes = [rng.choice([-1.0, 1.0]) * rng.uniform(1.5, 3.5) for _ in range(d)]
+        intercept = rng.uniform(-5.0, 5.0) if fi else 0.0
+        y = [
+            round(intercept + sum(X[i][j] * slopes[j] for j in range(d)) + rng.uniform(-0.2, 0.2), 3)
+            for i in range(n)
+        ]
     delta = [rng.choice([-1.0, 1.0]) * round(rng.uniform(3.0, 15.0), 2) for _ in range(d)]
 
     return {

@@ -40,15 +40,16 @@ def _null_vector(X, fi, weights):
 
 def sample(rng: random.Random):
     fi = rng.choice([True, False])
+    copy_X = rng.choice([True, False])
     container = rng.choice(["float64", "float32", "int64", "list"])
     use_w = rng.choice([False, True])
-    if rng.random() < 0.5:
-        n = rng.randint(2, 5)
-        d = rng.randint(n + 1, n + 3)
+    if rng.random() < 0.55:
+        n = rng.randint(1, 5) if not fi else rng.randint(2, 5)
+        d = rng.randint(n + 1, n + 4)
         fn = rng.choice(["fit", "predict"]) if not fi else "fit"
     else:
-        d = rng.randint(2, 5)
-        n = rng.randint(d, d + 3)
+        d = rng.randint(1, 5)
+        n = rng.randint(max(2 if fi else 1, d), d + 3)
         fn = "fit"
 
     if container == "int64":
@@ -67,6 +68,7 @@ def sample(rng: random.Random):
         "X": X,
         "y": y,
         "fit_intercept": fi,
+        "copy_X": copy_X,
         "weights": weights,
         "container": container,
         "fn": fn,
@@ -85,7 +87,7 @@ def workaround(p):
     kind = p["container"]
     if kind == "list":
         dt = np.float64
-        X_in, y_in = p["X"], p["y"]
+        X_in, y_in = [row[:] for row in p["X"]], p["y"]
     elif kind == "float32":
         dt = np.float32
         X_in = np.asarray(p["X"], dtype=np.float32)
@@ -100,8 +102,11 @@ def workaround(p):
         y_in = np.asarray(p["y"], dtype=np.float64)
     sw = None if p["weights"] is None else np.asarray(p["weights"], dtype=dt)
 
-    reg = BayesianRidge(fit_intercept=p["fit_intercept"]).fit(X_in, y_in, sample_weight=sw)
     Xa = np.asarray(p["X"], dtype=dt).astype(np.float64)
+    X_fit = X_in.copy() if hasattr(X_in, "copy") else [row[:] for row in X_in]
+    reg = BayesianRidge(fit_intercept=p["fit_intercept"], copy_X=p.get("copy_X", True)).fit(
+        X_fit, y_in, sample_weight=sw
+    )
     d = Xa.shape[1]
     lam = float(reg.lambda_)
     alpha = float(reg.alpha_)

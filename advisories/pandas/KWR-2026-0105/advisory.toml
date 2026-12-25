@@ -1,6 +1,6 @@
 id = "KWR-2026-0105"
 package = "pandas"
-title = "DateOffset.rollback and subclasses with normalize=True step back a full period for non-midnight on-offset dates"
+title = "DateOffset.rollback with normalize=True steps back an extra period on non-midnight timestamps"
 symbols = [
     "pandas.tseries.offsets.DateOffset.rollback",
     "pandas.tseries.offsets.BusinessDay.rollback",
@@ -16,8 +16,8 @@ symbols = [
     "pandas.tseries.offsets.YearBegin.rollback",
     "pandas.tseries.offsets.YearEnd.rollback",
 ]
-condition = "rollback(dt) is called on a non-Tick DateOffset or offset subclass created with normalize=True, where dt has a nonzero time of day and dt.normalize() is already on the offset."
-consequence = "The rollback steps back by an entire offset period (such as a day, week, month, quarter, or year) instead of normalizing dt to midnight on the same date."
+condition = "You call rollback(dt) on a non-Tick DateOffset or calendar offset created with normalize=True, when dt has a nonzero time of day (even microseconds) and its calendar date already falls on the offset."
+consequence = "Instead of keeping the same date at midnight, rollback steps back by a full offset period (such as an extra day, week, month, quarter, or year)."
 workaround = "Normalize the timestamp first and call rollback without normalize=True, for example MonthBegin().rollback(dt.normalize())."
 kind = "wrong date or time"
 typical = "rare"

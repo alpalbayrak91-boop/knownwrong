@@ -68,7 +68,7 @@ def _singular_ratio_stdlib(p):
 
 
 def sample(rng: random.Random):
-    dtype = rng.choice(["float32", "float32", "float32", "float16", "float64", "int32", "list"])
+    dtype = rng.choice(["float32", "float32", "float32", "float32", "float16", "float16", "float64", "int32", "list"])
     fi = rng.choice([True, False])
     sparse_flag = (dtype in ("float32", "float64")) and (rng.random() < 0.15)
     positive = (not sparse_flag) and (rng.random() < 0.15)
@@ -82,12 +82,12 @@ def sample(rng: random.Random):
 
     wide = (not positive) and (dtype != "float16") and (rng.random() < 0.25)
     if dtype == "float16":
-        dim = rng.choice([35, 50, 65])
-        ratio = rng.choice([1.8e-2, 2.4e-2, 0.12, 0.35])
+        dim = rng.choice([20, 35, 50, 65])
+        ratio = rng.choice([1.8e-2, 2.4e-2, 2.4e-2, 0.12, 0.35])
         n, ncols = dim, 2
     else:
-        dim = rng.choice([40, 250, 1200, 3500, 5000])
-        ratio = rng.choice([5e-5, 1.5e-4, 3.5e-4, 1.2e-3, 1e-2, 0.2])
+        dim = rng.choice([8, 40, 250, 1200, 2500, 3500, 5000])
+        ratio = rng.choice([5e-5, 1.5e-4, 1.5e-4, 3.5e-4, 1.2e-3, 1e-2, 0.2]) if not sparse_flag else rng.choice([8e-5, 1.5e-4, 3.5e-4, 1e-2, 0.2])
         if wide:
             n = 3 if fi else 2
             ncols = dim

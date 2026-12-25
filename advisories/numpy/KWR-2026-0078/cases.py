@@ -1,5 +1,5 @@
 """numpy.matmul returns uninitialized values when BLAS GEMM receives a Fortran-strided
-output buffer in numpy 2.3.0 (PR #29179 fixed o_f_blasable vs o_transpose)."""
+output buffer in numpy 2.3.0, including broadcast batched products (PR #29179)."""
 
 
 def nested_arange(shape, start=0.0):
@@ -11,12 +11,32 @@ def nested_arange(shape, start=0.0):
     return [nested_arange(shape[1:], start + i * block) for i in range(shape[0])]
 
 
+def _shape(x):
+    s = []
+    cur = x
+    while isinstance(cur, list):
+        s.append(len(cur))
+        cur = cur[0] if cur else None
+    return tuple(s)
+
+
+def _bcast_batch(sa, sb):
+    ba, bb = sa[:-2], sb[:-2]
+    nd = max(len(ba), len(bb))
+    pa = (1,) * (nd - len(ba)) + ba
+    pb = (1,) * (nd - len(bb)) + bb
+    return tuple(max(x, y) for x, y in zip(pa, pb))
+
+
 def cases():
     small_a = [[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]]
     small_b = [[[1.0, 0.0], [0.0, 1.0]], [[2.0, 1.0], [1.0, 3.0]]]
     return [
         ("issue example: 3D float64, four batches, order='F'", True,
          {"a": nested_arange((4, 2, 3)), "b": nested_arange((4, 3, 5)),
+          "dtype": "float64", "order": "F", "out_kind": None, "f_inputs": False}),
+        ("broadcast 2D @ 3D float64, four batches, order='F'", True,
+         {"a": nested_arange((2, 3)), "b": nested_arange((4, 3, 5)),
           "dtype": "float64", "order": "F", "out_kind": None, "f_inputs": False}),
         ("2D float64 with row-strided Fortran out (no order='F')", True,
          {"a": nested_arange((2, 3)), "b": nested_arange((3, 5)),
@@ -69,7 +89,8 @@ def observed(p):
     if p["f_inputs"]:
         a = np.asfortranarray(a)
         b = np.asfortranarray(b)
-    out_shape = a.shape[:-2] + (a.shape[-2], b.shape[-1])
+    batch_shape = np.broadcast_shapes(a.shape[:-2], b.shape[:-2])
+    out_shape = batch_shape + (a.shape[-2], b.shape[-1])
     out_kind = p["out_kind"]
     if out_kind == "F":
         out = np.zeros(out_shape, dtype=dt, order="F")
@@ -91,14 +112,30 @@ def observed(p):
     return res.tolist()
 
 
+def _get_mat(arr, orig_batch, bcast_idx):
+    offset = len(bcast_idx) - len(orig_batch)
+    cur = arr
+    for axis_i, d in enumerate(orig_batch):
+        idx = 0 if d == 1 else bcast_idx[offset + axis_i]
+        cur = cur[idx]
+    return cur
+
+
 def expected(p):
     def mm2(ai, bi):
         m, k, n = len(ai), len(bi), len(bi[0])
         return [[sum(ai[r][j] * bi[j][c] for j in range(k)) for c in range(n)] for r in range(m)]
 
-    def rec(a, b):
-        if not isinstance(a[0][0], list):
-            return mm2(a, b)
-        return [rec(ai, bi) for ai, bi in zip(a, b)]
+    sa, sb = _shape(p["a"]), _shape(p["b"])
+    bshape = _bcast_batch(sa, sb)
+    if not bshape:
+        return _to_plain(mm2(p["a"], p["b"]), p["dtype"])
 
-    return _to_plain(rec(p["a"], p["b"]), p["dtype"])
+    def build(prefix, rem):
+        if not rem:
+            ai = _get_mat(p["a"], sa[:-2], prefix)
+            bi = _get_mat(p["b"], sb[:-2], prefix)
+            return mm2(ai, bi)
+        return [build(prefix + (i,), rem[1:]) for i in range(rem[0])]
+
+    return _to_plain(build((), bshape), p["dtype"])
