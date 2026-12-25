@@ -6,7 +6,7 @@
  "newest_measured": "2.2.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51676847274",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
  "releases": {
   "0.0.1": {
    "verdict": "broken",
@@ -1315,7 +1315,7 @@
    "name": "literal cum_sum over interleaved groups",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 2, 140349678500384, 0, 140349506981968, 16]",
+   "observed": "[1, 2, 140203645418016, 0, 140203471802448, 16]",
    "expected": "[1, 1, 1, 1, 1, 1]"
   },
   {
@@ -1329,7 +1329,7 @@
    "name": "aggregated first().cum_sum() over groups",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[7, 3, 140349678500384, 0, 140349507002368]",
+   "observed": "[7, 3, 140203645418016, 0, 140203448754240]",
    "expected": "[3, 3, 7, 7, 3]"
   },
   {

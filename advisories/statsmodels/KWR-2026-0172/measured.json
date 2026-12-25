@@ -6,7 +6,7 @@
  "newest_measured": "0.15.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689566887",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
  "releases": {
   "0.10.2": {
    "verdict": "missing",
@@ -109,14 +109,14 @@
    "name": "add, heuristic seasonal, period 4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[11.999999999999996, 5.000799999999996, 10.001299919999997, 20.000799790007996]",
+   "observed": "[11.999999999999993, 5.000799999999993, 10.001299919999994, 20.000799790007996]",
    "expected": "[20.0, 10.0, 5.0, 12.0]"
   },
   {
    "name": "mul, heuristic seasonal, period 4",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[11.999999999999995, 6.000099999999998, 8.000399986666666, 14.000349906668992]",
+   "observed": "[11.999999999999993, 6.000099999999997, 8.000399986666665, 14.00034990666899]",
    "expected": "[14.0, 8.0, 6.0, 12.0]"
   },
   {
@@ -154,7 +154,7 @@
    "name": "add, heuristic symmetric seasonal",
    "trigger": false,
    "outcome": "right",
-   "observed": "[12.999999999999996, 6.9999999999999964, 6.9999999999999964, 12.999999999999996]",
+   "observed": "[12.999999999999995, 6.999999999999995, 6.999999999999995, 12.999999999999995]",
    "expected": "[13.0, 7.0, 7.0, 13.0]",
    "warnings": [
     "RuntimeWarning: invalid value encountered in true_divide"

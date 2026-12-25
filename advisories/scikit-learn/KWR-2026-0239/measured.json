@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51725892847",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -174,24 +174,21 @@
    "name": "NMI 469 samples, geometric average returns 3.9921875",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "nan",
-   "expected": "0.0",
-   "warnings": [
-    "RuntimeWarning: invalid value encountered in sqrt"
-   ]
+   "observed": "3.9921875",
+   "expected": "0.0"
   },
   {
    "name": "NMI 469 samples, arithmetic average returns nonzero residual",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "1.1629904336596315e-13",
+   "observed": "1.1629904336595638e-13",
    "expected": "0.0"
   },
   {
    "name": "AMI 469 samples, min average exceeds 1.0",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-0.998046875",
+   "observed": "2.000179453792735",
    "expected": "0.0"
   },
   {

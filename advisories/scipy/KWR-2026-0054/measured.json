@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -255,7 +255,7 @@
    "name": "near miss: discrete bilinear, complex-dtype a and real-dtype q",
    "trigger": false,
    "outcome": "right",
-   "observed": "2.257280314240743e-16",
+   "observed": "2.231868554647719e-16",
    "expected": "0.0"
   },
   {
