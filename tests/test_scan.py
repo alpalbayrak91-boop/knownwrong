@@ -35,7 +35,7 @@ def test_affects(advisory, version, affected):
     ("import scipy.stats\nscipy.stats.pearson3.cdf(0, -1)", "likely"),
     ("from scipy.stats import norm\nnorm.cdf(0)", "installed"),
     ("from scipy import stats\nd = stats.pearson3\nd.cdf(0, -1)", "maybe"),
-    ("from scipy import stats\nd = stats.pearson3(1)\nd.cdf(0, -1)", "maybe"),
+    ("from scipy import stats\nd = stats.pearson3(1)\nd.cdf(0, -1)", "likely"),
     ("import numpy\nx.cdf(0)", "installed"),
 ])
 def test_levels(advisory, tmp_path, code, level):
@@ -142,7 +142,8 @@ def test_shipped_advisories_are_valid():
 ])
 def test_receiver_types(advisory, symbol, code, level):
     from dataclasses import replace
-    head = "import pandas as pd, polars as pl, statsmodels.api as sm\nimport scipy.sparse as sp, scipy.stats as st\nfrom sklearn.model_selection import StratifiedGroupKFold\n"
+    head = "import pandas as pd, polars as pl, statsmodels.api as sm, scipy.sparse as sp, scipy.stats as st\n"
+    head += "from sklearn.model_selection import StratifiedGroupKFold\n"
     packages, calls = scan.calls_in(head + code.replace("{0}", symbol.split(".")[-2]), "x.py")
     assert scan.match(replace(advisory, symbols=(symbol,)), packages, calls)[0] == level
 

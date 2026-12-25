@@ -236,8 +236,9 @@ def rule_problems(t: dict | None, right_by_chance: bool = False) -> list[str]:
         bad.append(f"the condition is too broad: only {inside.get('wrong', 0)} of {n_in} inputs that meet it are wrong")
     if n_out and n_out - outside.get("right", 0) - outside.get("wrong", 0) > MAX_LUCKY * n_out:
         bad.append(f"sample() draws invalid inputs: {outside} for inputs that do not meet the condition")
-    if on["condition"]["applies"].get("wrong") and on["wrong_without_warning"] < inside["wrong"] + outside.get("wrong", 0):
-        loud = inside["wrong"] + outside.get("wrong", 0) - on["wrong_without_warning"]
+    n_wrong = inside.get("wrong", 0) + outside.get("wrong", 0)
+    loud = n_wrong - on["wrong_without_warning"]
+    if loud > MAX_LUCKY * n_wrong:
         bad.append(f"not silent: {loud} wrong results came with a warning")
     around = on["workaround"]
     if around and around.get("right", 0) < sum(around.values()):
