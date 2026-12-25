@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 193
+     "wrong": 136
     },
     "other": {
-     "right": 207
+     "right": 264
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 193
+    "right": 136
    },
-   "wrong_without_warning": 193
+   "wrong_without_warning": 136
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 193
+     "right": 136
     },
     "other": {
-     "right": 207
+     "right": 264
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "60998.78057327172",
-     "observed": "60998.78057327172",
+     "expected": "51139.46448497195",
+     "observed": "51139.46448497195",
      "outcome": "right",
-     "payload": "{'func': 'mean', 'M': 423499, 'n': 321313, 'N': 80398}"
+     "payload": "{'func': 'stats', 'M': 781472, 'n': 577090, 'N': 69251}"
     },
     {
      "applies": true,
-     "expected": "11072.761007920515",
-     "observed": "11072.761007920515",
+     "expected": "2091060864.6346238",
+     "observed": "2091060864.6346238",
      "outcome": "right",
-     "payload": "{'func': 'stats', 'M': 400984, 'n': 370000, 'N': 12000}"
+     "payload": "{'func': 'moment2', 'M': 93931, 'n': 80522, 'N': 53343}"
     },
     {
      "applies": true,
-     "expected": "79566.01284213093",
-     "observed": "79566.01284213093",
+     "expected": "17226.416954571792",
+     "observed": "17226.41695457179",
      "outcome": "right",
-     "payload": "{'func': 'moment', 'M': 237811, 'n': 231960, 'N': 81573}"
+     "payload": "{'func': 'moment', 'M': 372808, 'n': 88942, 'N': 72206}"
     },
     {
      "applies": true,
-     "expected": "282033.4425516252",
-     "observed": "282033.4425516252",
+     "expected": "125372.99271605606",
+     "observed": "125372.99271605606",
      "outcome": "right",
-     "payload": "{'func': 'moment', 'M': 453703, 'n': 286846, 'N': 446091}"
+     "payload": "{'func': 'moment', 'M': 554370, 'n': 501932, 'N': 138471}"
     },
     {
      "applies": true,
-     "expected": "230747.32471736457",
-     "observed": "230747.32471736457",
+     "expected": "36691.17792071343",
+     "observed": "36691.177920713424",
      "outcome": "right",
-     "payload": "{'func': 'moment', 'M': 595909, 'n': 465935, 'N': 295115}"
+     "payload": "{'func': 'stats', 'M': 117069, 'n': 73452, 'N': 58479}"
     },
     {
      "applies": true,
-     "expected": "108538.86710685433",
-     "observed": "108538.86710685433",
+     "expected": "28668.902905428404",
+     "observed": "28668.902905428404",
      "outcome": "right",
-     "payload": "{'func': 'moment', 'M': 424213, 'n': 246782, 'N': 186576}"
+     "payload": "{'func': 'moment', 'M': 149823, 'n': 98256, 'N': 43715}"
     }
    ],
    "workaround": {
-    "right": 193
+    "right": 136
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "11384.6154\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }

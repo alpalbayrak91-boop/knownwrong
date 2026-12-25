@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 146
+     "wrong": 167
     },
     "other": {
-     "right": 254
+     "right": 233
     }
    },
    "python": "3.14.11",
@@ -16,14 +16,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 146
+    "right": 167
    },
-   "wrong_without_warning": 146
+   "wrong_without_warning": 167
   },
   "example": {
    "ok": true,
    "output": "10000\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }

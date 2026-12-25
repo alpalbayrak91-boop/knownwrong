@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 162
+     "wrong": 169
     },
     "other": {
-     "right": 238
+     "right": 231
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 162
+    "right": 169
    },
-   "wrong_without_warning": 162
+   "wrong_without_warning": 169
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 162
+     "right": 169
     },
     "other": {
-     "right": 238
+     "right": 231
     }
    },
    "python": "3.9.25",
@@ -46,46 +46,46 @@
      "expected": "-inf",
      "observed": "-inf",
      "outcome": "right",
-     "payload": "{'func': 'logpdf', 'x': -10.4071, 'skew': 10.8718, 'loc': 0.56, 'scale': 2.64}"
+     "payload": "{'func': 'logpdf', 'x': -2.140650637244163, 'skew': 8.4554, 'loc': 0.0, 'scale': 1.0}"
     },
     {
      "applies": true,
-     "expected": "[1.7419373447293773, 0.0001]",
-     "observed": "[1.7419373447293771, 0.0001]",
+     "expected": "[-1.8831006000686805, 0.0001]",
+     "observed": "[-1.883100600064756, 0.0001]",
      "outcome": "right",
-     "payload": "{'func': 'entropy', 'skew': 2.0, 'loc': 4.73, 'scale': 2.1}"
+     "payload": "{'func': 'expect_window', 'skew': 1.17, 'loc': 0.28, 'scale': 3.13, 'lo': -2.789, 'hi': -0.044}"
     },
     {
      "applies": true,
-     "expected": "0.4704563791618754",
-     "observed": "0.470456379161868",
+     "expected": "[-2.0940762055058433, 0.0001]",
+     "observed": "[-2.0940762055061075, 0.0001]",
      "outcome": "right",
-     "payload": "{'func': 'cdf', 'x': -0.0721, 'skew': -0.0122, 'loc': 0.0, 'scale': 1.0}"
+     "payload": "{'func': 'expect_window', 'skew': 0.57, 'loc': 0.0, 'scale': 1.0, 'lo': -4.647, 'hi': -1.913}"
     },
     {
      "applies": true,
-     "expected": "0.0",
-     "observed": "0.0",
+     "expected": "0.04289198831515445",
+     "observed": "0.04289198831515462",
      "outcome": "right",
-     "payload": "{'func': 'logcdf', 'x': 3.1825, 'skew': -1.1844, 'loc': 0.0, 'scale': 1.0}"
-    },
-    {
-     "applies": true,
-     "expected": "0.0",
-     "observed": "0.0",
-     "outcome": "right",
-     "payload": "{'func': 'pdf', 'x': 17.3863, 'skew': -2.0, 'loc': 2.97, 'scale': 3.3}"
+     "payload": "{'func': 'sf', 'x': 1.655, 'skew': -0.1887, 'loc': 0.0, 'scale': 1.0}"
     },
     {
      "applies": true,
      "expected": "-inf",
      "observed": "-inf",
      "outcome": "right",
-     "payload": "{'func': 'logpdf', 'x': 196.7556, 'skew': -0.0409, 'loc': -0.68, 'scale': 3.91}"
+     "payload": "{'func': 'logpdf', 'x': -19.9687, 'skew': 0.1439, 'loc': -3.31, 'scale': 1.14}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'func': 'cdf', 'x': -2.5773, 'skew': 4.1805, 'loc': 0.0, 'scale': 1.0}"
     }
    ],
    "workaround": {
-    "right": 162
+    "right": 169
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "P(peak below 250)  = 0.1030\nP(peak above 600)  = 0.0620\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }

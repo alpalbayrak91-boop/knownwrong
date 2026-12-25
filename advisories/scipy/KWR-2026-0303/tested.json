@@ -5,20 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 127
+     "right": 9,
+     "wrong": 114
     },
     "other": {
-     "right": 273
+     "right": 277
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "6.783561667347489e-07",
+     "observed": "6.783563554796089e-07",
+     "outcome": "right",
+     "payload": "{'func': 'j0', 'x': 1362194044503.9492}"
+    },
+    {
+     "applies": true,
+     "expected": "4.064452543228746e-07",
+     "observed": "4.06444272660713e-07",
+     "outcome": "right",
+     "payload": "{'func': 'yn0', 'x': 1771032473980.3647}"
+    },
+    {
+     "applies": true,
+     "expected": "-2.9760756470328847e-07",
+     "observed": "-2.975919258359739e-07",
+     "outcome": "right",
+     "payload": "{'func': 'y0', 'x': 6864210875034.651}"
+    },
+    {
+     "applies": true,
+     "expected": "-2.0355134856737135e-07",
+     "observed": "-2.035605039353915e-07",
+     "outcome": "right",
+     "payload": "{'func': 'j1', 'x': 15305507023035.787}"
+    },
+    {
+     "applies": true,
+     "expected": "-3.685314774035998e-07",
+     "observed": "-3.685304965805467e-07",
+     "outcome": "right",
+     "payload": "{'func': 'j0', 'x': 1930623470702.1987}"
+    },
+    {
+     "applies": true,
+     "expected": "2.624657936670369e-07",
+     "observed": "2.624644410603204e-07",
+     "outcome": "right",
+     "payload": "{'func': 'yn0', 'x': 1454441226946.5835}"
+    }
+   ],
    "workaround": {
-    "right": 127
+    "right": 123
    },
-   "wrong_without_warning": 127
+   "wrong_without_warning": 114
   },
   "example": {
    "ok": true,
@@ -31,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 127
+     "right": 123
     },
     "other": {
-     "right": 273
+     "right": 277
     }
    },
    "python": "3.14.11",
@@ -43,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "-2.4252454031827274e-12",
-     "observed": "-2.4252454031827274e-12",
+     "expected": "2.6946461345304057e-09",
+     "observed": "2.694646134530406e-09",
      "outcome": "right",
-     "payload": "{'func': 'jv0', 'x': -4.395333770083281e+18}"
+     "payload": "{'func': 'j1', 'x': 3.743842054484504e+16}"
     },
     {
      "applies": true,
-     "expected": "7.131092813574063e-10",
-     "observed": "7.131092813574064e-10",
+     "expected": "-1.3415367009678637e-10",
+     "observed": "-1.3415367009678637e-10",
      "outcome": "right",
-     "payload": "{'func': 'jv1', 'x': -9.596721024213476e+17}"
+     "payload": "{'func': 'jv0', 'x': 3.5201916222072553e+19}"
     },
     {
      "applies": true,
-     "expected": "-1.2750466390241285e-09",
-     "observed": "-1.2750466390241287e-09",
+     "expected": "-3.451708254452769e-08",
+     "observed": "-3.451708254452768e-08",
      "outcome": "right",
-     "payload": "{'func': 'j1', 'x': 5348837262609685.0}"
+     "payload": "{'func': 'j0', 'x': -246343460713882.3}"
     },
     {
      "applies": true,
-     "expected": "-3.8795308688324627e-10",
-     "observed": "-3.8795308688324627e-10",
+     "expected": "8.899206281923642e-09",
+     "observed": "8.89920628192364e-09",
      "outcome": "right",
-     "payload": "{'func': 'yv0', 'x': 2.6256695695235274e+17}"
+     "payload": "{'func': 'jn0', 'x': 4245757521986407.5}"
     },
     {
      "applies": true,
-     "expected": "7.292555503866932e-11",
-     "observed": "7.292555503866934e-11",
+     "expected": "5.535854426109555e-10",
+     "observed": "5.535854426109556e-10",
      "outcome": "right",
-     "payload": "{'func': 'yv0', 'x': 1.5849876876415017e+18}"
+     "payload": "{'func': 'j1', 'x': 2.625569375825943e+17}"
     },
     {
      "applies": true,
-     "expected": "2.1595893680467754e-09",
-     "observed": "2.1595893680467754e-09",
+     "expected": "-1.045819671214783e-11",
+     "observed": "-1.045819671214783e-11",
      "outcome": "right",
-     "payload": "{'func': 'j1', 'x': 1.1124514414059275e+17}"
+     "payload": "{'func': 'yn0', 'x': 9.56832744016926e+18}"
     }
    ],
    "workaround": {
-    "right": 127
+    "right": 123
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +138,5 @@
    "output": "8.661428e-10\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }

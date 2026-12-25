@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 66
+     "wrong": 94
     },
     "other": {
-     "right": 334
+     "right": 306
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 66
+    "right": 94
    },
-   "wrong_without_warning": 66
+   "wrong_without_warning": 94
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 66
+     "right": 94
     },
     "other": {
-     "right": 334
+     "right": 306
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "1.2310867059346173",
-     "observed": "1.2310867059346142",
+     "expected": "0.9787523211148005",
+     "observed": "0.9787523211148024",
      "outcome": "right",
-     "payload": "{'a': 0.05983984053397566, 'b': 1.0, 'x': 0.02054010321465684}"
+     "payload": "{'a': -0.0016129155334117247, 'b': 1.0, 'x': 1.8851465981286196e-06}"
     },
     {
      "applies": true,
-     "expected": "1.4376765565665321",
-     "observed": "1.4376765565665313",
+     "expected": "1.7400894124145847",
+     "observed": "1.7400894124145854",
      "outcome": "right",
-     "payload": "{'a': 0.10590383033715015, 'b': 1.0, 'x': 0.01544328590666859}"
+     "payload": "{'a': 0.2255916917043939, 'b': 1.0, 'x': 0.03127442687213922}"
     },
     {
      "applies": true,
-     "expected": "0.8087319648333031",
-     "observed": "0.8087319648333038",
+     "expected": "0.9892285600612654",
+     "observed": "0.9892285600612656",
      "outcome": "right",
-     "payload": "{'a': -0.04124777386323578, 'b': 1.0, 'x': 0.009603602820342338}"
+     "payload": "{'a': -0.0018769828522253525, 'b': 1.0, 'x': 0.0032146765933528513}"
     },
     {
      "applies": true,
-     "expected": "1.5966565463917204",
-     "observed": "1.5966565463917188",
+     "expected": "1.783028973676248",
+     "observed": "1.783028973676244",
      "outcome": "right",
-     "payload": "{'a': 0.17066247506362212, 'b': 1.0, 'x': 0.026948279960316495}"
+     "payload": "{'a': 0.2489660730170404, 'b': 1.0, 'x': 0.03461769792786917}"
     },
     {
      "applies": true,
-     "expected": "1.4266405539831841",
-     "observed": "1.4266405539831841",
+     "expected": "0.8009651156519247",
+     "observed": "0.8009651156519269",
      "outcome": "right",
-     "payload": "{'a': 0.12077294108363652, 'b': 1.0, 'x': 0.02713630680561177}"
+     "payload": "{'a': -0.025534182076661003, 'b': 1.0, 'x': 0.0003911966725944456}"
     },
     {
      "applies": true,
-     "expected": "0.5870549314255946",
-     "observed": "0.5870549314255937",
+     "expected": "1.5803168185179346",
+     "observed": "1.5803168185179368",
      "outcome": "right",
-     "payload": "{'a': -0.07905091578074641, 'b': 1.0, 'x': 0.005106472100532642}"
+     "payload": "{'a': 0.16700573365007435, 'b': 1.0, 'x': 0.027585076988373602}"
     }
    ],
    "workaround": {
-    "right": 66
+    "right": 94
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "1.459\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }

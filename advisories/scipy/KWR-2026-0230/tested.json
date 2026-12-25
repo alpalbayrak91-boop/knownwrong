@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 100
+     "wrong": 101
     },
     "other": {
-     "right": 300
+     "right": 299
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 100
+    "right": 101
    },
-   "wrong_without_warning": 100
+   "wrong_without_warning": 101
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 100
+     "right": 101
     },
     "other": {
-     "right": 300
+     "right": 299
     }
    },
    "python": "3.10.22",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.9437033133735769",
-     "observed": "0.9437033133735766",
+     "expected": "1.3907085388025922e-05",
+     "observed": "1.3907085388025922e-05",
      "outcome": "right",
-     "payload": "{'table': [[198, 200], [200, 200]], 'alternative': 'two-sided'}"
+     "payload": "{'table': [[53, 54], [44, 8]], 'alternative': 'two-sided'}"
     },
     {
      "applies": true,
-     "expected": "0.946792355573053",
-     "observed": "0.9467923555730529",
+     "expected": "0.13558755687251087",
+     "observed": "0.13558755687251084",
      "outcome": "right",
-     "payload": "{'table': [[224, 224], [222, 224]], 'alternative': 'two-sided'}"
-    },
-    {
-     "applies": true,
-     "expected": "0.9228168796033229",
-     "observed": "0.9228168796033227",
-     "outcome": "right",
-     "payload": "{'table': [[106, 106], [104, 106]], 'alternative': 'two-sided'}"
-    },
-    {
-     "applies": true,
-     "expected": "0.9532168366598242",
-     "observed": "0.9532168366598237",
-     "outcome": "right",
-     "payload": "{'table': [[290, 290], [288, 290]], 'alternative': 'two-sided'}"
+     "payload": "{'table': [[104, 25], [41, 17]], 'alternative': 'two-sided'}"
     },
     {
      "applies": true,
      "expected": "0.9209451268660963",
      "observed": "0.9209451268660959",
      "outcome": "right",
-     "payload": "{'table': [[99, 101], [101, 101]], 'alternative': 'two-sided'}"
+     "payload": "{'table': [[101, 101], [99, 101]], 'alternative': 'two-sided'}"
     },
     {
      "applies": true,
-     "expected": "0.93504066330051",
-     "observed": "0.9350406633005093",
+     "expected": "0.9242221761090852",
+     "observed": "0.9242221761090849",
      "outcome": "right",
-     "payload": "{'table': [[148, 150], [150, 150]], 'alternative': 'two-sided'}"
+     "payload": "{'table': [[110, 110], [108, 110]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "6.031017834367618e-21",
+     "observed": "6.031017834367619e-21",
+     "outcome": "right",
+     "payload": "{'table': [[80, 4], [28, 65]], 'alternative': 'two-sided'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9205541652396583",
+     "observed": "0.9205541652396579",
+     "outcome": "right",
+     "payload": "{'table': [[98, 100], [100, 100]], 'alternative': 'two-sided'}"
     }
    ],
    "workaround": {
-    "right": 100
+    "right": 101
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "0.956678\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }

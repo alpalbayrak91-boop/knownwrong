@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 81
+     "wrong": 134
     },
     "other": {
-     "right": 319
+     "right": 266
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 81
+    "right": 134
    },
-   "wrong_without_warning": 81
+   "wrong_without_warning": 134
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 81
+     "right": 134
     },
     "other": {
-     "right": 319
+     "right": 266
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "1.5811388300841898",
-     "observed": "1.5811388492584229",
+     "expected": "0.7071067811865476",
+     "observed": "0.7071067690849304",
      "outcome": "right",
-     "payload": "{'func': 'p', 'n': 2, 'm': 0, 'x': 1.0, 'norm': True, 'diff_n': 2, 'bc': 2, 'dtype': 'float32'}"
-    },
-    {
-     "applies": true,
-     "expected": "2.1213203435596424",
-     "observed": "2.1213203435596424",
-     "outcome": "right",
-     "payload": "{'func': 'p', 'n': 4, 'm': 0, 'x': 1.0, 'norm': True, 'diff_n': 1, 'bc': 2, 'dtype': 'float64'}"
-    },
-    {
-     "applies": true,
-     "expected": "2.7386127875258306",
-     "observed": "2.7386128902435303",
-     "outcome": "right",
-     "payload": "{'func': 'p_all', 'n': 7, 'm': 0, 'x': 1.0, 'norm': True, 'diff_n': 1, 'bc': 3, 'dtype': 'float32'}"
-    },
-    {
-     "applies": true,
-     "expected": "2.5495097567963922",
-     "observed": "2.5495097567963922",
-     "outcome": "right",
-     "payload": "{'func': 'p', 'n': 6, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 2, 'bc': 3, 'dtype': 'complex128'}"
-    },
-    {
-     "applies": true,
-     "expected": "-1.8708286933869707",
-     "observed": "-1.8708286933869707",
-     "outcome": "right",
-     "payload": "{'func': 'p_all', 'n': 3, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 2, 'bc': 3, 'dtype': 'complex128'}"
+     "payload": "{'func': 'p', 'n': 0, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 0, 'bc': 2, 'dtype': 'float32'}"
     },
     {
      "applies": true,
      "expected": "2.9154759474226504",
-     "observed": "2.9154759474226504",
+     "observed": "2.915475845336914",
      "outcome": "right",
-     "payload": "{'func': 'p_all', 'n': 8, 'm': 0, 'x': 1.0, 'norm': True, 'diff_n': 0, 'bc': 2, 'dtype': 'float64'}"
+     "payload": "{'func': 'p_all', 'n': 8, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 2, 'bc': 2, 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "3.5355339059327378",
+     "observed": "3.5355339059327378",
+     "outcome": "right",
+     "payload": "{'func': 'p', 'n': 12, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 2, 'bc': 3, 'dtype': 'complex128'}"
+    },
+    {
+     "applies": true,
+     "expected": "-2.7386127875258306",
+     "observed": "-2.7386128902435303",
+     "outcome": "right",
+     "payload": "{'func': 'p_all', 'n': 7, 'm': 0, 'x': -1.0, 'norm': True, 'diff_n': 2, 'bc': 3, 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.9154759474226504",
+     "observed": "2.915475845336914",
+     "outcome": "right",
+     "payload": "{'func': 'p_all', 'n': 8, 'm': 0, 'x': -0.9999999725018363, 'norm': True, 'diff_n': 0, 'bc': 3, 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "2.9154759474226504",
+     "observed": "2.915475845336914",
+     "outcome": "right",
+     "payload": "{'func': 'p_all', 'n': 8, 'm': 0, 'x': -0.9999999758916129, 'norm': True, 'diff_n': 2, 'bc': 2, 'dtype': 'float32'}"
     }
    ],
    "workaround": {
-    "right": 81
+    "right": 134
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[1.5811, 0.3953, -0.7906, 0.3953, 1.5811]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
 }
