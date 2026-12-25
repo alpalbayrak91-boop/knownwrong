@@ -5,20 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 127
+     "right": 12,
+     "wrong": 119
     },
     "other": {
-     "right": 273
+     "right": 269
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "0.49999976562500037",
+     "observed": "0.500000234375",
+     "outcome": "right",
+     "payload": "{'x': [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], 'y': [0.999999, 1.000001, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0], 'alt': 'less', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.5000000234374997",
+     "observed": "0.49999997656249984",
+     "outcome": "right",
+     "payload": "{'x': [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], 'y': [0.9999999, 1.0000001, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0], 'alt': 'greater', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.49999997656250034",
+     "observed": "0.5000000234375002",
+     "outcome": "right",
+     "payload": "{'x': [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], 'y': [0.9999999, 1.0000001, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0], 'alt': 'less', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.49999998167114046",
+     "observed": "0.5000000183288572",
+     "outcome": "right",
+     "payload": "{'x': [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], 'y': [0.9999999, 1.0000001, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0], 'alt': 'less', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.4999997500000001",
+     "observed": "0.50000025",
+     "outcome": "right",
+     "payload": "{'x': [1.0, -1.0, 1.0, -1.0], 'y': [0.999999, 1.000001, -1.0, -1.0], 'alt': 'less', 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.5000002343749996",
+     "observed": "0.49999976562500004",
+     "outcome": "right",
+     "payload": "{'x': [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], 'y': [0.999999, 1.000001, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0], 'alt': 'greater', 'dtype': 'float64'}"
+    }
+   ],
    "workaround": {
-    "right": 127
+    "right": 131
    },
-   "wrong_without_warning": 127
+   "wrong_without_warning": 119
   },
   "example": {
    "ok": true,
@@ -31,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 127
+     "right": 131
     },
     "other": {
-     "right": 273
+     "right": 269
     }
    },
    "python": "3.11.18",
@@ -43,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.3781522593672942",
-     "observed": "0.3781522593672945",
+     "expected": "0.4039458913372025",
+     "observed": "0.40394589133720255",
      "outcome": "right",
-     "payload": "{'x': [-0.091, -1.01, 3.032], 'y': [5.774, -8.123, -9.433], 'alt': 'less'}"
+     "payload": "{'x': [-15, -15, -15, 5, 2], 'y': [-15, 15, 13, -3, 6], 'alt': 'less', 'dtype': 'int32'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9530835176227633",
+     "observed": "0.9530835176227633",
+     "outcome": "right",
+     "payload": "{'x': [6.25, -6.0, 6.5, 7.75, -3.5, 3.5, -8.25, 5.25], 'y': [1.5, 8.0, 7.5, -3.75, 6.0, 3.0, 5.5, 1.25], 'alt': 'greater', 'dtype': 'float32'}"
+    },
+    {
+     "applies": true,
+     "expected": "0.14738788447964235",
+     "observed": "0.14738788447964227",
+     "outcome": "right",
+     "payload": "{'x': [-6, -13, -10, -10, -7], 'y': [1, 15, -10, 6, -7], 'alt': 'less', 'dtype': 'int32'}"
     },
     {
      "applies": true,
      "expected": "1.0",
      "observed": "1.0",
      "outcome": "right",
-     "payload": "{'x': [1, 2, 3, 4], 'y': [4, 3, 2, 1], 'alt': 'greater'}"
+     "payload": "{'x': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'y': [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1], 'alt': 'greater'}"
     },
     {
      "applies": true,
-     "expected": "1.0",
-     "observed": "1.0",
+     "expected": "0.46868444637190143",
+     "observed": "0.4686844463719011",
      "outcome": "right",
-     "payload": "{'x': [1, 2, 3, 4, 5], 'y': [5, 4, 3, 2, 1], 'alt': 'greater', 'dtype': 'float32'}"
+     "payload": "{'x': [6, 3, 10, -5, 6, 5, -2, -14], 'y': [8, -6, -11, 15, -9, 13, -14, -6], 'alt': 'less', 'dtype': 'int32'}"
     },
     {
      "applies": true,
-     "expected": "0.8622706616825285",
-     "observed": "0.8622706616825284",
+     "expected": "0.0",
+     "observed": "0.0",
      "outcome": "right",
-     "payload": "{'x': [-1, 2, 0], 'y': [3, -4, -2], 'alt': 'greater', 'dtype': 'int64'}"
-    },
-    {
-     "applies": true,
-     "expected": "0.20339858809966715",
-     "observed": "0.20339858809966727",
-     "outcome": "right",
-     "payload": "{'x': [-6.669, 0.764, -4.64, -3.355], 'y': [0.118, -4.894, -3.223, -7.722], 'alt': 'less'}"
-    },
-    {
-     "applies": true,
-     "expected": "0.7561228541777002",
-     "observed": "0.7561228541777002",
-     "outcome": "right",
-     "payload": "{'x': [-4, 10, 0], 'y': [-9, -10, -10], 'alt': 'greater', 'dtype': 'int64'}"
+     "payload": "{'x': [1, 2, 3, 4, 5], 'y': [5, 4, 3, 2, 1], 'alt': 'less'}"
     }
    ],
    "workaround": {
-    "right": 127
+    "right": 131
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +138,5 @@
    "output": "r=-0.997, one-sided p=7.707e-06\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
 }

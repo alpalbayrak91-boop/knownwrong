@@ -85,8 +85,8 @@
   },
   "example": {
    "ok": false,
-   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0259/example.py\", line 8, in <module>\n    long_orders = orders.melt(id_vars=\"order_id\", var_name=\"order_id\")\n  File \"/tmp/kw-45qpfpwh/env/lib/python3.14/site-packages/pandas/core/frame.py\", line 14732, in melt\n    return melt(\n           ~~~~^\n        self,\n        ^^^^^\n    ...<5 lines>...\n        ignore_index=ignore_index,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).__finalize__(self, method=\"melt\")\n    ^\n  File \"/tmp/kw-45qpfpwh/env/lib/python3.14/site-packages/pandas/core/reshape/melt.py\", line 249, in melt\n    raise ValueError(f\"melt output columns cannot contain duplicate names: {dups}\")\nValueError: melt output columns cannot contain duplicate names: ['order_id']\n"
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/pandas/KWR-2026-0259/example.py\", line 8, in <module>\n    long_orders = orders.melt(id_vars=\"order_id\", var_name=\"order_id\")\n  File \"/tmp/kw-rke73x3r/env/lib/python3.14/site-packages/pandas/core/frame.py\", line 14732, in melt\n    return melt(\n           ~~~~^\n        self,\n        ^^^^^\n    ...<5 lines>...\n        ignore_index=ignore_index,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).__finalize__(self, method=\"melt\")\n    ^\n  File \"/tmp/kw-rke73x3r/env/lib/python3.14/site-packages/pandas/core/reshape/melt.py\", line 249, in melt\n    raise ValueError(f\"melt output columns cannot contain duplicate names: {dups}\")\nValueError: melt output columns cannot contain duplicate names: ['order_id']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
 }

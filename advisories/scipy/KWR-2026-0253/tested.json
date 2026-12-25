@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 106
+     "wrong": 94
     },
     "other": {
-     "right": 294
+     "right": 306
     }
    },
    "python": "3.14.11",
@@ -16,14 +16,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 106
+    "right": 94
    },
-   "wrong_without_warning": 106
+   "wrong_without_warning": 94
   },
   "example": {
    "ok": true,
    "output": "weighted quantile = 20.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
 }

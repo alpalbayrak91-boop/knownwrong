@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 5,
-     "wrong": 109
+     "right": 14,
+     "wrong": 122
     },
     "other": {
-     "right": 286
+     "right": 264
     }
    },
    "python": "3.10.22",
@@ -18,44 +18,51 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "4.796184155105623e-14",
-     "observed": "0.0",
+     "expected": "0.9999666215837545",
+     "observed": "0.9999525159037316",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 19.01, 'b': 20.75, 'x': 19.505000000000003, 'loc': 10.0, 'scale': 0.5}"
+     "payload": "{'fn': 'sf', 'a': -10.54, 'b': -7.13, 'x': 78.91584691648337, 'loc': 100.0, 'scale': 2.5}"
     },
     {
      "applies": true,
-     "expected": "0.8499678757071931",
-     "observed": "0.8499386339698412",
+     "expected": "0.61484949992377",
+     "observed": "0.6147753476883536",
      "outcome": "right",
-     "payload": "{'fn': 'sf', 'a': -8.23, 'b': -7.21, 'x': -12.46373304912187, 'loc': -5.0, 'scale': 1.0}"
+     "payload": "{'fn': 'cdf', 'a': 6.382, 'b': 6.3821, 'x': 16.382061477392966, 'loc': 10.0, 'scale': 1.0}"
     },
     {
      "applies": true,
-     "expected": "0.990280382397653",
-     "observed": "0.9902331801117267",
+     "expected": "0.9919778282804748",
+     "observed": "0.9918833036788908",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 7.29, 'b': 8.36, 'x': -1.0560827805803927, 'loc': -5.0, 'scale': 0.5}"
+     "payload": "{'fn': 'cdf', 'a': 7.15, 'b': 8.06, 'x': 103.88606025653303, 'loc': 100.0, 'scale': 0.5}"
     },
     {
      "applies": true,
-     "expected": "0.9824096391493705",
-     "observed": "0.9824330856012732",
+     "expected": "0.22969685340639623",
+     "observed": "0.22969042247136812",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 7.23, 'b': 10.8, 'x': 103.87997685194303, 'loc': 100.0, 'scale': 0.5}"
+     "payload": "{'fn': 'cdf', 'a': 6.382, 'b': 6.384, 'x': 1.3824571402011614, 'loc': -5.0, 'scale': 1.0}"
     },
     {
      "applies": true,
-     "expected": "3.5876326920707115e-14",
-     "observed": "0.0",
+     "expected": "0.6456496319475299",
+     "observed": "0.6456242744920077",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 14.17, 'b': 16.18, 'x': 24.17, 'loc': 10.0, 'scale': 1.0}"
+     "payload": "{'fn': 'cdf', 'a': 5.788, 'b': 5.7881, 'x': 105.78806455834169, 'loc': 100.0, 'scale': 1.0}"
+    },
+    {
+     "applies": true,
+     "expected": "0.1479001980852589",
+     "observed": "0.14793537860374426",
+     "outcome": "right",
+     "payload": "{'fn': 'cdf', 'a': 6.383, 'b': 6.385, 'x': -1.808352901912007, 'loc': -5.0, 'scale': 0.5}"
     }
    ],
    "workaround": {
-    "right": 114
+    "right": 136
    },
-   "wrong_without_warning": 109
+   "wrong_without_warning": 122
   },
   "example": {
    "ok": true,
@@ -68,10 +75,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 114
+     "right": 136
     },
     "other": {
-     "right": 286
+     "right": 264
     }
    },
    "python": "3.10.22",
@@ -80,49 +87,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.9999872483863871",
-     "observed": "0.9999872483863848",
+     "expected": "0.9999999984852781",
+     "observed": "0.9999999984852934",
      "outcome": "right",
-     "payload": "{'fn': 'sf', 'a': -11.16, 'b': -7.73, 'x': -14.05454426811337, 'loc': -5.0, 'scale': 1.0}"
+     "payload": "{'fn': 'cdf', 'a': 30.0, 'b': 30.91, 'x': 130.6687282423834, 'loc': 100.0, 'scale': 1.0}"
     },
     {
      "applies": true,
-     "expected": "0.9991228331289748",
-     "observed": "0.9991228331289703",
+     "expected": "0.9993510671412641",
+     "observed": "0.9993510671412649",
      "outcome": "right",
-     "payload": "{'fn': 'sf', 'a': -10.45, 'b': -8.96, 'x': 90.29423957288762, 'loc': 100.0, 'scale': 1.0}"
+     "payload": "{'fn': 'cdf', 'a': 8.04, 'b': 10.74, 'x': 18.89522865447225, 'loc': 10.0, 'scale': 1.0}"
     },
     {
      "applies": true,
-     "expected": "0.9999999999998237",
-     "observed": "0.9999999999998295",
+     "expected": "0.9999999984849077",
+     "observed": "0.9999999984849062",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 19.13, 'b': 21.17, 'x': 5.302209173840119, 'loc': -5.0, 'scale': 0.5}"
+     "payload": "{'fn': 'sf', 'a': -10.94, 'b': -7.53, 'x': 75.40384490013281, 'loc': 100.0, 'scale': 2.5}"
     },
     {
      "applies": true,
-     "expected": "4.796184155105623e-14",
-     "observed": "5.68435507809209e-14",
+     "expected": "0.9997331557022937",
+     "observed": "0.9997331557022936",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 19.01, 'b': 20.75, 'x': 19.505000000000003, 'loc': 10.0, 'scale': 0.5}"
+     "payload": "{'fn': 'sf', 'a': -10.98, 'b': -7.39, 'x': -4.207662917641306, 'loc': 0.0, 'scale': 0.5}"
     },
     {
      "applies": true,
-     "expected": "0.999998110097058",
-     "observed": "0.9999981100970341",
+     "expected": "0.9998755225503964",
+     "observed": "0.9998755225504008",
      "outcome": "right",
-     "payload": "{'fn': 'cdf', 'a': 22.6, 'b': 26.05, 'x': 11.58736311016938, 'loc': 0.0, 'scale': 0.5}"
+     "payload": "{'fn': 'sf', 'a': -9.67, 'b': -8.38, 'x': -9.373861497376145, 'loc': 0.0, 'scale': 1.0}"
     },
     {
      "applies": true,
-     "expected": "1.0",
-     "observed": "1.0",
+     "expected": "0.9998803372808819",
+     "observed": "0.9998803372808825",
      "outcome": "right",
-     "payload": "{'fn': 'sf', 'a': -29.33, 'b': -27.09, 'x': -76.36721792838144, 'loc': -5.0, 'scale': 2.5}"
+     "payload": "{'fn': 'sf', 'a': -9.29, 'b': -7.34, 'x': -13.46518496943737, 'loc': -5.0, 'scale': 1.0}"
     }
    ],
    "workaround": {
-    "right": 114
+    "right": 136
    },
    "wrong_without_warning": 0
   },
@@ -131,5 +138,5 @@
    "output": "truncnorm CDF at midpoint = 0.999975\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51694057209"
 }
