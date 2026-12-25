@@ -94,5 +94,5 @@
    "output": "    gene     p  rank\n0  BRCA2   0.0   1.0\n1   TP53  0.04   3.0\n2    MYC  <NA>   NaN\n3   KRAS   0.0   2.0\n4   EGFR   0.5   4.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51726310177"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51742016663"
 }

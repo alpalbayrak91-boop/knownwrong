@@ -5,25 +5,69 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 59
+     "right": 12,
+     "wrong": 69
     },
     "other": {
-     "right": 341
+     "right": 319
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "-0.5",
+     "observed": "-0.49999999999999667",
+     "outcome": "right",
+     "payload": "{'fn': 'least_squares', 'x0': -2.0, 'target': -0.5, 'f_scale': 167705098.3124842, 'loss': 'soft_l1', 'method': 'dogbox', 'dtype': 'float64', 'scale': 5.0}"
+    },
+    {
+     "applies": true,
+     "expected": "2.0",
+     "observed": "2.0",
+     "outcome": "right",
+     "payload": "{'fn': 'curve_fit', 'x0': 0.5, 'target': 2.0, 'f_scale': 795495128.8348659, 'loss': 'soft_l1', 'method': 'trf', 'dtype': 'float64', 'scale': 5.0}"
+    },
+    {
+     "applies": true,
+     "expected": "-0.5",
+     "observed": "-0.4999999999999989",
+     "outcome": "right",
+     "payload": "{'fn': 'curve_fit', 'x0': -2.0, 'target': -0.5, 'f_scale': 112500000.0, 'loss': 'soft_l1', 'method': 'trf', 'dtype': 'float64', 'scale': 0.5}"
+    },
+    {
+     "applies": true,
+     "expected": "-1.0",
+     "observed": "-1.0",
+     "outcome": "right",
+     "payload": "{'fn': 'least_squares', 'x0': 0.5, 'target': -1.0, 'f_scale': 53033008.58899107, 'loss': 'soft_l1', 'method': 'trf', 'dtype': 'float64', 'scale': 1.0}"
+    },
+    {
+     "applies": true,
+     "expected": "-2.5",
+     "observed": "-2.500267979127445",
+     "outcome": "right",
+     "payload": "{'fn': 'least_squares', 'x0': 1.5, 'target': -2.5, 'f_scale': 4000.0, 'loss': 'soft_l1', 'method': 'trf', 'dtype': 'float32', 'scale': 1.0}"
+    },
+    {
+     "applies": true,
+     "expected": "3.0",
+     "observed": "3.0",
+     "outcome": "right",
+     "payload": "{'fn': 'least_squares', 'x0': 1.5, 'target': 3.0, 'f_scale': 375000000.0, 'loss': 'soft_l1', 'method': 'trf', 'dtype': 'float64', 'scale': 5.0}"
+    }
+   ],
    "workaround": {
-    "right": 59
+    "right": 81
    },
-   "wrong_without_warning": 59
+   "wrong_without_warning": 69
   },
   "example": {
    "ok": true,
    "output": "True [0.] 0.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51726310177"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51742016663"
 }
