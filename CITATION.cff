@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use knownwrong or its advisory database, please cite it using the metadata below."
+type: software
+title: "knownwrong"
+abstract: "Known wrong results in scientific Python packages: which releases, under which condition, with evidence that runs."
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"
+version: "0.1.0.dev0"
+license: "Apache-2.0"
+repository-code: "https://github.com/alpalbayrak91-boop/knownwrong"
+url: "https://alpalbayrak91-boop.github.io/knownwrong"
+keywords:
+  - "reproducibility"
+  - "research-software"
+  - "numerical-correctness"
+  - "scientific-computing"
+  - "osv"
