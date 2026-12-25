@@ -1,59 +1,78 @@
-"""Decision trees and forests miss NaNs in later columns shadowed by earlier same-row NaNs."""
+"""Decision trees and forests misfit columns whose NaNs are shadowed by earlier columns' first-seen NaNs."""
 
 
 def cases():
     return [
-        ("DTR: col 0 NaN shadows col 1, nan left", True,
+        ("DTR: col 0 first NaN shadows col 1, nan left", True,
          {"est": "DTR", "criterion": "squared_error",
           "X": [[None, None], [1.0, 0.0], [1.0, 1.0]], "y": [0.0, 0.0, 1.0]}),
-        ("DTR: col 0 NaN shadows col 1, nan right", True,
+        ("DTR: col 0 first NaN shadows col 1, nan right", True,
          {"est": "DTR", "criterion": "squared_error",
           "X": [[None, None], [1.0, 0.0], [1.0, 1.0]], "y": [1.0, 0.0, 1.0]}),
-        ("DTC: col 0 NaN shadows col 1, gini", True,
+        ("DTC: col 0 first NaN shadows col 1, gini", True,
          {"est": "DTC", "criterion": "gini",
           "X": [[None, None], [1.0, 0.0], [1.0, 1.0]], "y": [0, 0, 1]}),
-        ("RFR: col 0 NaN shadows col 2, 4 rows", True,
+        ("RFR: staggered cols 0 and 1 shadow col 2 across two rows", True,
          {"est": "RFR", "criterion": "squared_error",
-          "X": [[None, None, None], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [1.0, 0.0, 2.0]], "y": [0.0, 0.0, 1.0, 1.0]}),
+          "X": [[None, 1.0, None], [1.0, None, None], [1.0, 1.0, 0.0], [1.0, 1.0, 2.0]], "y": [0.0, 0.0, 0.0, 10.0]}),
+        ("DTR: two identical [None, None] rows discover col 1 on row 1 (not shadowed)", False,
+         {"est": "DTR", "criterion": "squared_error",
+          "X": [[None, None], [None, None], [1.0, 0.0], [1.0, 2.0]], "y": [0.0, 0.0, 0.0, 10.0]}),
         ("DTR: col 1 NaN is first in its row", False,
          {"est": "DTR", "criterion": "squared_error",
           "X": [[0.0, None], [1.0, 0.0], [1.0, 1.0]], "y": [0.0, 0.0, 1.0]}),
+        ("DTR: pure missing-vs-present split on unshadowed column", False,
+         {"est": "DTR", "criterion": "squared_error",
+          "X": [[1.0, None], [1.0, 0.0], [1.0, 0.0]], "y": [1.0, 0.0, 0.0]}),
         ("DTC: no NaNs at all", False,
          {"est": "DTC", "criterion": "gini",
           "X": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0]], "y": [0, 0, 1]}),
-        ("DTR: NaN only in col 0, split on col 0", False,
-         {"est": "DTR", "criterion": "squared_error",
-          "X": [[None, 0.0], [0.0, 0.0], [1.0, 0.0]], "y": [0.0, 0.0, 1.0]}),
     ]
 
 
-def _fit_impurity(p, X):
+def _routed_leaf_loss(model, X, y_list, is_reg):
+    leaves = model.apply(X)
+    if hasattr(leaves, "tolist"):
+        leaves = leaves.tolist()
+    if leaves and isinstance(leaves[0], list):
+        leaves = [row[0] for row in leaves]
+    groups = {}
+    for idx, lf in enumerate(leaves):
+        groups.setdefault(int(lf), []).append(idx)
+    total = 0.0
+    for idxs in groups.values():
+        if is_reg:
+            m = sum(y_list[i] for i in idxs) / len(idxs)
+            total += sum((y_list[i] - m) ** 2 for i in idxs)
+        else:
+            counts = {}
+            for i in idxs:
+                counts[y_list[i]] = counts.get(y_list[i], 0) + 1
+            gini = 1.0 - sum((c / len(idxs)) ** 2 for c in counts.values())
+            total += gini * len(idxs)
+    return float(total)
+
+
+def observed(p):
     import numpy as np
     from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
     from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
     est, crit = p["est"], p["criterion"]
-    y = np.array(p["y"], dtype=float if est in ("DTR", "RFR") else int)
+    is_reg = est in ("DTR", "RFR")
+    X = np.array([[np.nan if v is None else v for v in row] for row in p["X"]], dtype=float)
+    y = np.array(p["y"], dtype=float if is_reg else int)
     if est == "DTR":
-        t = DecisionTreeRegressor(max_depth=1, criterion=crit, random_state=0).fit(X, y).tree_
+        m = DecisionTreeRegressor(max_depth=1, criterion=crit, random_state=0).fit(X, y)
     elif est == "DTC":
-        t = DecisionTreeClassifier(max_depth=1, criterion=crit, random_state=0).fit(X, y).tree_
+        m = DecisionTreeClassifier(max_depth=1, criterion=crit, random_state=0).fit(X, y)
     elif est == "RFR":
-        t = RandomForestRegressor(n_estimators=1, bootstrap=False, max_features=None, max_depth=1, criterion=crit, random_state=0).fit(X, y).estimators_[0].tree_
+        m = RandomForestRegressor(n_estimators=1, bootstrap=False, max_features=None, max_depth=1, criterion=crit, random_state=0).fit(X, y)
     elif est == "RFC":
-        t = RandomForestClassifier(n_estimators=1, bootstrap=False, max_features=None, max_depth=1, criterion=crit, random_state=0).fit(X, y).estimators_[0].tree_
+        m = RandomForestClassifier(n_estimators=1, bootstrap=False, max_features=None, max_depth=1, criterion=crit, random_state=0).fit(X, y)
     else:
         raise ValueError(est)
-    if t.node_count < 3:
-        return float(t.impurity[0] * t.n_node_samples[0])
-    return float(t.impurity[1] * t.n_node_samples[1] + t.impurity[2] * t.n_node_samples[2])
-
-
-def observed(p):
-    import numpy as np
-
-    X = np.array([[np.nan if v is None else v for v in row] for row in p["X"]], dtype=float)
-    return _fit_impurity(p, X)
+    return _routed_leaf_loss(m, X, p["y"], is_reg)
 
 
 def expected(p):
@@ -75,7 +94,11 @@ def expected(p):
 
     best = node_loss(list(range(n)))
     for j in range(d):
-        values = sorted({row[j] for row in X if row[j] is not None})
+        present = [i for i in range(n) if X[i][j] is not None]
+        missing = [i for i in range(n) if X[i][j] is None]
+        if present and missing:
+            best = min(best, node_loss(present) + node_loss(missing))
+        values = sorted({X[i][j] for i in present})
         for k in range(len(values) - 1):
             thr = 0.5 * (values[k] + values[k + 1])
             for nan_left in (True, False):

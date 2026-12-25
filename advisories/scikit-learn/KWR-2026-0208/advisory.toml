@@ -1,6 +1,6 @@
 id = "KWR-2026-0208"
 package = "scikit-learn"
-title = "Tree and forest decision_path routes NaN samples right even when missing_go_to_left is True"
+title = "Tree and forest decision_path sends missing values right even when the split learned to send them left"
 symbols = [
     "sklearn.tree.DecisionTreeClassifier.decision_path",
     "sklearn.tree.DecisionTreeRegressor.decision_path",
@@ -11,9 +11,10 @@ symbols = [
     "sklearn.ensemble.ExtraTreesClassifier.decision_path",
     "sklearn.ensemble.ExtraTreesRegressor.decision_path",
 ]
-condition = "Dense input passed to decision_path contains NaN in the feature of a split node whose learned missing_go_to_left flag is True."
-consequence = "decision_path records the right child instead of the left child, contradicting apply(X) and predict(X) and corrupting path-based explanations and node counts."
-workaround = "Walk estimator.tree_ using its feature, threshold, children_left, children_right and missing_go_to_left arrays (or each tree in estimators_ for forests) to build the path matrix."
+condition = "A dense array passed to decision_path has a missing value (NaN) in the feature used by a reached split node that learned to route missing values to its left child."
+consequence = "decision_path records the right child instead of the left child, contradicting apply(X) and predict(X) and corrupting path-based explanations and node visit counts."
+workaround = "Traverse estimator.tree_ directly using its feature, threshold, children_left, children_right, and missing_go_to_left arrays (or traverse each tree in estimators_ and stack the sparse matrices with node offsets for forests)."
+limits = "Missing-value support began in 1.3.0 for DecisionTree (releases 1.3.0 through 1.4.0 also had an earlier split bug when unused columns contained NaN), 1.4.0 for RandomForest, and 1.6.0 for ExtraTree and ExtraTrees; columns with fewer than two distinct finite values were not split prior to 1.8.0, and random testing covers deterministic single-winner stumps."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/32284"
