@@ -16,6 +16,8 @@ def _build_json(p):
         return "{%s}" % ", ".join('"%d": %s' % (i, fmt(v)) for i, v in enumerate(vals))
     if orient == "records":
         return "[%s]" % ", ".join('{"tid": %s}' % fmt(v) for v in vals)
+    if orient == "index":
+        return "{%s}" % ", ".join('"%d": {"tid": %s}' % (i, fmt(v)) for i, v in enumerate(vals))
     if orient == "values":
         return "[%s]" % ", ".join("[%s]" % fmt(v) for v in vals)
     if orient == "split":
@@ -34,6 +36,10 @@ def cases():
         ("frame records, negative int above 2**53", True, {
             "typ": "frame", "orient": "records", "lines": False, "quoted": True, "dtype": True,
             "values": ["-9007199254740993", "42"],
+        }),
+        ("frame index, positive 16-digit string", True, {
+            "typ": "frame", "orient": "index", "lines": False, "quoted": True, "dtype": True,
+            "values": ["9999999999999999", "7"],
         }),
         ("series values, convert_dates=False, mixed strings", True, {
             "typ": "series", "orient": "values", "lines": False, "quoted": True, "dtype": True,

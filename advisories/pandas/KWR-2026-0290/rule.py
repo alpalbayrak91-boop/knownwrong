@@ -25,15 +25,15 @@ def sample(rng: random.Random):
 
     if has_names_row:
         names_row = [
-            (None if rng.random() < 0.25 else "L%d" % c) for c in range(n_idx)
+            rng.choice([None, "L%d" % c, "L%d" % c, "0"]) for c in range(n_idx)
         ] + [None] * n_data_cols
         rows.append(names_row)
 
-    n_rows = rng.randint(2, 4)
+    n_rows = rng.randint(1, 4)
     for r in range(n_rows):
         idx_vals = []
         for c in range(n_idx):
-            blank_prob = 0.45 if r == 0 else 0.3
+            blank_prob = 0.45 if r == 0 else 0.35
             idx_vals.append(None if rng.random() < blank_prob else "v%d_%d" % (r, c))
         data_vals = [r * 10 + c + 1 for c in range(n_data_cols)]
         rows.append(idx_vals + data_vals)
@@ -79,7 +79,6 @@ def workaround(p):
         df = pd.ExcelFile(io.BytesIO(raw), engine="xlrd").parse(header=header, index_col=None)
     else:
         df = pd.read_excel(io.BytesIO(raw), header=header, index_col=None, engine="xlrd")
-    # Drop the index-names row, forward-fill only within data rows, then read index columns.
     data = df.iloc[1:].reset_index(drop=True)
     idx_cols = [data.columns[c] for c in index_col]
     idx_frame = data[idx_cols].ffill()

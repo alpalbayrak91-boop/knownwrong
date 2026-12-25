@@ -8,7 +8,7 @@ def sample(rng: random.Random):
         lines = False
     else:
         lines = rng.random() < 0.2
-        orient = "records" if lines else rng.choice(["columns", "records", "values", "split"])
+        orient = "records" if lines else rng.choice(["columns", "records", "index", "values", "split"])
     quoted = rng.random() < 0.8
     dtype = rng.choice([True, True, True, "int64", False])
     n = rng.randint(1, 5)
@@ -63,6 +63,8 @@ def workaround(p):
             text = "{%s}" % ", ".join('"%d": %s' % (i, fmt(v)) for i, v in enumerate(vals))
     elif orient == "records":
         text = "[%s]" % ", ".join('{"tid": %s}' % fmt(v) for v in vals)
+    elif orient == "index":
+        text = "{%s}" % ", ".join('"%d": {"tid": %s}' % (i, fmt(v)) for i, v in enumerate(vals))
     elif orient == "values":
         text = "[%s]" % ", ".join("[%s]" % fmt(v) for v in vals)
     elif orient == "split":

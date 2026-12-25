@@ -5,22 +5,23 @@ def sample(rng):
     api = rng.choice(["da.mean", "ds.mean", "da.groups"])
     right = rng.choice([True, False])
     n_bins = rng.randint(2, 6)
-    bins = [0]
+    start = rng.choice([-10, 0, 5])
+    bins = [start]
     for _ in range(n_bins):
         bins.append(bins[-1] + rng.randint(2, 5))
 
-    # Choose which bins are non-empty (at least 2 non-empty bins).
     non_empty_bins = sorted(rng.sample(range(n_bins), rng.randint(2, n_bins)))
     coords = []
     values = []
-    base_val = 10.0
     for b_idx in non_empty_bins:
         lo, hi = bins[b_idx], bins[b_idx + 1]
-        count = rng.randint(1, 2)
+        count = rng.randint(1, 3)
         for j in range(count):
-            coords.append(lo + 0.5 + 0.25 * j)
-            values.append(base_val + rng.randint(1, 3))
-        base_val += 25.0
+            if j == 0 and rng.random() < 0.25:
+                coords.append(float(hi if right else lo))
+            else:
+                coords.append(round(lo + (hi - lo) * (0.2 + 0.6 * rng.random()), 3))
+            values.append(float(rng.randint(-100, 100)))
 
     label_kind = rng.choice(["str", "int", "float", "none"])
     if label_kind == "none":

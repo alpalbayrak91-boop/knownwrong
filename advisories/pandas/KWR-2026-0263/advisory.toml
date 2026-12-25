@@ -2,9 +2,10 @@ id = "KWR-2026-0263"
 package = "pandas"
 title = "read_csv and read_table with pyarrow engine round large nullable 64-bit integers when a value is missing"
 symbols = ["pandas.read_csv", "pandas.read_table"]
-condition = "engine='pyarrow' with default dtype_backend and a nullable 64-bit integer dtype ('Int64', 'UInt64', 'int64[pyarrow]', or 'uint64[pyarrow]'). The column has at least one missing value and an integer in signed int64 range not exact in float64 (for example 2**53 + 1)."
-consequence = "Large IDs are silently rounded or collapsed onto one value even though an exact integer dtype was requested, so filters and joins select the wrong rows."
-workaround = "Pass dtype_backend='numpy_nullable' (pandas 2.0+), or use engine='c' for 'Int64'/'UInt64', or upgrade to pandas 3.0.0 or later."
+condition = "You call read_csv or read_table with engine='pyarrow', the default dtype_backend, and a nullable 64-bit integer dtype ('Int64', 'UInt64', 'int64[pyarrow]', or 'uint64[pyarrow]'). The column contains at least one missing value and an integer above 2**53 (within signed 64-bit range) that float64 cannot represent exactly."
+consequence = "Large integer IDs silently round to nearby even numbers, collapsing distinct IDs so filters and joins match the wrong rows."
+workaround = "Pass dtype_backend='numpy_nullable' or dtype_backend='pyarrow', use engine='c' for 'Int64' or 'UInt64', or upgrade to pandas 3.0.0 or later."
+limits = "Signed 64-bit values within 512 of 2**63 - 1 raise a cast error on affected releases instead of rounding silently. Unsigned values above 2**63 - 1, and PyArrow integer dtypes with the C or Python engine, remain rounded in pandas 3.0.0."
 keywords = { engine = "pyarrow" }
 kind = "wrong numeric value"
 typical = "rare"

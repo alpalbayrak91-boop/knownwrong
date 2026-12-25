@@ -1,4 +1,4 @@
-"""pandas.to_datetime(format='ISO8601', utc=True) leaks a prior nonzero UTC offset onto naive datetimes."""
+"""pandas.to_datetime(format='ISO8601') leaks a prior nonzero UTC offset onto naive datetimes."""
 from datetime import datetime, timezone
 
 
@@ -15,6 +15,10 @@ def cases():
         ("two naive datetimes after -08:00", True, {
             "container": "index", "format": "ISO8601",
             "values": ["2023-10-15T10:30:00-08:00", "2023-10-15T14:30:00", "2023-10-15T16:00:00.250000"],
+        }),
+        ("naive without seconds after 'NaT' following -05:00", True, {
+            "container": "list", "format": "ISO8601",
+            "values": ["2023-10-15T10:30:00-05:00", "NaT", "2023-10-15T14:30"],
         }),
         ("naive after Z (zero offset resets)", False, {
             "container": "series", "format": "ISO8601",
@@ -50,10 +54,10 @@ def _parse_iso(s):
 
 def expected(p):
     # With utc=True, each element is converted independently: aware uses its own offset,
-    # naive is localized to UTC, and None/empty becomes missing.
+    # naive is localized to UTC, and None/empty/'NaT' becomes missing.
     out = []
     for s in p["values"]:
-        if s is None or s == "":
+        if s is None or s == "" or s == "NaT":
             out.append(None)
         else:
             out.append(_parse_iso(s))
