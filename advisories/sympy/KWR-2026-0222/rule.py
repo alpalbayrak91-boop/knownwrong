@@ -9,36 +9,51 @@ def _is_square(n):
     return r * r == n
 
 
-def _is_squarefree(n):
+def _square_part(n):
     n = abs(n)
-    if n == 0:
-        return False
+    sq = 1
     d = 2
     while d * d <= n:
-        if n % (d * d) == 0:
-            return False
+        while n % (d * d) == 0:
+            n //= d * d
+            sq *= d
         d += 1
-    return True
+    return sq
 
 
 def sample(rng: random.Random):
     while True:
-        a = rng.choice([1, 2, 3])
-        b = rng.choice([-4, -3, -2, -1, 0, 1, 2, 3, 4])
-        c = rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
+        bucket = rng.random()
+        if bucket < 0.25:
+            a = rng.choice([-4, -1, 1, 4])
+            if abs(a) == 1:
+                b = rng.choice([-6, -4, -2, 2, 4, 6])
+            else:
+                b = rng.choice([-8, -4, 4, 8])
+            c = rng.randint(-8, 8)
+        elif bucket < 0.40:
+            a = rng.choice([i for i in range(-6, 7) if i != 0])
+            b = 0
+            c = rng.randint(-8, 8)
+        else:
+            a = rng.choice([i for i in range(-6, 7) if i != 0])
+            b = rng.randint(-8, 8)
+            c = rng.randint(-8, 8)
         if b * b - 4 * a * c != 0:
             break
-    sign = rng.choice([-1, 1])
-    return {"a": a, "b": b, "c": c, "sign": sign}
+    return {"a": a, "b": b, "c": c, "sign": rng.choice([-1, 1])}
 
 
 def applies(p):
     a, b, c = p["a"], p["b"], p["c"]
     disc = b * b - 4 * a * c
-    if _is_square(disc) or b == 0:
+    if disc == 0 or _is_square(disc) or b == 0:
         return False
-    if a == 1 and b % 2 == 0 and _is_squarefree(disc // 4):
-        return False
+    s = math.isqrt(abs(a))
+    if s * s == abs(a) and b % (2 * s) == 0:
+        d_sq = _square_part(disc)
+        if d_sq % (2 * s) == 0 and math.gcd(abs(b) // (2 * s), d_sq // (2 * s)) == 1:
+            return False
     return True
 
 

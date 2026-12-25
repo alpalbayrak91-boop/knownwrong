@@ -11,14 +11,14 @@ def cases():
          {"fn": "rsolve", "c": [-2, 1], "rhs": [1, -1], "init": [1]}),
         ("second-order recurrence, rsolve_hyper (deg 1)", True,
          {"fn": "rsolve_hyper", "c": [6, -5, 1], "rhs": [1, -1], "init": None}),
-        ("cubic forcing, rsolve (deg 3)", True,
-         {"fn": "rsolve", "c": [2, 1], "rhs": [1, 0, -1, 2], "init": None}),
+        ("non-monic recurrence 2*f(n+1) - 3*f(n) = 1 - n", True,
+         {"fn": "rsolve", "c": [-3, 2], "rhs": [1, -1], "init": None}),
         ("constant forcing (deg 0)", False,
          {"fn": "rsolve", "c": [-2, 1], "rhs": [3], "init": None}),
-        ("homogeneous recurrence", False,
-         {"fn": "rsolve", "c": [-2, 1], "rhs": [0], "init": None}),
-        ("second-order constant forcing (deg 0)", False,
-         {"fn": "rsolve_hyper", "c": [6, -5, 1], "rhs": [-2], "init": None}),
+        ("eigen-polynomial forcing f(n+2) - 2*f(n+1) - 3*f(n) = n - 1", False,
+         {"fn": "rsolve", "c": [-3, -2, 1], "rhs": [-1, 1], "init": None}),
+        ("characteristic root at 1 with linear forcing f(n+1) - f(n) = n", False,
+         {"fn": "rsolve", "c": [-1, 1], "rhs": [0, 1], "init": None}),
     ]
 
 

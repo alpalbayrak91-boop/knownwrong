@@ -7,9 +7,10 @@ symbols = [
     "sympy.solvers.solveset.solveset_complex",
     "sympy.solvers.solveset.solvify",
 ]
-condition = "A rational expression or Eq passed to solveset, solveset_real, solveset_complex, or solvify is an identity whose combined numerator cancels to zero when put over a common denominator. Affected releases return EmptySet (or [] for solvify) instead of the domain minus the excluded poles."
-consequence = "The solver reports no solutions for an equation satisfied everywhere outside its poles, silently inverting the conclusion with no warning."
-workaround = "Check whether together(expr) simplifies to zero; if so, return domain - Union(*(solveset(d, x, domain) for d in sympy.solvers.solvers.denoms(expr, x)))."
+condition = "You pass a rational expression or equation that still contains a denominator after SymPy constructs it, and its combined numerator cancels to zero over a common denominator, to solveset, solveset_real, solveset_complex, or solvify."
+consequence = "solveset, solveset_real, and solveset_complex return EmptySet instead of the domain minus the excluded poles, and solvify returns an empty list instead of None, silently reporting that no solutions exist."
+workaround = "For an equation, subtract the right-hand side from the left-hand side first instead of calling together on the equation. Combine fractions with together and check fraction; if the numerator is zero, subtract the denominator roots from the domain, or return None for solvify."
+limits = "Remains unfixed in SymPy 1.14.0 (fixed upstream after 1.14.0). Trigonometric and exponential identities such as sin(x)/cos(x) - tan(x) instead return the full domain without removing poles."
 kind = "wrong algebra"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/23254"
