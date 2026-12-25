@@ -6,7 +6,7 @@
  "newest_measured": "3.1.2",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51663253981",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51709907182",
  "releases": {
   "0.25.2": {
    "verdict": "affected",
@@ -268,6 +268,13 @@
    "outcome": "wrong",
    "observed": "[-9007199254740992, 42]",
    "expected": "[-9007199254740993, 42]"
+  },
+  {
+   "name": "frame index, positive 16-digit string",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[10000000000000000, 7]",
+   "expected": "[9999999999999999, 7]"
   },
   {
    "name": "series values, convert_dates=False, mixed strings",
