@@ -18,13 +18,6 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[['A', 'B', 'C', 'D'], [0, 1, 2, 3]]",
-     "observed": "[['A', 'B', 'C', 'D'], [0, 1, 2, 3]]",
-     "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C', 'D'], 'values': [0, 1, 2, 3], 'expr': 'int_range', 'mode': 'default'}"
-    },
-    {
-     "applies": true,
      "expected": "[['A', 'B'], [0, 1]]",
      "observed": "[['A', 'B'], [0, 1]]",
      "outcome": "right",
@@ -32,31 +25,38 @@
     },
     {
      "applies": true,
-     "expected": "[['A', 'B', 'C'], ['v38', 'v13', 'v32']]",
-     "observed": "[['A', 'B', 'C'], ['v38', 'v13', 'v32']]",
+     "expected": "[[1, 2], [97, 58]]",
+     "observed": "[[1, 2], [97, 58]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C'], 'values': ['v38', 'v13', 'v32'], 'expr': 'lit_series', 'mode': 'default'}"
+     "payload": "{'keys': [1, 2], 'values': [97, 58], 'expr': 'lit_series', 'mode': 'default'}"
     },
     {
      "applies": true,
-     "expected": "[['A', 'B', 'C'], [43.0, 44.0, 45.0]]",
-     "observed": "[['A', 'B', 'C'], [43.0, 44.0, 45.0]]",
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C'], 'values': [43.0, 44.0, 45.0], 'expr': 'lit_series', 'mode': 'default'}"
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'keep_none'}"
     },
     {
      "applies": true,
-     "expected": "[['A', 'B', 'C', 'D'], [2.0, 41.0, 39.0, 16.0]]",
-     "observed": "[['A', 'B', 'C', 'D'], [2.0, 41.0, 39.0, 16.0]]",
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C', 'D'], 'values': [2.0, 41.0, 39.0, 16.0], 'expr': 'lit_series', 'mode': 'subset_a'}"
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'int_range', 'mode': 'sort'}"
     },
     {
      "applies": true,
      "expected": "[['A', 'B', 'C'], [0, 1, 2]]",
      "observed": "[['A', 'B', 'C'], [0, 1, 2]]",
      "outcome": "right",
-     "payload": "{'keys': ['A', 'B', 'C'], 'values': [0, 1, 2], 'expr': 'arange', 'mode': 'sort'}"
+     "payload": "{'keys': ['A', 'B', 'C'], 'values': [0, 1, 2], 'expr': 'arange', 'mode': 'subset_a'}"
+    },
+    {
+     "applies": true,
+     "expected": "[['A', 'B'], [0, 1]]",
+     "observed": "[['A', 'B'], [0, 1]]",
+     "outcome": "right",
+     "payload": "{'keys': ['A', 'B'], 'values': [0, 1], 'expr': 'lit_explode', 'mode': 'subset_a'}"
     }
    ],
    "workaround": {
@@ -66,7 +66,7 @@
   },
   "example": {
    "ok": true,
-   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [30, 50, 20, 40, 10]}\n"
+   "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [20, 10, 50, 30, 40]}\n"
   }
  },
  "fixed": {
@@ -138,5 +138,5 @@
    "output": "{'id': ['A', 'B', 'C', 'D', 'E'], 'score': [10, 20, 30, 40, 50]}\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

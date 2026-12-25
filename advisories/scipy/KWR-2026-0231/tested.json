@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 94
+     "right": 128
     },
     "other": {
-     "right": 306
+     "right": 272
     }
    },
    "python": "3.12.16",
@@ -17,49 +17,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[7.246607732828448e-12, 3.372779602608892e-15]",
-     "observed": "[7.246607732828446e-12, 3.3727796026088912e-15]",
+     "expected": "[3.8903875043965435e-11, 6.526987148496176e-12]",
+     "observed": "[3.890387504396543e-11, 6.526987148496174e-12]",
      "outcome": "right",
-     "payload": "{'dist': 'zipfian', 'a': 10, 'k': [13, 28], 'n': 58, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+     "payload": "{'dist': 'zipf', 'a': 8, 'k': [20, 25], 'n': None, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[9.047797942535626e-12, 1.990897236484973e-12]",
+     "observed": "[9.047797942535625e-12, 1.9908972364849726e-12]",
+     "outcome": "right",
+     "payload": "{'dist': 'zipfian', 'a': 8, 'k': [24, 29], 'n': 58, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
     },
     {
      "applies": true,
      "expected": "[4.6461298756523886e-09, 9.037593140709935e-11, 2.6361406385144947e-12]",
      "observed": "[4.646129875652388e-09, 9.037593140709933e-11, 2.6361406385144943e-12]",
      "outcome": "right",
-     "payload": "{'dist': 'zipf', 'a': 8, 'k': [11, 18, 28], 'n': None, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+     "payload": "{'dist': 'zipf', 'a': 8, 'k': [11, 18, 28], 'n': None, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': True}"
     },
     {
      "applies": true,
-     "expected": "[2.6361406385146546e-12]",
-     "observed": "[2.636140638514654e-12]",
+     "expected": "[1.949210220177423e-12, 9.434227803437817e-14]",
+     "observed": "[1.9492102201774224e-12, 9.434227803437813e-14]",
      "outcome": "right",
-     "payload": "{'dist': 'zipfian', 'a': 8, 'k': [28], 'n': 58, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
+     "payload": "{'dist': 'zipfian', 'a': 9, 'k': [20, 28], 'n': 33, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': True}"
     },
     {
      "applies": true,
-     "expected": "[3.185061524216248e-22, 3.60159899555708e-22, 1.1421904024159985e-20]",
-     "observed": "[3.185061524216248e-22, 3.60159899555708e-22, 1.1421904024159983e-20]",
+     "expected": "[2.5960156681311844e-11, 3.0927600884694358e-12, 3.7776999934157127e-13]",
+     "observed": "[2.5960156681311835e-11, 3.0927600884694346e-12, 3.777699993415711e-13]",
      "outcome": "right",
-     "payload": "{'dist': 'zipf', 'a': 11, 'k': [90, 89, 65], 'n': None, 'a_dtype': 'int32', 'k_dtype': 'int64', 'frozen': False}"
+     "payload": "{'dist': 'zipfian', 'a': 9, 'k': [15, 19, 24], 'n': 29, 'a_dtype': 'int32', 'k_dtype': 'int32', 'frozen': False}"
     },
     {
      "applies": true,
-     "expected": "[1.363518467615659e-19, 1.7542789905254923e-21]",
-     "observed": "[1.3635184676156588e-19, 1.754278990525492e-21]",
+     "expected": "[1.6294170884190374e-13, 9.043874734060236e-21]",
+     "observed": "[1.6294170884190372e-13, 9.043874734060234e-21]",
      "outcome": "right",
-     "payload": "{'dist': 'zipfian', 'a': 10, 'k': [77, 119], 'n': 135, 'a_dtype': 'pyint', 'k_dtype': 'pyint', 'frozen': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[1.7542789905254923e-21, 4.955403946641571e-13]",
-     "observed": "[1.754278990525492e-21, 4.95540394664157e-13]",
-     "outcome": "right",
-     "payload": "{'dist': 'zipfian', 'a': 10, 'k': [119, 17], 'n': 131, 'a_dtype': 'pyint', 'k_dtype': 'pyint', 'frozen': True}"
+     "payload": "{'dist': 'zipf', 'a': 10, 'k': [19, 101], 'n': None, 'a_dtype': 'int64', 'k_dtype': 'int64', 'frozen': False}"
     }
    ],
    "workaround": {
-    "right": 94
+    "right": 128
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 94
+     "wrong": 128
     },
     "other": {
-     "right": 306
+     "right": 272
     }
    },
    "python": "3.12.16",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 94
+    "right": 128
    },
-   "wrong_without_warning": 94
+   "wrong_without_warning": 128
   },
   "example": {
    "ok": true,
    "output": "0.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

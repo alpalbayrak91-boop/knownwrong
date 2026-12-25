@@ -1,40 +1,15 @@
 {
  "affected": {
   "version": "1.9.0",
-  "verdict": "affected",
+  "verdict": "partial",
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 155
+     "right": 88,
+     "wrong": 96
     },
     "other": {
-     "right": 245
-    }
-   },
-   "python": "3.14.11",
-   "seed": 1,
-   "tested": 400,
-   "unexpected": [],
-   "workaround": {
-    "right": 155
-   },
-   "wrong_without_warning": 155
-  },
-  "example": {
-   "ok": true,
-   "output": "[30.  0.]\n"
-  }
- },
- "fixed": {
-  "version": "1.9.1",
-  "verdict": "fixed",
-  "rule": {
-   "condition": {
-    "applies": {
-     "right": 155
-    },
-    "other": {
-     "right": 245
+     "right": 216
     }
    },
    "python": "3.14.11",
@@ -43,56 +18,125 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
-     "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
+     "expected": "[[0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0]]",
      "outcome": "right",
-     "payload": "{'n_rows': 136, 'nnz': [5, 8, 14], 'lows': [-7.0, 2.0, -10.0], 'highs': [-6.0, 4.0, -7.0], 'subsample': 8, 'ignore': True, 'fmt': 'csr', 'dtype': 'float32', 'fn': 'quantile_transform'}"
+     "payload": "{'n_rows': 313, 'nnz': [9, 21], 'lows': [-3.69, -3.93], 'highs': [11.57, 23.21], 'subsample': 14, 'ignore': True, 'fmt': 'coo', 'dtype': 'float64', 'fn': 'quantile_transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0]]",
+     "observed": "[[0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 321, 'nnz': [22], 'lows': [-0.32], 'highs': [17.1], 'subsample': 14, 'ignore': True, 'fmt': 'coo', 'dtype': 'float32', 'fn': 'fit_transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 123, 'nnz': [10, 15], 'lows': [6.12, -13.8], 'highs': [19.61, 0.7], 'subsample': 12, 'ignore': True, 'fmt': 'coo', 'dtype': 'float64', 'fn': 'transform'}"
     },
     {
      "applies": true,
      "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
      "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
      "outcome": "right",
-     "payload": "{'n_rows': 122, 'nnz': [6, 10, 4], 'lows': [-14.0, 8.0, 7.0], 'highs': [-8.0, 9.0, 10.0], 'subsample': 8, 'ignore': True, 'fmt': 'csc', 'dtype': 'float64', 'fn': 'transform'}"
+     "payload": "{'n_rows': 276, 'nnz': [26, 20, 14], 'lows': [-26.77, 23.23, -13.15], 'highs': [-19.75, 40.93, 4.23], 'subsample': 20, 'ignore': True, 'fmt': 'csr', 'dtype': 'float32', 'fn': 'fit_transform'}"
     },
     {
      "applies": true,
-     "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
-     "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
+     "expected": "[[0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0]]",
      "outcome": "right",
-     "payload": "{'n_rows': 77, 'nnz': [6, 11, 2], 'lows': [-5.0, 2.0, -12.0], 'highs': [-1.0, 4.0, -7.0], 'subsample': 6, 'ignore': True, 'fmt': 'csr', 'dtype': 'float64', 'fn': 'quantile_transform'}"
+     "payload": "{'n_rows': 288, 'nnz': [16, 18], 'lows': [2.48, 19.54], 'highs': [8.01, 29.57], 'subsample': 16, 'ignore': True, 'fmt': 'csr', 'dtype': 'float32', 'fn': 'fit_transform'}"
     },
     {
      "applies": true,
-     "expected": "[[5.0, 8.0], [2.0, 5.0]]",
-     "observed": "[[5.0, 8.0], [2.0, 5.0]]",
+     "expected": "[[0.0, 1.0]]",
+     "observed": "[[0.0, 1.0]]",
      "outcome": "right",
-     "payload": "{'n_rows': 301, 'nnz': [5, 21], 'lows': [5.0, 2.0], 'highs': [8.0, 5.0], 'subsample': 12, 'ignore': True, 'fmt': 'csc', 'dtype': 'float64', 'fn': 'fit'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
-     "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
-     "outcome": "right",
-     "payload": "{'n_rows': 118, 'nnz': [12, 8, 8], 'lows': [7.0, -9.0, 5.0], 'highs': [8.0, -4.0, 8.0], 'subsample': 8, 'ignore': True, 'fmt': 'csc', 'dtype': 'float64', 'fn': 'transform'}"
-    },
-    {
-     "applies": true,
-     "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
-     "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
-     "outcome": "right",
-     "payload": "{'n_rows': 106, 'nnz': [6, 10, 4], 'lows': [2.0, -2.0, 5.0], 'highs': [4.0, -1.0, 11.0], 'subsample': 6, 'ignore': True, 'fmt': 'csc', 'dtype': 'float64', 'fn': 'fit_transform'}"
+     "payload": "{'n_rows': 330, 'nnz': [22], 'lows': [-11.2], 'highs': [21.35], 'subsample': 14, 'ignore': True, 'fmt': 'csc', 'dtype': 'float64', 'fn': 'fit_transform'}"
     }
    ],
    "workaround": {
-    "right": 155
+    "right": 184
+   },
+   "wrong_without_warning": 96
+  },
+  "example": {
+   "ok": true,
+   "output": "[0, 0, 0, 0, 0]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.9.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 184
+    },
+    "other": {
+     "right": 216
+    }
+   },
+   "python": "3.14.11",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 313, 'nnz': [9, 21], 'lows': [-3.69, -3.93], 'highs': [11.57, 23.21], 'subsample': 14, 'ignore': True, 'fmt': 'coo', 'dtype': 'float64', 'fn': 'quantile_transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 402, 'nnz': [4, 23, 22], 'lows': [16.2, 10.3, -13.03], 'highs': [24.55, 20.48, 4.16], 'subsample': 16, 'ignore': True, 'fmt': 'coo', 'dtype': 'float64', 'fn': 'transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0]]",
+     "observed": "[[0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 321, 'nnz': [22], 'lows': [-0.32], 'highs': [17.1], 'subsample': 14, 'ignore': True, 'fmt': 'coo', 'dtype': 'float32', 'fn': 'fit_transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 123, 'nnz': [10, 15], 'lows': [6.12, -13.8], 'highs': [19.61, 0.7], 'subsample': 12, 'ignore': True, 'fmt': 'coo', 'dtype': 'float64', 'fn': 'transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0]]",
+     "observed": "[[0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 276, 'nnz': [19], 'lows': [-28.06], 'highs': [-8.8], 'subsample': 14, 'ignore': True, 'fmt': 'csr', 'dtype': 'float64', 'fn': 'quantile_transform'}"
+    },
+    {
+     "applies": true,
+     "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
+     "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
+     "outcome": "right",
+     "payload": "{'n_rows': 276, 'nnz': [26, 20, 14], 'lows': [-26.77, 23.23, -13.15], 'highs': [-19.75, 40.93, 4.23], 'subsample': 20, 'ignore': True, 'fmt': 'csr', 'dtype': 'float32', 'fn': 'fit_transform'}"
+    }
+   ],
+   "workaround": {
+    "right": 184
    },
    "wrong_without_warning": 0
   },
   "example": {
    "ok": true,
-   "output": "[30. 20.]\n"
+   "output": "[11.0, 13.25, 16.5, 18.75, 21.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

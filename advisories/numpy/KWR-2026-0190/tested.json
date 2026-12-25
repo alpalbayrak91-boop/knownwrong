@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 75
+     "wrong": 79
     },
     "other": {
-     "right": 325
+     "right": 321
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 75
+    "right": 79
    },
-   "wrong_without_warning": 75
+   "wrong_without_warning": 79
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 75
+     "right": 79
     },
     "other": {
-     "right": 325
+     "right": 321
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "-40",
-     "observed": "-40",
+     "expected": "[-13, 10]",
+     "observed": "[-13, 10]",
      "outcome": "right",
-     "payload": "{'begin': '2023-03-02', 'end': '2023-01-07', 'weekmask': '1111001', 'holidays': ['2023-02-11']}"
+     "payload": "{'begin': ['2023-02-18', '2023-01-29'], 'end': ['2023-01-31', '2023-02-11'], 'weekmask': '1111100', 'holidays': [], 'use_busdaycal': False}"
     },
     {
      "applies": true,
-     "expected": "-6",
-     "observed": "-6",
+     "expected": "[-13]",
+     "observed": "[-13]",
      "outcome": "right",
-     "payload": "{'begin': '2023-01-23', 'end': '2023-01-15', 'weekmask': '1111100', 'holidays': []}"
+     "payload": "{'begin': ['2023-02-18'], 'end': ['2023-01-30'], 'weekmask': '1111001', 'holidays': [], 'use_busdaycal': True}"
     },
     {
      "applies": true,
-     "expected": "-17",
-     "observed": "-17",
+     "expected": "-5",
+     "observed": "-5",
      "outcome": "right",
-     "payload": "{'begin': '2023-02-28', 'end': '2023-02-05', 'weekmask': '1111100', 'holidays': ['2023-02-25', '2023-01-19', '2023-01-08']}"
+     "payload": "{'begin': '2023-02-27', 'end': '2023-02-16', 'weekmask': '1010100', 'holidays': ['2023-02-16', '2023-02-25', '2023-01-19'], 'use_busdaycal': False}"
     },
     {
      "applies": true,
      "expected": "-12",
      "observed": "-12",
      "outcome": "right",
-     "payload": "{'begin': '2023-02-17', 'end': '2023-01-22', 'weekmask': '1010100', 'holidays': []}"
+     "payload": "{'begin': '2023-02-21', 'end': '2023-02-05', 'weekmask': '1111100', 'holidays': [], 'use_busdaycal': False}"
     },
     {
      "applies": true,
-     "expected": "-14",
-     "observed": "-14",
+     "expected": "[-3, 27, -26]",
+     "observed": "[-3, 27, -26]",
      "outcome": "right",
-     "payload": "{'begin': '2023-02-02', 'end': '2023-01-15', 'weekmask': '1111100', 'holidays': []}"
+     "payload": "{'begin': ['2023-02-02', '2023-01-14', '2023-02-08'], 'end': ['2023-01-28', '2023-02-22', '2023-01-02'], 'weekmask': '0111110', 'holidays': ['2023-02-20', '2023-01-13'], 'use_busdaycal': True}"
     },
     {
      "applies": true,
      "expected": "-10",
      "observed": "-10",
      "outcome": "right",
-     "payload": "{'begin': '2023-02-10', 'end': '2023-01-28', 'weekmask': '1111100', 'holidays': []}"
+     "payload": "{'begin': '2023-01-28', 'end': '2023-01-04', 'weekmask': '1010100', 'holidays': [], 'use_busdaycal': True}"
     }
    ],
    "workaround": {
-    "right": 75
+    "right": 79
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "-1\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

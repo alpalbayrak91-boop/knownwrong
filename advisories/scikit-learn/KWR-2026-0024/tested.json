@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 165
+     "wrong": 180
     },
     "other": {
-     "right": 235
+     "right": 220
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 165
+    "right": 180
    },
-   "wrong_without_warning": 165
+   "wrong_without_warning": 180
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 165
+     "right": 180
     },
     "other": {
-     "right": 235
+     "right": 220
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[12, 1]",
-     "observed": "[12, 1]",
+     "expected": "[8, 1]",
+     "observed": "[8, 1]",
      "outcome": "right",
-     "payload": "{'n': 12, 'dim': 6, 'n_components': 1, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit', 'metric_mds': False, 'metric': 'manhattan', 'dtype': 'list', 'fit_init': False}"
+     "payload": "{'n': 8, 'dim': 6, 'n_components': 1, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit_transform', 'metric_mds': False, 'metric': 'manhattan', 'dtype': 'list', 'fit_init': False}"
     },
     {
      "applies": true,
-     "expected": "[8, 3]",
-     "observed": "[8, 3]",
+     "expected": "[7, 1]",
+     "observed": "[7, 1]",
      "outcome": "right",
-     "payload": "{'n': 8, 'dim': 6, 'n_components': 3, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit_transform', 'metric_mds': False, 'metric': 'precomputed', 'dtype': 'float64', 'fit_init': False}"
+     "payload": "{'n': 7, 'dim': 5, 'n_components': 1, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit', 'metric_mds': False, 'metric': 'manhattan', 'dtype': 'float32', 'fit_init': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[6, 1]",
+     "observed": "[6, 1]",
+     "outcome": "right",
+     "payload": "{'n': 6, 'dim': 4, 'n_components': 1, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit', 'metric_mds': False, 'metric': 'precomputed', 'dtype': 'float32', 'fit_init': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[8, 5]",
+     "observed": "[8, 5]",
+     "outcome": "right",
+     "payload": "{'n': 8, 'dim': 5, 'n_components': 5, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit', 'metric_mds': False, 'metric': 'euclidean', 'dtype': 'float32', 'fit_init': False}"
+    },
+    {
+     "applies": true,
+     "expected": "[9, 4]",
+     "observed": "[9, 4]",
+     "outcome": "right",
+     "payload": "{'n': 9, 'dim': 7, 'n_components': 4, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit_transform', 'metric_mds': False, 'metric': 'euclidean', 'dtype': 'int64', 'fit_init': False}"
     },
     {
      "applies": true,
      "expected": "[11, 5]",
      "observed": "[11, 5]",
      "outcome": "right",
-     "payload": "{'n': 11, 'dim': 6, 'n_components': 5, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit_transform', 'metric_mds': True, 'metric': 'euclidean', 'dtype': 'list', 'fit_init': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[15, 1]",
-     "observed": "[15, 1]",
-     "outcome": "right",
-     "payload": "{'n': 15, 'dim': 8, 'n_components': 1, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit_transform', 'metric_mds': True, 'metric': 'precomputed', 'dtype': 'int64', 'fit_init': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[13, 4]",
-     "observed": "[13, 4]",
-     "outcome": "right",
-     "payload": "{'n': 13, 'dim': 8, 'n_components': 4, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit_transform', 'metric_mds': True, 'metric': 'precomputed', 'dtype': 'list', 'fit_init': False}"
-    },
-    {
-     "applies": true,
-     "expected": "[12, 1]",
-     "observed": "[12, 1]",
-     "outcome": "right",
-     "payload": "{'n': 12, 'dim': 6, 'n_components': 1, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit', 'metric_mds': True, 'metric': 'manhattan', 'dtype': 'int64', 'fit_init': False}"
+     "payload": "{'n': 11, 'dim': 7, 'n_components': 5, 'init': 'classical_mds', 'n_init': 1, 'fn': 'fit', 'metric_mds': True, 'metric': 'precomputed', 'dtype': 'int64', 'fit_init': False}"
     }
    ],
    "workaround": {
-    "right": 165
+    "right": 180
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "(6, 3)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

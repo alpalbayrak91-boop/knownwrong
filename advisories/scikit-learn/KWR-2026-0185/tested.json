@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 60
+     "wrong": 69
     },
     "other": {
-     "right": 340
+     "right": 331
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 60
+    "right": 69
    },
-   "wrong_without_warning": 60
+   "wrong_without_warning": 69
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 60
+     "right": 69
     },
     "other": {
-     "right": 340
+     "right": 331
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[0.999999999793384]",
-     "observed": "[0.9999999941245363]",
+     "expected": "[0.999998205081686]",
+     "observed": "[0.9999860524009492]",
      "outcome": "right",
-     "payload": "{'n': 1200, 'p': 2, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
+     "payload": "{'n': 3, 'p': 3500, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': False, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
     },
     {
      "applies": true,
-     "expected": "[8.497025963371136]",
-     "observed": "[8.496197916666667]",
+     "expected": "[0.9999766684490106]",
+     "observed": "[0.9999521953969198]",
      "outcome": "right",
-     "payload": "{'n': 50, 'p': 2, 'ratio': 0.018, 'dtype': 'float16', 'y_dtype': 'float16', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'predict'}"
+     "payload": "{'n': 50, 'p': 2, 'ratio': 0.018, 'dtype': 'float16', 'y_dtype': 'float16', 'y_2d': False, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
     },
     {
      "applies": true,
-     "expected": "[0.9999999999150506]",
-     "observed": "[0.9999999976874171]",
+     "expected": "[1.0000012200922708, 1.9999983394901957]",
+     "observed": "[0.9997396469116211, 2.0003480911254883]",
      "outcome": "right",
-     "payload": "{'n': 5000, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': True, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
+     "payload": "{'n': 2, 'p': 3500, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'fit'}"
     },
     {
      "applies": true,
-     "expected": "[1.0000045282149388]",
-     "observed": "[0.9999997019767761]",
+     "expected": "[8.511084955418962]",
+     "observed": "[8.5234375]",
      "outcome": "right",
-     "payload": "{'n': 3500, 'p': 2, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'predict'}"
+     "payload": "{'n': 50, 'p': 2, 'ratio': 0.024, 'dtype': 'float16', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'predict'}"
     },
     {
      "applies": true,
-     "expected": "[0.9999992861887783]",
-     "observed": "[0.999998407085026]",
+     "expected": "[0.9999999999961817]",
+     "observed": "[0.9999999981086984]",
      "outcome": "right",
-     "payload": "{'n': 3, 'p': 5000, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
+     "payload": "{'n': 3500, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
     },
     {
      "applies": true,
-     "expected": "[0.9999999999918467]",
-     "observed": "[0.99999999772266]",
+     "expected": "[0.9999999949896332]",
+     "observed": "[0.9999958934009863]",
      "outcome": "right",
-     "payload": "{'n': 5000, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
+     "payload": "{'n': 65, 'p': 2, 'ratio': 0.024, 'dtype': 'float16', 'y_dtype': 'float16', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
     }
    ],
    "workaround": {
-    "right": 60
+    "right": 69
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[1.0, 2.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

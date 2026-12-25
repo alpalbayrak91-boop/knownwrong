@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 79
+     "wrong": 88
     },
     "other": {
-     "right": 321
+     "right": 312
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 79
+    "right": 88
    },
-   "wrong_without_warning": 79
+   "wrong_without_warning": 88
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 79
+     "right": 88
     },
     "other": {
-     "right": 321
+     "right": 312
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "'2019-08-30T00:00:00'",
-     "observed": "'2019-08-30T00:00:00'",
+     "expected": "'2019-08-15T00:00:00'",
+     "observed": "'2019-08-15T00:00:00'",
      "outcome": "right",
-     "payload": "{'offset': 'Week', 'n': 2, 'normalize': True, 'ts': '2019-08-30 06:06:31'}"
+     "payload": "{'offset': 'Week', 'n': 2, 'normalize': True, 'ts': '2019-08-15 00:00:00.000001'}"
     },
     {
      "applies": true,
-     "expected": "'2020-09-01T00:00:00'",
-     "observed": "'2020-09-01T00:00:00'",
+     "expected": "'2021-04-01T00:00:00'",
+     "observed": "'2021-04-01T00:00:00'",
      "outcome": "right",
-     "payload": "{'offset': 'DateOffset', 'n': 3, 'normalize': True, 'ts': '2020-09-01 17:58:55'}"
+     "payload": "{'offset': 'MonthBegin', 'n': 1, 'normalize': True, 'ts': '2021-04-01 00:00:00.999999'}"
     },
     {
      "applies": true,
-     "expected": "'2022-03-15T00:00:00'",
-     "observed": "'2022-03-15T00:00:00'",
+     "expected": "'2022-12-31T00:00:00'",
+     "observed": "'2022-12-31T00:00:00'",
      "outcome": "right",
-     "payload": "{'offset': 'BusinessDay', 'n': 2, 'normalize': True, 'ts': '2022-03-15 05:42:17'}"
+     "payload": "{'offset': 'QuarterEnd', 'n': 1, 'normalize': True, 'ts': '2022-12-31 09:18:37'}"
     },
     {
      "applies": true,
-     "expected": "'2023-10-15T00:00:00'",
-     "observed": "'2023-10-15T00:00:00'",
+     "expected": "'2023-06-01T00:00:00'",
+     "observed": "'2023-06-01T00:00:00'",
      "outcome": "right",
-     "payload": "{'offset': 'DateOffset', 'n': 1, 'normalize': True, 'ts': '2023-10-15 08:43:06'}"
+     "payload": "{'offset': 'Week', 'n': 0, 'normalize': True, 'ts': '2023-06-01 16:53:25'}"
     },
     {
      "applies": true,
-     "expected": "'2023-09-15T00:00:00'",
-     "observed": "'2023-09-15T00:00:00'",
+     "expected": "'2021-09-29T00:00:00'",
+     "observed": "'2021-09-29T00:00:00'",
      "outcome": "right",
-     "payload": "{'offset': 'Week', 'n': 2, 'normalize': True, 'ts': '2023-09-15 10:07:18'}"
+     "payload": "{'offset': 'DateOffset', 'n': 0, 'normalize': True, 'ts': '2021-09-29 00:00:00.000500'}"
     },
     {
      "applies": true,
-     "expected": "'2019-03-31T00:00:00'",
-     "observed": "'2019-03-31T00:00:00'",
+     "expected": "'2020-04-30T00:00:00'",
+     "observed": "'2020-04-30T00:00:00'",
      "outcome": "right",
-     "payload": "{'offset': 'DateOffset', 'n': 3, 'normalize': True, 'ts': '2019-03-31 03:28:10'}"
+     "payload": "{'offset': 'Week', 'n': 0, 'normalize': True, 'ts': '2020-04-30 00:00:00.999999'}"
     }
    ],
    "workaround": {
-    "right": 79
+    "right": 88
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2020-04-01T00:00:00\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }

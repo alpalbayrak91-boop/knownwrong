@@ -5,40 +5,20 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 87
+     "wrong": 67
     },
     "other": {
-     "raises": 3,
-     "right": 310
+     "right": 333
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [
-    {
-     "applies": false,
-     "observed": "TypeError: ufunc 'bitwise_or' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''",
-     "outcome": "raises",
-     "payload": "{'op': 'bitwise_or', 'dtype': 'int64', 'b_dtype': 'float32', 'x': [7, 6, 5], 'idx': [1, 2, -3], 'v': 4, 'idx_kind': 'ndarray'}"
-    },
-    {
-     "applies": false,
-     "observed": "TypeError: ufunc 'bitwise_or' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''",
-     "outcome": "raises",
-     "payload": "{'op': 'bitwise_or', 'dtype': 'int64', 'b_dtype': 'float32', 'x': [6, 4, 2], 'idx': [2, 1], 'v': 2, 'idx_kind': 'tuple'}"
-    },
-    {
-     "applies": false,
-     "observed": "TypeError: ufunc 'bitwise_or' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''",
-     "outcome": "raises",
-     "payload": "{'op': 'bitwise_or', 'dtype': 'int64', 'b_dtype': 'float32', 'x': [2, 3], 'idx': [1, 1], 'v': 2, 'idx_kind': 'ndarray'}"
-    }
-   ],
+   "unexpected": [],
    "workaround": {
-    "right": 87
+    "right": 67
    },
-   "wrong_without_warning": 87
+   "wrong_without_warning": 67
   },
   "example": {
    "ok": true,
@@ -51,11 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 87
+     "right": 67
     },
     "other": {
-     "raises": 3,
-     "right": 310
+     "right": 333
     }
    },
    "python": "3.11.18",
@@ -64,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[10.0, 2.0, 4.0]",
-     "observed": "[10.0, 2.0, 4.0]",
+     "expected": "[3, 2, 8, 11, 4]",
+     "observed": "[3, 2, 8, 11, 4]",
      "outcome": "right",
-     "payload": "{'op': 'maximum', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [6.0, 2.0, 4.0], 'idx': [-3], 'v': 10.0, 'idx_kind': 'ndarray'}"
+     "payload": "{'op': 'floor_divide', 'dtype': 'int64', 'b_dtype': 'int64', 'x': [6, 8, 8, 11, 9], 'idx': [-1, 1, 0, 1], 'v': 2, 'idx_kind': 'tuple'}"
     },
     {
      "applies": true,
-     "expected": "[0.75, 0.4375]",
-     "observed": "[0.75, 0.4375]",
+     "expected": "[5.0, 9.0, 4.0, 20.0, 4.0]",
+     "observed": "[5.0, 9.0, 4.0, 20.0, 4.0]",
      "outcome": "right",
-     "payload": "{'op': 'true_divide', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [3.0, 7.0], 'idx': [1, -1, 0], 'v': 4.0, 'idx_kind': 'ndarray'}"
+     "payload": "{'op': 'multiply', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [5.0, 9.0, 4.0, 10.0, 2.0], 'idx': [-2, 4], 'v': 2.0, 'idx_kind': 'tuple'}"
     },
     {
      "applies": true,
-     "expected": "[28, 8, 7]",
-     "observed": "[28, 8, 7]",
+     "expected": "[0.0, 1.0]",
+     "observed": "[0.0, 1.0]",
      "outcome": "right",
-     "payload": "{'op': 'multiply', 'dtype': 'int32', 'b_dtype': 'int32', 'x': [7, 8, 7], 'idx': [-3], 'v': 4, 'idx_kind': 'tuple'}"
+     "payload": "{'op': 'floor_divide', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [4.0, 7.0], 'idx': [-1, -2, 0, 0], 'v': 4.0, 'idx_kind': 'ndarray'}"
     },
     {
      "applies": true,
-     "expected": "[4.0, 4.0, 0.0]",
-     "observed": "[4.0, 4.0, 0.0]",
+     "expected": "[1.5, 4.5]",
+     "observed": "[1.5, 4.5]",
      "outcome": "right",
-     "payload": "{'op': 'subtract', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [4.0, 8.0, 4.0], 'idx': [-1, -2], 'v': 4.0, 'idx_kind': 'list'}"
+     "payload": "{'op': 'divide', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [3.0, 9.0], 'idx': [-2, 1], 'v': 2.0, 'idx_kind': 'ndarray'}"
     },
     {
      "applies": true,
-     "expected": "[2, 7, 5, 0, 3]",
-     "observed": "[2, 7, 5, 0, 3]",
+     "expected": "[5, 7, 10]",
+     "observed": "[5, 7, 10]",
      "outcome": "right",
-     "payload": "{'op': 'floor_divide', 'dtype': 'int64', 'b_dtype': 'int64', 'x': [2, 7, 5, 5, 3], 'idx': [3, -2], 'v': 4, 'idx_kind': 'ndarray'}"
+     "payload": "{'op': 'fmax', 'dtype': 'int64', 'b_dtype': 'int64', 'x': [5, 7, 9], 'idx': [-1], 'v': 10, 'idx_kind': 'ndarray'}"
     },
     {
      "applies": true,
-     "expected": "[2.0, 4.0, 6.0, 6.0, 3.0]",
-     "observed": "[2.0, 4.0, 6.0, 6.0, 3.0]",
+     "expected": "[10, 9, 11, 5, 2]",
+     "observed": "[10, 9, 11, 5, 2]",
      "outcome": "right",
-     "payload": "{'op': 'floor_divide', 'dtype': 'float64', 'b_dtype': 'float64', 'x': [4.0, 8.0, 6.0, 6.0, 7.0], 'idx': [-1, -5, 1], 'v': 2.0, 'idx_kind': 'tuple'}"
+     "payload": "{'op': 'subtract', 'dtype': 'int32', 'b_dtype': 'int32', 'x': [10, 9, 11, 5, 10], 'idx': [-1, 4], 'v': 4, 'idx_kind': 'tuple'}"
     }
    ],
    "workaround": {
-    "right": 87
+    "right": 67
    },
    "wrong_without_warning": 0
   },
@@ -115,5 +94,5 @@
    "output": "[15. 20. 35.]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
 }
