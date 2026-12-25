@@ -5,64 +5,64 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 72,
-     "wrong": 56
+     "right": 74,
+     "wrong": 80
     },
     "other": {
-     "right": 224
+     "right": 246
     }
    },
    "python": "3.14.11",
    "seed": 1,
-   "tested": 352,
+   "tested": 400,
    "unexpected": [
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'RFR', 'criterion': 'squared_error', 'X': [[None, None], [None, None], [1.0, 0.0], [1.0, 1.0], [1.0, 4.0]], 'y': [1.0, 1.0, 0.0, 0.0, 1.0]}"
+     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 19.0, None], [19.0, None, None], [19.0, 19.0, 0.0], [19.0, 19.0, 2.0]], 'y': [0, 0, 0, 1]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'RFR', 'criterion': 'squared_error', 'X': [[None, 0.0, None], [None, 0.0, None], [1.0, 1.0, 0.0], [1.0, 1.0, 3.0]], 'y': [0.0, 0.0, 0.0, 1.0]}"
+     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, 24.0, None], [24.0, None, None], [24.0, 24.0, 0.0], [24.0, 24.0, 2.0]], 'y': [0.0, 0.0, 0.0, 10.0]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, None], [None, None], [1.0, 0.0], [1.0, 3.0], [1.0, 4.0]], 'y': [0.0, 0.0, 0.0, 1.0, 1.0]}"
+     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 3.0, None], [3.0, None, None], [3.0, 3.0, 0.0], [3.0, 3.0, 2.0]], 'y': [0, 0, 0, 1]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, None], [1.0, 0.0], [1.0, 3.0], [1.0, 4.0]], 'y': [1.0, 0.0, 1.0, 1.0]}"
+     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, None, 0.0], [10.0, 0.0, 10.0], [10.0, 1.0, 10.0], [10.0, 2.0, 10.0]], 'y': [10.0, 0.0, 10.0, 10.0]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, None], [None, None], [1.0, 0.0], [1.0, 3.0]], 'y': [1.0, 1.0, 0.0, 1.0]}"
+     "payload": "{'est': 'RFR', 'criterion': 'squared_error', 'X': [[None, None], [19.0, 0.0], [19.0, 0.0], [19.0, 0.0]], 'y': [10.0, 0.0, 0.0, 0.0]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'RFC', 'criterion': 'gini', 'X': [[None, None], [None, None], [1.0, 0.0], [1.0, 1.0], [1.0, 4.0]], 'y': [0, 0, 0, 0, 1]}"
+     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 8.0, None], [8.0, None, None], [8.0, 8.0, 0.0], [8.0, 8.0, 2.0]], 'y': [0, 0, 0, 1]}"
     }
    ],
    "workaround": {
-    "right": 128
+    "right": 154
    },
-   "wrong_without_warning": 56
+   "wrong_without_warning": 80
   },
   "example": {
    "ok": true,
@@ -75,61 +75,61 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 128
+     "right": 154
     },
     "other": {
-     "right": 224
+     "right": 246
     }
    },
    "python": "3.14.11",
    "seed": 1,
-   "tested": 352,
+   "tested": 400,
    "unexpected": [
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'RFR', 'criterion': 'squared_error', 'X': [[None, None], [None, None], [1.0, 0.0], [1.0, 1.0], [1.0, 4.0]], 'y': [1.0, 1.0, 0.0, 0.0, 1.0]}"
+     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 0.0, None, 0.0], [16.0, 16.0, 0.0, 16.0], [16.0, 16.0, 1.0, 16.0], [16.0, 16.0, 2.0, 16.0]], 'y': [0, 0, 1, 1]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'RFC', 'criterion': 'gini', 'X': [[None, 0.0, None], [1.0, 1.0, 0.0], [1.0, 1.0, 1.0], [1.0, 1.0, 4.0], [1.0, 1.0, 5.0]], 'y': [0, 0, 0, 1, 1]}"
+     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 19.0, None], [19.0, None, None], [19.0, 19.0, 0.0], [19.0, 19.0, 2.0]], 'y': [0, 0, 0, 1]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, None], [1.0, 0.0], [1.0, 3.0]], 'y': [1, 0, 1]}"
+     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, 24.0, None], [24.0, None, None], [24.0, 24.0, 0.0], [24.0, 24.0, 2.0]], 'y': [0.0, 0.0, 0.0, 10.0]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'RFR', 'criterion': 'squared_error', 'X': [[None, 0.0, None], [None, 0.0, None], [1.0, 1.0, 0.0], [1.0, 1.0, 3.0]], 'y': [0.0, 0.0, 0.0, 1.0]}"
+     "payload": "{'est': 'RFC', 'criterion': 'gini', 'X': [[None, 0.0, None], [3.0, 3.0, 0.0], [3.0, 3.0, 0.0], [3.0, 3.0, 0.0]], 'y': [1, 0, 0, 0]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, None], [None, None], [1.0, 0.0], [1.0, 3.0], [1.0, 4.0]], 'y': [0.0, 0.0, 0.0, 1.0, 1.0]}"
+     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 3.0, None], [3.0, None, None], [3.0, 3.0, 0.0], [3.0, 3.0, 2.0]], 'y': [0, 0, 0, 1]}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'est': 'DTC', 'criterion': 'gini', 'X': [[None, 0.0, None], [1.0, 1.0, 0.0], [1.0, 1.0, 1.0], [1.0, 1.0, 4.0], [1.0, 1.0, 5.0]], 'y': [1, 0, 0, 1, 1]}"
+     "payload": "{'est': 'DTR', 'criterion': 'squared_error', 'X': [[None, None, 0.0], [10.0, 0.0, 10.0], [10.0, 1.0, 10.0], [10.0, 2.0, 10.0]], 'y': [10.0, 0.0, 10.0, 10.0]}"
     }
    ],
    "workaround": {
-    "right": 128
+    "right": 154
    },
    "wrong_without_warning": 0
   },
@@ -138,5 +138,5 @@
    "output": "1.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51722263757"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51726310177"
 }

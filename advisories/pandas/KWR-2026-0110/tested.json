@@ -30,7 +30,7 @@
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 1789571769-08-01 00:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 357916004-04-01 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'Series', 'freq': 'M', 'start': '2022-03-07', 'periods': 10, 'step': -1, 'how': 'start'}"
     },
@@ -42,13 +42,13 @@
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10722593253-12-08 05:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10808729509-10-29 04:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 5, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10720945139-12-22 16:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10807417686-01-25 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 9, 'step': -2, 'how': 'start'}"
     }
@@ -132,5 +132,5 @@
    "output": "DatetimeIndex(['2021-10-18', '2021-10-20', '2021-10-22', '2021-10-26',\n               '2021-10-28'],\n              dtype='datetime64[ns]', freq=None)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51722263757"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51726310177"
 }

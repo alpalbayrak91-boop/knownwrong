@@ -88,14 +88,14 @@
     {
      "applies": true,
      "expected": "0.9999999984852781",
-     "observed": "0.9999999984852935",
+     "observed": "0.9999999984852934",
      "outcome": "right",
      "payload": "{'fn': 'cdf', 'a': 30.0, 'b': 30.91, 'x': 130.6687282423834, 'loc': 100.0, 'scale': 1.0}"
     },
     {
      "applies": true,
      "expected": "0.9993510671412641",
-     "observed": "0.999351067141265",
+     "observed": "0.9993510671412649",
      "outcome": "right",
      "payload": "{'fn': 'cdf', 'a': 8.04, 'b': 10.74, 'x': 18.89522865447225, 'loc': 10.0, 'scale': 1.0}"
     },
@@ -123,7 +123,7 @@
     {
      "applies": true,
      "expected": "0.9998803372808819",
-     "observed": "0.9998803372808827",
+     "observed": "0.9998803372808825",
      "outcome": "right",
      "payload": "{'fn': 'sf', 'a': -9.29, 'b': -7.34, 'x': -13.46518496943737, 'loc': -5.0, 'scale': 1.0}"
     }
@@ -138,5 +138,5 @@
    "output": "truncnorm CDF at midpoint = 0.999975\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51722263757"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51726310177"
 }
