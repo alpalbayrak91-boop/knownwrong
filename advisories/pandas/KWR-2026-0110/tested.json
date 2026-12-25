@@ -5,8 +5,8 @@
   "rule": {
    "condition": {
     "applies": {
-     "raises": 35,
-     "wrong": 87
+     "raises": 32,
+     "wrong": 90
     },
     "other": {
      "right": 278
@@ -24,31 +24,31 @@
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 362851438320-12-14 00:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: -20281565203440243-12-12 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'B', 'start': '2021-12-20', 'periods': 7, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: -1179918316-01-01 00:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: -715825820-04-01 00:00:00",
      "outcome": "raises",
      "payload": "{'container': 'Series', 'freq': 'M', 'start': '2022-03-07', 'periods': 10, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 188435-06-07 00:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 68771066588-02-06 14:56:16",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-10-18', 'periods': 3, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10801739058-07-18 13:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10826026727-08-02 15:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 5, 'step': -1, 'how': 'start'}"
     },
     {
      "applies": true,
-     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10801738531-10-14 05:00:00",
+     "observed": "OutOfBoundsDatetime: Out of bounds nanosecond timestamp: 10823360980-11-15 08:00:00",
      "outcome": "raises",
      "payload": "{'container': 'PeriodIndex', 'freq': 'h', 'start': '2021-12-20', 'periods': 9, 'step': -2, 'how': 'start'}"
     }
@@ -56,7 +56,7 @@
    "workaround": {
     "right": 122
    },
-   "wrong_without_warning": 87
+   "wrong_without_warning": 90
   },
   "example": {
    "ok": true,
@@ -132,5 +132,5 @@
    "output": "DatetimeIndex(['2021-10-18', '2021-10-20', '2021-10-22', '2021-10-26',\n               '2021-10-28'],\n              dtype='datetime64[ns]', freq=None)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718190463"
 }

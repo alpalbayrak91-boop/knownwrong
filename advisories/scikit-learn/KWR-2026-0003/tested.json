@@ -19,42 +19,42 @@
     {
      "applies": true,
      "expected": "[7.4860514082241, 6.790458516282737, 5.371099277807963]",
-     "observed": "[7.486051408224103, 6.7904585162827376, 5.371099277807967]",
+     "observed": "[7.486051408224102, 6.790458516282738, 5.371099277807963]",
      "outcome": "right",
      "payload": "{'rows': [[1j, (3+2j), (-2-1j)], [(-1+1j), 3j, (1+0j)], [(1+3j), (-3+0j), (-2+2j)], [(3+0j), 2j, (-2-1j)], [(1+2j), (3+2j), (2-1j)], [(-3+0j), (2+1j), (-3+3j)]], 'n_components': 3, 'dtype': 'complex128', 'n_oversamples': 5, 'n_iter': 'auto', 'normalizer': 'QR', 'transpose': True, 'sparse': False, 'random_state': 60}"
     },
     {
      "applies": true,
      "expected": "[9.472555283277694]",
-     "observed": "[9.472555283277693]",
+     "observed": "[9.472555283277694]",
      "outcome": "right",
      "payload": "{'rows': [[(-2-3j), (3-2j), (1+3j)], [(1-2j), 1j, (-1+3j)], [(1-1j), -1j, (2+1j)], [(1+2j), (-3+0j), (3+3j)], [(3+2j), (1+3j), (-2+1j)], [(3+1j), (-2+0j), (-3+0j)]], 'n_components': 1, 'dtype': 'complex128', 'n_oversamples': 10, 'n_iter': 2, 'normalizer': 'LU', 'transpose': True, 'sparse': False, 'random_state': 45}"
     },
     {
      "applies": true,
      "expected": "[9.068763339766429, 6.384162551761073]",
-     "observed": "[9.068763339766429, 6.384162551761074]",
+     "observed": "[9.068763339766427, 6.384162551761072]",
      "outcome": "right",
      "payload": "{'rows': [[(3-2j), (2-2j)], [(1+1j), (-2+3j)], [(-3+3j), (1+3j)], [(3+3j), (-1-3j)], [(3+2j), (-3-3j)]], 'n_components': 2, 'dtype': 'complex128', 'n_oversamples': 2, 'n_iter': 'auto', 'normalizer': 'auto', 'transpose': True, 'sparse': True, 'random_state': 14}"
     },
     {
      "applies": true,
      "expected": "[7.615456941953709, 5.36836973878478]",
-     "observed": "[7.615456941953709, 5.36836973878478]",
+     "observed": "[7.615456941953709, 5.368369738784781]",
      "outcome": "right",
      "payload": "{'rows': [[-1j, (-3-2j), (-2+3j)], [(-1+3j), (1+3j), (-2-1j)], [-2j, (-1+2j), (-3+3j)], [1j, (-1+3j), (2+1j)]], 'n_components': 2, 'dtype': 'complex128', 'n_oversamples': 2, 'n_iter': 2, 'normalizer': 'none', 'transpose': False, 'sparse': True, 'random_state': 17}"
     },
     {
      "applies": true,
      "expected": "[8.20835885429597, 4.077112326034317]",
-     "observed": "[8.208358854295968, 4.077112326034318]",
+     "observed": "[8.20835885429597, 4.0771123260343165]",
      "outcome": "right",
      "payload": "{'rows': [[(3-1j), (-1-1j)], [(-1-3j), (-1-2j)], [(3+1j), (3+2j)], [-2j, (1+1j)], [(3-3j), (-1-3j)]], 'n_components': 2, 'dtype': 'complex128', 'n_oversamples': 5, 'n_iter': 1, 'normalizer': 'none', 'transpose': 'auto', 'sparse': False, 'random_state': 43}"
     },
     {
      "applies": true,
      "expected": "[9.733407438533284, 4.31716612478463, 2.7609520616115337]",
-     "observed": "[9.733407438533288, 4.317166124784631, 2.760952061611534]",
+     "observed": "[9.733407438533288, 4.317166124784632, 2.7609520616115333]",
      "outcome": "right",
      "payload": "{'rows': [[(1-3j), (-1-1j), (-1+1j)], [(1-3j), -1j, (-3+3j)], [(-3+3j), (-1-3j), (1+2j)], [(-3-3j), -3j, (3+3j)]], 'n_components': 3, 'dtype': 'complex128', 'n_oversamples': 2, 'n_iter': 2, 'normalizer': 'auto', 'transpose': False, 'sparse': False, 'random_state': 14}"
     }
@@ -129,8 +129,8 @@
   },
   "example": {
    "ok": false,
-   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/scikit-learn/KWR-2026-0003/example.py\", line 5, in <module>\n    _, s, _ = randomized_svd(X, n_components=2, random_state=0)\n              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-vxjcj6yn/env/lib/python3.13/site-packages/sklearn/utils/_param_validation.py\", line 218, in wrapper\n    return func(*args, **kwargs)\n  File \"/tmp/kw-vxjcj6yn/env/lib/python3.13/site-packages/sklearn/utils/extmath.py\", line 517, in randomized_svd\n    M = check_array(M, accept_sparse=True)\n  File \"/tmp/kw-vxjcj6yn/env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1063, in check_array\n    _ensure_no_complex_data(array)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/tmp/kw-vxjcj6yn/env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 678, in _ensure_no_complex_data\n    raise ValueError(\"Complex data not supported\\n{}\\n\".format(array))\nValueError: Complex data not supported\n[[1.+1.j 2.+0.j]\n [0.+1.j 1.-1.j]\n [2.+0.j 0.+2.j]\n [1.-1.j 1.+1.j]]\n\n"
+   "output": "Traceback (most recent call last):\n  File \"/home/runner/work/knownwrong/knownwrong/advisories/scikit-learn/KWR-2026-0003/example.py\", line 5, in <module>\n    _, s, _ = randomized_svd(X, n_components=2, random_state=0)\n              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/kw-hgg51o3g/env/lib/python3.13/site-packages/sklearn/utils/_param_validation.py\", line 218, in wrapper\n    return func(*args, **kwargs)\n  File \"/tmp/kw-hgg51o3g/env/lib/python3.13/site-packages/sklearn/utils/extmath.py\", line 517, in randomized_svd\n    M = check_array(M, accept_sparse=True)\n  File \"/tmp/kw-hgg51o3g/env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1063, in check_array\n    _ensure_no_complex_data(array)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/tmp/kw-hgg51o3g/env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 678, in _ensure_no_complex_data\n    raise ValueError(\"Complex data not supported\\n{}\\n\".format(array))\nValueError: Complex data not supported\n[[1.+1.j 2.+0.j]\n [0.+1.j 1.-1.j]\n [2.+0.j 0.+2.j]\n [1.-1.j 1.+1.j]]\n\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718190463"
 }

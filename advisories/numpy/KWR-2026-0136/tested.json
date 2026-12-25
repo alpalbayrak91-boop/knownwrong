@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 121
+     "wrong": 110
     },
     "other": {
-     "right": 279
+     "right": 290
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 121
+    "right": 110
    },
-   "wrong_without_warning": 121
+   "wrong_without_warning": 110
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 121
+     "right": 110
     },
     "other": {
-     "right": 279
+     "right": 290
     }
    },
    "python": "3.14.11",
@@ -46,46 +46,46 @@
      "expected": "[8193]",
      "observed": "[8193]",
      "outcome": "right",
-     "payload": "{'shape': [50000], 'n': 8194, 'pos': 8193, 'layout': '2d1_F', 'order': 'C', 'dtype': 'intp'}"
+     "payload": "{'shape': [50000], 'n': 8194, 'pos': 8193, 'layout': '2d1_F', 'order': 'C', 'dtype': 'int64'}"
     },
     {
      "applies": true,
      "expected": "[1, 63, 16]",
      "observed": "[1, 63, 16]",
      "outcome": "right",
-     "payload": "{'shape': [10, 100, 100], 'n': 16388, 'pos': 16316, 'layout': '3d21', 'order': 'C', 'dtype': 'intp'}"
+     "payload": "{'shape': [10, 100, 100], 'n': 16388, 'pos': 16316, 'layout': '3d21', 'order': 'C', 'dtype': 'int64'}"
     },
     {
      "applies": true,
      "expected": "[1, 29, 40]",
      "observed": "[1, 29, 40]",
      "outcome": "right",
-     "payload": "{'shape': [10, 100, 100], 'n': 16388, 'pos': 12940, 'layout': '3d21', 'order': 'C', 'dtype': 'intp'}"
-    },
-    {
-     "applies": true,
-     "expected": "[8194]",
-     "observed": "[8194]",
-     "outcome": "right",
-     "payload": "{'shape': [50000], 'n': 8202, 'pos': 8194, 'layout': '2d1', 'order': 'C', 'dtype': 'intp'}"
+     "payload": "{'shape': [10, 100, 100], 'n': 16388, 'pos': 12940, 'layout': '3d21', 'order': 'C', 'dtype': 'int64'}"
     },
     {
      "applies": true,
      "expected": "[8193]",
      "observed": "[8193]",
      "outcome": "right",
-     "payload": "{'shape': [50000], 'n': 8194, 'pos': 8193, 'layout': '3d11', 'order': 'F', 'dtype': 'intp'}"
+     "payload": "{'shape': [50000], 'n': 8194, 'pos': 8193, 'layout': '3d11', 'order': 'F', 'dtype': 'int64'}"
     },
     {
      "applies": true,
      "expected": "[1, 20, 8]",
      "observed": "[1, 20, 8]",
      "outcome": "right",
-     "payload": "{'shape': [10, 100, 100], 'n': 8202, 'pos': 8201, 'layout': '3d21', 'order': 'F', 'dtype': 'intp'}"
+     "payload": "{'shape': [10, 100, 100], 'n': 8202, 'pos': 8201, 'layout': '3d21', 'order': 'F', 'dtype': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0, 81, 93]",
+     "observed": "[0, 81, 93]",
+     "outcome": "right",
+     "payload": "{'shape': [10, 100, 100], 'n': 8194, 'pos': 8193, 'layout': '2d1', 'order': 'C', 'dtype': 'intp'}"
     }
    ],
    "workaround": {
-    "right": 121
+    "right": 110
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "8 194\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51715459818"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718190463"
 }
