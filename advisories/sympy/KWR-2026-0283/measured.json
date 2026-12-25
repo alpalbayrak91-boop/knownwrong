@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51701875279",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51705824413",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -110,6 +110,13 @@
    "expected": "[-4851, 1]"
   },
   {
+   "name": "negative factor coefficients a=-3, b=-2 at r=4901",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1]",
+   "expected": "[-4901, 1]"
+  },
+  {
    "name": "Poly.gcd with a=3, b=2, r=10000",
    "trigger": true,
    "outcome": "wrong",
@@ -143,6 +150,13 @@
    "outcome": "right",
    "observed": "[35541, 1]",
    "expected": "[35541, 1]"
+  },
+  {
+   "name": "opposite-sign factor a=-2, b=1",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-10000, 1]",
+   "expected": "[-10000, 1]"
   },
   {
    "name": "b >= a (b=3, a=2)",

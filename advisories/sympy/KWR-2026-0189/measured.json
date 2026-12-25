@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51701875279",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51705824413",
  "releases": {
   "1.4": {
    "verdict": "imprecise",
@@ -125,6 +125,20 @@
   },
   {
    "name": "different ellipse (2.0, 3.0) steep ray near vertex",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0",
+   "expected": "1"
+  },
+  {
+   "name": "shallow ray near horizontal vertex with float radii",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0",
+   "expected": "1"
+  },
+  {
+   "name": "translated center (10, 20) steep ray near vertex",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0",

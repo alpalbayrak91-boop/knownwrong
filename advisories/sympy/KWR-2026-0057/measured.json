@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51701875279",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51705824413",
  "releases": {
   "1.4": {
    "verdict": "affected",
@@ -122,6 +122,13 @@
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "4.0"
+  },
+  {
+   "name": "integrate Abs(sin(-x)) 0..7pi",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "2.0",
+   "expected": "14.0"
   },
   {
    "name": "Integral Abs(sin) 0..2pi (inside first period)",
