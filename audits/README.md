@@ -17,8 +17,9 @@ What they found, and what we make of it:
   a measured error rate.
 * **No human expert has audited any entry yet.** [docs/human-audit.md](../docs/human-audit.md) describes how that is meant
   to work.
-* The verdicts are recorded as they were given, including those we may contest. The flagged entries have not all been
-  corrected yet.
+* The 23 December verdicts are recorded as they were given, including those we may contest. Since then every condition and
+  workaround was rewritten as code, tested on random inputs and corrected where it broke; [PROTOCOL.md](PROTOCOL.md) and
+  `2026-12-25-sample.csv` set up the 25 December two-auditor check on 60 drawn entries.
 * Audit b found a fault in our measuring code: all evidence for one package ran in a single process, and packages keep
   global state, so entries changed each other's verdict. With one process per entry, 439 of 27,040 verdicts came out
   differently, in 26 of the 320 entries measured both times, and the affected range of 13 entries changed. All entries were measured again on
