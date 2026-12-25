@@ -36,13 +36,15 @@ def sample(rng):
     elif order_kind == "shuffle":
         rng.shuffle(pairs)
     elif order_kind == "swap_inner":
-        # Swap two adjacent rows sharing the same first-level label if present.
         for i in range(len(pairs) - 1):
             if pairs[i][0] == pairs[i + 1][0]:
                 pairs[i], pairs[i + 1] = pairs[i + 1], pairs[i]
                 break
 
-    values = [float(2 ** i) for i in range(len(pairs))]
+    if rng.random() < 0.35:
+        values = [float(rng.choice([-5, -3, -1, 1, 2, 4, 7])) for _ in range(len(pairs))]
+    else:
+        values = [float(2 ** i) for i in range(len(pairs))]
     return {
         "api": api,
         "sparse": sparse,

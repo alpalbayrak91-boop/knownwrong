@@ -1,10 +1,12 @@
 id = "KWR-2026-0210"
 package = "scipy"
-title = "least_squares with loss='soft_l1' returns the initial guess and zero cost for tiny scaled residuals"
+title = "least_squares and curve_fit with loss='soft_l1' stall or return the initial guess for tiny scaled residuals"
 symbols = ["scipy.optimize.least_squares", "scipy.optimize.curve_fit"]
-condition = "With method='trf' or 'dogbox' and loss='soft_l1', the scaled residual squared z = (f / f_scale)**2 falls near or below machine epsilon (around 4e-16 in float64 or 5e-7 in float32), so 2*(sqrt(1+z)-1) rounds to zero or stalls."
-consequence = "The optimizer reports success at the starting point with cost 0.0 (or stops early before reaching the minimum), and curve_fit can return zero covariance, so the fit looks converged unless checked."
-workaround = "Lower f_scale or rescale the residuals so z is well above machine epsilon (above ~1e-14 in float64 or ~1e-5 in float32), or use loss='linear', 'huber', 'cauchy', or 'arctan'."
+condition = "With loss='soft_l1' and method 'trf' or 'dogbox', the squared ratio of residuals to f_scale approaches or falls below floating-point precision (around 4e-15 in double precision or 2e-6 in single precision) at the start or before reaching the minimum."
+consequence = "Rounding error collapses the internal soft-L1 cost to zero or flat plateaus while the gradient stays nonzero, so the solver rejects steps, reports convergence at the initial guess or partway there, and can return a zero covariance matrix in curve_fit."
+workaround = "Pass your own loss callable that does not subtract 1 from a square root near 1 (see workaround() in rule.py), choose f_scale so that the squared scaled residuals stay well above 1e-16, or use another loss."
+right_by_chance = "When the starting cost is just above machine precision and a single unconstrained step lands directly on an exact zero-residual solution, the solver accepts that step and returns the right parameters despite the flat region around the minimum."
+limits = "Does not affect method='lm', which supports only linear loss. Can occur even with the default f_scale=1.0 when the residual function returns 32-bit floating-point arrays."
 keywords = { loss = "soft_l1" }
 kind = "wrong numeric value"
 typical = "rare"

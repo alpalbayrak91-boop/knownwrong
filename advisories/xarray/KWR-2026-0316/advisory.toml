@@ -1,18 +1,18 @@
 id = "KWR-2026-0316"
 package = "xarray"
-title = "from_series(sparse=True) and from_dataframe(sparse=True) corrupt first-axis slices when level 0 is unsorted"
+title = "from_series() and from_dataframe() with sparse=True corrupt slices on unsorted MultiIndex"
 symbols = [
     "xarray.DataArray.from_series",
     "xarray.Dataset.from_dataframe",
 ]
-condition = "A Series or DataFrame with a MultiIndex is converted with sparse=True and the first index level is not in non-decreasing order across rows (whether complete or incomplete, two or more levels)."
-consequence = "Grand totals remain unchanged, but indexing along the first dimension silently returns zero or wrong subtotals, including sums larger than the true row total."
-workaround = "Sort the MultiIndex with sort_index() before calling from_series(..., sparse=True) or from_dataframe(..., sparse=True)."
-keywords = { sparse = true }
+condition = "You pass a pandas Series or DataFrame with a MultiIndex to from_series(..., sparse=True) or from_dataframe(..., sparse=True), and the first index level is not sorted in ascending order."
+consequence = "The resulting sparse array stores unsorted coordinates while marking them sorted, so slicing along the first dimension silently drops entries or maps them to the wrong slices."
+workaround = "Sort the Series or DataFrame with .sort_index() before calling from_series(..., sparse=True) or from_dataframe(..., sparse=True)."
+right_by_chance = "First-axis sums can still match by coincidence when all values are zero, when slices happen to sum to the same number, or on tiny 2-row inputs, even though the underlying sparse coordinates are unsorted."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/4019"
 fixes = ["https://github.com/pydata/xarray/pull/4088"]
 reported = 2020-05-02
 fixed = 2020-05-26
-extra_packages = ["sparse"]
+extra_packages = ["pandas", "sparse"]
