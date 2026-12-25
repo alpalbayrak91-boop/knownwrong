@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 199
+     "wrong": 190
     },
     "other": {
-     "right": 201
+     "right": 210
     }
    },
    "python": "3.8.20",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 199
+    "right": 190
    },
-   "wrong_without_warning": 199
+   "wrong_without_warning": 190
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 199
+     "right": 190
     },
     "other": {
-     "right": 201
+     "right": 210
     }
    },
    "python": "3.9.25",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "1.6750865474476138",
-     "observed": "1.6750865474476138",
+     "expected": "5.707232151496644",
+     "observed": "5.707232151496644",
      "outcome": "right",
-     "payload": "{'y': [2.59, 33.68, 18.16, 30.85, 1.58, 18.65, 29.28, 10.31, 37.89], 'use_boxcox': -0.5}"
+     "payload": "{'y': [56.446, 54.028, 51.61, 49.193, 46.775, 44.357, 41.939, 39.521, 37.103, 34.685], 'use_boxcox': 0.25}"
     },
     {
      "applies": true,
-     "expected": "156.48583180535888",
-     "observed": "156.48583180535886",
+     "expected": "-0.6389",
+     "observed": "-0.6389",
      "outcome": "right",
-     "payload": "{'y': [30.9, 37.66, 22.79, 14.81, 27.56, 30.8, 38.16], 'use_boxcox': 1.5}"
+     "payload": "{'y': [0.7373, 0.8953, 0.5476, 0.3611], 'use_boxcox': 1.0}"
     },
     {
      "applies": true,
-     "expected": "7.176055797563571",
-     "observed": "7.176055797563569",
+     "expected": "109.48637890101612",
+     "observed": "109.48637890101618",
      "outcome": "right",
-     "payload": "{'y': [36.78, 37.0, 5.35, 25.73, 29.36, 12.91, 30.11, 35.98, 38.97, 20.78, 38.74, 21.05], 'use_boxcox': 0.5}"
+     "payload": "{'y': [17.523, 36.776, 37.004, 5.35, 25.73, 29.36, 12.911, 30.111], 'use_boxcox': 1.5}"
     },
     {
      "applies": true,
-     "expected": "727.97445",
-     "observed": "727.9744500000004",
+     "expected": "1.8741017375665836",
+     "observed": "1.8741017375665836",
      "outcome": "right",
-     "payload": "{'y': [31.17, 22.28, 34.62, 10.44, 21.28, 38.17], 'use_boxcox': 2.0}"
+     "payload": "{'y': [80.26, 282.32, 87.78, 107.29, 343.98, 179.68, 306.47, 214.26, 157.99, 346.91, 265.18, 252.36], 'use_boxcox': -0.5}"
     },
     {
      "applies": true,
-     "expected": "324.625",
-     "observed": "324.6249999999999",
+     "expected": "-0.35710142",
+     "observed": "-0.35710142",
      "outcome": "right",
-     "payload": "{'y': [23.11, 17.9, 3.66, 35.0, 23.44, 9.19, 20.93, 20.17, 15.24, 14.82, 22.23, 25.5], 'use_boxcox': 2.0}"
+     "payload": "{'y': [0.5168, 0.5552, 0.4335, 0.1005, 0.833, 0.563, 0.2299, 0.5042, 0.4864, 0.3711, 0.3615, 0.5346], 'use_boxcox': 2.0}"
     },
     {
      "applies": true,
-     "expected": "3.523709956137547",
-     "observed": "3.523709956137547",
+     "expected": "142.73375019310245",
+     "observed": "142.73375019310248",
      "outcome": "right",
-     "payload": "{'y': [2.58, 10.34, 8.32, 24.0, 34.65, 32.24, 32.19, 32.93, 11.33, 33.91], 'use_boxcox': 0.0}"
+     "payload": "{'y': [55.991, 53.48, 50.968, 48.457, 45.946, 43.434, 40.923, 38.411, 35.9], 'use_boxcox': 1.5}"
     }
    ],
    "workaround": {
-    "right": 199
+    "right": 190
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "level[-1]: 6.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685792637"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
 }

@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 212
+     "wrong": 222
     },
     "other": {
-     "right": 188
+     "right": 178
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 212
+    "right": 222
    },
-   "wrong_without_warning": 212
+   "wrong_without_warning": 222
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 212
+     "right": 222
     },
     "other": {
-     "right": 188
+     "right": 178
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.00016774555173225826",
-     "observed": "0.00016774555173225826",
+     "expected": "0.00018660999473631688",
+     "observed": "0.00018660999473631688",
      "outcome": "right",
-     "payload": "{'fn': 'tau', 'via': 'arg', 'theta': 0.00150971}"
+     "payload": "{'fn': 'tau', 'via': 'arg', 'theta': 0.00167949}"
     },
     {
      "applies": true,
-     "expected": "-0.00010980000001323755",
-     "observed": "-0.0001097999829812515",
+     "expected": "-0.002947338150315096",
+     "observed": "-0.002947338150315096",
      "outcome": "right",
-     "payload": "{'fn': 'theta_from_tau', 'tau': -1.22e-05}"
+     "payload": "{'fn': 'tau', 'via': 'init', 'theta': -0.02652623}"
     },
     {
      "applies": true,
-     "expected": "0.0004900500011768502",
-     "observed": "0.0004900496616577649",
+     "expected": "-0.15088180543188695",
+     "observed": "-0.15088180540572002",
      "outcome": "right",
-     "payload": "{'fn': 'theta_from_tau', 'tau': 5.445e-05}"
+     "payload": "{'fn': 'theta_from_tau', 'tau': -0.01676083}"
     },
     {
      "applies": true,
-     "expected": "3.227999997275508e-05",
-     "observed": "3.227999997275508e-05",
+     "expected": "-0.00011394000001479208",
+     "observed": "-0.00011393998167367478",
      "outcome": "right",
-     "payload": "{'fn': 'tau', 'via': 'init', 'theta': 0.00029052}"
+     "payload": "{'fn': 'theta_from_tau', 'tau': -1.266e-05}"
     },
     {
      "applies": true,
-     "expected": "0.000426483270499855",
-     "observed": "0.000426483270499855",
+     "expected": "0.0006687000029901569",
+     "observed": "0.0006686993700041942",
      "outcome": "right",
-     "payload": "{'fn': 'tau', 'via': 'arg', 'theta': 0.00383835}"
+     "payload": "{'fn': 'theta_from_tau', 'tau': 7.43e-05}"
     },
     {
      "applies": true,
-     "expected": "-0.0009224104754025107",
-     "observed": "-0.0009224104754025107",
+     "expected": "0.8688750574008606",
+     "observed": "0.8688750574060058",
      "outcome": "right",
-     "payload": "{'fn': 'tau', 'via': 'init', 'theta': -0.0083017}"
+     "payload": "{'fn': 'theta_from_tau', 'tau': 0.09582206}"
     }
    ],
    "workaround": {
-    "right": 212
+    "right": 222
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "0.05 0.005555\n0.01 0.001111\n-0.01 -0.001111\n0.0001 1.1e-05\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685792637"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
 }

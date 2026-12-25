@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 187
+     "wrong": 141
     },
     "other": {
-     "right": 213
+     "right": 259
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 187
+    "right": 141
    },
-   "wrong_without_warning": 187
+   "wrong_without_warning": 141
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 187
+     "right": 141
     },
     "other": {
-     "right": 213
+     "right": 259
     }
    },
    "python": "3.10.22",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "82.983",
-     "observed": "82.98300305354601",
+     "expected": "-30.44233",
+     "observed": "-30.44233",
      "outcome": "right",
-     "payload": "{'model': 'holt', 'values': [2.983, 12.983, 22.983, 32.983, 42.983, 52.983, 62.983, 72.983], 'index': 'list', 'explicit_start': False}"
+     "payload": "{'model': 'es_add', 'values': [19.55767, 14.55767, 9.55767, 4.55767, -0.44233, -5.44233, -10.44233, -15.44233, -20.44233, -25.44233], 'index': 'range_series', 'explicit_start': False}"
     },
     {
      "applies": true,
-     "expected": "40.868939999999995",
-     "observed": "40.86897491575572",
+     "expected": "1068.85958",
+     "observed": "1068.8595419277422",
      "outcome": "right",
-     "payload": "{'model': 'es_mul', 'values': [2.7693, 3.877, 5.4278, 7.5989, 10.6385, 14.8939, 20.8515, 29.1921], 'index': 'range_series', 'explicit_start': False}"
+     "payload": "{'model': 'holt', 'values': [1052.85958, 1054.85958, 1056.85958, 1058.85958, 1060.85958, 1062.85958, 1064.85958, 1066.85958], 'index': 'ndarray', 'explicit_start': False}"
     },
     {
      "applies": true,
-     "expected": "27.540150000816976",
-     "observed": "27.54036778575798",
+     "expected": "20.878694025000016",
+     "observed": "20.878691236260387",
      "outcome": "right",
-     "payload": "{'model': 'es_mul', 'values': [2.4178, 3.6267, 5.4401, 8.1601, 12.2402, 18.3602], 'index': 'list', 'explicit_start': False}"
+     "payload": "{'model': 'es_mul', 'values': [15.58, 16.359, 17.17695, 18.0358, 18.93759, 19.88447], 'index': 'list', 'explicit_start': False}"
     },
     {
      "applies": true,
-     "expected": "27.983",
-     "observed": "27.982961900598248",
+     "expected": "1267.76581",
+     "observed": "1267.765786901912",
      "outcome": "right",
-     "payload": "{'model': 'es_add', 'values': [11.983, 13.983, 15.983, 17.983, 19.983, 21.983, 23.983, 25.983], 'index': 'list', 'explicit_start': False}"
+     "payload": "{'model': 'es_add', 'values': [1232.76581, 1237.76581, 1242.76581, 1247.76581, 1252.76581, 1257.76581, 1262.76581], 'index': 'list', 'explicit_start': False}"
     },
     {
      "applies": true,
-     "expected": "78.6952",
-     "observed": "78.69524660838117",
+     "expected": "-17.567909999999998",
+     "observed": "-17.567906864311826",
      "outcome": "right",
-     "payload": "{'model': 'es_mul', 'values': [2.4592, 4.9184, 9.8369, 19.6738, 39.3476], 'index': 'ndarray', 'explicit_start': False}"
+     "payload": "{'model': 'holt', 'values': [3.43209, 0.43209, -2.56791, -5.56791, -8.56791, -11.56791, -14.56791], 'index': 'range_series', 'explicit_start': False}"
     },
     {
      "applies": true,
-     "expected": "12.614187500309676",
-     "observed": "12.614081112464692",
+     "expected": "47.98128",
+     "observed": "47.98137500768448",
      "outcome": "right",
-     "payload": "{'model': 'es_mul', 'values': [2.6454, 3.3067, 4.1334, 5.1667, 6.4584, 8.073, 10.0913], 'index': 'ndarray', 'explicit_start': False}"
+     "payload": "{'model': 'es_add', 'values': [-2.01872, 7.98128, 17.98128, 27.98128, 37.98128], 'index': 'ndarray', 'explicit_start': False}"
     }
    ],
    "workaround": {
-    "right": 187
+    "right": 141
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "predict(): 60.0 start=len: 60.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685792637"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
 }

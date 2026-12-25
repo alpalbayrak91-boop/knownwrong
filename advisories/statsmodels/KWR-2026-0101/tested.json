@@ -5,25 +5,75 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 146
+     "right": 7,
+     "wrong": 155
     },
     "other": {
-     "right": 254
+     "right": 238
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "-3.298690287944125e-16",
+     "observed": "-3.1590209834870555e-16",
+     "outcome": "right",
+     "payload": "{'fn': 'test_prop', 'compare': 'diff', 'x1': 19, 'n1': 20, 'x0': 5, 'n0': 10, 'd': 0.45}"
+    },
+    {
+     "applies": true,
+     "expected": "-1.076063680276395e-15",
+     "observed": "-7.344663885618967e-16",
+     "outcome": "right",
+     "payload": "{'fn': 'test_prop', 'compare': 'diff', 'x1': 10, 'n1': 10, 'x0': 46, 'n0': 50, 'd': 0.08}",
+     "warnings": [
+      "RuntimeWarning: divide by zero encountered in scalar divide"
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "-1.6520663752618043",
+     "observed": "-1.6520674008686849",
+     "outcome": "right",
+     "payload": "{'fn': 'test_prop', 'compare': 'diff', 'x1': 1, 'n1': 5, 'x0': 4, 'n0': 5, 'd': -0.05}"
+    },
+    {
+     "applies": true,
+     "expected": "0.0",
+     "observed": "0.0",
+     "outcome": "right",
+     "payload": "{'fn': 'test_prop', 'compare': 'diff', 'x1': 2, 'n1': 10, 'x0': 0, 'n0': 50, 'd': 0.2}",
+     "warnings": [
+      "RuntimeWarning: divide by zero encountered in scalar divide"
+     ]
+    },
+    {
+     "applies": true,
+     "expected": "1.88079096131566e-37",
+     "observed": "2.7755575615628914e-16",
+     "outcome": "right",
+     "payload": "{'fn': 'score_test', 'compare': 'diff', 'x1': 17, 'n1': 34, 'x0': 0, 'n0': 5, 'd': 0.5}"
+    },
+    {
+     "applies": true,
+     "expected": "2.256949153578792e-37",
+     "observed": "2.7755575615628914e-17",
+     "outcome": "right",
+     "payload": "{'fn': 'score_test', 'compare': 'diff', 'x1': 1, 'n1': 5, 'x0': 0, 'n0': 50, 'd': 0.4}"
+    }
+   ],
    "workaround": {
-    "right": 146
+    "right": 162
    },
-   "wrong_without_warning": 146
+   "wrong_without_warning": 155
   },
   "example": {
    "ok": true,
    "output": "prop2_null=0.022324 pvalue=0.757609\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685792637"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
 }

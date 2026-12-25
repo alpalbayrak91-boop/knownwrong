@@ -5,25 +5,69 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 190
+     "right": 27,
+     "wrong": 198
     },
     "other": {
-     "right": 210
+     "right": 175
     }
    },
    "python": "3.14.11",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'kind': 'poisson', 'rate1': 3.4, 'rate2': 4.0, 'nobs1': 1000, 'nobs_ratio': 2.0, 'low': 0.7, 'upp': 1.25, 'method_var': 'alt', 'exposure': 2.5, 'dispersion': 1.5, 'alpha': 0.05}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999999999081352",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'kind': 'poisson', 'rate1': 3.6, 'rate2': 4.0, 'nobs1': 400, 'nobs_ratio': 4.0, 'low': 0.75, 'upp': 1.5, 'method_var': 'alt', 'exposure': 1.5, 'dispersion': 1.0, 'alpha': 0.1}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999998439725782",
+     "observed": "0.9999994153858298",
+     "outcome": "right",
+     "payload": "{'kind': 'neginb', 'rate1': 2.2, 'rate2': 2.0, 'nobs1': 250, 'nobs_ratio': 8.0, 'low': 0.8, 'upp': 1.5, 'method_var': 'alt', 'exposure': 1.0, 'dispersion': 0.0, 'alpha': 0.05}"
+    },
+    {
+     "applies": true,
+     "expected": "0.9999999949217558",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'kind': 'poisson', 'rate1': 4.4, 'rate2': 4.0, 'nobs1': 50, 'nobs_ratio': 4.0, 'low': 0.8, 'upp': 1.5, 'method_var': 'alt', 'exposure': 1.5, 'dispersion': 0.5, 'alpha': 0.1}"
+    },
+    {
+     "applies": true,
+     "expected": "0.009999999999890015",
+     "observed": "0.009999999999672493",
+     "outcome": "right",
+     "payload": "{'kind': 'neginb', 'rate1': 5.0, 'rate2': 4.0, 'nobs1': 250, 'nobs_ratio': 1.5, 'low': 0.8, 'upp': 1.25, 'method_var': 'alt', 'exposure': 1.0, 'dispersion': 0.1, 'alpha': 0.01}"
+    },
+    {
+     "applies": true,
+     "expected": "1.0",
+     "observed": "1.0",
+     "outcome": "right",
+     "payload": "{'kind': 'poisson', 'rate1': 4.0, 'rate2': 4.0, 'nobs1': 250, 'nobs_ratio': 2.0, 'low': 0.7, 'upp': 1.35, 'method_var': 'alt', 'exposure': 2.5, 'dispersion': 1.0, 'alpha': 0.01}"
+    }
+   ],
    "workaround": {
-    "right": 190
+    "right": 225
    },
-   "wrong_without_warning": 190
+   "wrong_without_warning": 198
   },
   "example": {
    "ok": true,
    "output": "poisson=0.9544 neginb=0.1257\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685792637"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
 }

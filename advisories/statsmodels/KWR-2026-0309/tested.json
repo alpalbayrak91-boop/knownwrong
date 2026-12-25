@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 192
+     "wrong": 162
     },
     "other": {
-     "right": 208
+     "right": 238
     }
    },
    "python": "3.14.11",
@@ -16,14 +16,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 192
+    "right": 162
    },
-   "wrong_without_warning": 192
+   "wrong_without_warning": 162
   },
   "example": {
    "ok": true,
    "output": "coint_johansen lr1[0]: 11.6892 VECM LR: 12.9919\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51685792637"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51689909563"
 }
