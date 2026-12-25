@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 218
+     "wrong": 237
     },
     "other": {
-     "right": 182
+     "right": 163
     }
    },
    "python": "3.8.20",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 218
+    "right": 237
    },
-   "wrong_without_warning": 218
+   "wrong_without_warning": 237
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 218
+     "right": 237
     },
     "other": {
-     "right": 182
+     "right": 163
     }
    },
    "python": "3.8.20",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[[4843], [838], [2601], [251], [183]]",
-     "observed": "[[4843], [838], [2601], [251], [183]]",
+     "expected": "[[838], [2601], [251], [183], [209]]",
+     "observed": "[[838], [2601], [251], [183], [209]]",
      "outcome": "right",
-     "payload": "{'api': 'ds.from_dataframe', 'levels': [['d', 'e', 'f'], ['d', 'a']], 'codes': [[1, 2, 0, 1, 0], [1, 0, 0, 0, 1]], 'values': [[4843], [838], [2601], [251], [183]], 'queries': [['e', 'a'], ['f', 'd'], ['d', 'd'], ['e', 'd'], ['d', 'a']]}"
+     "payload": "{'api': 'ds.from_dataframe', 'levels': [['d', 'e', 'f'], ['d', 'a']], 'codes': [[1, 2, 0, 1, 0], [1, 0, 0, 0, 1]], 'values': [[838], [2601], [251], [183], [209]], 'queries': [['e', 'a'], ['f', 'd'], ['d', 'd'], ['e', 'd'], ['d', 'a']]}"
     },
     {
      "applies": true,
-     "expected": "[3314, 4209]",
-     "observed": "[3314, 4209]",
+     "expected": "[18, 19, 9]",
+     "observed": "[18, 19, 9]",
      "outcome": "right",
-     "payload": "{'api': 'da.from_series', 'levels': [['f', 'e', 'd'], ['b', 'e']], 'codes': [[0, 2], [1, 0]], 'values': [[3314], [4209]], 'queries': [['f', 'e'], ['d', 'b']]}"
+     "payload": "{'api': 's.to_xarray', 'levels': [['b', 'e', 'f'], ['d', 'a'], ['c', 'e']], 'codes': [[0, 0, 0, 1, 0, 1], [0, 1, 0, 0, 1, 0], [0, 0, 1, 1, 1, 0]], 'values': [[14], [19], [19], [1], [9], [18]], 'queries': [['e', 'd', 'c'], ['b', 'a', 'c'], ['b', 'a', 'e']]}"
     },
     {
      "applies": true,
-     "expected": "[4292, 252, 3236]",
-     "observed": "[4292, 252, 3236]",
+     "expected": "[[4321], [1378]]",
+     "observed": "[[4321], [1378]]",
      "outcome": "right",
-     "payload": "{'api': 's.to_xarray', 'levels': [['d', 'a'], ['a', 'b']], 'codes': [[0, 1, 1], [1, 0, 1]], 'values': [[4292], [252], [3236]], 'queries': [['d', 'b'], ['a', 'a'], ['a', 'b']]}"
+     "payload": "{'api': 'df.to_xarray', 'levels': [[28, 1], [17, 48], [17]], 'codes': [[1, 0], [0, 1], [0, 0]], 'values': [[4321], [1378]], 'queries': [[1, 17, 17], [28, 48, 17]]}"
     },
     {
      "applies": true,
-     "expected": "[[2778], [3517], [1746], [2184], [790]]",
-     "observed": "[[2778], [3517], [1746], [2184], [790]]",
+     "expected": "[[3196], [2426], [4130]]",
+     "observed": "[[3196], [2426], [4130]]",
      "outcome": "right",
-     "payload": "{'api': 'ds.from_dataframe', 'levels': [[12, 31, 37], [24, 42], [32, 31]], 'codes': [[1, 0, 0, 0, 1], [0, 0, 1, 1, 0], [0, 0, 0, 1, 1]], 'values': [[2778], [3517], [1746], [2184], [790]], 'queries': [[31, 24, 32], [12, 24, 32], [12, 42, 32], [12, 42, 31], [31, 24, 31]]}"
+     "payload": "{'api': 'ds.from_dataframe', 'levels': [[10, 45, 49], [24, 12]], 'codes': [[2, 1, 0], [0, 1, 1]], 'values': [[3196], [2426], [4130]], 'queries': [[49, 24], [45, 12], [10, 12]]}"
     },
     {
      "applies": true,
-     "expected": "[934, 2386, 1927]",
-     "observed": "[934, 2386, 1927]",
+     "expected": "[1923, 536]",
+     "observed": "[1923, 536]",
      "outcome": "right",
-     "payload": "{'api': 'da.from_series', 'levels': [['a', 'f'], ['f', 'b'], ['e']], 'codes': [[1, 0, 1], [0, 1, 1], [0, 0, 0]], 'values': [[934], [2386], [1927]], 'queries': [['f', 'f', 'e'], ['a', 'b', 'e'], ['f', 'b', 'e']]}"
+     "payload": "{'api': 's.to_xarray', 'levels': [['b', 'c'], ['d', 'c'], ['c']], 'codes': [[0, 0, 1, 1], [0, 1, 0, 1], [0, 0, 0, 0]], 'values': [[4363], [1923], [536], [331]], 'queries': [['b', 'c', 'c'], ['c', 'd', 'c']]}"
     },
     {
      "applies": true,
-     "expected": "[843, 3565, 3099, 4448, 2409]",
-     "observed": "[843, 3565, 3099, 4448, 2409]",
+     "expected": "[[2793], [940], [4813], [3097], [628], [4676]]",
+     "observed": "[[2793], [940], [4813], [3097], [628], [4676]]",
      "outcome": "right",
-     "payload": "{'api': 'da.from_series', 'levels': [[42, 39, 0], [5, 26], [2]], 'codes': [[0, 0, 1, 2, 1], [1, 0, 1, 0, 0], [0, 0, 0, 0, 0]], 'values': [[843], [3565], [3099], [4448], [2409]], 'queries': [[42, 26, 2], [42, 5, 2], [39, 26, 2], [0, 5, 2], [39, 5, 2]]}"
+     "payload": "{'api': 'ds.from_dataframe', 'levels': [['a', 'c', 'f'], ['b', 'd', 'e'], ['e']], 'codes': [[1, 1, 0, 1, 0, 0], [1, 0, 1, 2, 2, 0], [0, 0, 0, 0, 0, 0]], 'values': [[2793], [940], [4813], [3097], [628], [4676]], 'queries': [['c', 'd', 'e'], ['c', 'b', 'e'], ['a', 'd', 'e'], ['c', 'e', 'e'], ['a', 'e', 'e'], ['a', 'b', 'e']]}"
     }
    ],
    "workaround": {
-    "right": 218
+    "right": 237
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "340\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

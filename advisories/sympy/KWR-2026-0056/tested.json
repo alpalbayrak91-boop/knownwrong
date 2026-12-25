@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 134
+     "wrong": 175
     },
     "other": {
-     "right": 266
+     "right": 225
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 134
+    "right": 175
    },
-   "wrong_without_warning": 134
+   "wrong_without_warning": 175
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 134
+     "right": 175
     },
     "other": {
-     "right": 266
+     "right": 225
     }
    },
    "python": "3.10.22",
@@ -46,46 +46,46 @@
      "expected": "'no finite value'",
      "observed": "'no finite value'",
      "outcome": "right",
-     "payload": "{'x': 0, 'y': 0, 'num': '1', 'base': 'sin(x)', 'power': '3/2', 'add': -2, 'factor': 1, 'outer': 'exp', 'call': 'Matrix.n', 'digits': 15, 'chop': False, 'real': False}"
+     "payload": "{'x': 0, 'y': 0, 'num': 'cos(x)', 'base': 'x**2*y', 'power': '3/2', 'add': 3, 'factor': 1, 'outer': '', 'call': 'N', 'digits': 15, 'chop': False, 'real': False}"
     },
     {
      "applies": true,
      "expected": "'no finite value'",
      "observed": "'no finite value'",
      "outcome": "right",
-     "payload": "{'x': 0, 'y': '1/2', 'num': '1', 'base': '2*x', 'power': 1, 'add': 0, 'factor': '2/3', 'outer': 'Abs', 'call': 'Expr.evalf', 'digits': 50, 'chop': False, 'real': False}"
+     "payload": "{'x': 0, 'y': 0, 'num': 'sin(x)', 'base': 'x**2 + x', 'power': 1, 'add': '-2/7', 'factor': -1, 'outer': '1/(1 + ...)', 'call': 'Matrix.n', 'digits': 50, 'chop': False, 'real': False}"
     },
     {
      "applies": true,
      "expected": "'no finite value'",
      "observed": "'no finite value'",
      "outcome": "right",
-     "payload": "{'x': 0, 'y': -3, 'num': 'x', 'base': 'tan(x)', 'power': '1/2', 'add': -2, 'factor': 1, 'outer': 'Abs', 'call': 'N', 'digits': 50, 'chop': False, 'real': False}"
+     "payload": "{'x': 0, 'y': 0, 'num': 'sin(x)', 'base': 'x**2', 'power': 3, 'add': -2, 'factor': '2/3', 'outer': 'exp', 'call': 'Expr.evalf', 'digits': 50, 'chop': False, 'real': False}"
+    },
+    {
+     "applies": true,
+     "expected": "0j",
+     "observed": "0j",
+     "outcome": "right",
+     "payload": "{'x': 0, 'y': -3, 'num': '1', 'base': '3*x', 'power': '3/2', 'add': '-2/7', 'factor': -1, 'outer': '1/(1 + ...)', 'call': 'N', 'digits': 30, 'chop': False, 'real': True}"
     },
     {
      "applies": true,
      "expected": "'no finite value'",
      "observed": "'no finite value'",
      "outcome": "right",
-     "payload": "{'x': 0, 'y': 0, 'num': '1', 'base': 'x*y', 'power': 2, 'add': 1, 'factor': 1, 'outer': '', 'call': 'Expr.evalf', 'digits': 30, 'chop': False, 'real': True}"
+     "payload": "{'x': 2, 'y': 0, 'num': 'sin(x)', 'base': 'x*y', 'power': 1, 'add': 1, 'factor': -1, 'outer': '', 'call': 'Matrix.n', 'digits': 15, 'chop': False, 'real': False}"
     },
     {
      "applies": true,
      "expected": "'no finite value'",
      "observed": "'no finite value'",
      "outcome": "right",
-     "payload": "{'x': 0, 'y': 0, 'num': 'sin(x)', 'base': 'x*y', 'power': '3/2', 'add': -2, 'factor': 1, 'outer': 'Abs', 'call': 'N', 'digits': 15, 'chop': False, 'real': False}"
-    },
-    {
-     "applies": true,
-     "expected": "'no finite value'",
-     "observed": "'no finite value'",
-     "outcome": "right",
-     "payload": "{'x': 0, 'y': 0, 'num': '1', 'base': 'x', 'power': 2, 'add': 1, 'factor': 1, 'outer': 'exp', 'call': 'Matrix.evalf', 'digits': 30, 'chop': True, 'real': False}"
+     "payload": "{'x': 0, 'y': 0, 'num': '1', 'base': 'x**2 + 2*x', 'power': 1, 'add': 0, 'factor': -1, 'outer': '', 'call': 'Expr.n', 'digits': 15, 'chop': False, 'real': True}"
     }
    ],
    "workaround": {
-    "right": 134
+    "right": 175
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2 1.250\n1 3.500\n0 zoo\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

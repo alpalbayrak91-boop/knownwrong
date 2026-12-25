@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 117
+     "wrong": 120
     },
     "other": {
-     "right": 283
+     "right": 280
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 117
+    "right": 120
    },
-   "wrong_without_warning": 117
+   "wrong_without_warning": 120
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 117
+     "right": 120
     },
     "other": {
-     "right": 283
+     "right": 280
     }
    },
    "python": "3.11.18",
@@ -60,7 +60,7 @@
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'cls': 'Integral', 'via': 'func', 'form': 'tele', 'a': 4, 'b': 5, 'inf': 'neg', 'basic': True}"
+     "payload": "{'cls': 'Integral', 'via': 'func', 'form': 'log', 'a': 4, 'b': 5, 'inf': 'neg', 'basic': True}"
     },
     {
      "applies": true,
@@ -85,7 +85,7 @@
     }
    ],
    "workaround": {
-    "right": 117
+    "right": 120
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "1\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

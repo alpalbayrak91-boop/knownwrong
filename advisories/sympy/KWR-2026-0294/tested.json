@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 110
+     "right": 90
     },
     "other": {
-     "right": 290
+     "right": 310
     }
    },
    "python": "3.10.22",
@@ -17,49 +17,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "'16'",
-     "observed": "'16'",
+     "expected": "'6'",
+     "observed": "'6'",
      "outcome": "right",
-     "payload": "{'name': 'theta', 'expr': 'theta(4+2*theta)', 'assumption': 'noncommutative', 'trans': 'ima', 'form': 'before', 'c': 4, 'k': 2, 'value': 2}"
+     "payload": "{'name': 'x_1', 'expr': 'x_1(4+2*x_1)', 'assumption': 'real', 'trans': 'im', 'c': 4, 'k': 2, 'value': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "'75'",
+     "observed": "'75'",
+     "outcome": "right",
+     "payload": "{'name': 'y', 'expr': 'y(5+2*y)', 'assumption': 'integer', 'trans': 'im', 'c': 5, 'k': 2, 'value': 5}"
+    },
+    {
+     "applies": true,
+     "expected": "'9'",
+     "observed": "'9'",
+     "outcome": "right",
+     "payload": "{'name': 'theta', 'expr': 'theta (5+4*theta)', 'assumption': 'noncommutative', 'trans': 'ima', 'c': 5, 'k': 4, 'value': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "'0'",
+     "observed": "'0'",
+     "outcome": "right",
+     "payload": "{'name': 'x', 'expr': 'x(1)', 'assumption': 'noncommutative', 'trans': 'im', 'c': 1, 'k': 0, 'value': 0}"
+    },
+    {
+     "applies": true,
+     "expected": "'0'",
+     "observed": "'0'",
+     "outcome": "right",
+     "payload": "{'name': 'x_1', 'expr': 'x_1 (1+4*x_1)', 'assumption': 'positive', 'trans': 'ima', 'c': 1, 'k': 4, 'value': 0}"
     },
     {
      "applies": true,
      "expected": "'80'",
      "observed": "'80'",
      "outcome": "right",
-     "payload": "{'name': 'y', 'expr': 'y(1+3*y)', 'assumption': 'integer', 'trans': 'im', 'form': 'before', 'c': 1, 'k': 3, 'value': 5}"
-    },
-    {
-     "applies": true,
-     "expected": "'76'",
-     "observed": "'76'",
-     "outcome": "right",
-     "payload": "{'name': 'y', 'expr': 'y (3+4*y)', 'assumption': 'positive', 'trans': 'ima', 'form': 'before_space', 'c': 3, 'k': 4, 'value': 4}"
-    },
-    {
-     "applies": true,
-     "expected": "'35'",
-     "observed": "'35'",
-     "outcome": "right",
-     "payload": "{'name': 'theta', 'expr': 'theta (2+1*theta)', 'assumption': 'noncommutative', 'trans': 'ima', 'form': 'before_space', 'c': 2, 'k': 1, 'value': 5}"
-    },
-    {
-     "applies": true,
-     "expected": "'1'",
-     "observed": "'1'",
-     "outcome": "right",
-     "payload": "{'name': 'x', 'expr': 'x(1)', 'assumption': 'noncommutative', 'trans': 'im', 'form': 'before', 'c': 1, 'k': 0, 'value': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "'15'",
-     "observed": "'15'",
-     "outcome": "right",
-     "payload": "{'name': 'a', 'expr': 'a (2+1*a)', 'assumption': 'positive', 'trans': 'ima', 'form': 'before_space', 'c': 2, 'k': 1, 'value': 3}"
+     "payload": "{'name': 'x_1', 'expr': 'x_1 (1+3*x_1)', 'assumption': 'integer', 'trans': 'ima', 'c': 1, 'k': 3, 'value': 5}"
     }
    ],
    "workaround": {
-    "right": 110
+    "right": 90
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 110
+     "wrong": 90
     },
     "other": {
-     "right": 290
+     "right": 310
     }
    },
    "python": "3.8.20",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 110
+    "right": 90
    },
-   "wrong_without_warning": 110
+   "wrong_without_warning": 90
   },
   "example": {
    "ok": true,
    "output": "5*x\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

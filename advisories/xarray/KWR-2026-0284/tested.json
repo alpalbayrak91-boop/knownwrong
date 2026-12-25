@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 168
+     "wrong": 169
     },
     "other": {
-     "right": 232
+     "right": 231
     }
    },
    "python": "3.11.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 168
+    "right": 169
    },
-   "wrong_without_warning": 168
+   "wrong_without_warning": 169
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 168
+     "right": 169
     },
     "other": {
-     "right": 232
+     "right": 231
     }
    },
    "python": "3.11.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[-1, -1, 1, 0, 1, 0, 3, -1, -1]",
-     "observed": "[-1, -1, 1, 0, 1, 0, 3, -1, -1]",
+     "expected": "[[-1], [-1], [-1], [0], [1]]",
+     "observed": "[-1, -1, -1, 0, 1]",
      "outcome": "right",
-     "payload": "{'api': 'da', 'values': [42.0, 12.0, 19.0, 18.0, 37.0, 31.0, 32.0, 25.0, 45.0], 'window': 5, 'op': 'argmin', 'center': True, 'min_periods': None, 'use_bottleneck': True}"
+     "payload": "{'api': 'ds', 'values': [2.0, 0.0, 1.0, 0.0, 0.0], 'window': 4, 'op': 'argmax', 'center': False, 'min_periods': 4, 'use_bottleneck': True}"
     },
     {
      "applies": true,
-     "expected": "[-1, 2, 3, 3, 2, 1, 0, -1]",
+     "expected": "[[-1], [-1], [3], [2], [1], [-1], [-1]]",
+     "observed": "[-1, -1, 3, 2, 1, -1, -1]",
+     "outcome": "right",
+     "payload": "{'api': 'da_2d', 'values': [1.0, 26.0, 35.0, 41.0, 6.0, 11.0, 40.0], 'window': 5, 'op': 'argmax', 'center': True, 'min_periods': None, 'use_bottleneck': True}"
+    },
+    {
+     "applies": true,
+     "expected": "[[-1], [2], [3], [3], [2], [1], [0], [-1]]",
      "observed": "[-1, 2, 3, 3, 2, 1, 0, -1]",
      "outcome": "right",
-     "payload": "{'api': 'da_2d', 'values': [44.0, 43.0, 47.0, 23.0, 5.0, 28.0, None, 32.0], 'window': 4, 'op': 'argmin', 'center': True, 'min_periods': 3, 'use_bottleneck': True}"
+     "payload": "{'api': 'da', 'values': [44.0, 43.0, 47.0, 23.0, 5.0, 28.0, None, 32.0], 'window': 4, 'op': 'argmin', 'center': True, 'min_periods': 3, 'use_bottleneck': True}"
     },
     {
      "applies": true,
-     "expected": "[-1, 2, 1, 0, 4, 4, 4, 3, 2, -1]",
-     "observed": "[-1, 2, 1, 0, 4, 4, 4, 3, 2, -1]",
+     "expected": "[[-1], [-1], [-1], [0, 1, 3], [0, 2], [1], [0, 3], [2]]",
+     "observed": "[-1, -1, -1, 3, 2, 1, 3, 2]",
      "outcome": "right",
-     "payload": "{'api': 'da_2d', 'values': [10.0, 49.0, 32.0, 14.0, 0.0, 12.0, 34.0, 35.0, 46.0, 25.0], 'window': 5, 'op': 'argmax', 'center': True, 'min_periods': 4, 'use_bottleneck': True}"
+     "payload": "{'api': 'da_2d', 'values': [2.0, 2.0, 1.0, 2.0, 0.0, 0.0, 2.0, 0.0], 'window': 4, 'op': 'argmax', 'center': False, 'min_periods': None, 'use_bottleneck': True}"
     },
     {
      "applies": true,
-     "expected": "[-1, -1, 1, 0, 2, -1, -1]",
-     "observed": "[-1, -1, 1, 0, 2, -1, -1]",
+     "expected": "[[3], [2, 3], [3], [2, 3], [1, 2, 3], [0, 1, 2, 3]]",
+     "observed": "[3, 3, 3, 3, 3, 3]",
      "outcome": "right",
-     "payload": "{'api': 'ds', 'values': [38.0, 1.0, 14.0, 40.0, 11.0, 35.0, None], 'window': 4, 'op': 'argmin', 'center': True, 'min_periods': None, 'use_bottleneck': True}"
+     "payload": "{'api': 'da_2d', 'values': [1.0, 1.0, 2.0, 2.0, 2.0, 2.0], 'window': 4, 'op': 'argmax', 'center': False, 'min_periods': 1, 'use_bottleneck': True}"
     },
     {
      "applies": true,
-     "expected": "[-1, 0, 1, 0, 1, -1]",
-     "observed": "[-1, 0, 1, 0, 1, -1]",
+     "expected": "[[-1], [-1], [-1], [-1], [3], [2], [1], [0]]",
+     "observed": "[-1, -1, -1, -1, 3, 2, 1, 0]",
      "outcome": "right",
-     "payload": "{'api': 'da', 'values': [45.0, 32.0, 43.0, 27.0, 34.0, 14.0], 'window': 3, 'op': 'argmax', 'center': True, 'min_periods': None, 'use_bottleneck': True}"
-    },
-    {
-     "applies": true,
-     "expected": "[-1, 0, 0, 1]",
-     "observed": "[-1, 0, 0, 1]",
-     "outcome": "right",
-     "payload": "{'api': 'da_2d', 'values': [4.0, 19.0, 47.0, 10.0], 'window': 2, 'op': 'argmin', 'center': True, 'min_periods': None, 'use_bottleneck': True}"
+     "payload": "{'api': 'ds', 'values': [22.0, 26.0, 49.0, 0.0, 34.0, 45.0, 39.0, 43.0], 'window': 5, 'op': 'argmin', 'center': False, 'min_periods': None, 'use_bottleneck': True}"
     }
    ],
    "workaround": {
-    "right": 168
+    "right": 169
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[nan, nan, 2.0, 2.0, 2.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

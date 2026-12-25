@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 242
+     "wrong": 280
     },
     "other": {
-     "right": 158
+     "right": 120
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 242
+    "right": 280
    },
-   "wrong_without_warning": 242
+   "wrong_without_warning": 280
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 242
+     "right": 280
     },
     "other": {
-     "right": 158
+     "right": 120
     }
    },
    "python": "3.10.22",
@@ -46,46 +46,46 @@
      "expected": "6.0",
      "observed": "6.0",
      "outcome": "right",
-     "payload": "{'a': 0.25, 'h': 2, 'k': 2, 'r': 6, 'as_eq': True}"
+     "payload": "{'a': 3, 'h': -5, 'k': 1, 'r': 6, 'as_eq': True}"
     },
     {
      "applies": true,
      "expected": "6.0",
      "observed": "6.0",
      "outcome": "right",
-     "payload": "{'a': 0.5, 'h': 4, 'k': -5, 'r': 6, 'as_eq': True}"
+     "payload": "{'a': 0.5, 'h': 4, 'k': 0, 'r': 6, 'as_eq': False}"
     },
     {
      "applies": true,
-     "expected": "4.0",
-     "observed": "4.0",
+     "expected": "0.0",
+     "observed": "0.0",
      "outcome": "right",
-     "payload": "{'a': 0.5, 'h': 5, 'k': -2, 'r': 4, 'as_eq': False}"
+     "payload": "{'a': -0.5, 'h': -5, 'k': -1, 'r': 0, 'as_eq': False}"
     },
     {
      "applies": true,
-     "expected": "4.0",
-     "observed": "4.0",
+     "expected": "3.0",
+     "observed": "3.0",
      "outcome": "right",
-     "payload": "{'a': -1, 'h': -2, 'k': 2, 'r': 4, 'as_eq': False}"
+     "payload": "{'a': 0.25, 'h': -3, 'k': 6, 'r': 3, 'as_eq': True}"
     },
     {
      "applies": true,
-     "expected": "5.0",
-     "observed": "5.0",
+     "expected": "1.0",
+     "observed": "1.0",
      "outcome": "right",
-     "payload": "{'a': 3, 'h': -5, 'k': 1, 'r': 5, 'as_eq': False}"
+     "payload": "{'a': 0.25, 'h': -3, 'k': -1, 'r': 1, 'as_eq': False}"
     },
     {
      "applies": true,
-     "expected": "4.0",
-     "observed": "4.0",
+     "expected": "0.0",
+     "observed": "0.0",
      "outcome": "right",
-     "payload": "{'a': 3, 'h': -1, 'k': 4, 'r': 4, 'as_eq': True}"
+     "payload": "{'a': -3, 'h': 1, 'k': -2, 'r': 0, 'as_eq': True}"
     }
    ],
    "workaround": {
-    "right": 242
+    "right": 280
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "Point2D(1, 0) 3\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

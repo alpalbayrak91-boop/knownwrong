@@ -5,20 +5,50 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 114
+     "right": 4,
+     "wrong": 120
     },
     "other": {
-     "right": 286
+     "right": 276
     }
    },
    "python": "3.11.18",
    "seed": 1,
    "tested": 400,
-   "unexpected": [],
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (10.001756, -1.0), 'B': (10.001256, 1.0999999999999996), 'h': 5, 'v': 6.0, 'center': (10, -4)}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (-4.999203, 1.0), 'B': (-4.999503, 0.30000000000000004), 'h': 3, 'v': 2.0, 'center': (-5, 2)}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (-5.000955, 1.0), 'B': (-5.000755, 0.30000000000000004), 'h': 4.0, 'v': 2, 'center': (-5, 2)}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'A': (-5.001316, -1.0), 'B': (-5.001016, 1.0999999999999996), 'h': 5.0, 'v': 6.0, 'center': (-5, -4)}"
+    }
+   ],
    "workaround": {
-    "right": 114
+    "right": 124
    },
-   "wrong_without_warning": 114
+   "wrong_without_warning": 120
   },
   "example": {
    "ok": true,
@@ -31,10 +61,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 114
+     "right": 124
     },
     "other": {
-     "right": 286
+     "right": 276
     }
    },
    "python": "3.12.16",
@@ -46,21 +76,21 @@
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'A': (0.000902, 2.0), 'B': (0.000602, 3.4), 'h': 3.0, 'v': 4.0}"
+     "payload": "{'A': (1.5, 0.001081), 'B': (2.55, 0.000881), 'h': 3.0, 'v': 4.0}"
     },
     {
      "applies": true,
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'A': (-0.001308, 1.0), 'B': (-0.001008, 1.7), 'h': 6.0, 'v': 2}"
+     "payload": "{'A': (10.001756, -1.0), 'B': (10.001256, 1.0999999999999996), 'h': 5, 'v': 6.0, 'center': (10, -4)}"
     },
     {
      "applies": true,
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'A': (0.001801, -3.0), 'B': (0.001301, -5.1), 'h': 5, 'v': 6.0}"
+     "payload": "{'A': (3.001713, 18.5), 'B': (3.001313, 17.45), 'h': 6, 'v': 3.0, 'center': (3, 20)}"
     },
     {
      "applies": true,
@@ -74,18 +104,18 @@
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'A': (0.001255, -1.0), 'B': (0.000855, -1.7), 'h': 5, 'v': 2.0}"
+     "payload": "{'A': (3.0, -0.001251), 'B': (5.1, -0.000951), 'h': 6, 'v': 4.0}"
     },
     {
      "applies": true,
      "expected": "1",
      "observed": "1",
      "outcome": "right",
-     "payload": "{'A': (-0.001155, 3.0), 'B': (-0.000855, 5.1), 'h': 5.0, 'v': 6}"
+     "payload": "{'A': (2.5, -0.00072), 'B': (4.25, -0.00042), 'h': 5, 'v': 2.0}"
     }
    ],
    "workaround": {
-    "right": 114
+    "right": 124
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +124,5 @@
    "output": "1\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

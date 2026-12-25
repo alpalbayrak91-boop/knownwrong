@@ -5,11 +5,11 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 4,
-     "wrong": 263
+     "right": 31,
+     "wrong": 250
     },
     "other": {
-     "right": 133
+     "right": 119
     }
    },
    "python": "3.12.16",
@@ -18,42 +18,56 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[2, 1]",
-     "observed": "[2, 1]",
-     "outcome": "right",
-     "payload": "{'n': 3, 'rows': [3, -4, -2], 'cols': [-3, -1, 2]}"
-    },
-    {
-     "applies": true,
-     "expected": "[3, 1]",
-     "observed": "[3, 1]",
-     "outcome": "right",
-     "payload": "{'n': 3, 'rows': [None, 3, 1], 'cols': [3, 1, -2]}"
-    },
-    {
-     "applies": true,
      "expected": "[1, 1]",
      "observed": "[1, 1]",
      "outcome": "right",
-     "payload": "{'n': 3, 'rows': [1, 2, 1], 'cols': [3, 0, -2]}"
+     "payload": "{'n': 3, 'rows': [3, 1, -2], 'cols': [-2, None, 2]}"
     },
     {
      "applies": true,
-     "expected": "[2, 1]",
-     "observed": "[2, 1]",
+     "expected": "[3, 4]",
+     "observed": "[3, 4]",
      "outcome": "right",
-     "payload": "{'n': 3, 'rows': [3, -4, -2], 'cols': [1, 2, 1]}"
+     "payload": "{'n': 5, 'rows': [5, -7, -2], 'cols': [3, -6, -1]}"
+    },
+    {
+     "applies": true,
+     "expected": "[2, 2]",
+     "observed": "[2, 2]",
+     "outcome": "right",
+     "payload": "{'n': 4, 'rows': [3, -6, -2], 'cols': [0, 2, 1]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3]",
+     "observed": "[3, 3]",
+     "outcome": "right",
+     "payload": "{'n': 6, 'rows': [6, -6, -2], 'cols': [-1, -7, -2]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 2]",
+     "observed": "[3, 2]",
+     "outcome": "right",
+     "payload": "{'n': 3, 'rows': [-3, 3, 1], 'cols': [2, -5, -2]}"
+    },
+    {
+     "applies": true,
+     "expected": "[3, 3]",
+     "observed": "[3, 3]",
+     "outcome": "right",
+     "payload": "{'n': 6, 'rows': [0, 6, 2], 'cols': [5, -8, -2]}"
     }
    ],
    "workaround": {
-    "right": 267
+    "right": 281
    },
-   "wrong_without_warning": 263
+   "wrong_without_warning": 250
   },
   "example": {
    "ok": true,
    "output": "(5, 5)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

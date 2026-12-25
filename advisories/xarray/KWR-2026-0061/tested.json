@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 207
+     "wrong": 210
     },
     "other": {
-     "right": 193
+     "right": 190
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 207
+    "right": 210
    },
-   "wrong_without_warning": 207
+   "wrong_without_warning": 210
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 207
+     "right": 210
     },
     "other": {
-     "right": 193
+     "right": 190
     }
    },
    "python": "3.13.18",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[['j', 'k', 'i'], [5, 2, 2]]",
-     "observed": "[['j', 'k', 'i'], [5, 2, 2]]",
+     "expected": "[['i', 'k', 'j', 'w'], [1, 2, 3, 5]]",
+     "observed": "[['i', 'k', 'j', 'w'], [1, 2, 3, 5]]",
      "outcome": "right",
-     "payload": "{'api': 'ds.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['j', 'k', 'i'], 'sizes': {'k': 2, 'j': 5, 'i': 2}}"
+     "payload": "{'api': 'ds.transpose', 'orig_dims': ['w', 'k', 'j', 'i'], 'order': ['i', 'k', 'j', 'w'], 'sizes': {'w': 5, 'k': 2, 'j': 3, 'i': 1}}"
     },
     {
      "applies": true,
-     "expected": "[['k', 'i', 'j'], [2, 2, 3]]",
-     "observed": "[['k', 'i', 'j'], [2, 2, 3]]",
+     "expected": "[['i', 'j'], [1, 3]]",
+     "observed": "[['i', 'j'], [1, 3]]",
      "outcome": "right",
-     "payload": "{'api': 'da.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['k', 'i', 'j'], 'sizes': {'k': 2, 'j': 3, 'i': 2}}"
+     "payload": "{'api': 'ds.transpose', 'orig_dims': ['j', 'i'], 'order': ['i', 'j'], 'sizes': {'j': 3, 'i': 1}}"
     },
     {
      "applies": true,
-     "expected": "[['x', 'y'], [3, 6]]",
-     "observed": "[['x', 'y'], [3, 6]]",
+     "expected": "[['k', 'i', 'j'], [1, 6, 3]]",
+     "observed": "[['k', 'i', 'j'], [1, 6, 3]]",
      "outcome": "right",
-     "payload": "{'api': 'da.T', 'orig_dims': ['y', 'x'], 'order': ['x', 'y'], 'sizes': {'y': 6, 'x': 3}}"
+     "payload": "{'api': 'da.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['k', 'i', 'j'], 'sizes': {'k': 1, 'j': 3, 'i': 6}}"
     },
     {
      "applies": true,
-     "expected": "[['k', 'i', 'j'], [3, 3, 5]]",
-     "observed": "[['k', 'i', 'j'], [3, 3, 5]]",
+     "expected": "[['j', 'k', 'i', 'w'], [1, 3, 4, 6]]",
+     "observed": "[['j', 'k', 'i', 'w'], [1, 3, 4, 6]]",
      "outcome": "right",
-     "payload": "{'api': 'ds.transpose', 'orig_dims': ['k', 'j', 'i'], 'order': ['k', 'i', 'j'], 'sizes': {'k': 3, 'j': 5, 'i': 3}}"
+     "payload": "{'api': 'da.transpose', 'orig_dims': ['w', 'k', 'j', 'i'], 'order': ['j', 'k', 'i', 'w'], 'sizes': {'w': 6, 'k': 3, 'j': 1, 'i': 4}}"
     },
     {
      "applies": true,
-     "expected": "[['x', 'y'], [4, 6]]",
-     "observed": "[['x', 'y'], [4, 6]]",
+     "expected": "[['i', 'j'], [5, 2]]",
+     "observed": "[['i', 'j'], [5, 2]]",
      "outcome": "right",
-     "payload": "{'api': 'ds.transpose', 'orig_dims': ['y', 'x'], 'order': ['x', 'y'], 'sizes': {'y': 6, 'x': 4}}"
+     "payload": "{'api': 'da.T', 'orig_dims': ['j', 'i'], 'order': ['i', 'j'], 'sizes': {'j': 2, 'i': 5}}"
     },
     {
      "applies": true,
-     "expected": "[['i', 'j', 'k'], [5, 6, 2]]",
-     "observed": "[['i', 'j', 'k'], [5, 6, 2]]",
+     "expected": "[['i', 'j'], [6, 1]]",
+     "observed": "[['i', 'j'], [6, 1]]",
      "outcome": "right",
-     "payload": "{'api': 'da.T', 'orig_dims': ['k', 'j', 'i'], 'order': ['i', 'j', 'k'], 'sizes': {'k': 2, 'j': 6, 'i': 5}}"
+     "payload": "{'api': 'da.T', 'orig_dims': ['j', 'i'], 'order': ['i', 'j'], 'sizes': {'j': 1, 'i': 6}}"
     }
    ],
    "workaround": {
-    "right": 207
+    "right": 210
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "(5, 2)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

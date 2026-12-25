@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 143
+     "right": 141
     },
     "other": {
-     "right": 257
+     "right": 259
     }
    },
    "python": "3.12.16",
@@ -20,7 +20,7 @@
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'kind': 'quot', 'num': '3', 'den': 'x', 'den_pow': 2, 'assump': ['int_x', 'int_y', 'pos_y'], 'old_assump': False}"
+     "payload": "{'kind': 'quot', 'num': 'x', 'den': 'x', 'den_pow': 2, 'assump': ['int_x', 'int_y', 'pos_y'], 'old_assump': False}"
     },
     {
      "applies": true,
@@ -34,14 +34,14 @@
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'kind': 'pow', 'base': '3', 'exp': 'y', 'assump': ['int_x', 'int_y', 'nz_x'], 'old_assump': True}"
+     "payload": "{'kind': 'pow', 'base': '-2', 'exp': 'y', 'assump': ['int_x', 'int_y', 'nz_x'], 'old_assump': True}"
     },
     {
      "applies": true,
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'kind': 'quot', 'num': 'x', 'den': 'y', 'den_pow': 1, 'assump': ['int_x', 'int_y', 'nz_y'], 'old_assump': True}"
+     "payload": "{'kind': 'quot', 'num': 'y', 'den': 'x', 'den_pow': 1, 'assump': ['int_x', 'int_y', 'nz_y'], 'old_assump': True}"
     },
     {
      "applies": true,
@@ -59,7 +59,7 @@
     }
    ],
    "workaround": {
-    "right": 143
+    "right": 141
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 143
+     "wrong": 141
     },
     "other": {
-     "right": 257
+     "right": 259
     }
    },
    "python": "3.12.16",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 143
+    "right": 141
    },
-   "wrong_without_warning": 143
+   "wrong_without_warning": 141
   },
   "example": {
    "ok": true,
    "output": "True True\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }

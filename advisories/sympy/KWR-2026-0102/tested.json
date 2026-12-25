@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 269
+     "right": 190
     },
     "other": {
-     "right": 131
+     "right": 210
     }
    },
    "python": "3.12.16",
@@ -27,39 +27,39 @@
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'expr': 'lin1', 'a': 4, 'b': 4, 'assump': 'int_x_nz_x'}"
+     "payload": "{'expr': 'shift', 'sign': 1, 'shift': 1, 'assump': 'not_int'}"
     },
     {
      "applies": true,
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'expr': 'lin1', 'a': -1, 'b': -3, 'assump': 'int_x_nz_x'}"
+     "payload": "{'expr': 'lin1', 'a': 2, 'b': 12, 'assump': 'int_x_nz_x'}"
     },
     {
      "applies": true,
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'expr': 'lin1', 'a': -4, 'b': 3, 'assump': 'int_x_nz_x'}"
+     "payload": "{'expr': 'lin2', 'a': -4, 'b': -4, 'assump': 'int_x_int_y_nz_y'}"
     },
     {
      "applies": true,
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'expr': 'lin1', 'a': -4, 'b': 4, 'assump': 'int_x_nz_x'}"
+     "payload": "{'expr': 'lin1', 'a': -4, 'b': 4, 'assump': 'int'}"
     },
     {
      "applies": true,
      "expected": "None",
      "observed": "None",
      "outcome": "right",
-     "payload": "{'expr': 'lin2', 'a': -1, 'b': -3, 'assump': 'int_x_int_y_nz_y'}"
+     "payload": "{'expr': 'lin1', 'a': 3, 'b': 4, 'assump': 'int'}"
     }
    ],
    "workaround": {
-    "right": 269
+    "right": 190
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 269
+     "wrong": 190
     },
     "other": {
-     "right": 131
+     "right": 210
     }
    },
    "python": "3.12.16",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 269
+    "right": 190
    },
-   "wrong_without_warning": 269
+   "wrong_without_warning": 190
   },
   "example": {
    "ok": true,
    "output": "False False\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
 }
