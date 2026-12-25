@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 100
+     "wrong": 126
     },
     "other": {
-     "right": 300
+     "right": 274
     }
    },
    "python": "3.12.16",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 100
+    "right": 126
    },
-   "wrong_without_warning": 100
+   "wrong_without_warning": 126
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 100
+     "right": 126
     },
     "other": {
-     "right": 300
+     "right": 274
     }
    },
    "python": "3.12.16",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "0.0",
-     "observed": "0.0",
+     "expected": "0.25000000046875",
+     "observed": "0.25000000046875004",
      "outcome": "right",
-     "payload": "{'fn': 'fbeta_score', 'y_true': [1, 2, 0, 1], 'y_pred': [2, 1, 2, 2], 'average': 'weighted', 'beta': 0.5, 'zero_division': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "0.4",
-     "observed": "0.4",
-     "outcome": "right",
-     "payload": "{'fn': 'classification_report', 'y_true': [0, 0, 0], 'y_pred': [0, 0, 1], 'average': 'macro', 'beta': 1.0, 'zero_division': 'nan'}"
-    },
-    {
-     "applies": true,
-     "expected": "0.2",
-     "observed": "0.2",
-     "outcome": "right",
-     "payload": "{'fn': 'prfs', 'y_true': [0, 1, 0, 2, 2], 'y_pred': [1, 0, 2, 2, 0], 'average': 'weighted', 'beta': 1.0, 'zero_division': 1}"
+     "payload": "{'fn': 'fbeta_score', 'y_true': [0, 3, 0, 1, 2, 0, 2, 3, 1, 2], 'y_pred': [2, 3, 2, 3, 2, 3, 1, 2, 1, 3], 'average': 'macro', 'beta': 0.0001, 'zero_division': 1.0}"
     },
     {
      "applies": true,
      "expected": "0.0",
      "observed": "0.0",
      "outcome": "right",
-     "payload": "{'fn': 'prfs', 'y_true': [0, 1, 2], 'y_pred': [1, 0, 1], 'average': 'micro', 'beta': 2.0, 'zero_division': 1}"
+     "payload": "{'fn': 'classification_report', 'y_true': [2, 0, 3, 0, 1], 'y_pred': [3, 1, 1, 1, 3], 'average': 'macro', 'beta': 1.0, 'zero_division': 'nan'}"
     },
     {
      "applies": true,
-     "expected": "[1.0, 0.8333333333333334, 0.0]",
-     "observed": "[1.0, 0.8333333333333334, 0.0]",
+     "expected": "0.18181818181818182",
+     "observed": "0.18181818181818182",
      "outcome": "right",
-     "payload": "{'fn': 'fbeta_score', 'y_true': [0, 2, 0, 1, 0], 'y_pred': [0, 1, 0, 1, 0], 'average': None, 'beta': 2.0, 'zero_division': 'nan'}"
+     "payload": "{'fn': 'f1_score', 'y_true': [0, 1, 0, 0, 0, 0, 1, 1, 1], 'y_pred': [1, 0, 1, 1, 1, 1, 1, 1, 0], 'average': 'macro', 'beta': 1.0, 'zero_division': 'nan'}"
     },
     {
      "applies": true,
-     "expected": "0.35714285714285715",
-     "observed": "0.35714285714285715",
+     "expected": "0.18055555555555555",
+     "observed": "0.18055555555555555",
      "outcome": "right",
-     "payload": "{'fn': 'classification_report', 'y_true': [1, 2, 1, 0, 1, 1, 0], 'y_pred': [1, 1, 0, 2, 1, 2, 0], 'average': 'macro', 'beta': 1.0, 'zero_division': 'nan'}"
+     "payload": "{'fn': 'classification_report', 'y_true': [3, 0, 0, 3, 2, 1, 3, 3, 2, 3, 2], 'y_pred': [0, 3, 0, 0, 2, 3, 0, 0, 0, 0, 1], 'average': 'macro', 'beta': 1.0, 'zero_division': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "0.6666666666",
+     "observed": "0.6666666666",
+     "outcome": "right",
+     "payload": "{'fn': 'fbeta_score', 'y_true': [0, 0, 3], 'y_pred': [0, 2, 1], 'average': 'weighted', 'beta': 1e-05, 'zero_division': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "0.29545454545454547",
+     "observed": "0.29545454545454547",
+     "outcome": "right",
+     "payload": "{'fn': 'f1_score', 'y_true': [2, 1, 1, 0, 0, 2, 1, 0, 0, 0, 1], 'y_pred': [1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1], 'average': 'weighted', 'beta': 1.0, 'zero_division': 'nan'}"
     }
    ],
    "workaround": {
-    "right": 100
+    "right": 126
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "0.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718190463"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51722263757"
 }

@@ -94,5 +94,5 @@
    "output": "  store sales                                               \n        count  mean        std   min   25%   50%   75%   max\n0   101   2.0  30.0  14.142136  20.0  25.0  30.0  35.0  40.0\n1   202   1.0  60.0        NaN  60.0  60.0  60.0  60.0  60.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718190463"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51722263757"
 }
