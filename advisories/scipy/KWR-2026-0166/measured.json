@@ -1,12 +1,12 @@
 {
- "first_affected": "1.5.0",
+ "first_affected": "1.4.0",
  "last_affected": "1.8.1",
  "first_fixed": "1.9.0",
  "oldest_measured": "1.4.0",
  "newest_measured": "1.18.1",
- "oldest_is_affected": false,
+ "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51681120422",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51693695655",
  "releases": {
   "1.3.2": {
    "verdict": "imprecise",
@@ -17,11 +17,11 @@
    "python": "3.8.20"
   },
   "1.4.0": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.4.1": {
-   "verdict": "fixed",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "1.5.0": {
@@ -210,11 +210,18 @@
    "expected": "0.9999749254768555"
   },
   {
-   "name": "cdf interval [20, 22], x = 21",
+   "name": "cdf exact upper threshold [30, 32], x = 31",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
-   "expected": "0.9999999988091047"
+   "expected": "0.999999999999945"
+  },
+  {
+   "name": "cdf narrow interval below 7 [6.5, 6.501], x = 6.5005",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "0.5006832988851215",
+   "expected": "0.5008125617664979"
   },
   {
    "name": "cdf with loc=100, scale=2",

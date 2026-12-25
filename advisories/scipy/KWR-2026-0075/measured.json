@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51681120422",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51693695655",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -215,6 +215,13 @@
    "outcome": "wrong",
    "observed": "[-0.8975278569093814, 0.10247214309061861]",
    "expected": "[-1.0, 0.0]"
+  },
+  {
+   "name": "constant on shared pairs but varying on own unmasked entries",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.24754466164986028, 0.8407526072852496]",
+   "expected": "[nan, nan]"
   },
   {
    "name": "identical masks",
