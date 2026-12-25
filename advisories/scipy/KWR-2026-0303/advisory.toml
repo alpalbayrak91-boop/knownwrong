@@ -1,16 +1,20 @@
 id = "KWR-2026-0303"
 package = "scipy"
-title = "Bessel j0, y0, j1, jv, and yv lose phase accuracy for very large |x|"
+title = "Bessel j0, y0, j1, jn, yn, jv, and yv lose phase accuracy for very large |x|"
 symbols = [
     "scipy.special.j0",
     "scipy.special.y0",
     "scipy.special.j1",
+    "scipy.special.jn",
+    "scipy.special.yn",
     "scipy.special.jv",
     "scipy.special.yv",
 ]
-condition = "For j0, y0, j1, jv(0, x), jv(1, x), and yv(0, x), |x| >= 1/eps (about 4.5036e15) in float64 (positive or negative x for j0/j1/jv, positive x for y0/yv). The old large-x asymptotic rounds x - pi/4 or x - 3*pi/4 to x, losing the phase shift."
-consequence = "The result keeps the expected O(|x|^-1/2) amplitude and raises no warning, but its phase and often its sign are wrong. For j0, y0, and j1, phase error also grows gradually for smaller large |x| (1e10 to 1/eps)."
-workaround = "For |x| >= 1/eps, evaluate the leading asymptotic with the phase shift expanded into cos(x) and sin(x) (for example sqrt(1/(pi*|x|))*(cos(|x|)+sin(|x|)) for j0)."
+condition = "Large argument magnitude |x| (positive x for y0, yn, and yv): |x| > 2**51 (about 2.25e15) for jv, jn (orders 0 and 1), and yv (order 0); or |x| >= 1e11 for j0, y0, j1, and yn(0, x), where phase error grows with |x| and is complete above 4.50e15."
+consequence = "The result keeps the right decaying amplitude and raises no warning, but its oscillation phase and often its sign are wrong: jv, jn, and yv jump to an unshifted phase at |x| > 2**51, while j0, y0, j1, and yn(0, x) drift gradually from 1e11 upward."
+workaround = "Below the affected threshold call scipy.special directly; for large |x| expand the phase shift into cos(|x|) and sin(|x|) separately, such as sqrt(1 / (pi * |x|)) * (cos(|x|) + sin(|x|)) for j0 and jv(0, x)."
+right_by_chance = "Oscillatory values occasionally cross or lie close to the unshifted wave at isolated arguments, and between 1e11 and 4.50e15 the gradual phase drift in j0, y0, j1, and yn(0, x) still passes near wave peaks."
+limits = "Covers orders 0 and 1 for j0, j1, jv, and jn, and order 0 for y0, yv, and yn. In SciPy 1.18.1, y1(x), yv(1, x), yn(1, x), and jv or yv of order 2 and above still lose phase accuracy for |x| > 2**51."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/22705"

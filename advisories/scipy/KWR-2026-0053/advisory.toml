@@ -1,14 +1,17 @@
 id = "KWR-2026-0053"
 package = "scipy"
-title = "hypergeom.mean, stats, and moment(1) wrap n*N modulo 2**32 on overflow"
+title = "hypergeom.mean, var, std, stats, and moment wrap n*N and M modulo 2**32 on 32-bit overflow"
 symbols = [
     "scipy.stats.hypergeom.mean",
+    "scipy.stats.hypergeom.var",
+    "scipy.stats.hypergeom.std",
     "scipy.stats.hypergeom.stats",
     "scipy.stats.hypergeom.moment",
 ]
-condition = "For hypergeom(M, n, N), the product n * N is at least 2**32 (4294967296). Affected releases compute n * N in 32-bit unsigned integer arithmetic before dividing by M, affecting mean(), stats() when moments includes 'm', and moment(1)."
-consequence = "The returned mean is silently underestimated as ((n * N) mod 2**32) / M (for example 371.88 instead of 11384.62, or 0.0 when n * N is a multiple of 2**32), with no warning. Variance, std, skewness, and kurtosis are unaffected."
-workaround = "Compute the mean directly in floating point as n / M * N instead of calling hypergeom.mean, hypergeom.stats, or hypergeom.moment(1)."
+condition = "For hypergeom(M, n, N) with n > 0 and N > 0, either the product n * N is at least 2**32 (4294967296), corrupting mean, stats, and non-central moment(k), or the population size M is at least 2**32, corrupting var and std as well."
+consequence = "The mean is silently computed as ((n * N) mod 2**32) / (M mod 2**32) (for example 371.88 instead of 11384.62, or 100.0 instead of 0.00023 when M = 2**32 + 10000 and n = N = 1000), corrupting moment(1), moment(2), and higher non-central moments too. Exact multiples M = k * 2**32 warn and return inf or nan."
+workaround = "Compute hypergeometric moments directly in floating point: mean = (n / M) * N, variance = N * (n / M) * ((M - n) / M) * ((M - N) / (M - 1)), and second non-central moment = variance + mean**2."
+limits = "Random testing excludes degenerate boundary parameters n == M, N == M, and M divisible by 2**32, where internal skewness or wrapped-zero denominators emit a division-by-zero RuntimeWarning."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scipy/scipy/issues/18511"

@@ -20,9 +20,6 @@ def observed(p):
 
 
 def expected(p):
-    # SciPy's discrete inverse-survival rule: isf(q) is the smallest integer k
-    # such that sf(k) = P(X > k) <= q. Sum binomial probabilities in log space
-    # from k+1 upward, stopping once past the mode and terms are negligible.
     q, n, prob = p["q"], p["n"], p["p"]
     log_p = math.log(prob)
     log_1mp = math.log1p(-prob)

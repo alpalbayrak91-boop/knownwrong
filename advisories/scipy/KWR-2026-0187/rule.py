@@ -3,23 +3,36 @@ import random
 
 
 def sample(rng: random.Random):
-    regime = rng.choice(["band_pos", "band_neg", "below_x", "above_x", "large_a"])
-    if regime == "band_pos":
-        a = rng.uniform(0.005, 0.22)
-        x = rng.uniform(max(1e-4, 0.4 * a * a), 0.04)
-    elif regime == "band_neg":
-        a = -rng.uniform(0.005, 0.22)
-        x = rng.uniform(max(1e-4, 0.4 * a * a), 0.04)
-    elif regime == "below_x":
-        a = rng.uniform(0.05, 0.25) * rng.choice([-1.0, 1.0])
-        x = rng.uniform(1e-4, 0.45 * a * a)
-    elif regime == "above_x":
-        a = rng.uniform(0.01, 0.25) * rng.choice([-1.0, 1.0])
-        x = rng.uniform(0.05, 2.0)
-    else:
-        a = rng.uniform(0.35, 2.0)
-        x = rng.uniform(0.005, 2.0)
-    return {"a": a, "b": 1.0, "x": x}
+    mode = rng.randrange(6)
+    if mode == 0:
+        a = rng.uniform(-0.23, 0.28)
+        if abs(a) < 1e-4:
+            a = 0.05
+        lo = 0.5 * a * a
+        x = rng.uniform(max(lo * 1.01, 1e-6), min(max(lo * 3.5, 0.025), 0.04))
+        return {"a": a, "b": 1.0, "x": x}
+    if mode == 1:
+        a = (10.0 ** rng.uniform(-4.5, -1.5)) * rng.choice([-1.0, 1.0])
+        lo = 0.5 * a * a
+        x = max(lo * 1.2, 10.0 ** rng.uniform(-7.0, -2.0))
+        return {"a": a, "b": 1.0, "x": x}
+    if mode == 2:
+        a = rng.uniform(0.04, 0.25) * rng.choice([-1.0, 1.0])
+        x = rng.uniform(1e-5, 0.48 * a * a)
+        return {"a": a, "b": 1.0, "x": x}
+    if mode == 3:
+        a = rng.uniform(-1.8, -0.35)
+        if abs(a + 1.0) < 0.08:
+            a = -1.25
+        return {"a": a, "b": 1.0, "x": 10.0 ** rng.uniform(-3.5, -0.2)}
+    if mode == 4:
+        b = rng.choice([0.25, 0.5, 0.75, 1.25, 1.5])
+        a = rng.uniform(0.05, 1.2)
+        return {"a": a, "b": b, "x": rng.uniform(0.005, 1.5)}
+    a = rng.uniform(0.32, 2.3)
+    if abs(a - round(a)) < 0.06:
+        a += 0.12
+    return {"a": a, "b": 1.0, "x": rng.uniform(0.04, 3.0)}
 
 
 def applies(p):
@@ -30,8 +43,6 @@ def applies(p):
         return False
     if (a * a) / x > 2.0:
         return False
-    # Exact chgul divergence check from specfun.h: k runs 1..25, breaks once
-    # (k > 5 and ra >= r0) or ra < 1e-15, and triggers id = int(|log10(ra)|) >= 9.
     r = 1.0
     r0 = 0.0
     ra = 0.0

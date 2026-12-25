@@ -188,7 +188,6 @@ def expected(p):
     groups = []
     for s in _samples(p):
         c = _center(s, p["center"], p["proportiontocut"])
-        # Crucially, this uses every observation, including those excluded while estimating a trimmed center.
         groups.append([abs(v - c) for v in s])
     return _levene(groups) if p["func"] == "levene" else _fligner(groups)
 
@@ -206,9 +205,9 @@ def observed(p):
         args = [list(s) for s in p["samples"]]
     elif form == "arrays":
         args = [np.array(s, dtype=float) for s in p["samples"]]
-    elif form == "columns":                 # samples as the columns of 2-D arrays, tested one column at a time
+    elif form == "columns":
         args = [np.array(s, dtype=float).reshape(-1, 1) for s in p["samples"]]
-    else:                                   # missing values, dropped by the test
+    else:
         args = [np.array([float("nan") if v is None else v for v in s]) for s in p["samples"]]
         kw["nan_policy"] = "omit"
     r = fn(*args, **kw)
