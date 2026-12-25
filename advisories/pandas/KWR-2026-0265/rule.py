@@ -6,12 +6,18 @@ def sample(rng: random.Random):
     has_time = rng.choice([True, False])
     as_dict = rng.random() < 0.25
     utc = rng.choice([True, False])
-    dtype_mode = rng.choice(["float32", "float32", "Float32", "float64", "int64", "mixed"])
-    if dtype_mode == "mixed":
+    dtype_mode = rng.choice(["float32", "float32", "Float32", "mix_f32_F32", "float64", "int64", "mixed"])
+    if dtype_mode == "mix_f32_F32":
         dtypes = {
-            "year": rng.choice(["float32", "int32", "float64"]),
-            "month": rng.choice(["float32", "int32", "int64"]),
-            "day": rng.choice(["float32", "int32", "float64"]),
+            "year": rng.choice(["float32", "Float32"]),
+            "month": rng.choice(["float32", "Float32"]),
+            "day": rng.choice(["float32", "Float32"]),
+        }
+    elif dtype_mode == "mixed":
+        dtypes = {
+            "year": rng.choice(["float32", "int16", "int32", "float64"]),
+            "month": rng.choice(["float32", "int8", "int16", "int32", "int64"]),
+            "day": rng.choice(["float32", "uint8", "int16", "int32", "float64"]),
         }
     else:
         dtypes = {"year": dtype_mode, "month": dtype_mode, "day": dtype_mode}

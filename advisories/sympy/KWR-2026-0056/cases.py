@@ -63,12 +63,33 @@ def observed(p):
 
 
 def expected(p):
+    x_val = float(Fraction(p["x"]))
+    trig = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
     if "y" in (p["num"] + p["base"]) and p["y"] is None:
+        if "y" in p["num"]:
+            return "no finite value"
+        top0 = eval(p["num"], {"x": x_val, **trig})
+        b1 = eval(p["base"], {"x": x_val, "y": 1.0, **trig})
+        b2 = eval(p["base"], {"x": x_val, "y": 2.0, **trig})
+        if top0 == 0 and (b1 != 0 or b2 != 0):
+            e = float(Fraction(p["add"]))
+            if p["outer"] == "1/(1 + ...)" and abs(1 + e) < 1e-15:
+                return "no finite value"
+            return {"": complex, "exp": cmath.exp, "Abs": abs, "1/(1 + ...)": lambda e: 1 / (1 + e)}[p["outer"]](e)
         return "no finite value"
-    names = {"x": float(Fraction(p["x"])), "y": float(Fraction(p["y"] or 0)), "sin": math.sin, "cos": math.cos, "tan": math.tan}
+    names = {"x": x_val, "y": float(Fraction(p["y"] or 0)), **trig}
     top, bottom = eval(p["num"], names), eval(p["base"], names)
     if bottom == 0:
-        return 0j if p["outer"] == "1/(1 + ...)" and top != 0 else "no finite value"
+        # When x is real, SymPy simplifies (x**2)**(-3/2) to Abs(x)/x**4, which gives 0*zoo = nan at x = 0.
+        real_abs_nan = (
+            p.get("real")
+            and Fraction(p["x"]) == 0
+            and Fraction(p["power"]) == Fraction(3, 2)
+            and p["base"] in ("x**2", "x**2*y")
+        )
+        if p["outer"] == "1/(1 + ...)" and top != 0 and not real_abs_nan:
+            return 0j
+        return "no finite value"
     e = float(Fraction(p["add"])) + float(Fraction(p["factor"])) * top * complex(bottom) ** -float(Fraction(p["power"]))
     if p["outer"] == "1/(1 + ...)" and abs(1 + e) < 1e-15:
         return "no finite value"

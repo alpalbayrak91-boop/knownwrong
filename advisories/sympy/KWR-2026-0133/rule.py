@@ -22,7 +22,7 @@ def applies(p):
 
 
 def workaround(p):
-    from sympy import Eq, Float, Rational, expand, symbols
+    from sympy import Eq, Float, expand, nsimplify, symbols
     from sympy.geometry import Circle
 
     x, y = symbols("x y")
@@ -34,8 +34,8 @@ def workaround(p):
         expr = expand(eq.lhs - eq.rhs)
     else:
         expr = poly
+    if expr.has(Float):
+        expr = nsimplify(expr, rational=True)
     coeff = expr.coeff(x, 2)
-    if isinstance(coeff, Float):
-        coeff = Rational(str(coeff))
     c = Circle(expand(expr / coeff))
     return float(getattr(c, "radius", 0))

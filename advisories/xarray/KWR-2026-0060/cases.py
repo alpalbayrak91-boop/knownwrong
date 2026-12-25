@@ -75,4 +75,6 @@ def expected(p):
 
 def same(a, b):
     # Convention-independent: conj(u)*v and u*conj(v) share real part and magnitude.
-    return abs(abs(a) - abs(b)) < 1e-4 and abs(a.real - b.real) < 1e-4
+    scale = max(abs(a), abs(b), 1.0e-12)
+    tol = 1e-4 * scale
+    return abs(abs(a) - abs(b)) <= tol and abs(a.real - b.real) <= tol
