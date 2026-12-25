@@ -9,19 +9,38 @@ def _is_valid(v):
 
 
 def sample(rng: random.Random):
-    dt = rng.choice(["float64", "float32", "float16", "int64", "int32", "uint8", "complex128", "complex64"])
-    n = rng.choice([1, 2, 3])
-    make_valid = rng.random() < 0.5
-    if dt.startswith("complex"):
-        pool = [0 + 0j, 1 + 0j] if make_valid else [0 + 0j, 1 + 0j, 2 + 0j, 1 + 1j, 0 + 1j, complex(float("nan"), 0)]
+    dt = rng.choice([
+        "float64", "float32", "float16",
+        "int64", "int32", "int16", "int8",
+        "uint64", "uint32", "uint16", "uint8",
+        "complex128", "complex64",
+    ])
+    n = rng.choice([0, 1, 2, 3, 4])
+    make_valid = rng.random() < 0.48
+    if n == 0:
+        vals = []
+    elif dt.startswith("complex"):
+        pool = (
+            [0 + 0j, 1 + 0j, complex(-0.0, -0.0), complex(1.0, -0.0)]
+            if make_valid
+            else [0 + 0j, 1 + 0j, 2 + 0j, -1 + 0j, 1 + 1j, 0 + 1j, complex(0.0, 1e-30), complex(float("nan"), 0)]
+        )
+        vals = [rng.choice(pool) for _ in range(n)]
     elif dt.startswith("uint"):
         pool = [0, 1] if make_valid else [0, 1, 2, 5, 255]
+        vals = [rng.choice(pool) for _ in range(n)]
     elif dt.startswith("int"):
-        pool = [0, 1] if make_valid else [0, 1, -1, 2, -5]
+        pool = [0, 1] if make_valid else [0, 1, -1, 2, -5, 127]
+        vals = [rng.choice(pool) for _ in range(n)]
     else:
-        pool = [0.0, 1.0] if make_valid else [0.0, 1.0, 0.5, 2.3, -1.0, float("nan"), float("inf")]
-    vals = [rng.choice(pool) for _ in range(n)]
-    unaligned = rng.choice([False, False, True])
+        sub = 1e-4 if dt == "float16" else 1e-30
+        pool = (
+            [0.0, 1.0, -0.0]
+            if make_valid
+            else [0.0, 1.0, 0.5, 2.3, -1.0, sub, float("nan"), float("inf"), float("-inf")]
+        )
+        vals = [rng.choice(pool) for _ in range(n)]
+    unaligned = rng.choice([False, True])
     return {"values": vals, "dtype": dt, "unaligned": unaligned}
 
 
@@ -33,7 +52,13 @@ def workaround(p):
     import numpy as np
 
     dt = getattr(np, p["dtype"])
-    x = np.array(p["values"], dtype=dt)
+    if p["unaligned"]:
+        vals = p["values"]
+        raw = np.empty(len(vals) * np.dtype(dt).itemsize + 1, dtype=np.uint8)
+        x = raw[1:].view(dt)
+        x[:] = vals
+    else:
+        x = np.array(p["values"], dtype=dt)
     if not np.all((x == 0) | (x == 1)):
         return "ValueError"
     y = x.astype(np.bool_, casting="unsafe")

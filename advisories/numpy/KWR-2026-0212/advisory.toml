@@ -1,10 +1,10 @@
 id = "KWR-2026-0212"
 package = "numpy"
-title = "quantile and percentile return wrong weighted results when reducing over multiple axes"
+title = "quantile and percentile misalign weights when reducing across two or more axes"
 symbols = ["numpy.quantile", "numpy.percentile"]
-condition = "np.quantile or np.percentile is called with method='inverted_cdf', non-uniform weights, and axis set to a tuple of two or more axes (2-D or higher). _ureduce reshapes a without reshaping weights."
-consequence = "The returned quantile or percentile ignores the true alignment of weights along the reduced axes and returns a plausible but incorrect value without any warning."
-workaround = "Move kept axes to the front and flatten the reduced axes of both a and weights the same way, then call quantile or percentile with axis=-1 (or axis=None when reducing all axes)."
+condition = "numpy.quantile or numpy.percentile is called with method='inverted_cdf', non-uniform weights, and axis set to a tuple or list of two or more axes."
+consequence = "Data values are reshaped along the reduced axes without reshaping the weights to match, silently pairing observations with the wrong weights and returning a plausible but wrong quantile or percentile."
+workaround = "Move kept axes to the front and flatten the reduced axes identically in both the data array and the weights array, then call quantile or percentile with axis=-1 (or axis=None when reducing all axes)."
 keywords = { method = "inverted_cdf" }
 kind = "wrong statistic"
 typical = "rare"
@@ -12,4 +12,4 @@ issue = "https://github.com/numpy/numpy/issues/30069"
 fixes = ["https://github.com/numpy/numpy/pull/30070"]
 reported = 2025-10-24
 fixed = 2025-12-08
-right_by_chance = "A weighted quantile jumps between data values, so about half of such calls give the right value by coincidence."
+right_by_chance = "A weighted quantile steps between existing data values, so roughly half of affected calls still land on the right value by coincidence (and calls with strictly positive weights at q=0 or q=1 always return the minimum or maximum)."

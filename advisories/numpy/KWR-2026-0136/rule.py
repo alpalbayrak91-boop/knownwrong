@@ -5,12 +5,16 @@ BOUNDARY = 8192
 
 def sample(rng: random.Random):
     layout = rng.choice(["2d1", "2d1_F", "3d11", "3d21", "noncontig", "1d", "1dN", "2d2"])
-    dtype = rng.choice(["intp", "intp", "int32"])
+    dtype = rng.choice(["intp", "int64", "int32"])
     order = rng.choice(["C", "F"])
     shape = rng.choice([[50000], [1000, 1000], [10, 100, 100]])
-    if rng.random() < 0.65:
+    r = rng.random()
+    if r < 0.60:
         n = rng.choice([BOUNDARY + 2, BOUNDARY + 4, BOUNDARY + 10, 2 * BOUNDARY + 4])
         pos = rng.randint(BOUNDARY + 1, n - 1)
+    elif r < 0.72:
+        n = 2 * BOUNDARY + 4
+        pos = 2 * BOUNDARY
     else:
         n = rng.choice([100, BOUNDARY, BOUNDARY + 1])
         pos = n - 1
@@ -21,7 +25,7 @@ def sample(rng: random.Random):
 
 
 def applies(p):
-    if p["dtype"] != "intp":
+    if p["dtype"] not in ("intp", "int64", "int_"):
         return False
     if p["layout"] not in ("2d1", "2d1_F", "3d11", "3d21", "noncontig"):
         return False
