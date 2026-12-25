@@ -5,8 +5,8 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 16,
-     "wrong": 48
+     "right": 11,
+     "wrong": 53
     },
     "other": {
      "right": 336
@@ -18,17 +18,17 @@
    "unexpected": [
     {
      "applies": true,
+     "expected": "[0, 1]",
+     "observed": "[0, 1]",
+     "outcome": "right",
+     "payload": "{'data': [2, 3, 4, 0, 1], 'keep': 'last', 'op': 'slice', 'offset': -2, 'n': 5}"
+    },
+    {
+     "applies": true,
      "expected": "[0]",
      "observed": "[0]",
      "outcome": "right",
      "payload": "{'data': [1, 0], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "['k2', None]",
-     "observed": "['k2', None]",
-     "outcome": "right",
-     "payload": "{'data': ['k1', 'k2', None], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 3}"
     },
     {
      "applies": true,
@@ -46,27 +46,27 @@
     },
     {
      "applies": true,
-     "expected": "[1]",
-     "observed": "[1]",
+     "expected": "['k3', 'k0']",
+     "observed": "['k3', 'k0']",
      "outcome": "right",
-     "payload": "{'data': [2, 0, 1], 'keep': 'last', 'op': 'tail', 'n': 1}"
+     "payload": "{'data': ['k1', 'k3', 'k3', 'k3', 'k0', 'k1', 'k2', 'k2'], 'keep': 'last', 'op': 'head', 'n': 2}"
     },
     {
      "applies": true,
-     "expected": "['k2', 'k0']",
-     "observed": "['k2', 'k0']",
+     "expected": "[1, None]",
+     "observed": "[1, None]",
      "outcome": "right",
-     "payload": "{'data': ['k1', 'k2', 'k0'], 'keep': 'last', 'op': 'tail', 'n': 2}"
+     "payload": "{'data': [1, None, 2], 'keep': 'last', 'op': 'head', 'n': 2}"
     }
    ],
    "workaround": {
     "right": 64
    },
-   "wrong_without_warning": 48
+   "wrong_without_warning": 53
   },
   "example": {
    "ok": true,
-   "output": "[101, 102, 105]\n"
+   "output": "[101, 104, 102]\n"
   }
  },
  "fixed": {
@@ -138,5 +138,5 @@
    "output": "[105, 103, 106]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
 }

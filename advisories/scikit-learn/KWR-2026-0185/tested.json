@@ -44,7 +44,7 @@
     {
      "applies": true,
      "expected": "[0.999999999793384]",
-     "observed": "[0.9999999945373474]",
+     "observed": "[0.9999999941245363]",
      "outcome": "right",
      "payload": "{'n': 1200, 'p': 2, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
     },
@@ -58,28 +58,28 @@
     {
      "applies": true,
      "expected": "[0.9999999999150506]",
-     "observed": "[0.9999999977047762]",
+     "observed": "[0.9999999976874171]",
      "outcome": "right",
      "payload": "{'n': 5000, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': True, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
     },
     {
      "applies": true,
      "expected": "[1.0000045282149388]",
-     "observed": "[0.9999980926513672]",
+     "observed": "[0.9999997019767761]",
      "outcome": "right",
      "payload": "{'n': 3500, 'p': 2, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float32', 'y_2d': False, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'predict'}"
     },
     {
      "applies": true,
      "expected": "[0.9999992861887783]",
-     "observed": "[0.9999983766300553]",
+     "observed": "[0.999998407085026]",
      "outcome": "right",
      "payload": "{'n': 3, 'p': 5000, 'ratio': 5e-05, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': True, 'positive': False, 'sparse': False, 'weighted': False, 'fn': 'score'}"
     },
     {
      "applies": true,
      "expected": "[0.9999999999918467]",
-     "observed": "[0.9999999977251193]",
+     "observed": "[0.99999999772266]",
      "outcome": "right",
      "payload": "{'n': 5000, 'p': 2, 'ratio': 0.00015, 'dtype': 'float32', 'y_dtype': 'float64', 'y_2d': True, 'fit_intercept': False, 'positive': False, 'sparse': False, 'weighted': True, 'fn': 'score'}"
     }
@@ -94,5 +94,5 @@
    "output": "[1.0, 2.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
 }

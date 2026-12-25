@@ -62,7 +62,7 @@
     {
      "applies": true,
      "expected": "[9.427900000000001, 9.3721]",
-     "observed": "[9.427899999999996, 9.372099999999994]",
+     "observed": "[9.427899999999998, 9.372099999999996]",
      "outcome": "right",
      "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 9.4, 'init': [0.0279, -0.0279]}",
      "warnings": [
@@ -71,7 +71,7 @@
     },
     {
      "expected": "[9.427900000000001, 9.3721]",
-     "observed": "[9.372099999999994, 9.427905579999996]",
+     "observed": "[9.372099999999996, 9.427905579999997]",
      "outcome": "wrong",
      "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 9.4, 'init': [0.0279, -0.0279]}",
      "workaround": true
@@ -79,7 +79,7 @@
     {
      "applies": true,
      "expected": "[108.1072, 107.6928]",
-     "observed": "[108.10719999999995, 107.69279999999995]",
+     "observed": "[108.10719999999998, 107.69279999999998]",
      "outcome": "right",
      "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 107.9, 'init': [0.2072, -0.2072]}",
      "warnings": [
@@ -88,7 +88,7 @@
     },
     {
      "expected": "[108.1072, 107.6928]",
-     "observed": "[107.69279999999995, 108.10724143999995]",
+     "observed": "[107.69279999999998, 108.10724143999998]",
      "outcome": "wrong",
      "payload": "{'seasonal': 'add', 'init_method': 'heuristic', 'method': 'smooth', 'level': 107.9, 'init': [0.2072, -0.2072]}",
      "workaround": true
@@ -104,5 +104,5 @@
    "output": "first cycle fitted: [20.0, 10.0, 5.0, 12.0]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51698190988"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51702205964"
 }
