@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743275977",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -199,43 +199,50 @@
    "name": "2x4, k=0, one stored column",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1]",
-   "expected": "[1, 0]"
+   "observed": "[1.0]",
+   "expected": "[1.0, 0.0]"
   },
   {
    "name": "3x5, k=0, two stored columns",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[1, 2]",
-   "expected": "[1, 2, 0]"
+   "observed": "[1.0, 2.0]",
+   "expected": "[1.0, 2.0, 0.0]"
   },
   {
    "name": "2x4, k=1, storage ends before the diagonal",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[2]",
-   "expected": "[2, 0]"
+   "observed": "[2.0]",
+   "expected": "[2.0, 0.0]"
+  },
+  {
+   "name": "4x4, k=-1, negative offset also truncated",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[1.0]",
+   "expected": "[1.0, 0.0, 0.0]"
   },
   {
    "name": "2x4, k=0, an off-diagonal nonzero widens storage enough",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 0]",
-   "expected": "[1, 0]"
+   "observed": "[1.0, 0.0]",
+   "expected": "[1.0, 0.0]"
   },
   {
    "name": "3x5, k=0, an off-diagonal nonzero widens storage enough",
    "trigger": false,
    "outcome": "right",
-   "observed": "[1, 2, 0]",
-   "expected": "[1, 2, 0]"
+   "observed": "[1.0, 2.0, 0.0]",
+   "expected": "[1.0, 2.0, 0.0]"
   },
   {
    "name": "2x4, k=1, an off-diagonal nonzero widens storage enough",
    "trigger": false,
    "outcome": "right",
-   "observed": "[2, 0]",
-   "expected": "[2, 0]"
+   "observed": "[2.0, 0.0]",
+   "expected": "[2.0, 0.0]"
   }
  ]
 }

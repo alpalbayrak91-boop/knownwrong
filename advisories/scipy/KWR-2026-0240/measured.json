@@ -6,7 +6,7 @@
  "newest_measured": "1.18.1",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743275977",
  "releases": {
   "1.3.2": {
    "verdict": "affected",
@@ -196,53 +196,53 @@
  "example_release": "1.10.1",
  "example": [
   {
-   "name": "argmin, full 2x2, positive minimum off diagonal",
+   "name": "csc_matrix argmin, full 2x2, positive minimum off diagonal",
    "trigger": true,
    "outcome": "wrong",
    "observed": "2",
    "expected": "1"
   },
   {
-   "name": "argmin, full 2x3, positive minimum at row 1 col 0",
+   "name": "csc_matrix argmin, full 2x3, positive minimum at row 1 col 0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1",
    "expected": "3"
   },
   {
-   "name": "argmax, full 2x3, negative maximum at row 1 col 0",
+   "name": "csc_matrix argmax, full 2x3, negative maximum at row 1 col 0",
    "trigger": true,
    "outcome": "wrong",
    "observed": "1",
    "expected": "3"
   },
   {
-   "name": "argmin, full but negative minimum takes early exit",
+   "name": "csr_matrix argmin, sparse tie picks column-major first",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "2",
+   "expected": "1"
+  },
+  {
+   "name": "csc_matrix argmin, full but unique negative minimum",
    "trigger": false,
    "outcome": "right",
    "observed": "1",
    "expected": "1"
   },
   {
-   "name": "argmax, full but positive maximum takes early exit",
+   "name": "csc_matrix argmax, full but unique positive maximum",
    "trigger": false,
    "outcome": "right",
    "observed": "3",
    "expected": "3"
   },
   {
-   "name": "argmin, not full, implicit zero is the minimum",
+   "name": "csc_matrix argmin, not full, implicit zero is unique minimum",
    "trigger": false,
    "outcome": "right",
    "observed": "1",
    "expected": "1"
-  },
-  {
-   "name": "argmin, full and data offset equals flat index",
-   "trigger": false,
-   "outcome": "right",
-   "observed": "0",
-   "expected": "0"
   }
  ]
 }
