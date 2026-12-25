@@ -1,4 +1,4 @@
-"""F-beta metrics with zero_division=1 or np.nan miscompute classes with TP=0 and FP+FN>0."""
+"""F-beta metrics with zero_division=1 or NaN miscompute classes with zero true positives."""
 import math
 
 
@@ -6,17 +6,21 @@ def cases():
     return [
         ("f1 binary, swapped labels, zd=1", True,
          {"fn": "f1_score", "y_true": [0, 1], "y_pred": [1, 0], "average": "binary", "beta": 1.0, "zero_division": 1}),
-        ("fbeta macro, TP=0 FP=0 FN>0, zd=nan", True,
+        ("fbeta macro, missed cases without false alarms, zd=nan", True,
          {"fn": "fbeta_score", "y_true": [0, 1, 2], "y_pred": [0, 0, 2], "average": "macro", "beta": 0.5, "zero_division": "nan"}),
-        ("prfs None, TP=0 FP>0 FN>0, zd=1", True,
+        ("prfs None, missed cases and false alarms, zd=1", True,
          {"fn": "prfs", "y_true": [0, 1, 2], "y_pred": [1, 0, 2], "average": None, "beta": 2.0, "zero_division": 1}),
         ("classification_report macro, zd=1", True,
          {"fn": "classification_report", "y_true": [0, 1, 2], "y_pred": [1, 0, 2], "average": "macro", "beta": 1.0, "zero_division": 1}),
+        ("fbeta binary, tiny beta<=1e-4 with missed cases only, zd=1", True,
+         {"fn": "fbeta_score", "y_true": [0, 1], "y_pred": [0, 0], "average": "binary", "beta": 1e-4, "zero_division": 1}),
         ("f1 binary, zero_division=0", False,
          {"fn": "f1_score", "y_true": [0, 1], "y_pred": [1, 0], "average": "binary", "beta": 1.0, "zero_division": 0}),
-        ("f1 binary, FP=0 FN>0 with zd=1", False,
+        ("f1 binary, missed cases only with zd=1", False,
          {"fn": "f1_score", "y_true": [0, 1], "y_pred": [0, 0], "average": "binary", "beta": 1.0, "zero_division": 1}),
-        ("f1 binary, all zeros (true 0/0) with zd=1", False,
+        ("fbeta binary, beta=2e-4 > 1e-4 with missed cases only, zd=1", False,
+         {"fn": "fbeta_score", "y_true": [0, 1], "y_pred": [0, 0], "average": "binary", "beta": 2e-4, "zero_division": 1}),
+        ("f1 binary, all zeros (absent class) with zd=1", False,
          {"fn": "f1_score", "y_true": [0, 0], "y_pred": [0, 0], "average": "binary", "beta": 1.0, "zero_division": 1}),
         ("fbeta beta=0.0 with zd=1", False,
          {"fn": "fbeta_score", "y_true": [0, 1], "y_pred": [1, 0], "average": "binary", "beta": 0.0, "zero_division": 1}),
@@ -60,15 +64,11 @@ def observed(p):
 
 
 def expected(p):
-    # F_beta = (1 + beta^2) * TP / ((1 + beta^2)*TP + beta^2*FN + FP).
-    # Only when the denominator is 0 does zero_division apply.
     y_true, y_pred = p["y_true"], p["y_pred"]
     beta = p["beta"]
     zd = _zd(p["zero_division"])
     avg = p["average"]
-    labels = sorted(set(y_true) | set(y_pred))
-    if avg == "binary":
-        labels = [1]
+    labels = [1] if avg == "binary" else sorted(set(y_true) | set(y_pred))
 
     def fbeta_from_counts(tp, fp, fn):
         if beta == 0.0:

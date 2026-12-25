@@ -1,15 +1,16 @@
 id = "KWR-2026-0048"
 package = "scikit-learn"
-title = "F-score metrics with zero_division=1 or nan miscompute classes with no true positives"
+title = "F-score metrics with zero_division set to 1 or NaN miscompute classes with zero correct predictions"
 symbols = [
     "sklearn.metrics.f1_score",
     "sklearn.metrics.fbeta_score",
     "sklearn.metrics.precision_recall_fscore_support",
     "sklearn.metrics.classification_report",
 ]
-condition = "zero_division is 1 or np.nan, 0 < beta < inf, and a scored class (or micro total) has TP=0 with FP>0 and FN>0 (or either FP>0 or FN>0 when zero_division is np.nan)."
-consequence = "That class scores 1.0 or NaN instead of 0.0, inflating binary, macro, weighted or micro F-scores and hiding classes that were never predicted correctly."
-workaround = "Compute per-class TP, FP and FN via multilabel_confusion_matrix and apply zero_division only when 2*TP + FP + FN == 0, or call the metric with zero_division=0 when no class is absent from both y_true and y_pred."
+condition = "zero_division is 1 or NaN, beta is positive and finite, and a scored class with nonzero weight has zero correct predictions: both missed actual cases and false alarms for zero_division=1 (or missed actual cases alone when beta is 0.0001 or smaller), or either one for NaN."
+consequence = "That class receives an F-score of 1.0 or NaN instead of 0.0, inflating binary, macro, weighted, or micro averages and hiding classes that were never predicted correctly."
+workaround = "Compute per-class confusion counts with multilabel_confusion_matrix, apply the zero_division fallback only when a class is absent from both true and predicted labels, and score all other zero-hit classes as 0.0 (or pass zero_division=0 when every scored class appears in the labels)."
+limits = "In scikit-learn 1.3.0 and 1.3.1, passing NaN to zero_division raises InvalidParameterError instead of returning a wrong score; random testing covers unweighted single-label classification."
 kind = "wrong statistic"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/26965"
