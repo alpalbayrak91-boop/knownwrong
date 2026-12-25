@@ -1,15 +1,15 @@
 {
- "first_affected": "1.4",
+ "first_affected": "1.5",
  "last_affected": "1.14.0",
  "first_fixed": null,
- "oldest_measured": "1.4",
+ "oldest_measured": "1.5",
  "newest_measured": "1.14.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51752587251",
  "releases": {
   "1.4": {
-   "verdict": "affected",
+   "verdict": "missing",
    "python": "3.8.20"
   },
   "1.5": {
@@ -99,43 +99,64 @@
    "name": "complex identity, pole at 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[False, False, False]",
-   "expected": "[True, False, True]"
+   "observed": "[False, False, False, False]",
+   "expected": "[True, True, False, True]"
   },
   {
    "name": "real identity via solveset_real, pole at 1",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[False, False, False]",
-   "expected": "[True, False, True]"
+   "observed": "[False, False, False, False]",
+   "expected": "[True, True, False, True]"
   },
   {
    "name": "Eq form identity, pole at 2",
    "trigger": true,
    "outcome": "wrong",
+   "observed": "[False, False, False, False]",
+   "expected": "[True, True, False, True]"
+  },
+  {
+   "name": "solvify identity, pole at 1",
+   "trigger": true,
+   "outcome": "wrong",
    "observed": "[False, False, False]",
-   "expected": "[True, False, True]"
+   "expected": "None"
+  },
+  {
+   "name": "identity on Interval(-3, 3) with pole at 5 outside interval",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[False, False, False, False]",
+   "expected": "[True, False, False, False]"
   },
   {
    "name": "complex non-identity, root 0",
    "trigger": false,
    "outcome": "right",
-   "observed": "[True, False, False]",
-   "expected": "[True, False, False]"
+   "observed": "[True, True, False, False]",
+   "expected": "[True, True, False, False]"
   },
   {
    "name": "real non-identity, only root is excluded pole",
    "trigger": false,
    "outcome": "right",
-   "observed": "[False, False, False]",
-   "expected": "[False, False, False]"
+   "observed": "[False, False, False, False]",
+   "expected": "[False, False, False, False]"
   },
   {
    "name": "Eq non-identity, root 2",
    "trigger": false,
    "outcome": "right",
-   "observed": "[False, False, True]",
-   "expected": "[False, False, True]"
+   "observed": "[True, False, False, True]",
+   "expected": "[True, False, False, True]"
+  },
+  {
+   "name": "degenerate zero numerator drops pole before solveset",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[True, True, True]",
+   "expected": "[True, True, True]"
   }
  ]
 }

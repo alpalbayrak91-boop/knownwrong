@@ -6,7 +6,7 @@
  "newest_measured": "1.14.0",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51740587203",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51752587251",
  "releases": {
   "1.4": {
    "verdict": "fixed",
@@ -117,18 +117,18 @@
    "expected": "[0.1767767, 0.0]"
   },
   {
-   "name": "a == 1, even b, non-squarefree disc/4, x**2 - 4*x - 4",
+   "name": "a == 1, even b, common factor in pole numerator, x**2 - 4*x - 4",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0.0, 0.0]",
    "expected": "[-0.1767767, 0.0]"
   },
   {
-   "name": "complex pole with a=2, 2*x**2 + 4*x + 4",
+   "name": "non-primitive multiple 2*(x**2 - 4*x + 2)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[0.0, 0.0]",
-   "expected": "[0.0, 0.25]"
+   "expected": "[0.1767767, 0.0]"
   },
   {
    "name": "rational pole, 3*x**2 - 2*x - 1",
@@ -145,11 +145,25 @@
    "expected": "[0.0, 0.1767767]"
   },
   {
-   "name": "a == 1, even b, squarefree disc/4, x**2 - 4*x + 2",
+   "name": "a == 1, even b, coprime pole numerator with non-squarefree disc/4, x**2 + 6*x + 1",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-0.35355339, 0.0]",
-   "expected": "[-0.35355339, 0.0]"
+   "observed": "[-0.1767767, 0.0]",
+   "expected": "[-0.1767767, 0.0]"
+  },
+  {
+   "name": "negative unit a == -1, -x**2 + 4*x - 2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[0.35355339, 0.0]",
+   "expected": "[0.35355339, 0.0]"
+  },
+  {
+   "name": "square leading coefficient a == 4, 4*x**2 + 8*x + 2",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "[-0.1767767, 0.0]",
+   "expected": "[-0.1767767, 0.0]"
   }
  ]
 }
