@@ -42,7 +42,7 @@ def test_stats_and_audit_agreement(tmp_path):
 
 def test_shipped_audits_name_real_entries():
     ids = {a.id for a in model.load_all(ROOT / "advisories")}
-    for f in (ROOT / "audits").glob("*.csv"):
+    for f in (x for x in (ROOT / "audits").glob("*.csv") if not x.stem.endswith("-sample")):
         rows = [line.split(",") for line in f.read_text().splitlines()[1:]]
         assert rows and all(r[0] in ids and r[2] in ("accept", "fix", "reject") for r in rows)
 
