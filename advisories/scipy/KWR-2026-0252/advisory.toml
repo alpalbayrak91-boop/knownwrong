@@ -1,12 +1,13 @@
 id = "KWR-2026-0252"
 package = "scipy"
-title = "scipy.stats.pearsonr returns the opposite one-sided p-value for negative correlations"
+title = "scipy.stats.pearsonr returns 1 - p instead of p for one-sided tests on negative correlations"
 symbols = ["scipy.stats.pearsonr"]
-condition = "With n >= 3 observations, nonconstant inputs having negative sample correlation (r < 0), and alternative='less' or alternative='greater', pearsonr returns the opposite tail probability. Calls with n = 2, r >= 0, or alternative='two-sided' are unaffected."
-consequence = "With alternative='less', a strong negative correlation can return a p-value near 1 instead of near 0, hiding a significant association."
-workaround = "Call pearsonr with alternative='two-sided' and compute the one-sided p-value from r and p_two_sided / 2 (for n >= 3: p_two_sided / 2 when the sign of r matches the alternative, else 1 - p_two_sided / 2)."
+condition = "With three or more observations, nonconstant inputs that have a negative sample correlation, and alternative='less' or alternative='greater'."
+consequence = "The returned one-sided p-value is 1 - p instead of p: a strong negative correlation with alternative='less' gives a p-value near 1 instead of near 0, hiding a real negative relationship."
+workaround = "Call pearsonr(x, y, alternative='two-sided') to get r and p2. For three or more observations, the one-sided p-value is p2 / 2 when (r < 0 and alternative == 'less') or (r > 0 and alternative == 'greater'), and 1 - p2 / 2 otherwise."
+right_by_chance = "When the negative correlation is very close to 0, both one-sided p-values sit near 0.5 and agree within floating-point tolerance."
 kind = "wrong probability"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scipy/scipy/issues/17795"
 fixes = ["https://github.com/scipy/scipy/pull/17797"]
 reported = 2023-01-16

@@ -16,16 +16,26 @@ def _sample_r(x, y):
 
 def sample(rng):
     alt = rng.choice(["less", "greater", "two-sided"])
-    dtype = rng.choice([None, "float64", "float32", "int64"])
-    kind = rng.choice(["random", "random", "random", "exact_neg", "exact_pos", "zero", "n2"])
+    dtype = rng.choice([None, "float64", "float32", "int64", "int32"])
+    kind = rng.choice([
+        "random", "random", "random", "near_zero_neg",
+        "exact_neg", "exact_pos", "zero", "n2",
+    ])
     if kind == "n2":
         x = [0, 1]
         y = [1, 0] if rng.random() < 0.7 else [0, 1]
     elif kind == "zero":
-        x = [0, 1, 0, 1]
-        y = [0, 0, 1, 1]
+        k = rng.choice([1, 2, 3])
+        x = [0, 1, 0, 1] * k
+        y = [0, 0, 1, 1] * k
+    elif kind == "near_zero_neg":
+        k = rng.choice([1, 2, 4])
+        eps = rng.choice([1e-7, 1e-6, 1e-4, 5e-3])
+        x = [1.0, -1.0, 1.0, -1.0] * k
+        y = [1.0 - eps, 1.0 + eps, -1.0, -1.0] + [1.0, 1.0, -1.0, -1.0] * (k - 1)
+        dtype = "float64"
     elif kind == "exact_neg":
-        n = rng.choice([3, 4, 5, 8])
+        n = rng.choice([3, 4, 5, 8, 12])
         x = list(range(1, n + 1))
         y = list(range(n, 0, -1))
     elif kind == "exact_pos":
@@ -35,16 +45,16 @@ def sample(rng):
     else:
         n = rng.choice([3, 4, 5, 8, 12, 20])
         while True:
-            if dtype == "int64":
-                x = [rng.randint(-10, 10) for _ in range(n)]
-                y = [rng.randint(-10, 10) for _ in range(n)]
+            if dtype in ("int64", "int32"):
+                x = [rng.randint(-15, 15) for _ in range(n)]
+                y = [rng.randint(-15, 15) for _ in range(n)]
             else:
-                x = [round(rng.uniform(-10.0, 10.0), 3) for _ in range(n)]
-                y = [round(rng.uniform(-10.0, 10.0), 3) for _ in range(n)]
-            # Avoid constant vectors and near-zero r where p and 1-p are indistinguishable.
+                # Use binary-friendly quarters for float32 so float32 and float64 signs of r agree.
+                step = 0.25 if dtype == "float32" else 0.001
+                x = [round(rng.randint(-40, 40) * step, 3) for _ in range(n)]
+                y = [round(rng.randint(-40, 40) * step, 3) for _ in range(n)]
             if len(set(x)) > 1 and len(set(y)) > 1:
-                r = _sample_r(x, y)
-                if r == 0.0 or abs(r) > 1e-3:
+                if dtype != "float32" or abs(_sample_r(x, y)) > 1e-5 or _sample_r(x, y) == 0.0:
                     break
     p = {"x": x, "y": y, "alt": alt}
     if dtype is not None:

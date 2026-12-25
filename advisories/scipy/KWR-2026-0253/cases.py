@@ -1,25 +1,25 @@
 """Weighted closest_observation breaks ties using input-index rather than expanded-rank parity."""
-from fractions import Fraction
+import math
 
 
 def cases():
     return [
-        # At each triggering tie, ranks k and k+1 straddle a boundary after positive-weight
-        # sorted element i, and k has the same parity as zero-based i.
         ("tie k=2, i=0, parity flips", True,
          {"x": [1, 2], "w": [2, 2], "p": 0.625}),
         ("tie k=3, i=1, parity flips", True,
          {"x": [1, 2, 3], "w": [1, 2, 1], "p": 0.875}),
-        ("tie k=4, i=2, parity flips", True,
-         {"x": [1, 2, 3, 4], "w": [1, 1, 2, 2], "p": 0.75}),
+        ("decimal tie p=0.7, total=5, k=3, i=1, parity flips", True,
+         {"x": [10, 20, 30], "w": [1, 2, 2], "p": 0.7}),
+        ("float-typed integer weights, tie k=2, i=0, parity flips", True,
+         {"x": [1, 2], "w": [2.0, 2.0], "p": 0.625}),
         ("unsorted input, tie k=2, i=0", True,
          {"x": [2, 1], "w": [2, 2], "p": 0.625}),
         ("zero weight ignored, tie k=2, i=0", True,
          {"x": [0, 1, 2], "w": [0, 2, 2], "p": 0.625}),
-        # An exact rank is not a tie.
         ("exact rank 2, no tie", False,
          {"x": [1, 2], "w": [2, 2], "p": 0.5}),
-        # These ties also straddle boundaries, but k and i have opposite parity.
+        ("decimal tie p=0.3, total=5, k=1, i=0, parity agrees", False,
+         {"x": [10, 20], "w": [1, 4], "p": 0.3}),
         ("tie k=1, i=0, parity agrees", False,
          {"x": [1, 2], "w": [1, 3], "p": 0.375}),
         ("tie k=2, i=1, parity agrees", False,
@@ -31,25 +31,23 @@ def cases():
 
 def expected(p):
     # Documented rules: integer frequency weights are equivalent to repeated
-    # observations, and at a closest_observation tie, "the observation with the
-    # even rank (1-based) is chosen". Otherwise, use the nearest observation.
+    # observations, and at a closest_observation tie (jg = p * total - 0.5 exact integer),
+    # "the observation with the even rank (1-based) is chosen".
     sample = []
     for value, count in sorted(zip(p["x"], p["w"]), key=lambda pair: pair[0]):
-        if count > 0:
-            sample.extend([value] * count)
+        c_int = int(count)
+        if c_int > 0:
+            sample.extend([float(value)] * c_int)
 
-    # Fraction makes exact-half detection independent of binary floating point.
-    r = Fraction(p["p"]) * len(sample)
-    lower = r.numerator // r.denominator
-    fraction = r - lower
-    if fraction < Fraction(1, 2):
-        rank = lower
-    elif fraction > Fraction(1, 2):
-        rank = lower + 1
+    total = len(sample)
+    jg = float(p["p"]) * float(total) - 0.5
+    if jg % 1.0 == 0.0 and 1.0 <= jg <= total - 1:
+        k = int(jg)
+        rank = k if (k % 2 == 0) else (k + 1)
     else:
-        rank = lower if lower % 2 == 0 else lower + 1
+        rank = int(math.floor(jg)) + 1
 
-    rank = max(1, min(rank, len(sample)))
+    rank = max(1, min(rank, total))
     return float(sample[rank - 1])
 
 

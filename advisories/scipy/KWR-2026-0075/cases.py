@@ -13,6 +13,9 @@ def cases():
         ("2D arrays with misaligned masks", True,
          {"x": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0], "y": [9.0, 8.0, 7.0, 6.0, 5.0, 4.0],
           "mx": [0, 1, 0, 0, 0, 0], "my": [0, 0, 1, 0, 0, 0], "dtype": "float64", "shape": [3, 2]}),
+        ("constant on shared pairs but varying on own unmasked entries", True,
+         {"x": [5.0, 5.0, 5.0, 9.0, 1.0], "y": [1.0, 2.0, 4.0, 8.0, 20.0],
+          "mx": [0, 0, 0, 0, 1], "my": [0, 0, 0, 1, 0], "dtype": "float64", "shape": [5]}),
         ("identical masks", False,
          {"x": [1.0, 2.0, 3.0, 4.0, 5.0], "y": [9.0, 8.0, 7.0, 6.0, 5.0],
           "mx": [0, 1, 0, 0, 0], "my": [0, 1, 0, 0, 0], "dtype": "float64", "shape": [5]}),
@@ -29,12 +32,13 @@ def observed(p):
     import numpy as np
     from scipy.stats import mstats
 
-    shape = tuple(p.get("shape", [len(p["x"])]))
+    shape_x = tuple(p.get("shape", [len(p["x"])]))
+    shape_y = tuple(p.get("shape_y", shape_x))
     dtype = p.get("dtype", "float64")
-    x_arr = np.asarray(p["x"], dtype=dtype).reshape(shape)
-    y_arr = np.asarray(p["y"], dtype=dtype).reshape(shape)
-    x = np.ma.masked_array(x_arr, mask=np.asarray(p["mx"], dtype=bool).reshape(shape)) if p["mx"] is not None else x_arr
-    y = np.ma.masked_array(y_arr, mask=np.asarray(p["my"], dtype=bool).reshape(shape)) if p["my"] is not None else y_arr
+    x_arr = np.asarray(p["x"], dtype=dtype).reshape(shape_x)
+    y_arr = np.asarray(p["y"], dtype=dtype).reshape(shape_y)
+    x = np.ma.masked_array(x_arr, mask=np.asarray(p["mx"], dtype=bool).reshape(shape_x)) if p["mx"] is not None else x_arr
+    y = np.ma.masked_array(y_arr, mask=np.asarray(p["my"], dtype=bool).reshape(shape_y)) if p["my"] is not None else y_arr
     r, pv = mstats.pearsonr(x, y)
     return [float(r), float(pv)]
 
@@ -55,6 +59,8 @@ def expected(p):
     sxy = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
     sxx = sum((a - mx) ** 2 for a in xs)
     syy = sum((b - my) ** 2 for b in ys)
+    if sxx == 0.0 or syy == 0.0:
+        return [float("nan"), float("nan")]
     r = max(-1.0, min(1.0, sxy / math.sqrt(sxx * syy)))
     if abs(r) >= 1.0:
         pv = 0.0
@@ -106,7 +112,12 @@ def _cf(a, b, x):
 def same(a, b):
     # Allow float32 single-precision rounding in pearsonr's mean and dot products
     # when inputs have dtype='float32'.
-    return len(a) == len(b) and all(
-        abs(got - want) <= 1e-5 + 1e-5 * abs(want)
-        for got, want in zip(a, b)
-    )
+    if len(a) != len(b):
+        return False
+    for got, want in zip(a, b):
+        if math.isnan(got) or math.isnan(want):
+            if not (math.isnan(got) and math.isnan(want)):
+                return False
+        elif abs(got - want) > 1e-5 + 1e-5 * abs(want):
+            return False
+    return True

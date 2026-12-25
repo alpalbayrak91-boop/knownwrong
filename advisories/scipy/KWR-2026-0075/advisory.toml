@@ -1,12 +1,14 @@
 id = "KWR-2026-0075"
 package = "scipy"
-title = "mstats.pearsonr returns wrong r and p-value when the input masks differ"
+title = "scipy.stats.mstats.pearsonr returns wrong r and p-value when the two inputs mask different positions"
 symbols = ["scipy.stats.mstats.pearsonr"]
-condition = "At least one index is masked in only one of x or y, with at least three commonly unmasked pairs that are nonconstant in both arrays."
-consequence = "Each input is centered and normalized over its own unmasked entries instead of the common unmasked pairs, returning a plausible but wrong correlation and p-value."
-workaround = "Build the common mask m = np.ma.getmaskarray(x) | np.ma.getmaskarray(y) and call scipy.stats.pearsonr(np.ma.array(x, mask=m).compressed(), np.ma.array(y, mask=m).compressed())."
+condition = "At least one position is masked in only one of the two inputs, at least three positions are unmasked in both, and neither input is constant across its own unmasked values."
+consequence = "Each input is centered and scaled using all of its own unmasked values instead of only the shared unmasked pairs, returning a wrong correlation and p-value (or a finite number instead of NaN when the shared pairs are constant)."
+workaround = "Flatten both inputs with xr = np.ma.asarray(x).ravel() and yr = np.ma.asarray(y).ravel(), combine their masks with m = np.ma.getmaskarray(xr) | np.ma.getmaskarray(yr), and pass np.ma.array(xr, mask=m).compressed() and np.ma.array(yr, mask=m).compressed() to scipy.stats.pearsonr."
+right_by_chance = "If the extra unmasked entries in one input happen to equal the mean of its shared unmasked entries (leaving its mean and sum of squares unchanged), the result matches by coincidence."
+limits = "When only two positions are unmasked in both inputs and the masks differ, affected releases also return a wrong correlation and NaN p-value, accompanied by a RuntimeWarning."
 kind = "wrong statistic"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scipy/scipy/issues/3645"
 fixes = ["https://github.com/scipy/scipy/pull/13169"]
 reported = 2014-05-12

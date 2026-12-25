@@ -1,10 +1,11 @@
 id = "KWR-2026-0253"
 package = "scipy"
-title = "scipy.stats.quantile returns the wrong side of weighted closest_observation ties"
+title = "scipy.stats.quantile breaks ties to the wrong side for weighted closest_observation"
 symbols = ["scipy.stats.quantile"]
-condition = "With method='closest_observation' and integer frequency weights, p * sum(weights) equals k + 0.5 where cumulative positive weight k ends sorted element i and x[i] != x[i+1]. The wrong tied value is returned when k and zero-based positive-weight index i have the same parity."
-consequence = "The result is the adjacent order statistic rather than the value from the documented equivalent repeated sample, silently shifting quantiles at exact tie probabilities."
-workaround = "Expand the sample with numpy.repeat(x, weights) and call quantile on the expanded sample without weights."
+condition = "With method='closest_observation' and integer-valued weights, p * sum(weights) - 0.5 is an exact integer equal to a cumulative positive weight before a distinct larger value, and that cumulative weight is odd for an odd-numbered sorted observation (0-based) or even for an even-numbered one."
+consequence = "At a half-rank tie between two distinct values, tie-breaking checks whether the sorted array position is even instead of whether the expanded sample rank is even, returning the wrong neighbor of the tie."
+workaround = "Cast weights to int64, expand the data with numpy.repeat(x, np.asarray(weights, dtype=np.int64), axis=axis), and call scipy.stats.quantile on the expanded sample without weights."
+limits = "Non-integer real weights where p * sum(weights) - 0.5 is an exact integer also trigger the same tie-break parity bug, and cannot be expanded with numpy.repeat."
 keywords = { method = "closest_observation" }
 kind = "wrong numeric value"
 typical = "rare"

@@ -1,12 +1,14 @@
 id = "KWR-2026-0312"
 package = "scipy"
-title = "scipy.stats.nbinom.logcdf returns wrong values when CDF > 0.5 precedes CDF <= 0.5 or x is non-integer"
+title = "scipy.stats.nbinom.logcdf corrupts entries after a >0.5 probability and skips flooring non-integers"
 symbols = ["scipy.stats.nbinom.logcdf"]
-condition = "Among valid entries (x >= loc) of the broadcasted input (x, n, p), either an entry with CDF > 0.5 precedes one with CDF <= 0.5 in flat order, or an entry with CDF > 0.5 has a non-integer x - loc."
-consequence = "Entries with CDF <= 0.5 after a CDF > 0.5 entry receive earlier log-CDF values from the array, and non-integer x with CDF > 0.5 are evaluated without flooring x, silently corrupting log-probabilities."
-workaround = "Compute cdf = nbinom.cdf(x, n, p, loc=loc) and use np.where(cdf > 0.5, np.log1p(-nbinom.sf(x, n, p, loc=loc)), np.log(cdf))."
+condition = "Among in-support entries (value >= loc), either an entry whose cumulative probability exceeds 0.5 appears before one at or below 0.5 in flattened order, or an entry whose cumulative probability exceeds 0.5 has a non-integer value - loc."
+consequence = "Later entries whose cumulative probability is at or below 0.5 are overwritten by earlier log-probability values from the array, and non-integer inputs above 0.5 cumulative probability are evaluated without rounding value - loc down to an integer."
+workaround = "Compute cdf = nbinom.cdf(k, n, p, loc=loc) and sf = nbinom.sf(k, n, p, loc=loc), then inside np.errstate(divide='ignore') use np.where(cdf > 0.5, np.log1p(-sf), np.log(cdf))."
+right_by_chance = "For non-integer inputs far in the upper tail (or when p = 1), the upper-tail probability underflows below float64 precision so logcdf rounds to 0.0 whether value - loc is floored or not."
+limits = "On scipy 1.9.0, arrays mixing entries below loc and at or above loc with scalar n and p raise IndexError due to a separate array-indexing bug fixed in later releases."
 kind = "wrong probability"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scipy/scipy/issues/16159"
 fixes = ["https://github.com/scipy/scipy/pull/16160"]
 reported = 2022-05-11

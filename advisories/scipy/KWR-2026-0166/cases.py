@@ -1,4 +1,4 @@
-"""scipy.stats.truncnorm.cdf and .sf return 0 or lose precision in far tails (a in [7, 30] / b in [-30, -7])."""
+"""scipy.stats.truncnorm.cdf and .sf return 0 or lose precision in tails when interval normal mass < 2.5e-12."""
 import math
 
 
@@ -6,7 +6,8 @@ def cases():
     return [
         ("cdf interval [13, 15], x = 14", True, {"fn": "cdf", "a": 13.0, "b": 15.0, "x": 14.0}),
         ("cdf interval [10, 12], x = 11", True, {"fn": "cdf", "a": 10.0, "b": 12.0, "x": 11.0}),
-        ("cdf interval [20, 22], x = 21", True, {"fn": "cdf", "a": 20.0, "b": 22.0, "x": 21.0}),
+        ("cdf exact upper threshold [30, 32], x = 31", True, {"fn": "cdf", "a": 30.0, "b": 32.0, "x": 31.0}),
+        ("cdf narrow interval below 7 [6.5, 6.501], x = 6.5005", True, {"fn": "cdf", "a": 6.5, "b": 6.501, "x": 6.5005}),
         ("cdf with loc=100, scale=2", True, {"fn": "cdf", "a": 10.0, "b": 12.0, "x": 122.0, "loc": 100.0, "scale": 2.0}),
         ("sf lower tail [-12, -10], x = -11", True, {"fn": "sf", "a": -12.0, "b": -10.0, "x": -11.0}),
         ("cdf interval [13, 15], x = b (upper endpoint)", False, {"fn": "cdf", "a": 13.0, "b": 15.0, "x": 15.0}),
@@ -27,9 +28,6 @@ def observed(p):
 
 
 def expected(p):
-    # Standardized z = (x - loc) / scale on [a, b].
-    # Use upper tail Q(t) = 0.5 * erfc(t / sqrt(2)) when a > 0, and
-    # lower tail Phi(t) = 0.5 * erfc(-t / sqrt(2)) when b < 0, to avoid cancellation.
     def q(t):
         return 0.5 * math.erfc(t / math.sqrt(2.0))
 
@@ -47,8 +45,6 @@ def expected(p):
             return 0.0
         if a > 0:
             return (q(z) - q(b)) / (q(a) - q(b))
-        if b < 0:
-            return (phi(b) - phi(z)) / (phi(b) - phi(a))
         return (phi(b) - phi(z)) / (phi(b) - phi(a))
 
     if z <= a:
@@ -61,7 +57,8 @@ def expected(p):
 
 
 def same(a, b):
-    # Tolerance 1e-4 separates catastrophic cancellation / 0.0 from normal tail rounding.
+    # Absolute tolerance 1e-4 matches the IEEE-754 float64 rounding bound
+    # |(ndtr(z) - ndtr(a)) / delta - true| <= 2.22e-16 / delta < 1e-4 for delta >= 2.5e-12.
     if isinstance(a, float) and isinstance(b, float):
         if math.isnan(a) or math.isnan(b):
             return math.isnan(a) and math.isnan(b)

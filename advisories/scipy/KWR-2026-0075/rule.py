@@ -2,20 +2,47 @@ import random
 
 
 def sample(rng: random.Random):
-    shape = rng.choice([[5], [6], [8], [3, 2], [4, 2]])
+    shape_pair = rng.choice([
+        ([5], [5]), ([6], [6]), ([8], [8]),
+        ([3, 2], [3, 2]), ([3, 2], [2, 3]), ([2, 2, 2], [2, 2, 2]),
+    ])
+    shape, shape_y = shape_pair
     n = 1
     for dim in shape:
         n *= dim
-    dtype = rng.choice(["float64", "float32", "int64"])
-    if dtype == "int64":
+    dtype = rng.choice(["float64", "float32", "int64", "int32", "int16", "uint8"])
+    if dtype == "uint8":
+        x = [rng.randint(0, 60) for _ in range(n)]
+        y = [rng.randint(0, 60) for _ in range(n)]
+    elif "int" in dtype:
         x = [rng.randint(-20, 20) for _ in range(n)]
         y = [rng.randint(-20, 20) for _ in range(n)]
     else:
-        x = [round(rng.uniform(-10.0, 10.0), 3) for _ in range(n)]
-        y = [round(rng.uniform(-10.0, 10.0), 3) for _ in range(n)]
+        x = [round(rng.uniform(-10.0, 10.0), 2) for _ in range(n)]
+        y = [round(rng.uniform(-10.0, 10.0), 2) for _ in range(n)]
 
-    mode = rng.choice(["same_none", "same_mask", "diff_both", "diff_x_only", "diff_y_only"])
-    if mode == "same_none":
+    mode = rng.choice([
+        "same_none", "same_mask", "diff_both", "diff_x_only", "diff_y_only",
+        "mean_preserving_extra", "const_on_common",
+    ])
+    if mode == "mean_preserving_extra":
+        # Common pairs have exact mean; extra unmasked entry equals that mean.
+        shift = rng.randint(5, 20) if dtype == "uint8" else rng.randint(-8, 8)
+        x = [shift - 2, shift, shift + 2] + [shift] * (n - 3)
+        if "float" in dtype:
+            x = [float(v) for v in x]
+        mx = None if rng.random() < 0.5 else [0] * n
+        my = [0, 0, 0] + [1] * (n - 3)
+    elif mode == "const_on_common":
+        # Constant on shared pairs, nonconstant on own unmasked values.
+        cval = 10 if dtype == "uint8" else -3
+        alt = cval + 5
+        x = [cval] * (n - 1) + [alt]
+        if "float" in dtype:
+            x = [float(v) for v in x]
+        mx = [0] * n
+        my = [0] * (n - 1) + [1]
+    elif mode == "same_none":
         mx = None if rng.random() < 0.5 else [0] * n
         my = None if rng.random() < 0.5 else [0] * n
     elif mode == "same_mask":
@@ -42,15 +69,24 @@ def sample(rng: random.Random):
         mx = None if rng.random() < 0.5 else [0] * n
         my = [1 if i in idx else 0 for i in range(n)]
 
-    # Ensure common unmasked values are nonconstant in both x and y.
     mx_b = mx if mx is not None else [0] * n
     my_b = my if my is not None else [0] * n
-    common = [i for i in range(n) if not mx_b[i] and not my_b[i]]
-    if len({x[i] for i in common}) < 2:
-        x[common[0]] += 1
-    if len({y[i] for i in common}) < 2:
-        y[common[0]] += 1
-    return {"x": x, "y": y, "mx": mx, "my": my, "dtype": dtype, "shape": shape}
+    own_x = [i for i in range(n) if not mx_b[i]]
+    own_y = [i for i in range(n) if not my_b[i]]
+    if len({x[i] for i in own_x}) < 2:
+        x[own_x[0]] = x[own_x[0]] + 1
+    if len({y[i] for i in own_y}) < 2:
+        y[own_y[0]] = y[own_y[0]] + 1
+    if mode != "const_on_common":
+        common = [i for i in range(n) if not mx_b[i] and not my_b[i]]
+        if len({x[i] for i in common}) < 2:
+            x[common[0]] = x[common[0]] + 1
+        if len({y[i] for i in common}) < 2:
+            y[common[0]] = y[common[0]] + 1
+    res = {"x": x, "y": y, "mx": mx, "my": my, "dtype": dtype, "shape": shape}
+    if shape_y != shape:
+        res["shape_y"] = shape_y
+    return res
 
 
 def applies(p):
@@ -62,19 +98,24 @@ def applies(p):
     common = [i for i in range(n) if not mx[i] and not my[i]]
     if len(common) < 3:
         return False
-    return len({p["x"][i] for i in common}) > 1 and len({p["y"][i] for i in common}) > 1
+    own_x = {p["x"][i] for i in range(n) if not mx[i]}
+    own_y = {p["y"][i] for i in range(n) if not my[i]}
+    return len(own_x) > 1 and len(own_y) > 1
 
 
 def workaround(p):
     import numpy as np
     from scipy.stats import pearsonr
 
-    shape = tuple(p.get("shape", [len(p["x"])]))
+    shape_x = tuple(p.get("shape", [len(p["x"])]))
+    shape_y = tuple(p.get("shape_y", shape_x))
     dtype = p.get("dtype", "float64")
-    x_arr = np.asarray(p["x"], dtype=dtype).reshape(shape)
-    y_arr = np.asarray(p["y"], dtype=dtype).reshape(shape)
-    x = np.ma.masked_array(x_arr, mask=np.asarray(p["mx"], dtype=bool).reshape(shape)) if p["mx"] is not None else x_arr
-    y = np.ma.masked_array(y_arr, mask=np.asarray(p["my"], dtype=bool).reshape(shape)) if p["my"] is not None else y_arr
-    m = np.ma.getmaskarray(x) | np.ma.getmaskarray(y)
-    r, pv = pearsonr(np.ma.array(x, mask=m).compressed(), np.ma.array(y, mask=m).compressed())
+    x_arr = np.asarray(p["x"], dtype=dtype).reshape(shape_x)
+    y_arr = np.asarray(p["y"], dtype=dtype).reshape(shape_y)
+    x = np.ma.masked_array(x_arr, mask=np.asarray(p["mx"], dtype=bool).reshape(shape_x)) if p["mx"] is not None else x_arr
+    y = np.ma.masked_array(y_arr, mask=np.asarray(p["my"], dtype=bool).reshape(shape_y)) if p["my"] is not None else y_arr
+    xr = np.ma.asarray(x).ravel()
+    yr = np.ma.asarray(y).ravel()
+    m = np.ma.getmaskarray(xr) | np.ma.getmaskarray(yr)
+    r, pv = pearsonr(np.ma.array(xr, mask=m).compressed(), np.ma.array(yr, mask=m).compressed())
     return [float(r), float(pv)]
