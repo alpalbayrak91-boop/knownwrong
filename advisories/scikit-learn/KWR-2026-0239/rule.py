@@ -2,53 +2,39 @@
 
 
 def sample(rng):
+    fn = rng.choice(["nmi", "ami"])
     method = rng.choice(["min", "geometric", "arithmetic", "max"])
-    swap = rng.random() < 0.5
-    if rng.random() < 0.5:
-        # Exactly one constant labelling; vary n across sizes where roundoff occurs or cancels
-        n = rng.choice([469, 500, 468, 470, 471, 499, 501, 300, 301, 400])
-        k_ones = rng.choice([1, 2, 3])
-        ones_at = sorted(rng.sample(range(n), k_ones))
-        return {
-            "n": n,
-            "ones_at": ones_at,
-            "average_method": method,
-            "x_const": True,
-            "swap": swap,
-        }
-    else:
-        # Either both constant or both nonconstant
-        if rng.random() < 0.35:
-            n = rng.choice([10, 50, 469, 500])
-            return {
-                "n": n,
-                "ones_at": [],
-                "average_method": method,
-                "x_const": True,
-                "swap": swap,
-            }
-        n = rng.randint(10, 40)
-        k_y = rng.randint(1, n - 1)
-        ones_at = sorted(rng.sample(range(n), k_y))
-        if rng.random() < 0.4:
-            return {
-                "n": n,
-                "ones_at": ones_at,
-                "average_method": method,
-                "x_const": False,
-                "x_matches_y": True,
-                "swap": swap,
-            }
-        k_x = rng.randint(1, n - 1)
-        x_ones_at = sorted(rng.sample(range(n), k_x))
-        return {
-            "n": n,
-            "ones_at": ones_at,
-            "average_method": method,
-            "x_const": False,
-            "x_ones_at": x_ones_at,
-            "swap": swap,
-        }
+    swap = rng.choice([False, True])
+    mode = rng.randint(0, 9)
+
+    if mode in (0, 1, 2, 3, 4):
+        if rng.random() < 0.55:
+            n = rng.choice([199, 301, 313, 468, 469, 470, 471, 499, 501, 526])
+        else:
+            n = rng.randint(4, 250)
+        k = rng.randint(1, min(n - 1, rng.choice([1, 2, 5, max(1, n // 2), n - 1])))
+        ones_at = sorted(rng.sample(range(n), k))
+        if mode == 4:
+            x_ones_at = [] if rng.random() < 0.5 else list(range(n))
+            return {"fn": fn, "n": n, "ones_at": ones_at, "average_method": method,
+                    "x_const": False, "x_ones_at": x_ones_at, "swap": swap}
+        return {"fn": fn, "n": n, "ones_at": ones_at, "average_method": method, "x_const": True, "swap": swap}
+
+    if mode == 5:
+        n = rng.randint(3, 300)
+        ones_at = [] if rng.random() < 0.5 else list(range(n))
+        return {"fn": fn, "n": n, "ones_at": ones_at, "average_method": method, "x_const": True, "swap": swap}
+
+    n = rng.randint(6, 110) if fn == "ami" else rng.randint(6, 450)
+    k1 = rng.randint(1, n - 1)
+    ones_at = sorted(rng.sample(range(n), k1))
+    if rng.random() < 0.3:
+        return {"fn": fn, "n": n, "ones_at": ones_at, "average_method": method,
+                "x_const": False, "x_matches_y": True, "swap": swap}
+    k2 = rng.randint(1, n - 1)
+    x_ones_at = sorted(rng.sample(range(n), k2))
+    return {"fn": fn, "n": n, "ones_at": ones_at, "average_method": method,
+            "x_const": False, "x_ones_at": x_ones_at, "swap": swap}
 
 
 def applies(p):
@@ -64,7 +50,7 @@ def applies(p):
 
 
 def workaround(p):
-    from sklearn.metrics import normalized_mutual_info_score
+    from sklearn.metrics import adjusted_mutual_info_score, normalized_mutual_info_score
 
     n = p["n"]
     y = [0] * n
@@ -80,8 +66,9 @@ def workaround(p):
             x[i] = 1
     if p.get("swap", False):
         x, y = y, x
-    ux = len(set(x))
-    uy = len(set(y))
-    if (ux == 1) != (uy == 1):
+    if (len(set(x)) == 1) != (len(set(y)) == 1):
         return 0.0
-    return float(normalized_mutual_info_score(x, y, average_method=p.get("average_method", "arithmetic")))
+    method = p.get("average_method", "arithmetic")
+    if p.get("fn", "nmi") == "ami":
+        return float(adjusted_mutual_info_score(x, y, average_method=method))
+    return float(normalized_mutual_info_score(x, y, average_method=method))
