@@ -1,10 +1,10 @@
 id = "KWR-2026-0016"
 package = "numpy"
-title = "ndarray.astype(bool, casting='same_value') silently accepts values other than 0 and 1"
+title = "ndarray.astype(bool, casting='same_value') silently accepts values besides 0, 1"
 symbols = ["numpy.ndarray.astype"]
-condition = "An array of any integer, floating, or complex dtype containing a value other than 0 or 1 (including NaN, inf, or nonzero imaginary part) is cast to bool with astype(bool, casting='same_value')."
-consequence = "The cast succeeds silently instead of raising ValueError, mapping every nonzero value (including 2.3, 0.5, -1, NaN, inf, and 1+1j) to True even though casting back cannot recover the source value."
-workaround = "Check that every source element equals 0 or 1 (and has zero imaginary part for complex) before casting to bool, and raise ValueError otherwise."
+condition = "An integer, floating-point, or complex array containing any value other than 0 or 1 (including negative numbers, fractions, NaN, infinity, or non-zero imaginary parts) is converted with astype(bool, casting='same_value')."
+consequence = "The conversion succeeds without raising ValueError and turns every non-zero value (including 2.3, 0.5, -1, NaN, infinity, and 1+1j) into True, losing information that same_value casting promises to preserve."
+workaround = "Check before casting that every element equals 0 or 1 (for example, np.all((x == 0) | (x == 1)), which also rejects NaN, infinity, and non-zero imaginary parts) and raise ValueError otherwise."
 keywords = { casting = "same_value" }
 kind = "wrong conversion"
 typical = "rare"

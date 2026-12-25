@@ -14,6 +14,8 @@ def cases():
          {"shape": [10, 100, 100], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "3d11", "order": "C", "dtype": "intp"}),
         ("(N/2,2,1) intp, non-trivial leading dims", True,
          {"shape": [1000, 1000], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "3d21", "order": "C", "dtype": "intp"}),
+        ("(N,1) int64 explicit dtype, C order, crossing boundary", True,
+         {"shape": [1000, 1000], "n": BOUNDARY + 6, "pos": BOUNDARY + 5, "layout": "2d1", "order": "C", "dtype": "int64"}),
         ("(N,1) intp, non-contiguous strided", True,
          {"shape": [1000, 1000], "n": BOUNDARY + 4, "pos": BOUNDARY + 3, "layout": "noncontig", "order": "C", "dtype": "intp"}),
         ("(N,1) intp, inside first buffer", False,
