@@ -1,10 +1,11 @@
 id = "KWR-2026-0186"
 package = "scikit-learn"
-title = "BayesianRidge and ARDRegression predict(return_std=True) return wrong std for uncentered training data"
+title = "BayesianRidge and ARDRegression return miscentered predictive uncertainty on uncentered features"
 symbols = ["sklearn.linear_model.BayesianRidge.predict", "sklearn.linear_model.ARDRegression.predict"]
-condition = "Calling predict(X_test, return_std=True) on BayesianRidge or ARDRegression fitted with fit_intercept=True (the default) when the training features have a nonzero mean (weighted by sample_weight when passed to BayesianRidge.fit), except at test points where raw X_test and X_test - X_offset_ happen to give equal posterior variance."
-consequence = "Mean predictions remain right and the returned std stays positive and smooth, but uncertainty intervals are centered around the origin instead of the training feature mean, making them too narrow near zero and too wide near the data."
-workaround = "Center X_train and X_test by the training feature mean before fit and predict so X_offset_ is zero on all releases, or compute std from Xc = np.asarray(X_test) - model.X_offset_ (sliced to model.lambda_ < model.threshold_lambda for ARDRegression) via np.sqrt(((Xc @ model.sigma_) * Xc).sum(axis=1) + 1.0 / model.alpha_)."
+condition = "Calling predict with return_std=True on BayesianRidge or ARDRegression fitted with fit_intercept=True (the default) when at least one training feature has a nonzero mean (using the sample-weighted mean when BayesianRidge uses sample_weight)."
+consequence = "Predicted means remain accurate and returned standard deviations stay positive and smooth, but uncertainty intervals are centered around zero instead of the training feature mean, making them too narrow near the origin and too wide near the training data."
+workaround = "Subtract the training feature means (weighted when sample_weight is used) from both training and test features before fitting and predicting, or compute standard deviations manually after subtracting model.X_offset_ from the test features (keeping only columns with model.lambda_ < model.threshold_lambda for ARDRegression)."
+right_by_chance = "Standard deviations still match when ARDRegression prunes every nonzero-mean feature below its relevance threshold, or at isolated test points where the uncentered and mean-centered uncertainty curves cross."
 keywords = { return_std = true }
 kind = "wrong statistic"
 typical = "most"

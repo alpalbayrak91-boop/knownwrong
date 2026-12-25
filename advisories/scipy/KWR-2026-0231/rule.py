@@ -20,18 +20,28 @@ def sample(rng: random.Random):
     a_dtype, k_dtype = dtype_pair
     bits = max(BITS.get(a_dtype, 64), BITS.get(k_dtype, 64))
     mod = 1 << bits
-    if a_dtype == "int32" and k_dtype == "int32":
+    if rng.random() < 0.12 and a_dtype in BITS and k_dtype in BITS:
+        # Boundary power-of-two overflow: 2**(bits-1) overflows signed int without wrapping to 0
+        a = bits - 1
+        k_vals = [2]
+    elif a_dtype == "int32" and k_dtype == "int32":
         a = rng.randint(5, 10)
         lo, hi = 5, 30
+        k_vals = []
+        for _ in range(rng.randint(1, 3)):
+            kv = rng.randint(lo, hi)
+            while (kv ** a) % mod == 0:
+                kv = rng.randint(lo, hi)
+            k_vals.append(kv)
     else:
         a = rng.randint(6, 11)
         lo, hi = 15, 120
-    k_vals = []
-    for _ in range(rng.randint(1, 3)):
-        kv = rng.randint(lo, hi)
-        while (kv ** a) % mod == 0:
+        k_vals = []
+        for _ in range(rng.randint(1, 3)):
             kv = rng.randint(lo, hi)
-        k_vals.append(kv)
+            while (kv ** a) % mod == 0:
+                kv = rng.randint(lo, hi)
+            k_vals.append(kv)
     n = (max(k_vals) + rng.randint(5, 30)) if dist == "zipfian" else None
     return {
         "dist": dist,

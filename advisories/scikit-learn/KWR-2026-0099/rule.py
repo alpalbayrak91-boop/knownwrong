@@ -12,7 +12,7 @@ def _centered_rank(rows):
         if rank >= n:
             break
         pivot = max(range(rank, n), key=lambda i: abs(a[i][col]))
-        if abs(a[pivot][col]) <= 1e-7:
+        if abs(a[pivot][col]) <= 1e-6:
             continue
         a[rank], a[pivot] = a[pivot], a[rank]
         for i in range(rank + 1, n):
@@ -25,16 +25,15 @@ def _centered_rank(rows):
 
 def sample(rng: random.Random):
     d = rng.randint(1, 4)
-    n = rng.randint(d + 12, d + 26)
+    # Cover rank-deficient sample counts below old r+10 threshold (e.g. d=4 -> n=12,13) and larger sizes
+    n = rng.randint(max(12, d + 6), d + 26)
     dtype = rng.choice(["float32", "float32", "float64"])
     kernel = rng.choice(["linear", "precomputed"])
     copy = rng.choice([True, False])
     fn = rng.choice(["fit", "fit_transform", "transform"])
 
-    # Moderate mean-to-spread ratio (|shift| <= 0.2 * scale) so float32 centering
-    # rounding eigenvalues stay below 0.24.0's 1e-7 cutoff while exceeding 1e-12.
     scale = rng.uniform(0.8, 2.5)
-    shift = rng.uniform(-0.2, 0.2) * scale
+    shift = rng.uniform(-0.15, 0.15) * scale
     X = []
     for i in range(n):
         c = -0.5 if i < n // 2 else 0.5
@@ -56,7 +55,7 @@ def sample(rng: random.Random):
     elif mode == "gt_rem":
         n_comp = rng.randint(r + 1, n - 1)
         rem = True
-        solver = rng.choice(["auto", "dense", "arpack"])
+        solver = rng.choice(["auto", "dense", "arpack"]) if 2 * n_comp + 1 <= n else rng.choice(["auto", "dense"])
     elif mode == "gt_norem":
         n_comp = rng.randint(r + 1, n - 1)
         rem = False
@@ -82,7 +81,7 @@ def applies(p):
     if p["dtype"] != "float32":
         return False
     r = _centered_rank(p["X"])
-    if len(p["X"]) < r + 10:
+    if len(p["X"]) <= r:
         return False
     k = p["n_components"]
     return k is None or (p["remove_zero_eig"] and k > r)

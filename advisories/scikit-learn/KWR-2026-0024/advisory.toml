@@ -1,14 +1,15 @@
 id = "KWR-2026-0024"
 package = "scikit-learn"
-title = "MDS with init='classical_mds' returns a 2-column embedding whenever n_components != 2"
+title = "MDS with init='classical_mds' returns a 2-column embedding whenever n_components is not 2"
 symbols = [
     "sklearn.manifold.MDS",
     "sklearn.manifold.MDS.fit",
     "sklearn.manifold.MDS.fit_transform",
 ]
-condition = "Fitting MDS(init='classical_mds', n_components=k, n_init=1) via fit or fit_transform with k != 2 (including k = 1 and k >= 3, metric or non-metric MDS) without passing an explicit init array to fit or fit_transform."
-consequence = "Internal ClassicalMDS initialization omits n_components and defaults to 2, so embedding_ and fit_transform return shape (n_samples, 2) instead of (n_samples, k) without warning (when n_init > 1, it also returns 2 columns alongside an unrelated n_init UserWarning)."
-workaround = "Compute init_arr = ClassicalMDS(n_components=k, metric='precomputed').fit_transform(D) on the dissimilarity matrix D and pass init=init_arr to MDS.fit or MDS.fit_transform."
+condition = "Fitting metric or non-metric MDS with init='classical_mds' and n_components other than 2 (either 1 or 3 and above, for any n_init) without passing an explicit starting array to fit or fit_transform."
+consequence = "Internal ClassicalMDS initialization omits n_components and defaults to 2, so embedding_ and fit_transform return 2 columns instead of n_components without a distinguishing warning."
+workaround = "Compute starting coordinates with ClassicalMDS(n_components=n_components, metric='precomputed').fit_transform(dissimilarities) on the pairwise dissimilarity matrix and pass them via init=... to MDS.fit or MDS.fit_transform."
+limits = "Even on 1.9.0 through 1.10.0, ClassicalMDS initialization raises ValueError with NaN when n_components exceeds the number of nonnegative eigenvalues of the double-centered squared distances (such as Euclidean data with fewer features than n_components), and returns n_samples columns when n_components exceeds n_samples."
 keywords = { init = "classical_mds" }
 kind = "wrong rows or labels"
 typical = "some"

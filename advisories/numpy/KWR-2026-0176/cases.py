@@ -70,10 +70,13 @@ def expected(p):
     for i, xi in enumerate(variables):
         row = []
         for j, xj in enumerate(variables):
+            total = sum((a - means[i]) * (b - means[j]) for a, b in zip(xi, xj))
             if divisor <= 0:
-                row.append(float("nan"))
+                if abs(total) <= 1e-15:
+                    row.append(float("nan"))
+                else:
+                    row.append(float("inf") if total > 0 else float("-inf"))
             else:
-                total = sum((a - means[i]) * (b - means[j]) for a, b in zip(xi, xj))
                 row.append(total / divisor)
         cov.append(row)
 
@@ -83,7 +86,7 @@ def expected(p):
             row = []
             for j in range(n_vars):
                 di, dj = cov[i][i], cov[j][j]
-                if math.isnan(di) or math.isnan(dj) or di <= 0.0 or dj <= 0.0:
+                if math.isnan(di) or math.isnan(dj) or math.isinf(di) or math.isinf(dj) or di <= 0.0 or dj <= 0.0:
                     row.append(float("nan"))
                 else:
                     row.append(cov[i][j] / math.sqrt(di * dj))
@@ -94,6 +97,7 @@ def expected(p):
 
 
 def same(a, b):
+    # np.cov and np.corrcoef upcast float32 inputs to float64 internally, so 1e-9 is tight.
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         if math.isnan(a) or math.isnan(b):
             return math.isnan(a) and math.isnan(b)

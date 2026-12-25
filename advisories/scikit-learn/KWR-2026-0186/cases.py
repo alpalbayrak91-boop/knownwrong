@@ -74,10 +74,6 @@ def observed(p):
 
 
 def expected(p):
-    # Predictive variance is 1/alpha + (x - c)^T Sigma (x - c) where c is the
-    # (possibly weighted) training feature mean when fit_intercept=True and 0
-    # when fit_intercept=False. Evaluating at c + delta and c - delta gives
-    # identical quadratic forms (+delta)^T Sigma (+delta) == (-delta)^T Sigma (-delta).
     return 0.0
 
 

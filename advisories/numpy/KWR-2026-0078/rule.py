@@ -20,24 +20,40 @@ def _shape(x):
     return tuple(s)
 
 
+def _bcast_batch(sa, sb):
+    ba, bb = sa[:-2], sb[:-2]
+    nd = max(len(ba), len(bb))
+    pa = (1,) * (nd - len(ba)) + ba
+    pb = (1,) * (nd - len(bb)) + bb
+    return tuple(max(x, y) for x, y in zip(pa, pb))
+
+
 def sample(rng: random.Random):
     dt_name = rng.choice(["float64", "float32", "complex64", "complex128", "int64"])
-    ndim = rng.choice([2, 3, 3, 4])
+    mode = rng.choice(["2d", "3d_same", "3d_bcast_2d_3d", "3d_bcast_1_B", "4d_mixed"])
     m = rng.choice([1, 2, 3, 4])
     k = rng.choice([1, 2, 3, 4])
     n = rng.choice([1, 2, 3, 4])
-    if ndim == 2:
-        batch = ()
-    elif ndim == 3:
-        batch = (rng.choice([1, 2, 3]),)
+    if mode == "2d":
+        ba, bb = (), ()
+    elif mode == "3d_same":
+        b = rng.choice([1, 2, 3])
+        ba, bb = (b,), (b,)
+    elif mode == "3d_bcast_2d_3d":
+        b = rng.choice([2, 3])
+        ba, bb = ((), (b,)) if rng.random() < 0.5 else ((b,), ())
+    elif mode == "3d_bcast_1_B":
+        b = rng.choice([2, 3])
+        ba, bb = ((1,), (b,)) if rng.random() < 0.5 else ((b,), (1,))
     else:
-        batch = (2, 2)
+        ba = (rng.choice([1, 2]), rng.choice([1, 2]))
+        bb = ba
     out_kind = rng.choice([None, None, "F", "F_strided", "C_strided"])
     order = None if out_kind is not None else rng.choice(["F", "F", "C", "K", "A"])
     f_inputs = rng.choice([False, True])
     return {
-        "a": _rand_nested(rng, batch + (m, k), dt_name),
-        "b": _rand_nested(rng, batch + (k, n), dt_name),
+        "a": _rand_nested(rng, ba + (m, k), dt_name),
+        "b": _rand_nested(rng, bb + (k, n), dt_name),
         "dtype": dt_name,
         "order": order,
         "out_kind": out_kind,
@@ -53,12 +69,13 @@ def applies(p):
     m, k, n = sa[-2], sa[-1], sb[-1]
     if m < 2 or k < 2 or n < 2:
         return False
-    batch = 1
-    for d in sa[:-2]:
-        batch *= d
     if p["out_kind"] == "F_strided":
         return True
-    if len(sa) == 2 or batch < 2:
+    bshape = _bcast_batch(sa, sb)
+    batch = 1
+    for d in bshape:
+        batch *= d
+    if not bshape or batch < 2:
         return False
     if p["out_kind"] == "F":
         return True
@@ -77,6 +94,6 @@ def workaround(p):
         a = np.asfortranarray(a)
         b = np.asfortranarray(b)
     res = np.matmul(a, b)
-    if p["order"] == "F" or p["out_kind"] in ("F", "F_strided"):
+    if p["order"] == "F" or (p["order"] == "A" and p["f_inputs"]) or p["out_kind"] in ("F", "F_strided"):
         res = np.asfortranarray(res)
     return res.tolist()

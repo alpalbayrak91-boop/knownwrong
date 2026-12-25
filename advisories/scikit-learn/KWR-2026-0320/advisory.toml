@@ -1,13 +1,14 @@
 id = "KWR-2026-0320"
 package = "scikit-learn"
-title = "BayesianRidge omits null-space covariance from sigma_ and predictive std when n_features > n_samples"
+title = "BayesianRidge assigns zero variance to unconstrained directions when features outnumber samples"
 symbols = [
     "sklearn.linear_model.BayesianRidge.fit",
     "sklearn.linear_model.BayesianRidge.predict",
 ]
-condition = "Fitting BayesianRidge with n_features > n_samples (with fit_intercept=True or False, weighted or unweighted); predict(X_test, return_std=True) is also wrong whenever X_test has a component in the training null space."
-consequence = "sigma_ has rank at most n_samples instead of n_features, assigning zero posterior variance to null-space directions and returning overconfident predictive standard deviations without warning."
-workaround = "Center Xc = X - reg.X_offset_ (weighting by sample_weight if used) and set reg.sigma_ = np.linalg.inv(reg.lambda_ * np.eye(X.shape[1]) + reg.alpha_ * Xc_w.T @ Xc_w)."
+condition = "Fitting BayesianRidge when the feature matrix has more columns than rows (whether or not an intercept or sample weights are used), including uncertainty estimates from predict with return_std=True."
+consequence = "The fitted covariance matrix sigma_ omits directions outside the span of the training rows, giving it rank at most the sample count and returning artificially small predictive standard deviations without warning."
+workaround = "Keep an unmodified copy of the training features before fitting (since copy_X=False with fit_intercept=True centers the input array in place), subtract model.X_offset_ when fit_intercept=True, multiply each row by the square root of sample_weight when weighted, and overwrite model.sigma_ with the inverse of model.lambda_ * identity + model.alpha_ * (weighted_features.T @ weighted_features)."
+limits = "On 1.7.0 through 1.8.0, sigma_ is fixed when features outnumber samples, but predict with return_std=True and fit_intercept=True still miscenters predictive standard deviations when training feature means are nonzero (KWR-2026-0186)."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/31093"

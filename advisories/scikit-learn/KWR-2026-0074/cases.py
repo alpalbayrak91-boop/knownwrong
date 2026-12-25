@@ -67,13 +67,15 @@ def observed(p):
         y_in = np.asarray(p["y"], dtype=getattr(np, dt_name))
 
     fam = p["family"]
+    y_eval_raw = p.get("y_eval") or p["y"]
+    y_eval = list(y_eval_raw) if dt_name == "list" else np.asarray(y_eval_raw, dtype=getattr(np, dt_name))
     if fam == "label_binarize":
         classes = sorted(set(p["y"]))
-        out = label_binarize(y_in, classes=classes, neg_label=p["neg_label"], pos_label=p["pos_label"])
+        out = label_binarize(y_eval, classes=classes, neg_label=p["neg_label"], pos_label=p["pos_label"])
         return [float(v) for v in out.ravel()]
     if fam == "label_binarizer":
         lb = LabelBinarizer(neg_label=p["neg_label"], pos_label=p["pos_label"])
-        out = lb.fit_transform(y_in) if p["fn"] == "fit_transform" else lb.fit(y_in).transform(y_in)
+        out = lb.fit_transform(y_in) if p["fn"] == "fit_transform" else lb.fit(y_in).transform(y_eval)
         return [float(v) for v in out.ravel()]
 
     X = np.asarray(p["X"], dtype=np.float64)
@@ -100,9 +102,10 @@ def expected(p):
 
     if fam in ("label_binarize", "label_binarizer"):
         neg, pos = float(p["neg_label"]), float(p["pos_label"])
+        y_ev = p["y"] if (fam == "label_binarizer" and p["fn"] == "fit_transform") else (p.get("y_eval") or p["y"])
         if k == 2:
-            return [pos if v == classes[1] else neg for v in y]
-        return [pos if v == c else neg for v in y for c in classes]
+            return [pos if v == classes[1] else neg for v in y_ev]
+        return [pos if v == c else neg for v in y_ev for c in classes]
 
     X = p["X"]
     n, d = len(X), len(X[0])

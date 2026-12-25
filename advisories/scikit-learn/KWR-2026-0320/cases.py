@@ -111,7 +111,8 @@ def observed(p):
     from sklearn.linear_model import BayesianRidge
 
     X_in, y_in, sw, dt = _make_inputs(p)
-    reg = BayesianRidge(fit_intercept=p["fit_intercept"]).fit(X_in, y_in, sample_weight=sw)
+    X_fit = X_in.copy() if hasattr(X_in, "copy") else [row[:] for row in X_in]
+    reg = BayesianRidge(fit_intercept=p["fit_intercept"], copy_X=p.get("copy_X", True)).fit(X_fit, y_in, sample_weight=sw)
     return _evaluate_covariance(reg, p, dt)
 
 
@@ -120,4 +121,4 @@ def expected(p):
 
 
 def same(a, b):
-    return abs(a - b) <= 1e-2 * max(1.0, abs(b))
+    return abs(a - b) <= 2e-3 * max(1.0, abs(b))

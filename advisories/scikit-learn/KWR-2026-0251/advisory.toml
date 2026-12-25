@@ -1,15 +1,17 @@
 id = "KWR-2026-0251"
 package = "scikit-learn"
-title = "QuantileTransformer and quantile_transform fit zero quantiles on sparse columns when subsample*nnz < n_samples"
+title = "QuantileTransformer undersamples or zeroes out sparse columns when ignore_implicit_zeros is True"
 symbols = [
     "sklearn.preprocessing.QuantileTransformer.fit",
     "sklearn.preprocessing.QuantileTransformer.fit_transform",
     "sklearn.preprocessing.QuantileTransformer.transform",
     "sklearn.preprocessing.quantile_transform",
 ]
-condition = "Sparse input (any SciPy format) with ignore_implicit_zeros=True and integer subsample, where a column with nonzero stored values has stored count nnz > subsample and n_samples > subsample * nnz."
-consequence = "The affected column gets all-zero quantiles_ instead of its nonzero distribution, collapsing transform and fit_transform outputs on that feature without warning."
-workaround = "Set subsample to at least the largest per-column stored nnz (e.g. int(sparse.csc_matrix(X).getnnz(axis=0).max())) or X.shape[0]."
+condition = "Fitting QuantileTransformer or quantile_transform on a sparse matrix with ignore_implicit_zeros=True and an integer subsample when at least one column with nonzero values has more stored entries than subsample and fewer stored entries than total rows."
+consequence = "Affected columns sample far fewer stored values than requested, distorting fitted quantiles and transformed values; when total rows exceed subsample times a column's stored entry count, all fitted quantiles for that column silently collapse to zero."
+workaround = "Set subsample to the row count of the sparse matrix (or None on releases that accept it), or to at least the largest stored entry count across columns when the matrix has at least one column."
+right_by_chance = "Even with too few sampled entries, extreme quantiles or transformed endpoints can match when the tiny sample still hits the column bounds or when the column straddles zero so negative and positive values still map to 0 and 1."
+limits = "Explicit zeros stored inside a sparse matrix still count toward a column's stored entries and are included in fitted quantiles even on 1.9.1 and later."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/32585"

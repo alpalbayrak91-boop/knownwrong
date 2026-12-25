@@ -1,15 +1,17 @@
 id = "KWR-2026-0319"
 package = "scikit-learn"
-title = "SelectFromModel uses mean threshold instead of 1e-5 for ElasticNet* estimators with l1_ratio near 1"
+title = "SelectFromModel uses mean threshold instead of 1e-5 for ElasticNet estimators with l1_ratio near 1"
 symbols = [
     "sklearn.feature_selection.SelectFromModel.fit",
     "sklearn.feature_selection.SelectFromModel.fit_transform",
     "sklearn.feature_selection.SelectFromModel.transform",
     "sklearn.feature_selection.SelectFromModel.get_support",
 ]
-condition = "SelectFromModel (prefit=False or True) with threshold=None on ElasticNet, ElasticNetCV, MultiTaskElasticNet, or MultiTaskElasticNetCV whose l1_ratio (or fitted l1_ratio_) satisfies np.isclose(r, 1.0) (rtol=1e-5, atol=1e-8)."
-consequence = "threshold_ becomes the mean feature importance instead of 1e-5, so get_support, transform, and fit_transform silently drop nonzero L1-selected features."
-workaround = "Pass threshold=1e-5 explicitly to SelectFromModel when using an ElasticNet* estimator with l1_ratio close to 1."
+condition = "Using SelectFromModel with threshold=None on ElasticNet, ElasticNetCV, MultiTaskElasticNet, or MultiTaskElasticNetCV when l1_ratio (or the cross-validated l1_ratio_) is within 1e-5 of 1.0."
+consequence = "SelectFromModel sets threshold_ to the mean feature importance instead of 1e-5, silently dropping nonzero selected features below the mean (or keeping zeroed features when all coefficients are zero). Releases 1.1.2 through 1.6.1 fixed all four estimators, whereas 1.7.0 through 1.10.0 partially regressed."
+workaround = "Pass threshold=1e-5 explicitly to SelectFromModel whenever using an ElasticNet-family estimator with l1_ratio close to 1.0."
+right_by_chance = "get_support, transform, and fit_transform still select the intended features whenever every nonzero feature importance is at least the mean importance across all features (for example, when only one feature is nonzero)."
+limits = "On 1.7.0 through 1.10.0, MultiTaskElasticNet, MultiTaskElasticNetCV, and ElasticNet subclasses regress in both threshold_ and feature selection, while prefit=False ElasticNetCV and LogisticRegressionCV with l1_ratio=1.0 report the mean in threshold_ even though get_support uses 1e-5."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/23537"

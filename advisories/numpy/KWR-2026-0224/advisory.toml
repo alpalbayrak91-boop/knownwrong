@@ -1,10 +1,11 @@
 id = "KWR-2026-0224"
 package = "numpy"
-title = "numpy.array_split uses len(ary) as the axis length for nested sequences on non-zero axes"
-symbols = ["numpy.array_split"]
-condition = "ary is a rectangular nested list or tuple (2-D or higher, no .shape), axis is not 0 (after normalizing negative axis), len(ary) != shape[axis], and either len(ary) < shape[axis] (any integer n or split-index sequence) or len(ary) > shape[axis] with integer n < len(ary)."
-consequence = "array_split computes split points from len(ary) instead of shape[axis], silently dropping trailing elements when len(ary) < shape[axis] or producing mis-sized chunks and empty trailing chunks when len(ary) > shape[axis]."
-workaround = "Convert the nested sequence with numpy.asarray(ary) before calling numpy.array_split."
+title = "array_split, split, and dsplit drop or mis-size chunks for nested lists on non-zero axes"
+symbols = ["numpy.array_split", "numpy.split", "numpy.dsplit"]
+condition = "A 2-D or higher nested list or tuple is split on a non-zero axis: either the first axis is shorter (any section count, or split indices ending below the axis length), or longer with axis length at least 2 and section count from 2 to outer length minus 1."
+consequence = "Split points are computed from the length of the outer list instead of the chosen axis, silently dropping trailing elements when the outer list is shorter or creating mis-sized and empty chunks when it is longer."
+workaround = "Convert the nested list or tuple with numpy.asarray(ary) before calling numpy.array_split, numpy.split, or numpy.dsplit."
+right_by_chance = "When the first axis is one element longer than the chosen axis and the section count evenly divides the first axis length (such as splitting a 4-by-3 list into 2 parts along axis 1), the clamped chunk boundaries match by coincidence."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/numpy/numpy/issues/21476"

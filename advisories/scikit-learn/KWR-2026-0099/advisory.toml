@@ -1,14 +1,16 @@
 id = "KWR-2026-0099"
 package = "scikit-learn"
-title = "KernelPCA retains spurious float32 rounding-noise components when zero eigenvalues are filtered"
+title = "KernelPCA retains spurious float32 rounding noise when filtering zero eigenvalues"
 symbols = [
     "sklearn.decomposition.KernelPCA.fit",
     "sklearn.decomposition.KernelPCA.fit_transform",
     "sklearn.decomposition.KernelPCA.transform",
 ]
-condition = "Near-zero-mean float32 input whose centered kernel matrix has rank r < n_samples (with n_samples >= r + 10 so positive float32 rounding eigenvalues fall in 1e-12..1e-7 * max_eig), when zero eigenvalues are filtered (n_components=None, or n_components > r with remove_zero_eig=True)."
-consequence = "Small positive float32 rounding eigenvalues survive the 1e-12 float64 cutoff, so lambdas_, fit_transform, and transform silently include extra noise columns."
-workaround = "Cast X (or the precomputed kernel matrix) to float64 before fitting KernelPCA."
+condition = "Fitting KernelPCA on single-precision float32 features (or a float32 precomputed kernel matrix) whose centered kernel matrix has rank lower than the sample count, when zero eigenvalues are removed (n_components=None, or n_components above true rank with remove_zero_eig=True)."
+consequence = "Positive float32 rounding noise above the double-precision cutoff 1e-12 is kept as real components, adding spurious noise columns to fitted eigenvalues and transformed outputs without warning."
+workaround = "Convert raw feature data to float64 before fitting KernelPCA, and compute any precomputed kernel matrix in float64 rather than casting an already-computed float32 kernel matrix to float64."
+right_by_chance = "When sample count exceeds true rank by only one or two, the zero eigenvalues of the centered kernel matrix can all round negative and be dropped anyway."
+limits = "Releases 0.24.0 through 1.10.0 use a 1e-7 relative cutoff (just below float32 machine precision 1.19e-7), so float32 inputs with tiny sample counts or feature means much larger than their spread can still retain noise columns, and casting a float32 precomputed kernel matrix to float64 can raise ValueError."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/18146"

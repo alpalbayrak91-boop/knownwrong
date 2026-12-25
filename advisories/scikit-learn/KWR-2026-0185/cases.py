@@ -216,4 +216,4 @@ def expected(p):
 
 
 def same(a, b):
-    return all(abs(x - y) <= 4e-2 * max(1.0, abs(y)) for x, y in zip(a, b))
+    return all(abs(x - y) <= 2.5e-2 * max(1.0, abs(y)) for x, y in zip(a, b))
