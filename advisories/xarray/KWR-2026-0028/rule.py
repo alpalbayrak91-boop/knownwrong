@@ -27,7 +27,7 @@ def sample(rng):
         all_tuples = [t + (i,) for t in all_tuples for i in range(len(lev))]
 
     if len(all_tuples) > 2 and rng.random() < 0.5:
-        k = rng.randint(2, min(len(all_tuples) - 1, 5))
+        k = rng.randint(2, min(len(all_tuples) - 1, 6))
         chosen = rng.sample(all_tuples, k)
     else:
         chosen = list(all_tuples[:6]) if len(all_tuples) > 6 else list(all_tuples)
@@ -63,15 +63,22 @@ def sample(rng):
     codes = [[t[ax] for t in chosen] for ax in range(n_levels)]
     n_rows = len(chosen)
     n_cols = 1 if api in ("s.to_xarray", "da.from_series") else rng.choice([1, 2])
-    flat_vals = rng.sample(range(1, 5000), n_rows * n_cols)
+    if rng.random() < 0.15:
+        flat_vals = [rng.randint(-20, 20) for _ in range(n_rows * n_cols)]
+    else:
+        flat_vals = rng.sample(range(1, 5000), n_rows * n_cols)
     values = [
         flat_vals[r * n_cols:(r + 1) * n_cols]
         for r in range(n_rows)
     ]
-    queries = [
+    all_queries = [
         [levels[ax][codes[ax][r]] for ax in range(n_levels)]
         for r in range(n_rows)
     ]
+    if n_rows >= 3 and rng.random() < 0.25:
+        queries = rng.sample(all_queries, rng.randint(2, n_rows))
+    else:
+        queries = all_queries
     return {
         "api": api,
         "levels": levels,

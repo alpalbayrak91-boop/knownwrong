@@ -4,14 +4,14 @@ import random
 def sample(rng: random.Random):
     pred = rng.choice(["real", "imaginary"])
     kind = rng.choice(["I*x", "x*y", "c*x"])
-    c = rng.choice([-3, -2, -1, 1, 2, 3, 5])
+    c = rng.choice([-3, -2, -1, 0, 1, 2, 3, 5])
     x_assum = rng.choice(["real", "integer", "nonnegative", "even", "zero", "nonzero_real", "positive", "odd", "none"])
     via = rng.choice(["symbol", "ask"])
     return {"pred": pred, "kind": kind, "c": c, "x_assum": x_assum, "via": via}
 
 
 def applies(p):
-    return p["kind"] != "c*x" and p["x_assum"] in ("real", "integer", "nonnegative", "even", "zero")
+    return p["c"] != 0 and p["kind"] != "c*x" and p["x_assum"] in ("real", "integer", "nonnegative", "even", "zero")
 
 
 def workaround(p):

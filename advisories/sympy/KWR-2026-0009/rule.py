@@ -15,11 +15,11 @@ def _is_known_int(tok, a):
 
 def _is_known_pos(tok, a):
     if tok == "x":
-        return "pos_x" in a
+        return "pos_x" in a or ("nz_x" in a and "nonneg_x" in a)
     if tok == "-x":
         return "neg_x" in a
     if tok == "y":
-        return "pos_y" in a
+        return "pos_y" in a or ("nz_y" in a and "nonneg_y" in a)
     if tok == "-y":
         return "neg_y" in a
     if tok == "x+1":
@@ -51,14 +51,23 @@ def _is_known_nz(tok, a):
     return int(tok) != 0
 
 
+def _is_cancelled_quot(num, den, den_pow):
+    if num == "0":
+        return True
+    if den_pow == 1:
+        if num == den:
+            return True
+        if (num == f"-{den}") or (den == f"-{num}"):
+            return True
+    return False
+
+
 def sample(rng):
     old_assump = rng.choice([False, True])
     kind = rng.choice(["quot", "pow", "pow", "poly"])
     if kind == "quot":
-        num = rng.choice(["1", "2", "3", "x", "x+1"])
-        den = rng.choice(["x", "y"])
-        if num in ("x", "x+1") and den == "x":
-            den = "y"
+        num = rng.choice(["0", "1", "2", "3", "x", "-x", "y", "-y", "x+1"])
+        den = rng.choice(["x", "-x", "y", "-y"])
         den_pow = rng.choice([1, 2, 3])
         if rng.random() < 0.8:
             assump = ["int_x", "int_y"]
@@ -70,7 +79,7 @@ def sample(rng):
         return {"kind": "quot", "num": num, "den": den, "den_pow": den_pow, "assump": assump, "old_assump": old_assump}
 
     if kind == "pow":
-        base = rng.choice(["x", "2", "-2", "3", "-1", "1"])
+        base = rng.choice(["x", "0", "2", "-2", "3", "-1", "1"])
         exp = rng.choice(["y", "-y", "-x", "2", "3", "-1", "-2", "0"])
         if base == "x" and exp == "-x":
             exp = "y"
@@ -102,11 +111,17 @@ def applies(p):
     if kind == "poly":
         return False
     if kind == "quot":
-        num, den = p["num"], p["den"]
+        num, den, den_pow = p["num"], p["den"], p["den_pow"]
+        if _is_cancelled_quot(num, den, den_pow):
+            return False
         return _is_known_int(num, a) and _is_known_int(den, a)
     if kind == "pow":
         base, exp = p["base"], p["exp"]
         if _is_const(base) and _is_const(exp):
+            return False
+        if base == "0" and exp.startswith("-"):
+            return _is_known_int(exp, a)
+        if base == "0" and _is_known_pos(exp, a) and not exp.startswith("-"):
             return False
         if not (_is_known_int(base, a) and _is_known_int(exp, a)):
             return False
@@ -121,7 +136,7 @@ def applies(p):
 
 
 def workaround(p):
-    from sympy import Integer, Pow, Q, Symbol, ask
+    from sympy import Integer, Pow, Q, S, Symbol, ask
 
     x = Symbol("x", integer=True) if p.get("old_assump") and "int_x" in p["assump"] else Symbol("x")
     y = Symbol("y", integer=True) if p.get("old_assump") and "int_y" in p["assump"] else Symbol("y")
@@ -168,14 +183,17 @@ def workaround(p):
         assump = pmap[key] if assump is True else (assump & pmap[key])
 
     ans = ask(Q.integer(expr), assump)
-    if ans is True:
+    if ans is not None:
         for pw in expr.atoms(Pow):
             base, exp = pw.as_base_exp()
-            safe = (
-                base in (1, -1)
-                or ask(Q.positive(exp), assump) is True
-                or (ask(Q.nonnegative(exp), assump) is True and ask(Q.nonzero(base), assump) is True)
-            )
-            if not safe:
+            if ans is True:
+                safe = (
+                    base in (1, -1)
+                    or ask(Q.positive(exp), assump) is True
+                    or (ask(Q.nonnegative(exp), assump) is True and ask(Q.nonzero(base), assump) is True)
+                )
+                if not safe:
+                    return None
+            elif ans is False and (base == 0 or base is S.ComplexInfinity or (isinstance(base, Pow) and base.base == 0)):
                 return None
     return None if ans is None else bool(ans)

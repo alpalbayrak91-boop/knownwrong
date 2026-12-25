@@ -1,15 +1,17 @@
 id = "KWR-2026-0284"
 package = "xarray"
-title = "Rolling argmax/argmin return window indices counted from the wrong end with bottleneck"
+title = "Rolling argmax() and argmin() count window positions from the wrong end with bottleneck"
 symbols = [
     "xarray.core.rolling.DataArrayRolling.argmax",
     "xarray.core.rolling.DataArrayRolling.argmin",
     "xarray.core.rolling.DatasetRolling.argmax",
     "xarray.core.rolling.DatasetRolling.argmin",
 ]
-condition = "A DataArray or Dataset calls rolling(...).argmax() or argmin() along one dimension with bottleneck installed and use_bottleneck=True, window >= 2 (for any center or min_periods, with or without NaNs), and at least one valid window has its extreme at an offset k != (window - 1) / 2. (Note: on tied extremes, bottleneck breaks ties by rightmost index even in the fixed release, unlike NumPy.)"
-consequence = "Every valid window returns window - 1 - k instead of k, producing plausible in-range offsets that silently point to the wrong samples; on monotonic data, argmax mirrors argmin and vice versa."
-workaround = "Wrap the call in xarray.set_options(use_bottleneck=False), or use .rolling(...).reduce(numpy.argmax) / .reduce(numpy.argmin)."
+condition = "You call rolling(...).argmax() or argmin() on a DataArray or Dataset with bottleneck enabled, a window size of at least 2, and at least one valid window whose extreme is not at the exact center."
+consequence = "Every valid window returns the mirrored position (counted from the right end instead of the left), silently pointing to the wrong sample; on monotonic data, argmax looks like argmin."
+workaround = "Wrap the call in xarray.set_options(use_bottleneck=False), or use .rolling(...).reduce(numpy.argmax) or .reduce(numpy.argmin)."
+right_by_chance = "A window still returns a valid extreme position when the extreme sits at the exact center of an odd-sized window, or when tied extremes happen to include the mirrored position."
+limits = "When a window has tied extremes, bottleneck breaks ties by the rightmost position even after the fix, whereas NumPy breaks ties by the leftmost position. Release 2026.12.0 is marked imprecise in version measurements."
 kind = "wrong numeric value"
 typical = "some"
 issue = "https://github.com/pydata/xarray/issues/8541"

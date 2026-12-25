@@ -3,26 +3,31 @@
 
 def sample(rng):
     api = rng.choice(["da.transpose", "ds.transpose", "da.T"])
-    ndim = rng.choice([2, 3])
-    orig_dims = ["y", "x"] if ndim == 2 else ["k", "j", "i"]
+    ndim = rng.choice([1, 2, 3, 4])
+    all_names = ["w", "k", "j", "i"]
+    orig_dims = all_names[-ndim:]
 
-    size_kind = rng.choice(["unequal", "equal", "partial"])
+    size_kind = rng.choice(["unequal", "equal", "partial", "with_one"])
     if size_kind == "equal":
-        s = rng.randint(2, 5)
+        s = rng.randint(1, 5)
         sizes = dict((d, s) for d in orig_dims)
-    elif size_kind == "partial" and ndim == 3:
+    elif size_kind == "partial" and ndim >= 3:
         s1 = rng.randint(2, 5)
         s2 = rng.choice([x for x in range(2, 6) if x != s1])
-        sizes = {"k": s1, "j": s2, "i": s1}
+        sizes = dict((d, s1 if idx % 2 == 0 else s2) for idx, d in enumerate(orig_dims))
+    elif size_kind == "with_one":
+        vals = [1] + [rng.randint(2, 6) for _ in range(ndim - 1)]
+        rng.shuffle(vals)
+        sizes = dict(zip(orig_dims, vals))
     else:
-        vals = rng.sample(range(2, 7), ndim)
+        vals = rng.sample(range(1, 7), ndim)
         sizes = dict(zip(orig_dims, vals))
 
     if api == "da.T":
         order = list(orig_dims[::-1])
     else:
         order = list(orig_dims)
-        if rng.random() < 0.7:
+        if rng.random() < 0.75:
             rng.shuffle(order)
 
     return {

@@ -5,10 +5,7 @@ def sample(rng: random.Random):
     cls = rng.choice(["Sum", "Integral"])
     via = rng.choice(["method", "func"])
     inf = rng.choice(["pos", "neg", "none"])
-    if inf == "neg":
-        form = rng.choice(["tele", "tele", "single"])
-    else:
-        form = rng.choice(["tele", "log", "single"])
+    form = rng.choice(["tele", "log", "single"])
     basic = rng.choice([True, True, True, False])
     a = rng.randint(1, 5)
     b = rng.randint(1, 5)

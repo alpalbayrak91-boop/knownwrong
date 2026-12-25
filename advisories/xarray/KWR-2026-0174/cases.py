@@ -1,4 +1,5 @@
 """xarray interp/interp_like mixes datetime64/timedelta64 units when target is finer."""
+import math
 
 
 def cases():
@@ -80,12 +81,16 @@ def observed(p):
 
 def expected(p):
     step = float(p["src_step_h"])
+    max_h = 9.0 * step
     method = p.get("method", "linear")
     out = []
     for off_h in p["tgt_offsets_h"]:
+        if off_h < 0 or off_h > max_h:
+            out.append(None)
+            continue
         pos = float(off_h) / step
         if method == "nearest":
-            idx = int(pos + 0.5) if (pos - int(pos)) > 0.5 else int(round(pos))
+            idx = int(math.ceil(pos - 0.5))
             out.append(round(float(idx), 6))
         elif method == "zero":
             out.append(round(float(int(pos)), 6))

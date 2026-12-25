@@ -3,7 +3,7 @@ import math
 
 
 def sample(rng):
-    c = rng.choice([-32425, -17, -1, 1, 1, 5, 32425])
+    c = rng.choice([-32425, -17, -2, -1, 1, 1, 5, 32425])
     bucket = rng.choice(["hi", "hi", "mid_bad", "island", "low", "neg"])
     if bucket == "hi":
         r = rng.randint(4901, 50000)
@@ -15,10 +15,14 @@ def sample(rng):
         r = rng.randint(1, 4850)
     else:
         r = -rng.randint(1, 40000)
-    fa = rng.choice([1, 2, 2, 3, 4, 5])
-    fb = rng.choice([-2, -1, 0, 1, 1, 2, 3, 4, 5])
-    if fa == 1 and fb == 0:
-        fb = 1
+    if rng.random() < 0.65:
+        fa = rng.choice([-5, -4, -3, -2, 2, 2, 3, 4, 5])
+        fb = rng.randint(1, abs(fa) - 1) * (1 if fa > 0 else -1)
+    else:
+        fa = rng.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
+        fb = rng.choice([-5, -3, -2, -1, 0, 1, 2, 3, 5])
+        if abs(fa) == 1 and fb == 0:
+            fb = 1
     shared = rng.random() < 0.85
     meth = rng.choice(["gcd", "gcd", "poly_gcd"])
     pa = [-c * r, c]
@@ -33,7 +37,7 @@ def applies(p):
     if not p["shared"]:
         return False
     r, fa, fb = p["r"], p["fa"], p["fb"]
-    if r <= 0 or fa < 2 or not (1 <= fb < fa):
+    if r <= 0 or fa * fb <= 0 or not (1 <= abs(fb) < abs(fa)):
         return False
     return 99 * math.isqrt(2 * r + 29) <= 2 * r
 

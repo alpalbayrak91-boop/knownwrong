@@ -13,8 +13,9 @@ def cases():
     return [
         ("1/x", True, at(0)),
         ("1 + 1/x", True, at(0, add=1)),
+        ("1/(3*x**2) at 0", True, at(0, "3*x**2")),
         ("y/(x**2 + y**2)**(3/2) at the origin", True, at(0, "x**2 + y**2", "3/2", "y", y=0)),
-        ("cos(x)/sin(x)", True, at(0, "sin(x)", num="cos(x)")),
+        ("cos(x)/sin(2*x)", True, at(0, "sin(2*x)", num="cos(x)")),
         ("exp(-1/x)", True, at(0, factor=-1, outer="exp")),
         ("N(2/x**2, 30, subs={x: 0})", True, at(0, power=2, factor=2, call="N", digits=30)),
         ("1/x at 2", False, at(2)),
@@ -44,7 +45,9 @@ def build(p):
 def plain(value):
     import sympy
 
-    return "no finite value" if value.has(sympy.zoo, sympy.nan, sympy.oo, -sympy.oo) else complex(value)
+    if value.has(sympy.zoo, sympy.nan, sympy.oo, -sympy.oo) or value.free_symbols:
+        return "no finite value"
+    return complex(value)
 
 
 def observed(p):
@@ -60,13 +63,15 @@ def observed(p):
 
 
 def expected(p):
-    # Ordinary arithmetic. A quotient with a zero denominator has no finite value, and neither has anything computed from it,
-    # except 1/(1 + q): it is 0 where q is infinite, and undefined where q is 0/0.
+    if "y" in (p["num"] + p["base"]) and p["y"] is None:
+        return "no finite value"
     names = {"x": float(Fraction(p["x"])), "y": float(Fraction(p["y"] or 0)), "sin": math.sin, "cos": math.cos, "tan": math.tan}
     top, bottom = eval(p["num"], names), eval(p["base"], names)
     if bottom == 0:
         return 0j if p["outer"] == "1/(1 + ...)" and top != 0 else "no finite value"
     e = float(Fraction(p["add"])) + float(Fraction(p["factor"])) * top * complex(bottom) ** -float(Fraction(p["power"]))
+    if p["outer"] == "1/(1 + ...)" and abs(1 + e) < 1e-15:
+        return "no finite value"
     return {"": complex, "exp": cmath.exp, "Abs": abs, "1/(1 + ...)": lambda e: 1 / (1 + e)}[p["outer"]](e)
 
 

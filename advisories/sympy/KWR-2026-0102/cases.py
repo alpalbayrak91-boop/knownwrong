@@ -65,13 +65,30 @@ def observed(p):
 
 
 def expected(p):
-    # - When x is an integer, |+-x + shift| and |a*I*x| are always integers: True.
-    # - When x is odd, |(2*shift+1)*x/2| is a half-integer, never an integer: False.
-    # - Otherwise |arg| may or may not be an integer (e.g. x = 3 + 4*I gives |x| = 5,
-    #   x = 3*I gives |x| = 3), or is undecided under SymPy's assumptions: None.
     e, a = p["expr"], p["assump"]
-    if e in ("shift", "ix") and a == "int":
-        return True
+    x_is_int = a in ("int", "int_x_nz_x", "int_x_int_y_nz_y", "odd")
+    y_is_int = a == "int_x_int_y_nz_y"
+
+    if e == "shift":
+        return True if x_is_int else None
+    if e == "ix":
+        if p["a"] == 0 or x_is_int:
+            return True
+        return None
+    if e == "lin1":
+        if p["a"] == 0 and p["b"] == 0:
+            return True
+        if (p["a"] == 0 or p["b"] == 0) and x_is_int:
+            return True
+        return None
+    if e == "lin2":
+        if p["a"] == 0 and p["b"] == 0:
+            return True
+        if p["b"] == 0 and x_is_int:
+            return True
+        if p["a"] == 0 and y_is_int:
+            return True
+        return None
     if e == "half" and a == "odd":
         return False
     return None

@@ -17,11 +17,13 @@ def cases():
     return [
         ("issue example with content -32425", True, polynomial_pair(-32425, 35541, 2, 1, True)),
         ("primitive polynomials at threshold r=4851", True, polynomial_pair(1, 4851, 2, 1, True)),
+        ("negative factor coefficients a=-3, b=-2 at r=4901", True, polynomial_pair(1, 4901, -3, -2, True)),
         ("Poly.gcd with a=3, b=2, r=10000", True, polynomial_pair(1, 10000, 3, 2, True, "poly_gcd")),
         ("a=4, b=3, r=5000", True, polynomial_pair(7, 5000, 4, 3, True)),
         ("below threshold r=4850", False, polynomial_pair(1, 4850, 2, 1, True)),
         ("island r=4900 where 99*isqrt(2*r+29) > 2*r", False, polynomial_pair(1, 4900, 2, 1, True)),
         ("negative root r=-35541", False, polynomial_pair(1, -35541, 2, 1, True)),
+        ("opposite-sign factor a=-2, b=1", False, polynomial_pair(1, 10000, -2, 1, True)),
         ("b >= a (b=3, a=2)", False, polynomial_pair(1, 10000, 2, 3, True)),
         ("coprime large polynomials", False, polynomial_pair(1, 35541, 2, 1, False)),
     ]

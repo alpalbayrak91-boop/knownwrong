@@ -1,14 +1,14 @@
 id = "KWR-2026-0061"
 package = "xarray"
-title = "Transposed CoordinateTransformIndex coordinate reports pre-transpose shape when dimension sizes change"
+title = "Transposing an object with a CoordinateTransformIndex leaves coordinate shapes unchanged"
 symbols = [
     "xarray.DataArray.transpose",
     "xarray.Dataset.transpose",
     "xarray.DataArray.T",
 ]
-condition = "A DataArray or Dataset backed by a CoordinateTransformIndex is transposed so that the new dimension-length tuple differs from the transform's original dimension-length tuple."
-consequence = "coordinate.shape silently reports the pre-transpose dimension lengths instead of matching the transposed dims, breaking downstream shape checks or alignment."
-workaround = "Read the coordinate's shape from the transposed object's sizes, tuple(obj.sizes[d] for d in coord.dims), instead of coord.shape."
+condition = "You transpose a DataArray or Dataset that uses a CoordinateTransformIndex, and reordering the dimensions changes the sequence of dimension lengths."
+consequence = "The coordinate's shape still reports the old pre-transpose dimension lengths instead of matching its new dimension order, which can break downstream shape checks or alignment."
+workaround = "Compute the coordinate's shape from the transposed object's sizes, tuple(obj.sizes[d] for d in coord.dims), instead of reading coord.shape."
 kind = "wrong rows or labels"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/11512"

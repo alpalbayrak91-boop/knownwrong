@@ -2,12 +2,12 @@
 
 
 def sample(rng):
-    api = rng.choice(["da_groupby", "ds_groupby", "da_groupby_bins", "da_resample"])
+    api = rng.choice(["da_groupby", "ds_groupby", "da_groupby_bins", "da_resample", "ds_resample"])
     op = rng.choice(["sum", "prod"])
     dtype = rng.choice(["float64", "float32"])
     n_groups = rng.randint(2, 4)
 
-    if api == "da_resample":
+    if api in ("da_resample", "ds_resample"):
         labels = [g for g in range(n_groups) for _ in range(2)]
     else:
         labels = list(range(n_groups)) + [rng.randrange(n_groups) for _ in range(rng.randint(2, 6))]
@@ -21,9 +21,9 @@ def sample(rng):
         elif rng.random() < 0.25:
             data.append(None)
         else:
-            data.append(float(rng.choice([-3, -2, -1, 1, 2, 3, 4])))
+            data.append(float(rng.choice([-3, -2, -1, 0, 1, 2, 3, 4])))
 
-    min_count = rng.choice([None, None, None, 0, 1])
+    min_count = rng.choice([None, None, None, 0, 1, 2])
     skipna = rng.choice([None, True, True, False])
     use_flox = rng.random() < 0.85
 
@@ -77,6 +77,10 @@ def workaround(p):
             times = pd.date_range("2020-01-01", periods=len(data), freq="D")
             da = xr.DataArray(data, dims="t", coords={"t": times})
             res = getattr(da.resample(t="2D"), op)(**kwargs)
+        elif api == "ds_resample":
+            times = pd.date_range("2020-01-01", periods=len(data), freq="D")
+            da = xr.DataArray(data, dims="t", coords={"t": times})
+            res = getattr(xr.Dataset({"a": da}).resample(t="2D"), op)(**kwargs)["a"]
         elif api == "ds_groupby":
             da = xr.DataArray(data, dims="x", coords={"labels": ("x", np.array(p["labels"]))})
             res = getattr(xr.Dataset({"a": da}).groupby("labels"), op)(**kwargs)["a"]

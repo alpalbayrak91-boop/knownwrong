@@ -83,11 +83,11 @@ def _is_known_int(tok, a):
 
 def _is_known_pos(tok, a):
     if tok == "x":
-        return "pos_x" in a
+        return "pos_x" in a or ("nz_x" in a and "nonneg_x" in a)
     if tok == "-x":
         return "neg_x" in a
     if tok == "y":
-        return "pos_y" in a
+        return "pos_y" in a or ("nz_y" in a and "nonneg_y" in a)
     if tok == "-y":
         return "neg_y" in a
     if tok == "x+1":
@@ -119,18 +119,25 @@ def _is_known_nz(tok, a):
     return int(tok) != 0
 
 
+def _is_cancelled_quot(num, den, den_pow):
+    if num == "0":
+        return True
+    if den_pow == 1:
+        if num == den:
+            return True
+        if (num == f"-{den}") or (den == f"-{num}"):
+            return True
+    return False
+
+
 def expected(p):
-    # Soundness rule for Q.integer(expr) under assumptions:
-    # - Polynomial sums/products of known integers are guaranteed integers (True).
-    # - A quotient num / den**k with symbolic denominator is undecided (None).
-    # - A constant power b**e evaluates directly (True for integer result, False for fraction/zoo).
-    # - A symbolic power base**exp with integer base and exponent is guaranteed integer when
-    #   base in {1, -1}, exp == 0, exp > 0, or (exp >= 0 and base != 0); otherwise undecided (None).
     a = set(p["assump"])
     kind = p["kind"]
     if kind == "poly":
         return True if ("int_x" in a and "int_y" in a) else None
     if kind == "quot":
+        if _is_cancelled_quot(p["num"], p["den"], p["den_pow"]):
+            return True
         return None
     if kind == "pow":
         base, exp = p["base"], p["exp"]
@@ -141,6 +148,10 @@ def expected(p):
             if ei >= 0:
                 return True
             return bi in (1, -1)
+        if base == "0" and exp.startswith("-"):
+            return None
+        if base == "0" and _is_known_pos(exp, a) and not exp.startswith("-"):
+            return True
         if not (_is_known_int(base, a) and _is_known_int(exp, a)):
             return None
         if base == "-1":
