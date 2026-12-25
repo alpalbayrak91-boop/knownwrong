@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": false,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718049420",
  "releases": {
   "1.17.3": {
    "verdict": "fixed",
@@ -366,6 +366,13 @@
    "outcome": "wrong",
    "observed": "[8, 192]",
    "expected": "[8, 195]"
+  },
+  {
+   "name": "(N,1) int64 explicit dtype, C order, crossing boundary",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[8, 192]",
+   "expected": "[8, 197]"
   },
   {
    "name": "(N,1) intp, non-contiguous strided",

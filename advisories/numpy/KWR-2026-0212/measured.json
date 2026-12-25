@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51718049420",
  "releases": {
   "1.17.3": {
    "verdict": "broken",
@@ -354,11 +354,18 @@
    "expected": "1.0"
   },
   {
-   "name": "quantile axis=(1,0), median dominated by bottom row",
+   "name": "quantile axis=[0,1] as list, median dominated by bottom row",
    "trigger": true,
    "outcome": "wrong",
    "observed": "0.0",
    "expected": "1.0"
+  },
+  {
+   "name": "quantile 3-D partial reduction axis=(1,2)",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[0.0, 10.0]",
+   "expected": "[1.0, 20.0]"
   },
   {
    "name": "quantile axis=None reduces values and weights consistently",
