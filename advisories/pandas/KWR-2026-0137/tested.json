@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 164
+     "wrong": 163
     },
     "other": {
-     "right": 236
+     "right": 237
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 164
+    "right": 163
    },
-   "wrong_without_warning": 164
+   "wrong_without_warning": 163
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 164
+     "right": 163
     },
     "other": {
-     "right": 236
+     "right": 237
     }
    },
    "python": "3.14.11",
@@ -46,7 +46,7 @@
      "expected": "[935800732, 9007199254741493, -945355428, 9999999999999999, -9007199254744541]",
      "observed": "[935800732, 9007199254741493, -945355428, 9999999999999999, -9007199254744541]",
      "outcome": "right",
-     "payload": "{'typ': 'frame', 'orient': 'values', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['935800732', '9007199254741493', '-945355428', '9999999999999999', '-9007199254744541']}"
+     "payload": "{'typ': 'frame', 'orient': 'index', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['935800732', '9007199254741493', '-945355428', '9999999999999999', '-9007199254744541']}"
     },
     {
      "applies": true,
@@ -64,28 +64,28 @@
     },
     {
      "applies": true,
-     "expected": "[9007199254748515, 9007199254749971, 9999999999999999, -9007199254749389, -9223372036854775808]",
-     "observed": "[9007199254748515, 9007199254749971, 9999999999999999, -9007199254749389, -9223372036854775808]",
+     "expected": "[9007199254750331, 10000000000000001, -9223372036854775807, -9007199254746837]",
+     "observed": "[9007199254750331, 10000000000000001, -9223372036854775807, -9007199254746837]",
      "outcome": "right",
-     "payload": "{'typ': 'frame', 'orient': 'records', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['9007199254748515', '9007199254749971', '9999999999999999', '-9007199254749389', '-9223372036854775808']}"
-    },
-    {
-     "applies": true,
-     "expected": "[10000000000000001, -9223372036854775807, -9007199254746837, -9007199254746663, 156374401]",
-     "observed": "[10000000000000001, -9223372036854775807, -9007199254746837, -9007199254746663, 156374401]",
-     "outcome": "right",
-     "payload": "{'typ': 'frame', 'orient': 'columns', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['10000000000000001', '-9223372036854775807', '-9007199254746837', '-9007199254746663', '156374401']}"
+     "payload": "{'typ': 'frame', 'orient': 'split', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['9007199254750331', '10000000000000001', '-9223372036854775807', '-9007199254746837']}"
     },
     {
      "applies": true,
      "expected": "[10000000000000000, 9007199254742131, -9007199254740992, 9007199254749633, 10000000000000000]",
      "observed": "[10000000000000000, 9007199254742131, -9007199254740992, 9007199254749633, 10000000000000000]",
      "outcome": "right",
-     "payload": "{'typ': 'frame', 'orient': 'values', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['10000000000000000', '9007199254742131', '-9007199254740992', '9007199254749633', '10000000000000000']}"
+     "payload": "{'typ': 'frame', 'orient': 'index', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['10000000000000000', '9007199254742131', '-9007199254740992', '9007199254749633', '10000000000000000']}"
+    },
+    {
+     "applies": true,
+     "expected": "[9007199254747325]",
+     "observed": "[9007199254747325]",
+     "outcome": "right",
+     "payload": "{'typ': 'frame', 'orient': 'index', 'lines': False, 'quoted': True, 'dtype': True, 'values': ['9007199254747325']}"
     }
    ],
    "workaround": {
-    "right": 164
+    "right": 163
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[9999999999999999, -9007199254740993]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }

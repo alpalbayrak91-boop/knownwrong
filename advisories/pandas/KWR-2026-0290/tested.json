@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 137
+     "wrong": 129
     },
     "other": {
-     "right": 263
+     "right": 271
     }
    },
    "python": "3.9.25",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 137
+    "right": 129
    },
-   "wrong_without_warning": 137
+   "wrong_without_warning": 129
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 137
+     "right": 129
     },
     "other": {
-     "right": 263
+     "right": 271
     }
    },
    "python": "3.9.25",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[['v0_0', None, 'v0_2'], ['v1_0', None, 'v1_2']]",
-     "observed": "[['v0_0', None, 'v0_2'], ['v1_0', None, 'v1_2']]",
+     "expected": "[['v0_0', None], ['v1_0', 'v1_1'], ['v1_0', 'v2_1']]",
+     "observed": "[['v0_0', None], ['v1_0', 'v1_1'], ['v1_0', 'v2_1']]",
      "outcome": "right",
-     "payload": "{'func': 'read_excel', 'header': [0, 1], 'index_col': [0, 1, 2], 'rows': [[None, None, None, 'H0_0', 'H0_1'], [None, None, None, 'H1_0', 'H1_1'], [None, 'L1', 'L2', None, None], ['v0_0', None, 'v0_2', 1, 2], ['v1_0', None, 'v1_2', 11, 12]]}"
+     "payload": "{'func': 'read_excel', 'header': [0, 1], 'index_col': [0, 1], 'rows': [[None, None, 'H0_0', 'H0_1'], [None, None, 'H1_0', 'H1_1'], ['0', 'L1', None, None], ['v0_0', None, 1, 2], ['v1_0', 'v1_1', 11, 12], [None, 'v2_1', 21, 22]]}"
     },
     {
      "applies": true,
-     "expected": "[[None, 'v0_1', None], [None, 'v1_1', 'v1_2'], ['v2_0', 'v1_1', 'v2_2'], ['v3_0', 'v1_1', 'v3_2']]",
-     "observed": "[[None, 'v0_1', None], [None, 'v1_1', 'v1_2'], ['v2_0', 'v1_1', 'v2_2'], ['v3_0', 'v1_1', 'v3_2']]",
+     "expected": "[['v0_0', None]]",
+     "observed": "[['v0_0', None]]",
      "outcome": "right",
-     "payload": "{'func': 'ExcelFile.parse', 'header': [0, 1], 'index_col': [0, 1, 2], 'rows': [[None, None, None, 'H0_0', 'H0_1'], [None, None, None, 'H1_0', 'H1_1'], ['L0', 'L1', 'L2', None, None], [None, 'v0_1', None, 1, 2], [None, 'v1_1', 'v1_2', 11, 12], ['v2_0', None, 'v2_2', 21, 22], ['v3_0', None, 'v3_2', 31, 32]]}"
+     "payload": "{'func': 'read_excel', 'header': [0, 1], 'index_col': [0, 1], 'rows': [[None, None, 'H0_0', 'H0_1'], [None, None, 'H1_0', 'H1_1'], ['L0', 'L1', None, None], ['v0_0', None, 1, 2]]}"
     },
     {
      "applies": true,
-     "expected": "[[None, 'v0_1'], ['v1_0', 'v1_1'], ['v2_0', 'v2_1'], ['v3_0', 'v3_1']]",
-     "observed": "[[None, 'v0_1'], ['v1_0', 'v1_1'], ['v2_0', 'v2_1'], ['v3_0', 'v3_1']]",
+     "expected": "[[None, 'v0_1', None], [None, 'v0_1', 'v1_2'], ['v2_0', 'v2_1', 'v1_2'], ['v3_0', 'v2_1', 'v1_2']]",
+     "observed": "[[None, 'v0_1', None], [None, 'v0_1', 'v1_2'], ['v2_0', 'v2_1', 'v1_2'], ['v3_0', 'v2_1', 'v1_2']]",
      "outcome": "right",
-     "payload": "{'func': 'read_excel', 'header': [0, 1], 'index_col': [0, 1], 'rows': [[None, None, 'H0_0', 'H0_1'], [None, None, 'H1_0', 'H1_1'], ['L0', 'L1', None, None], [None, 'v0_1', 1, 2], ['v1_0', 'v1_1', 11, 12], ['v2_0', 'v2_1', 21, 22], ['v3_0', 'v3_1', 31, 32]]}"
+     "payload": "{'func': 'ExcelFile.parse', 'header': [0, 1], 'index_col': [0, 1, 2], 'rows': [[None, None, None, 'H0_0', 'H0_1'], [None, None, None, 'H1_0', 'H1_1'], [None, '0', 'L2', None, None], [None, 'v0_1', None, 1, 2], [None, None, 'v1_2', 11, 12], ['v2_0', 'v2_1', None, 21, 22], ['v3_0', None, None, 31, 32]]}"
     },
     {
      "applies": true,
-     "expected": "[[None, 'v0_1'], ['v1_0', 'v1_1']]",
-     "observed": "[[None, 'v0_1'], ['v1_0', 'v1_1']]",
+     "expected": "[['v0_0', None]]",
+     "observed": "[['v0_0', None]]",
      "outcome": "right",
-     "payload": "{'func': 'read_excel', 'header': [0, 1], 'index_col': [0, 1], 'rows': [[None, None, 'H0_0', 'H0_1'], [None, None, 'H1_0', 'H1_1'], ['L0', None, None, None], [None, 'v0_1', 1, 2], ['v1_0', 'v1_1', 11, 12]]}"
+     "payload": "{'func': 'read_excel', 'header': [0, 1], 'index_col': [0, 1], 'rows': [[None, None, 'H0_0', 'H0_1'], [None, None, 'H1_0', 'H1_1'], [None, '0', None, None], ['v0_0', None, 1, 2]]}"
     },
     {
      "applies": true,
-     "expected": "[[None, None], [None, None], ['v2_0', 'v2_1']]",
-     "observed": "[[None, None], [None, None], ['v2_0', 'v2_1']]",
+     "expected": "[[None, None], ['v1_0', None], ['v2_0', 'v2_1']]",
+     "observed": "[[None, None], ['v1_0', None], ['v2_0', 'v2_1']]",
      "outcome": "right",
-     "payload": "{'func': 'read_excel', 'header': [1, 2], 'index_col': [0, 1], 'rows': [['meta', None, None, None], [None, None, 'H1_0', 'H1_1'], [None, None, 'H2_0', 'H2_1'], ['L0', None, None, None], [None, None, 1, 2], [None, None, 11, 12], ['v2_0', 'v2_1', 21, 22]]}"
+     "payload": "{'func': 'ExcelFile.parse', 'header': [1, 2], 'index_col': [0, 1], 'rows': [['meta', None, None, None], [None, None, 'H1_0', 'H1_1'], [None, None, 'H2_0', 'H2_1'], [None, 'L1', None, None], [None, None, 1, 2], ['v1_0', None, 11, 12], ['v2_0', 'v2_1', 21, 22]]}"
     },
     {
      "applies": true,
-     "expected": "[['v0_0', None], ['v0_0', None], ['v2_0', 'v2_1'], ['v3_0', 'v3_1']]",
-     "observed": "[['v0_0', None], ['v0_0', None], ['v2_0', 'v2_1'], ['v3_0', 'v3_1']]",
+     "expected": "[[None, None]]",
+     "observed": "[[None, None]]",
      "outcome": "right",
-     "payload": "{'func': 'ExcelFile.parse', 'header': [1, 2], 'index_col': [0, 1], 'rows': [['meta', None, None, None], [None, None, 'H1_0', 'H1_1'], [None, None, 'H2_0', 'H2_1'], ['L0', 'L1', None, None], ['v0_0', None, 1, 2], [None, None, 11, 12], ['v2_0', 'v2_1', 21, 22], ['v3_0', 'v3_1', 31, 32]]}"
+     "payload": "{'func': 'ExcelFile.parse', 'header': [0, 1, 2], 'index_col': [0, 1], 'rows': [[None, None, 'H0_0', 'H0_1'], [None, None, 'H1_0', 'H1_1'], [None, None, 'H2_0', 'H2_1'], ['0', 'L1', None, None], [None, None, 1, 2]]}"
     }
    ],
    "workaround": {
-    "right": 137
+    "right": 129
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[('North', nan), ('South', 'B')]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }

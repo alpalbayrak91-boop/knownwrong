@@ -138,5 +138,5 @@
    "output": "             x    y\ngroup              \ng1    0 x  NaN  NaN\n        y  NaN  NaN\n      2 x  1.0  1.0\n        y  1.0  1.0\n      4 x  1.0  1.0\n        y  1.0  1.0\ng2    1 x  NaN  NaN\n        y  NaN  NaN\n      3 x  1.0  1.0\n        y  1.0  1.0\n      5 x  1.0  1.0\n        y  1.0  1.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }

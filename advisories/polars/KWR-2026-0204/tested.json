@@ -1,12 +1,12 @@
 {
  "affected": {
   "version": "1.27.1",
-  "verdict": "partial",
+  "verdict": "affected",
   "rule": {
    "condition": {
     "applies": {
-     "right": 11,
-     "wrong": 53
+     "right": 10,
+     "wrong": 54
     },
     "other": {
      "right": 336
@@ -18,10 +18,10 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "['k2', None]",
-     "observed": "['k2', None]",
+     "expected": "[0]",
+     "observed": "[0]",
      "outcome": "right",
-     "payload": "{'data': ['k1', 'k2', None], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 3}"
+     "payload": "{'data': [1, 0], 'keep': 'last', 'op': 'slice', 'offset': 1, 'n': 1}"
     },
     {
      "applies": true,
@@ -32,41 +32,41 @@
     },
     {
      "applies": true,
-     "expected": "['k3', 'k0']",
-     "observed": "['k3', 'k0']",
+     "expected": "[1]",
+     "observed": "[1]",
      "outcome": "right",
-     "payload": "{'data': ['k1', 'k3', 'k3', 'k3', 'k0', 'k1', 'k2', 'k2'], 'keep': 'last', 'op': 'head', 'n': 2}"
+     "payload": "{'data': [2, 0, 1], 'keep': 'last', 'op': 'tail', 'n': 1}"
     },
     {
      "applies": true,
-     "expected": "['k0']",
-     "observed": "['k0']",
+     "expected": "[3, 4]",
+     "observed": "[3, 4]",
      "outcome": "right",
-     "payload": "{'data': ['k0', 'k1'], 'keep': 'last', 'op': 'head', 'n': 1}"
+     "payload": "{'data': [4, 3, 4, 4, 2], 'keep': 'last', 'op': 'head', 'n': 2}"
     },
     {
      "applies": true,
-     "expected": "[0.0]",
-     "observed": "[0.0]",
+     "expected": "['k3', 'k2', 'k1']",
+     "observed": "['k3', 'k2', 'k1']",
      "outcome": "right",
-     "payload": "{'data': [2.0, 0.0, 1.0], 'keep': 'last', 'op': 'slice', 'offset': -2, 'n': 1}"
+     "payload": "{'data': ['k2', 'k0', 'k2', 'k2', 'k3', 'k2', 'k2', 'k1'], 'keep': 'last', 'op': 'tail', 'n': 3}"
     },
     {
      "applies": true,
-     "expected": "[1, None]",
-     "observed": "[1, None]",
+     "expected": "[0]",
+     "observed": "[0]",
      "outcome": "right",
-     "payload": "{'data': [1, None, 2], 'keep': 'last', 'op': 'head', 'n': 2}"
+     "payload": "{'data': [2, 0, 3, 3, 3, 3, 2, 3], 'keep': 'last', 'op': 'head', 'n': 1}"
     }
    ],
    "workaround": {
     "right": 64
    },
-   "wrong_without_warning": 53
+   "wrong_without_warning": 54
   },
   "example": {
    "ok": true,
-   "output": "[104, 102, 103]\n"
+   "output": "[101, 102, 103]\n"
   }
  },
  "fixed": {
@@ -138,5 +138,5 @@
    "output": "[105, 103, 106]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }

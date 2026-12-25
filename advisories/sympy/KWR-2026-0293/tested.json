@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 70
+     "wrong": 103
     },
     "other": {
-     "right": 330
+     "right": 297
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 70
+    "right": 103
    },
-   "wrong_without_warning": 70
+   "wrong_without_warning": 103
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 70
+     "right": 103
     },
     "other": {
-     "right": 330
+     "right": 297
     }
    },
    "python": "3.10.22",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "-0.0682816974964725",
-     "observed": "-0.0682816974964725",
+     "expected": "-0.14294322201022489",
+     "observed": "-0.14294322201022489",
      "outcome": "right",
-     "payload": "{'fn': 'integrate', 'trig': 'sin', 'a': 9, 'b': 1, 'k': 2, 'real': True, 'manual': True, 'point': 2.0}"
+     "payload": "{'fn': 'integrate', 'trig': 'sin', 'a': 4, 'b': 1, 'k': 2, 'real': True, 'manual': True, 'point': 2.0}"
     },
     {
      "applies": true,
-     "expected": "0.09912566921023527",
-     "observed": "0.09912566921023529",
+     "expected": "-0.36451505075850554",
+     "observed": "-0.3645150507585055",
      "outcome": "right",
-     "payload": "{'fn': 'manualintegrate', 'trig': 'cos', 'a': 9, 'b': 1, 'k': 1, 'real': True, 'manual': True, 'point': 2.0}"
+     "payload": "{'fn': 'integrate', 'trig': 'cos', 'a': 1, 'b': 1, 'k': 1, 'real': True, 'manual': True, 'point': -2.5}"
     },
     {
      "applies": true,
-     "expected": "-0.20920912771684802",
-     "observed": "-0.20920912771684802",
+     "expected": "-0.04234805968552067",
+     "observed": "-0.04234805968552067",
      "outcome": "right",
-     "payload": "{'fn': 'integrate', 'trig': 'cos', 'a': 4, 'b': 2, 'k': 1, 'real': True, 'manual': True, 'point': -2.0}"
+     "payload": "{'fn': 'integrate', 'trig': 'sin', 'a': 9, 'b': 1, 'k': 1, 'real': True, 'manual': True, 'point': -2.0}"
     },
     {
      "applies": true,
-     "expected": "0.05187160994816055",
-     "observed": "0.05187160994816055",
+     "expected": "0.22362146939722957",
+     "observed": "0.22362146939722957",
      "outcome": "right",
-     "payload": "{'fn': 'manualintegrate', 'trig': 'sin', 'a': 9, 'b': 2, 'k': 1, 'real': True, 'manual': True, 'point': -1.0}"
+     "payload": "{'fn': 'doit', 'trig': 'sin', 'a': 1, 'b': 2, 'k': 2, 'real': True, 'manual': True, 'point': -0.5}"
     },
     {
      "applies": true,
-     "expected": "-0.07360683913846955",
-     "observed": "-0.07360683913846955",
+     "expected": "0.3608989684524141",
+     "observed": "0.3608989684524141",
      "outcome": "right",
-     "payload": "{'fn': 'doit', 'trig': 'sin', 'a': 4, 'b': 2, 'k': 2, 'real': True, 'manual': True, 'point': -1.0}"
+     "payload": "{'fn': 'manualintegrate', 'trig': 'cos', 'a': 2, 'b': 3, 'k': 1, 'real': True, 'manual': True, 'point': 2.0}"
     },
     {
      "applies": true,
-     "expected": "-0.20920912771684802",
-     "observed": "-0.20920912771684802",
+     "expected": "-0.062070382518431395",
+     "observed": "-0.06207038251843138",
      "outcome": "right",
-     "payload": "{'fn': 'doit', 'trig': 'cos', 'a': 4, 'b': 2, 'k': 1, 'real': True, 'manual': True, 'point': -2.0}"
+     "payload": "{'fn': 'manualintegrate', 'trig': 'cos', 'a': 9, 'b': 1, 'k': 1, 'real': True, 'manual': True, 'point': -2.5}"
     }
    ],
    "workaround": {
-    "right": 70
+    "right": 103
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "Integral(cos(x)/(sin(x)**2 + 4), x)\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }

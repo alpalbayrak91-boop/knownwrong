@@ -22,7 +22,7 @@
   },
   "example": {
    "ok": true,
-   "output": "[[7.51119301e-316 1.91079208e+214 5.98147408e-154 7.34668580e-316\n  2.12199579e-314]\n [0.00000000e+000 2.18072757e-153 2.42092166e-322 7.37293926e-316\n  0.00000000e+000]]\n ** On entry to DGEMM  parameter number 13 had an illegal value\n ** On entry to DGEMM  parameter number 13 had an illegal value\n ** On entry to DGEMM  parameter number 13 had an illegal value\n ** On entry to DGEMM  parameter number 13 had an illegal value\n"
+   "output": "[[4.97640817e-315 1.91079208e+214 5.98147408e-154 4.96054406e-315\n  2.12199579e-314]\n [0.00000000e+000 2.18072757e-153 2.42092166e-322 4.96316941e-315\n  0.00000000e+000]]\n ** On entry to DGEMM  parameter number 13 had an illegal value\n ** On entry to DGEMM  parameter number 13 had an illegal value\n ** On entry to DGEMM  parameter number 13 had an illegal value\n ** On entry to DGEMM  parameter number 13 had an illegal value\n"
   }
  },
  "fixed": {
@@ -94,5 +94,5 @@
    "output": "[[ 25.  28.  31.  34.  37.]\n [ 70.  82.  94. 106. 118.]]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }

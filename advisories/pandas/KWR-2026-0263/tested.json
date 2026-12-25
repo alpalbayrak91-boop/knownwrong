@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 63
+     "wrong": 55
     },
     "other": {
-     "right": 337
+     "right": 345
     }
    },
    "python": "3.14.11",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 63
+    "right": 55
    },
-   "wrong_without_warning": 63
+   "wrong_without_warning": 55
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 63
+     "right": 55
     },
     "other": {
-     "right": 337
+     "right": 345
     }
    },
    "python": "3.14.11",
@@ -43,49 +43,49 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[None, -36028797018966013, -18014398509484806, -18014398509483292, 18014398509484220, 36028797018967693]",
-     "observed": "[None, -36028797018966013, -18014398509484806, -18014398509483292, 18014398509484220, 36028797018967693]",
+     "expected": "[1152921504606848751, -9007199254745315, 1152921504606851038, 36028797018965860, None, 1152921504606849350]",
+     "observed": "[1152921504606848751, -9007199254745315, 1152921504606851038, 36028797018965860, None, 1152921504606849350]",
      "outcome": "right",
-     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [None, -36028797018966013, -18014398509484806, -18014398509483292, 18014398509484220, 36028797018967693]}"
+     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'scalar', 'dtype_backend': None, 'values': [1152921504606848751, -9007199254745315, 1152921504606851038, 36028797018965860, None, 1152921504606849350]}"
     },
     {
      "applies": true,
-     "expected": "[None, 9007199254743375, 36028797018968009]",
-     "observed": "[None, 9007199254743375, 36028797018968009]",
+     "expected": "[-9223372036854775807, -9007199254740993, None, -9007199254740993]",
+     "observed": "[-9223372036854775807, -9007199254740993, None, -9007199254740993]",
      "outcome": "right",
-     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'UInt64', 'dtype_form': 'scalar', 'dtype_backend': None, 'values': [None, 9007199254743375, 36028797018968009]}"
+     "payload": "{'func': 'read_table', 'sep': '\\t', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [-9223372036854775807, -9007199254740993, None, -9007199254740993]}"
     },
     {
      "applies": true,
-     "expected": "[18014398509484054, 1152921504606850500, None, 1152921504606851384]",
-     "observed": "[18014398509484054, 1152921504606850500, None, 1152921504606851384]",
+     "expected": "[9007199254742532, None, 18014398509486792, 1152921504606848304, 9007199254744686]",
+     "observed": "[9007199254742532, None, 18014398509486792, 1152921504606848304, 9007199254744686]",
      "outcome": "right",
-     "payload": "{'func': 'read_table', 'sep': '\\t', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [18014398509484054, 1152921504606850500, None, 1152921504606851384]}"
+     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'uint64[pyarrow]', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [9007199254742532, None, 18014398509486792, 1152921504606848304, 9007199254744686]}"
     },
     {
      "applies": true,
-     "expected": "[9007199254743900, -18014398509483119, 36028797018967227, -18014398509482716, 9007199254742447, None]",
-     "observed": "[9007199254743900, -18014398509483119, 36028797018967227, -18014398509482716, 9007199254742447, None]",
+     "expected": "[None, -9223372036854775807, -9223372036854775807, -9223372036854775807]",
+     "observed": "[None, -9223372036854775807, -9223372036854775807, -9223372036854775807]",
      "outcome": "right",
-     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'int64[pyarrow]', 'dtype_form': 'scalar', 'dtype_backend': None, 'values': [9007199254743900, -18014398509483119, 36028797018967227, -18014398509482716, 9007199254742447, None]}"
+     "payload": "{'func': 'read_table', 'sep': '\\t', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [None, -9223372036854775807, -9223372036854775807, -9223372036854775807]}"
     },
     {
      "applies": true,
-     "expected": "[1152921504606849737, -36028797018965766, 9007199254745184, 36028797018965275, None, -18014398509484539]",
-     "observed": "[1152921504606849737, -36028797018965766, 9007199254745184, 36028797018965275, None, -18014398509484539]",
+     "expected": "[36028797018968498, -18014398509483444, 18014398509482382, 18014398509484054, None, 1152921504606850500]",
+     "observed": "[36028797018968498, -18014398509483444, 18014398509482382, 18014398509484054, None, 1152921504606850500]",
      "outcome": "right",
-     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [1152921504606849737, -36028797018965766, 9007199254745184, 36028797018965275, None, -18014398509484539]}"
+     "payload": "{'func': 'read_table', 'sep': '\\t', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [36028797018968498, -18014398509483444, 18014398509482382, 18014398509484054, None, 1152921504606850500]}"
     },
     {
      "applies": true,
-     "expected": "[1152921504606851720, 9007199254741245, None]",
-     "observed": "[1152921504606851720, 9007199254741245, None]",
+     "expected": "[9223372036854775295, None, 9223372036854775295]",
+     "observed": "[9223372036854775295, None, 9223372036854775295]",
      "outcome": "right",
-     "payload": "{'func': 'read_csv', 'sep': ',', 'engine': 'pyarrow', 'dtype': 'UInt64', 'dtype_form': 'dict', 'dtype_backend': None, 'values': [1152921504606851720, 9007199254741245, None]}"
+     "payload": "{'func': 'read_table', 'sep': '\\t', 'engine': 'pyarrow', 'dtype': 'Int64', 'dtype_form': 'scalar', 'dtype_backend': None, 'values': [9223372036854775295, None, 9223372036854775295]}"
     }
    ],
    "workaround": {
-    "right": 63
+    "right": 55
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "[2023552585717263361, <NA>, 2023552585717263363]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51706304130"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51711146963"
 }
