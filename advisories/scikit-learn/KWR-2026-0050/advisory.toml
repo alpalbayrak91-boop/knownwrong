@@ -1,6 +1,6 @@
 id = "KWR-2026-0050"
 package = "scikit-learn"
-title = "Decision trees and forests miss NaNs in later columns shadowed by earlier same-row NaNs"
+title = "Decision trees and forests misfit columns whose missing values are shadowed by earlier columns"
 symbols = [
     "sklearn.tree.DecisionTreeRegressor",
     "sklearn.tree.DecisionTreeClassifier",
@@ -11,10 +11,11 @@ symbols = [
     "sklearn.ensemble.ExtraTreesRegressor",
     "sklearn.ensemble.ExtraTreesClassifier",
 ]
-condition = "Dense input has a column j > 0 whose every NaN shares its row with a NaN in an earlier column, and the optimal split uses column j (routing missing values either left or right)."
-consequence = "fit() treats column j as NaN-free and misses optimal NaN splits on it, silently returning a tree with higher training impurity."
-workaround = "Reorder columns so the shadowed NaN-bearing feature appears first (or compare fits with each shadowed column moved to index 0), or impute missing values before fitting."
-right_by_chance = "When the splitter sorts a column treated as NaN-free, NaN values can happen to stay on the optimal side of the threshold."
+condition = "Dense input has a column whose missing values appear only in rows where an earlier column has its first missing value, and no unaffected column strictly outperforms that column for the best split."
+consequence = "The splitter treats that column as having no missing values, missing valid splits on it or storing a NaN split threshold that routes all samples to the right child at prediction time."
+workaround = "For each column with missing values, prepend one dummy row containing NaN in that column (and finite values elsewhere) with sample_weight=0.0 while giving real rows weight 1.0: every column registers missing values without zero-weight rows affecting any split."
+right_by_chance = "When an unaffected column ties for the best split and is evaluated first, or unmasked sorting keeps missing values away from the split boundary on the optimal side, the fitted tree can still be optimal."
+limits = "RandomForest added missing-value support in 1.4.0 (making 1.3.0 through 1.3.2 partial) and ExtraTree and ExtraTrees added random missing-value splits in 1.6.0; in 1.6.0 small two-column stumps do not always trigger."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/33113"

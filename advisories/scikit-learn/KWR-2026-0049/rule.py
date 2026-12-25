@@ -1,45 +1,68 @@
-import random
+"""Condition, sampler, and workaround for KWR-2026-0049."""
 
 
 def sample(rng):
-    k = rng.choice([2, 3])
-    shuffle = rng.choice([True, True, False])
-    seed = rng.randrange(100) if shuffle else None
-    homogeneous = rng.random() < 0.35
+    n_splits = rng.choice([2, 3, 4])
+    n_groups = rng.randint(n_splits + 1, 9)
+    mode = rng.randint(0, 9)
 
-    y, g = [], []
-    if homogeneous:
-        # Every group has the exact same class-count vector -> shuffling is a no-op
-        n_groups = k * rng.choice([2, 3])
-        zeros = rng.choice([1, 2])
-        ones = rng.choice([1, 2])
-        for gid in range(n_groups):
-            y.extend([0] * zeros + [1] * ones)
-            g.extend([gid] * (zeros + ones))
+    if mode in (0, 1):
+        shuffle = False
+        seed = None
     else:
-        # Build k identical copies of a heterogeneous group block so a 0-spread
-        # partition always exists and greedy std-descending assignment finds it.
-        # Each copy has pure-0 and pure-1 groups of matching size (e.g., 2 zeros + 2 ones,
-        # plus optional 1 zero + 1 one), so group class-count rows differ.
-        big = rng.choice([2, 3])
-        small = rng.choice([1, 2])
-        gid = 0
-        # Pure-positive and pure-negative groups of size `big` (k of each)
-        for _ in range(k):
-            y.extend([1] * big)
-            g.extend([gid] * big)
-            gid += 1
-        for _ in range(k):
-            y.extend([0] * big)
-            g.extend([gid] * big)
-            gid += 1
-        # Add k extra mixed or smaller groups if k == 2 (to keep <= 8 groups for brute-force expected)
-        if k == 2 and rng.random() < 0.5:
-            for _ in range(k):
-                y.extend([0] * small + [1] * small)
-                g.extend([gid] * (2 * small))
-                gid += 1
-    return {"y": y, "groups": g, "n_splits": k, "shuffle": shuffle, "seed": seed}
+        shuffle = True
+        seed = rng.randint(0, 999)
+
+    g_labels = rng.sample(range(1, 40), n_groups)
+    y, groups = [], []
+
+    if mode in (2, 3):
+        neg = rng.randint(1, 3)
+        pos = rng.randint(1, 3)
+        for gid in g_labels:
+            block = [0] * neg + [1] * pos
+            rng.shuffle(block)
+            y.extend(block)
+            groups.extend([gid] * (neg + pos))
+    elif mode == 4:
+        mults = [rng.randint(1, 3) for _ in range(n_groups)]
+        if len(set(mults)) == 1:
+            mults[0] = (mults[0] % 3) + 1
+        base_neg = rng.randint(1, 2)
+        base_pos = rng.randint(1, 2)
+        for gid, m in zip(g_labels, mults):
+            block = [0] * (base_neg * m) + [1] * (base_pos * m)
+            rng.shuffle(block)
+            y.extend(block)
+            groups.extend([gid] * len(block))
+    else:
+        for gid in g_labels:
+            sz = rng.randint(1, 5)
+            pos = rng.randint(0, sz)
+            block = [0] * (sz - pos) + [1] * pos
+            rng.shuffle(block)
+            y.extend(block)
+            groups.extend([gid] * sz)
+        while sum(y) < n_splits:
+            idx0 = y.index(0)
+            y[idx0] = 1
+        while len(y) - sum(y) < n_splits:
+            idx1 = y.index(1)
+            y[idx1] = 0
+
+    if rng.random() < 0.5:
+        idx = list(range(len(y)))
+        rng.shuffle(idx)
+        y = [y[i] for i in idx]
+        groups = [groups[i] for i in idx]
+
+    return {
+        "y": y,
+        "groups": groups,
+        "n_splits": n_splits,
+        "shuffle": shuffle,
+        "seed": seed,
+    }
 
 
 def applies(p):
@@ -60,6 +83,14 @@ def workaround(p):
     X = np.ones((len(p["y"]), 2))
     y = np.asarray(p["y"])
     groups = np.asarray(p["groups"])
+    if p["shuffle"]:
+        _, groups_inv = np.unique(groups, return_inverse=True)
+        rng = np.random.RandomState(p["seed"])
+        perm = np.arange(int(groups_inv.max()) + 1)
+        rng.shuffle(perm)
+        inv_perm = np.empty_like(perm)
+        inv_perm[perm] = np.arange(perm.size)
+        groups = inv_perm[groups_inv]
     splitter = StratifiedGroupKFold(n_splits=p["n_splits"], shuffle=False)
     rates = [
         float(y[test_indices].mean())

@@ -39,7 +39,5 @@ def observed(p):
 
 
 def expected(p):
-    # Constant predictor 0.0 with equal-sized CV folds has identical additive
-    # MSE or MAE for every permutation of y, so all permutations are ties.
     n = p["n_permutations"]
     return (1.0 + n) / (1.0 + n)

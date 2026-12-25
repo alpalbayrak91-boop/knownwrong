@@ -1,14 +1,14 @@
 id = "KWR-2026-0003"
 package = "scikit-learn"
-title = "randomized_svd silently returns wrong singular values for complex matrices"
+title = "randomized_svd and randomized_range_finder silently return wrong results on complex matrices"
 symbols = [
-  "sklearn.utils.extmath.randomized_svd",
-  "sklearn.utils.extmath.randomized_range_finder",
+    "sklearn.utils.extmath.randomized_svd",
+    "sklearn.utils.extmath.randomized_range_finder",
 ]
-condition = "The input matrix to randomized_svd or randomized_range_finder has a complex dtype (dense or sparse). Affected releases use non-conjugate transpose (.T) instead of Hermitian transpose, yielding wrong singular values across random_state, n_iter, normalizer, and transpose settings."
-consequence = "Affected releases silently return incorrect (typically too small) singular values; fixed releases instead raise ValueError: Complex data not supported."
-workaround = "Compute the SVD with scipy.linalg.svd(X, full_matrices=False) (converting sparse input with X.toarray()) and slice to n_components."
-right_by_chance = "Complex matrices with zero imaginary parts, diagonal or globally phase-shifted entries, or n_iter=0 with full oversampling can still match the true singular values on affected releases."
+condition = "The input matrix (dense or sparse) has a complex data type such as complex64 or complex128."
+consequence = "Affected releases use an unconjugated transpose during power iterations and projection, silently returning wrong singular values and corrupted range subspaces; fixed releases raise ValueError because complex data is unsupported."
+workaround = "Convert sparse inputs with X.toarray(), compute the exact decomposition with scipy.linalg.svd(X, full_matrices=False), and slice the leading n_components singular triplets (or leading left singular vectors for a range basis)."
+right_by_chance = "Complex matrices whose imaginary parts are all zero, or globally phase-shifted real matrices under certain settings, can still produce the true singular values on affected releases."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/scikit-learn/scikit-learn/issues/30736"

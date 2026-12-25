@@ -1,15 +1,16 @@
 id = "KWR-2026-0103"
 package = "xarray"
-title = "merge and combine with compat='minimal' keep dropped coordinates in result.coords"
+title = "Merging or combining with compat='minimal' keeps dropped coordinates listed in result.coords"
 symbols = [
     "xarray.merge",
     "xarray.Dataset.merge",
     "xarray.combine_by_coords",
     "xarray.combine_nested",
 ]
-condition = "compat='minimal' is used to merge or combine objects that share a non-dimension coordinate (scalar or array) with unequal values, under any join mode."
-consequence = "The conflicting coordinate is dropped from the data, but `name in result.coords` still returns True and `len(result.data_vars)` is reduced by the number of dropped coordinates."
-workaround = "Drop conflicting non-dimension coordinates from the input objects with drop_vars before calling merge or combine with compat='minimal'."
+condition = "compat='minimal' is passed when merging or combining objects that share a non-dimension coordinate whose values still differ after aligning along shared dimensions under the chosen join mode."
+consequence = "The conflicting coordinate is dropped from the dataset values, yet checking its name in result.coords still returns True, len(result.data_vars) shrinks by the number of dropped coordinates (or raises ValueError if that count exceeds remaining data variables), and result.coords[name] raises KeyError."
+workaround = "Align the input objects first with xarray.align(..., join=join, copy=False), identify shared non-dimension coordinates whose aligned values are not equal, and remove them from the inputs with drop_vars before calling merge or combine."
+limits = "Passing compat='minimal' to combine_by_coords or combine_nested applies when merging distinct data variables; concatenating the same data variable across tiles rejects compat='minimal'."
 keywords = { compat = "minimal" }
 kind = "wrong rows or labels"
 typical = "rare"
