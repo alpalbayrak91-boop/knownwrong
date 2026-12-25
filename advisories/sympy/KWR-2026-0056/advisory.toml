@@ -1,6 +1,6 @@
 id = "KWR-2026-0056"
 package = "sympy"
-title = "evalf(subs=...) counts 1/0 as 0, so 1 + 1/x evaluates to 1.0 at x = 0"
+title = "evalf(subs=...) treats 1/0 as 0, so 1 + 1/x evaluates to 1.0 at x = 0"
 symbols = [
     "sympy.core.expr.Expr.evalf",
     "sympy.core.expr.Expr.n",
@@ -8,9 +8,10 @@ symbols = [
     "sympy.Matrix.evalf",
     "sympy.Matrix.n",
 ]
-condition = "subs replaces a symbol by 0 and all others by numbers, and the expression contains, anywhere, a negative power of something that becomes 0 term by term: 1/x, 1 + 1/x, y/x**2, 1/sqrt(x**2 + x), 1/sin(x). With 0.0 instead of 0, most such calls raise ZeroDivisionError."
-consequence = "The singular part is dropped: 1/x gives 0 instead of zoo (complex infinity), and 1 + 1/x and exp(1/x) both give 1.0. A pole looks like an ordinary finite value."
-workaround = "Substitute first, then evaluate: expr.subs({x: 0, y: 2}, simultaneous=True).evalf() returns zoo, or nan where the numerator is 0 too. This also finds poles elsewhere, such as 1/(x - 1) at 1, where evalf(subs=...) returns about 1e135, even in 1.14."
+condition = "Calling evalf, n, or N with subs setting a variable to exact integer 0 (with no remaining free symbols) when the expression contains a negative power of a sub-expression that becomes 0 term by term, such as 1/x, 1 + 1/x, or 1/sin(x)."
+consequence = "The infinite term is silently dropped as 0: 1/x returns 0 instead of complex infinity, and both 1 + 1/x and exp(1/x) return 1.0, disguising a pole as a normal finite value."
+workaround = "Substitute values before numerical evaluation: expr.subs(values, simultaneous=True).evalf() returns complex infinity or nan at poles, including shifted poles like 1/(x - 1) at x = 1 where evalf(subs=...) returns around 1e135 even in SymPy 1.14."
+limits = "Passing floating-point 0.0 instead of integer 0 usually raises ZeroDivisionError. SymPy 1.4 through 1.7.1 failed differently, and shifted poles from cancelling sums such as 1/(x - 2) at x = 2 remain affected in SymPy 1.14."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/sympy/sympy/issues/8242"

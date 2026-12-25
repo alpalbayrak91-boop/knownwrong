@@ -1,15 +1,16 @@
 id = "KWR-2026-0174"
 package = "xarray"
-title = "interp and interp_like return NaN or mis-scaled values when target datetime64/timedelta64 units are finer"
+title = "interp() and interp_like() mis-scale or drop values when target time units are finer"
 symbols = [
     "xarray.DataArray.interp",
     "xarray.Dataset.interp",
     "xarray.DataArray.interp_like",
     "xarray.Dataset.interp_like",
 ]
-condition = "The target coordinate has a strictly finer datetime64 or timedelta64 unit than the source coordinate (for example ns targets on a us coordinate) and at least one target is not equal to the minimum source coordinate."
-consequence = "In-range interpolation silently returns NaN or mis-scaled values across linear and scipy methods without raising an error."
-workaround = "Cast the source coordinate to the target unit (for example da.assign_coords(time=da.time.astype(target.dtype))) before calling interp or interp_like."
+condition = "You call interp() or interp_like() on a datetime64 or timedelta64 coordinate where the target coordinate has a finer time unit than the source (such as nanoseconds on a microsecond axis) and at least one target lies inside the source range above its start."
+consequence = "In-range interpolation silently returns NaN or mis-scaled values across linear and SciPy interpolation methods without raising an error."
+workaround = "Cast the source coordinate to the target time unit (for example da.assign_coords(time=da.time.astype(target.dtype))) before calling interp() or interp_like()."
+right_by_chance = "A target that equals the exact first source timestamp, or targets outside the source range that return NaN anyway, can still match."
 kind = "wrong numeric value"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/11946"

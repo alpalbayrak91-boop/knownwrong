@@ -1,13 +1,18 @@
 import random
+import re
 
 
 def sample(rng: random.Random):
     name = rng.choice(["x", "y", "a", "theta", "x_1"])
     assumption = rng.choice(["plain", "real", "positive", "integer", "noncommutative"])
     trans = rng.choice(["ima", "im", "std"])
-    c = rng.randint(1, 5)
-    k = rng.randint(0, 4)
-    val = rng.randint(1, 5)
+    val = rng.randint(0, 5)
+    if rng.random() < 0.15 and val > 0:
+        k = rng.randint(1, 3)
+        c = -k * val
+    else:
+        c = rng.randint(1, 5)
+        k = rng.randint(0, 4)
 
     if trans == "std":
         form = "explicit"
@@ -29,7 +34,6 @@ def sample(rng: random.Random):
         "expr": expr,
         "assumption": assumption,
         "trans": trans,
-        "form": form,
         "c": c,
         "k": k,
         "value": val,
@@ -37,11 +41,12 @@ def sample(rng: random.Random):
 
 
 def applies(p):
-    return (
-        p["assumption"] != "plain"
-        and p["trans"] in ("ima", "im")
-        and p["form"] in ("before", "before_space")
-    )
+    if p["assumption"] == "plain" or p["trans"] not in ("ima", "im"):
+        return False
+    if p["c"] + p["k"] * p["value"] == 0:
+        return False
+    pattern = rf"\b{re.escape(p['name'])}\s*\("
+    return re.search(pattern, p["expr"]) is not None
 
 
 def workaround(p):

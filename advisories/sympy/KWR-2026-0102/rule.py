@@ -10,6 +10,8 @@ _NONREAL_NONINT = {
     "not_rat",
 }
 
+_X_INT = {"int", "int_x_nz_x", "int_x_int_y_nz_y", "odd"}
+
 
 def sample(rng):
     branch = rng.choice(["shift", "shift", "lin2", "lin1", "safe"])
@@ -25,6 +27,7 @@ def sample(rng):
             "finite_not_int",
             "not_rat",
             "int",
+            "int_x_nz_x",
             "real",
             "complex",
             "pos",
@@ -32,16 +35,18 @@ def sample(rng):
         ])
         return {"expr": "shift", "sign": sign, "shift": shift, "assump": assump}
     if branch == "lin2":
-        a = rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
-        b = rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
-        return {"expr": "lin2", "a": a, "b": b, "assump": "int_x_int_y_nz_y"}
+        a = rng.choice([-4, -3, -2, -1, 0, 1, 2, 3, 4])
+        b = rng.choice([-4, -3, -2, -1, 0, 1, 2, 3, 4])
+        assump = rng.choice(["int_x_int_y_nz_y", "not_rat", "imag"])
+        return {"expr": "lin2", "a": a, "b": b, "assump": assump}
     if branch == "lin1":
-        a = rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
-        b = rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
-        return {"expr": "lin1", "a": a, "b": b, "assump": "int_x_nz_x"}
+        a = rng.choice([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5])
+        b = rng.choice([-4, -3, -2, -1, 0, 1, 2, 3, 4, 12])
+        assump = rng.choice(["int_x_nz_x", "int", "odd", "not_rat"])
+        return {"expr": "lin1", "a": a, "b": b, "assump": assump}
     if rng.random() < 0.6:
-        a = rng.choice([-5, -3, -2, -1, 1, 2, 3, 5])
-        return {"expr": "ix", "a": a, "assump": rng.choice(["int", "real", "complex"])}
+        a = rng.choice([-5, -3, -2, -1, 0, 1, 2, 3, 5])
+        return {"expr": "ix", "a": a, "assump": rng.choice(["int", "real", "complex", "not_rat", "imag"])}
     return {"expr": "half", "shift": rng.randint(-5, 5), "assump": "odd"}
 
 
@@ -49,10 +54,19 @@ def applies(p):
     e, a = p["expr"], p["assump"]
     if e == "shift" and a in _NONREAL_NONINT:
         return True
-    if e == "lin2" and a == "int_x_int_y_nz_y":
+    if e == "ix" and abs(p["a"]) == 1 and a in _NONREAL_NONINT:
         return True
-    if e == "lin1" and a == "int_x_nz_x":
-        return True
+    if e == "lin2":
+        if p["a"] != 0 and p["b"] != 0 and a == "int_x_int_y_nz_y":
+            return True
+        if p["b"] == 0 and abs(p["a"]) == 1 and a in _NONREAL_NONINT:
+            return True
+    if e == "lin1":
+        if p["a"] != 0 and p["b"] != 0 and a in _X_INT:
+            return True
+        if (p["a"] == 0 and abs(p["b"]) == 1) or (p["b"] == 0 and abs(p["a"]) == 1):
+            if a in _NONREAL_NONINT:
+                return True
     return False
 
 

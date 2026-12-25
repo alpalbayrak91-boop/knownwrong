@@ -55,10 +55,8 @@ def observed(p):
 
 
 def expected(p):
-    # For each position i, the window of length w starts at i - w//2 (centered)
-    # or i - w + 1 (trailing). Valid non-None samples are indexed by their offset
-    # j in 0..w-1 within the window; windows with fewer than min_periods valid
-    # samples return -1 (NaN).
+    # Return all valid extreme offsets for each position (tie-breaking differs
+    # between bottleneck and NumPy, so any tied extreme offset is accepted).
     vals = p["values"]
     n = len(vals)
     w = p["window"]
@@ -75,14 +73,23 @@ def expected(p):
             if 0 <= idx < n and vals[idx] is not None:
                 valid.append((vals[idx], j))
         if len(valid) < mp:
-            out.append(-1)
+            out.append([-1])
             continue
         best = max(v for v, _ in valid) if op == "argmax" else min(v for v, _ in valid)
-        pos = next(j for v, j in valid if v == best)
-        out.append(pos)
+        out.append([j for v, j in valid if v == best])
     return out
 
 
 def same(a, b):
-    # Compare exact integer window offsets, treating NaN-encoded -1 entries as equal.
-    return list(a) == list(b)
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if isinstance(y, list):
+            if x not in y:
+                return False
+        elif isinstance(x, list):
+            if y not in x:
+                return False
+        elif x != y:
+            return False
+    return True

@@ -23,6 +23,11 @@ def cases():
             "data": [None, None, 2.0, 3.0], "labels": [0, 0, 1, 1],
             "min_count": None, "skipna": None, "use_flox": True,
         }),
+        ("ds resample sum, all-NaN window", True, {
+            "api": "ds_resample", "op": "sum", "dtype": "float64",
+            "data": [None, None, 2.0, 3.0], "labels": [0, 0, 1, 1],
+            "min_count": None, "skipna": None, "use_flox": True,
+        }),
         ("explicit min_count=0", False, {
             "api": "da_groupby", "op": "sum", "dtype": "float64",
             "data": [None, 1.0, 1.0, None, 1.0, 1.0], "labels": [0, 1, 2, 0, 1, 2],
@@ -73,6 +78,10 @@ def observed(p):
             times = pd.date_range("2020-01-01", periods=len(data), freq="D")
             da = xr.DataArray(data, dims="t", coords={"t": times})
             res = getattr(da.resample(t="2D"), op)(**kwargs)
+        elif api == "ds_resample":
+            times = pd.date_range("2020-01-01", periods=len(data), freq="D")
+            da = xr.DataArray(data, dims="t", coords={"t": times})
+            res = getattr(xr.Dataset({"a": da}).resample(t="2D"), op)(**kwargs)["a"]
         elif api == "ds_groupby":
             da = xr.DataArray(data, dims="x", coords={"labels": ("x", np.array(p["labels"]))})
             res = getattr(xr.Dataset({"a": da}).groupby("labels"), op)(**kwargs)["a"]
@@ -85,6 +94,7 @@ def observed(p):
 def expected(p):
     min_count = 0 if p["min_count"] is None else p["min_count"]
     skipna = True if p["skipna"] is None else p["skipna"]
+    use_flox = p.get("use_flox", True)
     op = p.get("op", "sum")
     groups = {}
     for v, lab in zip(p["data"], p["labels"]):
@@ -96,7 +106,7 @@ def expected(p):
             out.append(float("nan"))
             continue
         vals = [v for v in raw if v is not None]
-        if len(vals) < min_count:
+        if (skipna or use_flox) and len(vals) < min_count:
             out.append(float("nan"))
         elif op == "prod":
             acc = 1.0

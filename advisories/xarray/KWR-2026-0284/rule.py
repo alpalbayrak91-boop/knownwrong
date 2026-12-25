@@ -6,7 +6,7 @@ def sample(rng):
     op = rng.choice(["argmax", "argmin"])
     use_bottleneck = rng.random() < 0.75
 
-    kind = rng.choice(["general", "general", "general", "w1", "midpoint"])
+    kind = rng.choice(["general", "general", "ties", "w1", "midpoint"])
     if kind == "w1":
         window = 1
         n = rng.randint(4, 8)
@@ -20,6 +20,12 @@ def sample(rng):
         values = [float(a), mid, float(b)]
         center = rng.choice([False, True])
         min_periods = 3
+    elif kind == "ties":
+        window = rng.choice([2, 3, 4])
+        n = rng.randint(window, window + 5)
+        values = [float(rng.randint(0, 2)) for _ in range(n)]
+        center = rng.choice([False, True])
+        min_periods = rng.choice([None, 1, window])
     else:
         window = rng.choice([2, 3, 4, 5])
         n = rng.randint(window, window + 5)
@@ -63,8 +69,10 @@ def applies(p):
         if len(valid) < mp:
             continue
         best = max(v for v, _ in valid) if op == "argmax" else min(v for v, _ in valid)
-        pos = next(j for v, j in valid if v == best)
-        if 2 * pos != w - 1:
+        best_positions = [j for v, j in valid if v == best]
+        # Bottleneck picks the rightmost tied extreme and mirrors it in affected releases.
+        mirrored = w - 1 - best_positions[-1]
+        if mirrored not in best_positions:
             return True
     return False
 

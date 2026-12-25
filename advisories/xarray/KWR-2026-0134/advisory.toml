@@ -1,6 +1,6 @@
 id = "KWR-2026-0134"
 package = "xarray"
-title = "GroupBy and Resample sum/prod with flox return NaN for all-NaN groups when min_count is omitted"
+title = "GroupBy and Resample sum() or prod() with flox return NaN for all-NaN groups"
 symbols = [
     "xarray.core.groupby.DataArrayGroupBy.sum",
     "xarray.core.groupby.DataArrayGroupBy.prod",
@@ -11,9 +11,10 @@ symbols = [
     "xarray.core.resample.DatasetResample.sum",
     "xarray.core.resample.DatasetResample.prod",
 ]
-condition = "A DataArray or Dataset groupby, groupby_bins, or resample call runs sum() or prod() with flox installed and enabled (use_flox=True), skipna=None or True, min_count=None or omitted, and at least one group whose values are all NaN."
-consequence = "Every all-NaN group silently returns NaN instead of the identity element (0.0 for sum, 1.0 for prod), disagreeing with the non-flox result and the documented min_count=0 default."
+condition = "You run sum() or prod() on a DataArray or Dataset groupby, groupby_bins, or resample object with flox enabled, missing values skipped (skipna=True or omitted), min_count omitted, and at least one all-NaN group."
+consequence = "Every all-NaN group silently returns NaN instead of 0.0 for sum or 1.0 for prod, disagreeing with both the non-flox path and the documented default."
 workaround = "Pass min_count=0 explicitly to sum() or prod(), or disable flox with xr.set_options(use_flox=False)."
+limits = "On xarray 2022.6.0 through 2023.3.0, only a subset of groupby and resample paths used flox, so earlier releases are partially affected."
 kind = "wrong aggregate"
 typical = "rare"
 issue = "https://github.com/pydata/xarray/issues/7808"

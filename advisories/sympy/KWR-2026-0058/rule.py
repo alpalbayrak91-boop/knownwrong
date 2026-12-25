@@ -38,9 +38,8 @@ def _draw_slice(rng, n):
             start = rng.choice([2, 3, n - 1, n, n + 1, n + 2, -1])
             stop = rng.choice([None, 0, 1, -1, -n, -n - 1, -n - 2])
         else:
-            # In-range bounds for step=-2 so the two bugs (unclipped bound + floor rounding) do not cancel in shape
-            start = rng.choice([2, 3, n - 1, -1])
-            stop = rng.choice([0, 1, -n, -n - 1])
+            start = rng.choice([2, 3, n - 1, n, n + 1, -1])
+            stop = rng.choice([0, 1, -n, -n - 1, -n - 2])
         sl = [start, stop, step]
         if _valid_on_affected(sl, n):
             return sl
@@ -55,7 +54,10 @@ def sample(rng: random.Random):
 
 def applies(p):
     n = p["n"]
-    return _axis_bad(p["rows"], n) or _axis_bad(p["cols"], n)
+    r, c = p["rows"], p["cols"]
+    if not (_valid_on_affected(r, n) and _valid_on_affected(c, n)):
+        return False
+    return _axis_bad(r, n) or _axis_bad(c, n)
 
 
 def workaround(p):

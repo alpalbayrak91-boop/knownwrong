@@ -13,6 +13,8 @@ def cases():
          {"pred": "real", "kind": "I*x", "c": 1, "x_assum": "zero", "via": "symbol"}),
         ("Q.imaginary(I*x), integer x", True,
          {"pred": "imaginary", "kind": "I*x", "c": -3, "x_assum": "integer", "via": "symbol"}),
+        ("Q.real(0*I*x), real x (simplifies to 0)", False,
+         {"pred": "real", "kind": "I*x", "c": 0, "x_assum": "real", "via": "symbol"}),
         ("Q.real(I*x), nonzero real x", False,
          {"pred": "real", "kind": "I*x", "c": 1, "x_assum": "nonzero_real", "via": "symbol"}),
         ("Q.imaginary(I*x), positive x", False,
@@ -73,10 +75,10 @@ def observed(p):
 
 
 def expected(p):
-    # 0 is real and not imaginary. A product with one nonzero imaginary factor
-    # and a real factor x is 0 iff x == 0, purely imaginary iff x != 0.
     xa = p["x_assum"]
     pred = p["pred"]
+    if p["c"] == 0:
+        return "True" if pred == "real" else "False"
     if p["kind"] == "c*x":
         if pred == "real":
             return "True" if xa != "none" else "None"

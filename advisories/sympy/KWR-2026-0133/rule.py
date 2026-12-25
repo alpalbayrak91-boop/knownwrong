@@ -3,13 +3,14 @@ import random
 
 def sample(rng: random.Random):
     while True:
-        a = rng.choice([1, 1, 1, 2, 3, 5, 0.5, 0.25, -1, -2])
-        h = rng.randint(-5, 5)
-        k = rng.randint(-5, 5)
-        r = rng.randint(1, 6)
+        a = rng.choice([1, 1, 1, 2, 3, 5, 10, 0.5, 0.25, -0.5, -1, -2, -3])
+        h = rng.randint(-6, 6)
+        k = rng.randint(-6, 6)
+        # Include degenerate circles (r = 0), which SymPy returns as Point2D.
+        r = rng.choice([0, 1, 2, 3, 4, 5, 6])
         as_eq = rng.choice([False, True])
         e = a * (h * h + k * k - r * r)
-        # Keep inputs where the affected release does not raise GeometryError (h^2 + k^2 - e >= 0)
+        # Keep inputs where the affected release does not raise GeometryError.
         if h * h + k * k - e >= 0:
             return {"a": a, "h": h, "k": k, "r": r, "as_eq": as_eq}
 
@@ -21,7 +22,7 @@ def applies(p):
 
 
 def workaround(p):
-    from sympy import Eq, expand, symbols
+    from sympy import Eq, Float, Rational, expand, symbols
     from sympy.geometry import Circle
 
     x, y = symbols("x y")
@@ -34,4 +35,7 @@ def workaround(p):
     else:
         expr = poly
     coeff = expr.coeff(x, 2)
-    return float(Circle(expand(expr / coeff)).radius)
+    if isinstance(coeff, Float):
+        coeff = Rational(str(coeff))
+    c = Circle(expand(expr / coeff))
+    return float(getattr(c, "radius", 0))
