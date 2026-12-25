@@ -113,10 +113,15 @@ def short(path: str) -> str:
     return ".".join([parts[0], *(p for p in parts[1:] if p not in SKIP and not p.startswith("_") or p.startswith("__"))])
 
 
+# Modules that have functions of the same name as their parent package: scipy.stats.mstats.pearsonr is not
+# scipy.stats.pearsonr, numpy.ma.median is not numpy.median.
+APART = {"mstats", "sparse", "ma", "char", "strings", "random", "fftpack", "testing", "ndimage", "polynomial"}
+
+
 def same_callable(symbol: str, path: str) -> bool:
     """True if the two dotted names can mean the same callable, allowing for re-exports: statsmodels.api.stats.f, ..."""
     a, b = short(symbol).split("."), short(path).split(".")
-    if a[0] != b[0] or a[-1] != b[-1]:
+    if a[0] != b[0] or a[-1] != b[-1] or APART & set(a) != APART & set(b):
         return False
     a, b = sorted((a, b), key=len)
     rest = iter(b)
@@ -273,6 +278,9 @@ class Inference:
             return frozenset({"polars.Expr"})
         if top == "sympy":
             return frozenset({"sympy.Expr"})
+        if top == "scipy" and (re.fullmatch(r"(bsr|coo|csc|csr|dia|dok|lil)_(matrix|array)", name)      # classes in lower case
+                               or len(parts) == 3 and parts[1] == "stats"):                             # frozen distributions
+            return frozenset({s})
         if top == "numpy" and len(parts) == 2:
             return frozenset({"numpy.ndarray"})
         if top == "networkx" and name.endswith("_graph"):
