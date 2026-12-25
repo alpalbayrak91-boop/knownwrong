@@ -43,10 +43,12 @@ evidence, `run ID` runs that evidence again on your machine.
 
 ## Status
 
-**Being built, not announced.** Many entries still have known faults, and no human expert has audited them yet.
-Two AI audits of random samples are in [audits/](audits/README.md): one rejected 9 of 60 entries, the other 2 of 50, and it
-wanted corrections in 42 more. On the 11 entries that both saw, they gave the same verdict twice. So treat a finding as
-a pointer to the upstream report, which every entry links, and read that before you change a result.
+**Being built, not announced.** Two AI audits of random samples on 23 December ([audits/](audits/README.md)) rejected 9 of 60
+and 2 of 50 entries, and asked for corrections in 42 of the 50 (on the 11 entries that both saw, they gave the same verdict
+twice). Since then every condition and workaround has been rewritten as code, tested on random inputs and corrected where it
+broke, and a new independent two-auditor sample ([audits/PROTOCOL.md](audits/PROTOCOL.md)) is under way; no human expert has
+audited the entries yet. Treat a finding as a pointer to the upstream report, which every entry links, and read that before
+you change a result.
 
 `uv run knownwrong stats` prints the current counts: entries, releases tested, open points and audits. Any number we
 state about this project should come out of that command.
