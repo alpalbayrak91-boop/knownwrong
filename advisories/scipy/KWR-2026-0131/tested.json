@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.6.3",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 72
+    },
+    "other": {
+     "right": 328
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 72
+   },
+   "wrong_without_warning": 72
+  },
+  "example": {
+   "ok": true,
+   "output": "[1.]\n"
+  }
+ },
+ "fixed": {
+  "version": "1.7.0",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 72
+    },
+    "other": {
+     "right": 328
+    }
+   },
+   "python": "3.9.25",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "[-1.0, 0.0]",
+     "observed": "[-1.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'rows': [[2, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], 'k': -1, 'dtype': 'int32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[-1.0, 0.0]",
+     "observed": "[-1.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'rows': [[-1, 0, 0], [5, 0, 0]], 'k': 0, 'dtype': 'int32'}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 5.0, 0.0]",
+     "observed": "[0.0, 5.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 0, 0], [0, 5, 0], [0, 0, 0]], 'k': 0, 'dtype': 'int64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[5.0, 0.0]",
+     "observed": "[5.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'rows': [[5, 0], [2, 0]], 'k': 0, 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[5.0, 0.0]",
+     "observed": "[5.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'rows': [[0, 0, 0], [5, 0, 0], [-1, 0, 0]], 'k': -1, 'dtype': 'float64'}"
+    },
+    {
+     "applies": true,
+     "expected": "[2.0, 0.0]",
+     "observed": "[2.0, 0.0]",
+     "outcome": "right",
+     "payload": "{'rows': [[1, 0, 0, 0, 0], [-1, 0, 0, 0, 0], [2, 0, 0, 0, 0], [5, 0, 0, 0, 0]], 'k': -2, 'dtype': 'float32'}"
+    }
+   ],
+   "workaround": {
+    "right": 72
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "[1. 0.]\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743690911"
+}

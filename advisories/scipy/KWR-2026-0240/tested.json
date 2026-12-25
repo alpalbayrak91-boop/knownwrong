@@ -1,0 +1,98 @@
+{
+ "affected": {
+  "version": "1.10.1",
+  "verdict": "affected",
+  "rule": {
+   "condition": {
+    "applies": {
+     "wrong": 87
+    },
+    "other": {
+     "right": 313
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [],
+   "workaround": {
+    "right": 87
+   },
+   "wrong_without_warning": 87
+  },
+  "example": {
+   "ok": true,
+   "output": "2\n"
+  }
+ },
+ "fixed": {
+  "version": "1.11.1",
+  "verdict": "fixed",
+  "rule": {
+   "condition": {
+    "applies": {
+     "right": 87
+    },
+    "other": {
+     "right": 313
+    }
+   },
+   "python": "3.11.18",
+   "seed": 1,
+   "tested": 400,
+   "unexpected": [
+    {
+     "applies": true,
+     "expected": "3",
+     "observed": "3",
+     "outcome": "right",
+     "payload": "{'fmt': 'csc_matrix', 'rows': [0, 0, 0, 1, 1, 1, 2, 2, 2], 'cols': [0, 1, 2, 0, 1, 2, 0, 1, 2], 'data': [-2.0, -2.0, -3.0, -1.0, -3.0, -3.0, -3.0, -3.0, -2.0], 'shape': [3, 3], 'op': 'argmax'}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'fmt': 'csc_matrix', 'rows': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'cols': [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2], 'data': [1.0, 1.0, 3.0, -2.0, -1.0, 2.0, 3.0, 3.0, 3.0, -1.0, -3.0, 1.0], 'shape': [4, 3], 'op': 'argmax'}"
+    },
+    {
+     "applies": true,
+     "expected": "4",
+     "observed": "4",
+     "outcome": "right",
+     "payload": "{'fmt': 'csc_matrix', 'rows': [0, 0, 1, 1, 2, 2, 3, 3], 'cols': [0, 1, 0, 1, 0, 1, 0, 1], 'data': [-3.0, -2.0, -2.0, -2.0, -1.0, -2.0, -3.0, -1.0], 'shape': [4, 2], 'op': 'argmax'}"
+    },
+    {
+     "applies": true,
+     "expected": "2",
+     "observed": "2",
+     "outcome": "right",
+     "payload": "{'fmt': 'csr_matrix', 'rows': [0, 0, 0, 1, 1, 1, 2, 2, 2], 'cols': [0, 1, 2, 0, 1, 2, 0, 1, 2], 'data': [-2.0, -1.0, -3.0, -1.0, -3.0, 1.0, -3.0, 3.0, 2.0], 'shape': [3, 3], 'op': 'argmin'}"
+    },
+    {
+     "applies": true,
+     "expected": "1",
+     "observed": "1",
+     "outcome": "right",
+     "payload": "{'fmt': 'csc_matrix', 'rows': [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3], 'cols': [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], 'data': [2.0, 1.0, 3.0, 1.0, 2.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 1.0, 1.0, 1.0, 1.0, 2.0], 'shape': [4, 4], 'op': 'argmin'}"
+    },
+    {
+     "applies": true,
+     "expected": "6",
+     "observed": "6",
+     "outcome": "right",
+     "payload": "{'fmt': 'csr_matrix', 'rows': [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3], 'cols': [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], 'data': [2.0, 2.0, 3.0, 3.0, 3.0, 2.0, 1.0, 3.0, 3.0, 1.0, 1.0, 2.0, 1.0, 2.0, 1.0, 2.0], 'shape': [4, 4], 'op': 'argmin'}"
+    }
+   ],
+   "workaround": {
+    "right": 87
+   },
+   "wrong_without_warning": 0
+  },
+  "example": {
+   "ok": true,
+   "output": "1\n"
+  }
+ },
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743690911"
+}
