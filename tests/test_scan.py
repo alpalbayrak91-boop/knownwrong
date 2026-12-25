@@ -35,7 +35,7 @@ def test_affects(advisory, version, affected):
     ("import scipy.stats\nscipy.stats.pearson3.cdf(0, -1)", "likely"),
     ("from scipy.stats import norm\nnorm.cdf(0)", "installed"),
     ("from scipy import stats\nd = stats.pearson3\nd.cdf(0, -1)", "maybe"),
-    ("from scipy import stats\nd = stats.pearson3(1)\nd.cdf(0, -1)", "maybe"),
+    ("from scipy import stats\nd = stats.pearson3(1)\nd.cdf(0, -1)", "likely"),
     ("import numpy\nx.cdf(0)", "installed"),
 ])
 def test_levels(advisory, tmp_path, code, level):
@@ -130,6 +130,9 @@ def test_shipped_advisories_are_valid():
     ("polars.LazyFrame.head", "pl.DataFrame(d).lazy().filter(c).head(3)", "likely"),
     ("polars.LazyFrame.head", "pl.DataFrame(d).head(3)", "installed"),
     ("pandas.DataFrame", "pd.DataFrame(m)", "likely"),
+    ("scipy.sparse.csc_matrix.argmin", "sp.csc_matrix(m).argmin()", "likely"),
+    ("scipy.stats.truncnorm.var", "st.truncnorm(a, b).var()", "likely"),
+    ("scipy.stats.truncnorm.var", "st.norm(a, b).var()", "installed"),
     ("statsmodels.discrete.discrete_model.MultinomialResults.wald_test", "sm.MNLogit(y, x).fit(disp=0).wald_test(r)", "likely"),
     ("pandas.DataFrame.loc.__setitem__", "df = pd.read_csv(f)\ndf.loc[m, 'a'] = 1", "likely"),
     ("pandas.DataFrame.loc.__setitem__", "df = pd.read_csv(f)\ndf['a'] = df.loc[m, 'b']", "installed"),
@@ -139,7 +142,8 @@ def test_shipped_advisories_are_valid():
 ])
 def test_receiver_types(advisory, symbol, code, level):
     from dataclasses import replace
-    head = "import pandas as pd, polars as pl, statsmodels.api as sm\nfrom sklearn.model_selection import StratifiedGroupKFold\n"
+    head = "import pandas as pd, polars as pl, statsmodels.api as sm, scipy.sparse as sp, scipy.stats as st\n"
+    head += "from sklearn.model_selection import StratifiedGroupKFold\n"
     packages, calls = scan.calls_in(head + code.replace("{0}", symbol.split(".")[-2]), "x.py")
     assert scan.match(replace(advisory, symbols=(symbol,)), packages, calls)[0] == level
 
@@ -148,7 +152,8 @@ def test_receiver_types(advisory, symbol, code, level):
     ("statsmodels.stats.proportion.proportions_ztest", "statsmodels.api.stats.proportions_ztest", True),
     ("pandas.core.window.rolling.Rolling.sum", "pandas.Rolling.sum", True),
     ("scipy.signal.resample", "scipy.stats.resample", False), ("numpy.mean", "scipy.mean", False),
-    ("scipy.stats.pearson3.cdf", "scipy.stats.norm.cdf", False), ("pandas.merge", "pandas.concat", False),
+    ("scipy.stats.pearson3.cdf", "scipy.stats.norm.cdf", False), ("scipy.stats.mstats.pearsonr", "scipy.stats.pearsonr", False),
+    ("numpy.ma.median", "numpy.median", False), ("pandas.merge", "pandas.concat", False),
 ])
 def test_re_exports(a, b, same):
     from knownwrong.infer import same_callable
