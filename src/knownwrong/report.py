@@ -42,7 +42,7 @@ def stats(advisories: list[Advisory]) -> dict:
 def audits(folder: Path) -> tuple[dict[str, dict[str, int]], dict]:
     """Verdict counts per audit, and how often the audits agree on entries that more than one of them saw."""
     seen: dict[str, dict[str, str]] = {}
-    for f in sorted(folder.glob("*.csv")):
+    for f in sorted(x for x in folder.glob("*.csv") if not x.stem.endswith("-sample")):
         with f.open(newline="") as h:
             seen[f.stem] = {r["id"]: r["verdict"] for r in csv.DictReader(h)}
     counts = {name: dict(sorted(Counter(v.values()).items())) for name, v in seen.items()}

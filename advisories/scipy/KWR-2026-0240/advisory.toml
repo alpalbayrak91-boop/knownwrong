@@ -1,12 +1,26 @@
 id = "KWR-2026-0240"
 package = "scipy"
-title = "csc_matrix.argmin/argmax return a data-array position instead of the flat index on full matrices"
-symbols = ["scipy.sparse.csc_matrix.argmin", "scipy.sparse.csc_matrix.argmax"]
-condition = "With axis=None, the matrix is structurally full (nnz == nrows * ncols) and the selected extremum is nonnegative for argmin or nonpositive for argmax. If its CSC data offset differs from its row-major flat index, as in these unique-extremum cases, the full-matrix shortcut wrongly returns the data offset."
-consequence = "The returned integer is a valid-looking index, so code that selects or reports the extremal cell can silently use the wrong row and column."
-workaround = "Use m.toarray().argmin() or m.toarray().argmax() on an affected release."
+title = "Sparse compressed matrix/array argmin and argmax return wrong flat index with axis=None"
+symbols = [
+    "scipy.sparse.csc_matrix.argmin",
+    "scipy.sparse.csc_matrix.argmax",
+    "scipy.sparse.csr_matrix.argmin",
+    "scipy.sparse.csr_matrix.argmax",
+    "scipy.sparse.bsr_matrix.argmin",
+    "scipy.sparse.bsr_matrix.argmax",
+    "scipy.sparse.csc_array.argmin",
+    "scipy.sparse.csc_array.argmax",
+    "scipy.sparse.csr_array.argmin",
+    "scipy.sparse.csr_array.argmax",
+    "scipy.sparse.bsr_array.argmin",
+    "scipy.sparse.bsr_array.argmax",
+]
+condition = "Calling argmin() or argmax() with axis=None on a csc/csr/bsr matrix or array where either (a) all entries are stored and the extremum is nonnegative (argmin) or nonpositive (argmax) with a data-array offset differing from its row-major flat index, or (b) multiple entries tie for the extremum and column-major tie-breaking selects a different cell than row-major order, or (c) implicit zero is the extremum and _find_missing_index scans column-major flat indices."
+consequence = "The returned integer is a valid-looking flat index that points to the wrong row and column without raising any error or warning."
+workaround = "Convert to a dense array and call m.toarray().argmin() or m.toarray().argmax() (or upgrade to SciPy 1.11.1)."
+limits = "sample() tests csc_matrix, csr_matrix, csc_array, and csr_array across full and sparse matrices with and without ties; bsr_matrix and bsr_array are affected by the same _data._arg_min_or_max path (verified with probe) but their automatic block-zero padding is not modeled in applies()."
 kind = "wrong rows or labels"
-typical = "rare"
+typical = "some"
 issue = "https://github.com/scipy/scipy/issues/16929"
 fixes = ["https://github.com/scipy/scipy/pull/16936"]
 reported = 2022-08-30

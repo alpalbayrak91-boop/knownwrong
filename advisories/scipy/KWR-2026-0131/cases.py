@@ -4,31 +4,33 @@
 def cases():
     return [
         ("2x4, k=0, one stored column", True,
-         {"rows": [[1, 0, 0, 0], [0, 0, 0, 0]], "k": 0}),
+         {"rows": [[1, 0, 0, 0], [0, 0, 0, 0]], "k": 0, "dtype": "float64"}),
         ("3x5, k=0, two stored columns", True,
          {"rows": [[1, 0, 0, 0, 0], [0, 2, 0, 0, 0],
-                   [0, 0, 0, 0, 0]], "k": 0}),
+                   [0, 0, 0, 0, 0]], "k": 0, "dtype": "float64"}),
         ("2x4, k=1, storage ends before the diagonal", True,
-         {"rows": [[1, 2, 0, 0], [0, 0, 0, 0]], "k": 1}),
+         {"rows": [[1, 2, 0, 0], [0, 0, 0, 0]], "k": 1, "dtype": "int64"}),
+        ("4x4, k=-1, negative offset also truncated", True,
+         {"rows": [[0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+          "k": -1, "dtype": "float64"}),
         ("2x4, k=0, an off-diagonal nonzero widens storage enough", False,
-         {"rows": [[1, 5, 0, 0], [0, 0, 0, 0]], "k": 0}),
+         {"rows": [[1, 5, 0, 0], [0, 0, 0, 0]], "k": 0, "dtype": "float64"}),
         ("3x5, k=0, an off-diagonal nonzero widens storage enough", False,
          {"rows": [[1, 0, 4, 0, 0], [0, 2, 0, 0, 0],
-                   [0, 0, 0, 0, 0]], "k": 0}),
+                   [0, 0, 0, 0, 0]], "k": 0, "dtype": "float64"}),
         ("2x4, k=1, an off-diagonal nonzero widens storage enough", False,
-         {"rows": [[1, 2, 4, 0], [0, 0, 0, 0]], "k": 1}),
+         {"rows": [[1, 2, 4, 0], [0, 0, 0, 0]], "k": 1, "dtype": "int64"}),
     ]
 
 
 def observed(p):
+    import numpy as np
     from scipy.sparse import dia_matrix
-    return dia_matrix(p["rows"]).diagonal(p["k"]).tolist()
+    arr = np.asarray(p["rows"], dtype=p.get("dtype", "float64"))
+    return [float(v) for v in dia_matrix(arr).diagonal(p["k"]).tolist()]
 
 
 def expected(p):
-    # diagonal(k) returns the kth diagonal: A[i, i + k] for every valid i.
-    # Unstored sparse entries are zero, so narrow internal storage must not
-    # shorten the result or omit the diagonal's trailing zeros.
     rows = p["rows"]
     k = p["k"]
     nrows = len(rows)
@@ -37,5 +39,5 @@ def expected(p):
     for i in range(nrows):
         j = i + k
         if 0 <= j < ncols:
-            out.append(rows[i][j])
+            out.append(float(rows[i][j]))
     return out
