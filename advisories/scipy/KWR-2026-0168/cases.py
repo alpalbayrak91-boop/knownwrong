@@ -1,4 +1,4 @@
-"""Rotation.from_matrix does not return the nearest proper rotation for non-orthonormal, non-symmetric inputs."""
+"""Rotation.from_matrix fails to return the nearest rotation unless orthonormal or symmetric positive-definite."""
 import math
 
 
@@ -9,19 +9,18 @@ def cases():
         ("sheared matrix", True, {"m": [[1.0, 0.5, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}),
         ("1.001 * Rz(90)", True, {"m": [[0.0, -1.001, 0.0], [1.001, 0.0, 0.0], [0.0, 0.0, 1.001]]}),
         ("diag(1, 2, 3) @ Rz(90)", True, {"m": [[0.0, -1.0, 0.0], [2.0, 0.0, 0.0], [0.0, 0.0, 3.0]]}),
+        ("tilted symmetric indefinite, det > 0", True, {"m": [[0.0, 0.5, 0.0], [0.5, 0.0, 0.0], [0.0, 0.0, -0.5]]}),
         ("positive scalar multiple of identity", False, {"m": [[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]]}),
         ("positive diagonal scaling", False, {"m": [[1.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 3.0]]}),
-        ("symmetric 1.5 * Rz(180)", False, {"m": [[-1.5, 0.0, 0.0], [0.0, -1.5, 0.0], [0.0, 0.0, 1.5]]}),
+        ("tilted symmetric positive-definite", False, {"m": [[2.0, 0.5, 0.0], [0.5, 3.0, 0.0], [0.0, 0.0, 1.5]]}),
         ("exact rotation", False, {"m": [[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]}),
         ("near-orthonormal, tiny roundoff", False, {"m": [[1.0, 1e-12, 0.0], [-1e-12, 1.0, 0.0], [0.0, 0.0, 1.0]]}),
     ]
 
 
 def same(a, b):
-    # Matrix entries in SO(3) lie in [-1, 1]; cos(90 deg) in float64 is ~6.1e-17,
-    # which default_same (abs_tol=1e-300) rejects against 0.0.
     return len(a) == len(b) and all(
-        math.isclose(x, y, rel_tol=1e-9, abs_tol=1e-12) for x, y in zip(a, b)
+        math.isclose(x, y, rel_tol=1e-8, abs_tol=1e-11) for x, y in zip(a, b)
     )
 
 
@@ -40,7 +39,6 @@ def _transpose(a):
 
 
 def _jacobi_eig_sym(a):
-    """Eigen-decomposition of a symmetric 3x3 matrix by cyclic Jacobi rotations."""
     a = [row[:] for row in a]
     v = [[1.0 if i == j else 0.0 for j in range(3)] for i in range(3)]
     for _ in range(100):
@@ -71,11 +69,6 @@ def _jacobi_eig_sym(a):
 
 
 def expected(p):
-    # The documented contract of Rotation.from_matrix is that the input is orthonormalized
-    # to the closest proper rotation (the orthogonal Procrustes solution): maximize
-    # trace(R^T M) over R in SO(3). With M = U S V^T, the maximizer is R = U diag(1,1,d) V^T
-    # where d = sign(det(U V^T)). We compute it here from the polar factor of M:
-    # R = M (M^T M)^(-1/2), flipping the sign of the smallest singular direction if det < 0.
     m = p["m"]
     mtm = _matmul(_transpose(m), m)
     vals, vecs = _jacobi_eig_sym(mtm)

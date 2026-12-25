@@ -1,10 +1,11 @@
 id = "KWR-2026-0171"
 package = "scipy"
-title = "scipy.stats.levene and fligner with center='trimmed' run the whole test on the trimmed samples"
+title = "scipy.stats.levene and fligner with center='trimmed' drop trimmed tail values from the test"
 symbols = ["scipy.stats.levene", "scipy.stats.fligner"]
-condition = "center='trimmed' and at least one sample has int(proportiontocut * n) of 1 or more, so that observations are cut. The default proportiontocut=0.05 cuts nothing below 20 observations. Affected releases drop the cut observations from the whole test, not just from each center."
-consequence = "The statistic, the degrees of freedom and the p-value belong to the trimmed samples. The p-value can land on the other side of 0.05, with no warning. With extreme cuts levene also warns of a division by zero."
-workaround = "For levene, pass the absolute deviations of each full sample from its scipy.stats.trim_mean (same proportiontocut) to scipy.stats.f_oneway. For fligner, rank all such deviations together and use normal scores of the ranks, as in the Fligner-Killeen formula."
+condition = "center='trimmed' and at least one group has proportiontocut * n >= 1 (after dropping NaNs when nan_policy='omit'), so at least one value is trimmed from each tail. With the default proportiontocut=0.05, any group of 20 or more values is affected."
+consequence = "Instead of only trimming each group to estimate its center, affected releases discard the trimmed tail observations from the entire variance test, changing the statistic, degrees of freedom, and p-value (often crossing 0.05) with no warning."
+workaround = "Drop NaNs first if needed, compute each group's trimmed mean with scipy.stats.trim_mean(group, proportiontocut), take absolute deviations of the full group from that center, and pass those deviations to scipy.stats.f_oneway for levene or apply normal-scored pooled ranks for fligner."
+limits = "When trimming leaves 1 value in a group (or 2 values in every group for levene, whose two deviations from their midpoint are always equal), affected releases emit a division-by-zero RuntimeWarning and return inf or nan."
 keywords = { center = "trimmed" }
 kind = "wrong statistic"
 typical = "rare"

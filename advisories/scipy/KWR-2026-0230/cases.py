@@ -1,37 +1,34 @@
-"""fisher_exact mistakes a near-tie with the mode for an exact tie and returns p=1.0."""
+"""fisher_exact inflates two-sided p-values via a 1e-4 relative tolerance near the mode and in the opposite tail."""
 import math
 
 
 def cases():
-    # For [[a, a], [a-2, a]], the mode is a-1 and
-    # pmf(a) / pmf(a-1) = 1 - 1/a**2. Thus a=200 and a=300 enter
-    # the old 1e-4 shortcut, while a=20 does not.
     return [
-        ("reported issue table", True,
+        ("reported issue table near mode", True,
          {"table": [[345, 455], [260, 345]], "alternative": "two-sided"}),
-        ("near second mode, a=200", True,
+        ("near mode, a=200", True,
          {"table": [[200, 200], [198, 200]], "alternative": "two-sided"}),
-        ("near second mode, a=300", True,
-         {"table": [[300, 300], [298, 300]], "alternative": "two-sided"}),
-        ("same construction but outside the relative tolerance", False,
+        ("opposite-tail near-tie crossing p=0.05 (0.0661 vs 0.0393)", True,
+         {"table": [[72, 10], [67, 2]], "alternative": "two-sided"}),
+        ("opposite-tail near-tie in small tail (0.0225 vs 0.0151)", True,
+         {"table": [[47, 26], [19, 27]], "alternative": "two-sided"}),
+        ("outside the 1e-4 relative tolerance", False,
          {"table": [[20, 20], [18, 20]], "alternative": "two-sided"}),
         ("observed count is exactly the mode", False,
          {"table": [[200, 200], [199, 200]], "alternative": "two-sided"}),
-        ("same affected table, greater tail", False,
-         {"table": [[200, 200], [198, 200]], "alternative": "greater"}),
-        ("same affected table, less tail", False,
-         {"table": [[200, 200], [198, 200]], "alternative": "less"}),
+        ("same affected tail table, greater tail", False,
+         {"table": [[72, 10], [67, 2]], "alternative": "greater"}),
+        ("same affected tail table, less tail", False,
+         {"table": [[72, 10], [67, 2]], "alternative": "less"}),
     ]
 
 
 def expected(p):
-    # With fixed margins, the upper-left count k has probability proportional to
-    # C(n1, k) * C(n2, N-k). The documented two-sided rule sums the probabilities
-    # of tables whose probability is less than or equal to the observed table's.
-    # Integer weights make that comparison exact, including possible ties.
     (a, b), (c, d) = p["table"]
     n1, n2 = a + b, c + d
     N = a + c
+    if n1 == 0 or n2 == 0 or N == 0 or (b + d) == 0:
+        return 1.0
     lo = max(0, N - n2)
     hi = min(n1, N)
     weights = {
@@ -46,8 +43,7 @@ def expected(p):
     else:
         numerator = sum(weights[k] for k in range(lo, a + 1))
 
-    # Vandermonde's identity makes this denominator the sum of all weights.
-    return numerator / math.comb(n1 + n2, N)
+    return min(1.0, numerator / math.comb(n1 + n2, N))
 
 
 def observed(p):

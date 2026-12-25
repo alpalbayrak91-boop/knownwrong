@@ -1,8 +1,9 @@
 """scipy.stats.pearson3: negative skew swaps the tails, and points outside the support give NaN or a bogus density.
 
 Reference values use only the standard library. A Pearson type III variable with zero mean and unit variance and skew g
-is X = sign(g) * (G - a) / sqrt(a), with G ~ Gamma(a) and a = 4 / g**2; the incomplete gamma function is summed in
-decimal arithmetic with 50 digits, so skews down to 0.001 (a = 4 million) are exact enough.
+is X = sign(g) * (G - a) / sqrt(a), with G ~ Gamma(a) and a = 4 / g**2. For |g| >= 0.02 (a <= 10000) the incomplete
+gamma function is summed in 50-digit Decimal arithmetic; for smaller nonzero |g| down to 0.000016 Temme's uniform
+asymptotic expansion gives >13 digits in O(1) operations.
 """
 import math
 from decimal import Decimal, getcontext
@@ -12,7 +13,6 @@ D = Decimal
 
 
 def _lgamma(a):
-    # shift to a >= 40, then Stirling's series
     shift = D(0)
     while a < 40:
         shift += a.ln()
@@ -44,11 +44,37 @@ def _lower(a, x):
     return (a * x.ln() - x - _lgamma(a)).exp() * total
 
 
+def _temme_gamma(a_flt, z_gamma):
+    """Temme (1979) uniform asymptotic expansion for P(a, x), Q(a, x) at large a >= 10000 (x = a + z_gamma * sqrt(a))."""
+    u = z_gamma / math.sqrt(a_flt)
+    if u <= -1.0:
+        return D(0), D(1)
+    if abs(u) < 1e-3:
+        half_eta2 = u * u * (0.5 - u * (1.0 / 3.0 - u * (0.25 - u * (0.2 - u / 6.0))))
+        eta = math.copysign(math.sqrt(2.0 * half_eta2), u)
+        c0 = -1.0 / 3.0 + u / 12.0 - 2.0 * u * u / 45.0 + 7.0 * (u ** 3) / 540.0
+    else:
+        half_eta2 = u - math.log1p(u)
+        eta = math.copysign(math.sqrt(2.0 * half_eta2), u)
+        c0 = 1.0 / u - 1.0 / eta
+    c1 = -1.0 / 540.0 - u / 288.0
+    w = eta * math.sqrt(a_flt / 2.0)
+    rem = math.exp(-a_flt * half_eta2) / math.sqrt(2.0 * math.pi * a_flt) * (c0 + c1 / a_flt)
+    p = max(0.0, min(1.0, 0.5 * math.erfc(-w) - rem))
+    q = max(0.0, min(1.0, 0.5 * math.erfc(w) + rem))
+    return D(p), D(q)
+
+
 def _std(skew, z):
     """(lower tail, upper tail) of the standardized Pearson III variable at z, as Decimals."""
-    if skew == 0:
+    if abs(skew) < 0.000016:
         zf = float(z)
         return D(0.5 * math.erfc(-zf / math.sqrt(2))), D(0.5 * math.erfc(zf / math.sqrt(2)))
+    if abs(skew) < 0.02:
+        a_flt = 4.0 / (skew * skew)
+        zg = float(z) if skew > 0 else -float(z)
+        arg_tail = _temme_gamma(a_flt, zg)
+        return arg_tail if skew > 0 else (arg_tail[1], arg_tail[0])
     a = D(4) / D(skew) ** 2
     root = a.sqrt()
     arg = a + root * z if skew > 0 else a - root * z
@@ -56,24 +82,26 @@ def _std(skew, z):
         arg_tail = (D(0), D(1))
     else:
         p = _lower(a, arg)
-        arg_tail = (p, 1 - p)            # (P(G <= arg), P(G > arg))
-    # skew > 0: cdf = P(a, arg); skew < 0: cdf = Q(a, arg)
+        arg_tail = (p, 1 - p)
     return arg_tail if skew > 0 else (arg_tail[1], arg_tail[0])
 
 
 def _logpdf_std(skew, z):
-    if skew == 0:
+    if abs(skew) < 0.000016:
         return -0.5 * z * z - 0.5 * math.log(2 * math.pi)
     a = D(4) / D(skew) ** 2
     root = a.sqrt()
     arg = a + D(z) * root if skew > 0 else a - D(z) * root
-    if arg <= 0:
+    if arg < 0:
         return -math.inf
+    if arg == 0:
+        if a == 1:
+            return float(root.ln())
+        return math.inf if a < 1 else -math.inf
     return float(root.ln() + (a - 1) * arg.ln() - arg - _lgamma(a))
 
 
 def _logpdf_float(skew, z):
-    # plain floats; adequate for |skew| >= 0.1 (a <= 400)
     a = 4.0 / (skew * skew)
     root = math.sqrt(a)
     arg = a + z * root if skew > 0 else a - z * root
@@ -83,14 +111,17 @@ def _logpdf_float(skew, z):
 
 
 def _entropy_std(skew):
-    if skew == 0:
+    if abs(skew) < 0.000016:
         return 0.5 * math.log(2 * math.pi * math.e)
     a = D(4) / D(skew) ** 2
     return float(a + _lgamma(a) + (1 - a) * _digamma(a) - a.ln() / 2)
 
 
 def _density_integral(skew, lo, hi, weight, steps=2000):
-    # Simpson's rule on the density, for a window that stays away from the end of the support
+    if skew > 0:
+        lo = max(lo, -2.0 / skew + 1e-12)
+    elif skew < 0:
+        hi = min(hi, -2.0 / skew - 1e-12)
     h = (hi - lo) / steps
     num = den = 0.0
     for i in range(steps + 1):
@@ -106,6 +137,7 @@ def cases():
     return [
         ("cdf, skew -2", True, {"func": "cdf", "x": 0.0, "skew": -2.0}),
         ("sf, skew -2", True, {"func": "sf", "x": 0.0, "skew": -2.0}),
+        ("cdf, skew -1.7e-5 (just below -0.000016 transition)", True, {"func": "cdf", "x": 0.5, "skew": -0.000017}),
         ("cdf, skew -1", True, {"func": "cdf", "x": -0.5, "skew": -1.0}),
         ("sf, skew -0.5", True, {"func": "sf", "x": 0.5, "skew": -0.5}),
         ("logcdf, skew -1", True, {"func": "logcdf", "x": 0.5, "skew": -1.0}),
@@ -115,7 +147,10 @@ def cases():
         ("entropy, skew 2", True, {"func": "entropy", "skew": 2.0}),
         ("conditional expectation in a window, skew -1", True,
          {"func": "expect_window", "skew": -1.0, "lo": -0.5, "hi": 0.5}),
+        ("conditional expectation straddling lower support end, skew +1", True,
+         {"func": "expect_window", "skew": 1.0, "lo": -3.0, "hi": 1.0}),
         ("cdf, skew +2", False, {"func": "cdf", "x": 0.0, "skew": 2.0}),
+        ("cdf, positive skew, exact support boundary", False, {"func": "cdf", "x": -2.0, "skew": 1.0}),
         ("sf, skew +1", False, {"func": "sf", "x": 0.5, "skew": 1.0}),
         ("cdf, zero skew is the normal distribution", False, {"func": "cdf", "x": 0.3, "skew": 0.0}),
         ("pdf, negative skew, inside the support", False, {"func": "pdf", "x": 0.2, "skew": -1.0}),
@@ -131,7 +166,6 @@ def observed(p):
     loc, scale = p.get("loc", 0.0), p.get("scale", 1.0)
     if f in ("cdf", "sf", "logcdf", "logsf", "pdf", "logpdf"):
         return float(getattr(pearson3, f)(p["x"], k, loc=loc, scale=scale))
-    # entropy() and expect() integrate numerically; scipy's own quadrature is good to about 1e-5
     if f == "entropy":
         return [float(pearson3.entropy(k, loc=loc, scale=scale)), 1e-4]
     if f == "expect":
@@ -157,14 +191,13 @@ def expected(p):
     if f == "entropy":
         return [_entropy_std(k) + math.log(scale), 1e-4]
     if f == "expect":
-        return [scale * scale + loc * loc, 1e-4]        # mean loc, variance scale**2
+        return [scale * scale + loc * loc, 1e-4]
     if f == "expect_window":
         return [loc + scale * _density_integral(k, p["lo"], p["hi"], lambda z: z), 1e-4]
     raise ValueError(f)
 
 
 def same(a, b):
-    # b is the correct value; the integrated quantities come as [value, relative tolerance]
     tol = 1e-7
     if isinstance(b, list):
         (a, _), (b, tol) = a, b
