@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 318
+     "wrong": 196
     },
     "other": {
-     "right": 82
+     "right": 204
     }
    },
    "python": "3.10.22",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 318
+    "right": 196
    },
-   "wrong_without_warning": 318
+   "wrong_without_warning": 196
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 318
+     "right": 196
     },
     "other": {
-     "right": 82
+     "right": 204
     }
    },
    "python": "3.10.22",
@@ -46,46 +46,46 @@
      "expected": "['0', '0', '0', '0']",
      "observed": "['0', '0', '0', '0']",
      "outcome": "right",
-     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [1, -1, -2, 2], 'init': None}"
+     "payload": "{'fn': 'rsolve', 'c': [-3, -3], 'rhs': [1, 1, 2], 'init': None}"
     },
     {
      "applies": true,
      "expected": "['0', '0', '0', '0']",
      "observed": "['0', '0', '0', '0']",
      "outcome": "right",
-     "payload": "{'fn': 'rsolve_hyper', 'c': [-2, 1], 'rhs': [-2, 1, 1], 'init': None}"
+     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [-2, -1, 0, -2], 'init': None}"
     },
     {
      "applies": true,
      "expected": "['0', '0', '0', '0']",
      "observed": "['0', '0', '0', '0']",
      "outcome": "right",
-     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [-1, 1, -2, -1], 'init': None}"
+     "payload": "{'fn': 'rsolve', 'c': [-4, -3, 1], 'rhs': [-2, 2], 'init': None}"
     },
     {
      "applies": true,
      "expected": "['0', '0', '0', '0']",
      "observed": "['0', '0', '0', '0']",
      "outcome": "right",
-     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [-2, -1, 1], 'init': None}"
+     "payload": "{'fn': 'rsolve', 'c': [6, -5, 1], 'rhs': [1, -2], 'init': None}"
     },
     {
      "applies": true,
      "expected": "['0', '0', '0', '0']",
      "observed": "['0', '0', '0', '0']",
      "outcome": "right",
-     "payload": "{'fn': 'rsolve', 'c': [9, -6, 1], 'rhs': [2, -1], 'init': None}"
+     "payload": "{'fn': 'rsolve', 'c': [-12, -2, 2], 'rhs': [0, 2, 1], 'init': None}"
     },
     {
      "applies": true,
-     "expected": "['0', '0', '0', '0', '0']",
-     "observed": "['0', '0', '0', '0', '0']",
+     "expected": "['0', '0', '0', '0']",
+     "observed": "['0', '0', '0', '0']",
      "outcome": "right",
-     "payload": "{'fn': 'rsolve', 'c': [-3, 1], 'rhs': [2, -2], 'init': [1]}"
+     "payload": "{'fn': 'rsolve', 'c': [-2, 1], 'rhs': [2, -1, 2, 2, -1], 'init': None}"
     }
    ],
    "workaround": {
-    "right": 318
+    "right": 196
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "2**n*C0 + n\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743690911"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51752926643"
 }

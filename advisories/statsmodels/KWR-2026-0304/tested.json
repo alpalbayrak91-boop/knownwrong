@@ -51,35 +51,35 @@
     {
      "applies": true,
      "expected": "1068.85958",
-     "observed": "1068.8595419277422",
+     "observed": "1068.8595418302573",
      "outcome": "right",
      "payload": "{'model': 'holt', 'values': [1052.85958, 1054.85958, 1056.85958, 1058.85958, 1060.85958, 1062.85958, 1064.85958, 1066.85958], 'index': 'ndarray', 'explicit_start': False}"
     },
     {
      "applies": true,
      "expected": "20.878694025000016",
-     "observed": "20.878691236260387",
+     "observed": "20.878691236107045",
      "outcome": "right",
      "payload": "{'model': 'es_mul', 'values': [15.58, 16.359, 17.17695, 18.0358, 18.93759, 19.88447], 'index': 'list', 'explicit_start': False}"
     },
     {
      "applies": true,
      "expected": "1267.76581",
-     "observed": "1267.765786901912",
+     "observed": "1267.7657870302828",
      "outcome": "right",
      "payload": "{'model': 'es_add', 'values': [1232.76581, 1237.76581, 1242.76581, 1247.76581, 1252.76581, 1257.76581, 1262.76581], 'index': 'list', 'explicit_start': False}"
     },
     {
      "applies": true,
      "expected": "-17.567909999999998",
-     "observed": "-17.567906864311826",
+     "observed": "-17.567906862993826",
      "outcome": "right",
      "payload": "{'model': 'holt', 'values': [3.43209, 0.43209, -2.56791, -5.56791, -8.56791, -11.56791, -14.56791], 'index': 'range_series', 'explicit_start': False}"
     },
     {
      "applies": true,
      "expected": "47.98128",
-     "observed": "47.98137500768448",
+     "observed": "47.981375010145456",
      "outcome": "right",
      "payload": "{'model': 'es_add', 'values': [-2.01872, 7.98128, 17.98128, 27.98128, 37.98128], 'index': 'ndarray', 'explicit_start': False}"
     }
@@ -94,5 +94,5 @@
    "output": "predict(): 60.0 start=len: 60.0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743690911"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51752926643"
 }

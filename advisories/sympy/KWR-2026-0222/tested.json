@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 257
+     "right": 182
     },
     "other": {
-     "right": 143
+     "right": 218
     }
    },
    "python": "3.10.22",
@@ -17,31 +17,31 @@
    "unexpected": [
     {
      "applies": true,
-     "expected": "[-0.4472136, 0.0]",
-     "observed": "[-0.4472136, 0.0]",
-     "outcome": "right",
-     "payload": "{'a': 1, 'b': -3, 'c': 1, 'sign': -1}"
-    },
-    {
-     "applies": true,
-     "expected": "[0.0, -0.20851441]",
-     "observed": "[0.0, -0.20851441]",
-     "outcome": "right",
-     "payload": "{'a': 2, 'b': 3, 'c': 4, 'sign': 1}"
-    },
-    {
-     "applies": true,
-     "expected": "[0.0, 0.37796447]",
-     "observed": "[0.0, 0.37796447]",
-     "outcome": "right",
-     "payload": "{'a': 1, 'b': -3, 'c': 4, 'sign': -1}"
-    },
-    {
-     "applies": true,
      "expected": "[-0.1767767, 0.0]",
      "observed": "[-0.1767767, 0.0]",
      "outcome": "right",
-     "payload": "{'a': 1, 'b': -4, 'c': -4, 'sign': -1}"
+     "payload": "{'a': 2, 'b': 4, 'c': -2, 'sign': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.13245324, 0.0]",
+     "observed": "[0.13245324, 0.0]",
+     "outcome": "right",
+     "payload": "{'a': 1, 'b': 5, 'c': -8, 'sign': 1}"
+    },
+    {
+     "applies": true,
+     "expected": "[-0.08838835, 0.0]",
+     "observed": "[-0.08838835, 0.0]",
+     "outcome": "right",
+     "payload": "{'a': -4, 'b': -8, 'c': 4, 'sign': -1}"
+    },
+    {
+     "applies": true,
+     "expected": "[0.0, 0.08838835]",
+     "observed": "[0.0, 0.08838835]",
+     "outcome": "right",
+     "payload": "{'a': 6, 'b': -8, 'c': 8, 'sign': -1}"
     },
     {
      "applies": true,
@@ -52,14 +52,14 @@
     },
     {
      "applies": true,
-     "expected": "[0.0, -0.14586499]",
-     "observed": "[0.0, -0.14586499]",
+     "expected": "[0.12403473, 0.0]",
+     "observed": "[0.12403473, 0.0]",
      "outcome": "right",
-     "payload": "{'a': 3, 'b': -1, 'c': 4, 'sign': 1}"
+     "payload": "{'a': 2, 'b': 1, 'c': -8, 'sign': 1}"
     }
    ],
    "workaround": {
-    "right": 257
+    "right": 182
    },
    "wrong_without_warning": 0
   },
@@ -74,10 +74,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 257
+     "wrong": 182
     },
     "other": {
-     "right": 143
+     "right": 218
     }
    },
    "python": "3.8.20",
@@ -85,14 +85,14 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 257
+    "right": 182
    },
-   "wrong_without_warning": 257
+   "wrong_without_warning": 182
   },
   "example": {
    "ok": true,
    "output": "0\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51743690911"
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51752926643"
 }
