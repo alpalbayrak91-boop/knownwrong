@@ -6,7 +6,7 @@
  "newest_measured": "2.5.5",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
  "releases": {
   "1.17.3": {
    "verdict": "affected",
@@ -362,6 +362,13 @@
   },
   {
    "name": "1-field nested struct containing a 2-element sub-array",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[[100.0, 1.0, 1.0, 2.0, 2.0], [200.0, 5.0, 5.0, 6.0, 6.0]]",
+   "expected": "[[100.0, 1.0, 2.0, 3.0, 4.0], [200.0, 5.0, 6.0, 7.0, 8.0]]"
+  },
+  {
+   "name": "outer struct wrapping an inner 1-D struct sub-array",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[100.0, 1.0, 1.0, 2.0, 2.0], [200.0, 5.0, 5.0, 6.0, 6.0]]",

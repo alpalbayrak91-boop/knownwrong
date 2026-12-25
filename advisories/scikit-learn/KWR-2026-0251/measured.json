@@ -6,150 +6,150 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
  "releases": {
   "0.22": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.22.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.22.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.22.2.post1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.23.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.23.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.23.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.8.20"
   },
   "0.24.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "0.24.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "0.24.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.0.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.9.25"
   },
   "1.0.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.1.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.1.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.1.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.10.22"
   },
   "1.1.3": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.2.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.2.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.2.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.3.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.11.18"
   },
   "1.3.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.3.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.1.post1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.4.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.12.16"
   },
   "1.5.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.6.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.6.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.7.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.7.1": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.13.18"
   },
   "1.7.2": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.8.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.9.0": {
-   "verdict": "affected",
+   "verdict": "partial",
    "python": "3.14.11"
   },
   "1.9.1": {
@@ -164,24 +164,24 @@
  "example_release": "1.9.0",
  "example": [
   {
-   "name": "CSC, fit, positive two-level column",
+   "name": "CSC, fit, zero-subsample collapse (n_rows > subsample * nnz)",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[2.0, 4.0], [0.0, 0.0]]",
    "expected": "[[2.0, 4.0], [5.0, 9.0]]"
   },
   {
-   "name": "CSR, fit_transform, negative column",
+   "name": "CSR, fit_transform, negative column zero collapse",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[[0.0, 1.0], [0.0, 0.0]]",
    "expected": "[[0.0, 1.0], [0.0, 1.0]]"
   },
   {
-   "name": "COO, quantile_transform, three columns",
+   "name": "COO, quantile_transform, undersampled to 1 value (n_rows <= subsample * nnz)",
    "trigger": true,
-   "outcome": "wrong",
-   "observed": "[[0.0, 1.0], [1.0, 1.0], [0.0, 1.0]]",
+   "outcome": "right",
+   "observed": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]",
    "expected": "[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]"
   },
   {
@@ -192,11 +192,11 @@
    "expected": "[[2.0, 4.0], [5.0, 9.0]]"
   },
   {
-   "name": "n_rows equals subsample * nnz (nonempty subsample)",
+   "name": "dense column inside sparse matrix (nnz equals n_rows)",
    "trigger": false,
    "outcome": "right",
-   "observed": "[[2.0, 2.0], [7.0, 7.0]]",
-   "expected": "[[2.0, 2.0], [7.0, 7.0]]"
+   "observed": "[[2.0, 4.0], [5.0, 9.0]]",
+   "expected": "[[2.0, 4.0], [5.0, 9.0]]"
   },
   {
    "name": "implicit zeros retained",

@@ -6,7 +6,7 @@
  "newest_measured": "1.10.0",
  "oldest_is_affected": true,
  "platform": "linux-x86_64",
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51639409229",
+ "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/51713939033",
  "releases": {
   "0.22": {
    "verdict": "affected",
@@ -164,42 +164,42 @@
  "example_release": "0.23.2",
  "example": [
   {
-   "name": "float32, linear, n_components=None, fit_transform",
+   "name": "float32 linear n_components=None fit_transform",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "16",
+   "observed": "13",
    "expected": "3"
   },
   {
-   "name": "float32, precomputed Gram, transform",
+   "name": "float32 precomputed remove_zero_eig=True n_components=6 (n < r + 10)",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "9",
+   "observed": "6",
    "expected": "2"
   },
   {
-   "name": "float32, linear, n_components=8 > rank with remove_zero_eig=True, fit",
+   "name": "float32 linear remove_zero_eig=True transform",
    "trigger": true,
    "outcome": "wrong",
    "observed": "8",
    "expected": "3"
   },
   {
-   "name": "float64, linear, n_components=None",
+   "name": "float64 linear n_components=None",
    "trigger": false,
    "outcome": "right",
    "observed": "3",
    "expected": "3"
   },
   {
-   "name": "float32, explicit n_components <= rank",
+   "name": "float32 linear n_components=2 <= true rank",
    "trigger": false,
    "outcome": "right",
    "observed": "2",
    "expected": "2"
   },
   {
-   "name": "float32, n_components > rank with remove_zero_eig=False",
+   "name": "float32 linear n_components=6 with remove_zero_eig=False",
    "trigger": false,
    "outcome": "right",
    "observed": "6",
