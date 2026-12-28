@@ -21,6 +21,8 @@ from .model import Advisory
 LOCKS = ("uv.lock", "pylock.toml", "poetry.lock", "pdm.lock", "Pipfile.lock", "pixi.lock", "requirements.txt",
          "environment.yml", "environment.yaml")
 SKIP = {".git", ".venv", "venv", "env", "node_modules", "__pycache__", "site-packages", ".tox", ".nox", "build", "dist"}
+_PIN_RE = re.compile(r"^\s*([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?\s*===?\s*(\d[\w.!+]*)(?:\s*(?:;|\Z))")
+_NAME_RE = re.compile(r"^\s*([A-Za-z0-9_.\-]+)")
 
 
 def normalise(name: str) -> str:
@@ -28,6 +30,21 @@ def normalise(name: str) -> str:
 
 
 # ---------------------------------------------------------------- versions
+
+def _pyproject_deps(path: Path) -> tuple[dict[str, str], dict[str, str], set[str]]:
+    d = tomllib.loads(path.read_text(errors="replace"))
+    proj = d.get("project", {})
+    opt = [s for g in proj.get("optional-dependencies", {}).values() if isinstance(g, list) for s in g if isinstance(s, str)]
+    run_specs = [s for s in (*proj.get("dependencies", ()), *opt) if isinstance(s, str)]
+    grp_specs = [s for g in d.get("dependency-groups", {}).values() if isinstance(g, list) for s in g if isinstance(s, str)]
+    run_pins = {normalise(m.group(1)): m.group(2) for s in run_specs if (m := _PIN_RE.match(s))}
+    dev_pins = {
+        normalise(m.group(1)): m.group(2)
+        for s in grp_specs if (m := _PIN_RE.match(s)) and normalise(m.group(1)) not in run_pins
+    }
+    unpinned = {normalise(m.group(1)) for s in run_specs if not _PIN_RE.match(s) and (m := _NAME_RE.match(s))} - set(run_pins)
+    return run_pins, dev_pins, unpinned
+
 
 def versions_from_file(path: Path) -> dict[str, str]:
     text = path.read_text(errors="replace")
@@ -39,15 +56,8 @@ def versions_from_file(path: Path) -> dict[str, str]:
         d = tomllib.loads(text)
         return {normalise(p["name"]): p["version"] for p in d.get("package", d.get("packages", [])) if "version" in p}
     if path.name == "pyproject.toml":
-        d = tomllib.loads(text)
-        proj = d.get("project", {})
-        groups = [*proj.get("optional-dependencies", {}).values(), *d.get("dependency-groups", {}).values()]
-        specs = [*proj.get("dependencies", ()), *(s for g in groups if isinstance(g, list) for s in g if isinstance(s, str))]
-        return {
-            normalise(m.group(1)): m.group(2)
-            for s in specs if isinstance(s, str)
-            and (m := re.match(r"^\s*([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?\s*===?\s*(\d[\w.!+]*)(?:\s*(?:;|\Z))", s))
-        }
+        run_pins, dev_pins, _ = _pyproject_deps(path)
+        return {**dev_pins, **run_pins}
     if path.name == "pixi.lock":
         out = {}
         for m in re.finditer(r"/([A-Za-z0-9_.\-]+?)-(\d[\w.!+]*)-[\w.]+(?:-[\w.]+)*\.(?:whl|conda|tar\.bz2)", text):
@@ -115,8 +125,14 @@ def find_versions(root: Path) -> tuple[dict[str, str], str]:
         for venv in (directory / ".venv", directory / "venv"):
             if py := _env_python(venv):
                 return versions_from_python(py), venv.name
-        if (directory / "pyproject.toml").is_file() and (found := versions_from_file(directory / "pyproject.toml")):
-            return found, "pyproject.toml"
+        if (directory / "pyproject.toml").is_file():
+            run_pins, _, unpinned = _pyproject_deps(directory / "pyproject.toml")
+            if run_pins:
+                if unpinned and (py := active_python()):
+                    env = {k: v for k, v in versions_from_python(py).items() if k in unpinned}
+                    if env:
+                        return {**env, **run_pins}, f"pyproject.toml + {py}"
+                return run_pins, "pyproject.toml"
         if (directory / ".git").exists():
             break
     py = active_python()

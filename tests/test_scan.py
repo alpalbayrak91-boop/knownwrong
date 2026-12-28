@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -84,7 +85,7 @@ def test_notebook(advisory, tmp_path):
     ("Pipfile.lock", '{"default": {"scipy": {"version": "==1.5.4"}}}'),
     ("environment.yml", "dependencies:\n  - scipy=1.5.4=py39h1\n"),
     ("pixi.lock", "- conda: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.5.4-py39h1234_0.conda\n"),
-    ("pyproject.toml", '[project]\nname = "demo"\ndependencies = ["scipy==1.5.4", "numpy>=1.20"]\n'),
+    ("pyproject.toml", '[project]\nname = "demo"\ndependencies = ["scipy==1.5.4"]\n'),
 ])
 def test_lock_formats(tmp_path, name, text):
     (tmp_path / name).write_text(text)
@@ -108,6 +109,61 @@ def test_pyproject_pins_and_venv_precedence(tmp_path):
     (venv_bin / "python").symlink_to(sys.executable)
     _, source = scan.find_versions(tmp_path)
     assert source == ".venv"
+
+
+def test_pyproject_dev_group_pin_does_not_shadow_active_venv_advisory(advisory, tmp_path, monkeypatch, capsys):
+    advisory.path.joinpath("advisory.toml").write_text(
+        'id = "KWR-2026-0001"\npackage = "scipy"\ntitle = "tttttttttttttttttttt"\n'
+        'symbols = ["scipy.stats.pearson3.cdf"]\ncondition = "c"\nconsequence = "e"\n'
+        'kind = "wrong probability"\ntypical = "some"\nissue = "https://x"\nfixes = ["https://y"]\n'
+        'reported = 2020-01-01\nfixed = 2020-02-01\n'
+    )
+    active_venv = tmp_path / "active_venv"
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(active_venv)], check=True)
+    site_pkgs = next(active_venv.rglob("site-packages"))
+    dist_info = site_pkgs / "scipy-1.5.4.dist-info"
+    dist_info.mkdir(parents=True)
+    (dist_info / "METADATA").write_text("Metadata-Version: 2.1\nName: scipy\nVersion: 1.5.4\n")
+
+    proj = tmp_path / "sci_proj"
+    proj.mkdir()
+    pyproject = proj / "pyproject.toml"
+    pyproject.write_text(
+        '[project]\nname = "sci-proj"\nversion = "0.1.0"\n'
+        'dependencies = ["scipy>=1.5"]\n'
+        '[dependency-groups]\ndev = ["ruff==0.14.0"]\n'
+    )
+    (proj / "analysis.py").write_text("from scipy.stats import pearson3\npearson3.cdf(0, -1)\n")
+    monkeypatch.setenv("VIRTUAL_ENV", str(active_venv))
+    db_root = str(advisory.path.parents[1])
+
+    # Taking pins strictly from pyproject.toml alone sees only ruff==0.14.0 (the pre-fix false-negative RC=0)
+    rc_lock_only = cli.main(["--db", db_root, "check", "--lock", str(pyproject), "--json", str(proj)])
+    assert rc_lock_only == 0
+    assert json.loads(capsys.readouterr().out)["findings"] == []
+
+    # Default check with active VIRTUAL_ENV must not let [dependency-groups] shadow unpinned scipy>=1.5
+    rc_active = cli.main(["--db", db_root, "check", "--json", str(proj)])
+    assert rc_active == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["versions_from"] == scan._env_python(active_venv)
+    assert [(f["id"], f["package"], f["version"], f["level"]) for f in payload["findings"]] == [
+        ("KWR-2026-0001", "scipy", "1.5.4", "likely")
+    ]
+
+    # Mixed manifest (one pinned non-scientific runtime dep + unpinned scipy>=1.5) must also backfill scipy from active venv
+    pyproject.write_text(
+        '[project]\nname = "sci-proj"\nversion = "0.1.0"\n'
+        'dependencies = ["requests==2.32.0", "scipy>=1.5"]\n'
+        '[dependency-groups]\ndev = ["ruff==0.14.0"]\n'
+    )
+    rc_mixed = cli.main(["--db", db_root, "check", "--json", str(proj)])
+    assert rc_mixed == 1
+    mixed_payload = json.loads(capsys.readouterr().out)
+    assert mixed_payload["versions_from"] == f"pyproject.toml + {scan._env_python(active_venv)}"
+    assert [(f["id"], f["package"], f["version"], f["level"]) for f in mixed_payload["findings"]] == [
+        ("KWR-2026-0001", "scipy", "1.5.4", "likely")
+    ]
 
 
 def test_active_python_honors_own_venv_and_skips_tool_envs(tmp_path, monkeypatch):
