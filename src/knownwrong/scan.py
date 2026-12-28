@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 import warnings
 from collections.abc import Iterable, Iterator
@@ -37,6 +38,16 @@ def versions_from_file(path: Path) -> dict[str, str]:
     if path.name in ("uv.lock", "poetry.lock", "pdm.lock", "pylock.toml") or path.name.startswith("pylock."):
         d = tomllib.loads(text)
         return {normalise(p["name"]): p["version"] for p in d.get("package", d.get("packages", [])) if "version" in p}
+    if path.name == "pyproject.toml":
+        d = tomllib.loads(text)
+        proj = d.get("project", {})
+        groups = [*proj.get("optional-dependencies", {}).values(), *d.get("dependency-groups", {}).values()]
+        specs = [*proj.get("dependencies", ()), *(s for g in groups if isinstance(g, list) for s in g if isinstance(s, str))]
+        return {
+            normalise(m.group(1)): m.group(2)
+            for s in specs if isinstance(s, str)
+            and (m := re.match(r"^\s*([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?\s*===?\s*(\d[\w.!+]*)(?:\s*(?:;|\Z))", s))
+        }
     if path.name == "pixi.lock":
         out = {}
         for m in re.finditer(r"/([A-Za-z0-9_.\-]+?)-(\d[\w.!+]*)-[\w.]+(?:-[\w.]+)*\.(?:whl|conda|tar\.bz2)", text):
@@ -56,31 +67,58 @@ def versions_from_python(python: str) -> dict[str, str]:
     return {normalise(k): v for k, v in json.loads(r.stdout).items()}
 
 
+def _is_tool_env(prefix: Path) -> bool:
+    """True when running inside an isolated uvx, uv tool, or pipx environment rather than the user's own Python."""
+    resolved = prefix.resolve()
+    if resolved == Path(sys.base_prefix).resolve():
+        return False
+    for var in ("UV_CACHE_DIR", "UV_TOOL_DIR", "PIPX_HOME", "PIPX_LOCAL_VENVS"):
+        if (val := os.environ.get(var)) and resolved.is_relative_to(Path(val).resolve()):
+            return True
+    parts = tuple(p.lower() for p in resolved.parts)
+    return "pipx" in parts or (
+        "uv" in parts
+        and ("archive-v0" in parts or any(parts[i:i + 2] in (("uv", "tools"), ("uv", "cache")) for i in range(len(parts) - 1)))
+    )
+
+
+def _env_python(env_dir: Path) -> str | None:
+    for py in (env_dir / "bin" / "python", env_dir / "Scripts" / "python.exe", env_dir / "python.exe"):
+        if py.exists():
+            return str(py)
+    return None
+
+
 def active_python() -> str | None:
     """The interpreter of the active environment, but never the throwaway one this tool may itself be running in."""
-    own = Path(sys.prefix).resolve()
     for var in ("VIRTUAL_ENV", "CONDA_PREFIX"):
-        if os.environ.get(var) and Path(os.environ[var]).resolve() != own:
-            for py in (Path(os.environ[var], "bin", "python"), Path(os.environ[var], "Scripts", "python.exe"),
-                       Path(os.environ[var], "python.exe")):
-                if py.exists():
-                    return str(py)
+        if (val := os.environ.get(var)) and not _is_tool_env(Path(val)) and (py := _env_python(Path(val))):
+            return py
+    own = Path(sys.prefix).resolve()
+    if not _is_tool_env(own):
+        return sys.executable or shutil.which("python3") or shutil.which("python")
     elsewhere = os.pathsep.join(d for d in os.environ.get("PATH", "").split(os.pathsep)
                                 if d and own not in (Path(d).resolve(), *Path(d).resolve().parents))
     return shutil.which("python3", path=elsewhere) or shutil.which("python", path=elsewhere)
 
 
 def find_versions(root: Path) -> tuple[dict[str, str], str]:
-    """Versions for a project directory: a lock file, else its virtual environment, else the active environment."""
-    for name in LOCKS:
-        if (root / name).is_file():
-            found = versions_from_file(root / name)
-            if found:
+    """Versions for a project directory: a lock file, else its virtual environment, else pyproject pins, else active Python."""
+    base = root.resolve()
+    tmp_root = Path(tempfile.gettempdir()).resolve()
+    for directory in (base, *base.parents):
+        if directory != base and directory == tmp_root:
+            break
+        for name in LOCKS:
+            if (directory / name).is_file() and (found := versions_from_file(directory / name)):
                 return found, name
-    for venv in (root / ".venv", root / "venv"):
-        for py in (venv / "bin" / "python", venv / "Scripts" / "python.exe"):
-            if py.exists():
-                return versions_from_python(str(py)), str(venv.name)
+        for venv in (directory / ".venv", directory / "venv"):
+            if py := _env_python(venv):
+                return versions_from_python(py), venv.name
+        if (directory / "pyproject.toml").is_file() and (found := versions_from_file(directory / "pyproject.toml")):
+            return found, "pyproject.toml"
+        if (directory / ".git").exists():
+            break
     py = active_python()
     return (versions_from_python(py), py) if py else ({}, "")
 

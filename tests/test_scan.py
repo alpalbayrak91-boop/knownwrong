@@ -1,10 +1,11 @@
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
 import pytest
 
-from knownwrong import model, osv, scan
+from knownwrong import cli, model, osv, scan
 
 
 @pytest.fixture
@@ -83,10 +84,76 @@ def test_notebook(advisory, tmp_path):
     ("Pipfile.lock", '{"default": {"scipy": {"version": "==1.5.4"}}}'),
     ("environment.yml", "dependencies:\n  - scipy=1.5.4=py39h1\n"),
     ("pixi.lock", "- conda: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.5.4-py39h1234_0.conda\n"),
+    ("pyproject.toml", '[project]\nname = "demo"\ndependencies = ["scipy==1.5.4", "numpy>=1.20"]\n'),
 ])
 def test_lock_formats(tmp_path, name, text):
     (tmp_path / name).write_text(text)
     assert scan.find_versions(tmp_path) == ({"scipy": "1.5.4"}, name)
+
+
+def test_pyproject_pins_and_venv_precedence(tmp_path):
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(
+        '[project]\nname = "demo"\n'
+        'dependencies = ["scipy==1.5.4", "numpy>=1.20", "scikit-learn==1.0.*", '
+        '"pandas[excel]===1.1.5; python_version >= \'3.11\'"]\n'
+        '[project.optional-dependencies]\nstats = ["statsmodels==0.14.0"]\n'
+        '[dependency-groups]\ndev = [{include-group = "stats"}, "polars==0.20.0", "pytest>=8"]\n'
+    )
+    assert scan.versions_from_file(pyproject) == {
+        "scipy": "1.5.4", "pandas": "1.1.5", "statsmodels": "0.14.0", "polars": "0.20.0"
+    }
+    venv_bin = tmp_path / ".venv" / "bin"
+    venv_bin.mkdir(parents=True)
+    (venv_bin / "python").symlink_to(sys.executable)
+    _, source = scan.find_versions(tmp_path)
+    assert source == ".venv"
+
+
+def test_active_python_honors_own_venv_and_skips_tool_envs(tmp_path, monkeypatch):
+    own_venv = tmp_path / "user_venv"
+    (own_venv / "bin").mkdir(parents=True)
+    (own_venv / "bin" / "python").symlink_to(sys.executable)
+    monkeypatch.setenv("VIRTUAL_ENV", str(own_venv))
+    monkeypatch.setattr(sys, "prefix", str(own_venv))
+    assert scan.active_python() == str(own_venv / "bin" / "python")
+
+    monkeypatch.delenv("VIRTUAL_ENV", raising=False)
+    monkeypatch.delenv("CONDA_PREFIX", raising=False)
+    assert scan._is_tool_env(Path("/home/u/.cache/uv/archive-v0/abc123"))
+    assert scan._is_tool_env(Path("/home/u/.local/share/uv/tools/knownwrong"))
+    assert scan._is_tool_env(Path("/home/u/.local/share/pipx/venvs/knownwrong"))
+    assert not scan._is_tool_env(own_venv)
+    assert scan.active_python() == sys.executable
+
+
+def test_file_target_walks_up_to_enclosing_project_versions(advisory, tmp_path, capsys):
+    advisory.path.joinpath("advisory.toml").write_text(
+        'id = "KWR-2026-0001"\npackage = "scipy"\ntitle = "tttttttttttttttttttt"\n'
+        'symbols = ["scipy.stats.pearson3.cdf"]\ncondition = "c"\nconsequence = "e"\n'
+        'kind = "wrong probability"\ntypical = "some"\nissue = "https://x"\nfixes = ["https://y"]\n'
+        'reported = 2020-01-01\nfixed = 2020-02-01\n'
+    )
+    outer = tmp_path / "outer"
+    sub = outer / "subproj" / "src"
+    sub.mkdir(parents=True)
+    (outer / "uv.lock").write_text('[[package]]\nname = "scipy"\nversion = "1.12.0"\n')
+    (outer / "subproj" / "requirements.txt").write_text("scipy==1.5.4\n")
+    target = sub / "analysis.py"
+    target.write_text("from scipy.stats import pearson3\npearson3.cdf(0, -1)\n")
+    rc = cli.main(["--db", str(advisory.path.parents[1]), "check", "--json", str(target)])
+    assert rc == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["versions_from"] == "requirements.txt"
+    assert [f["id"] for f in payload["findings"] if f["level"] == "likely"] == ["KWR-2026-0001"]
+
+
+def test_run_without_uv_fails_cleanly_before_network(advisory, monkeypatch, capsys):
+    monkeypatch.setenv("PATH", "")
+    rc = cli.main(["--db", str(advisory.path.parents[1]), "run", "KWR-2026-0001"])
+    assert rc == 2
+    err = capsys.readouterr().err
+    assert "requires uv" in err and "Traceback" not in err
 
 
 def test_osv_events(advisory):

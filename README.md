@@ -9,7 +9,8 @@ version you have.
 
 ## Try it
 
-You need [uv](https://docs.astral.sh/uv/). Nothing is installed permanently, and your code is read, not run.
+You need [uv](https://docs.astral.sh/uv/) (and `git` if cloning; or use the tarball URL below in minimal containers
+such as `python:3.11-slim`). Nothing is installed permanently, and your code is read, not run.
 
 ```
 git clone https://github.com/alpalbayrak91-boop/knownwrong && cd knownwrong
@@ -31,15 +32,23 @@ uv run --no-project --python 3.8 --with scipy==1.5.4 python examples/quickstart/
 uv run --no-project --python 3.12 --with scipy python examples/quickstart/analysis.py
 ```
 
-On your own project:
+On your own project (works even without `git` installed):
 
 ```
-uvx --from git+https://github.com/alpalbayrak91-boop/knownwrong knownwrong check .
+uvx --from https://github.com/alpalbayrak91-boop/knownwrong/archive/refs/heads/main.tar.gz knownwrong check .
 ```
 
-It takes the versions from your lock or requirements file, else from the project's `.venv`, else from the environment
-that is active. `check --all` also lists defects in functions you do not seem to call. `show ID` prints one entry with its
-evidence, `run ID` runs that evidence again on your machine.
+Or install directly into an existing Python environment (`python >= 3.11`) with `pip`:
+
+```
+pip install https://github.com/alpalbayrak91-boop/knownwrong/archive/refs/heads/main.tar.gz
+knownwrong check .
+```
+
+It takes the versions from your lock or requirements file, else from the project's `.venv`, else from exact pins in
+`pyproject.toml`, else from the environment that is active. `check --all` also lists defects in functions you do not
+seem to call. `show ID` prints one entry with its evidence, `run ID` runs that evidence again on your machine (requires
+`uv`).
 
 ## Status
 

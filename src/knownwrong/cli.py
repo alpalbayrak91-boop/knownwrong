@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import sys
 import textwrap
 from pathlib import Path
@@ -31,6 +32,13 @@ def fixed_in(a: model.Advisory) -> str:
     return text.format(f"{a.package} {(a.measured or {}).get('first_fixed')}")
 
 
+def _require_uv() -> bool:
+    if shutil.which("uv"):
+        return True
+    print("This command requires uv (https://docs.astral.sh/uv/). Install uv and try again.", file=sys.stderr)
+    return False
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     paths = [Path(p) for p in args.paths or ["."]]
     if args.lock:
@@ -38,7 +46,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     elif args.python:
         versions, source = scan.versions_from_python(args.python), args.python
     else:
-        versions, source = scan.find_versions(paths[0] if paths[0].is_dir() else Path("."))
+        versions, source = scan.find_versions(paths[0] if paths[0].is_dir() else paths[0].parent)
     if not versions:
         print("No versions found. Pass --lock FILE or --python INTERPRETER.", file=sys.stderr)
         return 2
@@ -101,6 +109,8 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 def cmd_run(args: argparse.Namespace) -> int:
     """Re-run the evidence yourself in a throwaway environment."""
+    if not _require_uv():
+        return 2
     a = next((x for x in model.load_all(database(args.db)) if x.id == args.id.upper()), None)
     if not a:
         print(f"unknown advisory {args.id}", file=sys.stderr)
@@ -160,6 +170,8 @@ def cmd_sample(args: argparse.Namespace) -> int:
 
 
 def cmd_measure(args: argparse.Namespace) -> int:
+    if not _require_uv():
+        return 2
     todo = [a for a in model.load_all(database(args.db)) if a.package == args.package and (not args.ids or a.id in args.ids)]
     rels = measure.releases(args.package)
     if args.versions:
@@ -174,6 +186,8 @@ def cmd_measure(args: argparse.Namespace) -> int:
 
 def cmd_test_rules(args: argparse.Namespace) -> int:
     """Test the documented condition, the workaround and the example of each advisory. Writes tested.json next to them."""
+    if not _require_uv():
+        return 2
     todo = [a for a in model.load_all(database(args.db)) if (not args.package or a.package == args.package)
             and (not args.ids or a.id in args.ids)]
     if args.sampler and len(todo) != 1:
@@ -209,6 +223,8 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
 
 def cmd_probe(args: argparse.Namespace) -> int:
     """Compare neighbouring calls on the last affected and the first fixed release."""
+    if not _require_uv():
+        return 2
     a = next((x for x in model.load_all(database(args.db)) if x.id == args.id.upper()), None)
     if not a:
         print(f"unknown advisory {args.id}", file=sys.stderr)
