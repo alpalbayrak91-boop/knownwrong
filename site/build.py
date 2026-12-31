@@ -17,6 +17,7 @@ from knownwrong.cli import SITE, fixed_in
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/alpalbayrak91-boop/knownwrong"
+TARBALL = f"{REPO}/archive/refs/heads/main.tar.gz"
 E = html.escape
 
 CSS = """
@@ -123,7 +124,7 @@ def advisory_page(a: model.Advisory) -> str:
 <h2>Evidence on {E(a.package)} {E(m.get('example_release', m['last_affected']))}</h2>
 <div class="scroll"><table><tr><th>Case</th><th></th><th>Returned</th><th>Correct</th></tr>{rows}</table></div>
 <p class="soft">The correct values are computed with the Python standard library only.</p>
-<p>{' · '.join(links)}</p><pre>uvx knownwrong run {a.id}</pre>""", a.title, 1)
+<p>{' · '.join(links)}</p><pre>uvx --from {TARBALL} knownwrong run {a.id}</pre>""", a.title, 1)
 
 
 def index_page(items: list[model.Advisory], gone: list[model.Advisory]) -> str:
@@ -138,7 +139,7 @@ def index_page(items: list[model.Advisory], gone: list[model.Advisory]) -> str:
 <h1>Released packages that returned a wrong number without an error</h1>
 <p>{len(items)} defects, all acknowledged and fixed by the maintainers. For each one: the exact condition, evidence that runs,
 and the affected releases as measured, not as remembered. {releases:,} release checks so far, all in public logs.</p>
-<pre>uvx knownwrong check .                    # which of these does my code call, in the versions I have?</pre>
+<pre>uvx --from {TARBALL} knownwrong check .   # which of these does my code call, in the versions I have?</pre>
 <div class="bar"><input id="q" type="search" placeholder="Search functions, effects, packages" aria-label="Search">
 <select id="p" aria-label="Package"><option value="">All packages</option>{options}</select></div>
 <div class="scroll"><table id="t"><thead><tr><th>Id</th><th>Package</th><th>What comes out wrong</th><th>Affected</th><th>Fixed in</th></tr></thead>
