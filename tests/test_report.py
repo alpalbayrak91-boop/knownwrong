@@ -1,9 +1,16 @@
 import csv
+import importlib.util
 import json
 import sys
+import tempfile
+import unittest
 from pathlib import Path
 
-from knownwrong import cli, measure, model, report, scan
+_SRC = str(Path(__file__).resolve().parents[1] / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from knownwrong import cli, measure, model, report, scan  # noqa: E402
 
 ROOT = Path(__file__).parents[1]
 
@@ -66,3 +73,24 @@ def test_quickstart_example(capsys):
     assert cli.main(["check", "--json", str(ROOT / "examples" / "quickstart")]) == 1
     found = json.loads(capsys.readouterr().out)["findings"]
     assert [f["id"] for f in found if f["level"] == "likely"] == ["KWR-2026-0001"]
+
+
+def test_site_commands_use_github_tarball(tmp_path):
+    spec = importlib.util.spec_from_file_location("kw_site_build", ROOT / "site" / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main(tmp_path)
+    tarball_cmd = "uvx --from https://github.com/alpalbayrak91-boop/knownwrong/archive/refs/heads/main.tar.gz knownwrong"
+    index_html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    advisory_html = (tmp_path / "KWR-2026-0001" / "index.html").read_text(encoding="utf-8")
+    assert f"{tarball_cmd} check ." in index_html
+    assert f"{tarball_cmd} run KWR-2026-0001" in advisory_html
+    assert "uvx knownwrong " not in index_html
+    assert "uvx knownwrong " not in advisory_html
+
+
+class SiteBuildTests(unittest.TestCase):
+    def test_site_commands_use_github_tarball_under_unittest(self):
+        with tempfile.TemporaryDirectory() as td:
+            test_site_commands_use_github_tarball(Path(td))
+

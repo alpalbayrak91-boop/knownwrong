@@ -6,7 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from knownwrong import cli, model, osv, scan
+_SRC = str(Path(__file__).resolve().parents[1] / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from knownwrong import cli, model, osv, scan  # noqa: E402
 
 
 @pytest.fixture
