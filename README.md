@@ -52,12 +52,13 @@ seem to call. `show ID` prints one entry with its evidence, `run ID` runs that e
 
 ## Status
 
-**Being built, not announced.** Two AI audits of random samples on 23 December ([audits/](audits/README.md)) rejected 9 of 60
-and 2 of 50 entries, and asked for corrections in 42 of the 50 (on the 11 entries that both saw, they gave the same verdict
-twice). Since then every condition and workaround has been rewritten as code, tested on random inputs and corrected where it
-broke, and a new independent two-auditor sample ([audits/PROTOCOL.md](audits/PROTOCOL.md)) is under way; no human expert has
-audited the entries yet. Treat a finding as a pointer to the upstream report, which every entry links, and read that before
-you change a result.
+**Not announced, because it failed its own audit.** After every condition and workaround had been rewritten as code, tested on
+random inputs and attacked by a second author, two AI auditors checked a fresh random sample by rules that were fixed
+beforehand ([audits/PROTOCOL.md](audits/PROTOCOL.md)). At most 6 of 60 entries were allowed to mislead a user. One auditor
+found 24 such entries among the 45 it finished, the other 18 among 36: a workaround that fails in ordinary code, a condition
+that is off for realistic inputs, a sibling function that is missing. They called one entry wrong altogether. So the defects
+listed here are mostly real, but do not rely on the wording of a condition or on a workaround. Read the upstream report,
+which every entry links, before you change a result. No human expert has audited the entries.
 
 `uv run knownwrong stats` prints the current counts: entries, releases tested, open points and audits. Any number we
 state about this project should come out of that command.
