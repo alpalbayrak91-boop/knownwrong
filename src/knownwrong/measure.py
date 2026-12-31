@@ -96,6 +96,8 @@ def releases(package: str) -> list[Release]:
 
 def environment(package: str, rel: Release, extra: Iterable[str], where: Path) -> str | None:
     """Create an environment for one release. Returns an error message, or None on success."""
+    if not shutil.which("uv"):
+        return "uv is not installed (https://docs.astral.sh/uv/)"
     made = subprocess.run(["uv", "venv", "-q", "--python", rel.python, "--managed-python", str(where)],
                           capture_output=True, text=True)
     if made.returncode:
