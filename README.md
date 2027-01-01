@@ -63,7 +63,7 @@ prints one entry with its evidence, and `run ID` runs that evidence again on you
 
 ## Status
 
-**Not announced, pending a fresh independent audit of the narrowed verified core.** On 25 December 2026 two AI auditors
+**Not announced: the narrowed 64-entry core missed the `<= 6 major` audit threshold on 1 January 2027.** On 25 December 2026 two AI auditors
 checked a random sample of the full 311-entry database under fixed rules ([audits/PROTOCOL.md](audits/PROTOCOL.md)):
 at most 6 of 60 entries were allowed to mislead a user, and the auditors found 24 among 45 and 18 among 36
 ([audits/2026-12-25-a.csv](audits/2026-12-25-a.csv), [audits/2026-12-25-b.csv](audits/2026-12-25-b.csv)) due to prose
@@ -80,9 +80,14 @@ Since then:
   alone and runs them differentially against `rule.py` and `cases.py` on real affected wheels, alongside sibling-function
   checks with `knownwrong probe`.
 
-The database remains unannounced (and is not uploaded to PyPI or OSV) until a new blind audit on a fresh random sample
-meets the unchanged [audits/PROTOCOL.md](audits/PROTOCOL.md) threshold. Read the upstream report linked in every entry
-before changing a scientific result. No human domain expert has audited the entries.
+On 1 January 2027 two independent AI audits ran all 60 entries of a fresh random sample of that 64-entry core
+(`seed 20270101`, commit `befba431`) on affected and fixed wheels under [audits/PROTOCOL.md](audits/PROTOCOL.md):
+neither found any `reject` (`0` of `60` in both), confirming all sampled defects upstream, but they found `27` and
+`7` `major` entries ([audits/2027-01-01-a.csv](audits/2027-01-01-a.csv),
+[audits/2027-01-01-b.csv](audits/2027-01-01-b.csv); details in [audits/README.md](audits/README.md)), above the
+`<= 6 major` threshold. The database therefore remains unannounced and is not uploaded to PyPI or OSV. Read the
+upstream report linked in every entry before changing a scientific result. No human domain expert has audited the
+entries.
 
 `uv run knownwrong stats` prints the current counts: verified core and total entries, releases tested, open points and
 past audits. Any number stated about this project comes out of that command.
