@@ -1,7 +1,7 @@
 id = "KWR-2026-0283"
 package = "sympy"
-title = "gcd, Poly.gcd, lcm, and Poly.lcm miscompute polynomials sharing a linear factor (x - r) for r >= 4851"
-symbols = ["sympy.gcd", "sympy.polys.polytools.Poly.gcd", "sympy.lcm", "sympy.polys.polytools.Poly.lcm"]
+title = "gcd, lcm, cofactors, gcd_list, and lcm_list drop shared linear factors (x - r) for r >= 4851"
+symbols = ["sympy.gcd", "sympy.polys.polytools.Poly.gcd", "sympy.lcm", "sympy.polys.polytools.Poly.lcm", "sympy.cofactors", "sympy.polys.polytools.Poly.cofactors", "sympy.gcd_list", "sympy.lcm_list"]
 condition = "Computing gcd, Poly.gcd, lcm, or Poly.lcm of integer polynomials c*(x - r) and c*(x - r)*(a*x + b) in either order when a and b have the same sign, 1 <= abs(b) < abs(a), and integer root r > 0 satisfies 99*isqrt(2*r + 29) <= 2*r (4851..4885 or >= 4901)."
 consequence = "gcd and Poly.gcd drop the shared factor (x - r) and return abs(c), while lcm and Poly.lcm duplicate (x - r) and return degree 3 instead of degree 2."
 workaround = "Compute the integer polynomial GCD g via sympy.gcdex(f, h, x)[2], taking its primitive part with sympy.primitive times gcd(Poly(f, x).content(), Poly(h, x).content()) with positive leading coefficient; for LCM, divide Poly(f * h, x, domain='ZZ') by g."

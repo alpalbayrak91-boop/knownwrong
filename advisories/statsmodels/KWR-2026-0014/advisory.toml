@@ -4,7 +4,7 @@ title = "describe() and Description compute std_err as std/n instead of std/sqrt
 symbols = ["statsmodels.stats.descriptivestats.describe", "statsmodels.stats.descriptivestats.Description"]
 condition = "A numeric column has at least two non-missing values that are not all equal, and 'std_err' or 'ci' is included (both are in the default stats). describe and Description divide std by the non-missing count n instead of sqrt(n), narrowing lower_ci and upper_ci for any alpha or use_t."
 consequence = "An analyst sees a plausible positive standard error that is too small by a factor of sqrt(n), and confidence intervals that are too narrow by the same factor, without any warning."
-workaround = "Compute std_err = std / sqrt(nobs - missing) from the unaffected std, nobs, and missing rows of the returned table, and recompute lower_ci and upper_ci from mean and std_err."
+workaround = "Include 'std', 'nobs', 'missing', and 'mean' in stats when calling describe or Description, compute std_err = std / sqrt(nobs - missing) for n = nobs - missing > 1, and recompute lower_ci and upper_ci as mean +/- q * std_err using scipy.stats.t.ppf(1 - alpha/2, n - 1) when use_t=True or norm.ppf(1 - alpha/2) otherwise."
 kind = "wrong statistic"
 typical = "most"
 verified = true

@@ -61,6 +61,8 @@ def expected(p):
         return min(out)
     if agg in ("max", "arg_max"):
         return max(out)
+    if agg == "arg_sort":
+        return [i for i, _ in sorted(enumerate(out), key=lambda kv: kv[1])]
     if agg == "is_sorted":
         desc = p.get("sort_input") == "desc"
         return out == sorted(out, reverse=desc)
@@ -98,6 +100,8 @@ def observed(p):
     if agg == "arg_max":
         idx = s.arg_max()
         return None if idx is None else s[idx]
+    if agg == "arg_sort":
+        return [int(i) for i in s.arg_sort().to_list()]
     if agg == "is_sorted":
         return s.is_sorted(descending=(sort_input == "desc"))
     return s.sort().to_list()

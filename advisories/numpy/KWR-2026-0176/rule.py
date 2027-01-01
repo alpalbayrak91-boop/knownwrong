@@ -4,7 +4,7 @@ import random
 def sample(rng: random.Random):
     fn = rng.choice(["cov", "corrcoef"])
     dtype = rng.choice(["float64", "float32", "int64"])
-    rowvar = rng.choice([False, False, True])
+    rowvar = rng.choice([False, 0, True, 1])
     ndim = rng.choice([2, 2, 2, 1])
     if ndim == 1:
         k = rng.randint(2, 5)
@@ -27,7 +27,7 @@ def sample(rng: random.Random):
 
 def applies(p):
     data = p["data"]
-    if p["rowvar"] is not False:
+    if bool(p["rowvar"]):
         return False
     if not data or not isinstance(data[0], list):
         return False

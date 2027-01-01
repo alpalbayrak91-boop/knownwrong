@@ -10,6 +10,7 @@ right_by_chance = "Some random seeds draw group permutations that place groups w
 kind = "wrong rows or labels"
 typical = "some"
 verified = true
+params = ["n_splits", "shuffle", "random_state"]
 issue = "https://github.com/scikit-learn/scikit-learn/issues/32478"
 fixes = ["https://github.com/scikit-learn/scikit-learn/pull/32540"]
 reported = 2025-10-11

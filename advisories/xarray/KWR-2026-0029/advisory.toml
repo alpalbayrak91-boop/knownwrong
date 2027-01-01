@@ -1,10 +1,10 @@
 id = "KWR-2026-0029"
 package = "xarray"
-title = "DataArray.mean() overflows on cftime datetimes when the mean offset exceeds 106,751 days"
-symbols = ["xarray.DataArray.mean"]
-condition = "You call mean() on a DataArray of cftime datetimes (in any calendar) whose average offset from the earliest timestamp exceeds 106,751.99 days (about 292.5 years, the 64-bit nanosecond limit)."
+title = "DataArray, Variable, GroupBy, and Coarsen mean() overflow cftime offsets past 106,751 days"
+symbols = ["xarray.DataArray.mean", "xarray.Variable.mean", "xarray.core.groupby.DataArrayGroupBy.mean", "xarray.core.rolling.DataArrayCoarsen.mean"]
+condition = "Calling mean() on cftime datetimes (via DataArray, Variable, DataArrayGroupBy, or DataArrayCoarsen) when any reduced slice's average offset from the array's global earliest timestamp exceeds 106,751.99 days (about 292.5 years, the 64-bit nanosecond limit)."
 consequence = "The returned cftime datetime silently wraps centuries into the past with no warning, corrupting averaged time coordinates or time bounds."
-workaround = "Compute numeric offsets in seconds from the earliest cftime timestamp, average those numbers, and add datetime.timedelta(seconds=mean_offset) back to the earliest timestamp."
+workaround = "Subtract earliest = da.min().item() to obtain float seconds via ((da - earliest) / datetime.timedelta(seconds=1)), average with .mean(dim=...) to preserve dimensions, and add the resulting datetime.timedelta(seconds=...) offsets back to earliest."
 kind = "wrong date or time"
 typical = "rare"
 verified = true

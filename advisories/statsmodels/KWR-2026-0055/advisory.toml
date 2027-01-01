@@ -1,10 +1,10 @@
 id = "KWR-2026-0055"
 package = "statsmodels"
 title = "UECM residuals and residual variance subtract fitted differences from raw levels instead of differences"
-symbols = ["statsmodels.tsa.ardl.UECM.fit", "statsmodels.tsa.ardl.UECM.from_ardl", "statsmodels.tsa.ardl.UECMResults.resid", "statsmodels.tsa.ardl.UECMResults.sigma2"]
-condition = "Fitting any unrestricted error-correction model (UECM, directly or via UECM.from_ardl) and reading resid or sigma2 whenever the lagged dependent series is not all zero."
+symbols = ["statsmodels.tsa.ardl.UECM.fit", "statsmodels.tsa.ardl.UECM.from_ardl", "statsmodels.tsa.ardl.UECMResults.resid", "statsmodels.tsa.ardl.UECMResults.sigma2", "statsmodels.tsa.ardl.UECMResults.scale", "statsmodels.tsa.ardl.UECMResults.ssr", "statsmodels.tsa.ardl.UECMResults.rsquared", "statsmodels.tsa.ardl.UECMResults.fpe", "statsmodels.tsa.ardl.UECMResults.get_prediction", "statsmodels.tsa.ardl.UECMResults.summary", "statsmodels.tsa.ardl.UECMResults.test_heteroskedasticity", "statsmodels.tsa.ardl.UECMResults.test_normality", "statsmodels.tsa.ardl.UECMResults.test_serial_correlation", "statsmodels.tsa.ardl.UECMResults.diagnostic_summary"]
+condition = "Fitting any unrestricted error-correction model (UECM, directly or via UECM.from_ardl) and reading resid, sigma2, or any inherited result property, summary, prediction interval, or residual test when in-sample lagged dependent levels y[start - 1 : -1] are not all zero."
 consequence = "Every residual is shifted by the previous observation of the dependent series, and sigma2 is inflated to the scale of squared levels, silently corrupting residual diagnostics."
-workaround = "Compute residuals from the first difference of the dependent series minus the fitted values: np.diff(y)[-len(res.fittedvalues):] - res.fittedvalues."
+workaround = "Compute true residuals as r = np.diff(y)[-len(res.fittedvalues):] - res.fittedvalues and residual variance sigma2 = float(r @ r) / len(r), and run residual diagnostics directly on r instead of calling UECMResults methods."
 kind = "wrong numeric value"
 typical = "most"
 verified = true

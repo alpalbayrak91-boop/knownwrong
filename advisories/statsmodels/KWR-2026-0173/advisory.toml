@@ -1,10 +1,10 @@
 id = "KWR-2026-0173"
 package = "statsmodels"
-title = "FrankCopula.tau and theta_from_tau lose accuracy or flip sign for small parameter values"
-symbols = ["statsmodels.distributions.copula.archimedean.FrankCopula.tau", "statsmodels.distributions.copula.archimedean.FrankCopula.theta_from_tau"]
-condition = "FrankCopula.tau is called with a nonzero theta between -0.31 and 0.31 (as an argument or in the constructor), or FrankCopula.theta_from_tau is called with a nonzero tau between -0.105 and 0.105."
-consequence = "When modeling weak dependence near independence, Kendall's tau can have the wrong sign or huge magnitude (such as -47.68 instead of 1.11e-5 at theta=0.0001), and theta_from_tau returns distorted dependence parameters."
-workaround = "For theta between -1 and 1, compute tau directly with the polynomial theta/9 - theta**3/900 + theta**5/52920 - theta**7/2721600, and invert that polynomial numerically for theta_from_tau when tau is between -0.11 and 0.11."
+title = "FrankCopula tau, theta_from_tau, and fit_corr_param lose accuracy for small dependence"
+symbols = ["statsmodels.distributions.copula.archimedean.FrankCopula.tau", "statsmodels.distributions.copula.archimedean.FrankCopula.theta_from_tau", "statsmodels.distributions.copula.archimedean.FrankCopula.fit_corr_param"]
+condition = "FrankCopula.tau is called with nonzero theta in [-0.31, 0.31], or FrankCopula.theta_from_tau or FrankCopula.fit_corr_param has nonzero Kendall's tau in [-0.105, 0.105]."
+consequence = "Near independence, Kendall's tau can flip sign or blow up (such as -47.68 instead of 1.11e-5 at theta=0.0001), and theta_from_tau and fit_corr_param return severely distorted copula parameters."
+workaround = "For theta in [-1, 1], evaluate tau via theta/9 - theta**3/900 + theta**5/52920 - theta**7/2721600; for theta_from_tau or fit_corr_param (using scipy.stats.kendalltau(u[:, 0], u[:, 1]).correlation) with tau in [-0.11, 0.11], invert that polynomial numerically."
 limits = "Negative parameters below -1 for theta (or below -0.11 for tau) are excluded from the random test because statsmodels 0.14.0 has a separate bug there where the small-parameter formula is applied to all negative values."
 kind = "wrong statistic"
 typical = "rare"

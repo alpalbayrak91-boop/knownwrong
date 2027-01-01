@@ -5,10 +5,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "wrong": 73
+     "wrong": 76
     },
     "other": {
-     "right": 327
+     "right": 324
     }
    },
    "python": "3.13.18",
@@ -16,9 +16,9 @@
    "tested": 400,
    "unexpected": [],
    "workaround": {
-    "right": 73
+    "right": 76
    },
-   "wrong_without_warning": 73
+   "wrong_without_warning": 76
   },
   "example": {
    "ok": true,
@@ -31,10 +31,10 @@
   "rule": {
    "condition": {
     "applies": {
-     "right": 73
+     "right": 76
     },
     "other": {
-     "right": 327
+     "right": 324
     }
    },
    "python": "3.13.18",
@@ -46,46 +46,46 @@
      "expected": "False",
      "observed": "False",
      "outcome": "right",
-     "payload": "{'values': ['bcceded', 'adbddbc', 'cadeabe'], 'op': 'tail', 'offset': None, 'length': 3, 'agg': 'is_sorted', 'sort_input': 'desc'}"
+     "payload": "{'values': ['ca', 'dddba', 'addea', 'cbeac', 'aa', 'db'], 'op': 'slice', 'offset': 1, 'length': None, 'agg': 'is_sorted', 'sort_input': 'desc'}"
     },
     {
      "applies": true,
-     "expected": "['', 'da', 'e']",
-     "observed": "['', 'da', 'e']",
+     "expected": "'ded'",
+     "observed": "'ded'",
      "outcome": "right",
-     "payload": "{'values': ['e', '', 'ecda'], 'op': 'slice', 'offset': -2, 'length': None, 'agg': 'sort', 'sort_input': 'desc'}"
+     "payload": "{'values': ['bcceded', 'adbddbc', 'cadeabe'], 'op': 'tail', 'offset': None, 'length': 3, 'agg': 'arg_max', 'sort_input': 'desc'}"
     },
     {
      "applies": true,
-     "expected": "'e'",
-     "observed": "'e'",
+     "expected": "[0, 5, 2, 4, 1, 3]",
+     "observed": "[0, 5, 2, 4, 1, 3]",
      "outcome": "right",
-     "payload": "{'values': ['', 'bcab', 'debdadc', 'dacedca'], 'op': 'slice', 'offset': 3, 'length': 1, 'agg': 'arg_max', 'sort_input': 'asc'}"
+     "payload": "{'values': ['aaaa', 'acbca', 'cca', 'bce', 'ccd', 'ddaa'], 'op': 'tail', 'offset': None, 'length': 2, 'agg': 'arg_sort', 'sort_input': 'desc'}"
     },
     {
      "applies": true,
-     "expected": "''",
-     "observed": "''",
+     "expected": "False",
+     "observed": "False",
      "outcome": "right",
-     "payload": "{'values': ['aaca', 'ad', 'ab', 'edb', 'db'], 'op': 'slice', 'offset': 2, 'length': None, 'agg': 'arg_min', 'sort_input': 'asc'}"
+     "payload": "{'values': ['', 'bcab', 'debdadc', 'dacedca'], 'op': 'slice', 'offset': 3, 'length': 1, 'agg': 'is_sorted', 'sort_input': 'asc'}"
     },
     {
      "applies": true,
-     "expected": "'d'",
-     "observed": "'d'",
+     "expected": "[1, 2, 0, 4, 3]",
+     "observed": "[1, 2, 0, 4, 3]",
      "outcome": "right",
-     "payload": "{'values': ['ce', 'ddcd'], 'op': 'slice', 'offset': -1, 'length': 3, 'agg': 'arg_min', 'sort_input': 'asc'}"
+     "payload": "{'values': ['bba', 'decec', 'cabca', 'ac', 'ddcd'], 'op': 'slice', 'offset': -1, 'length': 3, 'agg': 'arg_sort', 'sort_input': 'asc'}"
     },
     {
      "applies": true,
-     "expected": "'ddd'",
-     "observed": "'ddd'",
+     "expected": "['bb', 'de', 'dea', 'e']",
+     "observed": "['bb', 'de', 'dea', 'e']",
      "outcome": "right",
-     "payload": "{'values': ['ccaeb', 'bd', 'ddd', 'bbc', 'eedbd'], 'op': 'tail', 'offset': None, 'length': 3, 'agg': 'arg_max', 'sort_input': 'desc'}"
+     "payload": "{'values': ['bdea', 'ede', 'ae', 'cbb'], 'op': 'slice', 'offset': 1, 'length': None, 'agg': 'sort', 'sort_input': 'desc'}"
     }
    ],
    "workaround": {
-    "right": 73
+    "right": 76
    },
    "wrong_without_warning": 0
   },
@@ -94,5 +94,5 @@
    "output": "min: 100\nsorted: ['100', '500', '900']\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/52096319590"
+ "run": ""
 }

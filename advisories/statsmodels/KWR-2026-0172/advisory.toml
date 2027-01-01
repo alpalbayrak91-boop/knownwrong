@@ -4,7 +4,7 @@ title = "ETSModel applies initial seasonal states in reverse order"
 symbols = ["statsmodels.tsa.exponential_smoothing.ets.ETSModel", "statsmodels.tsa.exponential_smoothing.ets.ETSModel.fit", "statsmodels.tsa.exponential_smoothing.ets.ETSModel.smooth"]
 condition = "Fitting or smoothing a seasonal ETSModel (seasonal='add' or 'mul', seasonal_periods > 1) with initialization_method='known' or 'heuristic' when the initial seasonal pattern is not symmetric (not a palindrome). With initialization_method='estimated', res.initial_seasonal is also reported reversed."
 consequence = "First-cycle fitted values and seasonal states are assigned to the wrong periods, distorting forecasts and seasonal decompositions while fit() and smooth() return normally."
-workaround = "On affected releases (before 0.13.2), pass initial_seasonal[::-1] for initialization_method='known'; for initialization_method='heuristic', read the model's initial_level and initial_seasonal and refit with initialization_method='known' and initial_seasonal=model.initial_seasonal[::-1]."
+workaround = "On affected releases (before 0.13.2), pass initial_seasonal[::-1] for initialization_method='known'; for initialization_method='heuristic', refit with initialization_method='known', initial_level=model.initial_level, initial_seasonal=model.initial_seasonal[::-1], and (when model.has_trend) initial_trend=model.initial_trend."
 limits = "With initialization_method='estimated', fitted values are unaffected while res.initial_seasonal is reversed; random tests check fitted values across known and heuristic initialization."
 kind = "wrong rows or labels"
 typical = "some"
