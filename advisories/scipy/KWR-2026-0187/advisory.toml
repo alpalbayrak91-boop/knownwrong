@@ -2,11 +2,12 @@ id = "KWR-2026-0187"
 package = "scipy"
 title = "scipy.special.hyperu returns huge negative spikes for b=1, small |a|, and small positive x"
 symbols = ["scipy.special.hyperu"]
-condition = "b == 1, non-integer a in (-0.25, 0.3), and x in (0, 1) with x >= a**2 / 2 small enough that the sixth series ratio prod_{k=1..6} ((a + k - 1)**2 / (k * x)) is at least 1e9 (roughly x <= 0.035)."
+condition = "b == 1, non-integer a in (-0.25, 0.3), and x in (0, 1) with 1e-15 <= a**2 / x <= 2, when stepping r_k = r_{k-1} * (a + k - 1)**2 / (k * x) for k = 1..25 until (k > 5 and r_k >= r_{k-1}) or r_k < 1e-15 stops at r_k >= 1e9."
 consequence = "Instead of a smooth positive value near 1, hyperu(a, 1, x) silently returns enormous negative values (for example -1.14e9 instead of 1.459 at a = 0.1, x = 0.01, or -5.49e16 at a = 0.01, x = 1e-4) with no warning."
 workaround = "When b == 1, -0.25 < a < 0.3, and 0 < x < 1, evaluate (x + 1 + 2*a) * hyperu(a + 1, 1, x) - (a + 1)**2 * hyperu(a + 2, 1, x)."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/scipy/scipy/issues/15650"
 fixes = ["https://github.com/scipy/scipy/pull/21495"]
 reported = 2022-02-24

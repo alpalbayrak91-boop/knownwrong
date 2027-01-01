@@ -2,7 +2,7 @@ import random
 
 
 def sample(rng: random.Random):
-    fn = rng.choice(["df.join", "merge", "idx.join"])
+    fn = rng.choice(["df.join", "merge", "df.merge", "idx.join", "df.align", "s.align"])
     how = rng.choice(["left", "right", "inner", "outer"])
     sort = rng.choice([False, True])
     ordered = rng.choice([False, False, False, True])
@@ -107,12 +107,29 @@ def workaround(p):
         res, lidx, ridx = li.join(ri, how=p["how"], return_indexers=True)
         out_l = [str(p["left"][i]) if i != -1 else "nan" for i in (range(len(li)) if lidx is None else lidx)]
         out_r = [str(p["right"][i]) if i != -1 else "nan" for i in (range(len(ri)) if ridx is None else ridx)]
-        return sorted([[str(idx), l, r] for idx, l, r in zip(res.tolist(), out_l, out_r)])
+        return sorted([[str(idx), l_val, r_val] for idx, l_val, r_val in zip(res.tolist(), out_l, out_r)])
 
+    fn = p["fn"]
+    if fn == "s.align":
+        s1 = pd.Series([str(v) for v in p["left"]], index=li)
+        s2 = pd.Series([str(v) for v in p["right"]], index=ri)
+        a1, a2 = s1.align(s2, join=p["how"])
+        return sorted([
+            [str(idx), "nan" if pd.isna(v1) else str(v1), "nan" if pd.isna(v2) else str(v2)]
+            for idx, v1, v2 in zip(a1.index.tolist(), a1.tolist(), a2.tolist())
+        ])
     df1 = pd.DataFrame({"c1": [str(v) for v in p["left"]]}, index=li)
     df2 = pd.DataFrame({"c2": [str(v) for v in p["right"]]}, index=ri)
-    if p["fn"] == "merge":
+    if fn == "df.align":
+        a1, a2 = df1.align(df2, join=p["how"], axis=0)
+        return sorted([
+            [str(idx), "nan" if pd.isna(v1) else str(v1), "nan" if pd.isna(v2) else str(v2)]
+            for idx, v1, v2 in zip(a1.index.tolist(), a1["c1"].tolist(), a2["c2"].tolist())
+        ])
+    if fn == "merge":
         result = pd.merge(df1, df2, left_index=True, right_index=True, how=p["how"], sort=p["sort"])
+    elif fn == "df.merge":
+        result = df1.merge(df2, left_index=True, right_index=True, how=p["how"], sort=p["sort"])
     else:
         result = df1.join(df2, how=p["how"], sort=p["sort"])
     return sorted([[str(idx), "nan" if pd.isna(row["c1"]) else str(row["c1"]),

@@ -354,6 +354,20 @@
    "expected": "1.0"
   },
   {
+   "name": "nanquantile 3-D partial reduction axis=(0,2) with non-leading kept axis",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[100.0, 1.0]",
+   "expected": "[0.0, 1.0]"
+  },
+  {
+   "name": "nanpercentile 3-D partial reduction axis=(0,2) with non-leading kept axis",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[100.0, 1.0]",
+   "expected": "[0.0, 1.0]"
+  },
+  {
    "name": "quantile axis=[0,1] as list, median dominated by bottom row",
    "trigger": true,
    "outcome": "wrong",
@@ -366,6 +380,13 @@
    "outcome": "wrong",
    "observed": "[0.0, 10.0]",
    "expected": "[1.0, 20.0]"
+  },
+  {
+   "name": "nanquantile 2-D full reduction axis=(0,1) flattens weights consistently",
+   "trigger": false,
+   "outcome": "right",
+   "observed": "1.0",
+   "expected": "1.0"
   },
   {
    "name": "quantile axis=None reduces values and weights consistently",

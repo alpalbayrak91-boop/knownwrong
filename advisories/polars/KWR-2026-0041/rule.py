@@ -10,7 +10,7 @@ UNIT_SCALE = {"ms": 10 ** 3, "us": 10 ** 6, "ns": 10 ** 9}
 
 def sample(rng: random.Random):
     kind = rng.choice(["date", "datetime", "duration"])
-    api = rng.choice(["Series", "Expr"])
+    api = rng.choice(["Series", "Expr", "DataFrame", "LazyFrame"])
     n = rng.randint(1, 3)
 
     if kind == "date":

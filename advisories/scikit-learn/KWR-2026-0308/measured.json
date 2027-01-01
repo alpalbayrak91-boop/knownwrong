@@ -167,43 +167,50 @@
    "name": "AIC, shifted response, no intercept",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-37.896103896103895",
-   "expected": "-107.71428571428574"
+   "observed": "[-37.896103896103895, [4.363636363636364], 0.0]",
+   "expected": "[-107.71428571428575, [4.363636363636363], 0.0]"
   },
   {
    "name": "BIC, shifted response, no intercept",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-38.10434442687584",
-   "expected": "-107.92252624505768"
+   "observed": "[-38.10434442687584, [4.363636363636364], 0.0]",
+   "expected": "[-107.9225262450577, [4.363636363636363], 0.0]"
   },
   {
    "name": "AIC, noisy response, intercept fitted",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "-3.8513931888544892",
-   "expected": "-155.5"
+   "observed": "[-3.8513931888544892, [3.0], 5.0]",
+   "expected": "[-155.5, [3.0], 5.0]"
+  },
+  {
+   "name": "AIC, 2 features with normalize=True and positive=True",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[-2.8435325995308993, [1.546428571428572, 0.03920000000000002], 9.771428571428572]",
+   "expected": "[-170.95101417965475, [1.5464285714285713, 0.039200000000000006], 9.771428571428572]"
   },
   {
    "name": "near miss: AIC, equal variance estimates, no intercept",
    "trigger": false,
    "outcome": "right",
-   "observed": "1.0",
-   "expected": "1.0"
+   "observed": "[1.0, [0.0], 0.0]",
+   "expected": "[1.0, [0.0], 0.0]"
   },
   {
    "name": "near miss: BIC, equal variance estimates, no intercept",
    "trigger": false,
    "outcome": "right",
-   "observed": "0.3862943611198908",
-   "expected": "0.3862943611198906"
+   "observed": "[0.3862943611198908, [0.0], 0.0]",
+   "expected": "[0.3862943611198908, [0.0], 0.0]"
   },
   {
    "name": "near miss: BIC, equal variance estimates, intercept fitted",
    "trigger": false,
    "outcome": "right",
-   "observed": "-0.6137056388801092",
-   "expected": "-0.6137056388801094"
+   "observed": "[-0.6137056388801092, [1.0], -1.0]",
+   "expected": "[-0.6137056388801092, [1.0], -1.0]"
   }
  ]
 }

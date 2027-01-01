@@ -3,26 +3,26 @@ import random
 
 
 def _stats(p):
-    x = [row[0] for row in p["X"]]
+    X = p["X"]
     y = p["y"]
     n = len(y)
+    d = len(X[0])
+    fi = p["fit_intercept"]
     positive = p.get("positive", False)
     mean_y = sum(y) / n
     var_y = sum((v - mean_y) ** 2 for v in y) / n
-    if p["fit_intercept"]:
-        mean_x = sum(x) / n
-        xc = [v - mean_x for v in x]
+    if fi:
+        xm = [sum(X[i][j] for i in range(n)) / n for j in range(d)]
+        Xc = [[X[i][j] - xm[j] for j in range(d)] for i in range(n)]
         yc = [v - mean_y for v in y]
-        q = 2
     else:
-        xc = x[:]
+        Xc = [row[:] for row in X]
         yc = y[:]
-        q = 1
-    sxx = sum(v * v for v in xc)
-    sxy = sum(xc[i] * yc[i] for i in range(n))
-    slope = (max(0.0, sxy) / sxx) if positive else (sxy / sxx)
-    rss = sum((yc[i] - slope * xc[i]) ** 2 for i in range(n))
-    return var_y, rss / (n - q), slope
+    sxx = [sum(Xc[i][j] ** 2 for i in range(n)) for j in range(d)]
+    sxy = [sum(Xc[i][j] * yc[i] for i in range(n)) for j in range(d)]
+    slopes = [(max(0.0, sxy[j]) / sxx[j]) if positive else (sxy[j] / sxx[j]) for j in range(d)]
+    rss = sum((yc[i] - sum(Xc[i][j] * slopes[j] for j in range(d))) ** 2 for i in range(n))
+    return var_y, rss / (n - d - int(fi)), slopes
 
 
 def sample(rng: random.Random):
@@ -30,7 +30,7 @@ def sample(rng: random.Random):
     fit_intercept = rng.choice([True, False])
     normalize = rng.choice([False, True]) if fit_intercept else False
     copy_X = rng.choice([True, False])
-    mode = rng.choice(["signal", "signal", "equal_var", "zero_corr", "positive_neg_slope"])
+    mode = rng.choice(["signal_1d", "signal_2d_norm", "equal_var", "zero_corr", "positive_neg_slope"])
 
     if mode == "equal_var":
         positive = rng.choice([False, True])
@@ -65,6 +65,23 @@ def sample(rng: random.Random):
         slope = -rng.uniform(1.2, 4.0)
         ic = rng.uniform(-4.0, 8.0) if fit_intercept else 0.0
         y = [round(ic + slope * X[i][0] + ((-1) ** i) * 0.4, 4) for i in range(n)]
+    elif mode == "signal_2d_norm":
+        positive = rng.choice([False, True])
+        fit_intercept = True
+        normalize = rng.choice([True, True, False])
+        t = [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0]
+        # Quadratic orthogonal polynomial t^2 - 4 has zero mean and zero dot product with t
+        q2 = [v * v - 4.0 for v in t]
+        scale1 = rng.choice([1.0, 2.0])
+        scale2 = rng.choice([20.0, 50.0, 100.0])
+        shift1 = rng.choice([-3.0, 0.0, 5.0])
+        shift2 = rng.choice([10.0, 50.0])
+        X = [[shift1 + scale1 * t[i], shift2 + scale2 * q2[i]] for i in range(7)]
+        b1 = rng.uniform(1.5, 4.0) if positive else rng.choice([-3.0, 2.2, 3.5])
+        b2 = rng.uniform(0.05, 0.2) if positive else rng.choice([-0.15, 0.08, 0.18])
+        ic = rng.uniform(-4.0, 8.0)
+        noise_amp = rng.choice([0.2, 0.5, 1.0])
+        y = [round(ic + b1 * scale1 * t[i] + b2 * scale2 * q2[i] + noise_amp * ((-1) ** i), 4) for i in range(7)]
     else:
         positive = rng.choice([False, True])
         n = rng.randint(5, 12)
@@ -88,8 +105,8 @@ def sample(rng: random.Random):
 
 
 def applies(p):
-    var_y, s2_ols, slope = _stats(p)
-    if abs(slope) <= 1e-12:
+    var_y, s2_ols, slopes = _stats(p)
+    if all(abs(s) <= 1e-12 for s in slopes):
         return False
     scale = max(1.0, abs(var_y), abs(s2_ols))
     return abs(var_y - s2_ols) > 1e-8 * scale
@@ -97,31 +114,38 @@ def applies(p):
 
 def workaround(p):
     import numpy as np
-    from sklearn.linear_model import LassoLars, LinearRegression
+    from scipy.optimize import nnls
+    from sklearn.linear_model import LassoLars
 
     X = np.asarray(p["X"], dtype=float)
     y = np.asarray(p["y"], dtype=float)
     n, d = X.shape
     fi = p["fit_intercept"]
     pos = p.get("positive", False)
-    Xc = X - X.mean(axis=0) if fi else X.copy()
-    yc = y - y.mean() if fi else y.copy()
+    xm = X.mean(axis=0) if fi else np.zeros(d)
+    ym = float(y.mean()) if fi else 0.0
+    Xc = X - xm if fi else X.copy()
+    yc = y - ym if fi else y.copy()
     if fi and p.get("normalize", False):
         norms = np.linalg.norm(Xc, axis=0)
         norms[norms == 0.0] = 1.0
         X_lars = Xc / norms
     else:
+        norms = np.ones(d)
         X_lars = Xc
     model = LassoLars(alpha=0.0, fit_intercept=False, copy_X=True, positive=pos)
     if "normalize" in model.get_params():
         model.set_params(normalize=False)
     model.fit(X_lars, yc)
-    ols = LinearRegression(fit_intercept=False, positive=pos).fit(X_lars, yc)
-    rss_full = float(np.sum((yc - ols.predict(X_lars)) ** 2))
+    beta_ols = nnls(X_lars, yc)[0] if pos else np.linalg.lstsq(X_lars, yc, rcond=None)[0]
+    rss_full = float(np.sum((yc - X_lars @ beta_ols) ** 2))
     noise_var = rss_full / (n - d - int(fi))
     residuals = yc[:, None] - X_lars @ model.coef_path_
     rss = np.sum(residuals ** 2, axis=0)
     df = np.sum(np.abs(model.coef_path_) > np.finfo(float).eps, axis=0)
     K = 2.0 if p["criterion"] == "aic" else math.log(n)
     crit = n * math.log(2.0 * math.pi * noise_var) + rss / noise_var + K * df
-    return float(crit[-1] - crit[0])
+    best = int(np.argmin(crit))
+    coef = model.coef_path_[:, best] / norms
+    ic = float(ym - xm @ coef) if fi else 0.0
+    return [float(crit[-1] - crit[0]), [float(c) for c in coef], ic]

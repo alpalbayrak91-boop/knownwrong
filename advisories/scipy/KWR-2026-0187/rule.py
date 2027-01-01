@@ -41,7 +41,7 @@ def applies(p):
         return False
     if a == int(a) or not (-0.25 < a < 0.3):
         return False
-    if (a * a) / x > 2.0:
+    if (a * a) / x > 2.0 or (a * a) / x < 1e-15:
         return False
     r = 1.0
     r0 = 0.0

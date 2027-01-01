@@ -2,13 +2,14 @@ id = "KWR-2026-0171"
 package = "scipy"
 title = "scipy.stats.levene and fligner with center='trimmed' drop trimmed tail values from the test"
 symbols = ["scipy.stats.levene", "scipy.stats.fligner"]
+keywords = { center = "trimmed" }
 condition = "center='trimmed' and at least one group has proportiontocut * n >= 1 (after dropping NaNs when nan_policy='omit'), so at least one value is trimmed from each tail. With the default proportiontocut=0.05, any group of 20 or more values is affected."
 consequence = "Instead of only trimming each group to estimate its center, affected releases discard the trimmed tail observations from the entire variance test, changing the statistic, degrees of freedom, and p-value (often crossing 0.05) with no warning."
-workaround = "Drop NaNs first if needed, compute each group's trimmed mean with scipy.stats.trim_mean(group, proportiontocut), take absolute deviations of the full group from that center, and pass those deviations to scipy.stats.f_oneway for levene or apply normal-scored pooled ranks for fligner."
+workaround = "Drop NaNs when nan_policy='omit', subtract scipy.stats.trim_mean(g, cut) from each full group g, and take absolute deviations; pass them to stats.f_oneway for levene, or pool rankdata r into scores s = stats.norm.ppf(r / (2*(N + 1)) + 0.5) and test sum(n_i*(mean_i - mean)**2)/s.var(ddof=1) with stats.chi2.sf(stat, k - 1)."
 limits = "When trimming leaves 1 value in a group (or 2 values in every group for levene, whose two deviations from their midpoint are always equal), affected releases emit a division-by-zero RuntimeWarning and return inf or nan."
-keywords = { center = "trimmed" }
 kind = "wrong statistic"
 typical = "rare"
+verified = true
 issue = "https://github.com/scipy/scipy/issues/23551"
 fixes = ["https://github.com/scipy/scipy/pull/23557"]
 reported = 2025-09-04

@@ -7,6 +7,7 @@ consequence = "The returned array contains uninitialized memory values such as 1
 workaround = "Call numpy.matmul(a, b) with default C order and no Fortran-ordered out array, then convert with numpy.asfortranarray (or copy into out)."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/numpy/numpy/issues/29164"
 fixes = ["https://github.com/numpy/numpy/pull/29179"]
 reported = 2025-06-10

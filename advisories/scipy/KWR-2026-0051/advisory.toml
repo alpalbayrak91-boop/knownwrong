@@ -8,6 +8,7 @@ workaround = "Convert the input array to floating point before calling scipy.ndi
 limits = "Passing a zero-dimensional NumPy array as index also overflows on affected releases, but emits a runtime overflow warning rather than failing silently."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/scipy/scipy/issues/12836"
 fixes = ["https://github.com/scipy/scipy/pull/12845"]
 reported = 2020-09-09

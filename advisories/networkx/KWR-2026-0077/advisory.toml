@@ -5,8 +5,12 @@ symbols = ["networkx.degree_assortativity_coefficient"]
 condition = "The graph is directed and an edge has a source degree (x) or target degree (y) that is not the total degree, in plus out, of any node (weighted, if weight is given). If the other edges share one source or target degree, NaN and a warning are returned."
 consequence = "Edges with such degrees are left out, so the coefficient describes only part of the network. It is a plausible number between -1 and 1, but its size and even its sign can be wrong."
 workaround = "Call networkx.degree_pearson_correlation_coefficient with the same arguments. It computes the same quantity from the full list of edges and needs SciPy."
+right_by_chance = "In rare directed graphs where the dropped edges happen to contribute zero net covariance relative to the retained edges, the partial correlation equals the full-graph correlation by coincidence."
 kind = "wrong statistic"
 typical = "most"
+verified = true
+params = ["G", "x", "y", "weight", "nodes"]
+exclude_arg_types = { G = ["networkx.Graph"] }
 issue = "https://github.com/networkx/networkx/issues/4998"
 fixes = ["https://github.com/networkx/networkx/pull/4999"]
 reported = 2021-07-31

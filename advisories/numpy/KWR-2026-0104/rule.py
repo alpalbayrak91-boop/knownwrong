@@ -93,64 +93,31 @@ def applies(p):
 def workaround(p):
     import numpy as np
 
-    def _leaf_types(spec):
-        if isinstance(spec, list):
-            out = []
-            for f in spec:
-                out.extend(_leaf_types(f))
-            return out
-        if isinstance(spec, tuple):
-            if len(spec) == 3:
-                shape = spec[2] if isinstance(spec[2], tuple) else (spec[2],)
-                n = 1
-                for d in shape:
-                    n *= d
-                return _leaf_types(spec[1]) * n
-            return _leaf_types(spec[1])
-        return [spec]
-
-    def _assign_rec(dst, flat_row, col_idx):
-        if dst.dtype.names is not None:
-            for name in dst.dtype.names:
-                sub_dt = dst.dtype.fields[name][0]
-                if sub_dt.subdtype is not None:
-                    arr_view = dst[name]
-                    for idx in np.ndindex(arr_view.shape):
-                        if arr_view.dtype.names is not None:
-                            col_idx = _assign_rec(arr_view[idx], flat_row, col_idx)
-                        else:
-                            arr_view[idx] = flat_row[f"c{col_idx}"]
-                            col_idx += 1
-                elif sub_dt.names is not None:
-                    col_idx = _assign_rec(dst[name], flat_row, col_idx)
-                else:
-                    dst[name] = flat_row[f"c{col_idx}"]
-                    col_idx += 1
-        return col_idx
+    def _leaf_types(dt):
+        if dt.names is not None:
+            return [t for name in dt.names for t in _leaf_types(dt.fields[name][0])]
+        if dt.subdtype is not None:
+            base, shape = dt.subdtype
+            n = 1
+            for d in shape:
+                n *= d
+            return _leaf_types(base) * n
+        return [dt]
 
     def _flatten(value):
         if isinstance(value, np.ndarray):
-            out = []
-            for elem in value.flat:
-                out.extend(_flatten(elem))
-            return out
+            return [x for elem in value.flat for x in _flatten(elem)]
         if isinstance(value, np.void):
-            out = []
-            for name in value.dtype.names:
-                out.extend(_flatten(value[name]))
-            return out
+            return [x for name in value.dtype.names for x in _flatten(value[name])]
         return [float(value)]
 
     target_dt = np.dtype(p["dtype"])
-    flat_dt = np.dtype([(f"c{i}", t) for i, t in enumerate(_leaf_types(p["dtype"]))])
+    flat_dt = np.dtype([(f"c{i}", t) for i, t in enumerate(_leaf_types(target_dt))])
     flat_arr = np.loadtxt(
         p["text"].splitlines(),
         dtype=flat_dt,
         delimiter=p["delimiter"],
         ndmin=p["ndmin"],
     )
-    flat_1d = np.atleast_1d(flat_arr).reshape(-1)
-    out = np.empty(flat_1d.shape, dtype=target_dt)
-    for i in range(len(flat_1d)):
-        _assign_rec(out[i], flat_1d[i], 0)
-    return [_flatten(row) for row in out]
+    out = np.ascontiguousarray(flat_arr).view(target_dt)
+    return [_flatten(row) for row in np.atleast_1d(out).reshape(-1)]

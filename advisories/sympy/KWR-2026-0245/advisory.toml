@@ -2,12 +2,13 @@ id = "KWR-2026-0245"
 package = "sympy"
 title = "limit and gruntz return 0 for nonzero derivative or quotient limits of (1 - a/x)**(x/a) at x = a"
 symbols = ["sympy.limit", "sympy.Expr.limit", "sympy.gruntz"]
-condition = "You take the limit at x = a of a nonzero multiple of diff((1 - a/x)**(x/a), x) or (1 - a/x)**(x/a)/(x - a) using limit, Expr.limit, or gruntz, in any direction."
+condition = "Taking the limit at x = a of a nonzero multiple c of diff((1 - a/x)**(x/a), x) or (1 - a/x)**(x/a)/(x - a) via limit, Expr.limit, or gruntz (with dir='+' or '-' for gruntz, and any supported dir including '+-' for limit)."
 consequence = "SymPy drops the leading term and silently returns 0 instead of the nonzero limit c/a (or infinity for related logarithm and square-root powers at infinity)."
-workaround = "Split the power b**g into b**(g - 1) and b and compute separate limits for each factor, or upgrade to SymPy 1.14.0 or later."
+workaround = "With b = 1 - a/x and g = x/a, multiply c * limit(b**(g - 1), x, a) by limit(cancel(b/(x - a)), x, a) for the quotient, or by limit(diff(g, x)*b*log(b) + g*diff(b, x), x, a) for the derivative."
 limits = "Tests cover c*(1 - a/x)**(n*x/a) derivatives, quotients, and plain functions across positive and negative a, zero and nonzero scales, and valid directions; logarithm and square-root powers at infinity are not sampled."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/sympy/sympy/issues/15323"
 fixes = ["https://github.com/sympy/sympy/pull/26848"]
 reported = 2018-10-02

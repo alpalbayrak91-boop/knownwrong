@@ -2,13 +2,15 @@ id = "KWR-2026-0063"
 package = "pandas"
 title = "DataFrame.corr(method='kendall') returns wrong values with ties or wrong diagonal entries"
 symbols = ["pandas.DataFrame.corr"]
+keywords = { method = "kendall" }
 condition = "Calling DataFrame.corr(method='kendall') on numeric or boolean columns when at least one column in a pair has repeated values among non-missing rows, or when checking a diagonal entry whose non-missing count equals min_periods."
 consequence = "Pairs with tied values return the wrong Kendall correlation (and constant columns return 1 or -1 instead of NaN), diagonal entries with exactly min_periods non-missing values return NaN instead of 1.0, and a pair with only one valid row and min_periods=1 raises ZeroDivisionError."
-workaround = "Compute pairwise Kendall correlations with scipy.stats.kendalltau(x, y)[0] after dropping missing rows, or call Series.corr(other, method='kendall') with SciPy installed."
+workaround = "For off-diagonal pairs, drop rows with missing values and call scipy.stats.kendalltau(x, y).correlation when at least max(2, min_periods) rows remain; on the diagonal, return 1.0 when non-missing count is at least max(1, min_periods)."
 right_by_chance = "When concordant and discordant pairs balance out to zero or ties cancel symmetrically, the affected formula can still return the right number by coincidence."
-keywords = { method = "kendall" }
 kind = "wrong statistic"
 typical = "some"
+verified = true
+params = ["method", "min_periods", "numeric_only"]
 issue = "https://github.com/pandas-dev/pandas/issues/43401"
 fixes = ["https://github.com/pandas-dev/pandas/pull/43403"]
 reported = 2021-09-04

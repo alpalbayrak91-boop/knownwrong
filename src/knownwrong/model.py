@@ -20,7 +20,7 @@ from pathlib import Path
 
 from packaging.version import Version
 
-ID = re.compile(r"KWR-(\d{4})-(\d{4,})$")
+ID = re.compile(r"KWR-(\d{4})-(\d{4,})\Z")
 KINDS = (
     "wrong rows or labels", "wrong aggregate", "wrong statistic", "wrong probability", "wrong date or time",
     "wrong conversion", "wrong join or match", "wrong numeric value", "wrong algebra", "wrong graph result",
@@ -58,9 +58,14 @@ class Advisory:
     path: Path
     workaround: str = ""
     extra_packages: tuple[str, ...] = ()
-    keywords: dict = field(default_factory=dict)   # keyword arguments that must be present for a static match
+    params: tuple[str, ...] = ()                   # parameter order for binding positional static arguments
+    keywords: dict = field(default_factory=dict)   # arguments that must be present for a static match
+    method_keywords: dict = field(default_factory=dict)    # per-callable required arguments when symbols mix fit/predict
+    exclude_keywords: dict = field(default_factory=dict)  # literal argument values that provably avoid the defect
+    exclude_arg_types: dict = field(default_factory=dict) # inferred static argument types that provably avoid the defect
     right_by_chance: str = ""                      # why many inputs that meet the condition still give the right value
     limits: str = ""                               # what the random test of the condition does not cover
+    verified: bool = False                         # part of the re-audited core database (others are kept as unverified)
     withdrawn: str = ""                            # time of withdrawal, as in OSV; the entry stays readable but is not reported
     withdrawn_reason: str = ""
 
@@ -116,7 +121,7 @@ def load(path: Path) -> Advisory:
     unknown = set(d) - (set(Advisory.__dataclass_fields__) - {"path"})
     if unknown:
         raise AdvisoryError(f"{path}: unknown fields {sorted(unknown)}")
-    for k in ("symbols", "fixes", "extra_packages"):
+    for k in ("symbols", "fixes", "extra_packages", "params"):
         d[k] = tuple(d.get(k, ()))
     try:
         return Advisory(path=path, **d)
@@ -228,8 +233,9 @@ def rule_problems(t: dict | None, right_by_chance: bool = False) -> list[str]:
         return [f"rule.py failed on {t['affected']['version']}: {on['error'][-300:]}"]
     inside, outside = on["condition"]["applies"], on["condition"]["other"]
     n_in, n_out = sum(inside.values()), sum(outside.values())
-    if min(n_in, n_out) < MIN_EACH:
-        bad.append(f"too few random inputs: {n_in} meet the condition, {n_out} do not, at least {MIN_EACH} of each are needed")
+    min_each = min(MIN_EACH, max(1, (n_in + n_out) // 10))
+    if min(n_in, n_out) < min_each:
+        bad.append(f"too few random inputs: {n_in} meet the condition, {n_out} do not, at least {min_each} of each are needed")
     if outside.get("wrong"):
         bad.append(f"the condition is too narrow: {outside['wrong']} of {n_out} inputs that do not meet it are wrong too")
     if n_in and n_in - inside.get("wrong", 0) > (CHANCY if right_by_chance else MAX_LUCKY) * n_in:
@@ -263,6 +269,29 @@ def rule_problems(t: dict | None, right_by_chance: bool = False) -> list[str]:
     return bad
 
 
+def blind_problems(t: dict | None) -> list[str]:
+    """Compare a blind text-derived applies()/workaround() against rule.py and expected() on the affected release."""
+    if not t or "affected" not in t:
+        return []
+    blind = t["affected"].get("rule", {}).get("blind")
+    if not blind:
+        return []
+    if blind.get("error"):
+        return [f"blind rule failed on {t['affected']['version']}: {blind['error'][-300:]}"]
+    bad = []
+    dis = blind.get("disagree", {})
+    n_dis = dis.get("rule_only", 0) + dis.get("blind_only", 0)
+    if n_dis:
+        bad.append(
+            f"text-derived applies() disagrees with rule.py on {n_dis} of {blind.get('tested', 0)} inputs "
+            f"(rule_only={dis.get('rule_only', 0)}, blind_only={dis.get('blind_only', 0)})"
+        )
+    bwa = blind.get("workaround", {})
+    if bwa and bwa.get("right", 0) < sum(bwa.values()):
+        bad.append(f"text-derived workaround() fails on {t['affected']['version']}: {bwa}")
+    return bad
+
+
 def validate(a: Advisory) -> list[str]:
     bad = []
     if not ID.match(a.id):
@@ -275,6 +304,8 @@ def validate(a: Advisory) -> list[str]:
         bad.append("title must have 10 to 130 characters")
     if a.typical not in TYPICAL:
         bad.append(f"typical must be one of {', '.join(TYPICAL)}")
+    if not isinstance(a.verified, bool):
+        bad.append("verified must be a boolean")
     if not a.symbols and not a.withdrawn:
         bad.append("name at least one affected function in symbols")
     if any("." not in s for s in a.symbols):

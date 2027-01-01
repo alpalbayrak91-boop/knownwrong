@@ -263,18 +263,25 @@
    "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
   },
   {
-   "name": "df.join inner, non-lex left categories",
+   "name": "df.merge inner, non-lex left categories",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['a', 'a', 'b'], ['b', 'b', 'a']]",
    "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
   },
   {
-   "name": "df.join right, three categories rotated",
+   "name": "df.align right, three categories rotated",
    "trigger": true,
    "outcome": "wrong",
    "observed": "[['x', 'y', 'x'], ['y', 'z', 'y'], ['z', 'x', 'z']]",
    "expected": "[['x', 'x', 'x'], ['y', 'y', 'y'], ['z', 'z', 'z']]"
+  },
+  {
+   "name": "s.align left, two categories reversed",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[['a', 'a', 'b'], ['b', 'b', 'a']]",
+   "expected": "[['a', 'a', 'a'], ['b', 'b', 'b']]"
   },
   {
    "name": "merge outer, three categories partial swap",

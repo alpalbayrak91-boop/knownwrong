@@ -2,12 +2,13 @@ id = "KWR-2026-0293"
 package = "sympy"
 title = "Manual integration inserts Abs into cos(k*x)/(a+b*sin(k*x)**2) and sin(k*x)/(a+b*cos(k*x)**2)"
 symbols = ["sympy.integrate", "sympy.Integral.doit", "sympy.integrals.manualintegrate.manualintegrate"]
-condition = "You integrate cos(k*x)/(a + b*sin(k*x)**2) or sin(k*x)/(a + b*cos(k*x)**2) with a, b > 0 and a real symbol using manualintegrate or manual=True, then evaluate where sin(|k|*x) < 0 or cos(k*x) < 0."
+condition = "Integrating cos(k*x)/(a + b*sin(k*x)**2) or sin(k*x)/(a + b*cos(k*x)**2) with a, b > 0, nonzero integer k, and a real symbol using manualintegrate or manual=True, then evaluating away from stationary points where sin(|k|*x) < 0 or cos(|k|*x) < 0, respectively."
 consequence = "The antiderivative wraps sin(|k|*x) or cos(k*x) in Abs, so its derivative has the wrong sign on half the domain and definite integrals across zero return the wrong value."
-workaround = "Use default automatic integration (manual=False) instead of manual=True, or upgrade to SymPy 1.10 or later."
-limits = "Tests cover indefinite antiderivatives with positive denominators (a + b*sin(k*x)**2 and a + b*cos(k*x)**2) for nonzero integer k; negative denominators hit a separate crash in SymPy 1.9, and definite integrals are not sampled."
+workaround = "Use automatic integration with sympy.integrate(integrand, x, manual=False)."
+limits = "Tests sample indefinite antiderivatives with positive denominators (a, b > 0) for nonzero integer k; negative denominators (a, b < 0) exhibit the same Abs sign error, and definite integrals are not sampled."
 kind = "wrong algebra"
 typical = "rare"
+verified = true
 issue = "https://github.com/sympy/sympy/issues/18527"
 fixes = ["https://github.com/sympy/sympy/pull/22052"]
 reported = 2020-01-31

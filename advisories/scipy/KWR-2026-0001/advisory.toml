@@ -2,13 +2,14 @@ id = "KWR-2026-0001"
 package = "scipy"
 title = "scipy.stats.pearson3 swaps lower and upper tails for negative skew and returns NaN outside support"
 symbols = ["scipy.stats.pearson3.cdf", "scipy.stats.pearson3.sf", "scipy.stats.pearson3.logcdf", "scipy.stats.pearson3.logsf", "scipy.stats.pearson3.logpdf", "scipy.stats.pearson3.pdf", "scipy.stats.pearson3.entropy", "scipy.stats.pearson3.expect"]
-condition = "With skew <= -0.000016, cdf, sf, logcdf, logsf, and conditional expect swap the two tails. Strictly outside the support boundary loc - 2*scale/skew, those functions and logpdf return NaN (including conditional expect for positive skew). At skew 2 or -2, entropy, expect, and out-of-support pdf also fail."
-consequence = "Lower and upper tail probabilities are swapped (for example 0.01 becomes 0.99), conditional expectations reverse sign or become NaN, and points outside the support return NaN or a positive density instead of 0 or 1."
-workaround = "Standardize x to z = (x - loc) / scale. Outside the support, return 0 or 1 (or -inf for log functions, 0 for pdf). For skew < 0, evaluate the opposite tail at (-z, -skew), and clamp conditional expect bounds inside the support. At skew 2 or -2, shift skew by 1e-9 for entropy and expect."
+condition = "With skew <= -0.000016, cdf, sf, logcdf, logsf, and conditional expect swap the two tails. Strictly beyond the support boundary loc - 2*scale/skew, cdf, sf, logcdf, logsf, and logpdf fail (returning NaN, or 4 - log(scale) for logpdf at |skew| == 2), as does conditional expect when lb < loc - 2*scale/skew for skew >= 0.000016. At |skew| == 2, entropy, expect, and out-of-support pdf also fail."
+consequence = "Lower and upper tail probabilities are swapped (0.01 becomes 0.99), conditional expectations reverse sign or become NaN, entropy and expect return NaN at |skew| == 2, and out-of-support calls return NaN or positive densities instead of 0, 1, or -inf."
+workaround = "Standardize z = (x - loc)/scale; outside support return 0, 1, or -inf. Inside support, use pdf(z, k)/scale and logpdf(z, k) - log(scale); for skew <= -0.000016 evaluate opposite tails at (-z, -k). Clamp conditional expect 1e-12 inside -2/k (reflecting [-hi, -lo] at -k for k < 0); shift |skew| == 2 to copysign(2 - 1e-9, skew)."
 right_by_chance = "For negative skew at the median of the distribution (where the lower and upper tail probabilities both equal 0.5), swapping the two tails returns 0.5 by coincidence."
-limits = "On scipy 1.6.0, pearson3 still lacks a dedicated survival method so sf and logsf underflow to 0.0 and -inf when upper-tail probability drops below 1e-16, numerical integration in entropy and expect stays inaccurate for |skew| > 2.5, and ppf/isf invert quantiles for negative skew until scipy 1.10.0."
+limits = "On scipy 1.6.0, pearson3 still lacks a dedicated survival method so sf and logsf underflow below 1e-16, quadrature in entropy and expect loses accuracy for |skew| > 2.5 or |loc| >> scale near skew = 0, and ppf/isf invert quantiles for negative skew until scipy 1.10.0."
 kind = "wrong probability"
 typical = "some"
+verified = true
 issue = "https://github.com/scipy/scipy/issues/11186"
 fixes = ["https://github.com/scipy/scipy/pull/12640"]
 reported = 2019-12-07

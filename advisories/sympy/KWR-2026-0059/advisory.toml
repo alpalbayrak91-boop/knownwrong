@@ -4,10 +4,12 @@ title = "expand splits infinite Sum and Integral expressions across additive ter
 symbols = ["sympy.Sum.expand", "sympy.Integral.expand", "sympy.expand"]
 condition = "Calling expand() with default options (basic=True) on a Sum or Integral that has at least one infinite limit (oo or -oo) and whose expanded summand or integrand is a sum of two or more terms."
 consequence = "The expression is split into separate infinite sums or integrals. When individual terms diverge (as in telescoping sums like 1/k - 1/(k + 1)), evaluating the result with doit() or evalf() silently returns nan instead of the finite value."
-workaround = "Pass basic=False to expand(), or expand only the inner expression and rebuild Sum(s.function.expand(), *s.limits) or Integral(s.function.expand(), *s.limits)."
+workaround = "Expand only the inner summand or integrand and rebuild the outer expression: expr.func(expr.function.expand(basic=basic), *expr.limits)."
 limits = "From SymPy 1.12 onward, expand() leaves all infinite sums and integrals unsplit, including convergent multi-term integrands and nested expressions with an infinite limit."
 kind = "wrong algebra"
 typical = "rare"
+verified = true
+exclude_keywords = { basic = [false] }
 issue = "https://github.com/sympy/sympy/issues/21151"
 fixes = ["https://github.com/sympy/sympy/pull/23996"]
 reported = 2021-03-23

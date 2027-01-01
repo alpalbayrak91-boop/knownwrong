@@ -2,11 +2,12 @@ id = "KWR-2026-0223"
 package = "sympy"
 title = "solve(Eq(0, f), x) solves the wrong equation when f is a fraction times a product"
 symbols = ["sympy.solve"]
-condition = "You call solve(Eq(0, f), x) with zero on the left, and f stays a product with a rational denominator (such as x/2, (x - 1)*(x - 2)/2, or a*(x - 3)/4) rather than expanding into a sum."
+condition = "Calling solve(Eq(0, f), x) with zero on the left when f has a non-integer rational factor and does not simplify to a sum (it simplifies to a sum only with unit parameter when f is exp(x) - 1, an expanded polynomial with a nonzero root, or a single factor x - r with r != 0)."
 consequence = "SymPy adds the factors instead of multiplying them, returning roots of a completely different equation (such as [1] for Eq(0, x/2)) or raising ValueError for Eq(0, -x/2)."
-workaround = "Put zero on the right with solve(Eq(f, 0), x), pass the expression directly as solve(f, x), or upgrade to SymPy 1.10 or later."
+workaround = "Put zero on the right by calling sympy.solve(sympy.Eq(f, 0), x) with the same options."
 kind = "wrong algebra"
 typical = "rare"
+verified = true
 issue = "https://github.com/sympy/sympy/issues/22837"
 fixes = ["https://github.com/sympy/sympy/pull/22841"]
 reported = 2022-01-11

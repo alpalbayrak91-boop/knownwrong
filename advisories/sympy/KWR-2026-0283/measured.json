@@ -124,11 +124,18 @@
    "expected": "[-10000, 1]"
   },
   {
-   "name": "a=4, b=3, r=5000",
+   "name": "lcm duplicates (x - r) at r=4901",
    "trigger": true,
    "outcome": "wrong",
-   "observed": "[7]",
-   "expected": "[-35000, 7]"
+   "observed": "[24019801, 48029800, -19603, 2]",
+   "expected": "[-4901, -9801, 2]"
+  },
+  {
+   "name": "Poly.lcm duplicates (x - r) at r=10000",
+   "trigger": true,
+   "outcome": "wrong",
+   "observed": "[300000000, 599940000, -119997, 6]",
+   "expected": "[-30000, -59997, 6]"
   },
   {
    "name": "below threshold r=4850",
@@ -141,8 +148,8 @@
    "name": "island r=4900 where 99*isqrt(2*r+29) > 2*r",
    "trigger": false,
    "outcome": "right",
-   "observed": "[-4900, 1]",
-   "expected": "[-4900, 1]"
+   "observed": "[-4900, -9799, 2]",
+   "expected": "[-4900, -9799, 2]"
   },
   {
    "name": "negative root r=-35541",

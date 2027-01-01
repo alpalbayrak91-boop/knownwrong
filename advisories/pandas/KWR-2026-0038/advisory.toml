@@ -2,11 +2,13 @@ id = "KWR-2026-0038"
 package = "pandas"
 title = "pivot_table with no index and margins=True computes All totals from aggregated cells instead of source rows"
 symbols = ["pandas.DataFrame.pivot_table", "pandas.pivot_table"]
-condition = "Calling pivot_table with index=None, columns set, margins=True, and an aggregation that does not combine cleanly across subtotals (such as count, nunique, mean, median, std, var, or sem), whenever aggregating the already-aggregated cells differs from aggregating the original rows."
+condition = "Calling pivot_table with index=None, columns set, margins=True, and an aggregation that does not combine cleanly across subtotals (such as count, nunique, mean, median, std, var, or sem), whenever re-aggregating a top-level column's sub-cells (a single cell for 1-level columns) differs from aggregating its original rows."
 consequence = "The All margin columns silently undercount (for count and nunique) or misweight (for mean, median, std, var, and sem), and std, var, or sem drop single-cell All columns."
-workaround = "Compute each top-level column group's margin directly from the original table with df.groupby(first_col)[values].agg(aggfunc) instead of using margins=True when index is None."
+workaround = "Compute the unmargined table with pivot_table(..., margins=False) and compute each top-level column group's margin directly from the original rows with df.groupby(first_col)[values].agg(aggfunc) instead of margins=True."
 kind = "wrong aggregate"
 typical = "some"
+verified = true
+keywords = { margins = true }
 issue = "https://github.com/pandas-dev/pandas/issues/58722"
 fixes = ["https://github.com/pandas-dev/pandas/pull/59629"]
 reported = 2024-05-14

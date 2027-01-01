@@ -1,17 +1,13 @@
 id = "KWR-2026-0039"
 package = "pandas"
 title = "rolling() and expanding() sem() ignore ddof and divide by the wrong sample size"
-symbols = [
-    "pandas.core.window.rolling.Rolling.sem",
-    "pandas.core.window.expanding.Expanding.sem",
-    "pandas.core.window.rolling.RollingGroupby.sem",
-    "pandas.core.window.expanding.ExpandingGroupby.sem",
-]
+symbols = ["pandas.core.window.rolling.Rolling.sem", "pandas.core.window.expanding.Expanding.sem", "pandas.core.window.rolling.RollingGroupby.sem", "pandas.core.window.expanding.ExpandingGroupby.sem"]
 condition = "You call sem() on a rolling, expanding, or grouped rolling or expanding window with any degrees-of-freedom setting (ddof), and the window either has at least two distinct values with count at least ddof, or has one value with ddof=0."
 consequence = "Standard errors are inflated for every ddof setting (for example, 0.707 instead of 0.5 for two values with default ddof=1), and single-value windows with ddof=0 return NaN instead of 0, distorting confidence intervals."
-workaround = "Compute the standard error manually from the window's standard deviation and count: w.std(ddof=ddof) / w.count()**0.5."
+workaround = "Compute the standard error from the window's standard deviation and count: w.std(ddof=ddof) / w.count()**0.5 (passing numeric_only=True to both std and count on DataFrames or GroupBys)."
 kind = "wrong statistic"
 typical = "some"
+verified = true
 issue = "https://github.com/pandas-dev/pandas/issues/63180"
 fixes = ["https://github.com/pandas-dev/pandas/pull/63181"]
 reported = 2025-11-23

@@ -41,9 +41,9 @@ def _transpose(a):
 def _jacobi_eig_sym(a):
     a = [row[:] for row in a]
     v = [[1.0 if i == j else 0.0 for j in range(3)] for i in range(3)]
-    for _ in range(100):
+    for _ in range(160):
         off = sum(a[i][j] ** 2 for i in range(3) for j in range(3) if i != j)
-        if off < 1e-30:
+        if off < 1e-32:
             break
         for p in range(3):
             for q in range(p + 1, 3):

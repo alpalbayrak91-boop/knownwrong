@@ -50,14 +50,14 @@
     },
     {
      "applies": true,
-     "expected": "[-1.8831006000686805, 0.0001]",
+     "expected": "[-1.8831006000686819, 0.0001]",
      "observed": "[-1.883100600064756, 0.0001]",
      "outcome": "right",
      "payload": "{'func': 'expect_window', 'skew': 1.17, 'loc': 0.28, 'scale': 3.13, 'lo': -2.789, 'hi': -0.044}"
     },
     {
      "applies": true,
-     "expected": "[-2.0940762055058433, 0.0001]",
+     "expected": "[-2.09407620550584, 0.0001]",
      "observed": "[-2.0940762055061075, 0.0001]",
      "outcome": "right",
      "payload": "{'func': 'expect_window', 'skew': 0.57, 'loc': 0.0, 'scale': 1.0, 'lo': -4.647, 'hi': -1.913}"
@@ -94,5 +94,5 @@
    "output": "P(peak below 250)  = 0.1030\nP(peak above 600)  = 0.0620\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/52096319590"
+ "run": ""
 }

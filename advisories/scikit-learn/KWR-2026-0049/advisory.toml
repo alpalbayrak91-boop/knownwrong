@@ -2,13 +2,14 @@ id = "KWR-2026-0049"
 package = "scikit-learn"
 title = "StratifiedGroupKFold with shuffle=True assigns groups to the wrong folds and breaks class balance"
 symbols = ["sklearn.model_selection.StratifiedGroupKFold"]
+keywords = { shuffle = true }
 condition = "shuffle=True is passed and the groups do not all have the exact same class counts."
 consequence = "Groups remain disjoint across folds, but fold assignment maps test rows through the unshuffled group IDs instead of the shuffled ones, scrambling class balance across folds."
 workaround = "Use shuffle=False if random tie-breaking is not needed, or randomly permute the unique group IDs with numpy.random.RandomState(random_state) and pass the remapped group IDs to StratifiedGroupKFold(shuffle=False)."
-keywords = { shuffle = true }
 right_by_chance = "Some random seeds draw group permutations that place groups with compatible class ratios into the same folds (including whenever all groups share identical class proportions), leaving the fold class-rate spread unchanged."
 kind = "wrong rows or labels"
 typical = "some"
+verified = true
 issue = "https://github.com/scikit-learn/scikit-learn/issues/32478"
 fixes = ["https://github.com/scikit-learn/scikit-learn/pull/32540"]
 reported = 2025-10-11

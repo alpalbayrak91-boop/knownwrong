@@ -24,7 +24,7 @@ def sample(rng):
         if abs(fa) == 1 and fb == 0:
             fb = 1
     shared = rng.random() < 0.85
-    meth = rng.choice(["gcd", "gcd", "poly_gcd"])
+    meth = rng.choice(["gcd", "poly_gcd", "lcm", "poly_lcm"])
     pa = [-c * r, c]
     if shared:
         pb = [-c * fb * r, c * (fb - fa * r), c * fa]
@@ -56,4 +56,8 @@ def workaround(p):
     res = Poly(cc * prim_h, x, domain="ZZ")
     if res.LC() < 0:
         res = -res
+    if p.get("meth", "gcd") in ("lcm", "poly_lcm"):
+        res = Poly(a * b, x, domain="ZZ").quo(res)
+        if res.LC() < 0:
+            res = -res
     return [int(v) for v in reversed(res.all_coeffs())]

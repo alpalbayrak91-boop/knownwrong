@@ -41,7 +41,7 @@ def workaround(p):
     if p["mode"] == "function":
         return float(_lim(sp, s * b ** g, x, at, fn, d))
     if p["mode"] == "quotient":
-        res = s * _lim(sp, b ** (g - 1), x, at, fn, d) * _lim(sp, b / (x - a), x, at, fn, d)
+        res = s * _lim(sp, b ** (g - 1), x, at, fn, d) * _lim(sp, sp.cancel(b / (x - a)), x, at, fn, d)
     else:
         inner = sp.diff(g, x) * b * sp.log(b) + g * sp.diff(b, x)
         res = s * _lim(sp, b ** (g - 1), x, at, fn, d) * _lim(sp, inner, x, at, fn, d)

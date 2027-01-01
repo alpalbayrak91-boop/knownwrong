@@ -1,3 +1,4 @@
+import math
 import random
 
 
@@ -26,11 +27,16 @@ def _flatten(x):
 
 
 def sample(rng: random.Random):
-    fn = rng.choice(["quantile", "percentile"])
-    is_3d = rng.random() < 0.30
+    fn = rng.choice(["quantile", "percentile", "nanquantile", "nanpercentile"])
+    is_3d = (fn in ("nanquantile", "nanpercentile") and rng.random() < 0.65) or rng.random() < 0.30
     if is_3d:
-        shape = (rng.choice([2, 3]), rng.choice([2, 3]), rng.choice([2, 3]))
-        axis = rng.choice([(0, 1), (1, 2), (0, 2), (-2, -1), [1, 2], (0, 1, 2), None])
+        if fn in ("nanquantile", "nanpercentile"):
+            d = rng.choice([2, 3])
+            shape = (d, d, d)
+            axis = rng.choice([(0, 1), (0, 2), (1, 2), (-3, -1), [0, 2], (0, 1, 2), None])
+        else:
+            shape = (rng.choice([2, 3]), rng.choice([2, 3]), rng.choice([2, 3]))
+            axis = rng.choice([(0, 1), (1, 2), (0, 2), (-2, -1), [1, 2], (0, 1, 2), None])
     else:
         shape = (rng.choice([2, 3]), rng.choice([2, 3]))
         axis = rng.choice([(0, 1), (1, 0), (-2, -1), (0, -1), [0, 1], [1, 0], None, 0, 1])
@@ -42,16 +48,31 @@ def sample(rng: random.Random):
     else:
         w = _make_nested(rng, shape, [1.0, 2.0, 5.0, 20.0, 200.0])
     q0 = rng.choice([0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9])
-    q = q0 * 100.0 if fn == "percentile" else q0
+    q = q0 * 100.0 if fn in ("percentile", "nanpercentile") else q0
     return {"fn": fn, "a": a, "w": w, "q": q, "axis": axis}
 
 
 def applies(p):
     axis = p["axis"]
-    if not isinstance(axis, (tuple, list)) or len(axis) < 2:
+    if not isinstance(axis, (tuple, list)):
         return False
-    flat_w = _flatten(p["w"])
+    sh = _shape(p["a"])
+    ndim = len(sh)
+    red_set = {ax % ndim for ax in axis}
+    if len(red_set) < 2:
+        return False
     flat_a = _flatten(p["a"])
+    if p["fn"] in ("nanquantile", "nanpercentile"):
+        if len(red_set) >= ndim:
+            return False
+        kept = sorted(ax for ax in range(ndim) if ax not in red_set)
+        if kept == list(range(len(kept))):
+            return False
+        if any(v is None or math.isnan(float(v)) for v in flat_a):
+            return False
+        if any(sh[kept[i]] > sh[i] for i in range(len(kept))):
+            return False
+    flat_w = _flatten(p["w"])
     return len(set(flat_w)) > 1 and len(set(flat_a)) > 1
 
 

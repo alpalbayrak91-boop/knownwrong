@@ -166,7 +166,23 @@ def rule_releases(a: Advisory) -> list[str]:
     return [v for v in (m["example_release"], m["first_fixed"]) if v] if m else []
 
 
-def test_rules(package: str, advisories: list[Advisory], n: int = 400, seed: int = 1, sampler: Path | None = None) -> dict:
+def _resolve_blind(blind: Path | None, aid: str) -> Path | None:
+    if not blind:
+        return None
+    if blind.is_dir():
+        f = blind / f"{aid}.py"
+        return f if f.exists() else None
+    return blind
+
+
+def test_rules(
+    package: str,
+    advisories: list[Advisory],
+    n: int = 400,
+    seed: int = 1,
+    sampler: Path | None = None,
+    blind: Path | None = None,
+) -> dict:
     """{advisory id: {"affected": {...}, "fixed": {...}}} for advisories that have a rule.py."""
     todo = [a for a in advisories if (a.path / "rule.py").exists() and rule_releases(a)]
     known = {r.version: r for r in releases(package)} if todo else {}
@@ -178,9 +194,14 @@ def test_rules(package: str, advisories: list[Advisory], n: int = 400, seed: int
 
     def one(python: Path, a: Advisory, role: str, version: str) -> None:
         d = a.path.resolve()
+        bfile = _resolve_blind(blind, a.id) if role == "affected" else None
+        extra_args: list[str] = []
+        if sampler or bfile:
+            extra_args.append(str(sampler.resolve()) if sampler else "")
+        if bfile:
+            extra_args.append(str(bfile.resolve()))
         out[a.id][role] = {"version": version, "verdict": _run(python, d / "cases.py", 180)["verdict"],
-                           "rule": _run(python, d / "cases.py", 600, str(d / "rule.py"), str(n), str(seed),
-                                        *([str(sampler.resolve())] if sampler else []))}
+                           "rule": _run(python, d / "cases.py", 600, str(d / "rule.py"), str(n), str(seed), *extra_args)}
         if (d / "example.py").exists():
             out[a.id][role]["example"] = _example(python, d / "example.py")
 

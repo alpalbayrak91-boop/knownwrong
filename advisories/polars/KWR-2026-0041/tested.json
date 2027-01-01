@@ -53,35 +53,35 @@
      "expected": "['1677-09-22T00:00:00', '2262-04-11T00:00:00', None]",
      "observed": "['1677-09-22T00:00:00', '2262-04-11T00:00:00', None]",
      "outcome": "right",
-     "payload": "{'kind': 'date', 'vals': [[1677, 9, 22], [2262, 4, 11], [1677, 9, 21]], 'from_unit': None, 'to_unit': 'ns', 'api': 'Expr'}"
+     "payload": "{'kind': 'date', 'vals': [[1677, 9, 22], [2262, 4, 11], [1677, 9, 21]], 'from_unit': None, 'to_unit': 'ns', 'api': 'LazyFrame'}"
     },
     {
      "applies": true,
      "expected": "[None, '2025-06-15T12:30:00', None]",
      "observed": "[None, '2025-06-15T12:30:00', None]",
      "outcome": "right",
-     "payload": "{'kind': 'datetime', 'vals': [None, [2025, 6, 15, 12, 30, 0], [3500, 1, 1, 0, 0, 0]], 'from_unit': 'us', 'to_unit': 'ns', 'api': 'Expr'}"
+     "payload": "{'kind': 'datetime', 'vals': [None, [2025, 6, 15, 12, 30, 0], [3500, 1, 1, 0, 0, 0]], 'from_unit': 'us', 'to_unit': 'ns', 'api': 'LazyFrame'}"
     },
     {
      "applies": true,
      "expected": "[None, None]",
      "observed": "[None, None]",
      "outcome": "right",
-     "payload": "{'kind': 'datetime', 'vals': [None, [1677, 9, 21, 0, 12, 43]], 'from_unit': 'us', 'to_unit': 'ns', 'api': 'Series'}"
+     "payload": "{'kind': 'datetime', 'vals': [None, [1677, 9, 21, 0, 12, 43]], 'from_unit': 'us', 'to_unit': 'ns', 'api': 'Expr'}"
     },
     {
      "applies": true,
      "expected": "[None, None, None]",
      "observed": "[None, None, None]",
      "outcome": "right",
-     "payload": "{'kind': 'date', 'vals': [[3000, 1, 1], [2262, 4, 12], [2262, 4, 12]], 'from_unit': None, 'to_unit': 'ns', 'api': 'Series'}"
+     "payload": "{'kind': 'date', 'vals': [[3000, 1, 1], [2262, 4, 12], [2262, 4, 12]], 'from_unit': None, 'to_unit': 'ns', 'api': 'Expr'}"
     },
     {
      "applies": true,
      "expected": "[None, None]",
      "observed": "[None, None]",
      "outcome": "right",
-     "payload": "{'kind': 'date', 'vals': [[3000, 1, 1], None], 'from_unit': None, 'to_unit': 'ns', 'api': 'Expr'}"
+     "payload": "{'kind': 'date', 'vals': [[3000, 1, 1], None], 'from_unit': None, 'to_unit': 'ns', 'api': 'LazyFrame'}"
     }
    ],
    "workaround": {
@@ -94,5 +94,5 @@
    "output": "[None, None]\n"
   }
  },
- "run": "https://github.com/alpalbayrak91-boop/knownwrong/actions/runs/52096319590"
+ "run": ""
 }
