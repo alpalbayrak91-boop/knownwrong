@@ -8,6 +8,8 @@ workaround = "Call pearsonr(x, y, alternative='two-sided') to get r and p2. For 
 right_by_chance = "When the negative correlation is very close to 0, both one-sided p-values sit near 0.5 and agree within floating-point tolerance."
 kind = "wrong probability"
 typical = "some"
+verified = true
+keywords = { alternative = ["less", "greater"] }
 issue = "https://github.com/scipy/scipy/issues/17795"
 fixes = ["https://github.com/scipy/scipy/pull/17797"]
 reported = 2023-01-16

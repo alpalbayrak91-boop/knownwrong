@@ -2,12 +2,13 @@ id = "KWR-2026-0308"
 package = "scikit-learn"
 title = "LassoLarsIC computes AIC and BIC with target variance instead of residual variance"
 symbols = ["sklearn.linear_model.LassoLarsIC.fit"]
-condition = "Fitting LassoLarsIC when the number of samples exceeds the number of features plus any intercept, at least one feature enters the path, and the target variance differs from the unbiased residual variance of the full least-squares fit (nonnegative when positive=True)."
+condition = "Fitting LassoLarsIC when sample count exceeds features plus any intercept, at least one feature has a nonzero least-squares slope (nonnegative when positive=True), and target variance var(y) differs from the unbiased full-model residual variance."
 consequence = "AIC and BIC differences along the regularization path are scaled by total target variance rather than noise variance (and omit the Gaussian log-likelihood constant), distorting model selection and often choosing too sparse a model without warning."
-workaround = "Subtract column means from the features and the mean from the target when fitting an intercept (and divide centered feature columns by their Euclidean norms if normalize=True), fit LassoLars(alpha=0.0, fit_intercept=False, positive=positive) for the coefficient path, and score AIC or BIC with the unbiased residual variance from LinearRegression(fit_intercept=False, positive=positive)."
+workaround = "Center X and y when fit_intercept=True (dividing centered X by column norms if normalize=True), fit LassoLars(alpha=0.0, fit_intercept=False, normalize=False, positive=positive), compute residual variance via scipy.optimize.nnls or np.linalg.lstsq, score n*log(2*pi*s2) + rss/s2 + K*df, and divide coef_path_[:, best] by norms."
 limits = "When sample count does not exceed feature count plus intercept, affected releases silently fall back to target variance whereas 1.0.2 and later raise ValueError unless noise_variance is supplied."
 kind = "wrong statistic"
 typical = "most"
+verified = true
 issue = "https://github.com/scikit-learn/scikit-learn/issues/14566"
 fixes = ["https://github.com/scikit-learn/scikit-learn/pull/21481"]
 reported = 2019-08-05

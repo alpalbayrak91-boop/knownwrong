@@ -8,6 +8,7 @@ workaround = "Compare the leading characters instead: pl.col('a').str.slice(0, l
 right_by_chance = "Because the affected release reads past the prefix buffer in memory, those extra bytes could theoretically match the string prefix by coincidence."
 kind = "wrong join or match"
 typical = "some"
+verified = true
 issue = "https://github.com/pola-rs/polars/issues/20003"
 fixes = ["https://github.com/pola-rs/polars/pull/20006"]
 reported = 2024-11-26

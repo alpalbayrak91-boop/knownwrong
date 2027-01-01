@@ -1,16 +1,14 @@
 id = "KWR-2026-0003"
 package = "scikit-learn"
 title = "randomized_svd and randomized_range_finder silently return wrong results on complex matrices"
-symbols = [
-    "sklearn.utils.extmath.randomized_svd",
-    "sklearn.utils.extmath.randomized_range_finder",
-]
+symbols = ["sklearn.utils.extmath.randomized_svd", "sklearn.utils.extmath.randomized_range_finder"]
 condition = "The input matrix (dense or sparse) has a complex data type such as complex64 or complex128."
-consequence = "Affected releases use an unconjugated transpose during power iterations and projection, silently returning wrong singular values and corrupted range subspaces; fixed releases raise ValueError because complex data is unsupported."
-workaround = "Convert sparse inputs with X.toarray(), compute the exact decomposition with scipy.linalg.svd(X, full_matrices=False), and slice the leading n_components singular triplets (or leading left singular vectors for a range basis)."
-right_by_chance = "Complex matrices whose imaginary parts are all zero, or globally phase-shifted real matrices under certain settings, can still produce the true singular values on affected releases."
+consequence = "Affected releases use an unconjugated transpose during power iterations and projection, silently returning wrong singular values, corrupted left singular vectors U, and wrong range subspaces; fixed releases raise ValueError because complex data is unsupported."
+workaround = "Convert sparse inputs with X.toarray(), compute scipy.linalg.svd(X, full_matrices=False), and slice the leading n_components singular triplets for randomized_svd or the leading size columns of U for randomized_range_finder."
+right_by_chance = "Singular values (though not U) can still match when imaginary parts are all zero, under full-rank oversampling (n_components + n_oversamples >= min(m, n)), or with n_iter=0, power_iteration_normalizer='none', or transpose=True."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/scikit-learn/scikit-learn/issues/30736"
 fixes = ["https://github.com/scikit-learn/scikit-learn/pull/30819"]
 reported = 2025-01-30

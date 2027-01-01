@@ -1,17 +1,13 @@
 id = "KWR-2026-0055"
 package = "statsmodels"
 title = "UECM residuals and residual variance subtract fitted differences from raw levels instead of differences"
-symbols = [
-    "statsmodels.tsa.ardl.UECM.fit",
-    "statsmodels.tsa.ardl.UECM.from_ardl",
-    "statsmodels.tsa.ardl.UECMResults.resid",
-    "statsmodels.tsa.ardl.UECMResults.sigma2",
-]
+symbols = ["statsmodels.tsa.ardl.UECM.fit", "statsmodels.tsa.ardl.UECM.from_ardl", "statsmodels.tsa.ardl.UECMResults.resid", "statsmodels.tsa.ardl.UECMResults.sigma2"]
 condition = "Fitting any unrestricted error-correction model (UECM, directly or via UECM.from_ardl) and reading resid or sigma2 whenever the lagged dependent series is not all zero."
 consequence = "Every residual is shifted by the previous observation of the dependent series, and sigma2 is inflated to the scale of squared levels, silently corrupting residual diagnostics."
-workaround = "Compute residuals from the first difference of the dependent series minus the fitted values: np.diff(y)[-len(res.fittedvalues):] - res.fittedvalues (or read resid from the equivalent fitted ARDL model)."
+workaround = "Compute residuals from the first difference of the dependent series minus the fitted values: np.diff(y)[-len(res.fittedvalues):] - res.fittedvalues."
 kind = "wrong numeric value"
 typical = "most"
+verified = true
 issue = "https://github.com/statsmodels/statsmodels/issues/9323"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/9390"]
 reported = 2024-07-30

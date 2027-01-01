@@ -7,6 +7,7 @@ consequence = "The returned cftime datetime silently wraps centuries into the pa
 workaround = "Compute numeric offsets in seconds from the earliest cftime timestamp, average those numbers, and add datetime.timedelta(seconds=mean_offset) back to the earliest timestamp."
 kind = "wrong date or time"
 typical = "rare"
+verified = true
 issue = "https://github.com/pydata/xarray/issues/4341"
 fixes = ["https://github.com/pydata/xarray/pull/4344"]
 reported = 2020-08-14

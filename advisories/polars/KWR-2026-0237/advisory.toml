@@ -2,12 +2,13 @@ id = "KWR-2026-0237"
 package = "polars"
 title = "scan_parquet with an is_in filter drops rows matching leading short string or binary values"
 symbols = ["polars.scan_parquet", "polars.Expr.is_in", "polars.LazyFrame.filter"]
-condition = "scan_parquet filters a non-null plain-encoded String or Binary column with is_in(targets) under default predicate pushdown, and targets starts with 1 to 4 values of 12 bytes or less followed by either a fifth value or a value longer than 12 bytes."
+condition = "scan_parquet filters a non-null plain-encoded String or Binary column (more than 128 rows of distinct values) with is_in(targets) under default predicate_pushdown=True, and targets starts with 1 to 4 values of <= 12 UTF-8 bytes followed by a fifth value or a value > 12 bytes."
 consequence = "The query silently omits every row matching those first 1 to 4 short target values while still returning rows matching later targets, with no error."
-workaround = "Collect with predicate_pushdown=False, or load the file eagerly with pl.read_parquet(path).filter(...)."
+workaround = "Pass predicate_pushdown=False to LazyFrame.collect()."
 right_by_chance = "If none of the dropped short target values appear in the column, or if the Parquet page uses dictionary encoding instead of plain encoding, the returned rows match by coincidence."
 kind = "wrong rows or labels"
 typical = "rare"
+verified = true
 issue = "https://github.com/pola-rs/polars/issues/24167"
 fixes = ["https://github.com/pola-rs/polars/pull/24184"]
 reported = 2025-08-22

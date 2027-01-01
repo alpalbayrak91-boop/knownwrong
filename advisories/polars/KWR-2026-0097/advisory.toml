@@ -1,12 +1,13 @@
 id = "KWR-2026-0097"
 package = "polars"
 title = "Lazy select returns the sliced length for pl.len() when paired with a column slice"
-symbols = ["polars.LazyFrame.select", "polars.LazyFrame.collect", "polars.len", "polars.count"]
+symbols = ["polars.LazyFrame.select", "polars.len", "polars.count"]
 condition = "With default slice pushdown, a lazy select (in-memory or streaming) computes pl.len() or pl.count() alongside a column slice (first, last, head, tail, or slice) shorter than the input, with no full column or non-slice aggregation. Extra scalar literals do not prevent it."
 consequence = "pl.len() silently reports the slice length instead of the full frame's row count, skewing summary counts and rates without raising an error."
-workaround = "Collect with optimizations=pl.QueryOptFlags(slice_pushdown=False), or compute the row count eagerly or in a separate query."
+workaround = "Pass optimizations=pl.QueryOptFlags(slice_pushdown=False) to LazyFrame.collect()."
 kind = "wrong aggregate"
 typical = "rare"
+verified = true
 issue = "https://github.com/pola-rs/polars/issues/27820"
 fixes = ["https://github.com/pola-rs/polars/pull/27824"]
 reported = 2026-06-01

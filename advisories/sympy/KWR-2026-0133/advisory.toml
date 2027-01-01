@@ -8,6 +8,7 @@ workaround = "Divide the expanded equation (or left side minus right side for an
 limits = "Random tests cover expanded numeric equations in x and y. Unexpanded equations raise GeometryError before SymPy 1.11, and custom variable names or symbolic coefficients are also affected."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/sympy/sympy/issues/23264"
 fixes = ["https://github.com/sympy/sympy/pull/23265"]
 reported = 2022-03-21

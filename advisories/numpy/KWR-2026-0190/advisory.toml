@@ -7,6 +7,7 @@ consequence = "The returned business-day count is off by one (for example return
 workaround = "Convert inputs to datetime64[D] and shift reversed pairs by one day: b, e = np.asarray(begindates, dtype='datetime64[D]'), np.asarray(enddates, dtype='datetime64[D]'); one = np.timedelta64(1, 'D'); np.where(b > e, -np.busday_count(e + one, b + one, ...), np.busday_count(b, e, ...))."
 kind = "wrong numeric value"
 typical = "rare"
+verified = true
 issue = "https://github.com/numpy/numpy/issues/23197"
 fixes = ["https://github.com/numpy/numpy/pull/23229"]
 reported = 2023-02-10

@@ -147,21 +147,25 @@ def verdict(results):
     return "raises" if any(o == "raises" for o in trig) else "fixed"
 
 
-def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
+def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None, blind_path=None):
     """Test the documented condition and workaround on ``n`` different random payloads.
 
     ``condition`` counts the outcomes of the package separately for payloads that meet the condition and for the rest.
     On an affected release a perfect condition gives only "wrong" for the first and only "right" for the second; on a
     fixed release everything is right. ``workaround`` counts the outcomes of the workaround on payloads that meet it.
     ``sampler_path`` names a file whose sample() is used instead of the one in rule.py, so that a reviewer can attack the
-    condition with other inputs than its author thought of.
+    condition with other inputs than its author thought of. ``blind_path`` names a file with applies() and workaround()
+    written strictly from the advisory text alone, without seeing rule.py, to verify text-code equivalence.
     """
     try:
         mod, rule = load(cases_path), load(rule_path)
         draw = (load(sampler_path) if sampler_path else rule).sample
+        blind = load(blind_path) if blind_path else None
         rng, seen = random.Random(seed), set()
         count = {"applies": {}, "other": {}}
         around, odd = {}, []
+        blind_dis = {"rule_only": 0, "blind_only": 0}
+        blind_around, blind_odd = {}, []
         with_right, with_wrong = set(), []                 # warnings, by category
         for _ in range(20 * n):
             if len(seen) >= n:
@@ -173,7 +177,8 @@ def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
             if key in seen:
                 continue
             seen.add(key)
-            group = "applies" if rule.applies(payload) else "other"
+            r_applies = bool(rule.applies(payload))
+            group = "applies" if r_applies else "other"
             r = run_case(mod, payload)
             count[group][r["outcome"]] = count[group].get(r["outcome"], 0) + 1
             kinds = {w.split(":")[0] for w in r.get("warnings", ())}
@@ -181,17 +186,35 @@ def run_rule(cases_path, rule_path, n=400, seed=1, sampler_path=None):
                 with_wrong.append(kinds)
             elif r["outcome"] == "right":
                 with_right |= kinds
-            if r["outcome"] != ("wrong" if group == "applies" else "right") and len(odd) < 6:
-                odd.append(dict(r, payload=show(payload), applies=group == "applies"))
-            if group == "applies" and hasattr(rule, "workaround"):
+            if r["outcome"] != ("wrong" if r_applies else "right") and len(odd) < 6:
+                odd.append(dict(r, payload=show(payload), applies=r_applies))
+            if r_applies and hasattr(rule, "workaround"):
                 w = run_case(mod, payload, rule.workaround)
                 around[w["outcome"]] = around.get(w["outcome"], 0) + 1
                 if w["outcome"] != "right" and sum("workaround" in o for o in odd) < 3:
                     odd.append(dict(w, payload=show(payload), workaround=True))
+            if blind is not None:
+                b_applies = bool(blind.applies(payload))
+                if r_applies and not b_applies:
+                    blind_dis["rule_only"] += 1
+                    if len(blind_odd) < 6:
+                        blind_odd.append(dict(r, payload=show(payload), rule_applies=True, blind_applies=False))
+                elif b_applies and not r_applies:
+                    blind_dis["blind_only"] += 1
+                    if len(blind_odd) < 6:
+                        blind_odd.append(dict(r, payload=show(payload), rule_applies=False, blind_applies=True))
+                if (r_applies or b_applies) and hasattr(blind, "workaround"):
+                    bw = run_case(mod, payload, blind.workaround)
+                    blind_around[bw["outcome"]] = blind_around.get(bw["outcome"], 0) + 1
+                    if bw["outcome"] != "right" and sum("blind_workaround" in o for o in blind_odd) < 3:
+                        blind_odd.append(dict(bw, payload=show(payload), blind_workaround=True))
         # A warning that also comes with right results does not tell the user that this one is wrong.
         silent = sum(not kinds - with_right for kinds in with_wrong)
-        return {"tested": len(seen), "seed": seed, "condition": count, "workaround": around, "wrong_without_warning": silent,
-                "unexpected": odd}
+        res = {"tested": len(seen), "seed": seed, "condition": count, "workaround": around, "wrong_without_warning": silent,
+               "unexpected": odd}
+        if blind is not None:
+            res["blind"] = {"tested": len(seen), "disagree": blind_dis, "workaround": blind_around, "mismatches": blind_odd}
+        return res
     except BaseException as e:  # noqa: BLE001 - report, never hide
         if isinstance(e, KeyboardInterrupt):
             raise
@@ -239,13 +262,15 @@ def run(path):
 
 def main(argv):
     """python harness.py cases.py [cases.py ...]         -> one JSON line per file
-    python harness.py --rule cases.py rule.py N SEED [other_sampler.py]  -> one JSON line
+    python harness.py --rule cases.py rule.py N SEED [other_sampler.py] [blind_rule.py]  -> one JSON line
     python harness.py --variants variants.py          -> one JSON line"""
     if argv[:1] == ["--variants"]:
         sys.stdout.write("KNOWNWRONG " + json.dumps(run_variants(argv[1])) + "\n")
         return 0
     if argv[:1] == ["--rule"]:
-        res = run_rule(argv[1], argv[2], int(argv[3]), int(argv[4]), *argv[5:6])
+        sampler = argv[5] if len(argv) > 5 and argv[5] else None
+        blind = argv[6] if len(argv) > 6 and argv[6] else None
+        res = run_rule(argv[1], argv[2], int(argv[3]), int(argv[4]), sampler, blind)
         res["python"] = "%d.%d.%d" % sys.version_info[:3]
         sys.stdout.write("KNOWNWRONG " + json.dumps(res, sort_keys=True) + "\n")
         return 0

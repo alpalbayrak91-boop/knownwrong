@@ -142,28 +142,26 @@ def applies(p):
 def workaround(p):
     import pandas as pd
 
+    vcol = p["value_col"]
     kwargs = {
         "engine": "python",
-        "decimal": p["decimal"],
+        "dtype": {vcol: str},
     }
-    if p["thousands"] is not None:
-        kwargs["thousands"] = p["thousands"]
     if not p["has_header"]:
         kwargs["names"] = p["names"]
         kwargs["header"] = None
     if p["usecols"] is not None:
         kwargs["usecols"] = p["usecols"]
+    if p["parse_dates"] is not None:
+        kwargs["parse_dates"] = p["parse_dates"]
 
     fn = getattr(pd, p["func"])
     df = fn(io.StringIO(p["text"]), **kwargs)
-    if p["parse_dates"] is not None:
-        if isinstance(p["parse_dates"], dict):
-            for new_name, cols in p["parse_dates"].items():
-                col_ref = df.columns[cols[0]] if isinstance(cols[0], int) else cols[0]
-                df[new_name] = pd.to_datetime(df[col_ref], format="%Y%m%d")
-        else:
-            for col in p["parse_dates"]:
-                col_ref = df.columns[col] if isinstance(col, int) else col
-                df[col_ref] = pd.to_datetime(df[col_ref], format="%Y%m%d")
-    val = df[p["value_col"]].tolist()[0]
+    s = df[vcol]
+    if p["thousands"] is not None:
+        s = s.str.replace(p["thousands"], "", regex=False)
+    if p["decimal"] != ".":
+        s = s.str.replace(p["decimal"], ".", regex=False)
+    df[vcol] = pd.to_numeric(s)
+    val = df[vcol].tolist()[0]
     return val if isinstance(val, str) else round(float(val), 6)

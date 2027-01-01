@@ -71,6 +71,7 @@ def workaround(p):
     if p["function"]:
         f = f * {"log": sympy.log(x), "sin": sympy.sin(x), "exp - 1": sympy.exp(x) - 1}[p["function"]]
     f = sympy.Rational(p["number"]) * (f * sympy.sympify(p["parameter"]))
-    both = [sympy.solve(sympy.Eq(f, 0), x, **p["options"]), sympy.solve(f, x, **p["options"])]
-    first, second = (sorted(str(sympy.simplify(s[x] if isinstance(s, dict) else s)) for s in found) for found in both)
-    return first if first == second else [first, second]
+    found = sympy.solve(sympy.Eq(f, 0), x, **p["options"])
+    if isinstance(found, dict):
+        found = [found]
+    return sorted(str(sympy.simplify(s[x] if isinstance(s, dict) else s[0] if isinstance(s, tuple) else s)) for s in found)

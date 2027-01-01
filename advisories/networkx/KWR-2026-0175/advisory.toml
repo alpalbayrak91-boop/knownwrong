@@ -1,17 +1,13 @@
 id = "KWR-2026-0175"
 package = "networkx"
 title = "ISMAGS with node_match or edge_match finds nothing if the graph has labels that the subgraph lacks"
-symbols = [
-    "networkx.algorithms.isomorphism.ISMAGS",
-    "networkx.algorithms.isomorphism.ISMAGS.find_isomorphisms",
-    "networkx.algorithms.isomorphism.ISMAGS.subgraph_isomorphisms_iter",
-    "networkx.algorithms.isomorphism.ISMAGS.subgraph_is_isomorphic",
-]
-condition = "node_match is given and some node of the graph matches no node of the subgraph, or edge_match is given and some edge of the graph matches no edge of the subgraph. The answer is then always 'no match', which is wrong whenever the subgraph does occur in the graph."
+symbols = ["networkx.algorithms.isomorphism.ISMAGS", "networkx.algorithms.isomorphism.ISMAGS.find_isomorphisms", "networkx.algorithms.isomorphism.ISMAGS.subgraph_isomorphisms_iter", "networkx.algorithms.isomorphism.ISMAGS.subgraph_is_isomorphic"]
+condition = "Calling a subgraph isomorphism method (find_isomorphisms, subgraph_isomorphisms_iter, or subgraph_is_isomorphic, not full-graph is_isomorphic) when an induced subgraph match exists and node_match or edge_match leaves some graph node or edge unmatched by any subgraph node or edge (including when edge_match is passed for an edgeless subgraph on a non-empty graph)."
 consequence = "The search ends with an empty result or False, exactly like a true negative. Looking for a C-O group in a molecule that also contains N, for example, finds nothing."
 workaround = "Use GraphMatcher(graph, subgraph, node_match, edge_match).subgraph_isomorphisms_iter(), or DiGraphMatcher, MultiGraphMatcher, MultiDiGraphMatcher. It does not remove symmetric duplicates: for one match per place, keep one mapping for each set of graph nodes."
 kind = "wrong graph result"
 typical = "some"
+verified = true
 issue = "https://github.com/networkx/networkx/issues/8738"
 fixes = ["https://github.com/networkx/networkx/pull/8800"]
 reported = 2026-07-06

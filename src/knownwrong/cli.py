@@ -10,7 +10,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from . import __version__, measure, model, osv, report, scan
+from . import __version__, describe, measure, model, osv, report, scan
 
 SITE = "https://alpalbayrak91-boop.github.io/knownwrong"
 
@@ -50,11 +50,20 @@ def cmd_check(args: argparse.Namespace) -> int:
     if not versions:
         print("No versions found. Pass --lock FILE or --python INTERPRETER.", file=sys.stderr)
         return 2
-    advisories = model.load_all(database(args.db))
+    all_advisories = model.load_all(database(args.db))
+    has_verified = any(a.verified and not a.withdrawn for a in all_advisories)
+    advisories = all_advisories if (args.unverified or not has_verified) else [a for a in all_advisories if a.verified]
     findings, unreadable = scan.scan(advisories, versions, paths)
+    unverified_hits = 0
+    if has_verified and not args.unverified:
+        extra, _ = scan.scan([a for a in all_advisories if not a.verified], versions, paths)
+        unverified_hits = sum(f.level in ("likely", "called") for f in extra)
     if args.json:
         print(json.dumps({"versions_from": source, "findings": [{
             "id": f.advisory.id, "package": f.advisory.package, "version": f.version, "level": f.level,
+            "verified": f.advisory.verified, "heading": describe.code_heading(f.advisory),
+            "rule": describe.code_applies(f.advisory), "workaround_code": describe.code_workaround(f.advisory),
+            "witness": describe.code_witness(f.advisory),
             "title": f.advisory.title, "condition": f.advisory.condition, "workaround": f.advisory.workaround,
             "first_fixed": f.advisory.measured["first_fixed"], "url": f"{SITE}/{f.advisory.id}",
             "calls": [{"file": c.file, "line": c.line, "code": c.text} for c in f.calls]} for f in findings]}, indent=1))
@@ -64,21 +73,21 @@ def cmd_check(args: argparse.Namespace) -> int:
         for f in shown:
             a = f.advisory
             likely = "  LIKELY" if f.level == "likely" else ""
-            print(f"\n{a.id}  {a.package} {f.version}{likely}\n  {a.title}")
+            tier = "  [UNVERIFIED]" if (has_verified and not a.verified) else ""
+            print(f"\n{a.id}  {a.package} {f.version}{likely}{tier}\n  {describe.code_heading(a)}")
             for c in f.calls[:3]:
                 print(f"      {c.file}:{c.line}: {c.text}")
             if len(f.calls) > 3:
                 print(f"      ... and {len(f.calls) - 3} more calls")
-            print(_wrap("when", a.condition))
-            print(_wrap("fixed", fixed_in(a)))
-            if a.workaround:
-                print(_wrap("until", a.workaround))
+            for label, value in describe.finding_fields(a, fixed_in(a)):
+                print(_wrap(label, value))
         n = {k: sum(f.level == k for f in findings) for k in scan.ORDER}
-        known = sorted({a.package for a in advisories} & set(versions))
+        known = sorted({a.package for a in all_advisories} & set(versions))
         print(f"\nVersions from {source}. Covered packages in use: {', '.join(known) or 'none'}.")
+        extra_note = f", {unverified_hits} in unverified entries (--unverified)" if unverified_hits else ""
         print(f"{n['likely'] + n['called']} known wrong results in functions you call, {n['likely']} of them under "
               f"common conditions.\n{n['maybe']} more in methods that share a name with one you call (--maybe), "
-              f"{n['installed']} in functions you do not seem to use (--all).")
+              f"{n['installed']} in functions you do not seem to use (--all){extra_note}.")
         print("No finding does not mean that a result is right. It means that this database knows nothing about it.")
     for u in unreadable:
         print(f"could not parse {u}", file=sys.stderr)
@@ -91,11 +100,13 @@ def cmd_show(args: argparse.Namespace) -> int:
         print(f"unknown advisory {args.id}", file=sys.stderr)
         return 2
     m = a.measured or {}
-    print(f"{a.id}  {a.package}\n{a.title}\n")
+    tier = "verified core" if a.verified else "unverified"
+    print(f"{a.id}  {a.package}  ({tier})\n{a.title}\n")
     if a.withdrawn:
         print(_wrap("WITHDRAWN", a.withdrawn_reason) + "\n")
     for k, v in (("when", a.condition), ("but", a.right_by_chance), ("untested", a.limits), ("effect", a.consequence),
-                 ("until", a.workaround), ("affected", f"{m.get('first_affected')} to {m.get('last_affected')}, "
+                 ("until", a.workaround), ("rule", describe.code_applies(a)), ("code-fix", describe.code_workaround(a)),
+                 ("affected", f"{m.get('first_affected')} to {m.get('last_affected')}, "
                               f"measured on {len(m.get('releases', {}))} releases"),
                  ("fixed", fixed_in(a)), ("report", a.issue)):
         if v:
@@ -146,6 +157,10 @@ def cmd_stats(args: argparse.Namespace) -> int:
         return 0
     print(f"{d['advisories']} advisories in {len(d['by_package'])} packages: "
           + ", ".join(f"{p} {n}" for p, n in d["by_package"].items()))
+    if d["verified"]:
+        print(f"{d['verified']} verified core advisories in {len(d['verified_by_package'])} packages: "
+              + ", ".join(f"{p} {n}" for p, n in d["verified_by_package"].items())
+              + f" ({d['unverified']} unverified)")
     print(f"{d['measured']} measured, on {d['releases_tested']} package releases ({d['evidence_runs']} evidence runs "
           "that gave an answer)")
     print("\nOpen points, in number of advisories:")
@@ -164,7 +179,7 @@ def cmd_sample(args: argparse.Namespace) -> int:
     """An empty review sheet for a random sample, as CSV. See docs/human-audit.md."""
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(("id", "package", "evidence", "upstream_report", "verdict", "problems", "minutes"))
-    for a in report.sample(model.load_all(database(args.db)), args.n, args.seed):
+    for a in report.sample(model.load_all(database(args.db)), args.n, args.seed, include_unverified=args.unverified):
         out.writerow((a.id, a.package, f"{SITE}/{a.id}", a.issue, "", "", ""))
     return 0
 
@@ -193,6 +208,10 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
     if args.sampler and len(todo) != 1:
         print("--sampler needs exactly one --ids", file=sys.stderr)
         return 2
+    blind_path = Path(args.blind) if args.blind else None
+    if blind_path and blind_path.is_file() and len(todo) != 1:
+        print("--blind FILE needs exactly one --ids (or pass a directory of <ID>.py files)", file=sys.stderr)
+        return 2
     bad = 0
     for a in todo if args.ids else ():
         if not (a.path / "rule.py").exists() or not a.measured:
@@ -200,19 +219,28 @@ def cmd_test_rules(args: argparse.Namespace) -> int:
             bad += 1
     for package in sorted({a.package for a in todo}):
         group = [a for a in todo if a.package == package]
-        for aid, res in measure.test_rules(package, group, args.n, args.seed, args.sampler and Path(args.sampler)).items():
+        runs = measure.test_rules(package, group, args.n, args.seed, args.sampler and Path(args.sampler), blind_path)
+        for aid, res in runs.items():
             a = next(x for x in group if x.id == aid)
-            if not args.sampler:
+            if not args.sampler and not args.blind:
                 (a.path / "tested.json").write_text(json.dumps({**res, "run": args.run_url}, indent=1) + "\n")
-            problems = model.validate(a) + scan.example_problems(a) + model.rule_problems(res, bool(a.right_by_chance))
+            problems = (model.validate(a) + scan.example_problems(a)
+                        + model.rule_problems(res, bool(a.right_by_chance)) + model.blind_problems(res))
             for p in problems:
                 bad += 1
                 print(f"{aid}: {p}")
-            for r in res.values() if args.ids and problems else ():
+            for r in res.values() if (args.ids or args.blind) and problems else ():
                 for x in r["rule"].get("unexpected", ())[:6]:
                     what = "workaround()" if x.get("workaround") else f"applies() is {x['applies']}, observed()"
                     print(f"    {r['version']}: payload {x['payload']}\n        {what} gave {x['observed']}, correct is "
                           f"{x.get('expected')}: {x['outcome']}" + (f", warned {x['warnings']}" if x.get("warnings") else ""))
+                for x in r["rule"].get("blind", {}).get("mismatches", ())[:6]:
+                    if x.get("blind_workaround"):
+                        print(f"    {r['version']}: payload {x['payload']}\n        blind workaround() gave {x['observed']}, "
+                              f"correct is {x.get('expected')}: {x['outcome']}")
+                    else:
+                        print(f"    {r['version']}: payload {x['payload']}\n        rule.applies={x['rule_applies']} vs "
+                              f"blind.applies={x['blind_applies']} (package outcome: {x['outcome']})")
             for r in res.values() if args.ids else ():
                 print(f"    {r['version']}: {json.dumps({k: v for k, v in r['rule'].items() if k != 'unexpected'})}")
                 if "example" in r:
@@ -266,9 +294,10 @@ def cmd_export(args: argparse.Namespace) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     advisories = [a for a in model.load_all(database(args.db)) if a.affected_versions()]
+    has_verified = any(a.verified and not a.withdrawn for a in advisories)
     index: dict[str, dict[str, list[str]]] = {}
-    for a in advisories:                              # withdrawn entries stay readable by id, but no version points to them
-        if a.withdrawn:
+    for a in advisories:                              # withdrawn/unverified entries stay readable by id
+        if a.withdrawn or (has_verified and not args.unverified and not a.verified):
             continue
         for v in a.measured["releases"]:              # includes releases between two affected ones that no longer install
             if a.affects(v):
@@ -290,6 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--python", help="take versions from this interpreter's environment")
     c.add_argument("--maybe", action="store_true", help="also show calls to methods that only share the name")
     c.add_argument("--all", action="store_true", help="also show advisories for functions you do not seem to call")
+    c.add_argument("--unverified", action="store_true", help="also include entries outside the verified core")
     c.add_argument("--json", action="store_true")
     c.set_defaults(func=cmd_check)
     s = sub.add_parser("show", help="show one advisory with its evidence")
@@ -307,6 +337,7 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("sample", help="draw a random sample as an empty review sheet (CSV)")
     a.add_argument("n", type=int)
     a.add_argument("--seed", type=int, required=True)
+    a.add_argument("--unverified", action="store_true", help="sample from all live entries, including unverified ones")
     a.set_defaults(func=cmd_sample)
     m = sub.add_parser("measure", help="run the evidence on many releases (needs uv)")
     m.add_argument("package")
@@ -321,6 +352,7 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("-n", type=int, default=400, help="random inputs per advisory and release")
     u.add_argument("--seed", type=int, default=1)
     u.add_argument("--sampler", help="file with another sample(rng), to attack the condition of one entry; nothing is recorded")
+    u.add_argument("--blind", help="file or directory of blind applies()/workaround() written from text alone; nothing is recorded")
     u.add_argument("--run-url", default="")
     u.set_defaults(func=cmd_test_rules)
     b = sub.add_parser("probe", help="compare neighbouring calls on the affected and the fixed release (needs uv)")
@@ -337,6 +369,7 @@ def main(argv: list[str] | None = None) -> int:
     g.set_defaults(func=cmd_merge)
     e = sub.add_parser("export", help="write OSV records and the index for the endpoint")
     e.add_argument("out")
+    e.add_argument("--unverified", action="store_true", help="also index entries outside the verified core")
     e.set_defaults(func=cmd_export)
     args = p.parse_args(argv)
     return args.func(args)

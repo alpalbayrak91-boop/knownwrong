@@ -2,12 +2,13 @@ id = "KWR-2026-0136"
 package = "numpy"
 title = "numpy.unravel_index repeats stale coordinates past element 8192 on trailing-1 arrays"
 symbols = ["numpy.unravel_index"]
-condition = "The index array uses platform-pointer integers (int64 or intp on 64-bit systems), has two or more dimensions ending in a size-1 axis, and contains more than 8193 elements with distinct indices past position 8192."
+condition = "The index array uses platform-pointer integers (int64, intp, or int_ on 64-bit systems), has two or more dimensions ending in a size-1 axis, and contains more than 8193 elements, affecting non-multiple positions pos >= 8192 where pos % 8192 != 0."
 consequence = "Past element 8192, each 8192-element block repeats the coordinates of that block's first element instead of advancing, returning arrays of the expected shape that silently map back to earlier positions."
 workaround = "Flatten the index array with indices.ravel() before calling numpy.unravel_index, then reshape each returned coordinate array back to indices.shape."
 limits = "Exact multiples of 8192 (positions 8192, 16384, and so on) still receive the right coordinate, while entries in between repeat that block's first coordinate. Custom buffered multi-index nditer loops that remove the multi-index share the same defect."
 kind = "wrong conversion"
 typical = "rare"
+verified = true
 issue = "https://github.com/numpy/numpy/issues/31980"
 fixes = ["https://github.com/numpy/numpy/pull/31985"]
 reported = 2026-07-12

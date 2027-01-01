@@ -1,13 +1,14 @@
 id = "KWR-2026-0283"
 package = "sympy"
-title = "gcd and Poly.gcd drop a shared linear factor (x - r) when the integer root r is 4851 or larger"
-symbols = ["sympy.gcd", "sympy.polys.polytools.Poly.gcd"]
-condition = "Computing the GCD of integer polynomials c*(x - r) and c*(x - r)*(a*x + b) in either order when a and b have the same sign, 1 <= abs(b) < abs(a), and the integer root r is between 4851 and 4885 or at least 4901."
-consequence = "SymPy drops the shared linear factor (x - r) and returns only abs(c), silently reporting polynomials that share a root as coprime."
-workaround = "For univariate integer polynomials, take the extended GCD via sympy.gcdex(f, g, x)[2], extract its primitive polynomial part with sympy.primitive, and multiply by the integer GCD of the two contents, or upgrade to SymPy 1.13.0."
-limits = "Random tests cover univariate polynomials in one argument order; swapped argument order and multivariate polynomials with an extra shared factor such as (y + 1) are also affected before SymPy 1.13.0."
+title = "gcd, Poly.gcd, lcm, and Poly.lcm miscompute polynomials sharing a linear factor (x - r) for r >= 4851"
+symbols = ["sympy.gcd", "sympy.polys.polytools.Poly.gcd", "sympy.lcm", "sympy.polys.polytools.Poly.lcm"]
+condition = "Computing gcd, Poly.gcd, lcm, or Poly.lcm of integer polynomials c*(x - r) and c*(x - r)*(a*x + b) in either order when a and b have the same sign, 1 <= abs(b) < abs(a), and integer root r > 0 satisfies 99*isqrt(2*r + 29) <= 2*r (4851..4885 or >= 4901)."
+consequence = "gcd and Poly.gcd drop the shared factor (x - r) and return abs(c), while lcm and Poly.lcm duplicate (x - r) and return degree 3 instead of degree 2."
+workaround = "Compute the integer polynomial GCD g via sympy.gcdex(f, h, x)[2], taking its primitive part with sympy.primitive times gcd(Poly(f, x).content(), Poly(h, x).content()) with positive leading coefficient; for LCM, divide Poly(f * h, x, domain='ZZ') by g."
+limits = "Random tests cover univariate polynomials in one argument order; swapped argument order and multivariate polynomials with an extra shared factor such as (y + 1) are also affected, and SymPy before 1.13.0 does not canonicalize negative LCM leading coefficients over ZZ."
 kind = "wrong algebra"
 typical = "rare"
+verified = true
 issue = "https://github.com/sympy/sympy/issues/25723"
 fixes = ["https://github.com/sympy/sympy/pull/25725"]
 reported = 2023-09-23

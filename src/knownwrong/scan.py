@@ -151,6 +151,10 @@ class Call:
     text: str
     types: frozenset[str] = frozenset()     # for a method: possible classes of the object it is called on, see infer.py
     open: bool = False                      # called with **kwargs, so any keyword may be present
+    args: tuple[object, ...] = ()
+    arg_types: tuple[frozenset[str], ...] = ()
+    kw_types: tuple[tuple[str, frozenset[str]], ...] = ()
+    starred: bool = False
 
 
 UNKNOWN = "<not a literal>"
@@ -184,10 +188,21 @@ def calls_in(source: str, file: str) -> tuple[set[str], list[Call]]:
     out = []
 
     def add(n: ast.expr, path: str, resolved: bool, types: frozenset[str] = frozenset()) -> None:
-        kws = n.keywords if isinstance(n, ast.Call) else []
-        out.append(Call(file, n.lineno, path, resolved, tuple((k.arg, _literal(k.value)) for k in kws if k.arg),
-                        ast.unparse(n)[:120], types, any(k.arg is None for k in kws)))
+        is_call = isinstance(n, ast.Call)
+        kws = n.keywords if is_call else []
+        pos = [a for a in n.args if not isinstance(a, ast.Starred)] if is_call else []
+        starred = any(isinstance(a, ast.Starred) for a in n.args) if is_call else False
+        out.append(Call(
+            file, n.lineno, path, resolved,
+            tuple((k.arg, _literal(k.value)) for k in kws if k.arg),
+            ast.unparse(n)[:120], types, any(k.arg is None for k in kws),
+            tuple(_literal(a) for a in pos),
+            tuple(guess.types(a) for a in pos),
+            tuple((k.arg, guess.types(k.value)) for k in kws if k.arg),
+            starred,
+        ))
 
+    call_func_ids = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
     for n in ast.walk(tree):
         if isinstance(n, ast.Call):
             path = guess.path(n.func)
@@ -195,7 +210,7 @@ def calls_in(source: str, file: str) -> tuple[set[str], list[Call]]:
                 add(n, path, True)
             elif isinstance(n.func, ast.Attribute):
                 add(n, "." + n.func.attr, False, guess.types(n.func.value))
-        elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load) and not guess.path(n):
+        elif isinstance(n, ast.Attribute) and id(n) not in call_func_ids and isinstance(n.ctx, ast.Load) and not guess.path(n):
             if types := guess.types(n.value):              # properties: df.T, index.is_monotonic_increasing
                 add(n, "." + n.attr, False, types)
         elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Load) and (types := guess.types(n.value)):
@@ -254,9 +269,46 @@ def match(a: Advisory, packages: set[str], calls: list[Call]) -> tuple[str, tupl
     if not {s.split(".")[0] for s in a.symbols} & packages:
         return "installed", ()
 
+    def _same_lit(got: object, want: object) -> bool:
+        if isinstance(got, bool) or isinstance(want, bool):
+            return type(got) is type(want) and got == want
+        return got == want
+
     def keywords_fit(c: Call) -> bool:
         given = dict(c.keywords)
-        return all(given[k] in (v, UNKNOWN) if k in given else c.open for k, v in a.keywords.items())
+        types_given = dict(c.kw_types)
+        if a.params and not c.starred:
+            for idx, val in enumerate(c.args):
+                if idx < len(a.params) and a.params[idx] not in given:
+                    given[a.params[idx]] = val
+                if idx < len(a.params) and idx < len(c.arg_types) and a.params[idx] not in types_given:
+                    types_given[a.params[idx]] = c.arg_types[idx]
+        for k, bad_t in a.exclude_arg_types.items():
+            inf_t = types_given.get(k, frozenset())
+            bad_set = set(bad_t if isinstance(bad_t, (list, tuple, set, frozenset)) else (bad_t,))
+            if inf_t and inf_t.issubset(bad_set):
+                return False
+        for k, bad_v in a.exclude_keywords.items():
+            bad_list = bad_v if isinstance(bad_v, (list, tuple)) else [bad_v]
+            if k in given and given[k] != UNKNOWN and any(_same_lit(given[k], bv) for bv in bad_list):
+                return False
+        fn_name = c.path.rsplit(".", 1)[-1]
+        req_map = {**a.keywords, **a.method_keywords.get(fn_name, {})}
+        for k, v in req_map.items():
+            if k in given:
+                gv = given[k]
+                if gv == UNKNOWN:
+                    continue
+                if v == "*":
+                    if gv is None:
+                        return False
+                else:
+                    allowed = v if isinstance(v, (list, tuple)) else [v]
+                    if not any(_same_lit(gv, rv) for rv in allowed):
+                        return False
+            elif not (c.open or c.starred or (not a.params and v == "*" and len(c.args) >= 2)):
+                return False
+        return True
 
     def named(c: Call) -> bool:
         if c.resolved:

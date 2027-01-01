@@ -4,9 +4,11 @@ title = "scipy.linalg.eigh and eigvalsh ignore type=2 and type=3, solving type=1
 symbols = ["scipy.linalg.eigh", "scipy.linalg.eigvalsh"]
 condition = "Calling eigh or eigvalsh for a generalized problem with b supplied and type=2 or type=3, whenever a @ b differs from a (so b is not the identity on the range of a), for any driver, triangle flag, subset option, or real/complex dtype."
 consequence = "Both eigenvalues and eigenvectors are computed for type=1 (a v = w b v) instead of a b v = w v or b a v = w v, producing large equation residuals with no warning."
-workaround = "Compute the lower Cholesky factor L of b, solve the standard problem on L.T.conj() @ a @ L, and map eigenvectors back via solve_triangular(L.T.conj(), y) for type=2 or L @ y for type=3."
+workaround = "Compute the lower Cholesky factor L of b, solve the standard problem on L.T.conj() @ a @ L without b or generalized driver ('gv', 'gvd', 'gvx'), and map eigenvectors back via solve_triangular(L.T.conj(), y) for type=2 or L @ y for type=3."
 kind = "wrong algebra"
 typical = "rare"
+verified = true
+keywords = { type = [2, 3] }
 issue = "https://github.com/scipy/scipy/issues/12533"
 fixes = ["https://github.com/scipy/scipy/pull/12538"]
 reported = 2020-07-13

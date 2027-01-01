@@ -2,13 +2,14 @@ id = "KWR-2026-0176"
 package = "numpy"
 title = "numpy.cov and numpy.corrcoef return a scalar for one observation of several variables"
 symbols = ["numpy.cov", "numpy.corrcoef"]
+keywords = { rowvar = false }
 condition = "The input is a 2-D table with 1 row and 2 or more columns (a single observation across multiple variables), and rowvar=False (or 0) is passed."
 consequence = "Instead of returning a square variable-by-variable matrix, the call treats the single row as one variable with multiple observations and returns a single scalar value (silently whenever ddof is below the column count and values vary)."
 workaround = "Transpose the input so variables are rows and observations are columns, then call numpy.cov or numpy.corrcoef with rowvar=True and the same ddof or bias."
 limits = "Passing a second 2-D array y with 1 row and rowvar=False remains unfixed through NumPy 2.5.5: when y has shape (1, n_observations), cov and corrcoef skip transposing y and silently compute wrong cross-covariances instead of raising ValueError."
-keywords = { rowvar = false }
 kind = "wrong statistic"
 typical = "rare"
+verified = true
 issue = "https://github.com/numpy/numpy/issues/27658"
 fixes = ["https://github.com/numpy/numpy/pull/27661"]
 reported = 2024-10-28

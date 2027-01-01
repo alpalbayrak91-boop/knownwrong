@@ -122,15 +122,22 @@ def _density_integral(skew, lo, hi, weight, steps=2000):
         lo = max(lo, -2.0 / skew + 1e-12)
     elif skew < 0:
         hi = min(hi, -2.0 / skew - 1e-12)
+    if lo >= hi:
+        return weight(0.5 * (lo + hi))
     h = (hi - lo) / steps
+    zs = [lo + i * h for i in range(steps + 1)]
+    lps = [_logpdf_float(skew, z) for z in zs]
+    finite = [lp for lp in lps if math.isfinite(lp)]
+    if not finite:
+        return weight(0.5 * (lo + hi))
+    peak = max(finite)
     num = den = 0.0
-    for i in range(steps + 1):
-        z = lo + i * h
+    for i, (z, lp) in enumerate(zip(zs, lps)):
         w = 1 if i in (0, steps) else (4 if i % 2 else 2)
-        f = math.exp(_logpdf_float(skew, z))
+        f = math.exp(lp - peak) if math.isfinite(lp) else 0.0
         num += w * f * weight(z)
         den += w * f
-    return num / den
+    return weight(0.5 * (lo + hi)) if den == 0.0 else num / den
 
 
 def cases():

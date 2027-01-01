@@ -18,6 +18,10 @@ def cases():
          {"kind": "datetime", "vals": [[9999, 1, 1, 0, 0, 0]], "from_unit": "us", "to_unit": "ns", "api": "Series"}),
         ("duration ms->us overflow", True,
          {"kind": "duration", "vals": [10 ** 16], "from_unit": "ms", "to_unit": "us", "api": "Expr"}),
+        ("date overflow via DataFrame.cast", True,
+         {"kind": "date", "vals": [[1677, 9, 21]], "from_unit": None, "to_unit": "ns", "api": "DataFrame"}),
+        ("datetime overflow via LazyFrame.cast", True,
+         {"kind": "datetime", "vals": [[9999, 1, 1, 0, 0, 0]], "from_unit": "us", "to_unit": "ns", "api": "LazyFrame"}),
         ("date lower ns limit", False,
          {"kind": "date", "vals": [[1677, 9, 22]], "from_unit": None, "to_unit": "ns", "api": "Series"}),
         ("date to us fits", False,
@@ -46,6 +50,10 @@ def observed(p):
     s, to_dt = _make_series(p)
     if p["api"] == "Expr":
         out = pl.DataFrame({"x": s}).select(pl.col("x").cast(to_dt, strict=False))["x"]
+    elif p["api"] == "DataFrame":
+        out = pl.DataFrame({"x": s}).cast(to_dt, strict=False)["x"]
+    elif p["api"] == "LazyFrame":
+        out = pl.DataFrame({"x": s}).lazy().cast(to_dt, strict=False).collect()["x"]
     else:
         out = s.cast(to_dt, strict=False)
     if p["kind"] == "duration":

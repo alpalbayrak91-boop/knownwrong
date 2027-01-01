@@ -1,13 +1,13 @@
 id = "KWR-2026-0106"
 package = "pandas"
-title = "read_csv and read_table with engine='python', usecols, and parse_dates skip number separators"
+title = "read_csv and read_table with the Python parser, usecols, and parse_dates skip number separators"
 symbols = ["pandas.read_csv", "pandas.read_table"]
-condition = "You use engine='python' with usecols and parse_dates, and a kept numeric column containing values with a custom decimal or thousands separator has its original file position equal to a parsed date column's position after usecols filtering."
+condition = "The Python CSV parser is used (engine='python', or selected implicitly via skipfooter or a multi-character/regex sep) with usecols and parse_dates, and a kept numeric column containing values with a custom decimal or thousands separator has its original file column index equal to a parsed date column's post-usecols index."
 consequence = "Number separator conversion is skipped for that column: decimal-comma values stay strings, while thousands='.' values like '1.234' are silently read as floats off by a factor of 1000."
-workaround = "Use engine='c', or read the file without parse_dates and convert the date column afterward with pd.to_datetime()."
-keywords = { engine = "python" }
+workaround = "Keep parse_dates in read_csv or read_table, pass dtype={col: str} for affected numeric columns (without thousands or decimal), then strip thousands separators with .str.replace(thousands, '', regex=False), replace decimal with '.', and call pd.to_numeric()."
 kind = "wrong conversion"
 typical = "rare"
+verified = true
 issue = "https://github.com/pandas-dev/pandas/issues/35873"
 fixes = ["https://github.com/pandas-dev/pandas/pull/38334"]
 reported = 2020-08-24

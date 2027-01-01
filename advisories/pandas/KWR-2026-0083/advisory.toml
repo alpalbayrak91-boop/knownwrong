@@ -1,13 +1,14 @@
 id = "KWR-2026-0083"
 package = "pandas"
-title = "Joins misalign rows when unordered CategoricalIndexes list the same categories in different orders"
-symbols = ["pandas.DataFrame.join", "pandas.Index.join", "pandas.merge"]
-condition = "Joining two unique, unordered CategoricalIndexes (via DataFrame.join, Index.join, or index merge) that share the same categories in different orders, where each index is sorted in its own category order and their label orders differ. Affects every join type and sort setting."
+title = "Joins and alignment misalign rows when unordered CategoricalIndexes list shared categories in different orders"
+symbols = ["pandas.DataFrame.join", "pandas.Index.join", "pandas.merge", "pandas.DataFrame.merge", "pandas.DataFrame.align", "pandas.Series.align"]
+condition = "Joining or aligning two unequal, unique, unordered CategoricalIndexes (via DataFrame.join, Index.join, merge, DataFrame.merge, DataFrame.align, Series.align, or index-aligned arithmetic) that contain the exact same categories in different orders, when each index is non-decreasing in its own category order and raw category-code matching differs from label matching."
 consequence = "Rows are paired by each label's position in its category list instead of by label name, silently attaching values to the wrong rows."
-workaround = "Reorder the right index categories to match the left before joining: df2.index = df2.index.reorder_categories(df1.index.categories), or use pd.concat([df1, df2], axis=1)."
+workaround = "Reorder the right index categories to match the left before joining or aligning: right.index = right.index.reorder_categories(left.index.categories)."
 limits = "Inner and outer joins with unused categories remain affected in pandas 1.5.0 by a separate bug fixed in pandas 2.0, so random tests restrict inner and outer joins to full category sets."
 kind = "wrong join or match"
 typical = "rare"
+verified = true
 issue = "https://github.com/pandas-dev/pandas/issues/47812"
 fixes = ["https://github.com/pandas-dev/pandas/pull/47881"]
 reported = 2022-07-21

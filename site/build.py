@@ -12,7 +12,7 @@ from pathlib import Path
 
 from packaging.version import Version
 
-from knownwrong import model, osv
+from knownwrong import describe, model, osv
 from knownwrong.cli import SITE, fixed_in
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,7 +107,16 @@ def advisory_page(a: model.Advisory) -> str:
         f"<td><code{' class=wrong' if c['outcome'] == 'wrong' else ''}>{E(c['observed'])}</code></td>"
         f"<td><code>{E(c.get('expected', ''))}</code></td></tr>" for c in m["example"])
     fixed = E(fixed_in(a).removeprefix("in "))
-    facts = [("When", E(a.condition) + (f" {E(a.right_by_chance)}" if a.right_by_chance else "")), ("Effect", E(a.consequence)), ("Fixed in", fixed)]
+    tier_note = "verified core" if a.verified else "unverified (not yet re-audited)"
+    facts = [
+        ("Status", tier_note),
+        ("Rule (from code)", f"<code>{E(describe.code_applies(a))}</code>"),
+        ("When", E(a.condition) + (f" {E(a.right_by_chance)}" if a.right_by_chance else "")),
+        ("Effect", E(a.consequence)),
+        ("Fixed in", fixed),
+    ]
+    if code_fix := describe.code_workaround(a):
+        facts.append(("Code fix", f"<code>{E(code_fix)}</code>"))
     if a.workaround:
         facts.append(("On an affected release", E(a.workaround)))
     if a.symbols:
@@ -117,7 +126,7 @@ def advisory_page(a: model.Advisory) -> str:
     links += [f'<a href="{E(m["run"])}">measurement log</a>'] if m["run"].startswith("http") else []
     gone = f'<p class="wrong">Withdrawn on {E(a.withdrawn[:10])}: {E(a.withdrawn_reason)}</p>' if a.withdrawn else ""
     return page(f"{a.id}: {a.title}", f"""
-<h1>{E(a.title)}</h1>{gone}<p class="soft">{a.id} · {E(a.package)} · reported {a.reported} · fixed {a.fixed}</p>
+<h1>{E(a.title)}</h1>{gone}<p class="soft">{a.id} · {E(a.package)} · {tier_note} · reported {a.reported} · fixed {a.fixed}</p>
 <dl>{''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts)}</dl>
 {tested_block(a)}
 <h2>Which releases are wrong</h2>{strip(m)}
@@ -128,34 +137,48 @@ def advisory_page(a: model.Advisory) -> str:
 
 
 def index_page(items: list[model.Advisory], gone: list[model.Advisory]) -> str:
-    rows = "".join(f'<tr data-p="{E(a.package)}"><td class="num"><a href="{a.id}/">{a.id}</a></td><td>{E(a.package)}</td>'
-                   f'<td>{E(a.title)}</td><td class="num">{E(span(a.measured))}</td>'
-                   f'<td class="num">{E(a.measured["first_fixed"] or "unreleased")}</td></tr>' for a in reversed(items))
+    has_v = any(a.verified for a in items)
+    n_v = sum(a.verified for a in items)
+    rows = "".join(
+        f'<tr data-p="{E(a.package)}" data-v="{"1" if a.verified or not has_v else "0"}">'
+        f'<td class="num"><a href="{a.id}/">{a.id}</a></td><td>{E(a.package)}</td>'
+        f'<td>{E(a.title)}{"" if (a.verified or not has_v) else " <span class=soft>(unverified)</span>"}</td>'
+        f'<td class="num">{E(span(a.measured))}</td>'
+        f'<td class="num">{E(a.measured["first_fixed"] or "unreleased")}</td></tr>'
+        for a in reversed(items)
+    )
     options = "".join(f"<option>{E(p)}</option>" for p in sorted({a.package for a in items}))
+    tier_sel = (
+        f'<select id="v" aria-label="Tier"><option value="1">Verified core ({n_v})</option>'
+        f'<option value="">All measured ({len(items)})</option></select>'
+        if has_v else ""
+    )
     withdrawn = ("<h2>Withdrawn</h2><ul>" + "".join(f'<li><a href="{a.id}/">{a.id}</a> {E(a.title)}: {E(a.withdrawn_reason)}</li>' for a in gone)
                  + "</ul>") if gone else ""
     releases = sum(len(a.measured["releases"]) for a in items)
+    lead = (f"{n_v} verified core defects (plus {len(items) - n_v} unverified entries)" if has_v else f"{len(items)} defects")
     return page("knownwrong: known wrong results in scientific Python packages", f"""
 <h1>Released packages that returned a wrong number without an error</h1>
-<p>{len(items)} defects, all acknowledged and fixed by the maintainers. For each one: the exact condition, evidence that runs,
-and the affected releases as measured, not as remembered. {releases:,} release checks so far, all in public logs.</p>
+<p>{lead}, all acknowledged and fixed by the maintainers. For each one: the condition and workaround as tested code,
+evidence that runs, and the affected releases as measured, not as remembered. {releases:,} release checks so far, all in public logs.</p>
 <pre>uvx --from {TARBALL} knownwrong check .   # which of these does my code call, in the versions I have?</pre>
 <div class="bar"><input id="q" type="search" placeholder="Search functions, effects, packages" aria-label="Search">
-<select id="p" aria-label="Package"><option value="">All packages</option>{options}</select></div>
+<select id="p" aria-label="Package"><option value="">All packages</option>{options}</select>{tier_sel}</div>
 <div class="scroll"><table id="t"><thead><tr><th>Id</th><th>Package</th><th>What comes out wrong</th><th>Affected</th><th>Fixed in</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 {withdrawn}
 <p class="soft">Being listed is not a verdict on a package. These are the packages whose maintainers keep a public record and fix what they
 find. No entry does not mean that a result is right.</p>
-<script>const q=document.getElementById("q"),p=document.getElementById("p"),r=[...document.querySelectorAll("#t tbody tr")];
-const f=()=>{{const s=q.value.toLowerCase().split(/\\s+/);r.forEach(x=>x.hidden=(p.value&&x.dataset.p!==p.value)||!s.every(w=>x.textContent.toLowerCase().includes(w)))}};
-q.oninput=f;p.onchange=f;</script>""", "Known wrong results in scientific Python packages, with evidence that runs.")
+<script>const q=document.getElementById("q"),p=document.getElementById("p"),v=document.getElementById("v"),r=[...document.querySelectorAll("#t tbody tr")];
+const f=()=>{{const s=q.value.toLowerCase().split(/\\s+/);r.forEach(x=>x.hidden=(v&&v.value&&x.dataset.v!==v.value)||(p.value&&x.dataset.p!==p.value)||!s.every(w=>x.textContent.toLowerCase().includes(w)))}};
+q.oninput=f;p.onchange=f;if(v)v.onchange=f;f();</script>""", "Known wrong results in scientific Python packages, with evidence that runs.")
 
 
 def feed(items: list[model.Advisory]) -> str:
+    core = [a for a in items if a.verified] or items
     entries = "".join(f'<entry><id>{SITE}/{a.id}</id><title>{E(a.id)} {E(a.package)}: {E(a.title)}</title><link href="{SITE}/{a.id}/"/>'
-                      f"<updated>{a.fixed}T00:00:00Z</updated><summary>{E(a.condition)}</summary></entry>" for a in reversed(items[-50:]))
-    newest = max(a.fixed for a in items)
+                      f"<updated>{a.fixed}T00:00:00Z</updated><summary>{E(describe.code_applies(a))}</summary></entry>" for a in reversed(core[-50:]))
+    newest = max(a.fixed for a in core)
     return (f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><id>{SITE}/</id><title>knownwrong</title>'
             f'<updated>{newest}T00:00:00Z</updated><author><name>knownwrong</name></author><link rel="self" href="{SITE}/feed.xml"/>{entries}</feed>')
 
@@ -163,6 +186,7 @@ def feed(items: list[model.Advisory]) -> str:
 def main(out: Path) -> None:
     every = [a for a in model.load_all(ROOT / "advisories") if a.affected_versions()]
     items, gone = [a for a in every if not a.withdrawn], [a for a in every if a.withdrawn]
+    core = [a for a in items if a.verified] or items
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     records = []
@@ -183,7 +207,7 @@ def main(out: Path) -> None:
         "# knownwrong\n\nReleased scientific Python packages that returned a wrong value without an error.\n"
         f"All records in OSV format: {SITE}/osv.json\nOne record: {SITE}/KWR-2026-0001/osv.json\n\n"
         + "".join(f"- {a.id} {a.package} {span(a.measured)} ({', '.join(a.symbols) or 'see text'}): {a.title}\n"
-                  for a in sorted(items, key=lambda a: (a.package, Version(a.measured["last_affected"])))))
+                  for a in sorted(core, key=lambda a: (a.package, Version(a.measured["last_affected"])))))
     (out / ".nojekyll").write_text("")
     print(f"{len(items)} advisories in {out}")
 

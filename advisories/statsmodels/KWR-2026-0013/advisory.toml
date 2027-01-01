@@ -1,17 +1,16 @@
 id = "KWR-2026-0013"
 package = "statsmodels"
 title = "Two-proportion sample size and power ignore unequal group-size ratio"
-symbols = [
-    "statsmodels.stats.proportion.samplesize_proportions_2indep_onetail",
-    "statsmodels.stats.proportion.power_proportions_2indep",
-]
+symbols = ["statsmodels.stats.proportion.samplesize_proportions_2indep_onetail", "statsmodels.stats.proportion.power_proportions_2indep"]
 condition = "Calling samplesize_proportions_2indep_onetail or power_proportions_2indep with ratio != 1, except when power is evaluated at equal proportions (diff = 0) or one-sided sample size uses alpha = 0.5. Non-zero value in power_proportions_2indep is also silently ignored instead of raising an error."
 consequence = "Required sample size and statistical power can be off by tens of percent for unbalanced group sizes (for example 175 instead of 143, or power 0.68 instead of 0.82 at ratio 2) while looking plausible."
-workaround = "Compute the pooled proportion and both null and alternative standard deviations manually with your group-size ratio, then pass them to statsmodels.stats.power.normal_sample_size_one_tail or normal_power_het."
+workaround = "With p_pool = (p1 + ratio*p2)/(1 + ratio), compute std_null = sqrt(p_pool*(1 - p_pool)*(1 + 1/ratio)) and std_alt = sqrt(p1*(1 - p1) + p2*(1 - p2)/ratio), then call normal_sample_size_one_tail (using alpha/2 for two-sided) or normal_power_het."
 right_by_chance = "When sample size is very large or the effect is in the opposite direction of a one-sided test, power can saturate at 1.0 or 0.0 and match the correct value by coincidence."
 limits = "Random tests keep value = 0 because non-zero value raises NotImplementedError on fixed releases."
 kind = "wrong statistic"
 typical = "some"
+verified = true
+exclude_keywords = { ratio = [1, 1.0] }
 issue = "https://github.com/statsmodels/statsmodels/issues/8049"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/8093"]
 reported = 2022-01-29

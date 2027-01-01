@@ -1,29 +1,13 @@
 id = "KWR-2026-0125"
 package = "polars"
 title = "String slicing with a non-zero offset or tail() keeps a stale sorted flag on sorted columns"
-symbols = [
-    "polars.Series.min",
-    "polars.Series.max",
-    "polars.Series.sort",
-    "polars.Series.arg_min",
-    "polars.Series.arg_max",
-    "polars.Series.is_sorted",
-    "polars.Series.top_k",
-    "polars.Series.bottom_k",
-    "polars.Expr.min",
-    "polars.Expr.max",
-    "polars.Expr.sort",
-    "polars.Expr.arg_min",
-    "polars.Expr.arg_max",
-    "polars.Expr.top_k",
-    "polars.Expr.bottom_k",
-    "polars.DataFrame.sort",
-]
+symbols = ["polars.Series.min", "polars.Series.max", "polars.Series.sort", "polars.Series.arg_min", "polars.Series.arg_max", "polars.Series.is_sorted", "polars.Series.top_k", "polars.Series.bottom_k", "polars.Expr.min", "polars.Expr.max", "polars.Expr.sort", "polars.Expr.arg_min", "polars.Expr.arg_max", "polars.Expr.top_k", "polars.Expr.bottom_k", "polars.DataFrame.sort"]
 condition = "A sorted string column or Series (ascending or descending) is sliced with a non-zero offset in str.slice or with str.tail, changing its sort order, and then passed to min, max, sort, arg_min, arg_max, is_sorted, top_k, or bottom_k."
 consequence = "Order-dependent methods trust the stale sorted flag without warning: min, max, arg_min, arg_max, top_k, and bottom_k return wrong values, is_sorted reports True on unsorted text, and sort skips sorting."
-workaround = "Rebuild the sliced Series from its values with pl.Series(s.name, s.to_list(), dtype=pl.String) before calling order-dependent methods so the stale sorted flag is cleared."
+workaround = "Rebuild the sliced eager Series via pl.Series(s.name, s.to_list(), dtype=pl.String) (or replace the DataFrame column via with_columns) before calling order-dependent methods to clear the stale sorted flag; LazyFrame queries before collecting are unaffected."
 kind = "wrong aggregate"
 typical = "rare"
+verified = true
 issue = "https://github.com/pola-rs/polars/issues/28559"
 fixes = ["https://github.com/pola-rs/polars/pull/28573"]
 reported = 2026-07-28

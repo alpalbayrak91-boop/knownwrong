@@ -113,20 +113,18 @@ def workaround(p):
         if f == "entropy":
             return [float(pearson3.entropy(k2, loc=loc, scale=scale)), 1e-4]
         return [float(pearson3.expect(lambda x: x * x, args=(k2,), loc=loc, scale=scale)), 1e-4]
-    # expect_window: clamp window strictly inside float64 support first, then reflect if skew < 0
+    # expect_window: clamp window 1e-12 inside support first, then reflect if skew < 0
     lo, hi = p["lo"], p["hi"]
     if k >= 0.000016:
-        edge = -2.0 / k
-        while 1.0 + edge * k / 2.0 <= 0.0:
-            edge = math.nextafter(edge, math.inf)
-        lo = max(lo, edge)
+        lo = max(lo, -2.0 / k + 1e-12)
+        if lo >= hi:
+            return [float(loc + scale * lo), 1e-4]
         v = pearson3.expect(lambda x: x, args=(k,), lb=lo, ub=hi, conditional=True)
         return [float(loc + scale * v), 1e-4]
     if k <= -0.000016:
-        edge = -2.0 / k
-        while 1.0 + edge * k / 2.0 <= 0.0:
-            edge = math.nextafter(edge, -math.inf)
-        hi = min(hi, edge)
+        hi = min(hi, -2.0 / k - 1e-12)
+        if lo >= hi:
+            return [float(loc + scale * hi), 1e-4]
         v = pearson3.expect(lambda x: x, args=(-k,), lb=-hi, ub=-lo, conditional=True)
         return [float(loc - scale * v), 1e-4]
     return [float(pearson3.expect(lambda x: x, args=(k,), loc=loc, scale=scale,

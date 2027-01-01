@@ -13,12 +13,16 @@ TESTED = (*WRONG, *RIGHT, "imprecise", "missing")     # the evidence gave an ans
 
 def stats(advisories: list[Advisory]) -> dict:
     live = [a for a in advisories if not a.withdrawn]
+    verified = [a for a in live if a.verified]
     measured = [(a, a.measured) for a in live if a.measured]
     runs = Counter(r["verdict"] for _, m in measured for r in m["releases"].values())
     return {
         "advisories": len(live),
+        "verified": len(verified),
+        "unverified": len(live) - len(verified),
         "withdrawn": len(advisories) - len(live),
         "by_package": dict(Counter(a.package for a in live).most_common()),
+        "verified_by_package": dict(Counter(a.package for a in verified).most_common()),
         "measured": len(measured),
         "releases_tested": len({(a.package, v) for a, m in measured for v, r in m["releases"].items()
                                 if r["verdict"] in TESTED}),
@@ -51,7 +55,8 @@ def audits(folder: Path) -> tuple[dict[str, dict[str, int]], dict]:
     return counts, {"entries": len(shared), "same_verdict": sum(len(set(v)) == 1 for v in shared.values())}
 
 
-def sample(advisories: list[Advisory], n: int, seed: int) -> list[Advisory]:
+def sample(advisories: list[Advisory], n: int, seed: int, include_unverified: bool = False) -> list[Advisory]:
     """A random sample that anyone can draw again from the same commit with the same seed."""
     live = sorted((a for a in advisories if not a.withdrawn), key=lambda a: a.id)
-    return sorted(random.Random(seed).sample(live, min(n, len(live))), key=lambda a: a.id)
+    pool = [a for a in live if a.verified] if (not include_unverified and any(a.verified for a in live)) else live
+    return sorted(random.Random(seed).sample(pool, min(n, len(pool))), key=lambda a: a.id)

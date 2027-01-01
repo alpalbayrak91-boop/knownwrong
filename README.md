@@ -19,11 +19,21 @@ uv run knownwrong check examples/quickstart
 
 ```
 KWR-2026-0001  scipy 1.5.4  LIKELY
-  scipy.stats.pearson3.cdf and .sf return the opposite tail when skew is negative
+  scipy.stats.pearson3.{cdf, sf, logcdf, logsf, +4}  [wrong probability]
       examples/quickstart/analysis.py:5: stats.pearson3.sf(1.2, skew)
-      when      The shape parameter skew is negative; [...]
-      fixed     in scipy 1.6.0
+      rule      (f in ('cdf', 'sf', 'logcdf', 'logsf') -> k <= -1.6e-05 or _strictly_beyond(p)) or
+                (f == 'pdf' -> abs(k) == 2.0 and _strictly_beyond(p)) or (f == 'logpd... [169/169
+                wrong on 1.5.4, 231/231 other right]
+      witness   1.5.4: P(peak below 250) = 0.8970; P(peak above 600) = 0.9380  |  1.6.0: P(peak
+                below 250) = 0.1030; P(peak above 600) = 0.0620  (example.py)
+      fixed     in scipy 1.6.0  (affected: 1.3.2 to 1.5.4, 9 releases)
+      code-fix  pearson3.expect(lambda x: x, args=(k,), lb=lo, ub=hi, conditional=True);
+                pearson3.expect(lambda x: x, args=(-k,), lb=-hi, ub=-lo, conditional=... [169/169
+                right on 1.5.4; rule.py]
 ```
+
+Every line printed by `check` comes from executed code and measurements (`rule.py` AST, `example.py` outputs,
+`tested.json` counts and `measured.json` version sweeps), never from freehand prose.
 
 That example prints `p = 0.9090` with scipy 1.5.4 and `p = 0.0910` with a current scipy, without a warning in either:
 
@@ -46,22 +56,36 @@ knownwrong check .
 ```
 
 It takes the versions from your lock or requirements file, else from the project's `.venv`, else from exact pins in
-`pyproject.toml`, else from the environment that is active. `check --all` also lists defects in functions you do not
-seem to call. `show ID` prints one entry with its evidence, `run ID` runs that evidence again on your machine (requires
-`uv`).
+`pyproject.toml`, else from the active environment. By default `check` uses the verified core (64 balanced entries across
+9 packages, at most 8 per package); pass `--unverified` to include the remaining 247 measured entries that have not yet
+passed the blind text-to-code gate. `check --all` also lists defects in functions you do not seem to call. `show ID`
+prints one entry with its evidence, and `run ID` runs that evidence again on your machine (requires `uv`).
 
 ## Status
 
-**Not announced, because it failed its own audit.** After every condition and workaround had been rewritten as code, tested on
-random inputs and attacked by a second author, two AI auditors checked a fresh random sample by rules that were fixed
-beforehand ([audits/PROTOCOL.md](audits/PROTOCOL.md)). At most 6 of 60 entries were allowed to mislead a user. One auditor
-found 24 such entries among the 45 it finished, the other 18 among 36: a workaround that fails in ordinary code, a condition
-that is off for realistic inputs, a sibling function that is missing. They called one entry wrong altogether. So the defects
-listed here are mostly real, but do not rely on the wording of a condition or on a workaround. Read the upstream report,
-which every entry links, before you change a result. No human expert has audited the entries.
+**Not announced, pending a fresh independent audit of the narrowed verified core.** On 25 December 2026 two AI auditors
+checked a random sample of the full 311-entry database under fixed rules ([audits/PROTOCOL.md](audits/PROTOCOL.md)):
+at most 6 of 60 entries were allowed to mislead a user, and the auditors found 24 among 45 and 18 among 36
+([audits/2026-12-25-a.csv](audits/2026-12-25-a.csv), [audits/2026-12-25-b.csv](audits/2026-12-25-b.csv)) due to prose
+conditions omitting code exceptions, prose workarounds failing in ordinary code, and missing affected sibling functions.
 
-`uv run knownwrong stats` prints the current counts: entries, releases tested, open points and audits. Any number we
-state about this project should come out of that command.
+Since then:
+
+* The default database was narrowed to a balanced **64-entry verified core** (`verified = true`, capped at 8 entries per
+  package across `scipy`, `scikit-learn`, `statsmodels`, `pandas`, `polars`, `sympy`, `numpy`, `xarray` and `networkx`),
+  keeping the remaining 247 live entries separate behind `--unverified`.
+* `knownwrong check` was changed to print expressions and counts extracted directly from `rule.py`, `example.py`,
+  `tested.json` and `measured.json` instead of prose sentences.
+* `knownwrong test-rules --blind` was added so a second agent translates `applies()` and `workaround()` from the prose
+  alone and runs them differentially against `rule.py` and `cases.py` on real affected wheels, alongside sibling-function
+  checks with `knownwrong probe`.
+
+The database remains unannounced (and is not uploaded to PyPI or OSV) until a new blind audit on a fresh random sample
+meets the unchanged [audits/PROTOCOL.md](audits/PROTOCOL.md) threshold. Read the upstream report linked in every entry
+before changing a scientific result. No human domain expert has audited the entries.
+
+`uv run knownwrong stats` prints the current counts: verified core and total entries, releases tested, open points and
+past audits. Any number stated about this project comes out of that command.
 
 ## What an entry is
 
@@ -74,14 +98,27 @@ Every entry is evidence that runs, not a note about a changelog:
 * **An independent answer.** The correct value is computed with the Python standard library only, never with the
   package itself and never by asking a newer version.
 * **Measured ranges.** The evidence runs on every release that still installs, in a public workflow. The affected
-  versions are what was observed, not what someone remembered.
+  versions are what was observed across 575 package releases, not what someone remembered.
 * **Accepted upstream.** Only defects that the maintainers acknowledged and fixed. No differences of convention, no
   crashes, no security issues.
+
+## Related work
+
+Other projects examine silent defects and audit records in scientific software from complementary angles:
+
+* **[trapbench](https://github.com/h-a-forster/trapbench)** evaluates whether coding agents notice when a library call
+  silently returns a wrong answer on paired trap and clean tasks.
+* **[Bunsen](https://bunsen.science/audits/software/)** publishes machine-readable software audit advisories across
+  scientific packages, including `pandas` and `scipy`.
+
+`knownwrong` focuses on version-measured silent wrong-answer ranges across 575 released wheels (311 live entries, 64 in
+the default verified core), pairing each entry with an executable standard-library oracle (`cases.py`) and random-input
+predicate and workaround tests (`rule.py`).
 
 ## What it is not
 
 No finding does not mean that a result is right. It means that this database knows nothing about it. And a finding
-does not mean that your result is wrong: read the condition.
+does not mean that your result is wrong: check whether the rule holds on your inputs.
 
 Packages listed here are not worse than others. They are the ones whose maintainers keep a public record and fix
 what they find.
@@ -89,10 +126,10 @@ what they find.
 ## How entries are made
 
 Language models draft the evidence from the upstream report and its fix. A draft counts for nothing until it behaves
-as described above on real releases. A model from a different family then tries to reject it: is the old value really
-indefensible, is the condition exact, did a warning give it away? What survives is measured on all releases in public
-CI. This catches a lot, but not everything: running the evidence cannot show that the expected value was the right one to
-expect. That needs people who know the package; [docs/human-audit.md](docs/human-audit.md) describes how. Corrections from
-maintainers always win; see [CONTRIBUTING.md](CONTRIBUTING.md).
+as described above on real releases, passes random-input testing (`test-rules`), and, for verified core entries, matches a
+blind text-only implementation (`test-rules --blind`). What survives is measured on all releases in public CI. Running
+the evidence still cannot prove that the expected value was the right domain quantity to expect; that needs people who
+know the package ([docs/human-audit.md](docs/human-audit.md)). Corrections from maintainers always win; see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 Code: Apache-2.0. Advisories: CC BY 4.0.
