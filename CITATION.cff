@@ -6,10 +6,16 @@ abstract: "Known wrong results in scientific Python packages: which releases, un
 authors:
   - family-names: "Albayrak"
     given-names: "Alp"
+    affiliation: "Independent researcher, Istanbul, Türkiye"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
 version: "0.1.0.dev0"
 license: "Apache-2.0"
 repository-code: "https://github.com/alpalbayrak91-boop/knownwrong"
 url: "https://alpalbayrak91-boop.github.io/knownwrong"
+identifiers:
+  - type: url
+    value: "https://github.com/alpalbayrak91-boop/knownwrong"
+    description: "Canonical GitHub repository"
 keywords:
   - "reproducibility"
   - "research-software"
