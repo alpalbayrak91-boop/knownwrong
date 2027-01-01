@@ -9,6 +9,7 @@ right_by_chance = "Models whose one-step and two-step forecasts coincide (such a
 kind = "wrong numeric value"
 typical = "some"
 verified = true
+limits = "Random tests use trending models on default RangeIndex/array inputs where no warning is emitted; trendless seasonal ExponentialSmoothing models whose 1-step and 2-step seasonal forecasts differ are also shifted by one step, and custom integer-indexed Series shift similarly while emitting a ValueWarning."
 issue = "https://github.com/statsmodels/statsmodels/issues/7790"
 fixes = ["https://github.com/statsmodels/statsmodels/pull/7791"]
 reported = 2021-10-11

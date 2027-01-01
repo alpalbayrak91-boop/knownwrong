@@ -2,14 +2,19 @@ import random
 
 
 def sample(rng: random.Random):
-    op = rng.choice(["std", "sem", "var"])
+    op = rng.choice(["std", "sem", "skew", "mad", "var"])
     as_index = rng.choice([False, False, True])
-    method = "direct" if op == "var" else rng.choice(["direct", "agg"])
-    select = rng.choice([False, True])
-    ddof = 1 if method == "agg" else rng.choice([0, 1])
-    key_kind = rng.choice(["general", "zero_one", "one_only", "float"])
+    if op in ("var", "mad"):
+        method = "direct"
+    else:
+        method = rng.choice(["direct", "agg", "aggregate"])
+    select = False if op in ("skew", "mad") else rng.choice([False, True])
+    ddof = 1 if (method != "direct" or op in ("skew", "mad")) else rng.choice([0, 1])
+    key_kind = rng.choice(["general", "zero_one", "zero_only", "one_only", "float"])
     if key_kind == "zero_one":
         kpool = [0, 1]
+    elif key_kind == "zero_only":
+        kpool = [0]
     elif key_kind == "one_only":
         kpool = [1]
     elif key_kind == "float":
@@ -36,10 +41,17 @@ def sample(rng: random.Random):
 def applies(p):
     if p["as_index"] or p["op"] == "var":
         return False
-    uniq = set(p["keys"])
-    if p["op"] == "std":
-        return any(k not in (0, 1, 0.0, 1.0) for k in uniq)
-    return any(k not in (1, 1.0) for k in uniq)
+    op = p["op"]
+    counts = {}
+    for k in p["keys"]:
+        counts[k] = counts.get(k, 0) + 1
+    if op == "std":
+        return any(k not in (0, 1, 0.0, 1.0) for k in counts)
+    if op == "sem":
+        return any(k not in (1, 1.0) for k in counts)
+    if op == "mad":
+        return any(k not in (0, 0.0) for k in counts)
+    return any(k not in (0, 0.0) or n < 3 for k, n in counts.items())
 
 
 def workaround(p):
@@ -49,8 +61,13 @@ def workaround(p):
     gb = df.groupby("a", as_index=True)
     obj = gb["b"] if p.get("select", False) else gb
     op = p["op"]
-    if p.get("method", "direct") == "agg":
+    method = p.get("method", "direct")
+    if method == "agg":
         result = obj.agg(op).reset_index()
+    elif method == "aggregate":
+        result = obj.aggregate(op).reset_index()
+    elif op in ("skew", "mad"):
+        result = getattr(obj, op)().reset_index()
     else:
         result = getattr(obj, op)(ddof=p.get("ddof", 1)).reset_index()
     return [

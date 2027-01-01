@@ -5,7 +5,7 @@ symbols = ["sklearn.linear_model.BayesianRidge.predict", "sklearn.linear_model.A
 keywords = { return_std = true }
 condition = "Calling predict with return_std=True on BayesianRidge or ARDRegression fitted with fit_intercept=True (the default) when at least one training feature has a nonzero mean (using the sample-weighted mean when BayesianRidge uses sample_weight)."
 consequence = "Predicted means remain accurate and returned standard deviations stay positive and smooth, but uncertainty intervals are centered around zero instead of the training feature mean, making them too narrow near the origin and too wide near the training data."
-workaround = "Center test features by Xc = X_test - model.X_offset_ (keeping columns with model.lambda_ < model.threshold_lambda for ARDRegression) and compute predictive standard deviations as np.sqrt(((Xc @ model.sigma_) * Xc).sum(axis=1) + 1.0 / model.alpha_)."
+workaround = "Convert X_test with np.asarray(X_test) and center by Xc = np.asarray(X_test) - model.X_offset_ (slicing Xc = Xc[:, model.lambda_ < model.threshold_lambda] for ARDRegression), then compute np.sqrt(((Xc @ model.sigma_) * Xc).sum(axis=1) + 1.0 / model.alpha_)."
 right_by_chance = "Standard deviations still match when ARDRegression prunes every nonzero-mean feature below its relevance threshold, or at isolated test points where the uncentered and mean-centered uncertainty curves cross."
 kind = "wrong statistic"
 typical = "most"

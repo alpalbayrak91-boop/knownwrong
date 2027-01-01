@@ -54,7 +54,7 @@ def sample(rng):
     else:
         offset = None
         length = rng.choice([0, 1, 2, 3, 5])
-    agg = rng.choice(["min", "max", "sort", "arg_min", "arg_max", "is_sorted"])
+    agg = rng.choice(["min", "max", "sort", "arg_sort", "arg_min", "arg_max", "is_sorted"])
     return {
         "values": values,
         "op": op,
@@ -84,6 +84,20 @@ def applies(p):
     if agg in ("max", "arg_max"):
         stale = out[-1] if sort_input == "asc" else out[0]
         return stale != max(out)
+    if agg == "arg_sort":
+        if sort_input == "asc":
+            stale_idx = list(range(len(out)))
+        else:
+            stale_idx = []
+            i = len(out) - 1
+            while i >= 0:
+                j = i
+                while j > 0 and out[j - 1] == out[i]:
+                    j -= 1
+                stale_idx.extend(range(j, i + 1))
+                i = j - 1
+        true_idx = [i for i, _ in sorted(enumerate(out), key=lambda kv: kv[1])]
+        return stale_idx != true_idx
     if agg == "is_sorted":
         return out != sorted(out, reverse=(sort_input == "desc"))
     if sort_input == "asc":
@@ -111,7 +125,7 @@ def workaround(p):
     else:
         s = s.str.head(p["length"])
 
-    s = pl.Series(s.name, s.to_list(), dtype=pl.String)
+    s = s.cast(pl.Binary).cast(pl.String)
 
     agg = p["agg"]
     if agg == "min":
@@ -124,6 +138,8 @@ def workaround(p):
     if agg == "arg_max":
         idx = s.arg_max()
         return None if idx is None else s[idx]
+    if agg == "arg_sort":
+        return [int(i) for i in s.arg_sort().to_list()]
     if agg == "is_sorted":
         return s.is_sorted(descending=(sort_input == "desc"))
     return s.sort().to_list()

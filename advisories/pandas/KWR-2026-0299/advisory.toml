@@ -2,15 +2,15 @@ id = "KWR-2026-0299"
 package = "pandas"
 title = "Series.rank ties distinct values within 1e-13 in nullable Float columns"
 symbols = ["pandas.Series.rank"]
-condition = "The Series uses nullable Float64 or Float32 (capital F), has method != 'first', contains at least one missing value (from pandas 1.5 onward), and has two distinct non-null values (after 32-bit rounding for Float32) within 1e-13 of each other."
+condition = "The Series uses nullable Float64 or Float32 (capital F), has method != 'first' or ascending=False, contains at least one missing value (from pandas 1.5 onward), and has two distinct non-null values (after 32-bit rounding for Float32) within 1e-13 of each other."
 consequence = "Values that are 1e-13 or less apart are silently given the same rank as if they were equal, collapsing rankings of small numbers such as p-values."
-workaround = "Convert to standard NumPy floats before ranking: s.astype('float64').rank()."
-limits = "DataFrame.rank on nullable Float64 or Float32 columns was not fixed in pandas 2.1.0 and remains affected there."
+workaround = "Convert to standard NumPy floats before ranking with the same options: s.astype('float64').rank(method=method, ascending=ascending)."
+limits = "DataFrame.rank on nullable Float64 or Float32 columns remains affected in pandas 2.1.0; static check skips method='first' so default ascending=True calls do not false-alarm."
+exclude_keywords = { method = ["first"] }
 kind = "wrong numeric value"
 typical = "rare"
 verified = true
 params = ["axis", "method", "numeric_only", "na_option", "ascending", "pct"]
-exclude_keywords = { method = ["first"] }
 issue = "https://github.com/pandas-dev/pandas/issues/52471"
 fixes = ["https://github.com/pandas-dev/pandas/pull/52496"]
 reported = 2023-04-05

@@ -1,10 +1,10 @@
 id = "KWR-2026-0222"
 package = "sympy"
-title = "sympy.residue returns 0 at irrational or complex simple poles of expanded quadratics"
-symbols = ["sympy.residue"]
+title = "sympy residue, series, and limit drop leading terms at irrational or complex quadratic poles"
+symbols = ["sympy.residue", "sympy.series", "sympy.Expr.series", "sympy.limit", "sympy.Expr.limit"]
 condition = "You call sympy.residue at a simple irrational or complex pole of an expanded quadratic denominator with a nonzero linear term, unless the quadratic's leading coefficient has square magnitude, the reduced pole's denominator equals that square root, and the pole's numerator parts share no common integer factor."
 consequence = "A nonzero simple-pole residue is returned as 0, silently dropping that pole's contribution from contour integrals or partial-fraction expansions."
-workaround = "Factor the quadratic denominator a*x**2 + b*x + c into linear factors a*(x - r1)*(x - r2) using its two roots before calling sympy.residue."
+workaround = "Factor the quadratic denominator a*x**2 + b*x + c into linear factors a*(x - r1)*(x - r2) using its two roots before calling sympy.residue, series, or limit."
 limits = "Tests cover reciprocals of integer-coefficient quadratics at their simple poles; the same cancellation defect in SymPy 1.7 through 1.8 also affects other analytic numerators such as cot(pi*x), rational-coefficient quadratics, and higher-degree polynomial denominators."
 kind = "wrong numeric value"
 typical = "rare"

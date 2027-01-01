@@ -2,10 +2,10 @@ id = "KWR-2026-0104"
 package = "numpy"
 title = "numpy.loadtxt duplicates values and drops columns in nested structured dtypes"
 symbols = ["numpy.loadtxt"]
-condition = "The target structured data type contains, at any nesting depth, a 1-D fixed-length sub-array field whose element is itself a structured type spanning two or more scalar columns, with matching columns in the text."
+condition = "The unaligned (align=False) target structured dtype contains, at any nesting depth, a 1-D fixed-length sub-array field whose element is a structured type spanning two or more scalar columns, with matching columns in the text."
 consequence = "numpy.loadtxt returns an array of the requested shape and type without raising an error, but repeats a single parsed value across all fields of each sub-array element and silently discards the remaining columns."
-workaround = "Load the text with numpy.loadtxt using a flat structured dtype with one scalar field per column, then view the contiguous packed buffer as the target dtype with np.ascontiguousarray(flat_arr).view(target_dtype)."
-limits = "2-D or higher sub-arrays of multi-column structured types raise ValueError on affected releases rather than returning wrong values."
+workaround = "Load the text with numpy.loadtxt using a flat structured dtype with one scalar field per column, then view and reshape to preserve 0-D single-row results: np.ascontiguousarray(flat_arr).view(target_dtype).reshape(flat_arr.shape)."
+limits = "2-D or higher sub-arrays of multi-column structured types raise ValueError on affected releases, and align=True padded structured dtypes cannot be buffer-viewed from a flat unaligned dtype."
 kind = "wrong conversion"
 typical = "rare"
 verified = true
